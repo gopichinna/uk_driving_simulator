@@ -210,6 +210,19 @@ namespace LToLocal.Game
 
         // ---------------- screens ----------------
 
+        /// <summary>An "Exit lesson" button for the top right of every lesson screen: ends the lesson and goes back to free driving.</summary>
+        private void DrawExitLesson(float W, float H)
+        {
+            if (GUI.Button(new Rect(W * 0.79f, H * 0.02f, W * 0.19f, H * 0.075f), "Exit", _buttonStyle))
+            {
+                LessonSession.End();
+                _director = null;
+                _nav = null;
+                _quiz = null;
+                SetMode(Mode.Driving);
+            }
+        }
+
         private void OpenLessonMenu()
         {
             _menuScroll = Vector2.zero;
@@ -219,6 +232,7 @@ namespace LToLocal.Game
         private void DrawLessonMenu(float W, float H)
         {
             Fill(new Rect(0, 0, W, H), new Color(0.05f, 0.06f, 0.08f, 0.95f));
+            DrawExitLesson(W, H);
             float x = W * 0.1f, w = W * 0.8f, y = H * 0.04f;
             GUI.Label(new Rect(x, y, w * 0.6f, H * 0.08f), "Lessons", _bigStyle);
             if (LessonSession.HasLicence)
@@ -309,6 +323,7 @@ namespace LToLocal.Game
             var l = LessonSession.Lesson;
             if (l == null) { SetMode(Mode.LessonMenu); return; }
             Fill(new Rect(0, 0, W, H), new Color(0.05f, 0.06f, 0.08f, 0.95f));
+            DrawExitLesson(W, H);
             GUI.Label(new Rect(W * 0.05f, H * 0.03f, W * 0.9f, H * 0.08f), l.Title, _bigStyle);
 
             float size = H * 0.66f;
@@ -341,6 +356,7 @@ namespace LToLocal.Game
             var r = _lastResult;
             var sref = LessonSession.CurrentRef;
             Fill(new Rect(0, 0, W, H), new Color(0.05f, 0.06f, 0.08f, 0.9f));
+            DrawExitLesson(W, H);
             float x = W * 0.1f, w = W * 0.8f, y = H * 0.06f;
             bool passed = sref != null && r.Passed(sref);
             GUI.color = passed ? new Color(0.5f, 1f, 0.6f) : new Color(1f, 0.75f, 0.45f);
@@ -394,6 +410,7 @@ namespace LToLocal.Game
         {
             var q = _quiz.Questions[_quizIndex];
             Fill(new Rect(0, 0, W, H), new Color(0.05f, 0.06f, 0.08f, 0.95f));
+            DrawExitLesson(W, H);
             float x = W * 0.1f, w = W * 0.8f, y = H * 0.05f;
             GUI.Label(new Rect(x, y, w, H * 0.06f), $"Quick quiz: question {_quizIndex + 1} of {_quiz.Questions.Count}", _smallStyle);
             y += H * 0.07f;
@@ -434,6 +451,7 @@ namespace LToLocal.Game
         {
             var l = LessonSession.Lesson;
             Fill(new Rect(0, 0, W, H), new Color(0.05f, 0.06f, 0.08f, 0.95f));
+            DrawExitLesson(W, H);
             float x = W * 0.1f, w = W * 0.8f, y = H * 0.06f;
             GUI.Label(new Rect(x, y, w, H * 0.08f), l != null ? l.Title : "Lesson complete", _bigStyle);
             y += H * 0.1f;
