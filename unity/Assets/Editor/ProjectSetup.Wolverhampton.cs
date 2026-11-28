@@ -177,6 +177,64 @@ namespace LToLocal.EditorTools
             return m;
         }
 
+        /// <summary>
+        /// Lane drops and gains from the pack's lane_changes.json (entries marked taper) as UK-style tapered dashed lines: a dropping
+        /// lane's divider slants across to the road edge before the lane ends, and a new lane's divider slants out from the edge.
+        /// </summary>
+        private static Vec2 LerpV(Vec2 a, Vec2 b, double t) => a + (b - a) * t;
+
+        private static void DrawLaneTapers(MeshBuilder lines, RoadPack pack, RoadPackGraph built, float laneWidth)
+        {
+            string file = CityFile("lane_changes.json");
+            if (!File.Exists(file)) return;
+            var g = built.Graph;
+            int drawn = 0;
+            Vec2 At(int lane, double s) => g.Segments[lane].Path.Sample(System.Math.Min(s, g.Segments[lane].Length)).pos;
+            foreach (var o in MiniJson.Arr(MiniJson.Obj(MiniJson.Parse(File.ReadAllText(file)))["changes"]))
+            {
+                var e = MiniJson.Obj(o);
+                if (!(e.Get("taper") is bool tp && tp)) continue;
+                string kind = e["kind"] as string ?? "";
+                if (kind != "lane_drop" && kind != "lane_gain") continue;
+                bool nearside = (e.Get("side") as string ?? "nearside") == "nearside";
+                string node = e["nodeId"] as string ?? "";
+                var fromLink = pack.Links.Find(l => l.Id == (e["fromLinkId"] as string));
+                var toLink = pack.Links.Find(l => l.Id == (e["toLinkId"] as string));
+                if (fromLink == null || toLink == null || !built.LinkLanes.TryGetValue(fromLink.Id, out var fl) || !built.LinkLanes.TryGetValue(toLink.Id, out var tl)) continue;
+                var fromLanes = fromLink.To == node ? fl.forward : fl.backward;   // lanes in the direction of travel, nearside lane first
+                var toLanes = toLink.From == node ? tl.forward : tl.backward;
+                int before = (int)MiniJson.Num(e["lanesBefore"]), after = (int)MiniJson.Num(e["lanesAfter"]);
+                var lanes = kind == "lane_drop" ? fromLanes : toLanes;
+                int n = kind == "lane_drop" ? before : after, k = System.Math.Abs(before - after);
+                if (lanes.Count != n || k <= 0 || k >= n) continue;
+                double length = System.Math.Max(20, System.Math.Min(35, e.Get("lengthM") is double lm ? lm : 25));
+
+                // The divider that stays (between the lane that goes on and the one that ends or begins), and the road edge.
+                int a = nearside ? k - 1 : n - k - 1, b = a + 1;
+                int edgeLane = nearside ? 0 : n - 1;
+                double edgeSide = nearside ? laneWidth / 2 : -laneWidth / 2;
+                Vec2 Edge(double s) { var (p, h) = g.Segments[lanes[edgeLane]].Path.Sample(System.Math.Min(s, g.Segments[lanes[edgeLane]].Length)); return p + Vec2.FromHeading(h).LeftNormal * edgeSide; }
+                Vec2 Divider(double s) => (At(lanes[a], s) + At(lanes[b], s)) * 0.5;
+
+                var poly = new List<Vec2>();
+                double len = g.Segments[lanes[edgeLane]].Length;
+                if (kind == "lane_drop")
+                {
+                    double from = System.Math.Max(0, len - length), span = len - from;
+                    for (int i = 0; i <= 8; i++) { double s = from + span * i / 8; poly.Add(LerpV(Divider(s), Edge(s), (double)i / 8)); }
+                }
+                else
+                {
+                    double span = System.Math.Min(length, len);
+                    for (int i = 0; i <= 8; i++) { double s = span * i / 8; poly.Add(LerpV(Edge(s), Divider(s), (double)i / 8)); }
+                }
+                Dashes(lines, poly, 0.55, 1.5);
+                drawn++;
+                if (drawn <= 3) Debug.Log($"[LToLocal] TAPER {s_city} {kind} x={poly[0].X:0.0} z={poly[0].Z:0.0} toX={poly[poly.Count - 1].X:0.0} toZ={poly[poly.Count - 1].Z:0.0}");
+            }
+            Debug.Log($"[LToLocal] {s_city}: {drawn} lane tapers drawn.");
+        }
+
         private static void Dashes(MeshBuilder into, List<Vec2> line, double half, double every)
         {
             if (line.Count < 2) return;
@@ -505,6 +563,8 @@ namespace LToLocal.EditorTools
                 if (back.Count > 0)
                     Dashes(lines, Mid(g.Segments[fwd[fwd.Count - 1]].Path.Points, Geo2.Reverse(g.Segments[back[back.Count - 1]].Path.Points)), 1.0, 6);
             }
+
+            DrawLaneTapers(lines, pack, built, w);
 
             // Turning paths, and one surface per junction joining all its lane ends (convex hull).
             var atNode = new Dictionary<int, List<Vec2>>();

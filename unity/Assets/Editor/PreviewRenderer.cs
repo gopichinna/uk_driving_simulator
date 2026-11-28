@@ -41,6 +41,27 @@ namespace LToLocal.EditorTools
             Debug.Log("[LToLocal] City start previews written.");
         }
 
+        /// <summary>Views of one lane taper in the Coventry scene:
+        /// Unity -batchmode -projectPath unity -executeMethod LToLocal.EditorTools.PreviewRenderer.RenderTaper -quit</summary>
+        public static void RenderTaper()
+        {
+            Directory.CreateDirectory("Builds/Previews");
+            EditorSceneManager.OpenScene(ProjectSetup.CoventryScene);
+            var game = Object.FindAnyObjectByType<DriveGame>();
+            var cam = game.chaseCamera;
+            Save(cam, "Builds/Previews/_warmup.png");
+            cam.fieldOfView = 60f;
+            cam.nearClipPlane = 0.3f;
+            var node = new Vector3(627.8f, 0f, -433.6f); // a Coventry lane drop, drawn from here towards (645.5, -463.6)
+            float heading = 149.5f; // travel direction at the node
+            var fwd = Quaternion.Euler(0, heading, 0) * Vector3.forward;
+            cam.transform.SetPositionAndRotation(node + fwd * 17f + new Vector3(0, 45, 0), Quaternion.Euler(90, heading, 0));
+            Save(cam, "Builds/Previews/taper_top.png");
+            cam.transform.SetPositionAndRotation(node - fwd * 55f + new Vector3(0, 5.5f, 0), Quaternion.Euler(8, heading, 0));
+            Save(cam, "Builds/Previews/taper_driver.png");
+            Debug.Log("[LToLocal] Taper previews written.");
+        }
+
         public static void RenderViews()
         {
             Directory.CreateDirectory("Builds/Previews");
