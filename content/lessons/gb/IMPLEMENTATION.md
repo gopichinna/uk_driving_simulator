@@ -158,14 +158,15 @@ Generated from `content/lessons/gb/*.json` and `content/countries/gb/rules.yaml`
 | 33 | A big four-way roundabout | `GB.SIG.TIMELY` | ✅ |
 | 33 | A big four-way roundabout | `GB.RBT.STAY_IN_LANE` | ✅ |
 | 33 | A big four-way roundabout | `GB.RBT.SIGNAL_APPROACH` | ✅ |
-| 34 | Overtaking on single carriageways | `GB.GAP.TWO_SECOND` | ✅ |
-| 34 | Overtaking on single carriageways | `GB.OBS.LANE_CHANGE` | ✅ |
-| 34 | Overtaking on single carriageways | `GB.SIG.TIMELY` | ✅ |
+| 34 | Overtaking on two-way roads | `GB.GAP.TWO_SECOND` | ✅ |
+| 34 | Overtaking on two-way roads | `GB.OBS.LANE_CHANGE` | ✅ |
+| 34 | Overtaking on two-way roads | `GB.SIG.TIMELY` | ✅ |
 | 35 | National speed limit signs | `GB.SPD.OVER_LIMIT` | ✅ |
 | 35 | National speed limit signs | `GB.POS.KEEP_LEFT` | ✅ |
 | 35 | National speed limit signs | `GB.GAP.TWO_SECOND` | ✅ |
 | 36 | Rural roads at 50 to 60 mph | `GB.SPD.OVER_LIMIT` | ✅ |
 | 36 | Rural roads at 50 to 60 mph | `GB.POS.KEEP_LEFT` | ✅ |
+| 36 | Rural roads at 50 to 60 mph | `GB.VRU.PASS_PEDESTRIAN` | ✅ |
 | 36 | Rural roads at 50 to 60 mph | `GB.GAP.TWO_SECOND` | ✅ |
 | 36 | Rural roads at 50 to 60 mph | `GB.VRU.PASS_CYCLIST` | ✅ |
 | 37 | Leaving a motorway | `GB.OBS.LANE_CHANGE` | ✅ |
@@ -203,5 +204,6 @@ Generated from `content/lessons/gb/*.json` and `content/countries/gb/rules.yaml`
 | `GB.TL.RED` | 7 | ✅ >= 2 |
 | `GB.TL.RED_AMBER` | 2 | ✅ >= 2 |
 | `GB.VRU.PASS_CYCLIST` | 6 | ✅ >= 2 |
+| `GB.VRU.PASS_PEDESTRIAN` | 2 | ✅ >= 2 |
 | `GB.XNG.ZEBRA` | 3 | ✅ >= 2 |
 | `GB.XNG.ZIGZAG_OVERTAKE` | 3 | ✅ >= 2 |
