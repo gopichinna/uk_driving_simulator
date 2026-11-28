@@ -1,0 +1,199 @@
+{
+  "fixtureFormatVersion": "0.1",
+  "ruleId": "GB.TL.FILTER_ARROW",
+  "hcRule": "Rule 177",
+  "drives": [
+    {
+      "id": "pass_right_on_right_filter",
+      "kind": "pass",
+      "description": "Turn right cleanly on a green right-filter arrow while main ahead light is red.",
+      "environment": {
+        "pack": "wolverhampton",
+        "junctionKind": "signalised_crossroads",
+        "speedLimitMph": 30,
+        "stopLines": [
+          {
+            "x": 0.0,
+            "z": 20.0,
+            "headingDeg": 0
+          }
+        ]
+      },
+      "playerKeyframes": [
+        {
+          "t": 0.0,
+          "x": 1.75,
+          "z": 0.0,
+          "headingDeg": 0,
+          "speedMps": 8.0,
+          "indicator": "right"
+        },
+        {
+          "t": 2.67,
+          "x": 1.75,
+          "z": 20.0,
+          "headingDeg": 0,
+          "speedMps": 7.0,
+          "indicator": "right"
+        },
+        {
+          "t": 4.53,
+          "x": 12.0,
+          "z": 28.0,
+          "headingDeg": 90,
+          "speedMps": 7.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.TL.FILTER_ARROW",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 4.53
+        }
+      ]
+    },
+    {
+      "id": "pass_wait_ahead_during_left_filter",
+      "kind": "pass",
+      "description": "Wait behind stop line for straight-ahead while only left-filter arrow is lit.",
+      "environment": {
+        "pack": "wolverhampton",
+        "junctionKind": "signalised_crossroads",
+        "speedLimitMph": 30,
+        "stopLines": [
+          {
+            "x": 0.0,
+            "z": 20.0,
+            "headingDeg": 0
+          }
+        ]
+      },
+      "playerKeyframes": [
+        {
+          "t": 0.0,
+          "x": -1.75,
+          "z": 0.0,
+          "headingDeg": 0,
+          "speedMps": 7.0,
+          "indicator": "off"
+        },
+        {
+          "t": 5.43,
+          "x": -1.75,
+          "z": 19.0,
+          "headingDeg": 0,
+          "speedMps": 0.0,
+          "indicator": "off"
+        },
+        {
+          "t": 6.0,
+          "x": -1.75,
+          "z": 19.0,
+          "headingDeg": 0,
+          "speedMps": 0.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.TL.FILTER_ARROW",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 6.0
+        }
+      ]
+    },
+    {
+      "id": "minor_creep_over_line_wrong_filter",
+      "kind": "minor",
+      "description": "Roll 0.8 m past stop line when wrong-direction filter arrow lights up, then stop.",
+      "environment": {
+        "pack": "wolverhampton",
+        "junctionKind": "signalised_crossroads",
+        "speedLimitMph": 30,
+        "stopLines": [
+          {
+            "x": 0.0,
+            "z": 20.0,
+            "headingDeg": 0
+          }
+        ]
+      },
+      "playerKeyframes": [
+        {
+          "t": 0.0,
+          "x": -1.75,
+          "z": 10.0,
+          "headingDeg": 0,
+          "speedMps": 4.0,
+          "indicator": "off"
+        },
+        {
+          "t": 5.4,
+          "x": -1.75,
+          "z": 20.8,
+          "headingDeg": 0,
+          "speedMps": 0.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.TL.FILTER_ARROW",
+          "outcome": "fault",
+          "severity": "Driving",
+          "timeS": 2.6
+        }
+      ]
+    },
+    {
+      "id": "serious_drive_straight_on_left_filter",
+      "kind": "serious",
+      "description": "Drive straight ahead through red main light when only left-filter arrow is lit.",
+      "environment": {
+        "pack": "wolverhampton",
+        "junctionKind": "signalised_crossroads",
+        "speedLimitMph": 30,
+        "stopLines": [
+          {
+            "x": 0.0,
+            "z": 20.0,
+            "headingDeg": 0
+          }
+        ]
+      },
+      "playerKeyframes": [
+        {
+          "t": 0.0,
+          "x": -1.75,
+          "z": 0.0,
+          "headingDeg": 0,
+          "speedMps": 10.0,
+          "indicator": "off"
+        },
+        {
+          "t": 4.0,
+          "x": -1.75,
+          "z": 40.0,
+          "headingDeg": 0,
+          "speedMps": 10.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.TL.FILTER_ARROW",
+          "outcome": "fault",
+          "severity": "Serious",
+          "timeS": 2.2
+        }
+      ]
+    }
+  ]
+}

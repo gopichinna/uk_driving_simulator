@@ -1,0 +1,234 @@
+{
+  "fixtureFormatVersion": "0.1",
+  "ruleId": "GB.JCT.TURN_FAR_POSITION",
+  "hcRule": "Rules 179, 180",
+  "drives": [
+    {
+      "id": "pass_position_near_centre",
+      "kind": "pass",
+      "description": "Position just left of centre line (x=-1.1 m) 20 m before right turn, wheels straight.",
+      "environment": {
+        "pack": "wolverhampton",
+        "junctionKind": "t_junction",
+        "speedLimitMph": 30,
+        "junctionCentres": [
+          {
+            "x": 0.0,
+            "z": 40.0
+          }
+        ]
+      },
+      "playerKeyframes": [
+        {
+          "t": 0.0,
+          "x": -1.8,
+          "z": 0.0,
+          "headingDeg": 0,
+          "speedMps": 8.0,
+          "indicator": "right"
+        },
+        {
+          "t": 2.86,
+          "x": -1.1,
+          "z": 20.0,
+          "headingDeg": 0,
+          "speedMps": 6.0,
+          "indicator": "right"
+        },
+        {
+          "t": 8.86,
+          "x": -1.1,
+          "z": 38.0,
+          "headingDeg": 0,
+          "speedMps": 0.0,
+          "indicator": "right"
+        },
+        {
+          "t": 12.17,
+          "x": 8.0,
+          "z": 42.0,
+          "headingDeg": 90,
+          "speedMps": 6.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.JCT.TURN_FAR_POSITION",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 12.17
+        }
+      ]
+    },
+    {
+      "id": "pass_right_turn_pocket",
+      "kind": "pass",
+      "description": "Use marked right-turn pocket without crossing into oncoming lane.",
+      "environment": {
+        "pack": "wolverhampton",
+        "junctionKind": "staggered_junction",
+        "speedLimitMph": 30,
+        "junctionCentres": [
+          {
+            "x": 0.0,
+            "z": 45.0
+          }
+        ]
+      },
+      "playerKeyframes": [
+        {
+          "t": 0.0,
+          "x": -2.0,
+          "z": 0.0,
+          "headingDeg": 0,
+          "speedMps": 9.0,
+          "indicator": "right"
+        },
+        {
+          "t": 6.46,
+          "x": -1.0,
+          "z": 42.0,
+          "headingDeg": 0,
+          "speedMps": 4.0,
+          "indicator": "right"
+        },
+        {
+          "t": 8.8,
+          "x": 10.0,
+          "z": 46.0,
+          "headingDeg": 90,
+          "speedMps": 6.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.JCT.TURN_FAR_POSITION",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 8.8
+        }
+      ]
+    },
+    {
+      "id": "minor_hug_left_kerb_turning_right",
+      "kind": "minor",
+      "description": "Wait tight against the left kerb (x=-3.4 m) when turning right, blocking following traffic.",
+      "environment": {
+        "pack": "wolverhampton",
+        "junctionKind": "t_junction",
+        "speedLimitMph": 30,
+        "junctionCentres": [
+          {
+            "x": 0.0,
+            "z": 40.0
+          }
+        ]
+      },
+      "playerKeyframes": [
+        {
+          "t": 0.0,
+          "x": -3.4,
+          "z": 0.0,
+          "headingDeg": 0,
+          "speedMps": 8.0,
+          "indicator": "right"
+        },
+        {
+          "t": 9.5,
+          "x": -3.4,
+          "z": 38.0,
+          "headingDeg": 0,
+          "speedMps": 0.0,
+          "indicator": "right"
+        },
+        {
+          "t": 13.53,
+          "x": 8.0,
+          "z": 42.0,
+          "headingDeg": 90,
+          "speedMps": 6.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.JCT.TURN_FAR_POSITION",
+          "outcome": "fault",
+          "severity": "Driving",
+          "timeS": 4.5
+        }
+      ]
+    },
+    {
+      "id": "serious_nose_over_centre_line",
+      "kind": "serious",
+      "description": "Angle over centre line (x=+0.8 m) into oncoming car's path while waiting to turn right.",
+      "environment": {
+        "pack": "wolverhampton",
+        "junctionKind": "t_junction",
+        "speedLimitMph": 30,
+        "junctionCentres": [
+          {
+            "x": 0.0,
+            "z": 40.0
+          }
+        ]
+      },
+      "playerKeyframes": [
+        {
+          "t": 0.0,
+          "x": -1.2,
+          "z": 0.0,
+          "headingDeg": 0,
+          "speedMps": 8.0,
+          "indicator": "right"
+        },
+        {
+          "t": 9.51,
+          "x": 0.8,
+          "z": 38.0,
+          "headingDeg": 35,
+          "speedMps": 0.0,
+          "indicator": "right"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "oncoming",
+          "kind": "car",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": 1.75,
+              "z": 90.0,
+              "headingDeg": 180,
+              "speedMps": 12.0,
+              "indicator": "off"
+            },
+            {
+              "t": 4.5,
+              "x": 1.75,
+              "z": 44.0,
+              "headingDeg": 180,
+              "speedMps": 4.0,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.JCT.TURN_FAR_POSITION",
+          "outcome": "fault",
+          "severity": "Serious",
+          "timeS": 4.5
+        }
+      ]
+    }
+  ]
+}

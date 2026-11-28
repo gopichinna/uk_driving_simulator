@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ltolocal.app/schemas/slipjoins.v0.schema.json",
+  "title": "L to Local Slip Joins v0",
+  "description": "Detailed geometry and priority metadata for taper-worthy slip-road merges and diverges.",
+  "type": "object",
+  "required": ["slipJoinsFormatVersion", "packId", "joins"],
+  "additionalProperties": false,
+  "properties": {
+    "slipJoinsFormatVersion": { "const": "0.1" },
+    "packId": { "type": "string", "minLength": 1 },
+    "joins": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "laneChangeId",
+          "kind",
+          "mainLinkId",
+          "slipLinkId",
+          "mainSideAtJoin",
+          "parallelLengthM",
+          "joinS",
+          "slipLanes",
+          "priority"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "laneChangeId": { "type": "string", "minLength": 1 },
+          "kind": { "enum": ["merge", "diverge"] },
+          "mainLinkId": { "type": "string", "minLength": 1 },
+          "slipLinkId": { "type": "string", "minLength": 1 },
+          "mainSideAtJoin": { "enum": ["nearside", "offside"] },
+          "parallelLengthM": { "type": "number", "minimum": 40 },
+          "joinS": { "type": "number", "minimum": 0 },
+          "slipLanes": { "type": "integer", "minimum": 1 },
+          "priority": { "enum": ["slip_gives_way", "main_gives_way", "merge_in_turn"] },
+          "priorityNote": { "type": "string" }
+        }
+      }
+    }
+  }
+}

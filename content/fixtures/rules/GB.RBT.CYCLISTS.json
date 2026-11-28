@@ -1,0 +1,311 @@
+{
+  "fixtureFormatVersion": "0.1",
+  "ruleId": "GB.RBT.CYCLISTS",
+  "hcRule": "Rules 186, 187",
+  "drives": [
+    {
+      "id": "pass_hold_behind_roundabout_cyclist",
+      "kind": "pass",
+      "description": "Hold back behind cyclist riding in left lane of roundabout past an exit.",
+      "environment": {
+        "pack": "wolverhampton",
+        "junctionKind": "roundabout",
+        "speedLimitMph": 30,
+        "junctionCentres": [
+          {
+            "x": 0.0,
+            "z": 35.0
+          }
+        ]
+      },
+      "playerKeyframes": [
+        {
+          "t": 0.0,
+          "x": -10.0,
+          "z": 20.0,
+          "headingDeg": 45,
+          "speedMps": 5.0,
+          "indicator": "off"
+        },
+        {
+          "t": 3.03,
+          "x": -12.0,
+          "z": 35.0,
+          "headingDeg": 0,
+          "speedMps": 5.0,
+          "indicator": "off"
+        },
+        {
+          "t": 6.57,
+          "x": 0.0,
+          "z": 48.0,
+          "headingDeg": 90,
+          "speedMps": 5.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "cyc",
+          "kind": "cyclist",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": -11.0,
+              "z": 28.0,
+              "headingDeg": 20,
+              "speedMps": 5.0,
+              "indicator": "right"
+            },
+            {
+              "t": 4.0,
+              "x": -8.0,
+              "z": 43.0,
+              "headingDeg": 60,
+              "speedMps": 5.0,
+              "indicator": "right"
+            },
+            {
+              "t": 8.0,
+              "x": 8.0,
+              "z": 46.0,
+              "headingDeg": 110,
+              "speedMps": 5.0,
+              "indicator": "right"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.RBT.CYCLISTS",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 6.57
+        }
+      ]
+    },
+    {
+      "id": "pass_yield_at_entry_to_cyclist",
+      "kind": "pass",
+      "description": "Give way at roundabout entry line to cyclist circulating from the right.",
+      "environment": {
+        "pack": "wolverhampton",
+        "junctionKind": "roundabout",
+        "speedLimitMph": 30,
+        "junctionCentres": [
+          {
+            "x": 0.0,
+            "z": 35.0
+          }
+        ]
+      },
+      "playerKeyframes": [
+        {
+          "t": 0.0,
+          "x": -1.75,
+          "z": 0.0,
+          "headingDeg": 0,
+          "speedMps": 6.0,
+          "indicator": "off"
+        },
+        {
+          "t": 5.67,
+          "x": -1.75,
+          "z": 17.0,
+          "headingDeg": 0,
+          "speedMps": 0.0,
+          "indicator": "off"
+        },
+        {
+          "t": 6.17,
+          "x": -1.75,
+          "z": 17.0,
+          "headingDeg": 0,
+          "speedMps": 0.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "cyc",
+          "kind": "cyclist",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": -12.0,
+              "z": 24.0,
+              "headingDeg": 120,
+              "speedMps": 5.0,
+              "indicator": "off"
+            },
+            {
+              "t": 5.0,
+              "x": 10.0,
+              "z": 22.0,
+              "headingDeg": 70,
+              "speedMps": 5.0,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.RBT.CYCLISTS",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 6.17
+        }
+      ]
+    },
+    {
+      "id": "minor_close_follow_roundabout_cyclist",
+      "kind": "minor",
+      "description": "Follow circulating cyclist too closely (1.3 m clearance) on roundabout.",
+      "environment": {
+        "pack": "wolverhampton",
+        "junctionKind": "roundabout",
+        "speedLimitMph": 30,
+        "junctionCentres": [
+          {
+            "x": 0.0,
+            "z": 35.0
+          }
+        ]
+      },
+      "playerKeyframes": [
+        {
+          "t": 0.0,
+          "x": -10.0,
+          "z": 25.0,
+          "headingDeg": 0,
+          "speedMps": 6.0,
+          "indicator": "off"
+        },
+        {
+          "t": 4.0,
+          "x": -10.0,
+          "z": 49.0,
+          "headingDeg": 45,
+          "speedMps": 6.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "cyc",
+          "kind": "cyclist",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": -12.2,
+              "z": 26.0,
+              "headingDeg": 0,
+              "speedMps": 6.0,
+              "indicator": "off"
+            },
+            {
+              "t": 4.0,
+              "x": -12.2,
+              "z": 50.0,
+              "headingDeg": 45,
+              "speedMps": 6.0,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.RBT.CYCLISTS",
+          "outcome": "fault",
+          "severity": "Driving",
+          "timeS": 2.0
+        }
+      ]
+    },
+    {
+      "id": "serious_cut_across_cyclist_to_exit",
+      "kind": "serious",
+      "description": "Overtake cyclist on roundabout and cut across them to take the next exit.",
+      "environment": {
+        "pack": "wolverhampton",
+        "junctionKind": "roundabout",
+        "speedLimitMph": 30,
+        "junctionCentres": [
+          {
+            "x": 0.0,
+            "z": 35.0
+          }
+        ]
+      },
+      "playerKeyframes": [
+        {
+          "t": 0.0,
+          "x": -10.0,
+          "z": 25.0,
+          "headingDeg": 0,
+          "speedMps": 8.0,
+          "indicator": "left"
+        },
+        {
+          "t": 2.0,
+          "x": -10.0,
+          "z": 41.0,
+          "headingDeg": 0,
+          "speedMps": 8.0,
+          "indicator": "left"
+        },
+        {
+          "t": 3.18,
+          "x": -18.0,
+          "z": 46.0,
+          "headingDeg": 270,
+          "speedMps": 8.0,
+          "indicator": "left"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "cyc",
+          "kind": "cyclist",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": -12.0,
+              "z": 28.0,
+              "headingDeg": 0,
+              "speedMps": 5.5,
+              "indicator": "right"
+            },
+            {
+              "t": 2.2,
+              "x": -12.0,
+              "z": 40.1,
+              "headingDeg": 0,
+              "speedMps": 5.5,
+              "indicator": "right"
+            },
+            {
+              "t": 3.2,
+              "x": -12.0,
+              "z": 41.0,
+              "headingDeg": 0,
+              "speedMps": 0.5,
+              "indicator": "right"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.RBT.CYCLISTS",
+          "outcome": "fault",
+          "severity": "Serious",
+          "timeS": 2.5
+        }
+      ]
+    }
+  ]
+}

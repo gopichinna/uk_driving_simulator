@@ -13,3 +13,4 @@
 ## Attribution
 © OpenStreetMap contributors (ODbL-1.0).
 - Lane-change tapers: 25 of 137 entries (lane_drop=2, lane_gain=10, slip_merge=4, slip_diverge=9)
+- Slip-road joins: 13 (merge=4, diverge=9)

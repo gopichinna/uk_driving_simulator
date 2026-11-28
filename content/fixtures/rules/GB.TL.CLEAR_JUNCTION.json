@@ -1,0 +1,299 @@
+{
+  "fixtureFormatVersion": "0.1",
+  "ruleId": "GB.TL.CLEAR_JUNCTION",
+  "hcRule": "Rule 176",
+  "drives": [
+    {
+      "id": "pass_wait_when_exit_blocked",
+      "kind": "pass",
+      "description": "Wait behind stop line on green because exit queue blocks far side.",
+      "environment": {
+        "pack": "wolverhampton",
+        "junctionKind": "signalised_crossroads",
+        "speedLimitMph": 30,
+        "stopLines": [
+          {
+            "x": 0.0,
+            "z": 20.0,
+            "headingDeg": 0
+          }
+        ]
+      },
+      "playerKeyframes": [
+        {
+          "t": 0.0,
+          "x": -1.75,
+          "z": 0.0,
+          "headingDeg": 0,
+          "speedMps": 7.0,
+          "indicator": "off"
+        },
+        {
+          "t": 5.43,
+          "x": -1.75,
+          "z": 19.0,
+          "headingDeg": 0,
+          "speedMps": 0.0,
+          "indicator": "off"
+        },
+        {
+          "t": 6.0,
+          "x": -1.75,
+          "z": 19.0,
+          "headingDeg": 0,
+          "speedMps": 0.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "queue_car",
+          "kind": "car",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": -1.75,
+              "z": 36.0,
+              "headingDeg": 0,
+              "speedMps": 0.0,
+              "indicator": "off"
+            },
+            {
+              "t": 6.0,
+              "x": -1.75,
+              "z": 36.0,
+              "headingDeg": 0,
+              "speedMps": 0.0,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.TL.CLEAR_JUNCTION",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 6.0
+        }
+      ]
+    },
+    {
+      "id": "pass_cross_when_exit_clears",
+      "kind": "pass",
+      "description": "Proceed across green junction once 6 m space opens beyond far line.",
+      "environment": {
+        "pack": "wolverhampton",
+        "junctionKind": "signalised_crossroads",
+        "speedLimitMph": 30,
+        "stopLines": [
+          {
+            "x": 0.0,
+            "z": 20.0,
+            "headingDeg": 0
+          }
+        ]
+      },
+      "playerKeyframes": [
+        {
+          "t": 0.0,
+          "x": -1.75,
+          "z": 10.0,
+          "headingDeg": 0,
+          "speedMps": 8.0,
+          "indicator": "off"
+        },
+        {
+          "t": 5.0,
+          "x": -1.75,
+          "z": 50.0,
+          "headingDeg": 0,
+          "speedMps": 8.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "ahead_car",
+          "kind": "car",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": -1.75,
+              "z": 45.0,
+              "headingDeg": 0,
+              "speedMps": 8.0,
+              "indicator": "off"
+            },
+            {
+              "t": 5.0,
+              "x": -1.75,
+              "z": 85.0,
+              "headingDeg": 0,
+              "speedMps": 8.0,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.TL.CLEAR_JUNCTION",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 5.0
+        }
+      ]
+    },
+    {
+      "id": "minor_pause_inside_junction_4s",
+      "kind": "minor",
+      "description": "Enter green junction and stop inside for 4 s before exit clears.",
+      "environment": {
+        "pack": "wolverhampton",
+        "junctionKind": "signalised_crossroads",
+        "speedLimitMph": 30,
+        "stopLines": [
+          {
+            "x": 0.0,
+            "z": 20.0,
+            "headingDeg": 0
+          }
+        ]
+      },
+      "playerKeyframes": [
+        {
+          "t": 0.0,
+          "x": -1.75,
+          "z": 10.0,
+          "headingDeg": 0,
+          "speedMps": 7.0,
+          "indicator": "off"
+        },
+        {
+          "t": 4.86,
+          "x": -1.75,
+          "z": 27.0,
+          "headingDeg": 0,
+          "speedMps": 0.0,
+          "indicator": "off"
+        },
+        {
+          "t": 6.5,
+          "x": -1.75,
+          "z": 27.0,
+          "headingDeg": 0,
+          "speedMps": 0.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "queue_car",
+          "kind": "car",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": -1.75,
+              "z": 35.0,
+              "headingDeg": 0,
+              "speedMps": 0.0,
+              "indicator": "off"
+            },
+            {
+              "t": 6.5,
+              "x": -1.75,
+              "z": 35.0,
+              "headingDeg": 0,
+              "speedMps": 0.0,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.TL.CLEAR_JUNCTION",
+          "outcome": "fault",
+          "severity": "Driving",
+          "timeS": 5.8
+        }
+      ]
+    },
+    {
+      "id": "serious_block_cross_traffic_on_red",
+      "kind": "serious",
+      "description": "Stranded in junction when lights change, blocking cross-street traffic.",
+      "environment": {
+        "pack": "wolverhampton",
+        "junctionKind": "signalised_crossroads",
+        "speedLimitMph": 30,
+        "stopLines": [
+          {
+            "x": 0.0,
+            "z": 20.0,
+            "headingDeg": 0
+          }
+        ]
+      },
+      "playerKeyframes": [
+        {
+          "t": 0.0,
+          "x": -1.75,
+          "z": 10.0,
+          "headingDeg": 0,
+          "speedMps": 7.0,
+          "indicator": "off"
+        },
+        {
+          "t": 4.86,
+          "x": -1.75,
+          "z": 27.0,
+          "headingDeg": 0,
+          "speedMps": 0.0,
+          "indicator": "off"
+        },
+        {
+          "t": 8.0,
+          "x": -1.75,
+          "z": 27.0,
+          "headingDeg": 0,
+          "speedMps": 0.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "cross_bus",
+          "kind": "car",
+          "keyframes": [
+            {
+              "t": 4.0,
+              "x": -20.0,
+              "z": 27.0,
+              "headingDeg": 90,
+              "speedMps": 8.0,
+              "indicator": "off"
+            },
+            {
+              "t": 7.0,
+              "x": -5.0,
+              "z": 27.0,
+              "headingDeg": 90,
+              "speedMps": 0.5,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.TL.CLEAR_JUNCTION",
+          "outcome": "fault",
+          "severity": "Serious",
+          "timeS": 7.0
+        }
+      ]
+    }
+  ]
+}

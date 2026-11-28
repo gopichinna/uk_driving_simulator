@@ -35,13 +35,28 @@ BATCH_4_RULES = {
     "GB.OVT.UNSAFE_PLACE",
 }
 
+BATCH_5_RULES = {
+    "GB.POS.DUAL_KEEP_LEFT",
+    "GB.POS.LANE_FOR_ROUTE",
+    "GB.SPD.APPROPRIATE",
+    "GB.SPD.PROGRESS",
+    "GB.GAP.CUT_IN",
+    "GB.JCT.TURN_FAR_POSITION",
+    "GB.JCT.H3_CYCLISTS",
+    "GB.TL.CLEAR_JUNCTION",
+    "GB.TL.FILTER_ARROW",
+    "GB.RBT.CYCLISTS",
+}
+
 
 def test_batch3_rule_fixtures_validate_and_cover_pass_minor_serious() -> None:
     rules_data = yaml.safe_load(RULES_YAML.read_text(encoding="utf-8"))
     valid_rule_ids = {r["id"] for r in rules_data["rules"]}
 
     fixture_files = sorted(FIXTURES_DIR.glob("GB.*.json"))
-    assert {p.stem for p in fixture_files} >= (BATCH_3_RULES | BATCH_4_RULES)
+    assert {p.stem for p in fixture_files} >= (
+        BATCH_3_RULES | BATCH_4_RULES | BATCH_5_RULES | {"GB.RBT.MINI"}
+    )
 
     for path in fixture_files:
         doc = validate_rulefixture_file(path)
