@@ -21,7 +21,10 @@
         "gb-s1-06-position-after-turning",
         "gb-s1-29-turning-left-right"
       ],
-      "unlockAfter": { "stage": 0, "minStars": 3 }
+      "unlockAfter": {
+        "stage": 0,
+        "minStars": 3
+      }
     },
     {
       "stage": 2,
@@ -32,7 +35,10 @@
         "gb-s2-09-zebra-zigzags",
         "gb-s2-10-box-junctions"
       ],
-      "unlockAfter": { "stage": 1, "minStars": 4 }
+      "unlockAfter": {
+        "stage": 1,
+        "minStars": 4
+      }
     },
     {
       "stage": 3,
@@ -43,7 +49,10 @@
         "gb-s3-13-roundabout-stay-in-lane",
         "gb-s3-14-roundabout-cyclists"
       ],
-      "unlockAfter": { "stage": 2, "minStars": 5 }
+      "unlockAfter": {
+        "stage": 2,
+        "minStars": 5
+      }
     },
     {
       "stage": 4,
@@ -55,16 +64,25 @@
         "gb-s4-32-coventry-ring-road",
         "gb-s4-33-queslett-roundabout"
       ],
-      "unlockAfter": { "stage": 3, "minStars": 5 }
+      "unlockAfter": {
+        "stage": 3,
+        "minStars": 5
+      }
     },
     {
       "stage": 5,
       "title": "Faster roads",
       "lessonIds": [
         "gb-s5-17-dual-carriageway-lanes",
-        "gb-s5-18-two-second-rule-speed"
+        "gb-s5-18-two-second-rule-speed",
+        "gb-s5-34-single-carriageway-overtaking",
+        "gb-s5-35-national-speed-limit",
+        "gb-s5-36-rural-roads-conditions"
       ],
-      "unlockAfter": { "stage": 4, "minStars": 3 }
+      "unlockAfter": {
+        "stage": 4,
+        "minStars": 3
+      }
     },
     {
       "stage": 6,
@@ -73,9 +91,14 @@
         "gb-s6-24-motorway-joining-leaving",
         "gb-s6-25-motorway-lane-discipline",
         "gb-s6-26-motorway-red-x-limits",
-        "gb-s6-27-motorway-breakdowns"
+        "gb-s6-27-motorway-breakdowns",
+        "gb-s6-37-motorway-leaving-slip-roads",
+        "gb-s6-38-motorway-safe-distance"
       ],
-      "unlockAfter": { "stage": 5, "minStars": 3 }
+      "unlockAfter": {
+        "stage": 5,
+        "minStars": 3
+      }
     },
     {
       "stage": 7,
@@ -85,7 +108,10 @@
         "gb-s7-22-rain-stopping-distances",
         "gb-s7-23-fog-low-visibility"
       ],
-      "unlockAfter": { "stage": 6, "minStars": 5 }
+      "unlockAfter": {
+        "stage": 6,
+        "minStars": 5
+      }
     },
     {
       "stage": 8,
@@ -96,7 +122,10 @@
         "gb-s8-30-mock-test-suburb-rural",
         "gb-s8-31-mock-test-coventry"
       ],
-      "unlockAfter": { "stage": 7, "minStars": 4 }
+      "unlockAfter": {
+        "stage": 7,
+        "minStars": 4
+      }
     }
   ],
   "stars": {
@@ -106,7 +135,11 @@
     },
     "two": {
       "requirement": "test_marking_pass",
-      "testMarkingRefs": ["maxDrivingFaults", "failOnSerious", "failOnDangerous"],
+      "testMarkingRefs": [
+        "maxDrivingFaults",
+        "failOnSerious",
+        "failOnDangerous"
+      ],
       "label": "Passed within test-marking limits"
     },
     "three": {
@@ -115,7 +148,12 @@
     }
   },
   "review": {
-    "intervalsDays": [1, 3, 7, 14],
+    "intervalsDays": [
+      1,
+      3,
+      7,
+      14
+    ],
     "maxPerDay": 3
   },
   "freeTier": [
@@ -128,15 +166,29 @@
       "id": "rural_practice",
       "title": "Rural lanes (Meriden & Berkswell)",
       "course": "rural_practice",
-      "scenarioIds": ["s5_rural_bends", "s5_rural_narrow", "s5_rural_village"],
-      "unlockAfter": { "stage": 3, "minStars": 5 }
+      "scenarioIds": [
+        "s5_rural_bends",
+        "s5_rural_narrow",
+        "s5_rural_village"
+      ],
+      "unlockAfter": {
+        "stage": 3,
+        "minStars": 5
+      }
     },
     {
       "id": "ring_road_practice",
       "title": "Ring road (Wolverhampton A4150)",
       "course": "ring_road_practice",
-      "scenarioIds": ["s4_ring_lanes", "s4_ring_rbt_multilane", "s4_ring_lights"],
-      "unlockAfter": { "stage": 3, "minStars": 5 }
+      "scenarioIds": [
+        "s4_ring_lanes",
+        "s4_ring_rbt_multilane",
+        "s4_ring_lights"
+      ],
+      "unlockAfter": {
+        "stage": 3,
+        "minStars": 5
+      }
     }
   ]
 }

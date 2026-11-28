@@ -1,0 +1,24 @@
+{
+  "scenarioFormatVersion": "0.1",
+  "scenarioId": "s5_34_overtake_cyclist",
+  "course": "rural_practice",
+  "anchor": "start",
+  "durationS": 90,
+  "events": [
+    {
+      "type": "traffic_density",
+      "value": 0.35
+    },
+    {
+      "type": "cyclist_ahead",
+      "anchor": "start",
+      "offsetM": 85,
+      "speedMph": 14
+    },
+    {
+      "type": "finish_after_s",
+      "seconds": 85
+    }
+  ],
+  "difficulty": 2
+}

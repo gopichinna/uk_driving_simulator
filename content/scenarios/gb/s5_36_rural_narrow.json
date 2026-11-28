@@ -1,0 +1,24 @@
+{
+  "scenarioFormatVersion": "0.1",
+  "scenarioId": "s5_36_rural_narrow",
+  "course": "rural_practice",
+  "anchor": "join",
+  "durationS": 95,
+  "events": [
+    {
+      "type": "traffic_density",
+      "value": 0.4
+    },
+    {
+      "type": "slow_vehicle_ahead",
+      "lane": 0,
+      "speedMph": 30,
+      "offsetM": 90
+    },
+    {
+      "type": "finish_after_s",
+      "seconds": 90
+    }
+  ],
+  "difficulty": 2
+}

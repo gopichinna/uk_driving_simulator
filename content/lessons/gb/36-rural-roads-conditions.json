@@ -1,0 +1,149 @@
+{
+  "lessonFormatVersion": "0.1",
+  "id": "gb-s5-36-rural-roads-conditions",
+  "stage": 5,
+  "order": 36,
+  "title": "Rural roads at 50 to 60 mph",
+  "freeTier": false,
+  "learnCard": {
+    "blocks": [
+      "The speed limit is a maximum, not a target on narrow rural roads.",
+      "Slow down before bends, blind crests, and narrow bridges.",
+      "Leave at least 1.5 metres when passing cyclists, and more at higher speeds."
+    ],
+    "ruleIds": [
+      "GB.SPD.OVER_LIMIT",
+      "GB.POS.KEEP_LEFT",
+      "GB.VRU.PASS_CYCLIST",
+      "GB.GAP.TWO_SECOND"
+    ],
+    "govUkUrl": "https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158",
+    "diagram": "content/lessons/gb/diagrams/gb-s5-36-rural-roads-conditions.png"
+  },
+  "scenarios": [
+    {
+      "id": "s5_36_rural_bends",
+      "course": "rural_practice",
+      "anchor": "start",
+      "goal": "Keep left through rural bends and stay safely within the limit.",
+      "rulesJudged": [
+        "GB.SPD.OVER_LIMIT",
+        "GB.POS.KEEP_LEFT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.3,
+          0.6
+        ],
+        "cyclistShare": 0.05,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s5_36_rural_narrow",
+      "course": "rural_practice",
+      "anchor": "join",
+      "goal": "Hold a 2-second gap on narrow country lanes and keep left.",
+      "rulesJudged": [
+        "GB.POS.KEEP_LEFT",
+        "GB.GAP.TWO_SECOND",
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.3,
+          0.6
+        ],
+        "cyclistShare": 0.05,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s5_36_rural_cyclist",
+      "course": "rural_practice",
+      "anchor": "start",
+      "goal": "Wait for a clear view past the bend, then give the cyclist plenty of space.",
+      "rulesJudged": [
+        "GB.VRU.PASS_CYCLIST",
+        "GB.POS.KEEP_LEFT",
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.3,
+          0.6
+        ],
+        "cyclistShare": 0.05,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 1,
+        "maxSerious": 0
+      }
+    }
+  ],
+  "variants": [
+    {
+      "id": "s5_36_rural_bends_b",
+      "course": "rural_practice",
+      "anchor": "join",
+      "goal": "Replay variant: Drive the rural bends smoothly from the join anchor.",
+      "rulesJudged": [
+        "GB.SPD.OVER_LIMIT",
+        "GB.POS.KEEP_LEFT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.3,
+          0.6
+        ],
+        "cyclistShare": 0.05,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s5_36_rural_bends_c",
+      "course": "rural_practice",
+      "anchor": "start",
+      "goal": "Replay variant: Pass a rural cyclist safely in heavier traffic.",
+      "rulesJudged": [
+        "GB.VRU.PASS_CYCLIST",
+        "GB.POS.KEEP_LEFT",
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.3,
+          0.6
+        ],
+        "cyclistShare": 0.05,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 1,
+        "maxSerious": 0
+      }
+    }
+  ],
+  "recap": [
+    "Slow down before bends, narrow lanes, and blind crests.",
+    "Keep left and give cyclists at least 1.5 metres."
+  ]
+}

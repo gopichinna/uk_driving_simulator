@@ -1,0 +1,24 @@
+{
+  "scenarioFormatVersion": "0.1",
+  "scenarioId": "s6_38_mwy_fast_lane",
+  "course": "motorway",
+  "anchor": "start",
+  "durationS": 95,
+  "events": [
+    {
+      "type": "traffic_density",
+      "value": 0.55
+    },
+    {
+      "type": "slow_vehicle_ahead",
+      "lane": 0,
+      "speedMph": 54,
+      "offsetM": 140
+    },
+    {
+      "type": "finish_after_s",
+      "seconds": 90
+    }
+  ],
+  "difficulty": 2
+}

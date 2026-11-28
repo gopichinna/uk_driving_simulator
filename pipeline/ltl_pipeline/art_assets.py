@@ -63,6 +63,11 @@ LESSON_SIGN_MAP: dict[str, tuple[str, str]] = {
     "gb-s8-31-mock-test-coventry": ("roundabout_ahead", "roundabout"),
     "gb-s4-32-coventry-ring-road": ("roundabout_ahead", "roundabout"),
     "gb-s4-33-queslett-roundabout": ("roundabout_ahead", "roundabout"),
+    "gb-s5-34-single-carriageway-overtaking": ("ahead_only", "arrow_up"),
+    "gb-s5-35-national-speed-limit": ("national_speed_limit", "nsl"),
+    "gb-s5-36-rural-roads-conditions": ("national_speed_limit", "nsl"),
+    "gb-s6-37-motorway-leaving-slip-roads": ("ahead_only", "motorway"),
+    "gb-s6-38-motorway-safe-distance": ("national_speed_limit", "motorway"),
 }
 
 RULE_GROUP_SPECS: list[dict[str, str]] = [
