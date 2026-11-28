@@ -64,6 +64,16 @@ namespace LToLocal.Game
 
         public static LessonProgress Progress => s_progress ??= LessonProgress.Parse(PlayerPrefs.GetString(ProgressKey, ""));
 
+        /// <summary>
+        /// Testing switch: every lesson is open, whatever your stars. On by default while the game is in beta; switch it off in Settings
+        /// to try the real unlock rules (a stage opens when the one before has the stars it asks for).
+        /// </summary>
+        public static bool UnlockAll
+        {
+            get => PlayerPrefs.GetInt("setting_unlock_all", 1) == 1;
+            set { PlayerPrefs.SetInt("setting_unlock_all", value ? 1 : 0); PlayerPrefs.Save(); }
+        }
+
         public static bool HasLicence => PlayerPrefs.GetInt(LicenceKey, 0) == 1;
 
         public static ScenarioDef LoadScenario(string id)

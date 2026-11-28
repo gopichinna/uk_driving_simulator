@@ -262,13 +262,13 @@ namespace LToLocal.Game
                     var ps = LessonSession.Progression?.StageOf(l.Stage);
                     // Stages 6-7 (motorways, conditions) aren't built yet, so the mock test shows as the final stage.
                     string head = l.Stage == 8 ? $"Final test: {ps?.Title ?? "Mock driving test"}" : ps != null ? $"Stage {l.Stage}: {ps.Title}" : StageName(l.Stage);
-                    if (ps != null && ps.UnlockAfterStage >= 0 && !LessonSession.Progress.Unlocked(l, lessons, LessonSession.Progression, LessonSession.StagePlayable))
+                    if (!LessonSession.UnlockAll && ps != null && ps.UnlockAfterStage >= 0 && !LessonSession.Progress.Unlocked(l, lessons, LessonSession.Progression, LessonSession.StagePlayable))
                         head += $"   (unlocks with {ps.MinStars} stars in Stage {ps.UnlockAfterStage})";
                     GUI.Label(new Rect(0, cy, w - 30, headH), head, _textStyle);
                     cy += headH;
                 }
                 bool playable = LessonSession.Playable(l);
-                bool open = playable && LessonSession.Progress.Unlocked(l, lessons, LessonSession.Progression, LessonSession.StagePlayable);
+                bool open = playable && (LessonSession.UnlockAll || LessonSession.Progress.Unlocked(l, lessons, LessonSession.Progression, LessonSession.StagePlayable));
                 int stars = LessonSession.Progress.StarsFor(l.Id);
                 string label = $"{l.Order}. {l.Title}{(l.FreeTier ? "  (free)" : "")}   {new string('★', stars)}{new string('☆', 3 - stars)}{(!playable ? "   Coming soon" : open ? "" : "   Locked")}";
                 GUI.enabled = open;

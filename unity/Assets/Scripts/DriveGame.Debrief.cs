@@ -320,6 +320,9 @@ namespace LToLocal.Game
             y += th + H * 0.04f;
 
             float bw = W * 0.26f, bh = H * 0.09f;
+            // Testing switch for the lesson menu (on while the game is in beta).
+            if (GUI.Button(new Rect(x + bw * 2f + W * 0.04f, y, tw * 1.5f, bh), LessonSession.UnlockAll ? "Unlock all lessons: on" : "Unlock all lessons: off", _buttonStyle))
+                LessonSession.UnlockAll = !LessonSession.UnlockAll;
             string resetLabel = _confirmReset ? Ui.Get("settings.reset_progress.confirm", "Clear all saved progress?") : Ui.Get("settings.reset_progress.label", "Reset progress");
             if (GUI.Button(new Rect(x, y, bw * (_confirmReset ? 2f : 1f), bh), resetLabel, _buttonStyle))
             {
