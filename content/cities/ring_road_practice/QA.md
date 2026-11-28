@@ -6,3 +6,4 @@
 - **Attribution:** © OpenStreetMap contributors (ODbL 1.0).
 - Lane-change tapers: 32 of 846 entries (lane_drop=10, lane_gain=16, slip_merge=0, slip_diverge=6)
 - Slip-road joins: 6 (merge=0, diverge=6)
+- World props: street_lights=532, trees=387, crossing_furniture=221, small_furniture=153

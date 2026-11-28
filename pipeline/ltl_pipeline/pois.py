@@ -153,22 +153,25 @@ def build_pois(
             entry["outsideArea"] = True
         pois.append(entry)
 
-    # Add Queen Square as city_centre anchor
-    qs_lat, qs_lon = 52.5863, -2.1282
-    qs_x, qs_z = proj.to_local(qs_lat, qs_lon)
-    qs_nearest = link_tree.nearest(Point(qs_x, qs_z))
-    pois.append(
-        {
-            "id": "poi_city_centre_queen_square",
-            "name": "City Centre (Queen Square)",
-            "kind": "city_centre",
-            "x": qs_x,
-            "z": qs_z,
-            "accessLinkId": main_links[qs_nearest]["id"],
-            "osmId": 0,
-            "reason": "Queen Square is Wolverhampton's civic centre used on local direction signs",
-        }
-    )
+    # Add Queen Square as city_centre anchor for Wolverhampton
+    if pack["packId"] == "wolverhampton":
+        qs_lat, qs_lon = 52.5863, -2.1282
+        qs_x, qs_z = proj.to_local(qs_lat, qs_lon)
+        qs_nearest = link_tree.nearest(Point(qs_x, qs_z))
+        pois.append(
+            {
+                "id": "poi_city_centre_queen_square",
+                "name": "City Centre (Queen Square)",
+                "kind": "city_centre",
+                "x": qs_x,
+                "z": qs_z,
+                "accessLinkId": main_links[qs_nearest]["id"],
+                "osmId": 0,
+                "reason": (
+                    "Queen Square is Wolverhampton's civic centre used on local direction signs"
+                ),
+            }
+        )
 
     pois.sort(key=lambda p: (p["kind"], p["id"]))
     return {

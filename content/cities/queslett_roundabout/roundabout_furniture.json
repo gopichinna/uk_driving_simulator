@@ -14,10 +14,12 @@
       "https://www.gov.uk/guidance/the-highway-code/traffic-signs",
       "https://www.gov.uk/government/publications/know-your-traffic-signs"
     ],
+    "verifiedOn": "2026-11-28",
     "diagramRefs": {
-      "roundabout_warning": "Diagram 510 (Roundabout ahead warning)",
-      "roundabout_blue": "Diagram 610 / 611.1 (Keep left / Mini-roundabout)",
-      "chevron": "Diagram 515 (Sharp deviation of route chevron on central island)",
+      "roundabout_ahead": "Diagram 510 (Roundabout ahead warning \u2014 red triangle)",
+      "keep_left": "Diagram 610 (Keep left \u2014 blue circle with white arrow)",
+      "mini_roundabout": "Diagram 611.1 (Mini-roundabout \u2014 blue circle with three white arrows)",
+      "chevron": "Diagram 515 (Sharp deviation of route \u2014 black-and-white chevron board)",
       "give_way_line": "Diagram 1003.1 / 1003.3 (Give way line at roundabout entry)"
     }
   },
@@ -75,7 +77,8 @@
           "x": -39.589,
           "z": -27.489,
           "heading": 17.47,
-          "diagramRef": "Diagram 610 / 611.1 (Keep left / Mini-roundabout)"
+          "signKind": "keep_left",
+          "diagramRef": "Diagram 610 (Keep left \u2014 blue circle with white arrow)"
         },
         {
           "id": "rs_1_2",
@@ -83,7 +86,8 @@
           "x": -29.367,
           "z": 12.108,
           "heading": 109.48,
-          "diagramRef": "Diagram 610 / 611.1 (Keep left / Mini-roundabout)"
+          "signKind": "keep_left",
+          "diagramRef": "Diagram 610 (Keep left \u2014 blue circle with white arrow)"
         },
         {
           "id": "rs_1_3",
@@ -91,7 +95,8 @@
           "x": 22.541,
           "z": -5.848,
           "heading": 209.41,
-          "diagramRef": "Diagram 610 / 611.1 (Keep left / Mini-roundabout)"
+          "signKind": "keep_left",
+          "diagramRef": "Diagram 610 (Keep left \u2014 blue circle with white arrow)"
         },
         {
           "id": "rs_1_4",
@@ -99,7 +104,8 @@
           "x": 12.462,
           "z": -36.921,
           "heading": 279.15,
-          "diagramRef": "Diagram 610 / 611.1 (Keep left / Mini-roundabout)"
+          "signKind": "keep_left",
+          "diagramRef": "Diagram 610 (Keep left \u2014 blue circle with white arrow)"
         }
       ],
       "chevronBoards": [
@@ -109,15 +115,8 @@
           "x": -12.384,
           "z": -14.907,
           "heading": 17.47,
-          "diagramRef": "Diagram 515 (Sharp deviation of route chevron on central island)"
-        },
-        {
-          "id": "ch_1_2",
-          "approachLinkId": "l_71204701_0",
-          "x": -11.623,
-          "z": -12.256,
-          "heading": 109.48,
-          "diagramRef": "Diagram 515 (Sharp deviation of route chevron on central island)"
+          "signKind": "chevron",
+          "diagramRef": "Diagram 515 (Sharp deviation of route \u2014 black-and-white chevron board)"
         },
         {
           "id": "ch_1_3",
@@ -125,15 +124,8 @@
           "x": -8.184,
           "z": -13.704,
           "heading": 209.41,
-          "diagramRef": "Diagram 515 (Sharp deviation of route chevron on central island)"
-        },
-        {
-          "id": "ch_1_4",
-          "approachLinkId": "l_98900071_0",
-          "x": -8.852,
-          "z": -15.66,
-          "heading": 279.15,
-          "diagramRef": "Diagram 515 (Sharp deviation of route chevron on central island)"
+          "signKind": "chevron",
+          "diagramRef": "Diagram 515 (Sharp deviation of route \u2014 black-and-white chevron board)"
         }
       ],
       "giveWayLines": [
@@ -203,7 +195,8 @@
           "x": 103.642,
           "z": -185.273,
           "heading": 113.86,
-          "diagramRef": "Diagram 610 / 611.1 (Keep left / Mini-roundabout)"
+          "signKind": "keep_left",
+          "diagramRef": "Diagram 610 (Keep left \u2014 blue circle with white arrow)"
         }
       ],
       "chevronBoards": [
@@ -213,7 +206,8 @@
           "x": 139.546,
           "z": -211.964,
           "heading": 113.86,
-          "diagramRef": "Diagram 515 (Sharp deviation of route chevron on central island)"
+          "signKind": "chevron",
+          "diagramRef": "Diagram 515 (Sharp deviation of route \u2014 black-and-white chevron board)"
         }
       ],
       "giveWayLines": [
