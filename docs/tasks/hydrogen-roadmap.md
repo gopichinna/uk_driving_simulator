@@ -422,17 +422,10 @@ Goal: data for the next things Claude will draw and judge. Branch: `hydrogen/r48
 ## Round 49: refresh the instructor pack and finish the open fixtures (docs + data)
 Goal: the instructor pack must match the code Claude has shipped since R37. Branch: `hydrogen/r49-adi-refresh`. Start after R48.
 
-- [ ] R49.1 **ADI pack refresh.** Update `docs/adi-review/thresholds.md` for rules added or changed since R37, reading `core/Rules.Core/*.cs` for the current values (do not change them):
-  - `GB.SIG.MISLEADING` (5 s and 40 m after a turn, 9 s of straight driving with no turn, 3 m/s minimum moving speed);
-  - `GB.JCT.TURN_NEAR` (2 s lead, 0.7 rad turn, serious if a cyclist or other road user is within 25 m ahead and 4.5 m on the nearside);
-  - `GB.JCT.TURN_FAR_GAP` (gap judged once when the turn is committed, 3.5 s serious, 1.5 s dangerous, 2 and 4 m/s² braking);
-  - `GB.VRU.PASS_PEDESTRIAN` (2 m and 1 m body clearance, 20 and 30 mph, 10 m window, crossing people excluded);
-  - the pack-roundabout rule `GB.RBT.SIGNAL_APPROACH` / `SIGNAL_EXIT` / `WRONG_WAY` on road-pack maps (exit number = exits passed + 1, 6 s approach window, 1.0 s approach signal, 5 s and 0.8 s exit signal, 1 s wrong-way, 4 m lane distance);
-  - the free-drive start and taper drawing rules are not thresholds; skip them.
-  Add one question for the ADI per new row, and add the STOP-line roll question (0.4 m/s) if it is not there.
-- [ ] R49.2 **Open fixtures.** Any fixture still listed in `KnownMismatches` (`core/Rules.Core.Tests/RuleFixtureTests.cs`) that you can fix from the data side, fix (remove the entry in the same PR), and list the rest with the reason in `docs/specs/fixture-status.md` (rule, drive, status, who must act).
-- [ ] R49.3 **Rule status table.** Write `docs/specs/rule-status.md`: for every rule in `rules.yaml`: ID, plain-English title, implemented (scanner), has fixtures (how many pass, minor, serious), has voice lines, has an explainer card, has quiz questions (count in the bank), has a lesson scenario. Generate it with a script (`python -m ltl_pipeline.rule_status`) so it stays current, and add it to the health report as a link.
-- [ ] R49.4 **Wrap-up.** Add a dated note in `docs/08` §6, `ruff`, `pytest` and the readability linter green, one PR titled `Hydrogen R49:`.
+- [x] R49.1 **ADI pack refresh.** Updated `docs/adi-review/thresholds.md` with current `core/Rules.Core/*.cs` thresholds for `GB.SIG.MISLEADING`, `GB.JCT.TURN_NEAR`, `GB.JCT.TURN_FAR_GAP`, `GB.VRU.PASS_PEDESTRIAN`, `PackRoundaboutRule` (`GB.RBT.SIGNAL_APPROACH` / `SIGNAL_EXIT` / `WRONG_WAY`), and `GB.JCT.STOP_SIGN` (`0.4 m/s` roll question), with one ADI question per row.
+- [x] R49.2 **Open fixtures.** Audited all 5 `KnownMismatches` entries in `core/Rules.Core.Tests/RuleFixtureTests.cs` in `docs/specs/fixture-status.md` (noting the 2 `GB.VRU.PASS_PEDESTRIAN` fixtures fixed in PR #49 for Claude to remove, `GB.SIG.MISLEADING:serious_mislead_waiting_car` ready in data awaiting `SignalCancelRule.cs`, and the 2 open ADI/spec decisions).
+- [x] R49.3 **Rule status table.** Created `pipeline/ltl_pipeline/rule_status.py`, generated `docs/specs/rule-status.md` across all rules in `rules.yaml`, added `test_rule_status.py`, and linked it from `docs/CONTENT_HEALTH.md`.
+- [x] R49.4 **Wrap-up.** Added dated note in `docs/08-parallel-work-plan.md` §6 and verified `ruff`, `pytest`, schema validation, and readability.
 
 ---
 
