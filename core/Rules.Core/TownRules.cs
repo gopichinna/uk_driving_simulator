@@ -743,7 +743,7 @@ namespace LToLocal.Rules
     /// <summary>All town-junction rules, built from a lane graph.</summary>
     public sealed class TownRules
     {
-        public TownRules(LaneGraph g, DrivingSide side = DrivingSide.Left)
+        public TownRules(LaneGraph g, DrivingSide side = DrivingSide.Left, IEnumerable<string>? ringLinkIds = null)
         {
             var approaches = new List<TrafficLightRule.Approach>();
             var giveWays = new List<GiveWayRule.Line>();
@@ -776,6 +776,7 @@ namespace LToLocal.Rules
             StopSign = new StopSignRule(stops);
             LeftTurn = new LeftTurnSignalRule(junctions, side);
             RightTurnGap = new RightTurnGapRule(junctions, side);
+            Roundabout = new PackRoundaboutRule(g, ringLinkIds ?? Array.Empty<string>(), side);
             Crossings = new PedestrianCrossingRule(g.CrossingAreas);
             ZigZags = new ZigZagOvertakeRule(g.ZigZags);
             Box = new BoxJunctionRule(boxes, side);
@@ -786,6 +787,7 @@ namespace LToLocal.Rules
         public StopSignRule StopSign { get; }
         public LeftTurnSignalRule LeftTurn { get; }
         public RightTurnGapRule RightTurnGap { get; }
+        public PackRoundaboutRule Roundabout { get; }
         public PedestrianCrossingRule Crossings { get; }
         public ZigZagOvertakeRule ZigZags { get; }
         public BoxJunctionRule Box { get; }
@@ -797,6 +799,7 @@ namespace LToLocal.Rules
             StopSign.Reset();
             LeftTurn.Reset();
             RightTurnGap.Reset();
+            Roundabout.Reset();
             Crossings.Reset();
             ZigZags.Reset();
             Box.Reset();
@@ -810,6 +813,7 @@ namespace LToLocal.Rules
             StopSign.OnFrame(f, output);
             LeftTurn.OnFrame(f, users, output);
             RightTurnGap.OnFrame(f, users, output);
+            Roundabout.OnFrame(f, output);
             Crossings.OnFrame(f, people, output);
             ZigZags.OnFrame(f, users, output);
             Box.OnFrame(f, output);

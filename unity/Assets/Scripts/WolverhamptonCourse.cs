@@ -101,7 +101,9 @@ namespace LToLocal.Game
                 _traffic.Pedestrians = _peds;
             }
             if (pedestrianRoot != null) foreach (Transform p in pedestrianRoot) { p.gameObject.SetActive(false); _freePeds.Add(p); }
-            _rules = new TownRules(b.Graph, DrivingSide.Left);
+            var ringLinks = new List<string>();
+            foreach (var l in b.Pack.Links) if (l.Roundabout) ringLinks.Add(l.Id);
+            _rules = new TownRules(b.Graph, DrivingSide.Left, ringLinks); // roundabouts on a road pack are judged by PackRoundaboutRule
             _school = new SchoolSlowRule(LoadSchoolZones());
             _keepLeft = new KeepLeftRule(b.Graph, DrivingSide.Left);
             for (int i = 0; i < b.Signals.GroupCount; i++) _lights.Add(LightState.Red);
