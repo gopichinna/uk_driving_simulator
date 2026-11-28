@@ -75,3 +75,4 @@
   - `l_15534450_1` (6.03 m): between `crossing` and `crossing`
 - Lane-change tapers: 15 of 401 entries (lane_drop=5, lane_gain=6, slip_merge=0, slip_diverge=4)
 - Slip-road joins: 4 (merge=0, diverge=4)
+- World props: street_lights=355, trees=212, crossing_furniture=119, small_furniture=112
