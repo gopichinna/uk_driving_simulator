@@ -262,6 +262,11 @@ def generate_health_report(repo_root: Path = REPO_ROOT) -> str:
                 " pseudo-locale (`en-XA`) only."
             ),
             "",
+            (
+                "See also: [Rule status table](specs/rule-status.md)"
+                " (`python -m ltl_pipeline.rule_status`)."
+            ),
+            "",
         ]
     )
     return "\n".join(lines)
