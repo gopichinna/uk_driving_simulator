@@ -31,6 +31,7 @@ namespace LToLocal.EditorTools
         /// <summary>Each city's merged meshes get their own asset names, so building one city never overwrites another's.</summary>
         private static string MeshPrefix => s_city == "wolverhampton" ? "Wolv" : "City_" + s_city.Replace('-', '_');
         private static string BuildingsPath => CityFile("buildings.json");
+        private static readonly List<List<Vec2>> s_footprints = new List<List<Vec2>>();
 
         /// <summary>Collects quads and polygons into one mesh (32-bit indices).</summary>
         private sealed class MeshBuilder
@@ -97,6 +98,52 @@ namespace LToLocal.EditorTools
                 int roof = V.Count;
                 foreach (var p in poly) V.Add(P(p, height));
                 foreach (var tri in EarClip(poly)) T.AddRange(new[] { roof + tri.a, roof + tri.c, roof + tri.b });
+            }
+
+            /// <summary>A rectangular block (pole, arm, trunk) between two heights, turned to a heading.</summary>
+            public void Box(Vec2 centre, double heading, double halfWidth, double halfLength, float y0, float y1)
+            {
+                Vec2 f = Vec2.FromHeading(heading), l = f.LeftNormal;
+                var poly = new List<Vec2>
+                {
+                    centre + f * halfLength + l * halfWidth, centre - f * halfLength + l * halfWidth,
+                    centre - f * halfLength - l * halfWidth, centre + f * halfLength - l * halfWidth,
+                };
+                Column(poly, y0, y1, null);
+            }
+
+            /// <summary>A round column that narrows (a tree's canopy): radius r0 at y0 to r1 at y1, with a flat top.</summary>
+            public void Frustum(Vec2 centre, float r0, float r1, float y0, float y1, int sides = 7)
+            {
+                var low = new List<Vec2>();
+                var high = new List<Vec2>();
+                for (int i = 0; i < sides; i++)
+                {
+                    double a = 2 * System.Math.PI * i / sides;
+                    low.Add(centre + new Vec2(System.Math.Sin(a), System.Math.Cos(a)) * r0);
+                    high.Add(centre + new Vec2(System.Math.Sin(a), System.Math.Cos(a)) * r1);
+                }
+                Column(low, y0, y1, high);
+            }
+
+            private void Column(List<Vec2> bottom, float y0, float y1, List<Vec2>? top)
+            {
+                var b = new List<Vec2>(bottom);
+                var t = top != null ? new List<Vec2>(top) : new List<Vec2>(bottom);
+                if (SignedArea(b) < 0) { b.Reverse(); t.Reverse(); }
+                for (int i = 0; i < b.Count; i++)
+                {
+                    int j = (i + 1) % b.Count, s = V.Count;
+                    V.Add(P(b[i], y0)); V.Add(P(b[j], y0)); V.Add(P(t[j], y1)); V.Add(P(t[i], y1));
+                    T.AddRange(new[] { s, s + 2, s + 1, s, s + 3, s + 2 });
+                }
+                int c = V.Count;
+                Vec2 mid = new Vec2(0, 0);
+                foreach (var p in t) mid += p;
+                mid = mid * (1.0 / t.Count);
+                V.Add(P(mid, y1));
+                foreach (var p in t) V.Add(P(p, y1));
+                for (int i = 0; i < t.Count; i++) T.AddRange(new[] { c, c + 1 + (i + 1) % t.Count, c + 1 + i });
             }
 
             public void Save(string name, Transform parent, Material mat)
@@ -548,6 +595,7 @@ namespace LToLocal.EditorTools
         private static void BuildCityScene(string city, string scenePath)
         {
             s_city = city;
+            s_footprints.Clear();
             if (!File.Exists(PackPath)) { Debug.LogWarning("[LToLocal] Wolverhampton pack missing; scene skipped."); return; }
             var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
             var m = Palette.Create();
@@ -688,6 +736,7 @@ namespace LToLocal.EditorTools
                     var fp = new List<Vec2>();
                     foreach (var p in MiniJson.Arr(o["footprint"])) { var xz = MiniJson.Arr(p); fp.Add(new Vec2(MiniJson.Num(xz[0]), MiniJson.Num(xz[1]))); }
                     float h = o.TryGetValue("heightM", out var hv) && hv is double hd ? (float)hd : 9f;
+                    s_footprints.Add(fp);
                     byColour[k++ % byColour.Length].Prism(fp, Mathf.Clamp(h, 3f, 60f));
                 }
                 for (int i = 0; i < byColour.Length; i++) byColour[i].Save($"{MeshPrefix}_Buildings{i}", world, m.Buildings[i]);
@@ -696,6 +745,7 @@ namespace LToLocal.EditorTools
             // Direction signs and street-name plates placed by the content pipeline (real destinations from OSM).
             PlacedSigns(world, m, Mat("ZebraBlack", new Color(0.07f, 0.07f, 0.08f)), g, built.LaneWidthM);
             RoundaboutFurniture(world, m, Mat("ChevronBlack", new Color(0.07f, 0.07f, 0.08f)));
+            StreetFurniture(world, m, pack, built);
 
             // One signal head per signalised approach (nearside lane), facing the drivers.
             var heads = new HashSet<string>();
