@@ -64,6 +64,11 @@ namespace LToLocal.Rules.Tests
                 var rule = new RightTurnGapRule(env.Junctions);
                 return (in DriverFrame f, IReadOnlyList<RoadUser> u, IReadOnlyList<Pedestrian> p, List<RuleEvent> o) => rule.OnFrame(f, u, o);
             },
+            [PedestrianPassingRule.RuleId] = env =>
+            {
+                var rule = new PedestrianPassingRule();
+                return (in DriverFrame f, IReadOnlyList<RoadUser> u, IReadOnlyList<Pedestrian> p, List<RuleEvent> o) => rule.OnFrame(f, p, o);
+            },
             [SpeedRule.RuleId] = env =>
             {
                 var rule = new SpeedRule();
@@ -83,6 +88,10 @@ namespace LToLocal.Rules.Tests
                 "judgement call for the ADI: is rolling over the STOP line at 0.4 m/s (about 1 mph) a minor fault or a serious one? The game says serious (it must stop).",
             ["GB.JCT.TURN_FAR_GAP:minor_tight_gap_38s"] =
                 "the fixture expects a minor fault at 3.8 s, but the spec has no minor tier: above 3.5 s is fine. Ask Hydrogen to make this a pass drive or change the spec.",
+            ["GB.VRU.PASS_PEDESTRIAN:pass_15mph_22m_wide"] =
+                "the fixture's clearance is centre-to-centre (the car body is 0.9 m wide, so 2.2 m is really 1.3 m of room) and the car swings back in while still passing. Hold the lateral offset steady through the pass and make it 3.1 m or more.",
+            ["GB.VRU.PASS_PEDESTRIAN:minor_22mph_21m_wide"] =
+                "same: the clearance should be body-to-person (2.1 m means a car-centre offset of 3.0 m) held through the pass.",
             ["GB.SIG.MISLEADING:serious_mislead_waiting_car"] =
                 "needs the side road's position: the fixture's environment has no junction positions. Ask Hydrogen to add environment.junctionCentres.",
         };

@@ -777,6 +777,11 @@ namespace LToLocal.Rules
             LeftTurn = new LeftTurnSignalRule(junctions, side);
             RightTurnGap = new RightTurnGapRule(junctions, side);
             Roundabout = new PackRoundaboutRule(g, ringLinkIds ?? Array.Empty<string>(), side);
+            PedestrianPassing = new PedestrianPassingRule
+            {
+                // Someone is "in the road" when they stand within a lane's width of a lane centreline.
+                OnCarriageway = p => { g.Nearest(p, out _, out double d, lanesOnly: true); return d <= 1.75; },
+            };
             Crossings = new PedestrianCrossingRule(g.CrossingAreas);
             ZigZags = new ZigZagOvertakeRule(g.ZigZags);
             Box = new BoxJunctionRule(boxes, side);
@@ -788,6 +793,7 @@ namespace LToLocal.Rules
         public LeftTurnSignalRule LeftTurn { get; }
         public RightTurnGapRule RightTurnGap { get; }
         public PackRoundaboutRule Roundabout { get; }
+        public PedestrianPassingRule PedestrianPassing { get; }
         public PedestrianCrossingRule Crossings { get; }
         public ZigZagOvertakeRule ZigZags { get; }
         public BoxJunctionRule Box { get; }
@@ -800,6 +806,7 @@ namespace LToLocal.Rules
             LeftTurn.Reset();
             RightTurnGap.Reset();
             Roundabout.Reset();
+            PedestrianPassing.Reset();
             Crossings.Reset();
             ZigZags.Reset();
             Box.Reset();
@@ -814,6 +821,7 @@ namespace LToLocal.Rules
             LeftTurn.OnFrame(f, users, output);
             RightTurnGap.OnFrame(f, users, output);
             Roundabout.OnFrame(f, output);
+            PedestrianPassing.OnFrame(f, people, output);
             Crossings.OnFrame(f, people, output);
             ZigZags.OnFrame(f, users, output);
             Box.OnFrame(f, output);
