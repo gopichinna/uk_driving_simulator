@@ -68,7 +68,8 @@
                 "x": { "type": "number" },
                 "z": { "type": "number" },
                 "heading": { "type": "number", "minimum": 0, "maximum": 360 },
-                "diagramRef": { "type": "string", "minLength": 1 }
+                "diagramRef": { "type": "string", "minLength": 1 },
+                "signKind": { "enum": ["keep_left", "roundabout_ahead", "mini_roundabout", "chevron"] }
               },
               "additionalProperties": false
             }
@@ -84,7 +85,8 @@
                 "x": { "type": "number" },
                 "z": { "type": "number" },
                 "heading": { "type": "number", "minimum": 0, "maximum": 360 },
-                "diagramRef": { "type": "string", "minLength": 1 }
+                "diagramRef": { "type": "string", "minLength": 1 },
+                "signKind": { "enum": ["keep_left", "roundabout_ahead", "mini_roundabout", "chevron"] }
               },
               "additionalProperties": false
             }

@@ -17,9 +17,10 @@ GOV_UK_TRAFFIC_SIGNS_URL = "https://www.gov.uk/guidance/the-highway-code/traffic
 GOV_UK_KYTS_URL = "https://www.gov.uk/government/publications/know-your-traffic-signs"
 
 DIAGRAM_REFS = {
-    "roundabout_warning": "Diagram 510 (Roundabout ahead warning)",
-    "roundabout_blue": "Diagram 610 / 611.1 (Keep left / Mini-roundabout)",
-    "chevron": "Diagram 515 (Sharp deviation of route chevron on central island)",
+    "roundabout_ahead": "Diagram 510 (Roundabout ahead warning — red triangle)",
+    "keep_left": "Diagram 610 (Keep left — blue circle with white arrow)",
+    "mini_roundabout": "Diagram 611.1 (Mini-roundabout — blue circle with three white arrows)",
+    "chevron": "Diagram 515 (Sharp deviation of route — black-and-white chevron board)",
     "give_way_line": "Diagram 1003.1 / 1003.3 (Give way line at roundabout entry)",
 }
 
@@ -152,6 +153,8 @@ def build_roundabout_furniture(pack: dict[str, Any]) -> dict[str, Any]:
             verge = lane_half + 2.2
             sx = round(bx + (-dz) * verge, 3)
             sz = round(bz + dx * verge, 3)
+            is_mini = all(nodes_by_id[nid].get("kind") == "mini_roundabout" for nid in node_ids)
+            r_sign_kind = "mini_roundabout" if is_mini else "keep_left"
             if not poly.contains(Point(sx, sz)):
                 signs.append(
                     {
@@ -160,7 +163,8 @@ def build_roundabout_furniture(pack: dict[str, Any]) -> dict[str, Any]:
                         "x": sx,
                         "z": sz,
                         "heading": heading,
-                        "diagramRef": DIAGRAM_REFS["roundabout_blue"],
+                        "signKind": r_sign_kind,
+                        "diagramRef": DIAGRAM_REFS[r_sign_kind],
                     }
                 )
 
@@ -178,6 +182,7 @@ def build_roundabout_furniture(pack: dict[str, Any]) -> dict[str, Any]:
                     "x": ch_x,
                     "z": ch_z,
                     "heading": heading,
+                    "signKind": "chevron",
                     "diagramRef": DIAGRAM_REFS["chevron"],
                 }
             )
@@ -206,6 +211,7 @@ def build_roundabout_furniture(pack: dict[str, Any]) -> dict[str, Any]:
             "attribution": pack["source"]["attribution"],
             "generator": f"ltl_pipeline/{__version__}",
             "styleSources": [GOV_UK_TRAFFIC_SIGNS_URL, GOV_UK_KYTS_URL],
+            "verifiedOn": "2026-11-28",
             "diagramRefs": DIAGRAM_REFS,
         },
         "roundabouts": roundabouts_out,
