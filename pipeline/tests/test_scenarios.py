@@ -152,3 +152,31 @@ def test_ring_and_dual_scenarios_start_on_multilane_link() -> None:
         assert link.get("speedLimitMph", 0) >= 40, (
             f"{sid}: start link {link['id']} has speedLimitMph={link.get('speedLimitMph')}"
         )
+
+
+BUILTIN_COURSES = frozenset(
+    {"town", "roundabout", "two_lane_roundabout", "dual_carriageway", "motorway"}
+)
+
+
+def test_every_scenario_course_has_scene_and_pack() -> None:
+    """R46.3: every course in content/scenarios/** must map in LessonSession.SceneFor and exist."""
+    import re
+
+    lesson_session_cs = REPO_ROOT / "unity" / "Assets" / "Scripts" / "LessonSession.cs"
+    cs_text = lesson_session_cs.read_text(encoding="utf-8")
+    m = re.search(r"SceneFor\(string course\)\s*=>\s*course switch\s*\{(.*?)\};", cs_text, re.S)
+    assert m is not None, "Could not locate SceneFor switch in LessonSession.cs"
+    scene_keys = set(re.findall(r'"([a-z0-9_-]+)"\s*=>', m.group(1)))
+
+    courses = {
+        validate_scenario_file(path)["course"] for path in sorted(SCENARIOS_DIR.glob("*.json"))
+    }
+    assert courses, "Expected at least one scenario"
+
+    for course in sorted(courses):
+        assert course in scene_keys, f"Course {course!r} missing from SceneFor in LessonSession.cs"
+        has_city_pack = (REPO_ROOT / "content" / "cities" / course).is_dir()
+        assert course in BUILTIN_COURSES or has_city_pack, (
+            f"Course {course!r} has neither a built-in scene nor content/cities/{course}/"
+        )

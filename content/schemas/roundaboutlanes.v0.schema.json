@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ltolocal.app/schemas/roundaboutlanes.v0.schema.json",
+  "title": "L to Local Roundabout Lanes v0",
+  "description": "Entry lane assignments, exit counts, and ring lane counts per roundabout in a city RoadPack.",
+  "type": "object",
+  "required": ["roundaboutLanesFormatVersion", "packId", "roundabouts"],
+  "additionalProperties": false,
+  "properties": {
+    "roundaboutLanesFormatVersion": { "const": "0.1" },
+    "packId": { "type": "string", "minLength": 1 },
+    "roundabouts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "centerX", "centerZ", "ringLanes", "exitCount", "entryArms"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "centerX": { "type": "number" },
+          "centerZ": { "type": "number" },
+          "ringLanes": { "type": "integer", "minimum": 1 },
+          "exitCount": { "type": "integer", "minimum": 1 },
+          "entryArms": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["armLinkId", "entryNodeId", "exitCount", "entryLanes"],
+              "additionalProperties": false,
+              "properties": {
+                "armLinkId": { "type": "string", "minLength": 1 },
+                "entryNodeId": { "type": "string", "minLength": 1 },
+                "exitCount": { "type": "integer", "minimum": 1 },
+                "entryLanes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "required": ["lane", "servesExits", "source"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "lane": { "type": "integer", "minimum": 0 },
+                      "servesExits": {
+                        "type": "array",
+                        "items": { "type": "integer", "minimum": 1 }
+                      },
+                      "source": { "enum": ["osm_turn_lanes", "markings_guess"] }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

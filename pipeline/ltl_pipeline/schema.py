@@ -28,6 +28,9 @@ SIGNS_PLACED_SCHEMA_PATH = REPO_ROOT / "content" / "schemas" / "signs-placed.v0.
 ROUNDABOUT_FURNITURE_SCHEMA_PATH = (
     REPO_ROOT / "content" / "schemas" / "roundabout-furniture.v0.schema.json"
 )
+ROUNDABOUTLANES_SCHEMA_PATH = (
+    REPO_ROOT / "content" / "schemas" / "roundaboutlanes.v0.schema.json"
+)
 GANTRY_MESSAGES_SCHEMA_PATH = (
     REPO_ROOT / "content" / "schemas" / "gantry-messages.v0.schema.json"
 )
@@ -97,6 +100,17 @@ def validate_lanechanges_file(
     path: Path, schema_path: Path = LANECHANGES_SCHEMA_PATH
 ) -> dict[str, Any]:
     """Load a lane_changes.json file and validate it against lanechanges.v0.schema.json."""
+    with path.open("r", encoding="utf-8") as f:
+        data = json.load(f)
+    schema = load_schema(schema_path)
+    jsonschema.validate(instance=data, schema=schema, format_checker=jsonschema.FormatChecker())
+    return data
+
+
+def validate_roundaboutlanes_file(
+    path: Path, schema_path: Path = ROUNDABOUTLANES_SCHEMA_PATH
+) -> dict[str, Any]:
+    """Load a roundabout_lanes.json file and validate it against roundaboutlanes.v0.schema.json."""
     with path.open("r", encoding="utf-8") as f:
         data = json.load(f)
     schema = load_schema(schema_path)
