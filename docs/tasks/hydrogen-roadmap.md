@@ -410,6 +410,30 @@ Goal: Stages 5 and 6 are the thinnest in lessons. Branch: `hydrogen/r47-stage5-6
 - [ ] R47.3 **Quiz bank balance.** After the new lessons, bring every rule they teach to at least 13 bank questions, rebuild the 10 theory sets only if their balance changes.
 - [ ] R47.4 **Wrap-up.** Regenerate reports, add a dated note in `docs/08` §6, `ruff`, `pytest` and the readability linter green, one PR titled `Hydrogen R47:`.
 
+## Round 48: slip-road joins, mini-roundabouts, batch-5 fixtures, verified roundabout lanes (pipeline data)
+Goal: data for the next things Claude will draw and judge. Branch: `hydrogen/r48-slips-minis-fixtures`, from `main`. R46 is merged and reviewed: `taper` flags and `roundabout_lanes.json` are exactly what was needed (Claude now draws 61 lane-drop and lane-gain tapers and will build lane choice from your file).
+
+- [ ] R48.1 **Slip-road joins.** Claude draws lane drops and gains but not the joins marked `taper: true` with kind `merge` or `diverge` (slip roads leaving or joining a main carriageway). For each of those, write `content/cities/<pack>/slip_joins.json` (new schema `slipjoins.v0.schema.json`, pre-agreed): `{ id, laneChangeId, kind, mainLinkId, slipLinkId, mainSideAtJoin (nearside/offside), parallelLengthM, joinS (distance along the main link where the slip joins or leaves), slipLanes, priority ("slip_gives_way" | "main_gives_way" | "merge_in_turn") }`. Use OSM `highway=*_link`, `oneway` and give-way tags for `priority`; mark guesses `UNVERIFIED`. Add a per-pack test and counts in `QA.md`.
+- [ ] R48.2 **Mini-roundabouts.** Packs contain mini-roundabouts (`kind: mini_roundabout`). Write `docs/specs/mini-roundabouts.md`: Highway Code rules 188 and 192 (checked on GOV.UK), what a player must do (give way to the right, do not drive over the centre marking if you can avoid it, signal as for any roundabout, approach slowly), exact thresholds for a rule `GB.RBT.MINI`, and 2 pass, 1 minor and 1 serious drive as replayable fixtures. Add `content/cities/<pack>/mini_roundabouts.json` listing each mini-roundabout (`nodeId`, `x`, `z`, `armLinkIds`, `diameterM`), and 2 scenarios on whichever pack has one near the start of a route. Do not edit `core/**`.
+- [ ] R48.3 **Batch 5 fixtures.** For the 10 rules in `docs/specs/next-rules-5.md`, write replayable drives exactly as for batches 3 and 4 (2 pass, 1 minor, 1 serious or dangerous each, `environment` positions included, body-to-person or body-to-vehicle distances held steady through the event, lint passing).
+- [ ] R48.4 **Verify the roundabout lanes.** Today every entry lane in `roundabout_lanes.json` that Claude has read is `markings_guess`. For each roundabout, check from the OSM data you have (`turn:lanes`, `destination:lanes`, `lanes`, `placement`) whether any entry lane can be set from a tag, change `source` to `osm_turn_lanes` where it can, and report in `docs/specs/roundabout-lanes-audit.md`: how many entry lanes are tag-derived and how many are guesses, per pack, and the 10 roundabouts where a real-world lane arrow check (Street View) would matter most.
+- [ ] R48.5 **Wrap-up.** Regenerate reports, add a dated note in `docs/08` §6, `ruff`, `pytest` and the readability linter green, one PR titled `Hydrogen R48:`.
+
+## Round 49: refresh the instructor pack and finish the open fixtures (docs + data)
+Goal: the instructor pack must match the code Claude has shipped since R37. Branch: `hydrogen/r49-adi-refresh`. Start after R48.
+
+- [ ] R49.1 **ADI pack refresh.** Update `docs/adi-review/thresholds.md` for rules added or changed since R37, reading `core/Rules.Core/*.cs` for the current values (do not change them):
+  - `GB.SIG.MISLEADING` (5 s and 40 m after a turn, 9 s of straight driving with no turn, 3 m/s minimum moving speed);
+  - `GB.JCT.TURN_NEAR` (2 s lead, 0.7 rad turn, serious if a cyclist or other road user is within 25 m ahead and 4.5 m on the nearside);
+  - `GB.JCT.TURN_FAR_GAP` (gap judged once when the turn is committed, 3.5 s serious, 1.5 s dangerous, 2 and 4 m/s² braking);
+  - `GB.VRU.PASS_PEDESTRIAN` (2 m and 1 m body clearance, 20 and 30 mph, 10 m window, crossing people excluded);
+  - the pack-roundabout rule `GB.RBT.SIGNAL_APPROACH` / `SIGNAL_EXIT` / `WRONG_WAY` on road-pack maps (exit number = exits passed + 1, 6 s approach window, 1.0 s approach signal, 5 s and 0.8 s exit signal, 1 s wrong-way, 4 m lane distance);
+  - the free-drive start and taper drawing rules are not thresholds; skip them.
+  Add one question for the ADI per new row, and add the STOP-line roll question (0.4 m/s) if it is not there.
+- [ ] R49.2 **Open fixtures.** Any fixture still listed in `KnownMismatches` (`core/Rules.Core.Tests/RuleFixtureTests.cs`) that you can fix from the data side, fix (remove the entry in the same PR), and list the rest with the reason in `docs/specs/fixture-status.md` (rule, drive, status, who must act).
+- [ ] R49.3 **Rule status table.** Write `docs/specs/rule-status.md`: for every rule in `rules.yaml`: ID, plain-English title, implemented (scanner), has fixtures (how many pass, minor, serious), has voice lines, has an explainer card, has quiz questions (count in the bank), has a lesson scenario. Generate it with a script (`python -m ltl_pipeline.rule_status`) so it stays current, and add it to the health report as a link.
+- [ ] R49.4 **Wrap-up.** Add a dated note in `docs/08` §6, `ruff`, `pytest` and the readability linter green, one PR titled `Hydrogen R49:`.
+
 ---
 
 ## Requests from Claude
