@@ -1,0 +1,286 @@
+{
+  "fixtureFormatVersion": "0.1",
+  "ruleId": "GB.EMG.LET_PASS",
+  "hcRule": "Rule 219",
+  "drives": [
+    {
+      "id": "pass_pull_left_promptly",
+      "kind": "pass",
+      "description": "Pull left within 3.0 s on clear stretch to let ambulance pass.",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "straight",
+        "speedLimitMph": 30
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 1.5,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 10.0,
+          "indicator": "left"
+        },
+        {
+          "t": 2,
+          "x": 0.0,
+          "z": 14.85,
+          "headingDeg": 0,
+          "speedMps": 5.0,
+          "indicator": "left"
+        },
+        {
+          "t": 4,
+          "x": 0.0,
+          "z": 19.85,
+          "headingDeg": 0,
+          "speedMps": 0.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "amb",
+          "kind": "van",
+          "keyframes": [
+            {
+              "t": 0,
+              "x": 1.5,
+              "z": -45,
+              "headingDeg": 0,
+              "speedMps": 16.0,
+              "indicator": "off"
+            },
+            {
+              "t": 4,
+              "x": 1.5,
+              "z": 19,
+              "headingDeg": 0,
+              "speedMps": 16.0,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.EMG.LET_PASS",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 4.0
+        }
+      ]
+    },
+    {
+      "id": "pass_wait_at_red_until_green",
+      "kind": "pass",
+      "description": "Wait behind red light until green, then pull left safely.",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "signals",
+        "speedLimitMph": 30,
+        "stopLines": [
+          {
+            "x": 0,
+            "z": 20,
+            "headingDeg": 0
+          }
+        ]
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "z": 18,
+          "headingDeg": 0,
+          "speedMps": 0.0,
+          "indicator": "off"
+        },
+        {
+          "t": 3,
+          "x": 0,
+          "z": 18,
+          "headingDeg": 0,
+          "speedMps": 0.0,
+          "indicator": "off"
+        },
+        {
+          "t": 6,
+          "x": -1.5,
+          "z": 30.0,
+          "headingDeg": 0,
+          "speedMps": 8.0,
+          "indicator": "left"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "amb",
+          "kind": "van",
+          "keyframes": [
+            {
+              "t": 0,
+              "x": 0,
+              "z": -25,
+              "headingDeg": 0,
+              "speedMps": 10.0,
+              "indicator": "off"
+            },
+            {
+              "t": 3,
+              "x": 0,
+              "z": 5,
+              "headingDeg": 0,
+              "speedMps": 5.0,
+              "indicator": "off"
+            },
+            {
+              "t": 6,
+              "x": 1.5,
+              "z": 35,
+              "headingDeg": 0,
+              "speedMps": 15.0,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.EMG.LET_PASS",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 6.0
+        }
+      ]
+    },
+    {
+      "id": "minor_slow_yield_6s",
+      "kind": "minor",
+      "description": "Take 6.5 s (> 5.0 s) before pulling left for siren behind.",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "straight",
+        "speedLimitMph": 30
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 1.5,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 10.0,
+          "indicator": "off"
+        },
+        {
+          "t": 6.5,
+          "x": 1.5,
+          "z": 65.0,
+          "headingDeg": 0,
+          "speedMps": 10.0,
+          "indicator": "off"
+        },
+        {
+          "t": 8,
+          "x": 0.0,
+          "z": 77.66,
+          "headingDeg": 0,
+          "speedMps": 7.0,
+          "indicator": "left"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "amb",
+          "kind": "van",
+          "keyframes": [
+            {
+              "t": 0,
+              "x": 1.5,
+              "z": -40,
+              "headingDeg": 0,
+              "speedMps": 14.0,
+              "indicator": "off"
+            },
+            {
+              "t": 8,
+              "x": 1.5,
+              "z": 72,
+              "headingDeg": 0,
+              "speedMps": 14.0,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.EMG.LET_PASS",
+          "outcome": "fault",
+          "severity": "Driving",
+          "timeS": 5.5
+        }
+      ]
+    },
+    {
+      "id": "serious_block_emergency_10s",
+      "kind": "serious",
+      "description": "Ignore flashing emergency vehicle for 10.0 s in right lane.",
+      "environment": {
+        "pack": "dual_carriageway",
+        "junctionKind": "straight",
+        "speedLimitMph": 40
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 3.5,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 14.0,
+          "indicator": "off"
+        },
+        {
+          "t": 10,
+          "x": 3.5,
+          "z": 140.0,
+          "headingDeg": 0,
+          "speedMps": 14.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "amb",
+          "kind": "van",
+          "keyframes": [
+            {
+              "t": 0,
+              "x": 3.5,
+              "z": -30,
+              "headingDeg": 0,
+              "speedMps": 15.0,
+              "indicator": "off"
+            },
+            {
+              "t": 10,
+              "x": 3.5,
+              "z": 120,
+              "headingDeg": 0,
+              "speedMps": 14.0,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.EMG.LET_PASS",
+          "outcome": "fault",
+          "severity": "Serious",
+          "timeS": 8.5
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,255 @@
+{
+  "fixtureFormatVersion": "0.1",
+  "ruleId": "GB.VRU.PASS_PEDESTRIAN",
+  "hcRule": "Rule 163",
+  "drives": [
+    {
+      "id": "pass_15mph_22m_wide",
+      "kind": "pass",
+      "description": "Slow to 15 mph (6.7 m/s) and leave 2.2 m passing pedestrian in road.",
+      "environment": {
+        "pack": "rural_practice",
+        "junctionKind": "rural_lane",
+        "speedLimitMph": 60
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 6.7,
+          "indicator": "off"
+        },
+        {
+          "t": 3,
+          "x": 2.2,
+          "z": 19.98,
+          "headingDeg": 0,
+          "speedMps": 6.7,
+          "indicator": "off"
+        },
+        {
+          "t": 6,
+          "x": 0,
+          "z": 39.96,
+          "headingDeg": 0,
+          "speedMps": 6.7,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "ped",
+          "kind": "pedestrian",
+          "keyframes": [
+            {
+              "t": 0,
+              "x": 0,
+              "z": 18,
+              "headingDeg": 0,
+              "speedMps": 1.2,
+              "indicator": "off"
+            },
+            {
+              "t": 6,
+              "x": 0,
+              "z": 25.2,
+              "headingDeg": 0,
+              "speedMps": 1.2,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.VRU.PASS_PEDESTRIAN",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 6.0
+        }
+      ]
+    },
+    {
+      "id": "pass_wait_behind_ped",
+      "kind": "pass",
+      "description": "Wait behind pedestrian at 3 mph (1.3 m/s) until oncoming car clears.",
+      "environment": {
+        "pack": "rural_practice",
+        "junctionKind": "rural_lane",
+        "speedLimitMph": 60
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 1.3,
+          "indicator": "off"
+        },
+        {
+          "t": 6,
+          "x": 0,
+          "z": 7.8,
+          "headingDeg": 0,
+          "speedMps": 1.3,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "ped",
+          "kind": "pedestrian",
+          "keyframes": [
+            {
+              "t": 0,
+              "x": 0,
+              "z": 10,
+              "headingDeg": 0,
+              "speedMps": 1.3,
+              "indicator": "off"
+            },
+            {
+              "t": 6,
+              "x": 0,
+              "z": 17.8,
+              "headingDeg": 0,
+              "speedMps": 1.3,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.VRU.PASS_PEDESTRIAN",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 6.0
+        }
+      ]
+    },
+    {
+      "id": "minor_22mph_21m_wide",
+      "kind": "minor",
+      "description": "Pass pedestrian with 2.1 m clearance at 22 mph (9.8 m/s, slightly > 20 mph).",
+      "environment": {
+        "pack": "rural_practice",
+        "junctionKind": "rural_lane",
+        "speedLimitMph": 60
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 9.8,
+          "indicator": "off"
+        },
+        {
+          "t": 3,
+          "x": 2.1,
+          "z": 29.32,
+          "headingDeg": 0,
+          "speedMps": 9.8,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "ped",
+          "kind": "pedestrian",
+          "keyframes": [
+            {
+              "t": 0,
+              "x": 0,
+              "z": 15,
+              "headingDeg": 0,
+              "speedMps": 1.2,
+              "indicator": "off"
+            },
+            {
+              "t": 3,
+              "x": 0,
+              "z": 18.6,
+              "headingDeg": 0,
+              "speedMps": 1.2,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.VRU.PASS_PEDESTRIAN",
+          "outcome": "fault",
+          "severity": "Driving",
+          "timeS": 1.8
+        }
+      ]
+    },
+    {
+      "id": "dangerous_30mph_09m_close",
+      "kind": "dangerous",
+      "description": "Pass pedestrian in road at 30 mph (13.4 m/s) with 0.9 m clearance.",
+      "environment": {
+        "pack": "rural_practice",
+        "junctionKind": "rural_lane",
+        "speedLimitMph": 60
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 13.4,
+          "indicator": "off"
+        },
+        {
+          "t": 3,
+          "x": 0.9,
+          "z": 40.19,
+          "headingDeg": 0,
+          "speedMps": 13.4,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "ped",
+          "kind": "pedestrian",
+          "keyframes": [
+            {
+              "t": 0,
+              "x": 0,
+              "z": 20,
+              "headingDeg": 0,
+              "speedMps": 1.2,
+              "indicator": "off"
+            },
+            {
+              "t": 3,
+              "x": 0,
+              "z": 23.6,
+              "headingDeg": 0,
+              "speedMps": 1.2,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.VRU.PASS_PEDESTRIAN",
+          "outcome": "fault",
+          "severity": "Dangerous",
+          "timeS": 1.6
+        }
+      ]
+    }
+  ]
+}

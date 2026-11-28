@@ -22,13 +22,26 @@ BATCH_3_RULES = {
     "GB.OVT.DOUBLE_WHITE",
 }
 
+BATCH_4_RULES = {
+    "GB.SPD.STREET_LIGHTING",
+    "GB.SPD.WORKS_TEMP",
+    "GB.SPD.VARIABLE",
+    "GB.RBT.DOUBLE_MINI",
+    "GB.XNG.PARALLEL",
+    "GB.VRU.PASS_PEDESTRIAN",
+    "GB.VRU.CYCLE_LANE_BROKEN",
+    "GB.BUS.LANE_HOURS",
+    "GB.EMG.LET_PASS",
+    "GB.OVT.UNSAFE_PLACE",
+}
+
 
 def test_batch3_rule_fixtures_validate_and_cover_pass_minor_serious() -> None:
     rules_data = yaml.safe_load(RULES_YAML.read_text(encoding="utf-8"))
     valid_rule_ids = {r["id"] for r in rules_data["rules"]}
 
     fixture_files = sorted(FIXTURES_DIR.glob("GB.*.json"))
-    assert {p.stem for p in fixture_files} >= BATCH_3_RULES
+    assert {p.stem for p in fixture_files} >= (BATCH_3_RULES | BATCH_4_RULES)
 
     for path in fixture_files:
         doc = validate_rulefixture_file(path)

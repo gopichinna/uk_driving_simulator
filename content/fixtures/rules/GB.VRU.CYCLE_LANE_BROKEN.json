@@ -1,0 +1,186 @@
+{
+  "fixtureFormatVersion": "0.1",
+  "ruleId": "GB.VRU.CYCLE_LANE_BROKEN",
+  "hcRule": "Rule 140",
+  "drives": [
+    {
+      "id": "pass_stay_right_of_broken",
+      "kind": "pass",
+      "description": "Keep right of broken advisory cycle-lane line.",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "advisory_cycle_lane",
+        "speedLimitMph": 30
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 1.5,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 11.0,
+          "indicator": "off"
+        },
+        {
+          "t": 5,
+          "x": 1.5,
+          "z": 55.0,
+          "headingDeg": 0,
+          "speedMps": 11.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.VRU.CYCLE_LANE_BROKEN",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 5.0
+        }
+      ]
+    },
+    {
+      "id": "pass_brief_avoid_parked_van",
+      "kind": "pass",
+      "description": "Dip briefly (< 1.5 s) around parked obstruction with no cyclists nearby.",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "advisory_cycle_lane",
+        "speedLimitMph": 30
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 1.5,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 10.0,
+          "indicator": "off"
+        },
+        {
+          "t": 1,
+          "x": 0.2,
+          "z": 9.92,
+          "headingDeg": 0,
+          "speedMps": 10.0,
+          "indicator": "off"
+        },
+        {
+          "t": 2,
+          "x": 1.5,
+          "z": 19.83,
+          "headingDeg": 0,
+          "speedMps": 10.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.VRU.CYCLE_LANE_BROKEN",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 2.0
+        }
+      ]
+    },
+    {
+      "id": "minor_cruise_in_advisory_5s",
+      "kind": "minor",
+      "description": "Drive inside advisory cycle lane for 5.0 s on clear road.",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "advisory_cycle_lane",
+        "speedLimitMph": 30
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": -0.5,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 11.0,
+          "indicator": "off"
+        },
+        {
+          "t": 5,
+          "x": -0.5,
+          "z": 55.0,
+          "headingDeg": 0,
+          "speedMps": 11.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.VRU.CYCLE_LANE_BROKEN",
+          "outcome": "fault",
+          "severity": "Driving",
+          "timeS": 3.0
+        }
+      ]
+    },
+    {
+      "id": "serious_cut_in_front_of_cyclist",
+      "kind": "serious",
+      "description": "Enter advisory cycle lane within 15 m of cyclist ahead.",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "advisory_cycle_lane",
+        "speedLimitMph": 30
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 1.5,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 11.0,
+          "indicator": "off"
+        },
+        {
+          "t": 3,
+          "x": -0.5,
+          "z": 32.94,
+          "headingDeg": 0,
+          "speedMps": 11.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "cyc",
+          "kind": "cyclist",
+          "keyframes": [
+            {
+              "t": 0,
+              "x": -0.8,
+              "z": 25,
+              "headingDeg": 0,
+              "speedMps": 5.0,
+              "indicator": "off"
+            },
+            {
+              "t": 3,
+              "x": -0.8,
+              "z": 40,
+              "headingDeg": 0,
+              "speedMps": 5.0,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.VRU.CYCLE_LANE_BROKEN",
+          "outcome": "fault",
+          "severity": "Serious",
+          "timeS": 2.5
+        }
+      ]
+    }
+  ]
+}

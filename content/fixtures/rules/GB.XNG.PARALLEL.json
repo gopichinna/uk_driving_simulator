@@ -1,0 +1,319 @@
+{
+  "fixtureFormatVersion": "0.1",
+  "ruleId": "GB.XNG.PARALLEL",
+  "hcRule": "Rule 195",
+  "drives": [
+    {
+      "id": "pass_stop_for_cyclist",
+      "kind": "pass",
+      "description": "Stop behind give-way line when cyclist approaches parallel cycle track.",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "parallel_crossing",
+        "speedLimitMph": 30,
+        "crossings": [
+          {
+            "x": 0,
+            "z": 22,
+            "kind": "parallel"
+          }
+        ],
+        "stopLines": [
+          {
+            "x": 0,
+            "z": 20,
+            "headingDeg": 0
+          }
+        ]
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 8.0,
+          "indicator": "off"
+        },
+        {
+          "t": 4,
+          "x": 0,
+          "z": 16.0,
+          "headingDeg": 0,
+          "speedMps": 0.0,
+          "indicator": "off"
+        },
+        {
+          "t": 7,
+          "x": 0,
+          "z": 16.0,
+          "headingDeg": 0,
+          "speedMps": 0.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "cyc",
+          "kind": "cyclist",
+          "keyframes": [
+            {
+              "t": 0,
+              "x": -4,
+              "z": 22,
+              "headingDeg": 90,
+              "speedMps": 2.0,
+              "indicator": "off"
+            },
+            {
+              "t": 7,
+              "x": 10,
+              "z": 22,
+              "headingDeg": 90,
+              "speedMps": 2.0,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.XNG.PARALLEL",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 7.0
+        }
+      ]
+    },
+    {
+      "id": "pass_wait_both_clear",
+      "kind": "pass",
+      "description": "Wait until both pedestrian and cyclist clear parallel crossing.",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "parallel_crossing",
+        "speedLimitMph": 30,
+        "crossings": [
+          {
+            "x": 0,
+            "z": 22,
+            "kind": "parallel"
+          }
+        ],
+        "stopLines": [
+          {
+            "x": 0,
+            "z": 20,
+            "headingDeg": 0
+          }
+        ]
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "z": 10,
+          "headingDeg": 0,
+          "speedMps": 4.0,
+          "indicator": "off"
+        },
+        {
+          "t": 3,
+          "x": 0,
+          "z": 16.0,
+          "headingDeg": 0,
+          "speedMps": 0.0,
+          "indicator": "off"
+        },
+        {
+          "t": 8,
+          "x": 0,
+          "z": 16.0,
+          "headingDeg": 0,
+          "speedMps": 0.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "ped",
+          "kind": "pedestrian",
+          "keyframes": [
+            {
+              "t": 0,
+              "x": -3,
+              "z": 21,
+              "headingDeg": 90,
+              "speedMps": 1.2,
+              "indicator": "off"
+            },
+            {
+              "t": 8,
+              "x": 6.6,
+              "z": 21,
+              "headingDeg": 90,
+              "speedMps": 1.2,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.XNG.PARALLEL",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 8.0
+        }
+      ]
+    },
+    {
+      "id": "minor_creep_while_cyclist_waits",
+      "kind": "minor",
+      "description": "Creep past stop line at 0.8 m/s while cyclist waits at kerb.",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "parallel_crossing",
+        "speedLimitMph": 30,
+        "crossings": [
+          {
+            "x": 0,
+            "z": 22,
+            "kind": "parallel"
+          }
+        ],
+        "stopLines": [
+          {
+            "x": 0,
+            "z": 20,
+            "headingDeg": 0
+          }
+        ]
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "z": 19,
+          "headingDeg": 0,
+          "speedMps": 0.8,
+          "indicator": "off"
+        },
+        {
+          "t": 3,
+          "x": 0,
+          "z": 21.4,
+          "headingDeg": 0,
+          "speedMps": 0.8,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "cyc",
+          "kind": "cyclist",
+          "keyframes": [
+            {
+              "t": 0,
+              "x": -2.0,
+              "z": 22,
+              "headingDeg": 90,
+              "speedMps": 0.0,
+              "indicator": "off"
+            },
+            {
+              "t": 3,
+              "x": -2.0,
+              "z": 22,
+              "headingDeg": 90,
+              "speedMps": 0.0,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.XNG.PARALLEL",
+          "outcome": "fault",
+          "severity": "Driving",
+          "timeS": 2.0
+        }
+      ]
+    },
+    {
+      "id": "dangerous_pass_close_to_cyclist",
+      "kind": "dangerous",
+      "description": "Drive across parallel crossing within 1.2 m of crossing cyclist.",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "parallel_crossing",
+        "speedLimitMph": 30,
+        "crossings": [
+          {
+            "x": 0,
+            "z": 22,
+            "kind": "parallel"
+          }
+        ],
+        "stopLines": [
+          {
+            "x": 0,
+            "z": 20,
+            "headingDeg": 0
+          }
+        ]
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 11.0,
+          "indicator": "off"
+        },
+        {
+          "t": 3,
+          "x": 0,
+          "z": 33.0,
+          "headingDeg": 0,
+          "speedMps": 11.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "cyc",
+          "kind": "cyclist",
+          "keyframes": [
+            {
+              "t": 0,
+              "x": -6,
+              "z": 22,
+              "headingDeg": 90,
+              "speedMps": 3.0,
+              "indicator": "off"
+            },
+            {
+              "t": 3,
+              "x": 3,
+              "z": 22,
+              "headingDeg": 90,
+              "speedMps": 3.0,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.XNG.PARALLEL",
+          "outcome": "fault",
+          "severity": "Dangerous",
+          "timeS": 2.0
+        }
+      ]
+    }
+  ]
+}

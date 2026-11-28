@@ -1,0 +1,163 @@
+{
+  "fixtureFormatVersion": "0.1",
+  "ruleId": "GB.SPD.STREET_LIGHTING",
+  "hcRule": "Rule 124",
+  "drives": [
+    {
+      "id": "pass_29mph_streetlit",
+      "kind": "pass",
+      "description": "Hold 29 mph (13.0 m/s) along street-lit 30 mph road.",
+      "environment": {
+        "pack": "suburb_practice",
+        "junctionKind": "street_lit",
+        "speedLimitMph": 30
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 13.0,
+          "indicator": "off"
+        },
+        {
+          "t": 6,
+          "x": 0,
+          "z": 78.0,
+          "headingDeg": 0,
+          "speedMps": 13.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.SPD.STREET_LIGHTING",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 6.0
+        }
+      ]
+    },
+    {
+      "id": "pass_slow_before_streetlights",
+      "kind": "pass",
+      "description": "Slow from 40 mph to 29 mph before entering street-lit 30 mph zone.",
+      "environment": {
+        "pack": "suburb_practice",
+        "junctionKind": "street_lit",
+        "speedLimitMph": 30
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 17.9,
+          "indicator": "off"
+        },
+        {
+          "t": 2,
+          "x": 0,
+          "z": 30.9,
+          "headingDeg": 0,
+          "speedMps": 13.0,
+          "indicator": "off"
+        },
+        {
+          "t": 6,
+          "x": 0,
+          "z": 82.9,
+          "headingDeg": 0,
+          "speedMps": 13.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.SPD.STREET_LIGHTING",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 6.0
+        }
+      ]
+    },
+    {
+      "id": "minor_35mph_3s",
+      "kind": "minor",
+      "description": "Drive 35 mph (15.6 m/s) for 3.0 s on street-lit 30 mph road.",
+      "environment": {
+        "pack": "suburb_practice",
+        "junctionKind": "street_lit",
+        "speedLimitMph": 30
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 15.6,
+          "indicator": "off"
+        },
+        {
+          "t": 3,
+          "x": 0,
+          "z": 46.8,
+          "headingDeg": 0,
+          "speedMps": 15.6,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.SPD.STREET_LIGHTING",
+          "outcome": "fault",
+          "severity": "Driving",
+          "timeS": 2.2
+        }
+      ]
+    },
+    {
+      "id": "serious_42mph_sustained",
+      "kind": "serious",
+      "description": "Drive 42 mph (18.8 m/s) for 5.0 s assuming national limit on street-lit road.",
+      "environment": {
+        "pack": "suburb_practice",
+        "junctionKind": "street_lit",
+        "speedLimitMph": 30
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 18.8,
+          "indicator": "off"
+        },
+        {
+          "t": 5,
+          "x": 0,
+          "z": 94.0,
+          "headingDeg": 0,
+          "speedMps": 18.8,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.SPD.STREET_LIGHTING",
+          "outcome": "fault",
+          "severity": "Serious",
+          "timeS": 2.2
+        }
+      ]
+    }
+  ]
+}

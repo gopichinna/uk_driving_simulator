@@ -34,6 +34,9 @@ GANTRY_MESSAGES_SCHEMA_PATH = (
 RULEFIXTURE_SCHEMA_PATH = (
     REPO_ROOT / "content" / "schemas" / "rulefixture.v0.schema.json"
 )
+LANECHANGES_SCHEMA_PATH = (
+    REPO_ROOT / "content" / "schemas" / "lanechanges.v0.schema.json"
+)
 
 
 def load_schema(schema_path: Path) -> dict[str, Any]:
@@ -83,6 +86,17 @@ def validate_rulefixture_file(
     path: Path, schema_path: Path = RULEFIXTURE_SCHEMA_PATH
 ) -> dict[str, Any]:
     """Load a rule fixture JSON file and validate it against rulefixture.v0.schema.json."""
+    with path.open("r", encoding="utf-8") as f:
+        data = json.load(f)
+    schema = load_schema(schema_path)
+    jsonschema.validate(instance=data, schema=schema, format_checker=jsonschema.FormatChecker())
+    return data
+
+
+def validate_lanechanges_file(
+    path: Path, schema_path: Path = LANECHANGES_SCHEMA_PATH
+) -> dict[str, Any]:
+    """Load a lane_changes.json file and validate it against lanechanges.v0.schema.json."""
     with path.open("r", encoding="utf-8") as f:
         data = json.load(f)
     schema = load_schema(schema_path)

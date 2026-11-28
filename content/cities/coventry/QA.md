@@ -5,3 +5,4 @@
 - **File sizes:** Largest file is `roadpack.json` at ~3.08 MB (all files under the 5 MB limit).
 - **Attribution:** © OpenStreetMap contributors (ODbL 1.0).
 - **Routes:** `routes.json` includes a 10-minute legal connected mock driving test route covering signals, crossings, ring-road / urban speed changes, and multiple junctions.
+- **Start anchor (R45.2):** `start` in `anchors.json` is placed on `l_132750868_0` (Ringway Whitefriars, A4053, `lanesForward: 2`, `speedLimitMph: 40`).
