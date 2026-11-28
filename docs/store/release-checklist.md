@@ -23,6 +23,6 @@
 ## Needs the owner
 - Choose 1 of the 3 app icon concepts in `content/store/icon-concepts/` and export/resize to `512x512` for Play Console.
 - Create and back up the Android upload keystore (outside Git) and enrol in Play App Signing.
-- Provide `<owner legal name / trading name>`, `<owner email>`, and a public HTTPS URL for `privacy-policy.md`.
+- Provide `<owner legal name / trading name>` and a public HTTPS URL for `privacy-policy.md` (the owner contact email is already filled in).
 - Confirm whether the first release is free/offline-only or includes the £14.99 RevenueCat unlock.
 - Confirm the final Google Play target API level (API 34/35) installed on the Unity build machine.

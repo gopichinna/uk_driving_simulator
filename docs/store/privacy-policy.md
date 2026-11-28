@@ -2,7 +2,7 @@
 
 **Effective date:** 2026-11-26  
 **Controller / Developer:** `<owner legal name / trading name>`  
-**Contact:** `<owner email>`
+**Contact:** gopi.parthiban.uk@gmail.com
 
 ## 1. Overview
 **L to Local** ("we", "our") is an offline-first UK driving rules practice app. We respect your privacy under the **UK General Data Protection Regulation (UK GDPR)** and the **Data Protection Act 2018**.
@@ -31,7 +31,7 @@ L to Local is designed for learner drivers aged **18 and over**. We do not knowi
 
 ## 7. Changes & Contact
 If we add optional cloud sync, crash reporting, or in-app purchases in a future update, we will update this policy before releasing that version.  
-Questions? Email `<owner email>`.
+Questions? Email gopi.parthiban.uk@gmail.com.
 
 ## Needs the owner
-- Replace `<owner legal name / trading name>` and `<owner email>` with your real contact details and host this policy at a public HTTPS URL for the Play Console listing.
+- Replace `<owner legal name / trading name>` with your real legal or trading name (the contact email is set) and host this policy at a public HTTPS URL for the Play Console listing.

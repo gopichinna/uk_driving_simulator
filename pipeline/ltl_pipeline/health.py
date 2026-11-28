@@ -254,8 +254,8 @@ def generate_health_report(repo_root: Path = REPO_ROOT) -> str:
                 " shots from Unity."
             ),
             (
-                "9. **Owner compliance placeholders:** fill `<owner email>` and privacy"
-                " policy URL before Play upload."
+                "9. **Owner compliance placeholders:** fill the owner legal or trading name and the privacy"
+                " policy URL before Play upload (the contact email is set)."
             ),
             (
                 "10. **Non-English localisations:** v1 ships English (`en`) +"
