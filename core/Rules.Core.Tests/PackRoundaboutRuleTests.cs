@@ -12,7 +12,7 @@ namespace LToLocal.Rules.Tests
     public class PackRoundaboutRuleTests
     {
         private sealed class Sample { public Vec2 Pos; public double Heading; public bool OnRing; }
-        private sealed class Route { public List<Sample> Samples = new List<Sample>(); public double Turn; public int FirstRing, LastRing; }
+        private sealed class Route { public List<Sample> Samples = new List<Sample>(); public List<int> Segs = new List<int>(); public double Turn; public int FirstRing, LastRing; }
 
         private static RoadPackGraph Build(out HashSet<string> ring)
         {
@@ -53,7 +53,7 @@ namespace LToLocal.Rules.Tests
 
         private static Route MakeRoute(LaneGraph g, List<int> segs, HashSet<string> ring)
         {
-            var r = new Route { FirstRing = -1 };
+            var r = new Route { FirstRing = -1, Segs = segs };
             foreach (int id in segs)
             {
                 var seg = g.Segments[id];
@@ -105,6 +105,106 @@ namespace LToLocal.Rules.Tests
         /// <summary>The shortest real trip round the ring (not a brush with its edge) for the given exit numbers.</summary>
         private static Route Pick(RoadPackGraph b, HashSet<string> ring, List<Route> routes, Func<int, bool> exitNumber) =>
             routes.Where(r => r.LastRing - r.FirstRing >= 100).Where(r => exitNumber(ExitOf(b, ring, r))).OrderBy(r => r.Samples.Count).First();
+
+        // ---------------- lane choice ----------------
+
+        private const string TwoLaneArm = "l_1107171330_0"; // Queslett arm: left lane serves exits 1 and 2, right lane serves 3 and 4
+
+        private static (RoundaboutLaneData data, Func<int, (string, int)?> laneOf) LaneInfo(RoadPackGraph b)
+        {
+            var dir = new DirectoryInfo(TestContext.CurrentContext.TestDirectory);
+            while (dir != null && !Directory.Exists(Path.Combine(dir.FullName, "content"))) dir = dir.Parent;
+            var data = RoundaboutLaneData.FromJson(File.ReadAllText(Path.Combine(dir!.FullName, "content", "cities", "queslett_roundabout", "roundabout_lanes.json")));
+            var map = new Dictionary<int, (string, int)>();
+            foreach (var kv in b.LinkLanes)
+            {
+                for (int i = 0; i < kv.Value.forward.Count; i++) map[kv.Value.forward[i]] = (kv.Key, i);
+                for (int i = 0; i < kv.Value.backward.Count; i++) map[kv.Value.backward[i]] = (kv.Key, i);
+            }
+            return (data, id => map.TryGetValue(id, out var v) ? v : ((string, int)?)null);
+        }
+
+        private static List<RuleEvent> DriveWithLanes(RoadPackGraph b, HashSet<string> ring, Route route)
+        {
+            var (data, laneOf) = LaneInfo(b);
+            var rule = new PackRoundaboutRule(b.Graph, ring) { LaneData = data, ApproachLaneOf = laneOf };
+            var events = new List<RuleEvent>();
+            double t = 0;
+            foreach (var sm in route.Samples)
+            {
+                rule.OnFrame(new DriverFrame(t, new CarState { X = sm.Pos.X, Z = sm.Pos.Z, Heading = sm.Heading, SpeedMps = 8 }, 0), events);
+                t += 0.025;
+            }
+            return events;
+        }
+
+        private static Route Through(RoadPackGraph b, HashSet<string> ring, int armLane, Func<int, bool> exit) =>
+            Routes(b, ring).Where(r => r.LastRing - r.FirstRing >= 100 && r.Segs.Contains(b.LinkLanes[TwoLaneArm].forward[armLane]) && exit(ExitOf(b, ring, r))).OrderBy(r => r.Samples.Count).First();
+
+        [Test]
+        public void TheLaneDataForTheTwoLaneArmLoads()
+        {
+            var b = Build(out _);
+            var (data, _) = LaneInfo(b);
+            var arm = data.ArmByLink(TwoLaneArm)!;
+            Assert.That(arm.Lanes.Count, Is.EqualTo(2));
+            Assert.That(RoundaboutLaneData.LaneFor(arm, 1), Is.EqualTo(0));
+            Assert.That(RoundaboutLaneData.LaneFor(arm, 4), Is.EqualTo(1));
+        }
+
+        [Test]
+        public void TheRightLaneForARightExitIsFine()
+        {
+            var b = Build(out var ring);
+            var r = Through(b, ring, 1, e => e >= 3);
+            Assert.That(DriveWithLanes(b, ring, r).Where(e => e.RuleId == RoundaboutRule.RuleApproachLane), Is.Empty);
+        }
+
+        [Test]
+        public void TheLeftLaneForALeftExitIsFine()
+        {
+            var b = Build(out var ring);
+            var r = Through(b, ring, 0, e => e == 1 || e == 2);
+            Assert.That(DriveWithLanes(b, ring, r).Where(e => e.RuleId == RoundaboutRule.RuleApproachLane), Is.Empty);
+        }
+
+        [Test]
+        public void TheLeftLaneForARightExitIsAFaultTellingYouToUseTheRightLane()
+        {
+            var b = Build(out var ring);
+            var r = Through(b, ring, 0, e => e >= 3);
+            var f = DriveWithLanes(b, ring, r).Single(e => e.RuleId == RoundaboutRule.RuleApproachLane);
+            Assert.That(f.Severity, Is.EqualTo(Severity.Driving));
+            Assert.That(f.Message, Does.Contain("right lane"));
+        }
+
+        [Test]
+        public void WhenTheArrowsSayLeftLaneForARightExitTheRightLaneIsAFault()
+        {
+            // The pack's own lanes only let the right lane reach the later exits, so flip the arrows to test the other direction.
+            var b = Build(out var ring);
+            var (_, laneOf) = LaneInfo(b);
+            var flipped = RoundaboutLaneData.FromJson("{\"roundabouts\":[{\"entryArms\":[{\"armLinkId\":\"" + TwoLaneArm + "\",\"exitCount\":4,\"entryLanes\":["
+                + "{\"lane\":0,\"servesExits\":[3,4],\"source\":\"markings_guess\"},{\"lane\":1,\"servesExits\":[1,2],\"source\":\"markings_guess\"}]}]}]}");
+            var r = Through(b, ring, 1, e => e >= 3);
+            var rule = new PackRoundaboutRule(b.Graph, ring) { LaneData = flipped, ApproachLaneOf = laneOf };
+            var events = new List<RuleEvent>();
+            double t = 0;
+            foreach (var sm in r.Samples)
+            {
+                rule.OnFrame(new DriverFrame(t, new CarState { X = sm.Pos.X, Z = sm.Pos.Z, Heading = sm.Heading, SpeedMps = 8 }, 0), events);
+                t += 0.025;
+            }
+            Assert.That(events.Single(e => e.RuleId == RoundaboutRule.RuleApproachLane).Message, Does.Contain("left lane"));
+        }
+
+        [Test]
+        public void WithoutLaneDataNoLaneFaultIsEverRaised()
+        {
+            var b = Build(out var ring);
+            var r = Through(b, ring, 0, e => e >= 3);
+            Assert.That(Drive(b, ring, r, _ => 0).Where(e => e.RuleId == RoundaboutRule.RuleApproachLane), Is.Empty);
+        }
 
         [Test]
         public void TheQueslettRoundaboutHasRoutesInEveryDirection()

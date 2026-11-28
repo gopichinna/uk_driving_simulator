@@ -103,7 +103,17 @@ namespace LToLocal.Game
             if (pedestrianRoot != null) foreach (Transform p in pedestrianRoot) { p.gameObject.SetActive(false); _freePeds.Add(p); }
             var ringLinks = new List<string>();
             foreach (var l in b.Pack.Links) if (l.Roundabout) ringLinks.Add(l.Id);
-            _rules = new TownRules(b.Graph, DrivingSide.Left, ringLinks); // roundabouts on a road pack are judged by PackRoundaboutRule
+            RoundaboutLaneData laneData = null;
+            var laneAsset = Resources.Load<TextAsset>($"Content/{resourcePrefix}_roundabout_lanes");
+            if (laneAsset != null) laneData = RoundaboutLaneData.FromJson(laneAsset.text);
+            var laneOf = new Dictionary<int, (string, int)>();
+            foreach (var kv in b.LinkLanes)
+            {
+                for (int i = 0; i < kv.Value.forward.Count; i++) laneOf[kv.Value.forward[i]] = (kv.Key, i);
+                for (int i = 0; i < kv.Value.backward.Count; i++) laneOf[kv.Value.backward[i]] = (kv.Key, i);
+            }
+            // Roundabouts on a road pack are judged by PackRoundaboutRule: signals, wrong way and (with lane data) the approach lane.
+            _rules = new TownRules(b.Graph, DrivingSide.Left, ringLinks, laneData, id => laneOf.TryGetValue(id, out var v) ? v : ((string, int)?)null);
             _school = new SchoolSlowRule(LoadSchoolZones());
             _keepLeft = new KeepLeftRule(b.Graph, DrivingSide.Left);
             for (int i = 0; i < b.Signals.GroupCount; i++) _lights.Add(LightState.Red);

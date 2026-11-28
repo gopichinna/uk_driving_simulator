@@ -14,7 +14,9 @@ namespace LToLocal.Rules
     ///  GB.RBT.WRONG_WAY       – circulate clockwise in the UK (rules 185–186)
     /// The exit number is the number of exits you pass on the ring plus one (counted from the lane graph), so it works for roundabouts
     /// with any number of arms at any angles.
-    /// Lane choice and staying in lane need the lane connections of the pack and are not judged yet.
+    ///  GB.RBT.APPROACH_LANE   – use the entry lane that serves your exit (rule 186), when the pack's roundabout_lanes.json says which
+    ///                           lane serves which exit; lane arrows that are only guessed from UK defaults are judged the same way.
+    /// Staying in lane on the ring is not judged yet.
     /// Thresholds are PROPOSED values pending ADI review.
     /// </summary>
     public sealed class PackRoundaboutRule
@@ -25,6 +27,11 @@ namespace LToLocal.Rules
         private readonly LaneGraph _g;
         private readonly HashSet<string> _ring;
         private readonly int _leftSign;
+        private int _lastApproachSeg = -1, _approachSeg = -1;
+        /// <summary>Which exits each entry lane serves (optional).</summary>
+        public RoundaboutLaneData? LaneData;
+        /// <summary>Maps a lane segment to its source link and lane number (0 = nearside); needed with <see cref="LaneData"/>.</summary>
+        public Func<int, (string link, int lane)?>? ApproachLaneOf;
         private readonly HashSet<int> _exitNodes = new HashSet<int>();   // nodes where a ring lane has a connector out to a non-ring lane
         private readonly HashSet<int> _passedNodes = new HashSet<int>();
         private string _lastRingLink = "";
@@ -83,9 +90,12 @@ namespace LToLocal.Rules
             var seg = _g.Nearest(pos, out double s, out double dist, lanesOnly: true);
             bool onRing = seg != null && dist <= MaxLaneDistM && _ring.Contains(seg.SourceId);
 
+            if (!_visit && seg != null && dist <= MaxLaneDistM && !onRing) _lastApproachSeg = seg.Id;
+
             if (onRing && !_visit)
             {
                 _visit = true;
+                _approachSeg = _lastApproachSeg;
                 _entryTime = f.Time;
                 _prevHeading = f.Ego.Heading;
                 _turned = 0;
@@ -160,6 +170,8 @@ namespace LToLocal.Rules
                     Fault(RoundaboutRule.RuleSignalExit, "Signal left after you pass the exit before the one you want, so waiting drivers know you're leaving.");
             }
 
+            CheckApproachLane(exits, exitName, time, output, ref fault);
+
             if (!fault)
                 output.Add(new RuleEvent(RoundaboutRule.RuleSignalExit, RuleOutcome.GoodPractice, Severity.None, time,
                     $"Good roundabout: you signalled correctly for the {exitName}.", Src186));
@@ -169,6 +181,23 @@ namespace LToLocal.Rules
                 fault = true;
                 output.Add(new RuleEvent(id, RuleOutcome.Violation, Severity.Driving, time, message, Src186));
             }
+        }
+
+        private void CheckApproachLane(int exits, string exitName, double time, List<RuleEvent> output, ref bool fault)
+        {
+            if (LaneData == null || ApproachLaneOf == null || _approachSeg < 0) return;
+            var info = ApproachLaneOf(_approachSeg);
+            if (info == null) return;
+            var arm = LaneData.ArmByLink(info.Value.link);
+            if (arm == null || arm.Lanes.Count < 2 || exits > arm.ExitCount) return;
+            var used = arm.Lanes.Find(l => l.Lane == info.Value.lane);
+            if (used == null || used.ServesExits.Contains(exits)) return;
+            int wanted = RoundaboutLaneData.LaneFor(arm, exits);
+            if (wanted < 0) return;
+            string side = wanted == 0 ? "left" : wanted == arm.Lanes.Count - 1 ? "right" : "middle";
+            fault = true;
+            output.Add(new RuleEvent(RoundaboutRule.RuleApproachLane, RuleOutcome.Violation, Severity.Driving, time,
+                $"For the {exitName}, approach in the {side} lane. Follow the lane arrows.", Src186));
         }
 
         /// <summary>Seconds the left and right indicators were on within a time range (from the stored history).</summary>

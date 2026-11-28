@@ -743,7 +743,8 @@ namespace LToLocal.Rules
     /// <summary>All town-junction rules, built from a lane graph.</summary>
     public sealed class TownRules
     {
-        public TownRules(LaneGraph g, DrivingSide side = DrivingSide.Left, IEnumerable<string>? ringLinkIds = null)
+        public TownRules(LaneGraph g, DrivingSide side = DrivingSide.Left, IEnumerable<string>? ringLinkIds = null,
+            RoundaboutLaneData? roundaboutLanes = null, Func<int, (string link, int lane)?>? approachLaneOf = null)
         {
             var approaches = new List<TrafficLightRule.Approach>();
             var giveWays = new List<GiveWayRule.Line>();
@@ -776,7 +777,7 @@ namespace LToLocal.Rules
             StopSign = new StopSignRule(stops);
             LeftTurn = new LeftTurnSignalRule(junctions, side);
             RightTurnGap = new RightTurnGapRule(junctions, side);
-            Roundabout = new PackRoundaboutRule(g, ringLinkIds ?? Array.Empty<string>(), side);
+            Roundabout = new PackRoundaboutRule(g, ringLinkIds ?? Array.Empty<string>(), side) { LaneData = roundaboutLanes, ApproachLaneOf = approachLaneOf };
             PedestrianPassing = new PedestrianPassingRule
             {
                 // Someone is "in the road" when they stand within a lane's width of a lane centreline.
