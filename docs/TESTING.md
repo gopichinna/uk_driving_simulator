@@ -27,3 +27,26 @@ If something fails, write one line: `Screen / Lesson | What you tapped | What ha
 - [ ] **Difficulty ladder:** Confirm each lesson starts easy (`1`) and ramps smoothly without sudden spikes.
 - [ ] **Replay variants (`_b` / `_c`):** Open Lessons 2, 4, 7, 9, 10, 11, 12, 28, 29 and try a `_b` or `_c` replay variant; confirm stars are not blocked by variants.
 - [ ] **Mock Driving Tests (Stage 8, Lessons 19–20, 30–31):** Complete a Wolverhampton test-area mock drive and a Coventry mock drive; verify debrief replays and fault counts.
+
+## 5. New Build Checks (R46)
+
+- [ ] **Free drive start (M54 / multi-lane road):**
+  - **What to do:** Launch Free Drive from the main menu.
+  - **What should happen:** The car spawns on the M54 motorway or a multi-lane road with clear lane markings ahead.
+  - **What is a bug:** Spawning on a narrow single-lane residential street or falling back to the default Town map.
+- [ ] **Theory test Exit button & drag-scrolling:**
+  - **What to do:** Open Theory Tests, start a mock set, drag-scroll up and down through a long question or answer list, and tap **Exit**.
+  - **What should happen:** The list scrolls smoothly under finger drag without accidental taps, and **Exit** returns cleanly to the Theory menu.
+  - **What is a bug:** List fails to scroll, taps register while dragging, or **Exit** freezes / ignores input.
+- [ ] **Pack roundabouts (Coventry, Ring Road, Queslett):**
+  - **What to do:** Drive a roundabout in Coventry, Ring Road Practice, or Queslett (e.g. Lesson 33). Enter with a signal if turning, go clockwise, and signal left before your exit (also test exiting without signalling or turning anti-clockwise in a separate run).
+  - **What should happen:** The game judges approach signals, the left exit signal, and wrong-way driving; lane choice is **not** faulted yet on these packs.
+  - **What is a bug:** Being faulted for roundabout lane choice on these packs, or failing to trigger a fault when going anti-clockwise / skipping the exit signal.
+- [ ] **Left-turn and right-turn rules (`GB.JCT.TURN_NEAR` / `GB.JCT.TURN_FAR_GAP`):**
+  - **What to do:** In Lesson 29 or free town driving, make a left turn and a right turn across oncoming traffic (test both signalling early with a safe gap and turning across close oncoming traffic).
+  - **What should happen:** Clean early signals with safe gaps pass; cutting across close oncoming traffic or turning without signalling triggers a clear turn/gap fault.
+  - **What is a bug:** No fault when cutting off an oncoming car, or a false fault when waiting for a safe gap.
+- [ ] **Indicator left on (`GB.SIG.MISLEADING` / `GB.SIG.CANCEL`):**
+  - **What to do:** Signal left or right, complete the turn (or drive past a junction), and leave the indicator blinking for several seconds on a straight road.
+  - **What should happen:** Leaving an indicator on after a turn or past a junction triggers a fault explaining that misleading signals confuse other drivers.
+  - **What is a bug:** Driving indefinitely with an uncancelled indicator without any warning or fault.

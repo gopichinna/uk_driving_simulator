@@ -23,7 +23,8 @@
           "toLinkId",
           "lanesBefore",
           "lanesAfter",
-          "kind"
+          "kind",
+          "taper"
         ],
         "additionalProperties": false,
         "properties": {
@@ -38,7 +39,9 @@
           "lanesBefore": { "type": "integer", "minimum": 1 },
           "lanesAfter": { "type": "integer", "minimum": 1 },
           "kind": { "enum": ["lane_drop", "lane_gain", "merge", "diverge"] },
-          "side": { "enum": ["nearside", "offside"] }
+          "taper": { "type": "boolean" },
+          "side": { "enum": ["nearside", "offside"] },
+          "lengthM": { "type": "number", "minimum": 0 }
         }
       }
     }
