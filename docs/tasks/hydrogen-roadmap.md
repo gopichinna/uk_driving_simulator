@@ -427,6 +427,16 @@ Goal: the instructor pack must match the code Claude has shipped since R37. Bran
 - [x] R49.3 **Rule status table.** Created `pipeline/ltl_pipeline/rule_status.py`, generated `docs/specs/rule-status.md` across all rules in `rules.yaml`, added `test_rule_status.py`, and linked it from `docs/CONTENT_HEALTH.md`.
 - [x] R49.4 **Wrap-up.** Added dated note in `docs/08-parallel-work-plan.md` §6 and verified `ruff`, `pytest`, schema validation, and readability.
 
+## Round 50: complete the Queslett pack and check the furniture (pipeline data)
+Goal: the Queslett roundabout map has no signs at all on the phone. Branch: `hydrogen/r50-queslett-signs`, from `main`.
+
+What Claude found from a phone screenshot: Queslett has only `roadpack.json`, `buildings.json`, `routes.json`, the lane files and `roundabout_furniture.json`, so there are no direction signs, speed limit signs, street name plates, bus stops, warning signs or POIs, unlike Coventry. Claude has now added drawing for `roundabout_furniture.json` (it was ignored before on every map) and fixed a bug where the ordinary left-turn and right-turn rules fired around roundabouts.
+
+- [ ] R50.1 **Queslett furniture.** Generate for `queslett_roundabout` the same files the other city packs have: `direction_signs.json`, `speed_signs.json`, `street_names.json`, `bus_stops.json`, `warning_signs.json`, `pois.json` and `anchors.json`, from OSM with the same generators and GOV.UK style checks (A4041 approaches on `primary`, others on `local`; speed roundels 30 and 40 where the limit changes; names for side roads; school and warning signs). Every sign at least 0.5 m clear of the carriageway and every row's arrow matching the first turn of the shortest route, as in R9 and R12. Add the files to `QA.md` with counts.
+- [ ] R50.2 **Pack completeness test.** Add a pipeline test that every pack folder used as a course in any scenario (`content/cities/<course>`) contains the standard furniture files, or lists in its `config.yaml` an explicit `furnitureNotApplicable: [ ... ]` with a reason for each missing one. Run it and fix any pack that fails (the motorway pack uses `motorway_signs.json` and `gantry_messages.json`).
+- [ ] R50.3 **Check the roundabout furniture against GOV.UK.** `roundabout_furniture.json` uses Diagram 610 and 611.1 for the signs on each approach and 515 for the chevron boards. Confirm on GOV.UK ("Know your traffic signs" or the Traffic Signs Manual): which diagram is the plain "give way / roundabout ahead" sign for a normal roundabout, which is the blue "keep left" arrow (Diagram 610) for an island, which is the mini-roundabout sign (611.1), and what colours the chevron boards (Diagram 515) are. Correct `diagramRef` and add a `signKind` field (`keep_left`, `roundabout_ahead`, `mini_roundabout`, `chevron`) to each entry so Claude can draw the right one; fix any entry that is for the wrong kind of roundabout (Queslett is a normal 4-arm roundabout, not a mini). Record the URL and date checked.
+- [ ] R50.4 **Wrap-up.** Regenerate reports, add a dated note in `docs/08` §6, `ruff`, `pytest` and the readability linter green, one PR titled `Hydrogen R50:`.
+
 ---
 
 ## Requests from Claude

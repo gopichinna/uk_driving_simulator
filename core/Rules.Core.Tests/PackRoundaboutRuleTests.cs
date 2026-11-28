@@ -207,6 +207,29 @@ namespace LToLocal.Rules.Tests
         }
 
         [Test]
+        public void TheOrdinaryTurnRulesDoNotFireAroundARoundabout()
+        {
+            // Without signals the roundabout signalling rules fault you (correctly), but the plain "left turn needs a signal" and
+            // "right turn needs a gap" rules must stay out of it: every bend round the ring looks like a turn.
+            var b = Build(out var ring);
+            foreach (var route in Routes(b, ring))
+            {
+                var rules = new TownRules(b.Graph, DrivingSide.Left, ring);
+                var events = new List<RuleEvent>();
+                double t = 0;
+                foreach (var sm in route.Samples)
+                {
+                    rules.OnFrame(new DriverFrame(t, new CarState { X = sm.Pos.X, Z = sm.Pos.Z, Heading = sm.Heading, SpeedMps = 8 }, 0),
+                        new List<LightState>(), new List<Pedestrian>(), new List<RoadUser>(), events);
+                    t += 0.025;
+                }
+                // From the moment of entering the ring until the car has left it (a left turn at a different junction on the way in is a different matter).
+                double from = route.FirstRing * 0.025, to = (route.LastRing + 20) * 0.025;
+                Assert.That(events.Where(e => (e.RuleId == LeftTurnSignalRule.RuleId || e.RuleId == RightTurnGapRule.RuleId) && e.Time >= from && e.Time <= to), Is.Empty);
+            }
+        }
+
+        [Test]
         public void TheQueslettRoundaboutHasRoutesInEveryDirection()
         {
             var b = Build(out var ring);

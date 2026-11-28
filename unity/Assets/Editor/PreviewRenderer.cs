@@ -18,7 +18,7 @@ namespace LToLocal.EditorTools
             var scenes = new (string path, string name)[]
             {
                 (ProjectSetup.WolverhamptonScene, "wolverhampton"), (ProjectSetup.RingRoadScene, "ringroad"),
-                (ProjectSetup.CoventryScene, "coventry"), (ProjectSetup.MotorwayScene, "m54"),
+                (ProjectSetup.CoventryScene, "coventry"), (ProjectSetup.MotorwayScene, "m54"), (ProjectSetup.QueslettScene, "queslett"),
             };
             foreach (var (path, name) in scenes)
             {
@@ -60,6 +60,26 @@ namespace LToLocal.EditorTools
             cam.transform.SetPositionAndRotation(node - fwd * 55f + new Vector3(0, 5.5f, 0), Quaternion.Euler(8, heading, 0));
             Save(cam, "Builds/Previews/taper_driver.png");
             Debug.Log("[LToLocal] Taper previews written.");
+        }
+
+        /// <summary>The Queslett roundabout from one approach, to check the signs and chevron boards:
+        /// Unity -batchmode -projectPath unity -executeMethod LToLocal.EditorTools.PreviewRenderer.RenderQueslettApproach -quit</summary>
+        public static void RenderQueslettApproach()
+        {
+            Directory.CreateDirectory("Builds/Previews");
+            EditorSceneManager.OpenScene(ProjectSetup.QueslettScene);
+            var game = Object.FindAnyObjectByType<DriveGame>();
+            var cam = game.chaseCamera;
+            Save(cam, "Builds/Previews/_warmup.png");
+            cam.fieldOfView = 60f;
+            cam.nearClipPlane = 0.3f;
+            var sign = new Vector3(-39.589f, 0f, -27.489f); // the first approach sign (rs_1_1), drivers heading 17.5 degrees
+            float heading = 17.47f;
+            var fwd = Quaternion.Euler(0, heading, 0) * Vector3.forward;
+            cam.transform.SetPositionAndRotation(sign - fwd * 28f + Vector3.up * 3.2f, Quaternion.Euler(8, heading, 0));
+            Save(cam, "Builds/Previews/queslett_approach.png");
+            cam.transform.SetPositionAndRotation(new Vector3(0, 70, -15), Quaternion.Euler(90, 0, 0));
+            Save(cam, "Builds/Previews/queslett_top.png");
         }
 
         public static void RenderViews()

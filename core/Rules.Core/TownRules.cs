@@ -752,7 +752,15 @@ namespace LToLocal.Rules
             var junctions = new List<Vec2>();
             var conn = new int[g.Nodes.Count];
             foreach (var s in g.Segments) if (s.Kind == SegmentKind.Connector && s.Node >= 0) conn[s.Node]++;
-            for (int i = 0; i < g.Nodes.Count; i++) if (g.Nodes[i].Signalised || conn[i] > 2) junctions.Add(g.Nodes[i].Centre);
+            // Nodes on or at a roundabout ring are judged by PackRoundaboutRule, not as ordinary turns (every bend round the ring is a "turn").
+            var ringIds = new HashSet<string>(ringLinkIds ?? Array.Empty<string>());
+            var ringNodes = new HashSet<int>();
+            foreach (var c in g.Segments)
+            {
+                if (c.Kind != SegmentKind.Connector || c.Node < 0 || c.FromLane < 0 || c.ToLane < 0) continue;
+                if (ringIds.Contains(g.Segments[c.FromLane].SourceId) || ringIds.Contains(g.Segments[c.ToLane].SourceId)) ringNodes.Add(c.Node);
+            }
+            for (int i = 0; i < g.Nodes.Count; i++) if ((g.Nodes[i].Signalised || conn[i] > 2) && !ringNodes.Contains(i)) junctions.Add(g.Nodes[i].Centre);
             foreach (var s in g.Segments)
             {
                 if (s.Kind != SegmentKind.Lane || s.EndNode < 0) continue;

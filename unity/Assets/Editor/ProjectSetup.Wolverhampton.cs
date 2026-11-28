@@ -181,6 +181,56 @@ namespace LToLocal.EditorTools
         /// Lane drops and gains from the pack's lane_changes.json (entries marked taper) as UK-style tapered dashed lines: a dropping
         /// lane's divider slants across to the road edge before the lane ends, and a new lane's divider slants out from the edge.
         /// </summary>
+        /// <summary>
+        /// Roundabout signs from the pack's roundabout_furniture.json: the blue "keep left" disc on each approach (Diagram 610) and the
+        /// chevron boards on the central island facing each approach (Diagram 515).
+        /// </summary>
+        private static void RoundaboutFurniture(Transform world, Palette m, Material black)
+        {
+            string file = CityFile("roundabout_furniture.json");
+            if (!File.Exists(file)) return;
+            var root = new GameObject("RoundaboutFurniture").transform;
+            root.SetParent(world, false);
+            int signs = 0, boards = 0;
+            foreach (var ro in MiniJson.Arr(MiniJson.Obj(MiniJson.Parse(File.ReadAllText(file)))["roundabouts"]))
+            {
+                var r = MiniJson.Obj(ro);
+                if (r.Get("roundaboutSigns") != null)
+                    foreach (var so in MiniJson.Arr(r["roundaboutSigns"]))
+                    {
+                        var s = MiniJson.Obj(so);
+                        var t = new GameObject("KeepLeftSign").transform;
+                        t.SetParent(root, false);
+                        t.SetPositionAndRotation(new Vector3((float)MiniJson.Num(s["x"]), 0, (float)MiniJson.Num(s["z"])), Quaternion.Euler(0, (float)MiniJson.Num(s["heading"]), 0));
+                        Prim(PrimitiveType.Cylinder, "Pole", t, new Vector3(0, 1.1f, 0.05f), new Vector3(0.08f, 1.1f, 0.08f), m.Pole);
+                        Prim(PrimitiveType.Cylinder, "Disc", t, new Vector3(0, 2.3f, 0), new Vector3(0.8f, 0.02f, 0.8f), m.SignBlue, new Vector3(90, 0, 0));
+                        // A white arrow pointing down and to the left.
+                        Prim(PrimitiveType.Cube, "Arrow", t, new Vector3(0.04f, 2.3f, -0.03f), new Vector3(0.06f, 0.46f, 0.01f), m.White, new Vector3(0, 0, 45));
+                        Prim(PrimitiveType.Cube, "Head1", t, new Vector3(-0.17f, 2.17f, -0.03f), new Vector3(0.06f, 0.22f, 0.01f), m.White, new Vector3(0, 0, -10));
+                        Prim(PrimitiveType.Cube, "Head2", t, new Vector3(-0.07f, 2.07f, -0.03f), new Vector3(0.22f, 0.06f, 0.01f), m.White, new Vector3(0, 0, 10));
+                        signs++;
+                    }
+                if (r.Get("chevronBoards") != null)
+                    foreach (var co in MiniJson.Arr(r["chevronBoards"]))
+                    {
+                        var c = MiniJson.Obj(co);
+                        var t = new GameObject("ChevronBoard").transform;
+                        t.SetParent(root, false);
+                        t.SetPositionAndRotation(new Vector3((float)MiniJson.Num(c["x"]), 0, (float)MiniJson.Num(c["z"])), Quaternion.Euler(0, (float)MiniJson.Num(c["heading"]), 0));
+                        Prim(PrimitiveType.Cylinder, "Post", t, new Vector3(0, 0.7f, 0.05f), new Vector3(0.07f, 0.7f, 0.07f), m.Pole);
+                        Prim(PrimitiveType.Cube, "Board", t, new Vector3(0, 1.6f, 0), new Vector3(1.3f, 0.85f, 0.04f), black);
+                        // Two white chevrons pointing right (the island is on the driver's right as they go round).
+                        foreach (float dx in new[] { -0.28f, 0.2f })
+                        {
+                            Prim(PrimitiveType.Cube, "ChevronUp", t, new Vector3(dx, 1.74f, -0.03f), new Vector3(0.38f, 0.07f, 0.01f), m.White, new Vector3(0, 0, -35));
+                            Prim(PrimitiveType.Cube, "ChevronDown", t, new Vector3(dx, 1.46f, -0.03f), new Vector3(0.38f, 0.07f, 0.01f), m.White, new Vector3(0, 0, 35));
+                        }
+                        boards++;
+                    }
+            }
+            Debug.Log($"[LToLocal] {s_city}: {signs} roundabout signs and {boards} chevron boards drawn.");
+        }
+
         private static Vec2 LerpV(Vec2 a, Vec2 b, double t) => a + (b - a) * t;
 
         private static void DrawLaneTapers(MeshBuilder lines, RoadPack pack, RoadPackGraph built, float laneWidth)
@@ -645,6 +695,7 @@ namespace LToLocal.EditorTools
 
             // Direction signs and street-name plates placed by the content pipeline (real destinations from OSM).
             PlacedSigns(world, m, Mat("ZebraBlack", new Color(0.07f, 0.07f, 0.08f)), g, built.LaneWidthM);
+            RoundaboutFurniture(world, m, Mat("ChevronBlack", new Color(0.07f, 0.07f, 0.08f)));
 
             // One signal head per signalised approach (nearside lane), facing the drivers.
             var heads = new HashSet<string>();
