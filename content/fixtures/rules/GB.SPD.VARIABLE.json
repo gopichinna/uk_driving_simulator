@@ -1,0 +1,186 @@
+{
+  "fixtureFormatVersion": "0.1",
+  "ruleId": "GB.SPD.VARIABLE",
+  "hcRule": "Rule 261",
+  "drives": [
+    {
+      "id": "pass_49mph_under_50_gantry",
+      "kind": "pass",
+      "description": "Hold 49 mph (21.9 m/s) downstream of 50 mph red-circle gantry.",
+      "environment": {
+        "pack": "motorway",
+        "junctionKind": "gantry",
+        "speedLimitMph": 50
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 21.9,
+          "indicator": "off"
+        },
+        {
+          "t": 6,
+          "x": 0,
+          "z": 131.4,
+          "headingDeg": 0,
+          "speedMps": 21.9,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.SPD.VARIABLE",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 6.0
+        }
+      ]
+    },
+    {
+      "id": "pass_step_down_to_40",
+      "kind": "pass",
+      "description": "Adjust smoothly from 50 mph to 40 mph (17.9 m/s) before 40 gantry.",
+      "environment": {
+        "pack": "motorway",
+        "junctionKind": "gantry",
+        "speedLimitMph": 40
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 22.3,
+          "indicator": "off"
+        },
+        {
+          "t": 3,
+          "x": 0,
+          "z": 60.3,
+          "headingDeg": 0,
+          "speedMps": 17.9,
+          "indicator": "off"
+        },
+        {
+          "t": 6,
+          "x": 0,
+          "z": 114.0,
+          "headingDeg": 0,
+          "speedMps": 17.9,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.SPD.VARIABLE",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 6.0
+        }
+      ]
+    },
+    {
+      "id": "minor_54mph_brief_in_50",
+      "kind": "minor",
+      "description": "Drift to 54 mph (24.1 m/s) briefly past 50 mph gantry.",
+      "environment": {
+        "pack": "motorway",
+        "junctionKind": "gantry",
+        "speedLimitMph": 50
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 24.1,
+          "indicator": "off"
+        },
+        {
+          "t": 3,
+          "x": 0,
+          "z": 72.3,
+          "headingDeg": 0,
+          "speedMps": 24.1,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.SPD.VARIABLE",
+          "outcome": "fault",
+          "severity": "Driving",
+          "timeS": 2.0
+        }
+      ]
+    },
+    {
+      "id": "dangerous_68mph_50_gantry_queue",
+      "kind": "dangerous",
+      "description": "Cruise 68 mph (30.4 m/s) under 50 mph gantry approaching queue (ttc < 3.0 s).",
+      "environment": {
+        "pack": "motorway",
+        "junctionKind": "gantry",
+        "speedLimitMph": 50
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 30.4,
+          "indicator": "off"
+        },
+        {
+          "t": 3,
+          "x": 0,
+          "z": 91.2,
+          "headingDeg": 0,
+          "speedMps": 30.4,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "q1",
+          "kind": "car",
+          "keyframes": [
+            {
+              "t": 0,
+              "x": 0,
+              "z": 130,
+              "headingDeg": 0,
+              "speedMps": 10.0,
+              "indicator": "off"
+            },
+            {
+              "t": 3,
+              "x": 0,
+              "z": 160,
+              "headingDeg": 0,
+              "speedMps": 10.0,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.SPD.VARIABLE",
+          "outcome": "fault",
+          "severity": "Dangerous",
+          "timeS": 2.0
+        }
+      ]
+    }
+  ]
+}

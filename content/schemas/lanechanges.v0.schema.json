@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ltolocal.app/schemas/lanechanges.v0.schema.json",
+  "title": "L to Local Lane Changes v0",
+  "description": "Locations where forward lane count changes, merges, or diverges occur in a city RoadPack.",
+  "type": "object",
+  "required": ["laneChangesFormatVersion", "packId", "changes"],
+  "additionalProperties": false,
+  "properties": {
+    "laneChangesFormatVersion": { "const": "0.1" },
+    "packId": { "type": "string", "minLength": 1 },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "nodeId",
+          "x",
+          "z",
+          "headingDeg",
+          "fromLinkId",
+          "toLinkId",
+          "lanesBefore",
+          "lanesAfter",
+          "kind"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "nodeId": { "type": "string", "minLength": 1 },
+          "x": { "type": "number" },
+          "z": { "type": "number" },
+          "headingDeg": { "type": "number", "minimum": 0, "maximum": 360 },
+          "fromLinkId": { "type": "string", "minLength": 1 },
+          "toLinkId": { "type": "string", "minLength": 1 },
+          "joiningLinkId": { "type": "string", "minLength": 1 },
+          "lanesBefore": { "type": "integer", "minimum": 1 },
+          "lanesAfter": { "type": "integer", "minimum": 1 },
+          "kind": { "enum": ["lane_drop", "lane_gain", "merge", "diverge"] },
+          "side": { "enum": ["nearside", "offside"] }
+        }
+      }
+    }
+  }
+}

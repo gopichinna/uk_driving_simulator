@@ -1,0 +1,299 @@
+{
+  "fixtureFormatVersion": "0.1",
+  "ruleId": "GB.OVT.UNSAFE_PLACE",
+  "hcRule": "Rules 166-167",
+  "drives": [
+    {
+      "id": "pass_wait_before_blind_bend",
+      "kind": "pass",
+      "description": "Hold behind slow tractor before blind bend without crossing centreline.",
+      "environment": {
+        "pack": "rural_practice",
+        "junctionKind": "blind_bend",
+        "speedLimitMph": 60
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": -1.5,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 9.0,
+          "indicator": "off"
+        },
+        {
+          "t": 6,
+          "x": -1.5,
+          "z": 54.0,
+          "headingDeg": 0,
+          "speedMps": 9.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "tr",
+          "kind": "tractor",
+          "keyframes": [
+            {
+              "t": 0,
+              "x": -1.5,
+              "z": 25,
+              "headingDeg": 0,
+              "speedMps": 9.0,
+              "indicator": "off"
+            },
+            {
+              "t": 6,
+              "x": -1.5,
+              "z": 79,
+              "headingDeg": 0,
+              "speedMps": 9.0,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.OVT.UNSAFE_PLACE",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 6.0
+        }
+      ]
+    },
+    {
+      "id": "pass_overtake_clear_straight",
+      "kind": "pass",
+      "description": "Pass slow vehicle on straight with > 150 m forward visibility.",
+      "environment": {
+        "pack": "rural_practice",
+        "junctionKind": "straight",
+        "speedLimitMph": 60
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": -1.5,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 18.0,
+          "indicator": "off"
+        },
+        {
+          "t": 3,
+          "x": 1.5,
+          "z": 53.92,
+          "headingDeg": 0,
+          "speedMps": 18.0,
+          "indicator": "off"
+        },
+        {
+          "t": 6,
+          "x": -1.5,
+          "z": 107.83,
+          "headingDeg": 0,
+          "speedMps": 18.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "tr",
+          "kind": "tractor",
+          "keyframes": [
+            {
+              "t": 0,
+              "x": -1.5,
+              "z": 25,
+              "headingDeg": 0,
+              "speedMps": 9.0,
+              "indicator": "off"
+            },
+            {
+              "t": 6,
+              "x": -1.5,
+              "z": 79,
+              "headingDeg": 0,
+              "speedMps": 9.0,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.OVT.UNSAFE_PLACE",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 6.0
+        }
+      ]
+    },
+    {
+      "id": "minor_brief_peep_near_junction",
+      "kind": "minor",
+      "description": "Move slightly across centreline within 25 m of side junction before pulling back.",
+      "environment": {
+        "pack": "rural_practice",
+        "junctionKind": "side_road",
+        "speedLimitMph": 60,
+        "junctionCentres": [
+          {
+            "x": 0,
+            "z": 55
+          }
+        ]
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": -1.5,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 14.0,
+          "indicator": "off"
+        },
+        {
+          "t": 2,
+          "x": 0.5,
+          "z": 27.93,
+          "headingDeg": 0,
+          "speedMps": 14.0,
+          "indicator": "off"
+        },
+        {
+          "t": 4,
+          "x": -1.5,
+          "z": 55.86,
+          "headingDeg": 0,
+          "speedMps": 14.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "tr",
+          "kind": "tractor",
+          "keyframes": [
+            {
+              "t": 0,
+              "x": -1.5,
+              "z": 25,
+              "headingDeg": 0,
+              "speedMps": 10.0,
+              "indicator": "off"
+            },
+            {
+              "t": 4,
+              "x": -1.5,
+              "z": 65,
+              "headingDeg": 0,
+              "speedMps": 10.0,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.OVT.UNSAFE_PLACE",
+          "outcome": "fault",
+          "severity": "Driving",
+          "timeS": 2.0
+        }
+      ]
+    },
+    {
+      "id": "dangerous_overtake_brow_oncoming",
+      "kind": "dangerous",
+      "description": "Overtake before blind brow with oncoming car (ttc < 4.0 s).",
+      "environment": {
+        "pack": "rural_practice",
+        "junctionKind": "hill_brow",
+        "speedLimitMph": 60
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": -1.5,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 18.0,
+          "indicator": "off"
+        },
+        {
+          "t": 2,
+          "x": 1.5,
+          "z": 35.87,
+          "headingDeg": 0,
+          "speedMps": 18.0,
+          "indicator": "off"
+        },
+        {
+          "t": 4,
+          "x": 1.5,
+          "z": 71.87,
+          "headingDeg": 0,
+          "speedMps": 18.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "v1",
+          "kind": "van",
+          "keyframes": [
+            {
+              "t": 0,
+              "x": -1.5,
+              "z": 25,
+              "headingDeg": 0,
+              "speedMps": 10.0,
+              "indicator": "off"
+            },
+            {
+              "t": 4,
+              "x": -1.5,
+              "z": 65,
+              "headingDeg": 0,
+              "speedMps": 10.0,
+              "indicator": "off"
+            }
+          ]
+        },
+        {
+          "id": "onc",
+          "kind": "car",
+          "keyframes": [
+            {
+              "t": 0,
+              "x": 1.5,
+              "z": 110,
+              "headingDeg": 180,
+              "speedMps": 18.0,
+              "indicator": "off"
+            },
+            {
+              "t": 4,
+              "x": 1.5,
+              "z": 38,
+              "headingDeg": 180,
+              "speedMps": 18.0,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.OVT.UNSAFE_PLACE",
+          "outcome": "fault",
+          "severity": "Dangerous",
+          "timeS": 2.0
+        }
+      ]
+    }
+  ]
+}

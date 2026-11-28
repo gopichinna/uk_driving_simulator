@@ -1,0 +1,288 @@
+{
+  "fixtureFormatVersion": "0.1",
+  "ruleId": "GB.RBT.DOUBLE_MINI",
+  "hcRule": "Rules 189-190",
+  "drives": [
+    {
+      "id": "pass_yield_both_minis",
+      "kind": "pass",
+      "description": "Give way at first mini-roundabout, then yield to right at second.",
+      "environment": {
+        "pack": "suburb_practice",
+        "junctionKind": "double_mini",
+        "speedLimitMph": 30,
+        "junctionCentres": [
+          {
+            "x": 0,
+            "z": 20
+          },
+          {
+            "x": 0,
+            "z": 45
+          }
+        ]
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 8.0,
+          "indicator": "off"
+        },
+        {
+          "t": 2,
+          "x": 0,
+          "z": 12.0,
+          "headingDeg": 0,
+          "speedMps": 4.0,
+          "indicator": "off"
+        },
+        {
+          "t": 5,
+          "x": 0.0,
+          "z": 18.0,
+          "headingDeg": 0,
+          "speedMps": 0.0,
+          "indicator": "off"
+        },
+        {
+          "t": 7,
+          "x": 0.0,
+          "z": 18.0,
+          "headingDeg": 0,
+          "speedMps": 0.0,
+          "indicator": "off"
+        },
+        {
+          "t": 10,
+          "x": 0.0,
+          "z": 33.0,
+          "headingDeg": 0,
+          "speedMps": 10.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "r1",
+          "kind": "car",
+          "keyframes": [
+            {
+              "t": 0,
+              "x": 40,
+              "z": 45,
+              "headingDeg": 270,
+              "speedMps": 8.0,
+              "indicator": "off"
+            },
+            {
+              "t": 6,
+              "x": -8,
+              "z": 45,
+              "headingDeg": 270,
+              "speedMps": 8.0,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.RBT.DOUBLE_MINI",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 10.0
+        }
+      ]
+    },
+    {
+      "id": "pass_clear_both_minis",
+      "kind": "pass",
+      "description": "Cross both empty mini-roundabouts smoothly at 15 mph (6.7 m/s).",
+      "environment": {
+        "pack": "suburb_practice",
+        "junctionKind": "double_mini",
+        "speedLimitMph": 30,
+        "junctionCentres": [
+          {
+            "x": 0,
+            "z": 20
+          },
+          {
+            "x": 0,
+            "z": 45
+          }
+        ]
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 6.7,
+          "indicator": "off"
+        },
+        {
+          "t": 8,
+          "x": 0,
+          "z": 53.6,
+          "headingDeg": 0,
+          "speedMps": 6.7,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.RBT.DOUBLE_MINI",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 8.0
+        }
+      ]
+    },
+    {
+      "id": "minor_tight_second_mini",
+      "kind": "minor",
+      "description": "Clear first mini and enter second tightly in front of car from right (ttc = 2.8 s).",
+      "environment": {
+        "pack": "suburb_practice",
+        "junctionKind": "double_mini",
+        "speedLimitMph": 30,
+        "junctionCentres": [
+          {
+            "x": 0,
+            "z": 20
+          },
+          {
+            "x": 0,
+            "z": 45
+          }
+        ]
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 8.0,
+          "indicator": "off"
+        },
+        {
+          "t": 6,
+          "x": 0,
+          "z": 48.0,
+          "headingDeg": 0,
+          "speedMps": 8.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "r2",
+          "kind": "car",
+          "keyframes": [
+            {
+              "t": 0,
+              "x": 65,
+              "z": 45,
+              "headingDeg": 270,
+              "speedMps": 8.0,
+              "indicator": "off"
+            },
+            {
+              "t": 6,
+              "x": 17,
+              "z": 45,
+              "headingDeg": 270,
+              "speedMps": 8.0,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.RBT.DOUBLE_MINI",
+          "outcome": "fault",
+          "severity": "Driving",
+          "timeS": 5.5
+        }
+      ]
+    },
+    {
+      "id": "serious_cut_off_second_mini",
+      "kind": "serious",
+      "description": "Force car on second mini-roundabout from right to brake hard (> 2.5 m/s\u00b2).",
+      "environment": {
+        "pack": "suburb_practice",
+        "junctionKind": "double_mini",
+        "speedLimitMph": 30,
+        "junctionCentres": [
+          {
+            "x": 0,
+            "z": 20
+          },
+          {
+            "x": 0,
+            "z": 45
+          }
+        ]
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 10.0,
+          "indicator": "off"
+        },
+        {
+          "t": 5,
+          "x": 0,
+          "z": 50.0,
+          "headingDeg": 0,
+          "speedMps": 10.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "r3",
+          "kind": "car",
+          "keyframes": [
+            {
+              "t": 0,
+              "x": 42,
+              "z": 45,
+              "headingDeg": 270,
+              "speedMps": 9.0,
+              "indicator": "off"
+            },
+            {
+              "t": 4.5,
+              "x": 6,
+              "z": 45,
+              "headingDeg": 270,
+              "speedMps": 2.0,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.RBT.DOUBLE_MINI",
+          "outcome": "fault",
+          "severity": "Serious",
+          "timeS": 4.2
+        }
+      ]
+    }
+  ]
+}

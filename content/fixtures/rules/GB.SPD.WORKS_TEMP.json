@@ -1,0 +1,155 @@
+{
+  "fixtureFormatVersion": "0.1",
+  "ruleId": "GB.SPD.WORKS_TEMP",
+  "hcRule": "Rule 288",
+  "drives": [
+    {
+      "id": "pass_39mph_in_40_works",
+      "kind": "pass",
+      "description": "Hold 39 mph (17.4 m/s) through temporary 40 mph roadworks.",
+      "environment": {
+        "pack": "dual_carriageway",
+        "junctionKind": "roadworks",
+        "speedLimitMph": 40
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 17.4,
+          "indicator": "off"
+        },
+        {
+          "t": 6,
+          "x": 0,
+          "z": 104.4,
+          "headingDeg": 0,
+          "speedMps": 17.4,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.SPD.WORKS_TEMP",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 6.0
+        }
+      ]
+    },
+    {
+      "id": "pass_50mph_in_50_works",
+      "kind": "pass",
+      "description": "Hold 50 mph (22.3 m/s) until end-of-roadworks sign.",
+      "environment": {
+        "pack": "motorway",
+        "junctionKind": "roadworks",
+        "speedLimitMph": 50
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 22.3,
+          "indicator": "off"
+        },
+        {
+          "t": 6,
+          "x": 0,
+          "z": 133.8,
+          "headingDeg": 0,
+          "speedMps": 22.3,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.SPD.WORKS_TEMP",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 6.0
+        }
+      ]
+    },
+    {
+      "id": "minor_45mph_in_40_works",
+      "kind": "minor",
+      "description": "Drive 45 mph (20.1 m/s) for 3.0 s inside 40 mph roadworks.",
+      "environment": {
+        "pack": "dual_carriageway",
+        "junctionKind": "roadworks",
+        "speedLimitMph": 40
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 20.1,
+          "indicator": "off"
+        },
+        {
+          "t": 3,
+          "x": 0,
+          "z": 60.3,
+          "headingDeg": 0,
+          "speedMps": 20.1,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.SPD.WORKS_TEMP",
+          "outcome": "fault",
+          "severity": "Driving",
+          "timeS": 2.0
+        }
+      ]
+    },
+    {
+      "id": "serious_55mph_in_40_works",
+      "kind": "serious",
+      "description": "Pass 40 mph roadworks sign at 55 mph (24.6 m/s) for 3.0 s.",
+      "environment": {
+        "pack": "dual_carriageway",
+        "junctionKind": "roadworks",
+        "speedLimitMph": 40
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 24.6,
+          "indicator": "off"
+        },
+        {
+          "t": 3,
+          "x": 0,
+          "z": 73.8,
+          "headingDeg": 0,
+          "speedMps": 24.6,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.SPD.WORKS_TEMP",
+          "outcome": "fault",
+          "severity": "Serious",
+          "timeS": 1.8
+        }
+      ]
+    }
+  ]
+}

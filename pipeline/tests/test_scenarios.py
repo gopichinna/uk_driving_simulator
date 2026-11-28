@@ -122,3 +122,33 @@ def test_all_scenarios_on_new_city_packs_have_valid_anchors() -> None:
                     assert ev["anchor"] in ALLOWED_COURSE_ANCHORS[course], (
                         f"{path.name}: invalid event anchor {ev['anchor']} for {course}"
                     )
+
+
+def test_ring_and_dual_scenarios_start_on_multilane_link() -> None:
+    for path in sorted(SCENARIOS_DIR.glob("*.json")):
+        data = validate_scenario_file(path)
+        sid = data["scenarioId"]
+        if "ring" not in sid and "dual" not in sid:
+            continue
+        course = data["course"]
+        if course == "dual_carriageway":
+            continue  # Procedural 2-lane 40+ mph dual carriageway scene
+        anchors_path = REPO_ROOT / "content" / "cities" / course / "anchors.json"
+        rp_path = REPO_ROOT / "content" / "cities" / course / "roadpack.json"
+        anchors = {
+            a["id"]: a
+            for a in json.loads(anchors_path.read_text(encoding="utf-8"))["anchors"]
+        }
+        links = {
+            lk["id"]: lk
+            for lk in json.loads(rp_path.read_text(encoding="utf-8"))["links"]
+        }
+        anchor_id = data["anchor"]
+        assert anchor_id in anchors, f"{sid}: missing anchor {anchor_id} in {course}"
+        link = links[anchors[anchor_id]["linkId"]]
+        assert link.get("lanesForward", 1) >= 2, (
+            f"{sid}: start link {link['id']} has lanesForward={link.get('lanesForward')}"
+        )
+        assert link.get("speedLimitMph", 0) >= 40, (
+            f"{sid}: start link {link['id']} has speedLimitMph={link.get('speedLimitMph')}"
+        )

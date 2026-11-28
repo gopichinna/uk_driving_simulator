@@ -1,0 +1,192 @@
+{
+  "fixtureFormatVersion": "0.1",
+  "ruleId": "GB.BUS.LANE_HOURS",
+  "hcRule": "Rule 141",
+  "drives": [
+    {
+      "id": "pass_stay_general_lane",
+      "kind": "pass",
+      "description": "Keep in general traffic lane right of active bus lane.",
+      "environment": {
+        "pack": "coventry",
+        "junctionKind": "bus_lane",
+        "speedLimitMph": 30
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 2.0,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 11.0,
+          "indicator": "off"
+        },
+        {
+          "t": 6,
+          "x": 2.0,
+          "z": 66.0,
+          "headingDeg": 0,
+          "speedMps": 11.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.BUS.LANE_HOURS",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 6.0
+        }
+      ]
+    },
+    {
+      "id": "pass_enter_taper_at_junction",
+      "kind": "pass",
+      "description": "Enter dashed left-turn taper < 20 m before junction.",
+      "environment": {
+        "pack": "coventry",
+        "junctionKind": "bus_lane",
+        "speedLimitMph": 30,
+        "junctionCentres": [
+          {
+            "x": 0,
+            "z": 50
+          }
+        ]
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 2.0,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 10.0,
+          "indicator": "off"
+        },
+        {
+          "t": 3.5,
+          "x": 2.0,
+          "z": 35.0,
+          "headingDeg": 0,
+          "speedMps": 10.0,
+          "indicator": "off"
+        },
+        {
+          "t": 5,
+          "x": 0.0,
+          "z": 49.87,
+          "headingDeg": 0,
+          "speedMps": 10.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.BUS.LANE_HOURS",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 5.0
+        }
+      ]
+    },
+    {
+      "id": "minor_drive_bus_lane_5s",
+      "kind": "minor",
+      "description": "Drive 55 m down active bus lane for 5.0 s.",
+      "environment": {
+        "pack": "coventry",
+        "junctionKind": "bus_lane",
+        "speedLimitMph": 30
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": -1.5,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 11.0,
+          "indicator": "off"
+        },
+        {
+          "t": 5,
+          "x": -1.5,
+          "z": 55.0,
+          "headingDeg": 0,
+          "speedMps": 11.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.BUS.LANE_HOURS",
+          "outcome": "fault",
+          "severity": "Driving",
+          "timeS": 2.5
+        }
+      ]
+    },
+    {
+      "id": "serious_block_bus_in_lane",
+      "kind": "serious",
+      "description": "Enter active bus lane and obstruct approaching bus (ttc < 3.0 s).",
+      "environment": {
+        "pack": "coventry",
+        "junctionKind": "bus_lane",
+        "speedLimitMph": 30
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": -1.5,
+          "z": 20,
+          "headingDeg": 0,
+          "speedMps": 6.0,
+          "indicator": "off"
+        },
+        {
+          "t": 4,
+          "x": -1.5,
+          "z": 44.0,
+          "headingDeg": 0,
+          "speedMps": 6.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "bus",
+          "kind": "bus",
+          "keyframes": [
+            {
+              "t": 0,
+              "x": -1.5,
+              "z": 0,
+              "headingDeg": 0,
+              "speedMps": 13.0,
+              "indicator": "off"
+            },
+            {
+              "t": 4,
+              "x": -1.5,
+              "z": 36,
+              "headingDeg": 0,
+              "speedMps": 5.0,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.BUS.LANE_HOURS",
+          "outcome": "fault",
+          "severity": "Serious",
+          "timeS": 2.5
+        }
+      ]
+    }
+  ]
+}
