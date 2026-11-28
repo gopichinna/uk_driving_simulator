@@ -233,6 +233,66 @@ namespace LToLocal.Rules.Tests
         }
     }
 
+    public class PedestrianPassingRuleTests
+    {
+        // A person stands in the road at (0, 30); the car drives north at the given speed, offset sideways by `offset` m (centre to centre).
+        private static List<RuleEvent> Pass(double mph, double offset, bool inRoad = true)
+        {
+            var rule = new PedestrianPassingRule { OnCarriageway = _ => inRoad };
+            var events = new List<RuleEvent>();
+            var s = new CarState { X = offset, Z = 0, Heading = 0, SpeedMps = mph / 2.236936 };
+            var ped = new Pedestrian { Id = 1, Position = new Vec2(0, 30) };
+            for (double t = 0; s.Z < 60; t += Drive.Dt)
+            {
+                rule.OnFrame(new DriverFrame(t, s, 0), new List<Pedestrian> { ped }, events);
+                s.Z += s.SpeedMps * Drive.Dt;
+            }
+            return events;
+        }
+
+        [Test] public void Pass_SlowAndWide() => Assert.That(Drive.Violations(Pass(15, 3.2)), Is.Empty);
+
+        [Test]
+        public void Pass_SlowAndWideEarnsGoodPractice() => Assert.That(Pass(15, 3.2).Single().Outcome, Is.EqualTo(RuleOutcome.GoodPractice));
+
+        [Test] public void Minor_WideButTooFast() => Assert.That(Pass(25, 3.2).Single().Severity, Is.EqualTo(Severity.Driving));
+
+        [Test] public void Serious_SlowButOnlyAMetreAndAHalf() => Assert.That(Pass(15, 2.4).Single().Severity, Is.EqualTo(Severity.Serious));
+
+        [Test] public void Dangerous_ThirtyFiveMphPastThem() => Assert.That(Pass(35, 3.5).Single().Severity, Is.EqualTo(Severity.Dangerous));
+
+        [Test] public void Dangerous_BrushingPastThem() => Assert.That(Pass(10, 1.2).Single().Severity, Is.EqualTo(Severity.Dangerous));
+
+        [Test]
+        public void PeopleCrossingAreLeftToTheCrossingRules()
+        {
+            var rule = new PedestrianPassingRule();
+            var events = new List<RuleEvent>();
+            var s = new CarState { X = 1.2, Z = 0, Heading = 0, SpeedMps = 13 };
+            var ped = new Pedestrian { Id = 1, Position = new Vec2(0, 30), State = PedState.Crossing };
+            for (double t = 0; s.Z < 60; t += Drive.Dt) { rule.OnFrame(new DriverFrame(t, s, 0), new List<Pedestrian> { ped }, events); s.Z += s.SpeedMps * Drive.Dt; }
+            Assert.That(events, Is.Empty);
+        }
+
+        [Test] public void PeopleOnThePavementAreNotJudged() => Assert.That(Pass(30, 1.2, inRoad: false), Is.Empty);
+
+        [Test]
+        public void StoppingBehindThemIsFine()
+        {
+            var rule = new PedestrianPassingRule();
+            var events = new List<RuleEvent>();
+            var s = new CarState { X = 0, Z = 0, Heading = 0, SpeedMps = 1.3 };
+            var ped = new Pedestrian { Id = 1, Position = new Vec2(0, 10) };
+            for (double t = 0; t < 8; t += Drive.Dt)
+            {
+                ped.Position = new Vec2(0, 10 + 1.3 * t);
+                rule.OnFrame(new DriverFrame(t, s, 0), new List<Pedestrian> { ped }, events);
+                s.Z += 1.3 * Drive.Dt;
+            }
+            Assert.That(events, Is.Empty);
+        }
+    }
+
     public class TheoryTestEdgeTests
     {
         private static TheorySetDef Set(int n = 3, int pass = 2, int minutes = 1)
