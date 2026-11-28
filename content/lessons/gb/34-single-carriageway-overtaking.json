@@ -1,0 +1,149 @@
+{
+  "lessonFormatVersion": "0.1",
+  "id": "gb-s5-34-single-carriageway-overtaking",
+  "stage": 5,
+  "order": 34,
+  "title": "Overtaking on two-way roads",
+  "freeTier": false,
+  "learnCard": {
+    "blocks": [
+      "Only overtake when the road ahead is clear and you can finish safely.",
+      "Check your mirrors, glance sideways, signal right, and leave plenty of room.",
+      "Move back to the left lane smoothly once you are well clear."
+    ],
+    "ruleIds": [
+      "GB.OBS.LANE_CHANGE",
+      "GB.GAP.TWO_SECOND",
+      "GB.SIG.TIMELY"
+    ],
+    "govUkUrl": "https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203",
+    "diagram": "content/lessons/gb/diagrams/gb-s5-34-single-carriageway-overtaking.png"
+  },
+  "scenarios": [
+    {
+      "id": "s5_34_overtake_clear",
+      "course": "rural_practice",
+      "anchor": "start",
+      "goal": "Keep a 2-second gap behind slower traffic, then pass cleanly when clear.",
+      "rulesJudged": [
+        "GB.GAP.TWO_SECOND",
+        "GB.OBS.LANE_CHANGE",
+        "GB.SIG.TIMELY"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.3,
+          0.6
+        ],
+        "cyclistShare": 0.05,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s5_34_overtake_cyclist",
+      "course": "rural_practice",
+      "anchor": "start",
+      "goal": "Signal early, pass the cyclist with safe room, and return to the left.",
+      "rulesJudged": [
+        "GB.OBS.LANE_CHANGE",
+        "GB.SIG.TIMELY"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.3,
+          0.6
+        ],
+        "cyclistShare": 0.05,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s5_34_overtake_cancel_signal",
+      "course": "rural_practice",
+      "anchor": "join",
+      "goal": "Complete your pass on the rural road and cancel your signal promptly.",
+      "rulesJudged": [
+        "GB.OBS.LANE_CHANGE",
+        "GB.SIG.TIMELY",
+        "GB.GAP.TWO_SECOND"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.3,
+          0.6
+        ],
+        "cyclistShare": 0.05,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 1,
+        "maxSerious": 0
+      }
+    }
+  ],
+  "variants": [
+    {
+      "id": "s5_34_overtake_clear_b",
+      "course": "rural_practice",
+      "anchor": "join",
+      "goal": "Replay variant: Pass the slow vehicle from the join anchor and cancel your signal.",
+      "rulesJudged": [
+        "GB.GAP.TWO_SECOND",
+        "GB.OBS.LANE_CHANGE",
+        "GB.SIG.TIMELY"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.3,
+          0.6
+        ],
+        "cyclistShare": 0.05,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s5_34_overtake_clear_c",
+      "course": "rural_practice",
+      "anchor": "start",
+      "goal": "Replay variant: Pass slower traffic in busier rural flow without cutting in.",
+      "rulesJudged": [
+        "GB.GAP.TWO_SECOND",
+        "GB.OBS.LANE_CHANGE",
+        "GB.SIG.TIMELY"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.3,
+          0.6
+        ],
+        "cyclistShare": 0.05,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 1,
+        "maxSerious": 0
+      }
+    }
+  ],
+  "recap": [
+    "Only overtake when the road ahead is clear and safe.",
+    "Signal, leave room, and move back left without cutting in."
+  ]
+}

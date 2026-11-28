@@ -1,0 +1,147 @@
+{
+  "lessonFormatVersion": "0.1",
+  "id": "gb-s5-35-national-speed-limit",
+  "stage": 5,
+  "order": 35,
+  "title": "National speed limit signs",
+  "freeTier": false,
+  "learnCard": {
+    "blocks": [
+      "A white circle with a black diagonal stripe means the national speed limit applies.",
+      "For cars, the national limit is 60 mph on two-way roads.",
+      "On divided roads and motorways, the national limit for cars is 70 mph."
+    ],
+    "ruleIds": [
+      "GB.SPD.OVER_LIMIT",
+      "GB.POS.KEEP_LEFT",
+      "GB.GAP.TWO_SECOND"
+    ],
+    "govUkUrl": "https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158",
+    "diagram": "content/lessons/gb/diagrams/gb-s5-35-national-speed-limit.png"
+  },
+  "scenarios": [
+    {
+      "id": "s5_35_nsl_single",
+      "course": "rural_practice",
+      "anchor": "start",
+      "goal": "Drive safely within the 60 mph two-way road national limit.",
+      "rulesJudged": [
+        "GB.SPD.OVER_LIMIT",
+        "GB.POS.KEEP_LEFT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.3,
+          0.6
+        ],
+        "cyclistShare": 0.05,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s5_35_nsl_dual_car",
+      "course": "dual_carriageway",
+      "anchor": "start",
+      "goal": "Keep left on the divided road and obey the 70 mph car limit.",
+      "rulesJudged": [
+        "GB.SPD.OVER_LIMIT",
+        "GB.POS.KEEP_LEFT",
+        "GB.GAP.TWO_SECOND"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.3,
+          0.6
+        ],
+        "cyclistShare": 0.0,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s5_35_nsl_transition",
+      "course": "rural_practice",
+      "anchor": "join",
+      "goal": "Adjust speed smoothly when speed signs change and keep a 2-second gap.",
+      "rulesJudged": [
+        "GB.SPD.OVER_LIMIT",
+        "GB.GAP.TWO_SECOND"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.3,
+          0.6
+        ],
+        "cyclistShare": 0.05,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 1,
+        "maxSerious": 0
+      }
+    }
+  ],
+  "variants": [
+    {
+      "id": "s5_35_nsl_single_b",
+      "course": "rural_practice",
+      "anchor": "join",
+      "goal": "Replay variant: Hold a steady speed within the limit from the join anchor.",
+      "rulesJudged": [
+        "GB.SPD.OVER_LIMIT",
+        "GB.POS.KEEP_LEFT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.3,
+          0.6
+        ],
+        "cyclistShare": 0.05,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s5_35_nsl_single_c",
+      "course": "dual_carriageway",
+      "anchor": "start",
+      "goal": "Replay variant: Keep left and hold a 2-second gap in heavier traffic.",
+      "rulesJudged": [
+        "GB.SPD.OVER_LIMIT",
+        "GB.POS.KEEP_LEFT",
+        "GB.GAP.TWO_SECOND"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.3,
+          0.6
+        ],
+        "cyclistShare": 0.0,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 1,
+        "maxSerious": 0
+      }
+    }
+  ],
+  "recap": [
+    "White circle with a black stripe means national speed limit.",
+    "For cars: 60 mph on two-way roads, 70 mph on divided roads."
+  ]
+}

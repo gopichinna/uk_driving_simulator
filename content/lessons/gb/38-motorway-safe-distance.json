@@ -1,0 +1,148 @@
+{
+  "lessonFormatVersion": "0.1",
+  "id": "gb-s6-38-motorway-safe-distance",
+  "stage": 6,
+  "order": 38,
+  "title": "Safe distance on a motorway",
+  "freeTier": false,
+  "learnCard": {
+    "blocks": [
+      "Keep at least a 2-second gap from the vehicle ahead in dry motorway traffic.",
+      "At 70 mph, typical overall stopping distance is 96 metres (315 feet).",
+      "At 60 mph it is 73 metres, and at 50 mph it is 53 metres."
+    ],
+    "ruleIds": [
+      "GB.GAP.TWO_SECOND",
+      "GB.SPD.OVER_LIMIT",
+      "GB.OBS.LANE_CHANGE"
+    ],
+    "govUkUrl": "https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158",
+    "diagram": "content/lessons/gb/diagrams/gb-s6-38-motorway-safe-distance.png"
+  },
+  "scenarios": [
+    {
+      "id": "s6_38_mwy_two_sec",
+      "course": "motorway",
+      "anchor": "start",
+      "goal": "Hold at least a 2-second gap behind motorway traffic at 60 to 70 mph.",
+      "rulesJudged": [
+        "GB.GAP.TWO_SECOND",
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.3,
+          0.6
+        ],
+        "cyclistShare": 0.0,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s6_38_mwy_fast_lane",
+      "course": "motorway",
+      "anchor": "start",
+      "goal": "Keep a safe 2-second gap while overtaking slower traffic cleanly.",
+      "rulesJudged": [
+        "GB.GAP.TWO_SECOND",
+        "GB.OBS.LANE_CHANGE",
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.3,
+          0.6
+        ],
+        "cyclistShare": 0.0,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s6_38_mwy_stopping_gap",
+      "course": "motorway",
+      "anchor": "join",
+      "goal": "Join smoothly, build a full 2-second gap, and stay within 70 mph.",
+      "rulesJudged": [
+        "GB.GAP.TWO_SECOND",
+        "GB.SPD.OVER_LIMIT",
+        "GB.OBS.LANE_CHANGE"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.3,
+          0.6
+        ],
+        "cyclistShare": 0.0,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 1,
+        "maxSerious": 0
+      }
+    }
+  ],
+  "variants": [
+    {
+      "id": "s6_38_mwy_two_sec_b",
+      "course": "motorway",
+      "anchor": "join",
+      "goal": "Replay variant: Merge from the join slip and hold a 2-second gap.",
+      "rulesJudged": [
+        "GB.GAP.TWO_SECOND",
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.3,
+          0.6
+        ],
+        "cyclistShare": 0.0,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s6_38_mwy_two_sec_c",
+      "course": "motorway",
+      "anchor": "start",
+      "goal": "Replay variant: Maintain a 2-second gap in dense 70 mph motorway traffic.",
+      "rulesJudged": [
+        "GB.GAP.TWO_SECOND",
+        "GB.OBS.LANE_CHANGE",
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.3,
+          0.6
+        ],
+        "cyclistShare": 0.0,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 1,
+        "maxSerious": 0
+      }
+    }
+  ],
+  "recap": [
+    "Keep at least a 2-second gap in dry motorway traffic.",
+    "At 50 mph stopping takes 53 m. At 60 mph it is 73 m, or 96 m at 70 mph."
+  ]
+}

@@ -158,20 +158,37 @@ Generated from `content/lessons/gb/*.json` and `content/countries/gb/rules.yaml`
 | 33 | A big four-way roundabout | `GB.SIG.TIMELY` | ✅ |
 | 33 | A big four-way roundabout | `GB.RBT.STAY_IN_LANE` | ✅ |
 | 33 | A big four-way roundabout | `GB.RBT.SIGNAL_APPROACH` | ✅ |
+| 34 | Overtaking on two-way roads | `GB.GAP.TWO_SECOND` | ✅ |
+| 34 | Overtaking on two-way roads | `GB.OBS.LANE_CHANGE` | ✅ |
+| 34 | Overtaking on two-way roads | `GB.SIG.TIMELY` | ✅ |
+| 35 | National speed limit signs | `GB.SPD.OVER_LIMIT` | ✅ |
+| 35 | National speed limit signs | `GB.POS.KEEP_LEFT` | ✅ |
+| 35 | National speed limit signs | `GB.GAP.TWO_SECOND` | ✅ |
+| 36 | Rural roads at 50 to 60 mph | `GB.SPD.OVER_LIMIT` | ✅ |
+| 36 | Rural roads at 50 to 60 mph | `GB.POS.KEEP_LEFT` | ✅ |
+| 36 | Rural roads at 50 to 60 mph | `GB.VRU.PASS_PEDESTRIAN` | ✅ |
+| 36 | Rural roads at 50 to 60 mph | `GB.GAP.TWO_SECOND` | ✅ |
+| 36 | Rural roads at 50 to 60 mph | `GB.VRU.PASS_CYCLIST` | ✅ |
+| 37 | Leaving a motorway | `GB.OBS.LANE_CHANGE` | ✅ |
+| 37 | Leaving a motorway | `GB.SIG.TIMELY` | ✅ |
+| 37 | Leaving a motorway | `GB.SPD.OVER_LIMIT` | ✅ |
+| 38 | Safe distance on a motorway | `GB.GAP.TWO_SECOND` | ✅ |
+| 38 | Safe distance on a motorway | `GB.SPD.OVER_LIMIT` | ✅ |
+| 38 | Safe distance on a motorway | `GB.OBS.LANE_CHANGE` | ✅ |
 
 ## Implemented Rule Practice Coverage (excluding mock test)
 
 | Rule ID | Practice Scenarios | Status |
 |---|---|---|
-| `GB.GAP.TWO_SECOND` | 12 | ✅ >= 2 |
+| `GB.GAP.TWO_SECOND` | 20 | ✅ >= 2 |
 | `GB.JCT.BOX` | 3 | ✅ >= 2 |
 | `GB.JCT.GIVE_WAY` | 5 | ✅ >= 2 |
 | `GB.JCT.H2_PEDESTRIANS` | 3 | ✅ >= 2 |
 | `GB.JCT.STOP_SIGN` | 3 | ✅ >= 2 |
 | `GB.JCT.TURN_FAR_GAP` | 5 | ✅ >= 2 |
 | `GB.JCT.TURN_NEAR` | 5 | ✅ >= 2 |
-| `GB.OBS.LANE_CHANGE` | 10 | ✅ >= 2 |
-| `GB.POS.KEEP_LEFT` | 11 | ✅ >= 2 |
+| `GB.OBS.LANE_CHANGE` | 18 | ✅ >= 2 |
+| `GB.POS.KEEP_LEFT` | 16 | ✅ >= 2 |
 | `GB.RBT.APPROACH_LANE` | 4 | ✅ >= 2 |
 | `GB.RBT.GIVE_WAY_RIGHT` | 9 | ✅ >= 2 |
 | `GB.RBT.SIGNAL_APPROACH` | 4 | ✅ >= 2 |
@@ -180,12 +197,13 @@ Generated from `content/lessons/gb/*.json` and `content/countries/gb/rules.yaml`
 | `GB.RBT.WRONG_WAY` | 3 | ✅ >= 2 |
 | `GB.SCH.SLOW` | 5 | ✅ >= 2 |
 | `GB.SIG.MISLEADING` | 2 | ✅ >= 2 |
-| `GB.SIG.TIMELY` | 17 | ✅ >= 2 |
-| `GB.SPD.OVER_LIMIT` | 19 | ✅ >= 2 |
+| `GB.SIG.TIMELY` | 23 | ✅ >= 2 |
+| `GB.SPD.OVER_LIMIT` | 30 | ✅ >= 2 |
 | `GB.TL.AMBER` | 3 | ✅ >= 2 |
 | `GB.TL.ASL` | 2 | ✅ >= 2 |
 | `GB.TL.RED` | 7 | ✅ >= 2 |
 | `GB.TL.RED_AMBER` | 2 | ✅ >= 2 |
-| `GB.VRU.PASS_CYCLIST` | 5 | ✅ >= 2 |
+| `GB.VRU.PASS_CYCLIST` | 6 | ✅ >= 2 |
+| `GB.VRU.PASS_PEDESTRIAN` | 2 | ✅ >= 2 |
 | `GB.XNG.ZEBRA` | 3 | ✅ >= 2 |
 | `GB.XNG.ZIGZAG_OVERTAKE` | 3 | ✅ >= 2 |

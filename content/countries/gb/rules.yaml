@@ -1075,6 +1075,10 @@ rules:
   verifiedOn: '2026-11-25'
   detection: '`lateral_clear_m` < 2 m'
   teachingMoment: Country lane lesson
+  implementation:
+    status: implemented
+    class: LToLocal.Rules.PedestrianPassingRule
+    file: core/Rules.Core/PedestrianPassingRule.cs
 - id: GB.VRU.CYCLE_LANE_SOLID
   group: H. Cyclists, horses, pedestrians in the road (VRU)
   plainEnglish: Don't drive or park in a cycle lane marked with a solid white line during its hours ("mandatory")
