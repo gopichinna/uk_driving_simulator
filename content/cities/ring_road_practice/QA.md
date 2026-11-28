@@ -5,3 +5,4 @@
 - **Join anchor:** `join` is placed on `l_123075131_0` (Chapel Ash Island, A4150, `lanesForward: 2`, `speedLimitMph: 40`).
 - **Attribution:** © OpenStreetMap contributors (ODbL 1.0).
 - Lane-change tapers: 32 of 846 entries (lane_drop=10, lane_gain=16, slip_merge=0, slip_diverge=6)
+- Slip-road joins: 6 (merge=0, diverge=6)

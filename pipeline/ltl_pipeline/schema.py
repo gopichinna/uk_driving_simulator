@@ -31,6 +31,9 @@ ROUNDABOUT_FURNITURE_SCHEMA_PATH = (
 ROUNDABOUTLANES_SCHEMA_PATH = (
     REPO_ROOT / "content" / "schemas" / "roundaboutlanes.v0.schema.json"
 )
+SLIPJOINS_SCHEMA_PATH = (
+    REPO_ROOT / "content" / "schemas" / "slipjoins.v0.schema.json"
+)
 GANTRY_MESSAGES_SCHEMA_PATH = (
     REPO_ROOT / "content" / "schemas" / "gantry-messages.v0.schema.json"
 )
@@ -111,6 +114,17 @@ def validate_roundaboutlanes_file(
     path: Path, schema_path: Path = ROUNDABOUTLANES_SCHEMA_PATH
 ) -> dict[str, Any]:
     """Load a roundabout_lanes.json file and validate it against roundaboutlanes.v0.schema.json."""
+    with path.open("r", encoding="utf-8") as f:
+        data = json.load(f)
+    schema = load_schema(schema_path)
+    jsonschema.validate(instance=data, schema=schema, format_checker=jsonschema.FormatChecker())
+    return data
+
+
+def validate_slipjoins_file(
+    path: Path, schema_path: Path = SLIPJOINS_SCHEMA_PATH
+) -> dict[str, Any]:
+    """Load a slip_joins.json file and validate it against slipjoins.v0.schema.json."""
     with path.open("r", encoding="utf-8") as f:
         data = json.load(f)
     schema = load_schema(schema_path)

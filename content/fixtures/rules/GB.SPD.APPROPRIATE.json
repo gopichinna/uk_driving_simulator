@@ -1,0 +1,163 @@
+{
+  "fixtureFormatVersion": "0.1",
+  "ruleId": "GB.SPD.APPROPRIATE",
+  "hcRule": "Rule 125",
+  "drives": [
+    {
+      "id": "pass_slow_for_sharp_bend",
+      "kind": "pass",
+      "description": "Ease from 50 mph to 26 mph before a tight rural bend.",
+      "environment": {
+        "pack": "rural_practice",
+        "junctionKind": "rural_bend",
+        "speedLimitMph": 60
+      },
+      "playerKeyframes": [
+        {
+          "t": 0.0,
+          "x": 0.0,
+          "z": 0.0,
+          "headingDeg": 0,
+          "speedMps": 22.3,
+          "indicator": "off"
+        },
+        {
+          "t": 2.95,
+          "x": 0.0,
+          "z": 50.0,
+          "headingDeg": 0,
+          "speedMps": 11.6,
+          "indicator": "off"
+        },
+        {
+          "t": 5.84,
+          "x": 15.0,
+          "z": 80.0,
+          "headingDeg": 60,
+          "speedMps": 11.6,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.SPD.APPROPRIATE",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 5.84
+        }
+      ]
+    },
+    {
+      "id": "pass_slow_past_parked_cars",
+      "kind": "pass",
+      "description": "Slow to 20 mph (8.9 m/s) past parked cars with pedestrians near kerb.",
+      "environment": {
+        "pack": "suburb_practice",
+        "junctionKind": "residential_street",
+        "speedLimitMph": 30
+      },
+      "playerKeyframes": [
+        {
+          "t": 0.0,
+          "x": 0.0,
+          "z": 0.0,
+          "headingDeg": 0,
+          "speedMps": 8.9,
+          "indicator": "off"
+        },
+        {
+          "t": 5.0,
+          "x": 0.0,
+          "z": 44.5,
+          "headingDeg": 0,
+          "speedMps": 8.9,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.SPD.APPROPRIATE",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 5.0
+        }
+      ]
+    },
+    {
+      "id": "minor_brisk_into_bend",
+      "kind": "minor",
+      "description": "Enter tight rural bend (safe speed 20 mph) at 30 mph (13.4 m/s).",
+      "environment": {
+        "pack": "rural_practice",
+        "junctionKind": "rural_bend",
+        "speedLimitMph": 60
+      },
+      "playerKeyframes": [
+        {
+          "t": 0.0,
+          "x": 0.0,
+          "z": 0.0,
+          "headingDeg": 0,
+          "speedMps": 13.4,
+          "indicator": "off"
+        },
+        {
+          "t": 3.84,
+          "x": 12.0,
+          "z": 50.0,
+          "headingDeg": 55,
+          "speedMps": 13.4,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.SPD.APPROPRIATE",
+          "outcome": "fault",
+          "severity": "Driving",
+          "timeS": 2.5
+        }
+      ]
+    },
+    {
+      "id": "serious_too_fast_tight_bend",
+      "kind": "serious",
+      "description": "Enter tight rural bend (safe speed 20 mph) at 48 mph (21.5 m/s).",
+      "environment": {
+        "pack": "rural_practice",
+        "junctionKind": "rural_bend",
+        "speedLimitMph": 60
+      },
+      "playerKeyframes": [
+        {
+          "t": 0.0,
+          "x": 0.0,
+          "z": 0.0,
+          "headingDeg": 0,
+          "speedMps": 21.5,
+          "indicator": "off"
+        },
+        {
+          "t": 2.89,
+          "x": 16.0,
+          "z": 60.0,
+          "headingDeg": 55,
+          "speedMps": 21.5,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.SPD.APPROPRIATE",
+          "outcome": "fault",
+          "severity": "Serious",
+          "timeS": 2.0
+        }
+      ]
+    }
+  ]
+}

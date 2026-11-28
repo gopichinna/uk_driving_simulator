@@ -1,0 +1,327 @@
+{
+  "fixtureFormatVersion": "0.1",
+  "ruleId": "GB.JCT.H3_CYCLISTS",
+  "hcRule": "Rule H3",
+  "drives": [
+    {
+      "id": "pass_wait_before_left_turn",
+      "kind": "pass",
+      "description": "Hold back before turning left until cyclist going straight up the nearside passes clear.",
+      "environment": {
+        "pack": "wolverhampton",
+        "junctionKind": "t_junction",
+        "speedLimitMph": 30,
+        "junctionCentres": [
+          {
+            "x": 0.0,
+            "z": 30.0
+          }
+        ]
+      },
+      "playerKeyframes": [
+        {
+          "t": 0.0,
+          "x": -1.75,
+          "z": 0.0,
+          "headingDeg": 0,
+          "speedMps": 7.0,
+          "indicator": "left"
+        },
+        {
+          "t": 6.86,
+          "x": -1.75,
+          "z": 24.0,
+          "headingDeg": 0,
+          "speedMps": 0.0,
+          "indicator": "left"
+        },
+        {
+          "t": 7.36,
+          "x": -1.75,
+          "z": 24.0,
+          "headingDeg": 0,
+          "speedMps": 0.0,
+          "indicator": "left"
+        },
+        {
+          "t": 11.69,
+          "x": -10.0,
+          "z": 31.0,
+          "headingDeg": 270,
+          "speedMps": 5.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "cyc",
+          "kind": "cyclist",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": -3.5,
+              "z": 5.0,
+              "headingDeg": 0,
+              "speedMps": 5.5,
+              "indicator": "off"
+            },
+            {
+              "t": 6.0,
+              "x": -3.5,
+              "z": 38.0,
+              "headingDeg": 0,
+              "speedMps": 5.5,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.JCT.H3_CYCLISTS",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 11.69
+        }
+      ]
+    },
+    {
+      "id": "pass_right_turn_yield_oncoming_cyclist",
+      "kind": "pass",
+      "description": "Yield at centre line to oncoming cyclist going straight ahead before turning right.",
+      "environment": {
+        "pack": "wolverhampton",
+        "junctionKind": "t_junction",
+        "speedLimitMph": 30,
+        "junctionCentres": [
+          {
+            "x": 0.0,
+            "z": 30.0
+          }
+        ]
+      },
+      "playerKeyframes": [
+        {
+          "t": 0.0,
+          "x": -1.1,
+          "z": 10.0,
+          "headingDeg": 0,
+          "speedMps": 5.0,
+          "indicator": "right"
+        },
+        {
+          "t": 7.2,
+          "x": -1.1,
+          "z": 28.0,
+          "headingDeg": 0,
+          "speedMps": 0.0,
+          "indicator": "right"
+        },
+        {
+          "t": 7.7,
+          "x": -1.1,
+          "z": 28.0,
+          "headingDeg": 0,
+          "speedMps": 0.0,
+          "indicator": "right"
+        },
+        {
+          "t": 11.53,
+          "x": 8.0,
+          "z": 31.0,
+          "headingDeg": 90,
+          "speedMps": 5.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "cyc",
+          "kind": "cyclist",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": 2.5,
+              "z": 50.0,
+              "headingDeg": 180,
+              "speedMps": 5.5,
+              "indicator": "off"
+            },
+            {
+              "t": 5.5,
+              "x": 2.5,
+              "z": 19.75,
+              "headingDeg": 180,
+              "speedMps": 5.5,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.JCT.H3_CYCLISTS",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 11.53
+        }
+      ]
+    },
+    {
+      "id": "minor_tight_turn_across_cyclist",
+      "kind": "minor",
+      "description": "Turn left ahead of approaching cyclist with 2.8 s TTC.",
+      "environment": {
+        "pack": "wolverhampton",
+        "junctionKind": "t_junction",
+        "speedLimitMph": 30,
+        "junctionCentres": [
+          {
+            "x": 0.0,
+            "z": 30.0
+          }
+        ]
+      },
+      "playerKeyframes": [
+        {
+          "t": 0.0,
+          "x": -1.75,
+          "z": 0.0,
+          "headingDeg": 0,
+          "speedMps": 8.0,
+          "indicator": "left"
+        },
+        {
+          "t": 4.01,
+          "x": -3.5,
+          "z": 30.0,
+          "headingDeg": 270,
+          "speedMps": 7.0,
+          "indicator": "left"
+        },
+        {
+          "t": 5.22,
+          "x": -12.0,
+          "z": 30.0,
+          "headingDeg": 270,
+          "speedMps": 7.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "cyc",
+          "kind": "cyclist",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": -3.5,
+              "z": 0.0,
+              "headingDeg": 0,
+              "speedMps": 5.0,
+              "indicator": "off"
+            },
+            {
+              "t": 4.0,
+              "x": -3.5,
+              "z": 20.0,
+              "headingDeg": 0,
+              "speedMps": 5.0,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.JCT.H3_CYCLISTS",
+          "outcome": "fault",
+          "severity": "Driving",
+          "timeS": 3.5
+        }
+      ]
+    },
+    {
+      "id": "serious_cut_across_cyclist_left_turn",
+      "kind": "serious",
+      "description": "Overtake cyclist and immediately turn left across their path, forcing hard braking.",
+      "environment": {
+        "pack": "wolverhampton",
+        "junctionKind": "t_junction",
+        "speedLimitMph": 30,
+        "junctionCentres": [
+          {
+            "x": 0.0,
+            "z": 30.0
+          }
+        ]
+      },
+      "playerKeyframes": [
+        {
+          "t": 0.0,
+          "x": -1.75,
+          "z": 0.0,
+          "headingDeg": 0,
+          "speedMps": 11.0,
+          "indicator": "left"
+        },
+        {
+          "t": 3.16,
+          "x": -3.5,
+          "z": 30.0,
+          "headingDeg": 270,
+          "speedMps": 8.0,
+          "indicator": "left"
+        },
+        {
+          "t": 4.22,
+          "x": -12.0,
+          "z": 30.0,
+          "headingDeg": 270,
+          "speedMps": 8.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "cyc",
+          "kind": "cyclist",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": -3.5,
+              "z": 12.0,
+              "headingDeg": 0,
+              "speedMps": 6.0,
+              "indicator": "off"
+            },
+            {
+              "t": 2.5,
+              "x": -3.5,
+              "z": 27.0,
+              "headingDeg": 0,
+              "speedMps": 6.0,
+              "indicator": "off"
+            },
+            {
+              "t": 3.5,
+              "x": -3.5,
+              "z": 28.5,
+              "headingDeg": 0,
+              "speedMps": 0.5,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.JCT.H3_CYCLISTS",
+          "outcome": "fault",
+          "severity": "Serious",
+          "timeS": 2.7
+        }
+      ]
+    }
+  ]
+}

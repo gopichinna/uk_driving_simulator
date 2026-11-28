@@ -6,3 +6,4 @@
 - **Size:** All files combined are well under 5 MB.
 - **Contents:** `roadpack.json` (97 nodes, 116 links, 70 `laneConnections`), `buildings.json`, `roundabout_furniture.json`, `routes.json` (3 legal connected routes covering 3 different exits).
 - Lane-change tapers: 0 of 54 entries (lane_drop=0, lane_gain=0, slip_merge=0, slip_diverge=0)
+- Slip-road joins: 0 (merge=0, diverge=0)

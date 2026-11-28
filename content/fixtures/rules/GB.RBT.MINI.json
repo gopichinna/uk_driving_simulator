@@ -1,0 +1,288 @@
+{
+  "fixtureFormatVersion": "0.1",
+  "ruleId": "GB.RBT.MINI",
+  "hcRule": "Rules 188, 192",
+  "drives": [
+    {
+      "id": "pass_slow_clean_arc",
+      "kind": "pass",
+      "description": "Approach mini-roundabout at 12 mph (5.4 m/s), signal right, and arc around the 3 m central disc.",
+      "environment": {
+        "pack": "coventry",
+        "junctionKind": "mini_roundabout",
+        "speedLimitMph": 30,
+        "junctionCentres": [
+          {
+            "x": 0.0,
+            "z": 20.0
+          }
+        ]
+      },
+      "playerKeyframes": [
+        {
+          "t": 0.0,
+          "x": 0.0,
+          "z": 0.0,
+          "headingDeg": 0,
+          "speedMps": 5.4,
+          "indicator": "right"
+        },
+        {
+          "t": 3.12,
+          "x": -2.7,
+          "z": 16.0,
+          "headingDeg": 340,
+          "speedMps": 5.0,
+          "indicator": "right"
+        },
+        {
+          "t": 4.58,
+          "x": 0.0,
+          "z": 22.8,
+          "headingDeg": 90,
+          "speedMps": 5.0,
+          "indicator": "left"
+        },
+        {
+          "t": 6.47,
+          "x": 10.0,
+          "z": 20.0,
+          "headingDeg": 90,
+          "speedMps": 6.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.RBT.MINI",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 6.47
+        }
+      ]
+    },
+    {
+      "id": "pass_yield_to_right_then_go",
+      "kind": "pass",
+      "description": "Stop at give-way line for a car from the right, then clear the central disc cleanly.",
+      "environment": {
+        "pack": "coventry",
+        "junctionKind": "mini_roundabout",
+        "speedLimitMph": 30,
+        "junctionCentres": [
+          {
+            "x": 0.0,
+            "z": 20.0
+          }
+        ],
+        "stopLines": [
+          {
+            "x": 0.0,
+            "z": 12.0,
+            "headingDeg": 0
+          }
+        ]
+      },
+      "playerKeyframes": [
+        {
+          "t": 0.0,
+          "x": 0.0,
+          "z": 2.0,
+          "headingDeg": 0,
+          "speedMps": 5.0,
+          "indicator": "off"
+        },
+        {
+          "t": 3.8,
+          "x": 0.0,
+          "z": 11.5,
+          "headingDeg": 0,
+          "speedMps": 0.0,
+          "indicator": "off"
+        },
+        {
+          "t": 4.5,
+          "x": 0.0,
+          "z": 11.5,
+          "headingDeg": 0,
+          "speedMps": 0.0,
+          "indicator": "off"
+        },
+        {
+          "t": 8.46,
+          "x": -2.7,
+          "z": 20.0,
+          "headingDeg": 0,
+          "speedMps": 4.5,
+          "indicator": "off"
+        },
+        {
+          "t": 10.43,
+          "x": 0.0,
+          "z": 30.0,
+          "headingDeg": 0,
+          "speedMps": 6.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "right_car",
+          "kind": "car",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": 18.0,
+              "z": 20.0,
+              "headingDeg": 270,
+              "speedMps": 7.0,
+              "indicator": "off"
+            },
+            {
+              "t": 4.0,
+              "x": -10.0,
+              "z": 20.0,
+              "headingDeg": 270,
+              "speedMps": 7.0,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.RBT.MINI",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 10.43
+        }
+      ]
+    },
+    {
+      "id": "minor_clip_disc_edge",
+      "kind": "minor",
+      "description": "Approach at 14 mph (6.3 m/s) and clip the edge of the painted central disc (distToCentre = 2.1 m).",
+      "environment": {
+        "pack": "coventry",
+        "junctionKind": "mini_roundabout",
+        "speedLimitMph": 30,
+        "junctionCentres": [
+          {
+            "x": 0.0,
+            "z": 20.0
+          }
+        ]
+      },
+      "playerKeyframes": [
+        {
+          "t": 0.0,
+          "x": 0.0,
+          "z": 0.0,
+          "headingDeg": 0,
+          "speedMps": 6.3,
+          "indicator": "off"
+        },
+        {
+          "t": 3.19,
+          "x": -2.1,
+          "z": 20.0,
+          "headingDeg": 0,
+          "speedMps": 6.3,
+          "indicator": "off"
+        },
+        {
+          "t": 5.52,
+          "x": 0.0,
+          "z": 34.5,
+          "headingDeg": 0,
+          "speedMps": 6.3,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.RBT.MINI",
+          "outcome": "fault",
+          "severity": "Driving",
+          "timeS": 3.2
+        }
+      ]
+    },
+    {
+      "id": "serious_cut_centre_and_fail_yield",
+      "kind": "serious",
+      "description": "Drive straight across the painted central disc at 24 mph (10.7 m/s) in front of traffic from the right.",
+      "environment": {
+        "pack": "coventry",
+        "junctionKind": "mini_roundabout",
+        "speedLimitMph": 30,
+        "junctionCentres": [
+          {
+            "x": 0.0,
+            "z": 20.0
+          }
+        ]
+      },
+      "playerKeyframes": [
+        {
+          "t": 0.0,
+          "x": 0.0,
+          "z": 0.0,
+          "headingDeg": 0,
+          "speedMps": 10.7,
+          "indicator": "off"
+        },
+        {
+          "t": 1.87,
+          "x": 0.2,
+          "z": 20.0,
+          "headingDeg": 0,
+          "speedMps": 10.7,
+          "indicator": "off"
+        },
+        {
+          "t": 3.51,
+          "x": 0.0,
+          "z": 37.5,
+          "headingDeg": 0,
+          "speedMps": 10.7,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "right_car",
+          "kind": "car",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": 14.0,
+              "z": 20.0,
+              "headingDeg": 270,
+              "speedMps": 6.0,
+              "indicator": "off"
+            },
+            {
+              "t": 2.0,
+              "x": 2.0,
+              "z": 20.0,
+              "headingDeg": 270,
+              "speedMps": 2.0,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.RBT.MINI",
+          "outcome": "fault",
+          "severity": "Serious",
+          "timeS": 1.9
+        }
+      ]
+    }
+  ]
+}

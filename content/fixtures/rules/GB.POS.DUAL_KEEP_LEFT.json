@@ -1,0 +1,217 @@
+{
+  "fixtureFormatVersion": "0.1",
+  "ruleId": "GB.POS.DUAL_KEEP_LEFT",
+  "hcRule": "Rule 137",
+  "drives": [
+    {
+      "id": "pass_left_lane_cruise",
+      "kind": "pass",
+      "description": "Cruise in left lane (lane 0) at 60 mph (26.8 m/s) on clear two-lane dual carriageway.",
+      "environment": {
+        "pack": "dual_carriageway",
+        "junctionKind": "dual_carriageway",
+        "speedLimitMph": 70
+      },
+      "playerKeyframes": [
+        {
+          "t": 0.0,
+          "x": -1.75,
+          "z": 0.0,
+          "headingDeg": 0,
+          "speedMps": 26.8,
+          "indicator": "off"
+        },
+        {
+          "t": 8.0,
+          "x": -1.75,
+          "z": 214.4,
+          "headingDeg": 0,
+          "speedMps": 26.8,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.POS.DUAL_KEEP_LEFT",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 8.0
+        }
+      ]
+    },
+    {
+      "id": "pass_overtake_then_return_left",
+      "kind": "pass",
+      "description": "Move to right lane to pass slower lorry, then return to left lane once 25 m clear.",
+      "environment": {
+        "pack": "dual_carriageway",
+        "junctionKind": "dual_carriageway",
+        "speedLimitMph": 70
+      },
+      "playerKeyframes": [
+        {
+          "t": 0.0,
+          "x": -1.75,
+          "z": 0.0,
+          "headingDeg": 0,
+          "speedMps": 26.8,
+          "indicator": "right"
+        },
+        {
+          "t": 2.0,
+          "x": 1.75,
+          "z": 53.6,
+          "headingDeg": 0,
+          "speedMps": 26.8,
+          "indicator": "off"
+        },
+        {
+          "t": 5.0,
+          "x": 1.75,
+          "z": 134.0,
+          "headingDeg": 0,
+          "speedMps": 26.8,
+          "indicator": "left"
+        },
+        {
+          "t": 7.0,
+          "x": -1.75,
+          "z": 187.6,
+          "headingDeg": 0,
+          "speedMps": 26.8,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "lorry",
+          "kind": "car",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": -1.75,
+              "z": 40.0,
+              "headingDeg": 0,
+              "speedMps": 18.0,
+              "indicator": "off"
+            },
+            {
+              "t": 7.0,
+              "x": -1.75,
+              "z": 166.0,
+              "headingDeg": 0,
+              "speedMps": 18.0,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.POS.DUAL_KEEP_LEFT",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 7.0
+        }
+      ]
+    },
+    {
+      "id": "minor_hog_right_lane_8s",
+      "kind": "minor",
+      "description": "Cruise in right lane (lane 1) for 8.0 s with empty left lane.",
+      "environment": {
+        "pack": "dual_carriageway",
+        "junctionKind": "dual_carriageway",
+        "speedLimitMph": 70
+      },
+      "playerKeyframes": [
+        {
+          "t": 0.0,
+          "x": 1.75,
+          "z": 0.0,
+          "headingDeg": 0,
+          "speedMps": 26.8,
+          "indicator": "off"
+        },
+        {
+          "t": 8.0,
+          "x": 1.75,
+          "z": 214.4,
+          "headingDeg": 0,
+          "speedMps": 26.8,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.POS.DUAL_KEEP_LEFT",
+          "outcome": "fault",
+          "severity": "Driving",
+          "timeS": 6.5
+        }
+      ]
+    },
+    {
+      "id": "serious_hog_right_lane_18s_blocking",
+      "kind": "serious",
+      "description": "Remain in right lane for 18.0 s while faster following car closes within 1.5 s.",
+      "environment": {
+        "pack": "dual_carriageway",
+        "junctionKind": "dual_carriageway",
+        "speedLimitMph": 70
+      },
+      "playerKeyframes": [
+        {
+          "t": 0.0,
+          "x": 1.75,
+          "z": 0.0,
+          "headingDeg": 0,
+          "speedMps": 22.0,
+          "indicator": "off"
+        },
+        {
+          "t": 18.0,
+          "x": 1.75,
+          "z": 396.0,
+          "headingDeg": 0,
+          "speedMps": 22.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "faster_car",
+          "kind": "car",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": 1.75,
+              "z": -60.0,
+              "headingDeg": 0,
+              "speedMps": 28.0,
+              "indicator": "off"
+            },
+            {
+              "t": 18.0,
+              "x": 1.75,
+              "z": 365.0,
+              "headingDeg": 0,
+              "speedMps": 22.0,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.POS.DUAL_KEEP_LEFT",
+          "outcome": "fault",
+          "severity": "Serious",
+          "timeS": 16.0
+        }
+      ]
+    }
+  ]
+}
