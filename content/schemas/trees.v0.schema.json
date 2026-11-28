@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ltolocal.app/schemas/trees.v0.schema.json",
+  "title": "L to Local Trees v0",
+  "description": "Tree and tree-row positions in a city RoadPack.",
+  "type": "object",
+  "required": ["treesFormatVersion", "packId", "trees"],
+  "additionalProperties": false,
+  "properties": {
+    "treesFormatVersion": { "const": "0.1" },
+    "packId": { "type": "string", "minLength": 1 },
+    "trees": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "x", "z", "size"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "x": { "type": "number" },
+          "z": { "type": "number" },
+          "size": { "enum": ["small", "medium", "large"] }
+        }
+      }
+    }
+  }
+}

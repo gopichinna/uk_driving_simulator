@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ltolocal.app/schemas/crossingfurniture.v0.schema.json",
+  "title": "L to Local Crossing Furniture v0",
+  "description": "Belisha beacons, signal poles, and button boxes at pedestrian crossings.",
+  "type": "object",
+  "required": ["crossingFurnitureFormatVersion", "packId", "crossings"],
+  "additionalProperties": false,
+  "properties": {
+    "crossingFurnitureFormatVersion": { "const": "0.1" },
+    "packId": { "type": "string", "minLength": 1 },
+    "crossings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["crossingId", "kind", "items"],
+        "additionalProperties": false,
+        "properties": {
+          "crossingId": { "type": "string", "minLength": 1 },
+          "kind": { "type": "string", "minLength": 1 },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["type", "x", "z", "heading"],
+              "additionalProperties": false,
+              "properties": {
+                "type": { "enum": ["belisha", "signal_pole", "button_box"] },
+                "x": { "type": "number" },
+                "z": { "type": "number" },
+                "heading": { "type": "number", "minimum": 0, "maximum": 360 }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

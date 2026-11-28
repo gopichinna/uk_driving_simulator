@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ltolocal.app/schemas/smallfurniture.v0.schema.json",
+  "title": "L to Local Small Street Furniture v0",
+  "description": "Bollards, benches, bus shelters, post boxes, and litter bins.",
+  "type": "object",
+  "required": ["smallFurnitureFormatVersion", "packId", "items"],
+  "additionalProperties": false,
+  "properties": {
+    "smallFurnitureFormatVersion": { "const": "0.1" },
+    "packId": { "type": "string", "minLength": 1 },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "x", "z", "heading"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "kind": { "enum": ["bollard", "bench", "shelter", "post_box", "bin"] },
+          "x": { "type": "number" },
+          "z": { "type": "number" },
+          "heading": { "type": "number", "minimum": 0, "maximum": 360 }
+        }
+      }
+    }
+  }
+}

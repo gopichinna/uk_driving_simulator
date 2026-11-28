@@ -8,3 +8,4 @@
 - Lane-change tapers: 0 of 54 entries (lane_drop=0, lane_gain=0, slip_merge=0, slip_diverge=0)
 - Slip-road joins: 0 (merge=0, diverge=0)
 - Furniture: direction_signs=14, speed_signs=40, street_names=66, bus_stops=5, warning_signs=0, pois=5, anchors=1
+- World props: street_lights=169, trees=109, crossing_furniture=2, small_furniture=3

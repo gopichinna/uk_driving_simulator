@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ltolocal.app/schemas/streetlights.v0.schema.json",
+  "title": "L to Local Street Lights v0",
+  "description": "Street lamp positions along roads in a city RoadPack.",
+  "type": "object",
+  "required": ["streetLightsFormatVersion", "packId", "lamps"],
+  "additionalProperties": false,
+  "properties": {
+    "streetLightsFormatVersion": { "const": "0.1" },
+    "packId": { "type": "string", "minLength": 1 },
+    "lamps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "x", "z", "heading", "side", "kind"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "x": { "type": "number" },
+          "z": { "type": "number" },
+          "heading": { "type": "number", "minimum": 0, "maximum": 360 },
+          "side": { "enum": ["nearside", "offside"] },
+          "kind": { "const": "lamp" },
+          "source": { "enum": ["osm", "inferred"] }
+        }
+      }
+    }
+  }
+}

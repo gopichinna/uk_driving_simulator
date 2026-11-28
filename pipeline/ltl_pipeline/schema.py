@@ -34,6 +34,18 @@ ROUNDABOUTLANES_SCHEMA_PATH = (
 SLIPJOINS_SCHEMA_PATH = (
     REPO_ROOT / "content" / "schemas" / "slipjoins.v0.schema.json"
 )
+STREETLIGHTS_SCHEMA_PATH = (
+    REPO_ROOT / "content" / "schemas" / "streetlights.v0.schema.json"
+)
+TREES_SCHEMA_PATH = (
+    REPO_ROOT / "content" / "schemas" / "trees.v0.schema.json"
+)
+CROSSINGFURNITURE_SCHEMA_PATH = (
+    REPO_ROOT / "content" / "schemas" / "crossingfurniture.v0.schema.json"
+)
+SMALLFURNITURE_SCHEMA_PATH = (
+    REPO_ROOT / "content" / "schemas" / "smallfurniture.v0.schema.json"
+)
 GANTRY_MESSAGES_SCHEMA_PATH = (
     REPO_ROOT / "content" / "schemas" / "gantry-messages.v0.schema.json"
 )
@@ -130,6 +142,34 @@ def validate_slipjoins_file(
     schema = load_schema(schema_path)
     jsonschema.validate(instance=data, schema=schema, format_checker=jsonschema.FormatChecker())
     return data
+
+
+def _validate_json_with_schema(path: Path, schema_path: Path) -> dict[str, Any]:
+    with path.open("r", encoding="utf-8") as f:
+        data = json.load(f)
+    schema = load_schema(schema_path)
+    jsonschema.validate(instance=data, schema=schema, format_checker=jsonschema.FormatChecker())
+    return data
+
+
+def validate_streetlights_file(path: Path) -> dict[str, Any]:
+    """Validate street_lights.json against streetlights.v0.schema.json."""
+    return _validate_json_with_schema(path, STREETLIGHTS_SCHEMA_PATH)
+
+
+def validate_trees_file(path: Path) -> dict[str, Any]:
+    """Validate trees.json against trees.v0.schema.json."""
+    return _validate_json_with_schema(path, TREES_SCHEMA_PATH)
+
+
+def validate_crossingfurniture_file(path: Path) -> dict[str, Any]:
+    """Validate crossing_furniture.json against crossingfurniture.v0.schema.json."""
+    return _validate_json_with_schema(path, CROSSINGFURNITURE_SCHEMA_PATH)
+
+
+def validate_smallfurniture_file(path: Path) -> dict[str, Any]:
+    """Validate small_furniture.json against smallfurniture.v0.schema.json."""
+    return _validate_json_with_schema(path, SMALLFURNITURE_SCHEMA_PATH)
 
 
 def validate_signs_file(path: Path, schema_path: Path = SIGNS_SCHEMA_PATH) -> dict[str, Any]:
