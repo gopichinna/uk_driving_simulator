@@ -25,11 +25,13 @@ namespace LToLocal.EditorTools
             var leavesHigh = new MeshBuilder();
             int lamps = 0, trees = 0;
             string source = "inferred";
+            var realLamps = new List<Vec2>();
+            var realTrees = new List<Vec2>();
 
             // ---- street lamps ----
             var lampFile = CityFile("street_lights.json");
             if (File.Exists(lampFile) && MiniJson.Parse(File.ReadAllText(lampFile)) is Dictionary<string, object> lroot
-                && (lroot.TryGetValue("streetLights", out var ll) || lroot.TryGetValue("lights", out ll)))
+                && (lroot.TryGetValue("lamps", out var ll) || lroot.TryGetValue("streetLights", out ll)))
             {
                 source = "street_lights.json";
                 foreach (var o in MiniJson.Arr(ll))
@@ -38,10 +40,10 @@ namespace LToLocal.EditorTools
                     var d = MiniJson.Obj(o);
                     var at = new Vec2(MiniJson.Num(d["x"]), MiniJson.Num(d["z"]));
                     double heading = d.TryGetValue("heading", out var hv) && hv is double hd ? hd * System.Math.PI / 180 : 0;
-                    if (!InBuilding(at)) { Lamp(poles, heads, at, heading); lamps++; }
+                    if (!InBuilding(at)) { Lamp(poles, heads, at, heading); lamps++; realLamps.Add(at); }
                 }
             }
-            else
+            // Roads the data does not cover get lamps by rule (every ~38 m), but never within 20 m of a real lamp.
             {
                 foreach (var l in pack.Links)
                 {
@@ -55,7 +57,7 @@ namespace LToLocal.EditorTools
                         var (p, h) = path.Sample(s);
                         int side = (i + (l.Id.GetHashCode() & 1)) % 2 == 0 ? 1 : -1; // alternate sides of the road
                         var at = p + Vec2.FromHeading(h).LeftNormal * (side * (rw / 2 + 1.0));
-                        if (InBuilding(at) || TooCloseToOtherRoad(built.Graph, at, 0.6)) continue;
+                        if (InBuilding(at) || TooCloseToOtherRoad(built.Graph, at, 0.6) || NearAny(realLamps, at, 20)) continue;
                         // The arm reaches over the road: the head points from the kerb towards the carriageway.
                         Lamp(poles, heads, at, h + (side > 0 ? System.Math.PI / 2 : -System.Math.PI / 2));
                         if (++lamps >= MaxLamps) break;
@@ -76,9 +78,10 @@ namespace LToLocal.EditorTools
                     if (InBuilding(at) || TooCloseToOtherRoad(built.Graph, at, 3.0)) continue;
                     Tree(trunks, leaves, leavesHigh, at, size == "small" ? 0.75f : size == "large" ? 1.3f : 1f, trees);
                     trees++;
+                    realTrees.Add(at);
                 }
             }
-            else
+            // Verges the data does not cover get trees by rule, never within 7 m of a real one.
             {
                 foreach (var l in pack.Links)
                 {
@@ -96,7 +99,7 @@ namespace LToLocal.EditorTools
                         int side = (hash >> 8 & 1) == 0 ? 1 : -1;
                         double off = rw / 2 + 3.2 + (hash >> 12 & 7) * 0.35;
                         var at = p + Vec2.FromHeading(h).LeftNormal * (side * off);
-                        if (InBuilding(at) || TooCloseToOtherRoad(built.Graph, at, 3.0)) continue;
+                        if (InBuilding(at) || TooCloseToOtherRoad(built.Graph, at, 3.0) || NearAny(realTrees, at, 7)) continue;
                         Tree(trunks, leaves, leavesHigh, at, 0.8f + (hash >> 16 & 7) * 0.08f, i);
                         if (++trees >= MaxTrees) break;
                     }
@@ -111,6 +114,79 @@ namespace LToLocal.EditorTools
             leaves.Save($"{MeshPrefix}_TreeLeaves", furniture, m.Leaves);
             leavesHigh.Save($"{MeshPrefix}_TreeTops", furniture, Mat("LeavesLight", new Color(0.30f, 0.62f, 0.28f)));
             Debug.Log($"[LToLocal] {s_city}: {lamps} street lamps ({source}) and {trees} trees drawn.");
+            CrossingAndSmallFurniture(furniture, m, built);
+        }
+
+        /// <summary>Belisha beacons, crossing signal poles and button boxes (crossing_furniture.json) and bollards, benches, shelters, post boxes and bins (small_furniture.json).</summary>
+        private static void CrossingAndSmallFurniture(Transform furniture, Palette m, RoadPackGraph built)
+        {
+            var poles = new MeshBuilder(); var orange = new MeshBuilder(); var black = new MeshBuilder(); var red = new MeshBuilder();
+            var wood = new MeshBuilder(); var glass = new MeshBuilder(); var green = new MeshBuilder(); var white = new MeshBuilder();
+            int crossings = 0, small = 0;
+            var cf = CityFile("crossing_furniture.json");
+            if (File.Exists(cf) && MiniJson.Parse(File.ReadAllText(cf)) is Dictionary<string, object> croot && croot.TryGetValue("crossings", out var cl))
+                foreach (var co in MiniJson.Arr(cl))
+                {
+                    var c = MiniJson.Obj(co);
+                    string kind = c.TryGetValue("kind", out var kv) ? kv as string ?? "" : "";
+                    foreach (var io in MiniJson.Arr(c["items"]))
+                    {
+                        var d = MiniJson.Obj(io);
+                        var at = new Vec2(MiniJson.Num(d["x"]), MiniJson.Num(d["z"]));
+                        double h = d.TryGetValue("heading", out var hv) && hv is double hd ? hd * System.Math.PI / 180 : 0;
+                        if (InBuilding(at) || TooCloseToOtherRoad(built.Graph, at, 0.2)) continue;
+                        string type = d.TryGetValue("type", out var tv) ? tv as string ?? "" : "";
+                        if (type == "belisha")
+                        {
+                            poles.Box(at, 0, 0.04, 0.04, 0f, 2.4f);
+                            orange.Frustum(at + new Vec2(0, 0), 0.22f, 0.22f, 2.4f, 2.8f, 8);   // the amber globe on top
+                        }
+                        else if (type == "signal_pole")
+                        {
+                            poles.Box(at, 0, 0.05, 0.05, 0f, 2.6f);
+                            black.Box(at + Vec2.FromHeading(h) * 0.1, h, 0.13, 0.08, 1.7f, 2.6f); // the signal head
+                        }
+                        else if (type == "button_box")
+                        {
+                            black.Box(at + Vec2.FromHeading(h) * 0.12, h, 0.08, 0.06, 1.0f, 1.3f);
+                        }
+                        crossings++;
+                    }
+                }
+            var sf = CityFile("small_furniture.json");
+            if (File.Exists(sf) && MiniJson.Parse(File.ReadAllText(sf)) is Dictionary<string, object> sroot && sroot.TryGetValue("items", out var sl))
+                foreach (var so in MiniJson.Arr(sl))
+                {
+                    var d = MiniJson.Obj(so);
+                    var at = new Vec2(MiniJson.Num(d["x"]), MiniJson.Num(d["z"]));
+                    double h = d.TryGetValue("heading", out var hv) && hv is double hd ? hd * System.Math.PI / 180 : 0;
+                    if (InBuilding(at) || TooCloseToOtherRoad(built.Graph, at, 0.2)) continue;
+                    switch (d.TryGetValue("kind", out var kv) ? kv as string ?? "" : "")
+                    {
+                        case "bollard": white.Box(at, 0, 0.07, 0.07, 0f, 0.9f); break;
+                        case "bench": wood.Box(at, h, 0.28, 0.8, 0.35f, 0.5f); wood.Box(at - Vec2.FromHeading(h + System.Math.PI / 2) * 0.28, h, 0.04, 0.8, 0.5f, 1.0f); break;
+                        case "shelter": glass.Box(at, h, 1.0, 1.8, 0f, 2.5f); break;
+                        case "post_box": red.Box(at, h, 0.22, 0.22, 0f, 1.2f); break;
+                        case "waste_basket": green.Box(at, 0, 0.16, 0.16, 0f, 0.9f); break;
+                        default: continue;
+                    }
+                    small++;
+                }
+            poles.Save($"{MeshPrefix}_CrossPoles", furniture, m.Pole);
+            orange.Save($"{MeshPrefix}_Beacons", furniture, Mat("Beacon", new Color(1f, 0.62f, 0.08f)));
+            black.Save($"{MeshPrefix}_CrossBoxes", furniture, Mat("SignalBox", new Color(0.08f, 0.08f, 0.09f)));
+            red.Save($"{MeshPrefix}_PostBoxes", furniture, Mat("PostBox", new Color(0.78f, 0.1f, 0.1f)));
+            wood.Save($"{MeshPrefix}_Benches", furniture, Mat("Bench", new Color(0.50f, 0.34f, 0.20f)));
+            glass.Save($"{MeshPrefix}_Shelters", furniture, Mat("Shelter", new Color(0.55f, 0.72f, 0.80f)));
+            green.Save($"{MeshPrefix}_Bins", furniture, Mat("Bin", new Color(0.18f, 0.35f, 0.22f)));
+            white.Save($"{MeshPrefix}_Bollards", furniture, Mat("Bollard", new Color(0.92f, 0.92f, 0.92f)));
+            Debug.Log($"[LToLocal] {s_city}: {crossings} crossing items and {small} small furniture items drawn.");
+        }
+
+        private static bool NearAny(List<Vec2> pts, Vec2 p, double within)
+        {
+            foreach (var q in pts) if ((q - p).Length < within) return true;
+            return false;
         }
 
         private static bool LitClass(string roadClass) =>
