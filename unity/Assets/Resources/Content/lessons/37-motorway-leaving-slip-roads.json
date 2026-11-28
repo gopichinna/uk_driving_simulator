@@ -1,0 +1,148 @@
+{
+  "lessonFormatVersion": "0.1",
+  "id": "gb-s6-37-motorway-leaving-slip-roads",
+  "stage": 6,
+  "order": 37,
+  "title": "Leaving a motorway",
+  "freeTier": false,
+  "learnCard": {
+    "blocks": [
+      "Watch for the three countdown markers at 300, 200, and 100 yards before your exit.",
+      "Move into the left-hand lane in good time and signal left early.",
+      "Do not slow down on the main motorway; reduce speed on the slip road."
+    ],
+    "ruleIds": [
+      "GB.OBS.LANE_CHANGE",
+      "GB.SIG.TIMELY",
+      "GB.SPD.OVER_LIMIT"
+    ],
+    "govUkUrl": "https://www.gov.uk/guidance/the-highway-code/motorways-253-to-273",
+    "diagram": "content/lessons/gb/diagrams/gb-s6-37-motorway-leaving-slip-roads.png"
+  },
+  "scenarios": [
+    {
+      "id": "s6_37_mwy_countdown",
+      "course": "motorway",
+      "anchor": "leave",
+      "goal": "Move left in good time at the countdown markers and signal for the exit.",
+      "rulesJudged": [
+        "GB.OBS.LANE_CHANGE",
+        "GB.SIG.TIMELY"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.3,
+          0.6
+        ],
+        "cyclistShare": 0.0,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s6_37_mwy_slip_exit",
+      "course": "motorway",
+      "anchor": "leave",
+      "goal": "Signal left early, leave cleanly on the slip road, and obey speed limits.",
+      "rulesJudged": [
+        "GB.OBS.LANE_CHANGE",
+        "GB.SIG.TIMELY",
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.3,
+          0.6
+        ],
+        "cyclistShare": 0.0,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s6_37_mwy_busy_exit",
+      "course": "motorway",
+      "anchor": "start",
+      "goal": "Plan your lane changes early in busy motorway traffic to make the exit safely.",
+      "rulesJudged": [
+        "GB.OBS.LANE_CHANGE",
+        "GB.SIG.TIMELY",
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.3,
+          0.6
+        ],
+        "cyclistShare": 0.0,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 1,
+        "maxSerious": 0
+      }
+    }
+  ],
+  "variants": [
+    {
+      "id": "s6_37_mwy_countdown_b",
+      "course": "motorway",
+      "anchor": "start",
+      "goal": "Replay variant: Move across to the left lane in good time from the start anchor.",
+      "rulesJudged": [
+        "GB.OBS.LANE_CHANGE",
+        "GB.SIG.TIMELY"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.3,
+          0.6
+        ],
+        "cyclistShare": 0.0,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s6_37_mwy_countdown_c",
+      "course": "motorway",
+      "anchor": "leave",
+      "goal": "Replay variant: Exit safely in heavy traffic without cutting across lanes.",
+      "rulesJudged": [
+        "GB.OBS.LANE_CHANGE",
+        "GB.SIG.TIMELY",
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.3,
+          0.6
+        ],
+        "cyclistShare": 0.0,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 1,
+        "maxSerious": 0
+      }
+    }
+  ],
+  "recap": [
+    "Move left in good time at the 300, 200, 100 yard markers.",
+    "Signal early and slow down only on the exit slip road."
+  ]
+}
