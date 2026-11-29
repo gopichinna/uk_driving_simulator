@@ -808,8 +808,12 @@ namespace LToLocal.Rules
             Roundabout = new PackRoundaboutRule(g, ringLinkIds ?? Array.Empty<string>(), side) { LaneData = roundaboutLanes, ApproachLaneOf = approachLaneOf };
             PedestrianPassing = new PedestrianPassingRule
             {
-                // Someone is "in the road" when they stand within a lane's width of a lane centreline.
-                OnCarriageway = p => { g.Nearest(p, out _, out double d, lanesOnly: true); return d <= 1.75; },
+                // Someone is "in the road" when they stand within a lane's width of a lane centreline; the road runs the way that lane runs.
+                RoadHeadingAt = p =>
+                {
+                    var seg = g.Nearest(p, out double s, out double d, lanesOnly: true);
+                    return seg != null && d <= 1.75 ? seg.Path.Sample(s).heading : (double?)null;
+                },
             };
             Crossings = new PedestrianCrossingRule(g.CrossingAreas);
             ZigZags = new ZigZagOvertakeRule(g.ZigZags);

@@ -281,7 +281,7 @@ namespace LToLocal.Rules.Tests
         // A person stands in the road at (0, 30); the car drives north at the given speed, offset sideways by `offset` m (centre to centre).
         private static List<RuleEvent> Pass(double mph, double offset, bool inRoad = true)
         {
-            var rule = new PedestrianPassingRule { OnCarriageway = _ => inRoad };
+            var rule = new PedestrianPassingRule { RoadHeadingAt = _ => inRoad ? 0.0 : (double?)null };
             var events = new List<RuleEvent>();
             var s = new CarState { X = offset, Z = 0, Heading = 0, SpeedMps = mph / 2.236936 };
             var ped = new Pedestrian { Id = 1, Position = new Vec2(0, 30) };
@@ -313,6 +313,18 @@ namespace LToLocal.Rules.Tests
             var events = new List<RuleEvent>();
             var s = new CarState { X = 1.2, Z = 0, Heading = 0, SpeedMps = 13 };
             var ped = new Pedestrian { Id = 1, Position = new Vec2(0, 30), State = PedState.Crossing };
+            for (double t = 0; s.Z < 60; t += Drive.Dt) { rule.OnFrame(new DriverFrame(t, s, 0), new List<Pedestrian> { ped }, events); s.Z += s.SpeedMps * Drive.Dt; }
+            Assert.That(events, Is.Empty);
+        }
+
+        [Test]
+        public void PeopleCrossingTheRoadAreNotJudgedAsPassedInTheRoad()
+        {
+            // The road runs north; the person is walking east across it. This is what most pedestrians on a road pack do.
+            var rule = new PedestrianPassingRule { RoadHeadingAt = _ => 0.0 };
+            var events = new List<RuleEvent>();
+            var s = new CarState { X = 1.2, Z = 0, Heading = 0, SpeedMps = 13 };
+            var ped = new Pedestrian { Id = 1, Position = new Vec2(0, 30), Heading = Math.PI / 2 };
             for (double t = 0; s.Z < 60; t += Drive.Dt) { rule.OnFrame(new DriverFrame(t, s, 0), new List<Pedestrian> { ped }, events); s.Z += s.SpeedMps * Drive.Dt; }
             Assert.That(events, Is.Empty);
         }

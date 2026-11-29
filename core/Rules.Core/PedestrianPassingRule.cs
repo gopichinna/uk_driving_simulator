@@ -10,7 +10,7 @@ namespace LToLocal.Rules
     ///   dangerous: less than <see cref="DangerousGapM"/> clearance, or faster than <see cref="DangerousMph"/>;
     ///   serious:   less than <see cref="MinGapM"/> clearance;
     ///   minor:     clearance fine but faster than <see cref="SlowMph"/>.
-    /// People crossing the road are judged by the crossing rules, and people on the pavement are not judged (<see cref="OnCarriageway"/> says who is in the road). Thresholds are PROPOSED values
+    /// Only people walking along the carriageway count; people crossing it (even at a side road) are left to the crossing rules, and people on the pavement are not judged (<see cref="RoadHeadingAt"/> says who is in the road and which way it runs). Thresholds are PROPOSED values
     /// pending ADI review.
     /// </summary>
     public sealed class PedestrianPassingRule
@@ -23,8 +23,14 @@ namespace LToLocal.Rules
         private readonly Dictionary<int, Pass> _passes = new Dictionary<int, Pass>();
         private readonly List<int> _seen = new List<int>();
 
-        /// <summary>Is this person in the carriageway? Defaults to everyone (a road pack would test the lane graph).</summary>
-        public Func<Vec2, bool> OnCarriageway = _ => true;
+        /// <summary>
+        /// The direction the road runs at this point if the point is in the carriageway, or null if it is not (on the pavement, say).
+        /// Left unset, everyone counts as walking along the road, as in the replay fixtures. A road pack uses the lane graph.
+        /// </summary>
+        public Func<Vec2, double?>? RoadHeadingAt;
+
+        /// <summary>A person whose walking direction is within this angle (cosine) of the road's direction is walking along it.</summary>
+        public double AlongTolerance = 0.75;
 
         public double WindowM = 10, MinGapM = 2.0, DangerousGapM = 1.0, SlowMph = 20, DangerousMph = 30;
 
@@ -36,7 +42,13 @@ namespace LToLocal.Rules
             _seen.Clear();
             foreach (var p in people)
             {
-                if (p.State == PedState.Crossing || !OnCarriageway(p.Position)) continue; // people crossing are covered by the crossing rules
+                if (p.State == PedState.Crossing) continue; // marked crossings are covered by the crossing rules
+                if (RoadHeadingAt != null)
+                {
+                    double? road = RoadHeadingAt(p.Position);
+                    if (road == null) continue;                                      // on the pavement
+                    if (Math.Abs(Math.Cos(p.Heading - road.Value)) < AlongTolerance) continue; // crossing the road, not walking along it
+                }
                 double along = (p.Position - centre).Dot(fwd);
                 _seen.Add(p.Id);
                 if (!_passes.TryGetValue(p.Id, out var ps)) { ps = new Pass(); _passes[p.Id] = ps; }
