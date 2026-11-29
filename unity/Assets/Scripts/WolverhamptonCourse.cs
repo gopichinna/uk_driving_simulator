@@ -113,7 +113,9 @@ namespace LToLocal.Game
                 for (int i = 0; i < kv.Value.backward.Count; i++) laneOf[kv.Value.backward[i]] = (kv.Key, i);
             }
             // Roundabouts on a road pack are judged by PackRoundaboutRule: signals, wrong way and (with lane data) the approach lane.
-            _rules = new TownRules(b.Graph, DrivingSide.Left, ringLinks, laneData, id => laneOf.TryGetValue(id, out var v) ? v : ((string, int)?)null);
+            var pavedLinks = new HashSet<string>();
+            foreach (var l in b.Pack.Links) if (l.Sidewalk != "none") pavedLinks.Add(l.Id);
+            _rules = new TownRules(b.Graph, DrivingSide.Left, ringLinks, laneData, id => laneOf.TryGetValue(id, out var v) ? v : ((string, int)?)null, id => pavedLinks.Contains(id));
             var (schoolCentres, schoolHeadings) = LoadSchoolZones();
             _school = new SchoolSlowRule(schoolCentres, schoolHeadings);
             _keepLeft = new KeepLeftRule(b.Graph, DrivingSide.Left);

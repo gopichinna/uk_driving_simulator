@@ -764,7 +764,8 @@ namespace LToLocal.Rules
     public sealed class TownRules
     {
         public TownRules(LaneGraph g, DrivingSide side = DrivingSide.Left, IEnumerable<string>? ringLinkIds = null,
-            RoundaboutLaneData? roundaboutLanes = null, Func<int, (string link, int lane)?>? approachLaneOf = null)
+            RoundaboutLaneData? roundaboutLanes = null, Func<int, (string link, int lane)?>? approachLaneOf = null,
+            Func<string, bool>? linkHasPavement = null)
         {
             var approaches = new List<TrafficLightRule.Approach>();
             var giveWays = new List<GiveWayRule.Line>();
@@ -812,7 +813,11 @@ namespace LToLocal.Rules
                 RoadHeadingAt = p =>
                 {
                     var seg = g.Nearest(p, out double s, out double d, lanesOnly: true);
-                    return seg != null && d <= 1.75 ? seg.Path.Sample(s).heading : (double?)null;
+                    if (seg == null || d > 1.75) return null;
+                    // On a road with pavements, a person drawn in the lane is a simulation artefact (their route runs over the road):
+                    // they belong on the pavement, so nobody is "walking in the road" there.
+                    if (linkHasPavement != null && linkHasPavement(seg.SourceId)) return null;
+                    return seg.Path.Sample(s).heading;
                 },
             };
             Crossings = new PedestrianCrossingRule(g.CrossingAreas);

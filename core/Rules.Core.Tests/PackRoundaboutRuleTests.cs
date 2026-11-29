@@ -207,6 +207,41 @@ namespace LToLocal.Rules.Tests
         }
 
         [Test]
+        public void PeopleOnRoadsWithPavementsAreNeverJudgedAsWalkingInTheRoad()
+        {
+            // On the Tettenhall pack about a quarter of the simulated pedestrians are drawn inside the lanes (their routes run over the road).
+            // On roads that have pavements they must not count as people walking in the road.
+            var dir = new DirectoryInfo(TestContext.CurrentContext.TestDirectory);
+            while (dir != null && !Directory.Exists(Path.Combine(dir.FullName, "content"))) dir = dir.Parent;
+            string c = Path.Combine(dir!.FullName, "content", "cities", "suburb_practice");
+            var pack = RoadPack.Parse(File.ReadAllText(Path.Combine(c, "roadpack.json")));
+            var b = new RoadPackGraph(pack);
+            var paved = new HashSet<string>(pack.Links.Where(l => l.Sidewalk != "none").Select(l => l.Id));
+            var rules = new TownRules(b.Graph, DrivingSide.Left, null, null, null, id => paved.Contains(id));
+            var routes = b.LoadPedestrianRoutes(File.ReadAllText(Path.Combine(c, "pedestrian_routes.json")));
+            var traffic = new TownTraffic(b.Graph, b.Signals, new TownTrafficParams { TargetCars = 2 }, 3);
+            var peds = new TownPedestrians(b.Graph, routes, 16, 5);
+            var away = new CarState { X = 1e6, Z = 1e6 };
+            int inRoadOnPaved = 0, judged = 0, samples = 0;
+            for (int i = 0; i < 50 * 200; i++)
+            {
+                peds.Step(0.02, traffic, away);
+                traffic.Step(0.02, away, i * 0.02);
+                if (i % 25 != 0) continue;
+                foreach (var p in peds.People)
+                {
+                    samples++;
+                    var seg = b.Graph.Nearest(p.Position, out _, out double d, lanesOnly: true);
+                    if (seg != null && d <= 1.75 && paved.Contains(seg.SourceId)) inRoadOnPaved++;
+                    if (rules.PedestrianPassing.RoadHeadingAt!(p.Position) != null) judged++;
+                }
+            }
+            Assert.That(samples, Is.GreaterThan(1000));
+            Assert.That(inRoadOnPaved, Is.GreaterThan(0), "the artefact this test guards against should actually occur on this pack");
+            Assert.That(judged, Is.LessThan(inRoadOnPaved / 4 + 1), "people on roads with pavements should almost never be judged");
+        }
+
+        [Test]
         public void TheOrdinaryTurnRulesDoNotFireAroundARoundabout()
         {
             // Without signals the roundabout signalling rules fault you (correctly), but the plain "left turn needs a signal" and
