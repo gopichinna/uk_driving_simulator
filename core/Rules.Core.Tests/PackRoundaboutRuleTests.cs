@@ -242,6 +242,21 @@ namespace LToLocal.Rules.Tests
         }
 
         [Test]
+        public void MiniRoundaboutsAreLeftOutOfTheOrdinaryTurnRules()
+        {
+            var dir = new DirectoryInfo(TestContext.CurrentContext.TestDirectory);
+            while (dir != null && !Directory.Exists(Path.Combine(dir.FullName, "content"))) dir = dir.Parent;
+            string c = Path.Combine(dir!.FullName, "content", "cities", "coventry");
+            var b = new RoadPackGraph(RoadPack.Parse(File.ReadAllText(Path.Combine(c, "roadpack.json"))));
+            var minis = MiniJson.Arr(MiniJson.Obj(MiniJson.Parse(File.ReadAllText(Path.Combine(c, "mini_roundabouts.json"))))["miniRoundabouts"])
+                .Select(o => { var m = MiniJson.Obj(o); return new Vec2(MiniJson.Num(m["x"]), MiniJson.Num(m["z"])); }).ToList();
+            int without = new TownRules(b.Graph, DrivingSide.Left).TurnJunctionCount;
+            int with = new TownRules(b.Graph, DrivingSide.Left, null, null, null, null, minis).TurnJunctionCount;
+            Assert.That(minis.Count, Is.GreaterThan(0));
+            Assert.That(with, Is.LessThan(without), "mini-roundabout nodes should no longer be watched as ordinary junctions");
+        }
+
+        [Test]
         public void TheOrdinaryTurnRulesDoNotFireAroundARoundabout()
         {
             // Without signals the roundabout signalling rules fault you (correctly), but the plain "left turn needs a signal" and

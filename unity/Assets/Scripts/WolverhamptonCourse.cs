@@ -115,7 +115,7 @@ namespace LToLocal.Game
             // Roundabouts on a road pack are judged by PackRoundaboutRule: signals, wrong way and (with lane data) the approach lane.
             var pavedLinks = new HashSet<string>();
             foreach (var l in b.Pack.Links) if (l.Sidewalk != "none") pavedLinks.Add(l.Id);
-            _rules = new TownRules(b.Graph, DrivingSide.Left, ringLinks, laneData, id => laneOf.TryGetValue(id, out var v) ? v : ((string, int)?)null, id => pavedLinks.Contains(id));
+            _rules = new TownRules(b.Graph, DrivingSide.Left, ringLinks, laneData, id => laneOf.TryGetValue(id, out var v) ? v : ((string, int)?)null, id => pavedLinks.Contains(id), LoadMiniRoundabouts());
             var (schoolCentres, schoolHeadings) = LoadSchoolZones();
             _school = new SchoolSlowRule(schoolCentres, schoolHeadings);
             _keepLeft = new KeepLeftRule(b.Graph, DrivingSide.Left);
@@ -125,6 +125,20 @@ namespace LToLocal.Game
                 foreach (var t in signalsRoot.GetComponentsInChildren<Transform>(true))
                     if (t.name.StartsWith("SignalHead_g") && int.TryParse(t.name.Substring("SignalHead_g".Length), out int group))
                         _heads.Add((group, Lamp(t, "Red"), Lamp(t, "Amber"), Lamp(t, "Green")));
+        }
+
+        /// <summary>Centres of the pack's mini-roundabouts (mini_roundabouts.json), so ordinary turn rules stay out of them.</summary>
+        private List<Vec2> LoadMiniRoundabouts()
+        {
+            var centres = new List<Vec2>();
+            var asset = Resources.Load<TextAsset>($"Content/{resourcePrefix}_mini_roundabouts");
+            if (asset != null && MiniJson.Parse(asset.text) is Dictionary<string, object> root && root.TryGetValue("miniRoundabouts", out var list))
+                foreach (var o in MiniJson.Arr(list))
+                {
+                    var m = MiniJson.Obj(o);
+                    centres.Add(new Vec2(MiniJson.Num(m["x"]), MiniJson.Num(m["z"])));
+                }
+            return centres;
         }
 
         /// <summary>School warning signs from the pack's warning_signs.json: where each one stands and the way its traffic is going.</summary>

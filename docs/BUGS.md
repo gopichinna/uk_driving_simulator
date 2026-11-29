@@ -12,3 +12,9 @@
 - **Fix:** people on roads that have pavements (`sidewalk` not `none`) are never judged by `GB.VRU.PASS_PEDESTRIAN`; the rule still works on roads without pavements (rural lanes). Test: `PeopleOnRoadsWithPavementsAreNeverJudgedAsWalkingInTheRoad`.
 - **Still to do (Hydrogen R52.1):** fix the pedestrian routes themselves so nobody is drawn walking along the carriageway.
 - **Check on the phone:** Tettenhall free drive at 25 to 30 mph for a minute; no "passed someone in the road" fault expected.
+
+## B2. Lane paths go straight through the middle of mini-roundabouts (open, blocks `GB.RBT.MINI`)
+- **Found:** 2026-11-29. In Coventry, the ring road and Tettenhall, the connector paths at mini-roundabout nodes pass within 0.2 to 0.3 m of the centre (a mini-roundabout is a 3 m painted disc you should go round). Aim assist and AI cars follow them straight across.
+- **Effect:** the rule in `docs/specs/mini-roundabouts.md` ("don't drive over the central disc") would fault a player who follows the guide line, so it is not implemented yet. Also the mini-roundabouts have no roundabout signalling or give-way-to-the-right judging.
+- **Done meanwhile:** the ordinary left-turn and right-turn rules now skip mini-roundabout nodes (`TownRules` takes the centres from `mini_roundabouts.json`).
+- **To do:** make `RoadPackGraph` build connectors that curve clockwise round the disc (radius about diameter/2 + 1.2 m) for nodes listed in `mini_roundabouts.json`, then implement `GB.RBT.MINI` (replay fixtures already exist) and a give-way-to-the-right check.

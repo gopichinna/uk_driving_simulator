@@ -765,7 +765,7 @@ namespace LToLocal.Rules
     {
         public TownRules(LaneGraph g, DrivingSide side = DrivingSide.Left, IEnumerable<string>? ringLinkIds = null,
             RoundaboutLaneData? roundaboutLanes = null, Func<int, (string link, int lane)?>? approachLaneOf = null,
-            Func<string, bool>? linkHasPavement = null)
+            Func<string, bool>? linkHasPavement = null, IReadOnlyList<Vec2>? miniRoundaboutCentres = null)
         {
             var approaches = new List<TrafficLightRule.Approach>();
             var giveWays = new List<GiveWayRule.Line>();
@@ -781,7 +781,10 @@ namespace LToLocal.Rules
                 if (c.Kind != SegmentKind.Connector || c.Node < 0 || c.FromLane < 0 || c.ToLane < 0) continue;
                 if (ringIds.Contains(g.Segments[c.FromLane].SourceId) || ringIds.Contains(g.Segments[c.ToLane].SourceId)) ringNodes.Add(c.Node);
             }
-            for (int i = 0; i < g.Nodes.Count; i++) if ((g.Nodes[i].Signalised || conn[i] > 2) && !ringNodes.Contains(i)) junctions.Add(g.Nodes[i].Centre);
+            // Mini-roundabouts are roundabouts too: a turn through one is not an ordinary left or right turn.
+            bool IsMini(Vec2 p) { if (miniRoundaboutCentres != null) foreach (var m in miniRoundaboutCentres) if ((m - p).Length < 8) return true; return false; }
+            for (int i = 0; i < g.Nodes.Count; i++) if ((g.Nodes[i].Signalised || conn[i] > 2) && !ringNodes.Contains(i) && !IsMini(g.Nodes[i].Centre)) junctions.Add(g.Nodes[i].Centre);
+            TurnJunctionCount = junctions.Count;
             foreach (var s in g.Segments)
             {
                 if (s.Kind != SegmentKind.Lane || s.EndNode < 0) continue;
@@ -829,6 +832,8 @@ namespace LToLocal.Rules
         public GiveWayRule GiveWay { get; }
         public StopSignRule StopSign { get; }
         public LeftTurnSignalRule LeftTurn { get; }
+        /// <summary>How many junctions the ordinary left and right turn rules watch (roundabouts and mini-roundabouts are left out).</summary>
+        public int TurnJunctionCount { get; }
         public RightTurnGapRule RightTurnGap { get; }
         public PackRoundaboutRule Roundabout { get; }
         public PedestrianPassingRule PedestrianPassing { get; }
