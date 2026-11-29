@@ -320,10 +320,11 @@ namespace LToLocal.Rules
     }
 
     /// <summary>
-    /// GB.SCH.SLOW (rule 208): slow down near schools. Within <see cref="RadiusM"/> of a school warning sign, doing more
-    /// than <see cref="LimitMph"/> (ASSUMPTION pending ADI review) for <see cref="SustainS"/> seconds is a driving fault,
-    /// or serious if anyone on foot is within <see cref="PeopleM"/> of the car. Passing through at or below the limit
-    /// earns good-practice feedback once per zone.
+    /// GB.SCH.SLOW (rule 208): slow down near schools. The school zone starts <see cref="ApproachM"/> before a school warning sign and
+    /// ends <see cref="PastM"/> after it, on the road the sign is on, for traffic going the way the sign faces. Inside it, doing more than
+    /// <see cref="LimitMph"/> (ASSUMPTION pending ADI review) for <see cref="SustainS"/> seconds is a driving fault, or serious if anyone
+    /// on foot is within <see cref="PeopleM"/> of the car. Passing through at or below the limit earns good-practice feedback once per zone.
+    /// Without sign headings (older tests and maps) a zone is a circle of <see cref="RadiusM"/> around the sign instead.
     /// </summary>
     public sealed class SchoolSlowRule
     {
@@ -331,14 +332,23 @@ namespace LToLocal.Rules
         private const string Source = "Highway Code rule 208";
 
         private readonly List<Vec2> _zones;
+        private readonly List<double>? _headings;
         private int _active = -1;
         private double _overSince = double.NaN;
         private Severity _reported;
         private bool _everOver;
 
-        public SchoolSlowRule(List<Vec2> zoneCentres) => _zones = zoneCentres;
+        public SchoolSlowRule(List<Vec2> zoneCentres, List<double>? signHeadingsRad = null)
+        {
+            _zones = zoneCentres;
+            _headings = signHeadingsRad != null && signHeadingsRad.Count == zoneCentres.Count ? signHeadingsRad : null;
+        }
 
         public double RadiusM = 100, LimitMph = 20, SustainS = 1.5, PeopleM = 15;
+        public double ApproachM = 90, PastM = 30, HalfWidthM = 14, HeadingToleranceRad = 1.05;
+
+        /// <summary>True while you are inside a school zone (the game shows a hint).</summary>
+        public bool InZone => _active >= 0;
 
         public void Reset()
         {
@@ -348,12 +358,22 @@ namespace LToLocal.Rules
             _everOver = false;
         }
 
+        private bool Inside(int i, in CarState ego, Vec2 c)
+        {
+            if (_headings == null) return (_zones[i] - c).Length <= RadiusM;
+            double h = _headings[i];
+            if (Math.Abs(LaneGraph.Angle(ego.Heading - h)) > HeadingToleranceRad) return false; // going the other way, or across
+            Vec2 dir = Vec2.FromHeading(h), d = c - _zones[i];
+            double along = d.Dot(dir), side = Math.Abs(d.Dot(dir.LeftNormal));
+            return along >= -ApproachM && along <= PastM && side <= HalfWidthM;
+        }
+
         public void OnFrame(in DriverFrame f, IReadOnlyList<Pedestrian> people, List<RuleEvent> output)
         {
             Vec2 c = CarBody.Centre(f.Ego);
             int inside = -1;
             for (int i = 0; i < _zones.Count; i++)
-                if ((_zones[i] - c).Length <= RadiusM) { inside = i; break; }
+                if (Inside(i, f.Ego, c)) { inside = i; break; }
 
             if (inside != _active)
             {

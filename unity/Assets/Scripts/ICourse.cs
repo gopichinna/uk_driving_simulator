@@ -10,6 +10,12 @@ namespace LToLocal.Game
     /// A practice area: its own traffic and its own rules. The player's car, cameras, mirrors, controls,
     /// speed rule and feedback live in <see cref="DriveGame"/> and are shared by every course.
     /// </summary>
+    /// <summary>Optional: a course that can tell the HUD where you are (for example a school zone).</summary>
+    public interface IAreaHint
+    {
+        string AreaHint { get; }
+    }
+
     public interface ICourse
     {
         string DisplayName { get; }

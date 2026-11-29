@@ -10,7 +10,7 @@ namespace LToLocal.Game
     /// AI traffic drives around the player; lights, give way, zebras and keeping left are judged, but only on data
     /// with confidence ≥ 0.7 (signal phases are always judged against what the game shows).
     /// </summary>
-    public sealed class WolverhamptonCourse : MonoBehaviour, ICourse, IScenarioWorld
+    public sealed class WolverhamptonCourse : MonoBehaviour, ICourse, IAreaHint, IScenarioWorld
     {
         public TrafficView trafficView;
         public Transform signalsRoot;
@@ -114,7 +114,8 @@ namespace LToLocal.Game
             }
             // Roundabouts on a road pack are judged by PackRoundaboutRule: signals, wrong way and (with lane data) the approach lane.
             _rules = new TownRules(b.Graph, DrivingSide.Left, ringLinks, laneData, id => laneOf.TryGetValue(id, out var v) ? v : ((string, int)?)null);
-            _school = new SchoolSlowRule(LoadSchoolZones());
+            var (schoolCentres, schoolHeadings) = LoadSchoolZones();
+            _school = new SchoolSlowRule(schoolCentres, schoolHeadings);
             _keepLeft = new KeepLeftRule(b.Graph, DrivingSide.Left);
             for (int i = 0; i < b.Signals.GroupCount; i++) _lights.Add(LightState.Red);
 
@@ -124,20 +125,27 @@ namespace LToLocal.Game
                         _heads.Add((group, Lamp(t, "Red"), Lamp(t, "Amber"), Lamp(t, "Green")));
         }
 
-        /// <summary>School warning signs from the pack's warning_signs.json (none if the pack has no such file).</summary>
-        private List<Vec2> LoadSchoolZones()
+        /// <summary>School warning signs from the pack's warning_signs.json: where each one stands and the way its traffic is going.</summary>
+        private (List<Vec2> centres, List<double> headings) LoadSchoolZones()
         {
-            var zones = new List<Vec2>();
+            var centres = new List<Vec2>();
+            var headings = new List<double>();
             var asset = Resources.Load<TextAsset>($"Content/{resourcePrefix}_warning_signs");
             if (asset != null && MiniJson.Parse(asset.text) is Dictionary<string, object> root && root.TryGetValue("warningSigns", out var list))
                 foreach (var o in MiniJson.Arr(list))
                 {
                     var s = MiniJson.Obj(o);
                     if (s.TryGetValue("kind", out var k) && (string)k == "school")
-                        zones.Add(new Vec2(MiniJson.Num(s["x"]), MiniJson.Num(s["z"])));
+                    {
+                        centres.Add(new Vec2(MiniJson.Num(s["x"]), MiniJson.Num(s["z"])));
+                        headings.Add(MiniJson.Num(s["heading"]) * System.Math.PI / 180);
+                    }
                 }
-            return zones;
+            return (centres, headings);
         }
+
+        /// <summary>A short hint for the HUD about where you are (for example "School zone").</summary>
+        public string AreaHint => _school != null && _school.InZone ? "School zone: drive slowly (20 mph or less)" : null;
 
         private static GameObject Lamp(Transform head, string colour)
         {

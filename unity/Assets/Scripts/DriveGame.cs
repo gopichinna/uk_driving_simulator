@@ -240,6 +240,14 @@ namespace LToLocal.Game
 
             // Speed
             GUI.Box(new Rect(W * 0.5f - H * 0.16f, H * 0.84f, H * 0.32f, H * 0.13f), $"{_curr.SpeedMph:0} mph", _hudStyle);
+            if (_course is IAreaHint ah && ah.AreaHint is string hint)
+            {
+                // An amber strip above the speed, so a school zone (or other area rule) is never a surprise.
+                var old = GUI.color;
+                GUI.color = new Color(1f, 0.78f, 0.2f, 0.95f);
+                GUI.Box(new Rect(W * 0.5f - W * 0.22f, H * 0.765f, W * 0.44f, H * 0.065f), hint, _buttonStyle);
+                GUI.color = old;
+            }
 
             // Speed limit (below the nearside mirror)
             double limit = _course.SpeedLimitMph(_curr);

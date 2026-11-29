@@ -8,6 +8,49 @@ using NUnit.Framework;
 namespace LToLocal.Rules.Tests
 {
     /// <summary>Edge cases for the rules added on 2026-11-27: STOP_SIGN, SCH.SLOW, TURN_NEAR and the theory test.</summary>
+    public class SchoolZoneDirectionTests
+    {
+        // A school sign at (0, 0) facing traffic that drives north (heading 0). Cars drive along x = `x`.
+        private static List<RuleEvent> Drive_(double x, double mph, bool north = true, double startZ = -150, double endZ = 150)
+        {
+            var rule = new SchoolSlowRule(new List<Vec2> { new Vec2(0, 0) }, new List<double> { 0 });
+            var events = new List<RuleEvent>();
+            var s = new CarState { X = x, Z = north ? startZ : endZ, Heading = north ? 0 : Math.PI, SpeedMps = mph / 2.236936 };
+            for (double t = 0; north ? s.Z < endZ : s.Z > startZ; t += Drive.Dt)
+            {
+                rule.OnFrame(new DriverFrame(t, s, 0), new List<Pedestrian>(), events);
+                s.Z += (north ? 1 : -1) * s.SpeedMps * Drive.Dt;
+            }
+            return events;
+        }
+
+        [Test] public void FastTowardsTheSignIsAFault() => Assert.That(Drive_(0, 30).Single().Severity, Is.EqualTo(Severity.Driving));
+        [Test] public void FastTheOtherWayPastTheSignIsNotJudged() => Assert.That(Drive_(0, 30, north: false), Is.Empty);
+        [Test] public void FastOnAParallelRoad30MetresAwayIsNotJudged() => Assert.That(Drive_(30, 30), Is.Empty);
+        [Test] public void SlowTowardsTheSignIsGoodPractice() => Assert.That(Drive_(0, 18).Single().Outcome, Is.EqualTo(RuleOutcome.GoodPractice));
+
+        [Test]
+        public void TheZoneStartsAboutNinetyMetresBeforeTheSignAndEndsThirtyAfter()
+        {
+            Assert.That(Drive_(0, 30, startZ: -80, endZ: -40), Is.Not.Empty, "inside the approach");
+            Assert.That(Drive_(0, 30, startZ: -140, endZ: -100), Is.Empty, "too far before the sign");
+            Assert.That(Drive_(0, 30, startZ: 40, endZ: 100), Is.Empty, "well past the sign");
+        }
+
+        [Test]
+        public void InZoneIsTrueInsideOnly()
+        {
+            var rule = new SchoolSlowRule(new List<Vec2> { new Vec2(0, 0) }, new List<double> { 0 });
+            var events = new List<RuleEvent>();
+            var s = new CarState { X = 0, Z = -50, Heading = 0, SpeedMps = 5 };
+            rule.OnFrame(new DriverFrame(0, s, 0), new List<Pedestrian>(), events);
+            Assert.That(rule.InZone, Is.True);
+            s.Z = 80;
+            rule.OnFrame(new DriverFrame(1, s, 0), new List<Pedestrian>(), events);
+            Assert.That(rule.InZone, Is.False);
+        }
+    }
+
     public class StopSignEdgeTests
     {
         /// <summary>Drives north at 3 m/s; if (stopLo, stopHi) is given, holds still for 1 s the first time the front is in that window.</summary>

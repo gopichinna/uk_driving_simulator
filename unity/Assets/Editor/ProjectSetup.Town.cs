@@ -337,6 +337,7 @@ namespace LToLocal.EditorTools
             var root = new GameObject("SchoolWarningSign").transform;
             root.SetParent(parent, false);
             root.SetPositionAndRotation(V(at, 0), Quaternion.Euler(0, (float)(trafficHeading * Mathf.Rad2Deg), 0));
+            root.localScale = Vector3.one * 1.6f; // easy to spot from a distance on a phone
             Prim(PrimitiveType.Cylinder, "Pole", root, new Vector3(0, 1.3f, 0.06f), new Vector3(0.08f, 1.3f, 0.08f), m.Pole);
             // Triangle: red frame from three bars, white middle, two small figures.
             float side = 0.9f, cy = 2.3f;
