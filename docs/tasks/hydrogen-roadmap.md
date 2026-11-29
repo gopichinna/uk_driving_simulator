@@ -449,6 +449,22 @@ For each file below: new schema (pre-agreed), generated from OSM for every pack 
 - [x] R51.5 **Sign audit (all packs).** Created `ltl_pipeline.sign_audit` and `test_sign_audit.py` across all 8 packs: checked 5,515 signs, removed 165 inside building footprints and 150 `< 3 m` duplicates, aligned 113 headings within 30 deg of local link tangent, and wrote `docs/specs/sign-audit.md`.
 - [x] R51.6 **Wrap-up.** Regenerated `CONTENT_HEALTH.md`, added dated note in `docs/08-parallel-work-plan.md` §6, and verified `ruff`, `pytest`, schema validation, and readability.
 
+## Round 52: pedestrian data audit and false-positive lap routes (pipeline data)
+Goal: help Claude find and prevent false faults like the "passed someone in the road" bug (`docs/BUGS.md` B1). Branch: `hydrogen/r52-pedestrian-audit-laps`, from `main`.
+
+- [ ] R52.1 **Pedestrian route audit.** For every pack with `pedestrian_routes.json`, classify each route and each leg of it as `crossing` (crosses the carriageway), `along_pavement` (walks along a footway at least 1.5 m outside the carriageway edge) or `along_road` (walks inside the carriageway or less than 1 m from its edge). Add a `kind` field per route (additive, pre-agreed) and write `docs/specs/pedestrian-audit.md` with counts per pack and the 20 worst offenders (the Tettenhall pack has 28 routes and 93% of their points are inside the carriageway, which is why crossings were being mistaken for people walking in the road). Fix routes that wrongly run along the carriageway edge. Add a test that no `along_pavement` route has a point inside the carriageway.
+- [ ] R52.2 **Pedestrian fixtures.** Add replayable drives for `GB.VRU.PASS_PEDESTRIAN` that match real map situations: person crossing a side road ahead (no fault), person standing at the kerb (no fault), person walking on the pavement beside the road (no fault), person walking along a road with no pavement (fault when over 20 mph), person stepping out in front (not this rule). Add `heading` for the person and `roadHeadingDeg` to the environment so the rule can tell crossing from walking along.
+- [ ] R52.3 **Zero-fault lap routes.** For each pack used as a course, define one `route.v0` lap of 2 to 4 minutes on legal roads that a careful driver can drive at the speed limit without breaking any implemented rule (signal, give way, speed, gaps, roundabouts, school zones). Put them in `content/cities/<pack>/lap.json` with the expected result `faults: 0`, and list in `docs/specs/lap-routes.md` the junctions, roundabouts, crossings and school signs each lap passes. Claude will drive these automatically to count false faults.
+- [ ] R52.4 **Wrap-up.** Regenerate reports, add a dated note in `docs/08` §6, `ruff`, `pytest` and the readability linter green, one PR titled `Hydrogen R52:`.
+
+## Round 53: school sign placement and a bug-report kit (pipeline data + docs)
+Branch: `hydrogen/r53-school-signs-bug-kit`. Start after R52.
+
+- [ ] R53.1 **School sign distances.** A tester saw a school zone fault while the nearest school sign was about 500 m away. For every pack, list each school warning sign with the distance to the nearest `amenity=school` building or site and to the next sign on the same link. Remove or move any school sign more than 150 m from a school, add the school's own `schoolId`, `schoolX`, `schoolZ` to each sign (additive), and add a test. Report counts in `docs/specs/school-signs.md`.
+- [ ] R53.2 **Zone data.** Add to each school sign `zoneStartM` (default 90) and `zoneEndM` (default 30) measured along its link, and a `school_zone_20` marker where the real road has a 20 mph school limit (OSM `maxspeed:conditional` or `traffic_sign=*school*`); say which signs are only advance warnings. Claude will read these instead of fixed defaults.
+- [ ] R53.3 **Bug-report kit.** Write `docs/testing/bug-report.md`: the 6 facts a tester should send (map, lesson or free drive, what they were doing, speed, the fault text, a screen recording), how to record the screen on the OnePlus 12, and where to put the file; plus `docs/testing/drive-scripts.md` with 3 scripted drives per pack (start, route, what should and should not fault) built from the `lap.json` and `routes.json` files.
+- [ ] R53.4 **Wrap-up.** Regenerate reports, add a dated note in `docs/08` §6, `ruff`, `pytest` and the readability linter green, one PR titled `Hydrogen R53:`.
+
 ---
 
 ## Requests from Claude
