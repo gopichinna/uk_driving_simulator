@@ -1,0 +1,158 @@
+{
+  "lessonFormatVersion": "0.1",
+  "id": "gb-s3-42-lights-and-crossings",
+  "stage": 3,
+  "order": 42,
+  "title": "Lights and crossings",
+  "titleKey": "lesson.gb-s3-42-lights-and-crossings.title",
+  "difficulty": 2,
+  "estimatedMinutes": 6,
+  "summary": "Stop behind the white line at signalled crossings and yield on flashing amber.",
+  "freeTier": false,
+  "learnCard": {
+    "blocks": [
+      "Stop behind the white line whenever a pelican, puffin, or toucan crossing shows red.",
+      "On flashing amber at a pelican crossing, give way to anyone still crossing.",
+      "Never stop on top of the crossing or overtake inside white zig-zag lines."
+    ],
+    "blockKeys": [
+      "lesson.gb-s3-42-lights-and-crossings.card.1",
+      "lesson.gb-s3-42-lights-and-crossings.card.2",
+      "lesson.gb-s3-42-lights-and-crossings.card.3"
+    ],
+    "ruleIds": [
+      "GB.XNG.LIGHT_CROSSINGS",
+      "GB.XNG.ZEBRA",
+      "GB.XNG.ZIGZAG_OVERTAKE"
+    ],
+    "govUkUrl": "https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203",
+    "diagram": "content/lessons/gb/diagrams/gb-s3-42-lights-and-crossings.png"
+  },
+  "scenarios": [
+    {
+      "id": "s3_42_cov_puffin_stop",
+      "course": "coventry",
+      "anchor": "start",
+      "goal": "Stop cleanly behind the white line at Coventry puffin crossings on red.",
+      "rulesJudged": [
+        "GB.XNG.LIGHT_CROSSINGS",
+        "GB.TL.RED"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.3,
+          0.45
+        ],
+        "cyclistShare": 0.1,
+        "pedestrianIntent": "cross",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s3_42_cov_pelican_amber",
+      "course": "coventry",
+      "anchor": "start",
+      "goal": "Yield to crossing pedestrians on flashing amber and wait until clear.",
+      "rulesJudged": [
+        "GB.XNG.LIGHT_CROSSINGS",
+        "GB.XNG.ZIGZAG_OVERTAKE"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.35,
+          0.5
+        ],
+        "cyclistShare": 0.1,
+        "pedestrianIntent": "random",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s3_42_cov_toucan_mixed",
+      "course": "coventry",
+      "anchor": "start",
+      "goal": "Keep toucan and zebra crossings clear in steady Coventry traffic.",
+      "rulesJudged": [
+        "GB.XNG.LIGHT_CROSSINGS",
+        "GB.XNG.ZEBRA"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.4,
+          0.6
+        ],
+        "cyclistShare": 0.15,
+        "pedestrianIntent": "random",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    }
+  ],
+  "variants": [
+    {
+      "id": "s3_42_cov_puffin_stop_b",
+      "course": "coventry",
+      "anchor": "start",
+      "label": "Dusk traffic",
+      "blurb": "Drive this scenario in dusk light with busier traffic.",
+      "goal": "Replay variant: Stop cleanly at Coventry crossings in dusk light.",
+      "rulesJudged": [
+        "GB.XNG.LIGHT_CROSSINGS",
+        "GB.TL.RED"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.45,
+          0.65
+        ],
+        "cyclistShare": 0.1,
+        "pedestrianIntent": "cross",
+        "timeOfDay": "dusk"
+      },
+      "passCriteria": {
+        "maxMinor": 1,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s3_42_cov_puffin_stop_c",
+      "course": "coventry",
+      "anchor": "start",
+      "label": "Busier road",
+      "blurb": "Handle heavier traffic with tighter minor-fault limits.",
+      "goal": "Replay variant: Handle busy Coventry crossings with zero serious faults.",
+      "rulesJudged": [
+        "GB.XNG.LIGHT_CROSSINGS",
+        "GB.XNG.ZIGZAG_OVERTAKE"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.55,
+          0.75
+        ],
+        "cyclistShare": 0.15,
+        "pedestrianIntent": "random",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 1,
+        "maxSerious": 0
+      }
+    }
+  ],
+  "recap": [
+    "Stop behind the white line on red and yield on flashing amber.",
+    "Keep crossings clear and never overtake inside white zig-zag lines."
+  ]
+}

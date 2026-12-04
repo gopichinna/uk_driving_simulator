@@ -11,7 +11,8 @@ namespace LToLocal.Rules
         public List<(double x, double z, double headingDeg)> StopLines = new List<(double, double, double)>();
         public double VehicleGreenS, AmberS, RedS, FlashingAmberS, PedestrianGreenS;
         public bool DefaultTiming;
-        public double CycleS => VehicleGreenS + AmberS + RedS + FlashingAmberS + PedestrianGreenS;
+        /// <summary>One full turn of the lights for traffic: green, amber, red (people cross during the red), then flashing amber on a pelican.</summary>
+        public double CycleS => VehicleGreenS + AmberS + RedS + FlashingAmberS;
 
         public static List<SignalledCrossing> ListFromJson(string json)
         {

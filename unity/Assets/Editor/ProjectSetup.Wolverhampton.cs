@@ -314,6 +314,54 @@ namespace LToLocal.EditorTools
             Debug.Log($"[LToLocal] {s_city}: {drawn} slip road joins drawn.");
         }
 
+        /// <summary>
+        /// Bus lanes (a red nearside lane with a solid edge line) and cycle lanes (a green strip beside the nearside lane, between it and the kerb: a solid line for a
+        /// mandatory lane, a broken one for an advisory lane), from bus_lanes.json and cycle_lanes.json. "left" is the left of the link's own
+        /// direction, which is the nearside lane going forward; "right" is the nearside lane of the other direction.
+        /// </summary>
+        private static void DrawLaneRestrictions(MeshBuilder lines, MeshBuilder bus, MeshBuilder cycle, RoadPack pack, RoadPackGraph built, float laneWidth)
+        {
+            var g = built.Graph;
+            int nBus = 0, nCycle = 0;
+            IEnumerable<int> Lanes(string linkId, string side, int minLanes)
+            {
+                if (!built.LinkLanes.TryGetValue(linkId, out var ll)) yield break;
+                if ((side == "left" || side == "both") && ll.forward.Count >= minLanes) yield return ll.forward[0];
+                if ((side == "right" || side == "both") && ll.backward.Count >= minLanes) yield return ll.backward[0];
+            }
+            string busFile = CityFile("bus_lanes.json"), cycleFile = CityFile("cycle_lanes.json");
+            if (File.Exists(busFile))
+                foreach (var o in MiniJson.Arr(MiniJson.Obj(MiniJson.Parse(File.ReadAllText(busFile)))["lanes"]))
+                {
+                    var e = MiniJson.Obj(o);
+                    foreach (int lane in Lanes(e["linkId"] as string ?? "", e["side"] as string ?? "left", 2)) // a lane that is the only one on its road is not a lane you can avoid
+                    {
+                        var pts = g.Segments[lane].Path.Points;
+                        bus.Strip(pts, laneWidth, 0.0122f);
+                        lines.Strip(Geo2.Offset(pts, laneWidth / 2 - 0.07), 0.14f, 0.0135f);
+                        nBus++;
+                    }
+                }
+            if (File.Exists(cycleFile))
+                foreach (var o in MiniJson.Arr(MiniJson.Obj(MiniJson.Parse(File.ReadAllText(cycleFile)))["lanes"]))
+                {
+                    var e = MiniJson.Obj(o);
+                    string kind = e["kind"] as string ?? "";
+                    if (kind == "cycle_track") continue; // a separate track, not part of the carriageway
+                    float cw = (float)System.Math.Max(1.2, System.Math.Min(2.0, e.Get("widthM") is double wm ? wm : 1.5));
+                    foreach (int lane in Lanes(e["linkId"] as string ?? "", e["side"] as string ?? "left", 1))
+                    {
+                        var pts = g.Segments[lane].Path.Points;
+                        cycle.Strip(Geo2.Offset(pts, laneWidth / 2 + cw / 2), cw, 0.0122f); // beside the driving lane, on the kerb side of its edge
+                        var inner = Geo2.Offset(pts, laneWidth / 2);
+                        if (kind == "mandatory_solid") lines.Strip(inner, 0.14f, 0.0135f);
+                        else Dashes(lines, new List<Vec2>(inner), 0.5, 1.5);
+                        nCycle++;
+                    }
+                }
+            Debug.Log($"[LToLocal] {s_city}: {nBus} bus lanes and {nCycle} cycle lanes drawn.");
+        }
+
         private static Vec2 LerpV(Vec2 a, Vec2 b, double t) => a + (b - a) * t;
 
         private static void DrawLaneTapers(MeshBuilder lines, RoadPack pack, RoadPackGraph built, float laneWidth)
@@ -701,6 +749,9 @@ namespace LToLocal.EditorTools
 
             DrawLaneTapers(lines, pack, built, w);
             DrawSlipJoins(lines, pack, built, w);
+            var busPaint = new MeshBuilder();
+            var cyclePaint = new MeshBuilder();
+            DrawLaneRestrictions(lines, busPaint, cyclePaint, pack, built, w);
 
             // Turning paths, and one surface per junction joining all its lane ends (convex hull).
             var atNode = new Dictionary<int, List<Vec2>>();
@@ -758,6 +809,8 @@ namespace LToLocal.EditorTools
             footways.Save($"{MeshPrefix}_Footways", world, pavement);
             lines.Save($"{MeshPrefix}_Lines", world, m.White);
             zebraWhite.Save($"{MeshPrefix}_Zebras", world, m.White);
+            busPaint.Save($"{MeshPrefix}_BusLanes", world, Mat("BusLane", new Color(0.72f, 0.25f, 0.25f)));
+            cyclePaint.Save($"{MeshPrefix}_CycleLanes", world, Mat("CycleLane", new Color(0.30f, 0.62f, 0.38f)));
 
             // Buildings (merged per colour).
             var signals = new GameObject("Signals").transform;

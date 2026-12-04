@@ -1,0 +1,117 @@
+using System;
+using System.Collections.Generic;
+using LToLocal.Sim;
+
+namespace LToLocal.Rules
+{
+    public enum CrossingPhase { Green, Amber, Red, FlashingAmber }
+
+    /// <summary>The lights of one signalled crossing as a repeating cycle (green, amber, red, flashing amber on a pelican), shifted by an offset so crossings are not all in step.</summary>
+    public sealed class CrossingSignalCycle
+    {
+        private readonly double _green, _amber, _red, _flash, _offset;
+        public CrossingSignalCycle(SignalledCrossing c, double offsetS)
+        {
+            _green = c.VehicleGreenS; _amber = c.AmberS; _red = c.RedS; _flash = c.FlashingAmberS; _offset = offsetS;
+            if (_green + _amber + _red + _flash < 5) { _green = 24; _amber = 3; _red = 10; _flash = 0; }
+        }
+
+        public double CycleS => _green + _amber + _red + _flash;
+
+        public CrossingPhase At(double timeS)
+        {
+            double t = (timeS + _offset) % CycleS;
+            if (t < 0) t += CycleS;
+            if (t < _green) return CrossingPhase.Green;
+            if (t < _green + _amber) return CrossingPhase.Amber;
+            if (t < _green + _amber + _red) return CrossingPhase.Red;
+            return CrossingPhase.FlashingAmber;
+        }
+
+        /// <summary>A repeatable offset from the crossing's id, so each crossing has its own place in the cycle.</summary>
+        public static double OffsetFor(string id, double cycleS)
+        {
+            int h = 17;
+            foreach (char ch in id) h = h * 31 + ch;
+            return (h & 0x7fffffff) % Math.Max(1, (int)cycleS);
+        }
+    }
+
+    /// <summary>
+    /// GB.XNG.LIGHT_CROSSINGS (rules 196 to 198): stop at the line when the crossing lights are red. Judged when the car's front crosses the stop line on a
+    /// red light: creeping over it slowly (under 2 m/s) is a minor fault, going over it is serious, and going over it at 3 m/s or more with a person
+    /// on the crossing is dangerous. Amber and flashing amber are not judged yet. ASSUMPTIONs pending ADI review (docs/specs/r60-rule-specs.md).
+    /// </summary>
+    public sealed class LightCrossingRule
+    {
+        public const string RuleId = "GB.XNG.LIGHT_CROSSINGS";
+        private const string Source = "Highway Code rules 196 to 198";
+        public double CreepMps = 2.0, DangerMps = 3.0, PersonRadiusM = 4.0, CrossingCentreM = 2.0;
+
+        private readonly IReadOnlyList<LaneLine> _lines;
+        private readonly IReadOnlyList<double> _headings;
+        private readonly Func<int, double, CrossingPhase> _phaseAt;
+        private Vec2 _prevFront;
+        private bool _hasPrev;
+
+        public LightCrossingRule(IReadOnlyList<LaneLine> stopLines, IReadOnlyList<double> headings, Func<int, double, CrossingPhase> phaseAt)
+        {
+            _lines = stopLines; _headings = headings; _phaseAt = phaseAt;
+        }
+
+        public void Reset() => _hasPrev = false;
+
+        public void OnFrame(in DriverFrame f, IReadOnlyList<Pedestrian> people, List<RuleEvent> output)
+        {
+            Vec2 front = CarBody.Front(f.Ego);
+            if (_hasPrev)
+                for (int i = 0; i < _lines.Count; i++)
+                {
+                    if (!_lines[i].CrossedBy(_prevFront, front)) continue;
+                    if (Math.Abs(LaneGraph.Angle(f.Ego.Heading - _headings[i])) > 0.8) continue;   // not driving the way the line faces
+                    if (_phaseAt(i, f.Time) != CrossingPhase.Red) continue;
+                    double v = f.Ego.SpeedMps;
+                    var centre = front + Vec2.FromHeading(_headings[i]) * CrossingCentreM;
+                    bool person = false;
+                    foreach (var p in people) if ((p.Position - centre).Length <= PersonRadiusM) person = true;
+                    Severity s = v >= DangerMps && person ? Severity.Dangerous : v < CreepMps ? Severity.Driving : Severity.Serious;
+                    output.Add(new RuleEvent(RuleId, RuleOutcome.Violation, s, f.Time,
+                        person ? "You went through the crossing on a red light with someone on it. Stop at the line when the lights are red."
+                               : "You crossed the stop line while the crossing lights were red. Stop behind the line until they change.", Source));
+                }
+            _prevFront = front;
+            _hasPrev = true;
+        }
+    }
+}
+
+namespace LToLocal.Rules
+{
+    /// <summary>The signalled crossings of a map as the rule and the drawn lights both see them: one entry per stop line (one per direction of traffic).</summary>
+    public sealed class LightCrossingSet
+    {
+        public List<LaneLine> Lines { get; } = new List<LaneLine>();
+        public List<double> Headings { get; } = new List<double>();
+        public List<Vec2> Points { get; } = new List<Vec2>();
+        public List<CrossingSignalCycle> Cycles { get; } = new List<CrossingSignalCycle>();
+        public List<string> Kinds { get; } = new List<string>();
+
+        public LightCrossingSet(IEnumerable<SignalledCrossing> crossings)
+        {
+            foreach (var c in crossings)
+            {
+                var cycle = new CrossingSignalCycle(c, 0);
+                var shifted = new CrossingSignalCycle(c, CrossingSignalCycle.OffsetFor(c.Id, cycle.CycleS));
+                foreach (var (x, z, headingDeg) in c.StopLines)
+                {
+                    double h = headingDeg * Math.PI / 180;
+                    var p = new Vec2(x, z);
+                    Lines.Add(LaneLine.Across(p, h)); Headings.Add(h); Points.Add(p); Cycles.Add(shifted); Kinds.Add(c.Kind);
+                }
+            }
+        }
+
+        public int Count => Lines.Count;
+        public CrossingPhase Phase(int i, double timeS) => Cycles[i].At(timeS);
+    }
+}

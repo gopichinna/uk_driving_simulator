@@ -1,0 +1,27 @@
+# Things for the owner to test on the phone
+
+Kept by Claude. Newest group first. Tick them off (or delete them) once you have tried them; paste the bug report (Settings > Copy bug report) for anything odd.
+Everything below passes the automated tests; the phone is the only place these can be judged.
+
+## Not yet in any build (needs a new build first)
+- [ ] **Speed limit drops (new rule `GB.SPD.ZONE_CHANGE`).** Drive from a 40 mph road onto a 30 mph road at 40 mph: expect a fault saying you reached the sign too fast. Slowing down before the sign: no fault. Watch for false faults when the limit changes at a junction.
+- [ ] **Bus lanes (new rule `GB.BUS.LANE_HOURS`).** Red lane with a white edge line. Drive in one for 2 s: minor fault; for about 4 s or 30 m: serious. Signalling left into a side road should not fault. Check they look right on Wolverhampton (Ring Road) and the ring road map.
+- [ ] **Cycle lanes (new rules `GB.VRU.CYCLE_LANE_SOLID` and `GB.VRU.CYCLE_LANE_BROKEN`).** A green strip beside the left lane, with a solid (mandatory) or broken (advisory) edge line. Drive normally in the lane: no fault. Drift left so the car sits on the strip: minor fault after a moment (solid) or after about 3 s (broken); worse with a cyclist near. Check the strip does not look like part of the driving lane or cover pavements oddly.
+- [ ] **Crossing lights (new rule `GB.XNG.LIGHT_CROSSINGS`).** Pelican, puffin and toucan crossings now have a pole with red, amber and green lights, each on its own cycle (about 40 s). Drive up on red and stop behind the line: no fault. Drive over the line on red: fault (serious; minor if you only creep over). Check the lights are visible from a distance, face the oncoming car, and change colour. Not judged yet: amber, flashing amber, blocking the crossing.
+
+## In the last build (installed on the phone)
+- [ ] **How to play** (Settings): the help pages and the "how you are judged" cards read well and scroll.
+- [ ] **Rules screen:** grouped by topic; each topic has a **Revise** button that opens a short sheet.
+- [ ] **What's new** (Settings): shows the changelog and scrolls.
+- [ ] **Debrief:** each fault shows why it was minor or serious, plus a "Next time" tip.
+- [ ] **Coach voice:** repeat the same fault twice in one drive; the second time the coach gives the tip.
+- [ ] **Lessons list:** each lesson shows Easy/Medium/Hard and minutes; the learn card has a one-line summary.
+- [ ] **Audio:** listen for crackle or clipping in voice lines and engine loops (the sounds were compressed).
+- [ ] **Button texts:** Back / Next / Exit look and work as before.
+
+## Still open from earlier builds
+- [ ] **B1 (false "passed someone in the road"):** drive Tettenhall at 25 to 30 mph for a minute; there should be no such fault.
+- [ ] **B2 (mini-roundabouts):** on Coventry, the path should curve round the painted disc, not straight over it.
+- [ ] **Roundabout hint:** amber strip "Roundabout: go clockwise, signal left to leave" while on a roundabout.
+- [ ] **Theory:** Quick 10, and "Practise wrong ones" after a result; answers in a different order each time.
+- [ ] **Copy bug report** puts a report on the clipboard.
