@@ -13,3 +13,7 @@
 ## Bus & Cycle Lanes (R58.2)
 - Bus lanes: 3
 - Cycle lanes: 6
+
+## Zebra Crossings (R61.2)
+- Zebra crossings: 31
+- Parallel crossings: 1
