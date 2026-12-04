@@ -38,6 +38,20 @@ namespace LToLocal.Rules.Tests
         }
 
         [Test]
+        public void ZoneExtentsFromTheSignDataOverrideTheDefaults()
+        {
+            var rule = new SchoolSlowRule(new List<Vec2> { new Vec2(0, 0) }, new List<double> { 0 }, new List<(double, double)> { (40, 10) });
+            var events = new List<RuleEvent>();
+            foreach (double z in new[] { -80.0, -30.0 })
+            {
+                var s = new CarState { X = 0, Z = z, Heading = 0, SpeedMps = 13 };
+                for (double tm = 0; tm < 3; tm += Drive.Dt) { rule.OnFrame(new DriverFrame(tm, s, 0), new List<Pedestrian>(), events); }
+                if (z == -80.0) Assert.That(rule.InZone, Is.False, "80 m before is outside a 40 m zone");
+                else Assert.That(rule.InZone, Is.True, "30 m before is inside it");
+            }
+        }
+
+        [Test]
         public void InZoneIsTrueInsideOnly()
         {
             var rule = new SchoolSlowRule(new List<Vec2> { new Vec2(0, 0) }, new List<double> { 0 });

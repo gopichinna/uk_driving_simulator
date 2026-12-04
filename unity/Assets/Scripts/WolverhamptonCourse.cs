@@ -119,8 +119,8 @@ namespace LToLocal.Game
             var pavedLinks = new HashSet<string>();
             foreach (var l in b.Pack.Links) if (l.Sidewalk != "none") pavedLinks.Add(l.Id);
             _rules = new TownRules(b.Graph, DrivingSide.Left, ringLinks, laneData, id => laneOf.TryGetValue(id, out var v) ? v : ((string, int)?)null, id => pavedLinks.Contains(id), _minis);
-            var (schoolCentres, schoolHeadings) = LoadSchoolZones();
-            _school = new SchoolSlowRule(schoolCentres, schoolHeadings);
+            var (schoolCentres, schoolHeadings, schoolExtents) = LoadSchoolZones();
+            _school = new SchoolSlowRule(schoolCentres, schoolHeadings, schoolExtents);
             _keepLeft = new KeepLeftRule(b.Graph, DrivingSide.Left);
             for (int i = 0; i < b.Signals.GroupCount; i++) _lights.Add(LightState.Red);
 
@@ -131,22 +131,24 @@ namespace LToLocal.Game
         }
 
         /// <summary>School warning signs from the pack's warning_signs.json: where each one stands and the way its traffic is going.</summary>
-        private (List<Vec2> centres, List<double> headings) LoadSchoolZones()
+        private (List<Vec2> centres, List<double> headings, List<(double approach, double past)> extents) LoadSchoolZones()
         {
             var centres = new List<Vec2>();
             var headings = new List<double>();
+            var extents = new List<(double approach, double past)>();
             var asset = Resources.Load<TextAsset>($"Content/{resourcePrefix}_warning_signs");
             if (asset != null && MiniJson.Parse(asset.text) is Dictionary<string, object> root && root.TryGetValue("warningSigns", out var list))
                 foreach (var o in MiniJson.Arr(list))
                 {
                     var s = MiniJson.Obj(o);
-                    if (s.TryGetValue("kind", out var k) && (string)k == "school")
+                    if (s.TryGetValue("kind", out var k) && (string)k == "school" && !(s.TryGetValue("advanceWarningOnly", out var aw) && aw is bool awb && awb))
                     {
                         centres.Add(new Vec2(MiniJson.Num(s["x"]), MiniJson.Num(s["z"])));
                         headings.Add(MiniJson.Num(s["heading"]) * System.Math.PI / 180);
+                        extents.Add((s.TryGetValue("zoneStartM", out var zs) && zs is double zsd ? zsd : 90, s.TryGetValue("zoneEndM", out var ze) && ze is double zed ? zed : 30));
                     }
                 }
-            return (centres, headings);
+            return (centres, headings, extents);
         }
 
         /// <summary>A short hint for the HUD about where you are (for example "School zone").</summary>

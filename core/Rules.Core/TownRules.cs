@@ -333,14 +333,17 @@ namespace LToLocal.Rules
 
         private readonly List<Vec2> _zones;
         private readonly List<double>? _headings;
+        private readonly List<(double approach, double past)>? _extents;
         private int _active = -1;
         private double _overSince = double.NaN;
         private Severity _reported;
         private bool _everOver;
 
-        public SchoolSlowRule(List<Vec2> zoneCentres, List<double>? signHeadingsRad = null)
+        /// <param name="zoneExtents">Per sign: metres before the sign where the zone starts and metres after it where it ends (from the sign data); defaults when null.</param>
+        public SchoolSlowRule(List<Vec2> zoneCentres, List<double>? signHeadingsRad = null, List<(double approach, double past)>? zoneExtents = null)
         {
             _zones = zoneCentres;
+            _extents = zoneExtents != null && zoneExtents.Count == zoneCentres.Count ? zoneExtents : null;
             _headings = signHeadingsRad != null && signHeadingsRad.Count == zoneCentres.Count ? signHeadingsRad : null;
         }
 
@@ -365,7 +368,8 @@ namespace LToLocal.Rules
             if (Math.Abs(LaneGraph.Angle(ego.Heading - h)) > HeadingToleranceRad) return false; // going the other way, or across
             Vec2 dir = Vec2.FromHeading(h), d = c - _zones[i];
             double along = d.Dot(dir), side = Math.Abs(d.Dot(dir.LeftNormal));
-            return along >= -ApproachM && along <= PastM && side <= HalfWidthM;
+            double before = _extents?[i].approach ?? ApproachM, after = _extents?[i].past ?? PastM;
+            return along >= -before && along <= after && side <= HalfWidthM;
         }
 
         public void OnFrame(in DriverFrame f, IReadOnlyList<Pedestrian> people, List<RuleEvent> output)
