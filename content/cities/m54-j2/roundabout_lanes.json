@@ -16,6 +16,7 @@
           "entryLanes": [
             {
               "lane": 0,
+              "ringLane": 0,
               "servesExits": [
                 1,
                 2
@@ -31,6 +32,7 @@
           "entryLanes": [
             {
               "lane": 0,
+              "ringLane": 0,
               "servesExits": [
                 1,
                 2
@@ -46,9 +48,38 @@
           "entryLanes": [
             {
               "lane": 0,
+              "ringLane": 0,
               "servesExits": [
                 1,
                 2
+              ],
+              "source": "markings_guess"
+            }
+          ]
+        }
+      ],
+      "exitArms": [
+        {
+          "armLinkId": "l_321063179_0_rev",
+          "exitNodeId": "n_3277757131",
+          "exitLanes": [
+            {
+              "lane": 0,
+              "fromRingLanes": [
+                0
+              ],
+              "source": "markings_guess"
+            }
+          ]
+        },
+        {
+          "armLinkId": "l_37075113_0",
+          "exitNodeId": "n_431170742",
+          "exitLanes": [
+            {
+              "lane": 0,
+              "fromRingLanes": [
+                0
               ],
               "source": "markings_guess"
             }
@@ -70,6 +101,7 @@
           "entryLanes": [
             {
               "lane": 0,
+              "ringLane": 0,
               "servesExits": [
                 1,
                 2
@@ -78,6 +110,7 @@
             },
             {
               "lane": 1,
+              "ringLane": 1,
               "servesExits": [
                 3,
                 4
@@ -93,6 +126,7 @@
           "entryLanes": [
             {
               "lane": 0,
+              "ringLane": 0,
               "servesExits": [
                 1,
                 2
@@ -101,6 +135,7 @@
             },
             {
               "lane": 1,
+              "ringLane": 1,
               "servesExits": [
                 3,
                 4
@@ -116,6 +151,7 @@
           "entryLanes": [
             {
               "lane": 0,
+              "ringLane": 0,
               "servesExits": [
                 1,
                 2
@@ -124,6 +160,7 @@
             },
             {
               "lane": 1,
+              "ringLane": 1,
               "servesExits": [
                 2
               ],
@@ -131,6 +168,7 @@
             },
             {
               "lane": 2,
+              "ringLane": 2,
               "servesExits": [
                 3,
                 4
@@ -146,6 +184,7 @@
           "entryLanes": [
             {
               "lane": 0,
+              "ringLane": 0,
               "servesExits": [
                 1,
                 2
@@ -154,6 +193,7 @@
             },
             {
               "lane": 1,
+              "ringLane": 1,
               "servesExits": [
                 2
               ],
@@ -161,9 +201,102 @@
             },
             {
               "lane": 2,
+              "ringLane": 2,
               "servesExits": [
                 3,
                 4
+              ],
+              "source": "markings_guess"
+            }
+          ]
+        }
+      ],
+      "exitArms": [
+        {
+          "armLinkId": "l_31722586_0",
+          "exitNodeId": "n_231132",
+          "exitLanes": [
+            {
+              "lane": 0,
+              "fromRingLanes": [
+                0
+              ],
+              "source": "markings_guess"
+            },
+            {
+              "lane": 1,
+              "fromRingLanes": [
+                1,
+                2
+              ],
+              "source": "markings_guess"
+            }
+          ]
+        },
+        {
+          "armLinkId": "l_3319719_0",
+          "exitNodeId": "n_231139",
+          "exitLanes": [
+            {
+              "lane": 0,
+              "fromRingLanes": [
+                0
+              ],
+              "source": "markings_guess"
+            },
+            {
+              "lane": 1,
+              "fromRingLanes": [
+                1,
+                2
+              ],
+              "source": "markings_guess"
+            }
+          ]
+        },
+        {
+          "armLinkId": "l_7983671_0",
+          "exitNodeId": "n_231135",
+          "exitLanes": [
+            {
+              "lane": 0,
+              "fromRingLanes": [
+                0
+              ],
+              "source": "markings_guess"
+            },
+            {
+              "lane": 1,
+              "fromRingLanes": [
+                1,
+                2
+              ],
+              "source": "markings_guess"
+            }
+          ]
+        },
+        {
+          "armLinkId": "l_8001925_0",
+          "exitNodeId": "n_231125",
+          "exitLanes": [
+            {
+              "lane": 0,
+              "fromRingLanes": [
+                0
+              ],
+              "source": "markings_guess"
+            },
+            {
+              "lane": 1,
+              "fromRingLanes": [
+                1
+              ],
+              "source": "markings_guess"
+            },
+            {
+              "lane": 2,
+              "fromRingLanes": [
+                2
               ],
               "source": "markings_guess"
             }
@@ -185,6 +318,7 @@
           "entryLanes": [
             {
               "lane": 0,
+              "ringLane": 0,
               "servesExits": [
                 1,
                 2
@@ -193,6 +327,7 @@
             },
             {
               "lane": 1,
+              "ringLane": 1,
               "servesExits": [
                 2
               ],
@@ -200,6 +335,7 @@
             },
             {
               "lane": 2,
+              "ringLane": 2,
               "servesExits": [
                 3,
                 4
@@ -215,6 +351,7 @@
           "entryLanes": [
             {
               "lane": 0,
+              "ringLane": 0,
               "servesExits": [
                 1,
                 2
@@ -223,6 +360,7 @@
             },
             {
               "lane": 1,
+              "ringLane": 1,
               "servesExits": [
                 3,
                 4
@@ -238,6 +376,7 @@
           "entryLanes": [
             {
               "lane": 0,
+              "ringLane": 0,
               "servesExits": [
                 1,
                 2
@@ -246,6 +385,7 @@
             },
             {
               "lane": 1,
+              "ringLane": 1,
               "servesExits": [
                 2
               ],
@@ -253,6 +393,7 @@
             },
             {
               "lane": 2,
+              "ringLane": 2,
               "servesExits": [
                 3,
                 4
@@ -268,6 +409,7 @@
           "entryLanes": [
             {
               "lane": 0,
+              "ringLane": 0,
               "servesExits": [
                 1,
                 2
@@ -276,9 +418,102 @@
             },
             {
               "lane": 1,
+              "ringLane": 1,
               "servesExits": [
                 3,
                 4
+              ],
+              "source": "markings_guess"
+            }
+          ]
+        }
+      ],
+      "exitArms": [
+        {
+          "armLinkId": "l_150788216_0",
+          "exitNodeId": "n_364777",
+          "exitLanes": [
+            {
+              "lane": 0,
+              "fromRingLanes": [
+                0
+              ],
+              "source": "markings_guess"
+            },
+            {
+              "lane": 1,
+              "fromRingLanes": [
+                1
+              ],
+              "source": "markings_guess"
+            },
+            {
+              "lane": 2,
+              "fromRingLanes": [
+                2
+              ],
+              "source": "markings_guess"
+            }
+          ]
+        },
+        {
+          "armLinkId": "l_23050994_0",
+          "exitNodeId": "n_364788",
+          "exitLanes": [
+            {
+              "lane": 0,
+              "fromRingLanes": [
+                0
+              ],
+              "source": "markings_guess"
+            },
+            {
+              "lane": 1,
+              "fromRingLanes": [
+                1,
+                2
+              ],
+              "source": "markings_guess"
+            }
+          ]
+        },
+        {
+          "armLinkId": "l_23051064_0",
+          "exitNodeId": "n_364783",
+          "exitLanes": [
+            {
+              "lane": 0,
+              "fromRingLanes": [
+                0
+              ],
+              "source": "markings_guess"
+            },
+            {
+              "lane": 1,
+              "fromRingLanes": [
+                1,
+                2
+              ],
+              "source": "markings_guess"
+            }
+          ]
+        },
+        {
+          "armLinkId": "l_86333727_0",
+          "exitNodeId": "n_364780",
+          "exitLanes": [
+            {
+              "lane": 0,
+              "fromRingLanes": [
+                0
+              ],
+              "source": "markings_guess"
+            },
+            {
+              "lane": 1,
+              "fromRingLanes": [
+                1,
+                2
               ],
               "source": "markings_guess"
             }
@@ -300,6 +535,7 @@
           "entryLanes": [
             {
               "lane": 0,
+              "ringLane": 0,
               "servesExits": [
                 1,
                 2
@@ -315,9 +551,38 @@
           "entryLanes": [
             {
               "lane": 0,
+              "ringLane": 0,
               "servesExits": [
                 1,
                 2
+              ],
+              "source": "markings_guess"
+            }
+          ]
+        }
+      ],
+      "exitArms": [
+        {
+          "armLinkId": "l_45254346_0",
+          "exitNodeId": "n_246282065",
+          "exitLanes": [
+            {
+              "lane": 0,
+              "fromRingLanes": [
+                0
+              ],
+              "source": "markings_guess"
+            }
+          ]
+        },
+        {
+          "armLinkId": "l_8001943_0",
+          "exitNodeId": "n_231058",
+          "exitLanes": [
+            {
+              "lane": 0,
+              "fromRingLanes": [
+                0
               ],
               "source": "markings_guess"
             }
@@ -339,6 +604,7 @@
           "entryLanes": [
             {
               "lane": 0,
+              "ringLane": 0,
               "servesExits": [
                 1,
                 2,
@@ -355,6 +621,7 @@
           "entryLanes": [
             {
               "lane": 0,
+              "ringLane": 0,
               "servesExits": [
                 1,
                 2,
@@ -371,10 +638,52 @@
           "entryLanes": [
             {
               "lane": 0,
+              "ringLane": 0,
               "servesExits": [
                 1,
                 2,
                 3
+              ],
+              "source": "markings_guess"
+            }
+          ]
+        }
+      ],
+      "exitArms": [
+        {
+          "armLinkId": "l_45254391_0",
+          "exitNodeId": "n_3584181592",
+          "exitLanes": [
+            {
+              "lane": 0,
+              "fromRingLanes": [
+                0
+              ],
+              "source": "markings_guess"
+            }
+          ]
+        },
+        {
+          "armLinkId": "l_45254393_0",
+          "exitNodeId": "n_231084",
+          "exitLanes": [
+            {
+              "lane": 0,
+              "fromRingLanes": [
+                0
+              ],
+              "source": "markings_guess"
+            }
+          ]
+        },
+        {
+          "armLinkId": "l_8001928_0",
+          "exitNodeId": "n_2186499724",
+          "exitLanes": [
+            {
+              "lane": 0,
+              "fromRingLanes": [
+                0
               ],
               "source": "markings_guess"
             }
@@ -396,6 +705,7 @@
           "entryLanes": [
             {
               "lane": 0,
+              "ringLane": 0,
               "servesExits": [
                 1,
                 2
@@ -404,8 +714,44 @@
             },
             {
               "lane": 1,
+              "ringLane": 1,
               "servesExits": [
                 2
+              ],
+              "source": "markings_guess"
+            }
+          ]
+        }
+      ],
+      "exitArms": [
+        {
+          "armLinkId": "l_31962817_0",
+          "exitNodeId": "n_7777420300",
+          "exitLanes": [
+            {
+              "lane": 0,
+              "fromRingLanes": [
+                0
+              ],
+              "source": "markings_guess"
+            }
+          ]
+        },
+        {
+          "armLinkId": "l_31963679_0",
+          "exitNodeId": "n_231166",
+          "exitLanes": [
+            {
+              "lane": 0,
+              "fromRingLanes": [
+                0
+              ],
+              "source": "markings_guess"
+            },
+            {
+              "lane": 1,
+              "fromRingLanes": [
+                1
               ],
               "source": "markings_guess"
             }
@@ -427,6 +773,7 @@
           "entryLanes": [
             {
               "lane": 0,
+              "ringLane": 0,
               "servesExits": [
                 1,
                 2,
@@ -444,6 +791,7 @@
           "entryLanes": [
             {
               "lane": 0,
+              "ringLane": 0,
               "servesExits": [
                 1,
                 2,
@@ -461,6 +809,7 @@
           "entryLanes": [
             {
               "lane": 0,
+              "ringLane": 0,
               "servesExits": [
                 1,
                 2,
@@ -478,11 +827,66 @@
           "entryLanes": [
             {
               "lane": 0,
+              "ringLane": 0,
               "servesExits": [
                 1,
                 2,
                 3,
                 4
+              ],
+              "source": "markings_guess"
+            }
+          ]
+        }
+      ],
+      "exitArms": [
+        {
+          "armLinkId": "l_37075114_0",
+          "exitNodeId": "n_431168915",
+          "exitLanes": [
+            {
+              "lane": 0,
+              "fromRingLanes": [
+                0
+              ],
+              "source": "markings_guess"
+            }
+          ]
+        },
+        {
+          "armLinkId": "l_37075116_0",
+          "exitNodeId": "n_431168908",
+          "exitLanes": [
+            {
+              "lane": 0,
+              "fromRingLanes": [
+                0
+              ],
+              "source": "markings_guess"
+            }
+          ]
+        },
+        {
+          "armLinkId": "l_852170605_0",
+          "exitNodeId": "n_431168951",
+          "exitLanes": [
+            {
+              "lane": 0,
+              "fromRingLanes": [
+                0
+              ],
+              "source": "markings_guess"
+            }
+          ]
+        },
+        {
+          "armLinkId": "l_87053449_1_rev",
+          "exitNodeId": "n_431168935",
+          "exitLanes": [
+            {
+              "lane": 0,
+              "fromRingLanes": [
+                0
               ],
               "source": "markings_guess"
             }
@@ -504,8 +908,24 @@
           "entryLanes": [
             {
               "lane": 0,
+              "ringLane": 0,
               "servesExits": [
                 1
+              ],
+              "source": "markings_guess"
+            }
+          ]
+        }
+      ],
+      "exitArms": [
+        {
+          "armLinkId": "l_37075113_0_rev",
+          "exitNodeId": "n_431170739",
+          "exitLanes": [
+            {
+              "lane": 0,
+              "fromRingLanes": [
+                0
               ],
               "source": "markings_guess"
             }
@@ -527,8 +947,24 @@
           "entryLanes": [
             {
               "lane": 0,
+              "ringLane": 0,
               "servesExits": [
                 1
+              ],
+              "source": "markings_guess"
+            }
+          ]
+        }
+      ],
+      "exitArms": [
+        {
+          "armLinkId": "l_37075114_0_rev",
+          "exitNodeId": "n_431169116",
+          "exitLanes": [
+            {
+              "lane": 0,
+              "fromRingLanes": [
+                0
               ],
               "source": "markings_guess"
             }

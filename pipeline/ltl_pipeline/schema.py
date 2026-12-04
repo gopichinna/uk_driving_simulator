@@ -31,6 +31,9 @@ ROUNDABOUT_FURNITURE_SCHEMA_PATH = (
 ROUNDABOUTLANES_SCHEMA_PATH = (
     REPO_ROOT / "content" / "schemas" / "roundaboutlanes.v0.schema.json"
 )
+DUALCARRIAGEWAYS_SCHEMA_PATH = (
+    REPO_ROOT / "content" / "schemas" / "dualcarriageways.v0.schema.json"
+)
 SLIPJOINS_SCHEMA_PATH = (
     REPO_ROOT / "content" / "schemas" / "slipjoins.v0.schema.json"
 )
@@ -131,6 +134,11 @@ def validate_roundaboutlanes_file(
     schema = load_schema(schema_path)
     jsonschema.validate(instance=data, schema=schema, format_checker=jsonschema.FormatChecker())
     return data
+
+
+def validate_dualcarriageways_file(path: Path) -> dict[str, Any]:
+    """Validate dual_carriageways.json against dualcarriageways.v0.schema.json."""
+    return _validate_json_with_schema(path, DUALCARRIAGEWAYS_SCHEMA_PATH)
 
 
 def validate_slipjoins_file(

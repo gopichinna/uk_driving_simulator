@@ -12,7 +12,8 @@
     "answer": 1,
     "explain": "Rule 175: Amber means stop at the stop line. You are so close that stopping might cause a collision.",
     "hc_rule": "175",
-    "difficulty": 1
+    "difficulty": 1,
+    "topic": "traffic_lights"
   },
   {
     "id": "qb_tl_amber_2",
@@ -27,7 +28,8 @@
     "answer": 1,
     "explain": "Rule 175: You may only go on amber if stopping suddenly could cause a crash.",
     "hc_rule": "175",
-    "difficulty": 1
+    "difficulty": 1,
+    "topic": "traffic_lights"
   },
   {
     "id": "qb_tl_amber_3",
@@ -42,7 +44,8 @@
     "answer": 1,
     "explain": "Rule 175: Expect stale green lights to change so you can stop smoothly on amber.",
     "hc_rule": "175",
-    "difficulty": 2
+    "difficulty": 2,
+    "topic": "traffic_lights"
   },
   {
     "id": "qb_tl_amber_4",
@@ -57,7 +60,8 @@
     "answer": 0,
     "explain": "Rule 175: Check your mirror to judge whether. A vehicle close behind makes hard braking unsafe.",
     "hc_rule": "175",
-    "difficulty": 2
+    "difficulty": 2,
+    "topic": "traffic_lights"
   },
   {
     "id": "qb_tl_amber_5",
@@ -72,7 +76,8 @@
     "answer": 1,
     "explain": "Rule 175: In the UK sequence, green goes to amber, then to red.",
     "hc_rule": "175",
-    "difficulty": 1
+    "difficulty": 1,
+    "topic": "traffic_lights"
   },
   {
     "id": "qb_tl_amber_6",
@@ -87,7 +92,8 @@
     "answer": 1,
     "explain": "Rule 175: At 30 mph. 40 metres is plenty of room to stop safely behind the line.",
     "hc_rule": "175",
-    "difficulty": 2
+    "difficulty": 2,
+    "topic": "traffic_lights"
   },
   {
     "id": "qb_tl_amber_7",
@@ -102,7 +108,8 @@
     "answer": 1,
     "explain": "Rule 175: You are too close to stop safely. Continuing through is the safer choice.",
     "hc_rule": "175",
-    "difficulty": 2
+    "difficulty": 2,
+    "topic": "traffic_lights"
   },
   {
     "id": "qb_tl_amber_8",
@@ -117,6 +124,199 @@
     "answer": 1,
     "explain": "Rule 196: At a pelican crossing. Flashing amber means let any pedestrians finish crossing, then go if clear.",
     "hc_rule": "196",
+    "difficulty": 2,
+    "topic": "traffic_lights"
+  },
+  {
+    "id": "qb_tla_9",
+    "rule": "GB.TL.AMBER",
+    "topic": "traffic_lights",
+    "question": "What does a steady amber traffic light mean on its own?",
+    "options": [
+      "Stop behind the stop line, unless you are too close to stop safely",
+      "Speed up to cross",
+      "Turn left only",
+      "Go if no cars are visible"
+    ],
+    "answer": 0,
+    "explain": "Rule 175: Amber means 'Stop' at the stop line unless stopping would cause a collision.",
+    "hc_rule": "175",
+    "difficulty": 1
+  },
+  {
+    "id": "qb_tla_10",
+    "rule": "GB.TL.AMBER",
+    "topic": "traffic_lights",
+    "question": "What light follows a steady amber light?",
+    "options": [
+      "Red",
+      "Green",
+      "Flashing blue",
+      "Red and amber"
+    ],
+    "answer": 0,
+    "explain": "Rule 175: A steady amber light warns that the red stop light is about to show.",
+    "hc_rule": "175",
+    "difficulty": 1
+  },
+  {
+    "id": "qb_tla_11",
+    "rule": "GB.TL.AMBER",
+    "topic": "traffic_lights",
+    "question": "You are 50 metres back at 30 mph when the green light turns amber. What should you do?",
+    "options": [
+      "Brake smoothly and stop behind the white stop line",
+      "Accelerate hard to beat the red",
+      "Sound your horn",
+      "Keep going at 30 mph"
+    ],
+    "answer": 0,
+    "explain": "Rule 175: From 50 metres at 30 mph you have plenty of room to stop safely.",
+    "hc_rule": "175",
+    "difficulty": 1
+  },
+  {
+    "id": "qb_tla_12",
+    "rule": "GB.TL.AMBER",
+    "topic": "traffic_lights",
+    "question": "When may you pass through a steady amber light?",
+    "options": [
+      "Only if you have already crossed the stop line or are too close to stop safely",
+      "Whenever you are late",
+      "Whenever the car ahead goes",
+      "At night only"
+    ],
+    "answer": 0,
+    "explain": "Rule 175: Proceed on amber only if braking would be unsafe.",
+    "hc_rule": "175",
     "difficulty": 2
+  },
+  {
+    "id": "qb_tla_13",
+    "rule": "GB.TL.AMBER",
+    "topic": "traffic_lights",
+    "question": "Why should you check your rear-view mirror as you approach a green light that has been green for a while?",
+    "options": [
+      "In case it turns amber and a car behind is too close",
+      "To check your lights",
+      "To read signs behind",
+      "Only on motorways"
+    ],
+    "answer": 0,
+    "explain": "Rule 175: Knowing how close traffic is behind helps you brake smoothly if the light changes.",
+    "hc_rule": "175",
+    "difficulty": 2
+  },
+  {
+    "id": "qb_tla_14",
+    "rule": "GB.TL.AMBER",
+    "topic": "traffic_lights",
+    "question": "What does a flashing amber light at a pelican pedestrian crossing mean?",
+    "options": [
+      "Give way to pedestrians still on the crossing, then proceed if clear",
+      "Stop for 60 seconds",
+      "Sound your horn",
+      "Speed up"
+    ],
+    "answer": 0,
+    "explain": "Rule 175: At a pelican crossing, flashing amber means give way to any pedestrians on the crossing.",
+    "hc_rule": "175",
+    "difficulty": 2
+  },
+  {
+    "id": "qb_tla_15",
+    "rule": "GB.TL.AMBER",
+    "topic": "traffic_lights",
+    "question": "Why is accelerating at an amber light risky?",
+    "options": [
+      "Cross traffic or pedestrians may move as soon as their light changes",
+      "It saves brake fluid",
+      "It cools the engine",
+      "It widens the lane"
+    ],
+    "answer": 0,
+    "explain": "Rule 175: Racing an amber light risks entering the junction on red.",
+    "hc_rule": "175",
+    "difficulty": 2
+  },
+  {
+    "id": "qb_tla_16",
+    "rule": "GB.TL.AMBER",
+    "topic": "traffic_lights",
+    "question": "You are right at the stop line at 30 mph with a tailgater behind when the light turns amber. What is safest?",
+    "options": [
+      "Continue cleanly across rather than braking violently",
+      "Slam the brakes on hard",
+      "Reverse behind the line",
+      "Stop in the middle of the junction"
+    ],
+    "answer": 0,
+    "explain": "Rule 175: If you are too close to stop safely, continue cleanly through the junction.",
+    "hc_rule": "175",
+    "difficulty": 3
+  },
+  {
+    "id": "qb_tla_17",
+    "rule": "GB.TL.AMBER",
+    "topic": "traffic_lights",
+    "question": "How can you prepare smoothly for traffic lights changing to amber?",
+    "options": [
+      "Ease off slightly if the light has been green for a long time",
+      "Accelerate towards every green light",
+      "Stare only at the bonnet",
+      "Turn off cruise control after the junction"
+    ],
+    "answer": 0,
+    "explain": "Rule 175: Anticipating a stale green light gives you time to stop calmly on amber.",
+    "hc_rule": "175",
+    "difficulty": 2
+  },
+  {
+    "id": "qb_tla_18",
+    "rule": "GB.TL.AMBER",
+    "topic": "traffic_lights",
+    "question": "If you stop on amber, where must the front of your car be?",
+    "options": [
+      "Behind the white stop line",
+      "Over the pedestrian crossing",
+      "Inside the junction",
+      "Beside the traffic light pole"
+    ],
+    "answer": 0,
+    "explain": "Rule 175: Stop behind the solid white stop line.",
+    "hc_rule": "175",
+    "difficulty": 1
+  },
+  {
+    "id": "qb_tla_19",
+    "rule": "GB.TL.AMBER",
+    "topic": "traffic_lights",
+    "question": "At a junction with an advance cycle box, where do you stop on amber?",
+    "options": [
+      "Behind the first white line before the cycle box",
+      "Inside the painted cycle box",
+      "Past the second line",
+      "On the pavement"
+    ],
+    "answer": 0,
+    "explain": "Rule 175: Stop behind the first white line when an advance stop line is marked.",
+    "hc_rule": "175",
+    "difficulty": 2
+  },
+  {
+    "id": "qb_tla_20",
+    "rule": "GB.TL.AMBER",
+    "topic": "traffic_lights",
+    "question": "What if a traffic light is broken and showing no lights at all?",
+    "options": [
+      "Approach slowly and treat the junction as an unmarked junction",
+      "Drive through at full speed",
+      "Stop indefinitely",
+      "Sound your horn continuously"
+    ],
+    "answer": 0,
+    "explain": "Rule 175: If traffic lights are out of order, proceed very carefully and give way if needed.",
+    "hc_rule": "175",
+    "difficulty": 3
   }
 ]

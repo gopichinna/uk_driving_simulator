@@ -1,0 +1,93 @@
+{
+  "stringsFormatVersion": "0.1",
+  "country": "GB",
+  "language": "en-XA",
+  "kind": "rule_topics",
+  "topics": [
+    {
+      "id": "speed_and_space",
+      "title": "[Spééd ánd spácé ~~~~~~]",
+      "description": "[Mátch yóúr spééd tó róád sígns ánd léávé á sáfé gáp. ~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.SPD.OVER_LIMIT",
+        "GB.GAP.TWO_SECOND"
+      ]
+    },
+    {
+      "id": "lane_position",
+      "title": "[Láné pósítíón ~~~~~~]",
+      "description": "[Kéép léft whén cléár ánd chéck blínd spóts béfóré móvíng lánés. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.POS.KEEP_LEFT",
+        "GB.POS.DUAL_KEEP_LEFT",
+        "GB.OBS.LANE_CHANGE"
+      ]
+    },
+    {
+      "id": "signals",
+      "title": "[Sígnáls ~~~~]",
+      "description": "[Gívé cléár éárly sígnáls ánd cáncél thém prómptly áftér túrníng. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.SIG.TIMELY",
+        "GB.SIG.MISLEADING"
+      ]
+    },
+    {
+      "id": "traffic_lights",
+      "title": "[Tráffíc líghts ~~~~~~]",
+      "description": "[Stóp cléánly ón réd ánd ámbér ánd kéép cyclé bóxés fréé. ~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.TL.RED",
+        "GB.TL.AMBER",
+        "GB.TL.RED_AMBER",
+        "GB.TL.ASL"
+      ]
+    },
+    {
+      "id": "junctions",
+      "title": "[Júnctíóns ~~~~]",
+      "description": "[Gívé wáy, stóp át Stóp sígns, ánd kéép bóx júnctíóns cléár. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.JCT.GIVE_WAY",
+        "GB.JCT.STOP_SIGN",
+        "GB.JCT.TURN_NEAR",
+        "GB.JCT.TURN_FAR_GAP",
+        "GB.JCT.BOX"
+      ]
+    },
+    {
+      "id": "roundabouts",
+      "title": "[Róúndábóúts ~~~~~]",
+      "description": "[Gívé wáy ríght, píck thé ríght láné, ánd sígnál yóúr éxít. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.RBT.GIVE_WAY_RIGHT",
+        "GB.RBT.APPROACH_LANE",
+        "GB.RBT.SIGNAL_APPROACH",
+        "GB.RBT.SIGNAL_EXIT",
+        "GB.RBT.STAY_IN_LANE",
+        "GB.RBT.WRONG_WAY",
+        "GB.RBT.MINI"
+      ]
+    },
+    {
+      "id": "crossings",
+      "title": "[Pédéstríán cróssíngs ~~~~~~~~]",
+      "description": "[Stóp fór péóplé át zébrá cróssíngs ánd névér páss ínsídé zíg-zágs. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.XNG.ZEBRA",
+        "GB.XNG.ZIGZAG_OVERTAKE"
+      ]
+    },
+    {
+      "id": "vulnerable_users",
+      "title": "[Vúlnéráblé róád úsérs ~~~~~~~~~]",
+      "description": "[Gívé cyclísts, pédéstríáns, ánd schóól zónés éxtrá róóm ánd lówér spééd. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.VRU.PASS_CYCLIST",
+        "GB.VRU.PASS_PEDESTRIAN",
+        "GB.JCT.H2_PEDESTRIANS",
+        "GB.SCH.SLOW"
+      ]
+    }
+  ]
+}

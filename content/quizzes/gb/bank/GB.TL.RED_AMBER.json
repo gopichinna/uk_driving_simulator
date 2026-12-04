@@ -12,7 +12,8 @@
     "answer": 1,
     "explain": "Rule 175: Red and amber also means stop; you must wait for green.",
     "hc_rule": "175",
-    "difficulty": 1
+    "difficulty": 1,
+    "topic": "traffic_lights"
   },
   {
     "id": "qb_tl_ra_2",
@@ -27,7 +28,8 @@
     "answer": 1,
     "explain": "Rule 175: Crossing the white line on red. Amber is still jumping the red light.",
     "hc_rule": "175",
-    "difficulty": 1
+    "difficulty": 1,
+    "topic": "traffic_lights"
   },
   {
     "id": "qb_tl_ra_3",
@@ -42,7 +44,8 @@
     "answer": 1,
     "explain": "Rule 175: Use red and amber to prepare to move off and check around you. Not to cross the line early.",
     "hc_rule": "175",
-    "difficulty": 1
+    "difficulty": 1,
+    "topic": "traffic_lights"
   },
   {
     "id": "qb_tl_ra_4",
@@ -57,7 +60,8 @@
     "answer": 1,
     "explain": "Rule 175: The UK traffic-light cycle is red, then red and amber, then green.",
     "hc_rule": "175",
-    "difficulty": 1
+    "difficulty": 1,
+    "topic": "traffic_lights"
   },
   {
     "id": "qb_tl_ra_5",
@@ -72,7 +76,8 @@
     "answer": 1,
     "explain": "Rule 175: Never let another driver pressure you into crossing before green.",
     "hc_rule": "175",
-    "difficulty": 2
+    "difficulty": 2,
+    "topic": "traffic_lights"
   },
   {
     "id": "qb_tl_ra_6",
@@ -87,7 +92,8 @@
     "answer": 0,
     "explain": "Rule 175: Green means you may go on if the way is clear. Watch for late crossers.",
     "hc_rule": "175",
-    "difficulty": 2
+    "difficulty": 2,
+    "topic": "traffic_lights"
   },
   {
     "id": "qb_tl_ra_7",
@@ -102,7 +108,8 @@
     "answer": 1,
     "explain": "Rule 196: Pelican crossings use flashing amber instead of red and amber.",
     "hc_rule": "196",
-    "difficulty": 2
+    "difficulty": 2,
+    "topic": "traffic_lights"
   },
   {
     "id": "qb_tl_ra_8",
@@ -117,6 +124,199 @@
     "answer": 1,
     "explain": "Rule 175: All three phases require you to wait behind the stop line.",
     "hc_rule": "175",
+    "difficulty": 1,
+    "topic": "traffic_lights"
+  },
+  {
+    "id": "qb_tlra_9",
+    "rule": "GB.TL.RED_AMBER",
+    "topic": "traffic_lights",
+    "question": "When red and amber are lit together, what must you do?",
+    "options": [
+      "Wait behind the stop line; do not move off until green shows",
+      "Accelerate across the line immediately",
+      "Turn left only",
+      "Sound your horn"
+    ],
+    "answer": 0,
+    "explain": "Light signals: RED AND AMBER means 'Stop'. Do not pass through or start until GREEN shows.",
+    "hc_rule": "Light signals",
     "difficulty": 1
+  },
+  {
+    "id": "qb_tlra_10",
+    "rule": "GB.TL.RED_AMBER",
+    "topic": "traffic_lights",
+    "question": "Why does UK traffic light sequence show red and amber before green?",
+    "options": [
+      "To give waiting drivers a brief warning that green is about to appear",
+      "To let pedestrians start crossing",
+      "To tell drivers to cross the line early",
+      "To warn of a broken signal"
+    ],
+    "answer": 0,
+    "explain": "Light signals: Red and amber prepares you to move off smoothly once green lights up.",
+    "hc_rule": "Light signals",
+    "difficulty": 1
+  },
+  {
+    "id": "qb_tlra_11",
+    "rule": "GB.TL.RED_AMBER",
+    "topic": "traffic_lights",
+    "question": "What light always follows red and amber at standard UK traffic lights?",
+    "options": [
+      "Green",
+      "Steady red",
+      "Flashing amber",
+      "White"
+    ],
+    "answer": 0,
+    "explain": "Light signals: Standard UK lights sequence from Red to Red+Amber to Green.",
+    "hc_rule": "Light signals",
+    "difficulty": 1
+  },
+  {
+    "id": "qb_tlra_12",
+    "rule": "GB.TL.RED_AMBER",
+    "topic": "traffic_lights",
+    "question": "Why is jumping the lights on red and amber dangerous?",
+    "options": [
+      "A cross-road driver or cyclist on late amber may still be clearing the junction",
+      "It saves fuel",
+      "It keeps traffic moving",
+      "It helps tyres"
+    ],
+    "answer": 0,
+    "explain": "Light signals: Leaving early on red and amber risks hitting traffic finishing its crossing.",
+    "hc_rule": "Light signals",
+    "difficulty": 2
+  },
+  {
+    "id": "qb_tlra_13",
+    "rule": "GB.TL.RED_AMBER",
+    "topic": "traffic_lights",
+    "question": "What should you check during the red-and-amber phase while still stopped?",
+    "options": [
+      "Look all round for pedestrians, cyclists, and clearing traffic",
+      "Your phone",
+      "Your rear boot",
+      "Nothing"
+    ],
+    "answer": 0,
+    "explain": "Light signals: Use the red-and-amber moment to scan the junction before moving on green.",
+    "hc_rule": "Light signals",
+    "difficulty": 2
+  },
+  {
+    "id": "qb_tlra_14",
+    "rule": "GB.TL.RED_AMBER",
+    "topic": "traffic_lights",
+    "question": "A car behind you beeps its horn as soon as red and amber shows. What should you do?",
+    "options": [
+      "Stay behind the line until green lights up and the junction is clear",
+      "Jump the red-and-amber light",
+      "Reverse",
+      "Wave out the window"
+    ],
+    "answer": 0,
+    "explain": "Light signals: Never let another driver pressure you into crossing before green.",
+    "hc_rule": "Light signals",
+    "difficulty": 2
+  },
+  {
+    "id": "qb_tlra_15",
+    "rule": "GB.TL.RED_AMBER",
+    "topic": "traffic_lights",
+    "question": "Does a pedestrian puffin crossing show red and amber to drivers?",
+    "options": [
+      "Yes, wait until green shows before moving off",
+      "No, never",
+      "Only at night",
+      "Only on motorways"
+    ],
+    "answer": 0,
+    "explain": "Light signals: Wait on red and amber until the green light shows and pedestrians are clear.",
+    "hc_rule": "Light signals",
+    "difficulty": 2
+  },
+  {
+    "id": "qb_tlra_16",
+    "rule": "GB.TL.RED_AMBER",
+    "topic": "traffic_lights",
+    "question": "Can you release the handbrake during red and amber while holding the footbrake?",
+    "options": [
+      "Yes, prepare calmly, then move off only after green shows",
+      "No, never touch the controls",
+      "Yes, and cross the white line",
+      "Only in automatic cars"
+    ],
+    "answer": 0,
+    "explain": "Light signals: Get ready smoothly, but keep your car behind the stop line until green.",
+    "hc_rule": "Light signals",
+    "difficulty": 2
+  },
+  {
+    "id": "qb_tlra_17",
+    "rule": "GB.TL.RED_AMBER",
+    "topic": "traffic_lights",
+    "question": "When red and amber is lit, may a cyclist cross the stop line?",
+    "options": [
+      "No, red and amber means stop for cyclists too",
+      "Yes, always",
+      "Only if turning left",
+      "Only on weekends"
+    ],
+    "answer": 0,
+    "explain": "Light signals: All vehicles must wait behind the stop line until green shows.",
+    "hc_rule": "Light signals",
+    "difficulty": 2
+  },
+  {
+    "id": "qb_tlra_18",
+    "rule": "GB.TL.RED_AMBER",
+    "topic": "traffic_lights",
+    "question": "How long does the red-and-amber phase usually last?",
+    "options": [
+      "About two seconds",
+      "Ten minutes",
+      "Half an hour",
+      "Thirty seconds"
+    ],
+    "answer": 0,
+    "explain": "Light signals: Red and amber is a brief ~2-second warning before green.",
+    "hc_rule": "Light signals",
+    "difficulty": 2
+  },
+  {
+    "id": "qb_tlra_19",
+    "rule": "GB.TL.RED_AMBER",
+    "topic": "traffic_lights",
+    "question": "When the light finally changes from red and amber to green, should you shoot forward blindly?",
+    "options": [
+      "No, check that the junction is clear of late traffic and pedestrians",
+      "Yes, at maximum acceleration",
+      "Only if you have a sports car",
+      "Close your eyes"
+    ],
+    "answer": 0,
+    "explain": "Light signals: Green means go only if the way is clear.",
+    "hc_rule": "Light signals",
+    "difficulty": 1
+  },
+  {
+    "id": "qb_tlra_20",
+    "rule": "GB.TL.RED_AMBER",
+    "topic": "traffic_lights",
+    "question": "What is the rule for red and amber at temporary roadworks lights?",
+    "options": [
+      "Wait behind the temporary stop board until green shows",
+      "Go when the oncoming car stops",
+      "Follow the lorry ahead on red",
+      "Sound your horn"
+    ],
+    "answer": 0,
+    "explain": "Light signals: Temporary traffic lights follow the same red-and-amber stop rule.",
+    "hc_rule": "Light signals",
+    "difficulty": 2
   }
 ]

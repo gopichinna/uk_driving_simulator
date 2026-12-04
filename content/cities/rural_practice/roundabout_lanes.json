@@ -16,6 +16,7 @@
           "entryLanes": [
             {
               "lane": 0,
+              "ringLane": 0,
               "servesExits": [
                 1,
                 2
@@ -31,6 +32,7 @@
           "entryLanes": [
             {
               "lane": 0,
+              "ringLane": 0,
               "servesExits": [
                 1,
                 2
@@ -46,9 +48,38 @@
           "entryLanes": [
             {
               "lane": 0,
+              "ringLane": 0,
               "servesExits": [
                 1,
                 2
+              ],
+              "source": "markings_guess"
+            }
+          ]
+        }
+      ],
+      "exitArms": [
+        {
+          "armLinkId": "l_147013728_0",
+          "exitNodeId": "n_446283708",
+          "exitLanes": [
+            {
+              "lane": 0,
+              "fromRingLanes": [
+                0
+              ],
+              "source": "markings_guess"
+            }
+          ]
+        },
+        {
+          "armLinkId": "l_43649639_0",
+          "exitNodeId": "n_552077615",
+          "exitLanes": [
+            {
+              "lane": 0,
+              "fromRingLanes": [
+                0
               ],
               "source": "markings_guess"
             }
@@ -70,6 +101,7 @@
           "entryLanes": [
             {
               "lane": 0,
+              "ringLane": 0,
               "servesExits": [
                 1,
                 2
@@ -78,6 +110,7 @@
             },
             {
               "lane": 1,
+              "ringLane": 1,
               "servesExits": [
                 3,
                 4
@@ -93,6 +126,7 @@
           "entryLanes": [
             {
               "lane": 0,
+              "ringLane": 0,
               "servesExits": [
                 1,
                 2
@@ -101,6 +135,7 @@
             },
             {
               "lane": 1,
+              "ringLane": 1,
               "servesExits": [
                 3,
                 4
@@ -116,6 +151,7 @@
           "entryLanes": [
             {
               "lane": 0,
+              "ringLane": 0,
               "servesExits": [
                 1,
                 2,
@@ -133,11 +169,80 @@
           "entryLanes": [
             {
               "lane": 0,
+              "ringLane": 0,
               "servesExits": [
                 1,
                 2,
                 3,
                 4
+              ],
+              "source": "markings_guess"
+            }
+          ]
+        }
+      ],
+      "exitArms": [
+        {
+          "armLinkId": "l_36337180_0",
+          "exitNodeId": "n_423833572",
+          "exitLanes": [
+            {
+              "lane": 0,
+              "fromRingLanes": [
+                0
+              ],
+              "source": "markings_guess"
+            },
+            {
+              "lane": 1,
+              "fromRingLanes": [
+                1
+              ],
+              "source": "markings_guess"
+            }
+          ]
+        },
+        {
+          "armLinkId": "l_7709197_0",
+          "exitNodeId": "n_25687177",
+          "exitLanes": [
+            {
+              "lane": 0,
+              "fromRingLanes": [
+                0
+              ],
+              "source": "markings_guess"
+            },
+            {
+              "lane": 1,
+              "fromRingLanes": [
+                1
+              ],
+              "source": "markings_guess"
+            }
+          ]
+        },
+        {
+          "armLinkId": "l_853628136_0",
+          "exitNodeId": "n_25687174",
+          "exitLanes": [
+            {
+              "lane": 0,
+              "fromRingLanes": [
+                0
+              ],
+              "source": "markings_guess"
+            }
+          ]
+        },
+        {
+          "armLinkId": "l_99347189_0",
+          "exitNodeId": "n_25687179",
+          "exitLanes": [
+            {
+              "lane": 0,
+              "fromRingLanes": [
+                0
               ],
               "source": "markings_guess"
             }
@@ -159,6 +264,7 @@
           "entryLanes": [
             {
               "lane": 0,
+              "ringLane": 0,
               "servesExits": [
                 1,
                 2
@@ -174,6 +280,7 @@
           "entryLanes": [
             {
               "lane": 0,
+              "ringLane": 0,
               "servesExits": [
                 1,
                 2
@@ -182,6 +289,7 @@
             },
             {
               "lane": 1,
+              "ringLane": 1,
               "servesExits": [
                 2
               ],
@@ -196,6 +304,7 @@
           "entryLanes": [
             {
               "lane": 0,
+              "ringLane": 0,
               "servesExits": [
                 1,
                 2
@@ -204,8 +313,44 @@
             },
             {
               "lane": 1,
+              "ringLane": 1,
               "servesExits": [
                 2
+              ],
+              "source": "markings_guess"
+            }
+          ]
+        }
+      ],
+      "exitArms": [
+        {
+          "armLinkId": "l_1078268656_0",
+          "exitNodeId": "n_9885535593",
+          "exitLanes": [
+            {
+              "lane": 0,
+              "fromRingLanes": [
+                0
+              ],
+              "source": "markings_guess"
+            },
+            {
+              "lane": 1,
+              "fromRingLanes": [
+                1
+              ],
+              "source": "markings_guess"
+            }
+          ]
+        },
+        {
+          "armLinkId": "l_1078268659_0",
+          "exitNodeId": "n_9885535596",
+          "exitLanes": [
+            {
+              "lane": 0,
+              "fromRingLanes": [
+                0
               ],
               "source": "markings_guess"
             }

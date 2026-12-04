@@ -12,7 +12,8 @@
     "answer": 1,
     "explain": "Rule 178: Advanced stop lines give cyclists space at the front of the queue.",
     "hc_rule": "178",
-    "difficulty": 1
+    "difficulty": 1,
+    "topic": "traffic_lights"
   },
   {
     "id": "qb_tl_asl_2",
@@ -27,7 +28,8 @@
     "answer": 1,
     "explain": "Rule 178: You must stop at the first white line. So the cycle box stays clear for cyclists.",
     "hc_rule": "178",
-    "difficulty": 1
+    "difficulty": 1,
+    "topic": "traffic_lights"
   },
   {
     "id": "qb_tl_asl_3",
@@ -42,7 +44,8 @@
     "answer": 1,
     "explain": "Rule 178 says if you cannot stop safely at the first line. Stop at the second white line.",
     "hc_rule": "178",
-    "difficulty": 2
+    "difficulty": 2,
+    "topic": "traffic_lights"
   },
   {
     "id": "qb_tl_asl_4",
@@ -57,7 +60,8 @@
     "answer": 1,
     "explain": "Rule 178: Let cyclists pull away safely and leave plenty of room when passing.",
     "hc_rule": "178",
-    "difficulty": 1
+    "difficulty": 1,
+    "topic": "traffic_lights"
   },
   {
     "id": "qb_tl_asl_5",
@@ -72,7 +76,8 @@
     "answer": 1,
     "explain": "Rule 178: Cyclists filter forward to reach the box safely before the lights change.",
     "hc_rule": "178",
-    "difficulty": 2
+    "difficulty": 2,
+    "topic": "traffic_lights"
   },
   {
     "id": "qb_tl_asl_6",
@@ -87,7 +92,8 @@
     "answer": 0,
     "explain": "Rule 178: Check both ahead. To your left in case a cyclist is moving alongside you.",
     "hc_rule": "178",
-    "difficulty": 2
+    "difficulty": 2,
+    "topic": "traffic_lights"
   },
   {
     "id": "qb_tl_asl_7",
@@ -102,7 +108,8 @@
     "answer": 1,
     "explain": "Rule 178: The ASL box is for pedal cyclists only.",
     "hc_rule": "178",
-    "difficulty": 2
+    "difficulty": 2,
+    "topic": "traffic_lights"
   },
   {
     "id": "qb_tl_asl_8",
@@ -117,6 +124,199 @@
     "answer": 0,
     "explain": "Rule 178: An ASL has a first stop line for motor vehicles. A second line ahead for cyclists.",
     "hc_rule": "178",
+    "difficulty": 1,
+    "topic": "traffic_lights"
+  },
+  {
+    "id": "qb_asl_9",
+    "rule": "GB.TL.ASL",
+    "topic": "traffic_lights",
+    "question": "What is an advance stop line (cycle box) at traffic lights?",
+    "options": [
+      "A painted area with a cycle symbol ahead of the first white stop line",
+      "A parking bay for taxis",
+      "A bus stop",
+      "A loading zone"
+    ],
+    "answer": 0,
+    "explain": "Rule 178: An advance stop line creates a safe waiting box for cyclists ahead of motor traffic.",
+    "hc_rule": "178",
     "difficulty": 1
+  },
+  {
+    "id": "qb_asl_10",
+    "rule": "GB.TL.ASL",
+    "topic": "traffic_lights",
+    "question": "When the traffic light is red, where must motorists stop at an advance stop line?",
+    "options": [
+      "Behind the first white line",
+      "Inside the cycle box",
+      "At the second white line",
+      "Over the pedestrian crossing"
+    ],
+    "answer": 0,
+    "explain": "Rule 178: You MUST stop at the first white line reached if the lights are red.",
+    "hc_rule": "178",
+    "difficulty": 1
+  },
+  {
+    "id": "qb_asl_11",
+    "rule": "GB.TL.ASL",
+    "topic": "traffic_lights",
+    "question": "Why is the cycle box placed in front of waiting cars?",
+    "options": [
+      "So cyclists are clearly visible and can move off ahead of turning traffic",
+      "So cars can overtake cyclists at lights",
+      "To mark a speed camera",
+      "To park motorcycles"
+    ],
+    "answer": 0,
+    "explain": "Rule 178: Giving cyclists a head start reduces the risk of left-turn collisions.",
+    "hc_rule": "178",
+    "difficulty": 1
+  },
+  {
+    "id": "qb_asl_12",
+    "rule": "GB.TL.ASL",
+    "topic": "traffic_lights",
+    "question": "The light turns amber as you cross the first white line and you cannot stop safely before it. What must you do?",
+    "options": [
+      "Stop at the second white line, leaving room for any cyclists if possible",
+      "Reverse back across the first line",
+      "Run the red light",
+      "Drive onto the pavement"
+    ],
+    "answer": 0,
+    "explain": "Rule 178: If you crossed the first line safely on amber, stop at the second line.",
+    "hc_rule": "178",
+    "difficulty": 3
+  },
+  {
+    "id": "qb_asl_13",
+    "rule": "GB.TL.ASL",
+    "topic": "traffic_lights",
+    "question": "When the lights turn green, who should you watch for in the cycle box ahead of you?",
+    "options": [
+      "Cyclists moving off or turning across the junction",
+      "Only cars behind you",
+      "Only buses",
+      "Nobody"
+    ],
+    "answer": 0,
+    "explain": "Rule 178: Allow cyclists time and space to clear the junction safely when lights turn green.",
+    "hc_rule": "178",
+    "difficulty": 2
+  },
+  {
+    "id": "qb_asl_14",
+    "rule": "GB.TL.ASL",
+    "topic": "traffic_lights",
+    "question": "What if no cyclists are currently inside the cycle box on a red light? May a car wait inside it?",
+    "options": [
+      "No, you must still stop behind the first white line",
+      "Yes, if the box is empty",
+      "Yes, at night",
+      "Yes, if turning left"
+    ],
+    "answer": 0,
+    "explain": "Rule 178: Keep the cycle box empty on red even when no cyclists are there yet, as they may filter up.",
+    "hc_rule": "178",
+    "difficulty": 2
+  },
+  {
+    "id": "qb_asl_15",
+    "rule": "GB.TL.ASL",
+    "topic": "traffic_lights",
+    "question": "Can a motorcyclist stop inside a cycle-only advance stop box on red?",
+    "options": [
+      "No, motorcycles must also stop behind the first white line",
+      "Yes, always",
+      "Only scooters",
+      "Only in rain"
+    ],
+    "answer": 0,
+    "explain": "Rule 178: Motor vehicles, including motorcycles, must stop behind the first white line.",
+    "hc_rule": "178",
+    "difficulty": 2
+  },
+  {
+    "id": "qb_asl_16",
+    "rule": "GB.TL.ASL",
+    "topic": "traffic_lights",
+    "question": "How do cyclists normally reach the advance stop box past queued cars?",
+    "options": [
+      "Along a feeder cycle lane on the left",
+      "By riding on the opposite pavement",
+      "By jumping the red light",
+      "From the central island"
+    ],
+    "answer": 0,
+    "explain": "Rule 178: Leave the left feeder lane clear so cyclists can reach the box safely.",
+    "hc_rule": "178",
+    "difficulty": 2
+  },
+  {
+    "id": "qb_asl_17",
+    "rule": "GB.TL.ASL",
+    "topic": "traffic_lights",
+    "question": "You are waiting behind the first white line and plan to turn left when green. What must you check first?",
+    "options": [
+      "That no cyclist is riding beside you or moving off from the cycle box",
+      "Only your radio",
+      "Only the right mirror",
+      "Nothing"
+    ],
+    "answer": 0,
+    "explain": "Rule 178: Check mirrors and blind spot for cyclists before turning left on green.",
+    "hc_rule": "178",
+    "difficulty": 2
+  },
+  {
+    "id": "qb_asl_18",
+    "rule": "GB.TL.ASL",
+    "topic": "traffic_lights",
+    "question": "What colour is the tarmac inside many advance stop boxes?",
+    "options": [
+      "Often green or red with a white bicycle symbol",
+      "Yellow criss-cross lines",
+      "Blue and white checks",
+      "Solid orange"
+    ],
+    "answer": 0,
+    "explain": "Rule 178: Coloured surfacing and a bike symbol highlight the cycle box.",
+    "hc_rule": "178",
+    "difficulty": 1
+  },
+  {
+    "id": "qb_asl_19",
+    "rule": "GB.TL.ASL",
+    "topic": "traffic_lights",
+    "question": "If you stop with your front wheels inside the cycle box on red, what have you done?",
+    "options": [
+      "Committed a red-light / stop-line offence",
+      "Saved space for traffic",
+      "Positioned correctly",
+      "Followed Rule 178"
+    ],
+    "answer": 0,
+    "explain": "Rule 178: Crossing the first white line on red is treated as passing a stop line.",
+    "hc_rule": "178",
+    "difficulty": 2
+  },
+  {
+    "id": "qb_asl_20",
+    "rule": "GB.TL.ASL",
+    "topic": "traffic_lights",
+    "question": "When the light is green and traffic is moving, may you drive through the cycle box?",
+    "options": [
+      "Yes, when green and clear of cyclists",
+      "No, you must go round it",
+      "Only at 10 mph",
+      "Never"
+    ],
+    "answer": 0,
+    "explain": "Rule 178: On green, drive through normally while giving cyclists plenty of room.",
+    "hc_rule": "178",
+    "difficulty": 2
   }
 ]

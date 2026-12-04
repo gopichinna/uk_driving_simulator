@@ -19,7 +19,8 @@
       "answer": 0,
       "explain": "Highway Code Rule 191 forbids parking or waiting on crossing zig-zag lines.",
       "hc_rule": "191",
-      "difficulty": 1
+      "difficulty": 1,
+      "topic": "crossings"
     },
     {
       "id": "qb_box_6",
@@ -34,7 +35,8 @@
       "answer": 0,
       "explain": "Rule 174: Your exit must be clear before entering a box junction.",
       "hc_rule": "174",
-      "difficulty": 1
+      "difficulty": 1,
+      "topic": "junctions"
     },
     {
       "id": "qb_cyc_6",
@@ -49,7 +51,8 @@
       "answer": 0,
       "explain": "Rule 163: Cyclists need space to avoid drains and road hazards.",
       "hc_rule": "163",
-      "difficulty": 1
+      "difficulty": 1,
+      "topic": "vulnerable_users"
     },
     {
       "id": "qb_gap_6",
@@ -64,7 +67,24 @@
       "answer": 0,
       "explain": "Rule 126: At least a two-second gap in dry weather.",
       "hc_rule": "126",
-      "difficulty": 1
+      "difficulty": 1,
+      "topic": "speed_and_space"
+    },
+    {
+      "id": "qb_mis_5",
+      "rule": "GB.SIG.MISLEADING",
+      "question": "After changing lanes on a dual carriageway, when should you cancel your signal?",
+      "options": [
+        "As soon as you are in the new lane",
+        "Only at the next roundabout",
+        "After driving one mile",
+        "Only when traffic slows down"
+      ],
+      "answer": 0,
+      "explain": "Rule 103 says to cancel your indicator once you change lanes.",
+      "hc_rule": "103",
+      "difficulty": 1,
+      "topic": "signals"
     },
     {
       "id": "qb_sig_6",
@@ -79,7 +99,8 @@
       "answer": 0,
       "explain": "Rule 103: Not to give misleading signals.",
       "hc_rule": "103",
-      "difficulty": 1
+      "difficulty": 1,
+      "topic": "signals"
     },
     {
       "id": "qb_spd_6",
@@ -94,67 +115,168 @@
       "answer": 0,
       "explain": "Rule 124: Street-lit roads default to 30 mph unless signed.",
       "hc_rule": "124",
+      "difficulty": 1,
+      "topic": "speed_and_space"
+    },
+    {
+      "id": "qb_tn_19",
+      "rule": "GB.JCT.TURN_NEAR",
+      "topic": "junctions",
+      "question": "After completing a left turn, what should you check?",
+      "options": [
+        "That your left indicator has cancelled",
+        "Only your fuel gauge",
+        "Your fog lights",
+        "Your hazard warning switch"
+      ],
+      "answer": 0,
+      "explain": "Rule 182: Ensure your signal cancels cleanly once you are straight in the new road.",
+      "hc_rule": "182",
       "difficulty": 1
     },
     {
-      "id": "qb_tl_ra_4",
-      "rule": "GB.TL.RED_AMBER",
-      "question": "What light appears immediately after red and amber?",
+      "id": "qb_asl_18",
+      "rule": "GB.TL.ASL",
+      "topic": "traffic_lights",
+      "question": "What colour is the tarmac inside many advance stop boxes?",
       "options": [
-        "Red",
-        "Green",
-        "Flashing amber",
-        "Off"
+        "Often green or red with a white bicycle symbol",
+        "Yellow criss-cross lines",
+        "Blue and white checks",
+        "Solid orange"
       ],
-      "answer": 1,
-      "explain": "Rule 175: The UK traffic-light cycle is red, then red and amber, then green.",
+      "answer": 0,
+      "explain": "Rule 178: Coloured surfacing and a bike symbol highlight the cycle box.",
+      "hc_rule": "178",
+      "difficulty": 1
+    },
+    {
+      "id": "qb_sch_12",
+      "rule": "GB.SCH.SLOW",
+      "topic": "vulnerable_users",
+      "question": "A school crossing patrol holds up a 'STOP' sign. What must you do?",
+      "options": [
+        "Stop before the crossing and wait until the patrol lowers the sign",
+        "Drive slowly round them",
+        "Wave and keep moving",
+        "Sound your horn"
+      ],
+      "answer": 0,
+      "explain": "Rule 208: You MUST stop when signalled by a school crossing patrol.",
+      "hc_rule": "208",
+      "difficulty": 1
+    },
+    {
+      "id": "qb_tla_18",
+      "rule": "GB.TL.AMBER",
+      "topic": "traffic_lights",
+      "question": "If you stop on amber, where must the front of your car be?",
+      "options": [
+        "Behind the white stop line",
+        "Over the pedestrian crossing",
+        "Inside the junction",
+        "Beside the traffic light pole"
+      ],
+      "answer": 0,
+      "explain": "Rule 175: Stop behind the solid white stop line.",
       "hc_rule": "175",
       "difficulty": 1
     },
     {
-      "id": "qb_jct_gw_6",
-      "rule": "GB.JCT.GIVE_WAY",
-      "question": "When turning right out of a side road onto a main road. Who must you give way to?",
+      "id": "qb_tlr_17",
+      "rule": "GB.TL.RED",
+      "topic": "traffic_lights",
+      "question": "Why are red lights placed at pedestrian crossings as well as crossroads?",
       "options": [
-        "Traffic coming from both right and left",
-        "Only traffic from the left",
-        "Only traffic from the right",
-        "Nobody if you signal"
+        "To stop vehicles completely while people walk across",
+        "Only to slow down cyclists",
+        "To mark bus stops",
+        "To test brakes"
       ],
       "answer": 0,
-      "explain": "Rule 172: Checking and giving way to both directions when turning right.",
-      "hc_rule": "172",
+      "explain": "Rule 175: Pedestrians get a green signal to cross while traffic holds on red.",
+      "hc_rule": "175",
       "difficulty": 1
     },
     {
-      "id": "qb_jct_h2_7",
-      "rule": "GB.JCT.H2_PEDESTRIANS",
-      "question": "Who has priority at the top of the Highway Code hierarchy of road users?",
+      "id": "qb_zeb_18",
+      "rule": "GB.XNG.ZEBRA",
+      "topic": "crossings",
+      "question": "Where should you stop your car when giving way at a zebra crossing?",
       "options": [
-        "Cars",
-        "Buses",
-        "Pedestrians",
-        "Motorcycles"
+        "Behind the dashed white give-way line before the stripes",
+        "Right on the stripes",
+        "Halfway past the beacon",
+        "On the pavement"
       ],
-      "answer": 2,
-      "explain": "Rule H1: Pedestrians are at greatest risk. Sit at the top of the road-user hierarchy.",
-      "hc_rule": "H1",
+      "answer": 0,
+      "explain": "Rule 195: Stop behind the dashed white line so pedestrians have full room.",
+      "hc_rule": "195",
       "difficulty": 1
     },
     {
-      "id": "qb_jct_tn_5",
-      "rule": "GB.JCT.TURN_NEAR",
-      "question": "If you pass a side road you did not want, what should you do?",
+      "id": "qb_stop_15",
+      "rule": "GB.JCT.STOP_SIGN",
+      "topic": "junctions",
+      "question": "Where should the front of your vehicle be when you stop at a Stop sign?",
       "options": [
-        "Turn late and swerve across",
-        "Drive on and find a safe place to turn",
-        "Reverse back up the main road",
-        "Stop in the middle of the lane"
+        "Behind the solid white stop line",
+        "Over the line in the main road",
+        "Two metres past the sign",
+        "On the pavement"
+      ],
+      "answer": 0,
+      "explain": "Rule 171: Stop behind the solid white line before checking for a safe gap.",
+      "hc_rule": "171",
+      "difficulty": 1
+    },
+    {
+      "id": "qb_tl_ra_3",
+      "rule": "GB.TL.RED_AMBER",
+      "question": "What is the red and amber phase useful for while you wait behind the line?",
+      "options": [
+        "Starting your engine only",
+        "Getting ready to move off safely once green appears",
+        "Accelerating across the line",
+        "Overtaking cyclists"
       ],
       "answer": 1,
-      "explain": "Rule 182: Never make a late swerve; carry on safely and turn later.",
-      "hc_rule": "182",
-      "difficulty": 1
+      "explain": "Rule 175: Use red and amber to prepare to move off and check around you. Not to cross the line early.",
+      "hc_rule": "175",
+      "difficulty": 1,
+      "topic": "traffic_lights"
+    },
+    {
+      "id": "qb_jct_gw_1",
+      "rule": "GB.JCT.GIVE_WAY",
+      "question": "What do double broken white lines across the end of your road mean?",
+      "options": [
+        "You have priority over cross traffic",
+        "Give way to traffic on the road you are joining",
+        "No left turn ahead",
+        "Stop for five seconds even if clear"
+      ],
+      "answer": 1,
+      "explain": "Rule 172: Double broken lines mean give way to traffic on the main road.",
+      "hc_rule": "172",
+      "difficulty": 1,
+      "topic": "junctions"
+    },
+    {
+      "id": "qb_jct_h2_1",
+      "rule": "GB.JCT.H2_PEDESTRIANS",
+      "question": "You are turning into a side road and a pedestrian is waiting to cross it. What should you do?",
+      "options": [
+        "Sound your horn to warn them",
+        "Give way and let them cross",
+        "Speed up to clear the turn",
+        "Wave them to stay on the kerb"
+      ],
+      "answer": 1,
+      "explain": "Rule H2: You should give way to pedestrians crossing or waiting. To cross a road into which or from which you are turning.",
+      "hc_rule": "H2",
+      "difficulty": 1,
+      "topic": "vulnerable_users"
     },
     {
       "id": "qb_obs_lc_6",
@@ -169,142 +291,328 @@
       "answer": 0,
       "explain": "Rule 133: Not to cut in front of the vehicle you overtook.",
       "hc_rule": "133",
-      "difficulty": 1
+      "difficulty": 1,
+      "topic": "lane_position"
     },
     {
-      "id": "qb_pos_kl_5",
+      "id": "qb_pos_kl_2",
       "rule": "GB.POS.KEEP_LEFT",
-      "question": "After turning left or right into a side road, where should your car end up?",
+      "question": "When may you move onto the right-hand side of a two-way road?",
       "options": [
-        "In the middle of the road",
-        "On the left side of that road",
-        "On the right side",
-        "On the kerb"
+        "Never",
+        "When overtaking or passing a parked vehicle safely",
+        "Whenever the road is straight",
+        "At night only"
       ],
       "answer": 1,
-      "explain": "Rule 160: Always finish your turn on the left side of the new road.",
+      "explain": "Rule 160: You only move right when overtaking. Passing an obstruction, or turning right, and when it is safe.",
       "hc_rule": "160",
-      "difficulty": 1
+      "difficulty": 1,
+      "topic": "lane_position"
     },
     {
-      "id": "qb_rbt_gw_6",
+      "id": "qb_rbt_gw_1",
       "rule": "GB.RBT.GIVE_WAY_RIGHT",
-      "question": "When approaching a roundabout, which side should you look to first for circulating traffic?",
+      "question": "At a UK roundabout, which traffic must you give way to?",
       "options": [
-        "Your right",
-        "Your left",
-        "Directly behind you",
-        "Straight up"
+        "Traffic coming from your left",
+        "Traffic approaching from your immediate right",
+        "Only buses and lorries",
+        "Cars waiting behind you"
+      ],
+      "answer": 1,
+      "explain": "Rule 185: To give way to traffic approaching from your right.",
+      "hc_rule": "185",
+      "difficulty": 1,
+      "topic": "roundabouts"
+    },
+    {
+      "id": "qb_ped_18",
+      "rule": "GB.VRU.PASS_PEDESTRIAN",
+      "topic": "vulnerable_users",
+      "question": "A large puddle lies next to pedestrians on a narrow street. What should you do?",
+      "options": [
+        "Slow down so you do not splash them and pass safely",
+        "Speed through the puddle",
+        "Sound your horn",
+        "Mount the kerb"
       ],
       "answer": 0,
-      "explain": "Rule 185: To give way to traffic coming from your right.",
-      "hc_rule": "185",
-      "difficulty": 1
+      "explain": "Rule 163: Slow down near puddles and give pedestrians extra care and space.",
+      "hc_rule": "163",
+      "difficulty": 2
     },
     {
-      "id": "qb_rbt_sa_5",
+      "id": "qb_tfg_10",
+      "rule": "GB.JCT.TURN_FAR_GAP",
+      "topic": "junctions",
+      "question": "Where should you position your car when waiting to turn right off a two-way road?",
+      "options": [
+        "Just left of the centre line, keeping your wheels straight",
+        "Near the left kerb",
+        "Over the centre line facing oncoming traffic",
+        "At a sharp angle across the lane"
+      ],
+      "answer": 0,
+      "explain": "Rule 180: Keep just left of the centre with wheels straight so a rear shunt will not push you into oncoming traffic.",
+      "hc_rule": "180",
+      "difficulty": 2
+    },
+    {
+      "id": "qb_rbt_sa_17",
       "rule": "GB.RBT.SIGNAL_APPROACH",
-      "question": "How do you signal on approach when taking the first exit to the left?",
+      "topic": "roundabouts",
+      "question": "When should you switch on your roundabout approach signal?",
+      "options": [
+        "In good time before reaching the give-way line, after checking mirrors",
+        "Halfway around the island",
+        "Only after you exit",
+        "Never"
+      ],
+      "answer": 0,
+      "explain": "Rule 186: Signal early on approach so following and waiting drivers know your plan.",
+      "hc_rule": "186",
+      "difficulty": 2
+    },
+    {
+      "id": "qb_rbt_se_17",
+      "rule": "GB.RBT.SIGNAL_EXIT",
+      "topic": "roundabouts",
+      "question": "You missed your exit signal because you were busy steering. What should you check before leaving?",
+      "options": [
+        "Your left mirror and blind spot for cyclists or cars beside you",
+        "Only the roof",
+        "Only the radio",
+        "Nothing"
+      ],
+      "answer": 0,
+      "explain": "Rule 186: Check mirrors and blind spot before moving out to exit.",
+      "hc_rule": "186",
+      "difficulty": 2
+    },
+    {
+      "id": "qb_rbt_sl_19",
+      "rule": "GB.RBT.STAY_IN_LANE",
+      "topic": "roundabouts",
+      "question": "If a long lorry beside you on a roundabout needs extra room to turn, what should you do?",
+      "options": [
+        "Hold back slightly and give the lorry space instead of squeezing alongside",
+        "Race past on its inside",
+        "Sound your horn",
+        "Drive onto the kerb"
+      ],
+      "answer": 0,
+      "explain": "Rule 186: Long vehicles may straddle lanes on a roundabout; give them plenty of room.",
+      "hc_rule": "186",
+      "difficulty": 2
+    },
+    {
+      "id": "qb_rbt_ww_19",
+      "rule": "GB.RBT.WRONG_WAY",
+      "topic": "roundabouts",
+      "question": "Does the clockwise rule apply to painted mini-roundabouts too?",
+      "options": [
+        "Yes, always go clockwise around the painted circle",
+        "No, mini-roundabouts are two-way",
+        "Only on weekends",
+        "Only for buses"
+      ],
+      "answer": 0,
+      "explain": "Rule 185: Travel clockwise around every roundabout, including mini-roundabouts.",
+      "hc_rule": "185",
+      "difficulty": 2
+    },
+    {
+      "id": "qb_pos_dkl_13",
+      "rule": "GB.POS.DUAL_KEEP_LEFT",
+      "question": "You see a cyclist or slow tractor in the left lane. What should you do?",
+      "options": [
+        "Stay close behind and sound your horn",
+        "Move right to overtake with plenty of space, then return left",
+        "Pass in the same lane",
+        "Flash your headlights"
+      ],
+      "answer": 1,
+      "explain": "Rule 137: Use the right lane to give slower road users plenty of room, then move back left.",
+      "hc_rule": "137",
+      "difficulty": 2,
+      "topic": "lane_position"
+    },
+    {
+      "id": "qb_rbt_lane_10",
+      "rule": "GB.RBT.APPROACH_LANE",
+      "question": "If you approach a roundabout in the wrong lane. Traffic is beside you, what is safest?",
+      "options": [
+        "Follow your lane safely and turn around later",
+        "Cut across the car beside you",
+        "Stop dead on the roundabout",
+        "Reverse back to the approach"
+      ],
+      "answer": 0,
+      "explain": "Highway Code Rule 186 avoids sudden lane changes across circulating traffic.",
+      "hc_rule": "186",
+      "difficulty": 2,
+      "topic": "roundabouts"
+    },
+    {
+      "id": "qb_rbt_mini_13",
+      "rule": "GB.RBT.MINI",
+      "topic": "roundabouts",
+      "question": "Why must you be extra careful when turning right at a mini-roundabout?",
+      "options": [
+        "Oncoming traffic turning right may pass close to you around the small disc",
+        "You have automatic priority",
+        "You can drive anti-clockwise",
+        "Speed limits double"
+      ],
+      "answer": 0,
+      "explain": "Rule 188: Mini-roundabouts are compact, so keep speed low and watch turning traffic.",
+      "hc_rule": "188",
+      "difficulty": 2
+    },
+    {
+      "id": "qb_ped_19",
+      "rule": "GB.VRU.PASS_PEDESTRIAN",
+      "topic": "vulnerable_users",
+      "question": "When passing horse riders in a country lane, what should you do?",
+      "options": [
+        "Pass wide and slow at under 10 mph, leaving at least 2 metres",
+        "Speed past at 40 mph",
+        "Sound your horn to warn the horse",
+        "Rev your engine"
+      ],
+      "answer": 0,
+      "explain": "Rule 163: Pass horses and pedestrians slowly and leave at least 2 metres.",
+      "hc_rule": "163",
+      "difficulty": 2
+    },
+    {
+      "id": "qb_tfg_11",
+      "rule": "GB.JCT.TURN_FAR_GAP",
+      "topic": "junctions",
+      "question": "Why should you keep your front wheels straight while waiting to turn right?",
+      "options": [
+        "So if hit from behind you are not pushed into oncoming traffic",
+        "To save tyre wear",
+        "To look neater",
+        "So your indicator stays on"
+      ],
+      "answer": 0,
+      "explain": "Rule 180: Straight wheels prevent your car being knocked into the opposite lane.",
+      "hc_rule": "180",
+      "difficulty": 2
+    },
+    {
+      "id": "qb_rbt_sa_18",
+      "rule": "GB.RBT.SIGNAL_APPROACH",
+      "topic": "roundabouts",
+      "question": "Your exit is at 10 o'clock and is the first exit on the left. What signal do you give on approach?",
       "options": [
         "Signal left",
         "Signal right",
-        "Do not signal",
-        "Use hazard lights"
+        "No signal",
+        "Hazard lights"
       ],
       "answer": 0,
-      "explain": "Rule 186: A left signal on approach for the first exit.",
+      "explain": "Rule 186: When taking the first exit to the left, signal left on approach.",
       "hc_rule": "186",
-      "difficulty": 1
+      "difficulty": 2
     },
     {
-      "id": "qb_rbt_se_6",
+      "id": "qb_rbt_se_18",
       "rule": "GB.RBT.SIGNAL_EXIT",
-      "question": "If you are taking the third exit. When do you switch to a left exit signal?",
+      "topic": "roundabouts",
+      "question": "On a roundabout with four exits, you want exit 3. Which exit do you pass just before signalling left?",
       "options": [
-        "Just after passing the second exit",
-        "Before entering the roundabout",
-        "After leaving the third exit",
-        "While passing the first exit"
+        "Exit 2",
+        "Exit 1",
+        "Exit 4",
+        "None"
       ],
       "answer": 0,
-      "explain": "Highway Code Rule 186 times the left signal right after passing the exit before yours.",
+      "explain": "Rule 186: Signal left as soon as you pass exit 2 so drivers at exit 3 know you are leaving.",
       "hc_rule": "186",
-      "difficulty": 1
+      "difficulty": 2
     },
     {
-      "id": "qb_rbt_ww_6",
-      "rule": "GB.RBT.WRONG_WAY",
-      "question": "Where should the central island of a UK roundabout always stay?",
-      "options": [
-        "On your right-hand side",
-        "On your left-hand side",
-        "Directly under your car",
-        "Behind you"
-      ],
-      "answer": 0,
-      "explain": "Highway Code Rule 185 keeps the central island on your right as you travel clockwise.",
-      "hc_rule": "185",
-      "difficulty": 1
-    },
-    {
-      "id": "qb_tl_asl_8",
-      "rule": "GB.TL.ASL",
-      "question": "How is an ASL box marked on the road?",
-      "options": [
-        "Two white stop lines with a cycle symbol between them",
-        "Yellow cross-hatching",
-        "Blue squares",
-        "Red zig-zags"
-      ],
-      "answer": 0,
-      "explain": "Rule 178: An ASL has a first stop line for motor vehicles. A second line ahead for cyclists.",
-      "hc_rule": "178",
-      "difficulty": 1
-    },
-    {
-      "id": "qb_tl_red_8",
-      "rule": "GB.TL.RED",
-      "question": "Why must you stop behind the white line rather than on the pedestrian crossing?",
-      "options": [
-        "To save fuel",
-        "To keep the crossing clear and safe for people on foot",
-        "To see the sky",
-        "To avoid speed cameras"
-      ],
-      "answer": 1,
-      "explain": "Rule 175: Stopping behind the line keeps pedestrians safe and out of traffic.",
-      "hc_rule": "175",
-      "difficulty": 1
-    },
-    {
-      "id": "qb_jct_tfg_7",
-      "rule": "GB.JCT.TURN_FAR_GAP",
-      "question": "What is wrong with forcing an oncoming driver to brake when you turn right?",
-      "options": [
-        "It is safe if you signal",
-        "It is a serious fault and risks a head-on crash",
-        "It only matters on motorways",
-        "It saves fuel"
-      ],
-      "answer": 1,
-      "explain": "Rule 180: Never cut across oncoming traffic and force it to brake.",
-      "hc_rule": "180",
-      "difficulty": 1
-    },
-    {
-      "id": "qb_rbt_sil_6",
+      "id": "qb_rbt_sl_20",
       "rule": "GB.RBT.STAY_IN_LANE",
-      "question": "If another car is circulating alongside you in the next lane, what must you avoid?",
+      "topic": "roundabouts",
+      "question": "Where do lane markings on a spiral roundabout lead the outermost lane?",
       "options": [
-        "Drifting sideways into their lane",
-        "Checking your mirrors",
-        "Keeping a steady speed",
-        "Signalling to exit"
+        "Normally to the earliest exit on the left",
+        "Straight into the central island",
+        "To a U-turn",
+        "Into oncoming traffic"
       ],
       "answer": 0,
-      "explain": "Rule 186: Against drifting into another lane on roundabouts.",
+      "explain": "Rule 186: Follow your marked lane lines cleanly out at the exit they serve.",
       "hc_rule": "186",
-      "difficulty": 1
+      "difficulty": 2
+    },
+    {
+      "id": "qb_rbt_ww_20",
+      "rule": "GB.RBT.WRONG_WAY",
+      "topic": "roundabouts",
+      "question": "What if you see a 'Keep Left' blue arrow bollard on the splitter island at a roundabout?",
+      "options": [
+        "Pass to the left of the bollard as you enter clockwise",
+        "Pass to the right of it",
+        "Drive over it",
+        "Stop beside it"
+      ],
+      "answer": 0,
+      "explain": "Rule 185: Keep left of splitter islands so you enter the roundabout clockwise.",
+      "hc_rule": "185",
+      "difficulty": 2
+    },
+    {
+      "id": "qb_pos_dkl_16",
+      "rule": "GB.POS.DUAL_KEEP_LEFT",
+      "topic": "lane_position",
+      "question": "Why is lane hogging on a dual carriageway unsafe?",
+      "options": [
+        "It bunches traffic together and tempts drivers to undertake",
+        "It saves road wear",
+        "It lowers fuel use",
+        "It improves visibility"
+      ],
+      "answer": 0,
+      "explain": "Rule 137: Staying in outer lanes blocks faster traffic and creates congestion.",
+      "hc_rule": "137",
+      "difficulty": 2
+    },
+    {
+      "id": "qb_rbt_lane_11",
+      "rule": "GB.RBT.APPROACH_LANE",
+      "question": "When can the right-hand approach lane also be used for going straight ahead?",
+      "options": [
+        "When road signs or lane arrows direct straight-ahead traffic into that lane",
+        "Never",
+        "Only at night",
+        "Only for small cars"
+      ],
+      "answer": 0,
+      "explain": "Highway Code Rule 186 notes that signs and markings can override the default left lane.",
+      "hc_rule": "186",
+      "difficulty": 2,
+      "topic": "roundabouts"
+    },
+    {
+      "id": "qb_rbt_mini_14",
+      "rule": "GB.RBT.MINI",
+      "topic": "roundabouts",
+      "question": "A long bus approaches a mini-roundabout from your right. What should you expect?",
+      "options": [
+        "It may need extra room and cross part of the painted circle",
+        "It must reverse",
+        "It cannot use the roundabout",
+        "It will go anti-clockwise"
+      ],
+      "answer": 0,
+      "explain": "Rule 188: Large vehicles may have to pass over the central marking to turn safely.",
+      "hc_rule": "188",
+      "difficulty": 2
     },
     {
       "id": "qb_zz_9",
@@ -319,7 +627,8 @@
       "answer": 0,
       "explain": "Highway Code Rule 191 bans passing the lead vehicle because it can hide pedestrians.",
       "hc_rule": "191",
-      "difficulty": 2
+      "difficulty": 2,
+      "topic": "crossings"
     },
     {
       "id": "qb_box_9",
@@ -334,411 +643,39 @@
       "answer": 0,
       "explain": "Rule 174: makes a specific exception when turning right and waiting for oncoming traffic.",
       "hc_rule": "174",
-      "difficulty": 2
+      "difficulty": 2,
+      "topic": "junctions"
     },
     {
-      "id": "qb_gap_9",
-      "rule": "GB.GAP.TWO_SECOND",
-      "question": "If a large lorry is in front of you, why should you stay well back?",
-      "options": [
-        "So you can see past it and its driver can see you in their mirrors",
-        "Because lorries cannot brake",
-        "To stay in its blind spot",
-        "To save screenwash"
-      ],
-      "answer": 0,
-      "explain": "Highway Code Rule 126 helps you stay visible and see further ahead.",
-      "hc_rule": "126",
-      "difficulty": 2
-    },
-    {
-      "id": "qb_sig_9",
-      "rule": "GB.SIG.TIMELY",
-      "question": "If your indicator bulb fails before a drive, what should you do?",
-      "options": [
-        "Drive without any signals",
-        "Fix it before driving, or use clear arm signals if safe",
-        "Use hazard lights for every turn",
-        "Sound your horn instead"
-      ],
-      "answer": 1,
-      "explain": "Highway Code Rule 103 includes arm signals when indicators are not working.",
-      "hc_rule": "103",
-      "difficulty": 2
-    },
-    {
-      "id": "qb_spd_9",
-      "rule": "GB.SPD.OVER_LIMIT",
-      "question": "When you see temporary orange or red 50 mph roadworks signs. What is the legal limit?",
-      "options": [
-        "50 mph",
-        "70 mph",
-        "60 mph",
-        "40 mph"
-      ],
-      "answer": 0,
-      "explain": "Highway Code Rule 124 applies to temporary mandatory speed limits at roadworks.",
-      "hc_rule": "124",
-      "difficulty": 2
-    },
-    {
-      "id": "qb_cyc_10",
+      "id": "qb_cyc_20",
       "rule": "GB.VRU.PASS_CYCLIST",
-      "question": "Before turning left soon after passing a cyclist, what must you check?",
+      "topic": "vulnerable_users",
+      "question": "What extra hazard happens when passing cyclists in strong side winds?",
       "options": [
-        "Do not overtake and immediately cut across the cyclist's path",
-        "Always turn sharply in front of them",
-        "Sound your horn",
-        "Assume they will brake"
+        "Gusts can blow a cyclist sideways unexpectedly, so give extra room",
+        "Cyclists speed up",
+        "Road signs blow away",
+        "Brakes stop working"
       ],
       "answer": 0,
-      "explain": "Highway Code Rule 163 and Rule 182 warn against 'left hooks' across cyclists.",
-      "hc_rule": "163",
-      "difficulty": 2
-    },
-    {
-      "id": "qb_jct_h2_8",
-      "rule": "GB.JCT.H2_PEDESTRIANS",
-      "question": "When turning left into a side road, where should you look for waiting pedestrians?",
-      "options": [
-        "Only in your rear-view mirror",
-        "Along the pavement and crossing point of the side road",
-        "Only at the sky",
-        "Only at oncoming cars"
-      ],
-      "answer": 1,
-      "explain": "Rule H2: Scan the side road pavement early before you start steering into the turn.",
-      "hc_rule": "H2",
-      "difficulty": 2
-    },
-    {
-      "id": "qb_obs_lc_9",
-      "rule": "GB.OBS.LANE_CHANGE",
-      "question": "If the lane you want to enter has faster traffic, what should you do?",
-      "options": [
-        "Pull out and let them brake",
-        "Wait for a safe gap so they do not have to slow down",
-        "Signal for one second then steer",
-        "Straddle the white line"
-      ],
-      "answer": 1,
-      "explain": "Rule 133: Waiting so faster vehicles do not have to slow down.",
-      "hc_rule": "133",
-      "difficulty": 2
-    },
-    {
-      "id": "qb_pos_kl_7",
-      "rule": "GB.POS.KEEP_LEFT",
-      "question": "If you pass a row of parked cars on your left. What should you do afterwards?",
-      "options": [
-        "Stay near the centre line",
-        "Return to the left when there is room",
-        "Speed up",
-        "Sound your horn"
-      ],
-      "answer": 1,
-      "explain": "Rule 160: Move back to the left once past the parked cars. So oncoming traffic has space.",
-      "hc_rule": "160",
-      "difficulty": 2
-    },
-    {
-      "id": "qb_rbt_gw_8",
-      "rule": "GB.RBT.GIVE_WAY_RIGHT",
-      "question": "What should you do if a car is. Already on the roundabout to your right and close?",
-      "options": [
-        "Stop behind the give-way line and wait for a safe gap",
-        "Accelerate hard in front of it",
-        "Sound your horn and enter",
-        "Wave it to stop"
-      ],
-      "answer": 0,
-      "explain": "Rule 185: Waiting until there is a safe gap.",
-      "hc_rule": "185",
-      "difficulty": 2
-    },
-    {
-      "id": "qb_rbt_sa_6",
-      "rule": "GB.RBT.SIGNAL_APPROACH",
-      "question": "Which signal do you give on approach when going straight ahead (second exit)?",
-      "options": [
-        "No signal on approach",
-        "Signal left before entering",
-        "Signal right before entering",
-        "Hazard lights"
-      ],
-      "answer": 0,
-      "explain": "Rule 186: Not to signal on approach when going straight ahead.",
-      "hc_rule": "186",
-      "difficulty": 2
-    },
-    {
-      "id": "qb_rbt_se_4",
-      "rule": "GB.RBT.SIGNAL_EXIT",
-      "question": "What should you check in your mirrors just. Before signalling left to leave an inner roundabout lane?",
-      "options": [
-        "Nothing, just steer out",
-        "Check your left mirror and blind spot for cars or cyclists beside you",
-        "Only look at the central island",
-        "Check your fuel gauge"
-      ],
-      "answer": 1,
-      "explain": "Rule 186: To watch for traffic on your left before moving out to exit.",
-      "hc_rule": "186",
-      "difficulty": 2
-    },
-    {
-      "id": "qb_rbt_ww_4",
-      "rule": "GB.RBT.WRONG_WAY",
-      "question": "If you want to make a U-turn at a roundabout, how must you do it?",
-      "options": [
-        "Turn right immediately before the island",
-        "Drive all the way around the island clockwise and exit back",
-        "Reverse onto the exit road",
-        "Cross the central grass"
-      ],
-      "answer": 1,
-      "explain": "Highway Code Rule 186 shows you must travel clockwise around the roundabout to return.",
-      "hc_rule": "186",
-      "difficulty": 2
-    },
-    {
-      "id": "qb_tl_asl_5",
-      "rule": "GB.TL.ASL",
-      "question": "Why should you not stop inside the cycle box. Even if no cyclist is there yet?",
-      "options": [
-        "The paint is slippery",
-        "Cyclists may ride up the left side to use it",
-        "It blocks buses",
-        "It turns the lights red"
-      ],
-      "answer": 1,
-      "explain": "Rule 178: Cyclists filter forward to reach the box safely before the lights change.",
-      "hc_rule": "178",
-      "difficulty": 2
-    },
-    {
-      "id": "qb_tl_red_5",
-      "rule": "GB.TL.RED",
-      "question": "What if you accidentally stop with your front bumper over the white line on red?",
-      "options": [
-        "Drive across the junction anyway",
-        "Stop and wait there without entering the crossing or junction",
-        "Reverse fast without looking",
-        "Sound your horn"
-      ],
-      "answer": 1,
-      "explain": "Rule 175: Never cross the junction on red; wait safely for green.",
-      "hc_rule": "175",
-      "difficulty": 2
-    },
-    {
-      "id": "qb_jct_gw_10",
-      "rule": "GB.JCT.GIVE_WAY",
-      "question": "If parked cars block your view at a Give Way line, what should you do?",
-      "options": [
-        "Edge forward slowly until you can see clearly",
-        "Pull straight out quickly",
-        "Wait 30 seconds then guess",
-        "Reverse back down the road"
-      ],
-      "answer": 0,
-      "explain": "Rule 172: Creeping forward safely when parked vehicles block sightlines.",
-      "hc_rule": "172",
-      "difficulty": 2
-    },
-    {
-      "id": "qb_jct_tfg_4",
-      "rule": "GB.JCT.TURN_FAR_GAP",
-      "question": "An oncoming car flashes its headlights as you wait to turn right. What does it mean?",
-      "options": [
-        "It is definitely safe to turn",
-        "Only that the other driver is warning you they are there",
-        "You must turn at once",
-        "The road is closed"
-      ],
-      "answer": 1,
-      "explain": "Rule 180 and Rule 110: Never treat a flash as a safe invitation.",
-      "hc_rule": "180",
-      "difficulty": 2
-    },
-    {
-      "id": "qb_rbt_sil_3",
-      "rule": "GB.RBT.STAY_IN_LANE",
-      "question": "What should you do if you realise you. Are in the wrong lane on a busy roundabout?",
-      "options": [
-        "Stop dead and reverse",
-        "Swerve across two lanes immediately",
-        "Follow your lane safely, take that exit, and turn around later",
-        "Drive clockwise twice without signalling"
-      ],
-      "answer": 2,
-      "explain": "Highway Code Rule 186 recommends staying safe in your lane rather than cutting across traffic.",
-      "hc_rule": "186",
-      "difficulty": 2
-    },
-    {
-      "id": "qb_zz_10",
-      "rule": "GB.XNG.ZIGZAG_OVERTAKE",
-      "question": "You are approaching a crossing and see a cyclist ahead inside the zig-zag lines. What should you do?",
-      "options": [
-        "Hold back behind the cyclist until past the crossing",
-        "Overtake them inside the zig-zags",
-        "Flash your lights",
-        "Mount the kerb"
-      ],
-      "answer": 0,
-      "explain": "Highway Code Rule 191 forbids overtaking any vehicle inside the zig-zag zone.",
-      "hc_rule": "191",
-      "difficulty": 2
-    },
-    {
-      "id": "qb_box_10",
-      "rule": "GB.JCT.BOX",
-      "question": "You are turning right at a box junction. And the road you want to turn into is jammed full. May you enter the box?",
-      "options": [
-        "No, because your exit road is blocked",
-        "Yes, always when turning right",
-        "Yes, for 10 seconds",
-        "Yes, if you signal right"
-      ],
-      "answer": 0,
-      "explain": "Rule 174: only allows waiting in the box if your exit road itself is clear.",
-      "hc_rule": "174",
-      "difficulty": 2
-    },
-    {
-      "id": "qb_rbt_lane_13",
-      "rule": "GB.RBT.APPROACH_LANE",
-      "question": "What if a cyclist ahead is in the left lane. Intends to turn right at the roundabout?",
-      "options": [
-        "Give them room and do not overtake closely on the approach",
-        "Squeeze past them on the left",
-        "Sound your horn",
-        "Cut across them"
-      ],
-      "answer": 0,
-      "explain": "Rule 186: Cyclists may stay in the left lane even when turning right.",
-      "hc_rule": "186",
-      "difficulty": 3
-    },
-    {
-      "id": "qb_rbt_lane_14",
-      "rule": "GB.RBT.APPROACH_LANE",
-      "question": "Why do some large roundabouts paint route numbers like 'M6' inside the approach lanes?",
-      "options": [
-        "To help you pick the right lane early for your destination",
-        "For decoration only",
-        "To mark parking bays",
-        "For pedestrians"
-      ],
-      "answer": 0,
-      "explain": "Highway Code Rule 186 uses lane markings to guide drivers cleanly through big junctions.",
-      "hc_rule": "186",
-      "difficulty": 3
-    },
-    {
-      "id": "qb_cyc_13",
-      "rule": "GB.VRU.PASS_CYCLIST",
-      "question": "On a 50 mph rural road. Why is 1.5 metres often not enough when passing a cyclist?",
-      "options": [
-        "High speed creates strong air turbulence, so give even more room",
-        "Because 50 mph is too slow",
-        "Cyclists travel at 50 mph",
-        "Solid lines disappear"
-      ],
-      "answer": 0,
-      "explain": "Highway Code Rule 163 explicitly requires even more space at speeds over 30 mph.",
+      "explain": "Rule 163: Leave extra clearance in windy or wet weather.",
       "hc_rule": "163",
       "difficulty": 3
     },
     {
-      "id": "qb_gap_13",
+      "id": "qb_gap_20",
       "rule": "GB.GAP.TWO_SECOND",
-      "question": "Why is two seconds still too short behind a vehicle on a wet road?",
+      "topic": "speed_and_space",
+      "question": "In fast motorway traffic, what is the minimum safe gap in dry conditions?",
       "options": [
-        "Wet roads double stopping distance, so leave at least four seconds",
-        "Wet roads halve stopping distance",
-        "Brakes lock faster in dry weather",
-        "Two seconds only applies to bikes"
+        "Two seconds",
+        "Half a second",
+        "One car length",
+        "Ten metres"
       ],
       "answer": 0,
-      "explain": "Rule 126: To double the gap to four seconds in wet weather.",
+      "explain": "Rule 126: Keep at least a two-second time gap at all speeds on dry roads.",
       "hc_rule": "126",
-      "difficulty": 3
-    },
-    {
-      "id": "qb_sig_13",
-      "rule": "GB.SIG.TIMELY",
-      "question": "A driver behind flashes their lights after you signal left. What does your signal give you?",
-      "options": [
-        "No right of way; wait until the move is safe",
-        "Automatic priority to turn",
-        "Permission to speed up",
-        "Right to ignore pedestrians"
-      ],
-      "answer": 0,
-      "explain": "Rule 103: Signals never give you priority over anyone else.",
-      "hc_rule": "103",
-      "difficulty": 3
-    },
-    {
-      "id": "qb_spd_13",
-      "rule": "GB.SPD.OVER_LIMIT",
-      "question": "If a car is towing a trailer on a dual carriageway. Does it share the 70 mph car limit?",
-      "options": [
-        "No, towing vehicles have a lower 60 mph limit",
-        "Yes, 70 mph",
-        "Yes, 80 mph",
-        "No, 30 mph"
-      ],
-      "answer": 0,
-      "explain": "Rule 124: sets a 60 mph limit for cars towing trailers on dual carriageways.",
-      "hc_rule": "124",
-      "difficulty": 3
-    },
-    {
-      "id": "qb_jct_gw_12",
-      "rule": "GB.JCT.GIVE_WAY",
-      "question": "You see a car approaching from the right with its left indicator on. What should you do?",
-      "options": [
-        "Wait until you are sure it is actually turning before pulling out",
-        "Pull out immediately",
-        "Flash your lights",
-        "Turn left beside it"
-      ],
-      "answer": 0,
-      "explain": "Rule 172: Never to assume a flashing indicator means the driver will turn.",
-      "hc_rule": "172",
-      "difficulty": 3
-    },
-    {
-      "id": "qb_gap_14",
-      "rule": "GB.GAP.TWO_SECOND",
-      "question": "At 60 mph, roughly how far does a car travel in two seconds?",
-      "options": [
-        "About 54 metres",
-        "About 5 metres",
-        "About 12 metres",
-        "About 150 metres"
-      ],
-      "answer": 0,
-      "explain": "Highway Code Rule 126 shows two seconds scales automatically with higher speed.",
-      "hc_rule": "126",
-      "difficulty": 3
-    },
-    {
-      "id": "qb_sig_14",
-      "rule": "GB.SIG.TIMELY",
-      "question": "What should you check before cancelling a signal early if you change your mind?",
-      "options": [
-        "That nobody has already reacted to your first signal",
-        "Only your fuel level",
-        "Only the kerb height",
-        "Nothing"
-      ],
-      "answer": 0,
-      "explain": "Highway Code Rule 103 stresses clear, unambiguous signals at all times.",
-      "hc_rule": "103",
       "difficulty": 3
     },
     {
@@ -754,7 +691,120 @@
       "answer": 0,
       "explain": "Highway Code Rule 124 and 258 make red-ring gantry limits legally binding.",
       "hc_rule": "124",
+      "difficulty": 3,
+      "topic": "speed_and_space"
+    },
+    {
+      "id": "qb_zeb_20",
+      "rule": "GB.XNG.ZEBRA",
+      "topic": "crossings",
+      "question": "Who has priority at a parallel zebra crossing (with a cycle lane beside the stripes)?",
+      "options": [
+        "Pedestrians and cyclists crossing have priority over turning or approaching drivers",
+        "Cars only",
+        "Lorries only",
+        "Buses only"
+      ],
+      "answer": 0,
+      "explain": "Rule 195: Give way to both pedestrians and cyclists using a parallel crossing.",
+      "hc_rule": "195",
       "difficulty": 3
+    },
+    {
+      "id": "qb_jct_gw_4",
+      "rule": "GB.JCT.GIVE_WAY",
+      "question": "If a vehicle on the main road is flashing its headlights at you. What should you assume?",
+      "options": [
+        "It is always safe to pull out",
+        "Wait until you are sure the way is clear and safe",
+        "You must reverse back",
+        "You have legal priority"
+      ],
+      "answer": 1,
+      "explain": "Rule 172: means you stay responsible for pulling out only when it is genuinely safe.",
+      "hc_rule": "172",
+      "difficulty": 3,
+      "topic": "junctions"
+    },
+    {
+      "id": "qb_obs_lc_4",
+      "rule": "GB.OBS.LANE_CHANGE",
+      "question": "In slow queuing traffic, when should you change lanes?",
+      "options": [
+        "Whenever a tiny gap opens for a moment",
+        "Only when it is safe and you will not block others",
+        "As fast as possible before the queue stops",
+        "Without signalling so others do not speed up"
+      ],
+      "answer": 1,
+      "explain": "Rule 133: Not weaving between lanes or cutting across other drivers.",
+      "hc_rule": "133",
+      "difficulty": 3,
+      "topic": "lane_position"
+    },
+    {
+      "id": "qb_tl_red_6",
+      "rule": "GB.TL.RED",
+      "question": "What should you do if temporary roadworks traffic. Lights are stuck on red for a long time?",
+      "options": [
+        "Drive through anyway",
+        "Wait and check if they are faulty before moving only with extreme care",
+        "Drive on the pavement",
+        "Overtake the queue"
+      ],
+      "answer": 1,
+      "explain": "Rule 176: Never assume a red light is broken quickly. Only proceed with extreme caution if clearly failed.",
+      "hc_rule": "176",
+      "difficulty": 3,
+      "topic": "traffic_lights"
+    },
+    {
+      "id": "qb_pos_kl_18",
+      "rule": "GB.POS.KEEP_LEFT",
+      "topic": "lane_position",
+      "question": "What does a solid white line along the centre of the road mean?",
+      "options": [
+        "Do not cross or straddle it unless turning in or passing a stationary vehicle safely",
+        "Overtake freely at any time",
+        "Parking is allowed on both sides",
+        "One-way traffic ahead"
+      ],
+      "answer": 0,
+      "explain": "Rule 160: Keep left of solid white centre lines except for legal exceptions.",
+      "hc_rule": "160",
+      "difficulty": 3
+    },
+    {
+      "id": "qb_rbt_gw_12",
+      "rule": "GB.RBT.GIVE_WAY_RIGHT",
+      "question": "At a mini-roundabout, three cars arrive at once and nobody has clear priority. What should you do?",
+      "options": [
+        "Make eye contact, proceed slowly, and give way if unsure",
+        "Speed across first",
+        "Sound your horn",
+        "Reverse back"
+      ],
+      "answer": 0,
+      "explain": "Highway Code Rule 185 and courtesy advice help resolve deadlocks safely.",
+      "hc_rule": "185",
+      "difficulty": 3,
+      "topic": "roundabouts"
+    },
+    {
+      "id": "qb_jct_gw_12",
+      "rule": "GB.JCT.GIVE_WAY",
+      "question": "You see a car approaching from the right with its left indicator on. What should you do?",
+      "options": [
+        "Wait until you are sure it is actually turning before pulling out",
+        "Pull out immediately",
+        "Flash your lights",
+        "Turn left beside it"
+      ],
+      "answer": 0,
+      "explain": "Rule 172: Never to assume a flashing indicator means the driver will turn.",
+      "hc_rule": "172",
+      "difficulty": 3,
+      "topic": "junctions"
     }
   ]
 }

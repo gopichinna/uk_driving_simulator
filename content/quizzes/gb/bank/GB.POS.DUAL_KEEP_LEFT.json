@@ -12,7 +12,8 @@
     "answer": 0,
     "explain": "Rule 137: On a dual carriageway, use the left-hand lane unless overtaking or turning right.",
     "hc_rule": "137",
-    "difficulty": 1
+    "difficulty": 1,
+    "topic": "lane_position"
   },
   {
     "id": "qb_pos_dkl_2",
@@ -27,7 +28,8 @@
     "answer": 1,
     "explain": "Rule 137: Use the right lane only to overtake or when preparing for a right turn.",
     "hc_rule": "137",
-    "difficulty": 1
+    "difficulty": 1,
+    "topic": "lane_position"
   },
   {
     "id": "qb_pos_dkl_3",
@@ -42,7 +44,8 @@
     "answer": 1,
     "explain": "Rule 137: Return to the left-hand lane as soon as it is safe after overtaking.",
     "hc_rule": "137",
-    "difficulty": 1
+    "difficulty": 1,
+    "topic": "lane_position"
   },
   {
     "id": "qb_pos_dkl_4",
@@ -57,7 +60,8 @@
     "answer": 1,
     "explain": "Rule 137: Always use the left lane if the road ahead is clear.",
     "hc_rule": "137",
-    "difficulty": 1
+    "difficulty": 1,
+    "topic": "lane_position"
   },
   {
     "id": "qb_pos_dkl_5",
@@ -72,7 +76,8 @@
     "answer": 1,
     "explain": "Rule 137: Staying in a middle or outer lane holds up traffic behind you.",
     "hc_rule": "137",
-    "difficulty": 2
+    "difficulty": 2,
+    "topic": "lane_position"
   },
   {
     "id": "qb_pos_dkl_6",
@@ -87,7 +92,8 @@
     "answer": 1,
     "explain": "Rule 137: Complete your overtake safely and return to the left lane when clear.",
     "hc_rule": "137",
-    "difficulty": 2
+    "difficulty": 2,
+    "topic": "lane_position"
   },
   {
     "id": "qb_pos_dkl_7",
@@ -102,7 +108,8 @@
     "answer": 0,
     "explain": "Rule 137: Stay right only if you are actively passing another slower vehicle close ahead.",
     "hc_rule": "137",
-    "difficulty": 2
+    "difficulty": 2,
+    "topic": "lane_position"
   },
   {
     "id": "qb_pos_dkl_8",
@@ -117,7 +124,8 @@
     "answer": 1,
     "explain": "Rule 137: Check your mirrors and leave a safe gap before moving back left.",
     "hc_rule": "137",
-    "difficulty": 1
+    "difficulty": 1,
+    "topic": "lane_position"
   },
   {
     "id": "qb_pos_dkl_9",
@@ -132,7 +140,8 @@
     "answer": 1,
     "explain": "Rule 137: Follow overhead signs and road markings when they direct you into a lane.",
     "hc_rule": "137",
-    "difficulty": 2
+    "difficulty": 2,
+    "topic": "lane_position"
   },
   {
     "id": "qb_pos_dkl_10",
@@ -147,7 +156,8 @@
     "answer": 1,
     "explain": "Rule 137: Move into the right lane in good time when preparing to turn right.",
     "hc_rule": "137",
-    "difficulty": 2
+    "difficulty": 2,
+    "topic": "lane_position"
   },
   {
     "id": "qb_pos_dkl_11",
@@ -162,7 +172,8 @@
     "answer": 1,
     "explain": "Rule 137: In heavy queues, keep a steady lane and do not weave.",
     "hc_rule": "137",
-    "difficulty": 2
+    "difficulty": 2,
+    "topic": "lane_position"
   },
   {
     "id": "qb_pos_dkl_12",
@@ -177,7 +188,8 @@
     "answer": 1,
     "explain": "Rule 137: Normally overtake on the right and return left once clear.",
     "hc_rule": "137",
-    "difficulty": 1
+    "difficulty": 1,
+    "topic": "lane_position"
   },
   {
     "id": "qb_pos_dkl_13",
@@ -191,6 +203,119 @@
     ],
     "answer": 1,
     "explain": "Rule 137: Use the right lane to give slower road users plenty of room, then move back left.",
+    "hc_rule": "137",
+    "difficulty": 2,
+    "topic": "lane_position"
+  },
+  {
+    "id": "qb_pos_dkl_14",
+    "rule": "GB.POS.DUAL_KEEP_LEFT",
+    "topic": "lane_position",
+    "question": "On a quiet dual carriageway at night, which lane should you use?",
+    "options": [
+      "The left-hand lane",
+      "The right-hand lane",
+      "The middle lane",
+      "Any lane you prefer"
+    ],
+    "answer": 0,
+    "explain": "Rule 137: Keep to the left-hand lane unless overtaking or turning right.",
+    "hc_rule": "137",
+    "difficulty": 1
+  },
+  {
+    "id": "qb_pos_dkl_15",
+    "rule": "GB.POS.DUAL_KEEP_LEFT",
+    "topic": "lane_position",
+    "question": "You are in the right lane of a dual carriageway and not overtaking. What should you do?",
+    "options": [
+      "Check mirrors and move back to the left lane safely",
+      "Stay right at the speed limit",
+      "Flash traffic behind",
+      "Speed up further"
+    ],
+    "answer": 0,
+    "explain": "Rule 137: Always return to the left lane once overtaking is finished.",
+    "hc_rule": "137",
+    "difficulty": 1
+  },
+  {
+    "id": "qb_pos_dkl_16",
+    "rule": "GB.POS.DUAL_KEEP_LEFT",
+    "topic": "lane_position",
+    "question": "Why is lane hogging on a dual carriageway unsafe?",
+    "options": [
+      "It bunches traffic together and tempts drivers to undertake",
+      "It saves road wear",
+      "It lowers fuel use",
+      "It improves visibility"
+    ],
+    "answer": 0,
+    "explain": "Rule 137: Staying in outer lanes blocks faster traffic and creates congestion.",
+    "hc_rule": "137",
+    "difficulty": 2
+  },
+  {
+    "id": "qb_pos_dkl_17",
+    "rule": "GB.POS.DUAL_KEEP_LEFT",
+    "topic": "lane_position",
+    "question": "What is a climbing or crawler lane on a steep dual carriageway hill?",
+    "options": [
+      "An extra lane on the left for slow vehicles",
+      "A lane for emergency vehicles only",
+      "A cycle-only lane",
+      "A lane for turning right"
+    ],
+    "answer": 0,
+    "explain": "Rule 137: Slow vehicles should use the left climbing lane so others can pass safely.",
+    "hc_rule": "137",
+    "difficulty": 2
+  },
+  {
+    "id": "qb_pos_dkl_18",
+    "rule": "GB.POS.DUAL_KEEP_LEFT",
+    "topic": "lane_position",
+    "question": "You are passing a line of spaced-out lorries in the left lane. What if there is a big gap between two lorries?",
+    "options": [
+      "Move back into the left lane until you catch up to the next lorry",
+      "Stay in the right lane for several miles",
+      "Stop on the carriageway",
+      "Flash your lights"
+    ],
+    "answer": 0,
+    "explain": "Rule 137: Return to the left lane between overtakes when there is a safe gap.",
+    "hc_rule": "137",
+    "difficulty": 2
+  },
+  {
+    "id": "qb_pos_dkl_19",
+    "rule": "GB.POS.DUAL_KEEP_LEFT",
+    "topic": "lane_position",
+    "question": "When may you overtake on the left on a dual carriageway?",
+    "options": [
+      "Only in slow-moving queues where your lane moves faster than the right lane",
+      "Whenever you are in a hurry",
+      "At any speed on an empty road",
+      "Never under any circumstances"
+    ],
+    "answer": 0,
+    "explain": "Rule 137: Do not overtake on the left unless traffic is moving in queues.",
+    "hc_rule": "137",
+    "difficulty": 3
+  },
+  {
+    "id": "qb_pos_dkl_20",
+    "rule": "GB.POS.DUAL_KEEP_LEFT",
+    "topic": "lane_position",
+    "question": "A car behind wants to pass you while you are in the right lane. What should you do?",
+    "options": [
+      "Finish passing the slower vehicle safely, then move back left",
+      "Brake in the right lane",
+      "Speed up over the limit",
+      "Stay in the right lane"
+    ],
+    "answer": 0,
+    "explain": "Rule 137: Complete your overtake cleanly and return left as soon as it is clear.",
     "hc_rule": "137",
     "difficulty": 2
   }
