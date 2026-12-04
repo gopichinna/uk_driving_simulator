@@ -74,6 +74,29 @@ namespace LToLocal.Game
             set { PlayerPrefs.SetInt("setting_unlock_all", value ? 1 : 0); PlayerPrefs.Save(); }
         }
 
+        private static readonly System.Collections.Generic.Dictionary<string, int> s_difficulty = new System.Collections.Generic.Dictionary<string, int>();
+
+        /// <summary>1 (easy) to 3 (hard): the hardest of the lesson's scenarios, from the difficulty rating in each scenario file.</summary>
+        public static int Difficulty(LessonDef lesson)
+        {
+            if (s_difficulty.TryGetValue(lesson.Id, out var cached)) return cached;
+            int worst = 1;
+            foreach (var s in lesson.Scenarios)
+            {
+                var a = Resources.Load<TextAsset>($"Content/scenarios/{s.Id}");
+                if (a == null) continue;
+                try
+                {
+                    if (LToLocal.Sim.MiniJson.Parse(a.text) is System.Collections.Generic.Dictionary<string, object> o && o.TryGetValue("difficulty", out var d) && d is double dd)
+                        worst = System.Math.Max(worst, (int)dd);
+                }
+                catch (System.Exception) { }
+            }
+            return s_difficulty[lesson.Id] = System.Math.Max(1, System.Math.Min(3, worst));
+        }
+
+        public static string DifficultyWord(int d) => d <= 1 ? "Easy" : d == 2 ? "Medium" : "Hard";
+
         public static bool HasLicence => PlayerPrefs.GetInt(LicenceKey, 0) == 1;
 
         public static ScenarioDef LoadScenario(string id)

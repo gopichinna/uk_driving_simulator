@@ -71,6 +71,28 @@ namespace LToLocal.Rules.Tests
         }
 
         [Test]
+        public void QuickTestPicksDifferentQuestionsRepeatablyAndPassesAtNinety()
+        {
+            var a = Tiny(); var b = Tiny();
+            var q1 = TheorySetDef.Quick(new[] { a, b }, 3, 7);
+            var q2 = TheorySetDef.Quick(new[] { a, b }, 3, 7);
+            Assert.That(q1.Questions.Select(q => q.Id), Is.EqualTo(q2.Questions.Select(q => q.Id)), "same seed, same questions");
+            Assert.That(q1.Questions.Select(q => q.Id).Distinct().Count(), Is.EqualTo(3), "no question twice, even across sets");
+            Assert.That(TheorySetDef.Quick(new[] { a }, 10, 1).PassMark, Is.EqualTo(4), "only 4 exist; 90% of 4 rounds up to 4");
+        }
+
+        [Test]
+        public void PractisingWrongAnswersNeedsThemAllRight()
+        {
+            var t = new TheoryTestSession(Tiny());
+            t.Choose(0); t.GoTo(1); t.Choose(0); t.GoTo(2); t.Choose(2); // q0 right, q1 wrong, q2 right, q3 blank
+            t.Finish();
+            var again = t.WrongAnswersSet();
+            Assert.That(again.Questions.Select(q => q.Id), Is.EqualTo(new[] { "q1", "q3" }));
+            Assert.That(again.PassMark, Is.EqualTo(2));
+        }
+
+        [Test]
         public void ScoresAndPassesAtThePassMark()
         {
             var t = new TheoryTestSession(Tiny());

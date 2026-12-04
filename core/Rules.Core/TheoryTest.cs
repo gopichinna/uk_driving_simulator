@@ -24,6 +24,29 @@ namespace LToLocal.Rules
         public int SetNumber, PassMark, TimeLimitMinutes;
         public List<Question> Questions = new List<Question>();
 
+        /// <summary>A custom test made from chosen questions (quick tests, practising wrong answers).</summary>
+        public static TheorySetDef FromQuestions(string id, int passMark, int minutes, IEnumerable<Question> questions)
+        {
+            var set = new TheorySetDef { Id = id, SetNumber = 0, PassMark = passMark, TimeLimitMinutes = minutes };
+            set.Questions.AddRange(questions);
+            return set;
+        }
+
+        /// <summary>
+        /// A quick test of <paramref name="count"/> different questions picked at random (the same seed picks the same ones) from every
+        /// question in the given sets. The pass mark is 90%.
+        /// </summary>
+        public static TheorySetDef Quick(IEnumerable<TheorySetDef> sets, int count, int seed)
+        {
+            var seen = new HashSet<string>();
+            var all = new List<Question>();
+            foreach (var s in sets) foreach (var q in s.Questions) if (seen.Add(q.Id)) all.Add(q);
+            var rng = new Random(seed);
+            for (int k = all.Count - 1; k > 0; k--) { int j = rng.Next(k + 1); (all[k], all[j]) = (all[j], all[k]); }
+            var pick = all.Take(Math.Min(count, all.Count)).ToList();
+            return FromQuestions($"quick-{seed}", (int)Math.Ceiling(pick.Count * 0.9), Math.Max(5, pick.Count), pick);
+        }
+
         public static TheorySetDef FromJson(string json)
         {
             var o = MiniJson.Obj(MiniJson.Parse(json));
@@ -152,6 +175,13 @@ namespace LToLocal.Rules
             Finished = true;
             Score = Enumerable.Range(0, Count).Count(IsCorrect);
             Passed = Score >= Set.PassMark;
+        }
+
+        /// <summary>A test of just the questions you got wrong (for practising them again): you must get them all right.</summary>
+        public TheorySetDef WrongAnswersSet()
+        {
+            var wrong = WrongQuestions().Select(i => Set.Questions[i]).ToList();
+            return TheorySetDef.FromQuestions($"{Set.Id}-wrong", wrong.Count, Math.Max(3, wrong.Count), wrong);
         }
 
         public List<int> WrongQuestions() =>

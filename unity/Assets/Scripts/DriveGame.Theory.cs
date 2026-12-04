@@ -32,6 +32,7 @@ namespace LToLocal.Game
             var asset = Resources.Load<TextAsset>($"Content/theory/set-{setNumber:00}");
             if (asset == null) { Debug.LogWarning($"[LToLocal] Theory set {setNumber} not found."); return; }
             _theorySetNumber = setNumber;
+            _theoryIsCustom = false;
             _theory = new TheoryTestSession(TheorySetDef.FromJson(asset.text), System.Environment.TickCount); // a fresh answer order every attempt
             _theoryConfirmFinish = _theoryConfirmExit = false;
             SetMode(Mode.Theory);
@@ -57,6 +58,42 @@ namespace LToLocal.Game
             GUI.color = Color.white;
         }
 
+        private const int QuickCount = 10;
+        private bool _theoryIsCustom;   // quick test or practising wrong answers (no saved best score)
+
+        private TheorySetDef LoadAllSets()
+        {
+            var sets = new List<TheorySetDef>();
+            for (int n = 1; n <= TheorySetCount; n++)
+            {
+                var a = Resources.Load<TextAsset>($"Content/theory/set-{n:00}");
+                if (a != null) sets.Add(TheorySetDef.FromJson(a.text));
+            }
+            return TheorySetDef.Quick(sets, QuickCount, System.Environment.TickCount);
+        }
+
+        /// <summary>A quick test of 10 random questions from all the tests.</summary>
+        private void StartQuick()
+        {
+            var set = LoadAllSets();
+            if (set.Questions.Count == 0) return;
+            _theorySetNumber = 0;
+            _theoryIsCustom = true;
+            _theory = new TheoryTestSession(set, System.Environment.TickCount);
+            _theoryConfirmFinish = _theoryConfirmExit = false;
+            SetMode(Mode.Theory);
+        }
+
+        private void StartWrongAnswers()
+        {
+            var set = _theory.WrongAnswersSet();
+            if (set.Questions.Count == 0) return;
+            _theoryIsCustom = true;
+            _theory = new TheoryTestSession(set, System.Environment.TickCount);
+            _theoryConfirmFinish = _theoryConfirmExit = false;
+            SetMode(Mode.Theory);
+        }
+
         /// <summary>Called every frame outside driving: runs the test clock.</summary>
         private void UpdateTheoryClock()
         {
@@ -69,7 +106,7 @@ namespace LToLocal.Game
         private void FinishTheory()
         {
             _theory.Finish();
-            if (_theory.Score > TheoryBest(_theorySetNumber))
+            if (!_theoryIsCustom && _theory.Score > TheoryBest(_theorySetNumber))
             {
                 PlayerPrefs.SetInt(BestKey(_theorySetNumber), _theory.Score);
                 PlayerPrefs.Save();
@@ -109,6 +146,7 @@ namespace LToLocal.Game
 
             float bw = W * 0.22f, bh = H * 0.09f;
             if (GUI.Button(new Rect(W * 0.5f - bw / 2, H - bh - H * 0.03f, bw, bh), "Back", _buttonStyle)) OpenLessonMenu();
+            if (GUI.Button(new Rect(W * 0.9f - bw * 1.4f, H - bh - H * 0.03f, bw * 1.4f, bh), "Quick 10", _buttonStyle)) StartQuick();
         }
 
         private void DrawTheory(float W, float H)
@@ -214,7 +252,8 @@ namespace LToLocal.Game
             GUI.color = Color.white;
             y += H * 0.1f;
             string why = t.TimedOut ? "Time ran out. " : "";
-            GUI.Label(new Rect(x, y, w, H * 0.06f), $"{why}You needed {t.Set.PassMark}. Best on this test: {TheoryBest(_theorySetNumber)}/{t.Count}.", _textStyle);
+            string best = _theoryIsCustom ? "" : $" Best on this test: {TheoryBest(_theorySetNumber)}/{t.Count}.";
+            GUI.Label(new Rect(x, y, w, H * 0.06f), $"{why}You needed {t.Set.PassMark}.{best}", _textStyle);
             y += H * 0.08f;
 
             var topics = t.Topics();
@@ -235,7 +274,12 @@ namespace LToLocal.Game
             GUI.enabled = t.WrongQuestions().Count > 0;
             if (GUI.Button(new Rect(x, by, bw, bh), "See wrong answers", _buttonStyle)) { _theoryWrongIndex = 0; SetMode(Mode.TheoryWrong); }
             GUI.enabled = true;
-            if (GUI.Button(new Rect(x + bw + gap, by, bw, bh), "Try again", _buttonStyle)) StartTheory(_theorySetNumber);
+            if (GUI.Button(new Rect(x + bw + gap, by, bw, bh), t.WrongQuestions().Count > 0 ? "Practise wrong ones" : (_theoryIsCustom ? "Another 10" : "Try again"), _buttonStyle))
+            {
+                if (t.WrongQuestions().Count > 0) StartWrongAnswers();
+                else if (_theoryIsCustom) StartQuick();
+                else StartTheory(_theorySetNumber);
+            }
             if (GUI.Button(new Rect(x + 2 * (bw + gap), by, bw, bh), "All tests", _buttonStyle)) OpenTheoryMenu();
         }
 

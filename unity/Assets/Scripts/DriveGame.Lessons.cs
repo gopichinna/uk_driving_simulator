@@ -284,7 +284,7 @@ namespace LToLocal.Game
                 bool playable = LessonSession.Playable(l);
                 bool open = playable && (LessonSession.UnlockAll || LessonSession.Progress.Unlocked(l, lessons, LessonSession.Progression, LessonSession.StagePlayable));
                 int stars = LessonSession.Progress.StarsFor(l.Id);
-                string label = $"{l.Order}. {l.Title}{(l.FreeTier ? "  (free)" : "")}   {new string('★', stars)}{new string('☆', 3 - stars)}{(!playable ? "   Coming soon" : open ? "" : "   Locked")}";
+                string label = $"{l.Order}. {l.Title}{(l.FreeTier ? "  (free)" : "")}   {new string('★', stars)}{new string('☆', 3 - stars)}   {LessonSession.DifficultyWord(LessonSession.Difficulty(l))}{(!playable ? "   Coming soon" : open ? "" : "   Locked")}";
                 GUI.enabled = open;
                 if (GUI.Button(new Rect(0, cy, w - 30, rowH), label, _rowStyle) && !_scrollBlock)
                 {

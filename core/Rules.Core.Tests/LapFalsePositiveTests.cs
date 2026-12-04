@@ -53,27 +53,69 @@ namespace LToLocal.Rules.Tests
             var lapObj = MiniJson.Obj(MiniJson.Arr(root["routes"])[0]);
             var linkEntries = MiniJson.Arr(lapObj["links"]).Select(MiniJson.Obj).ToList();
 
-            // Chain: lane, connector, lane, ... along the lap (nearside lane of each link).
+            // Chain: lane, connector, lane, ... along the lap. The driver prefers the nearside lane but takes whichever lane lets it make
+            // the next turn (a right turn is only possible from the offside lane), searching ahead so it never paints itself into a corner.
             var chain = new List<int>();
             int covered = 0;
-            int prevLane = -1;
-            foreach (var e in linkEntries)
+            string lapBreak = "";
+            int deepest = -1;
+            void Fail(int i, string msg) { if (i > deepest) { deepest = i; lapBreak = msg; } } // remember the furthest the lap got
+            List<int>? Search(int i, int prevLane)
             {
+                if (i >= linkEntries.Count) return new List<int>();
+                var e = linkEntries[i];
                 string id = (string)e["linkId"]!;
-                if (!b.LinkLanes.TryGetValue(id, out var ll)) break;
+                if (!b.LinkLanes.TryGetValue(id, out var ll)) { Fail(i, $"link {i + 1}: {id} is not in the main network graph"); return null; }
                 var set = (string)e["direction"]! == "forward" ? ll.forward : ll.backward;
-                if (set.Count == 0) break;
-                int lane = set[0];
-                if (prevLane >= 0)
+                if (set.Count == 0) { Fail(i, $"link {i + 1}: {id} has no {e["direction"]} lanes"); return null; }
+                foreach (int lane in set)
                 {
-                    int conn = g.Segments[prevLane].Next.FirstOrDefault(c => set.Contains(g.Segments[c].ToLane), -1);
-                    if (conn < 0) break;
-                    lane = g.Segments[conn].ToLane;
-                    chain.Add(conn);
+                    int conn = -1;
+                    if (prevLane >= 0)
+                    {
+                        conn = g.Segments[prevLane].Next.FirstOrDefault(c => g.Segments[c].ToLane == lane, -1);
+                        if (conn < 0)
+                        {
+                            // A lane change along the link: take the turn from a lane next to ours (shown as a small sideways hop in the path).
+                            int grp = g.Segments[prevLane].Group;
+                            if (grp >= 0)
+                                foreach (var sib in g.Segments.Where(x => x.Kind == SegmentKind.Lane && x.Group == grp && x.Id != prevLane))
+                                {
+                                    conn = sib.Next.FirstOrDefault(c => g.Segments[c].ToLane == lane, -1);
+                                    if (conn >= 0) break;
+                                }
+                        }
+                        if (conn < 0) continue;
+                    }
+                    var rest = Search(i + 1, lane);
+                    if (rest == null) { if (i + 1 < linkEntries.Count && covered <= i) covered = i + 1; continue; }
+                    var mine = new List<int>();
+                    if (conn >= 0) mine.Add(conn);
+                    mine.Add(lane);
+                    mine.AddRange(rest);
+                    return mine;
                 }
-                chain.Add(lane);
-                prevLane = lane;
-                covered++;
+                if (prevLane >= 0) Fail(i, $"link {i + 1}: no turn from '{g.Segments[prevLane].Name}' onto {id} ({e["direction"]}); the lane graph allows: {string.Join(", ", g.Segments[prevLane].Next.Select(c => g.Segments[g.Segments[c].ToLane].SourceId))}");
+                return null;
+            }
+            var found = Search(0, -1);
+            if (found != null) { chain = found; covered = linkEntries.Count; }
+            else
+            {
+                // The whole lap cannot be followed: drive as much as joins up (greedy, nearside first) and say where it breaks.
+                int prev = -1;
+                foreach (var e in linkEntries)
+                {
+                    if (!b.LinkLanes.TryGetValue((string)e["linkId"]!, out var ll)) break;
+                    var set = (string)e["direction"]! == "forward" ? ll.forward : ll.backward;
+                    int lane = prev < 0 ? (set.Count > 0 ? set[0] : -1) : set.FirstOrDefault(l2 => g.Segments[prev].Next.Any(c => g.Segments[c].ToLane == l2), -1);
+                    if (lane < 0) break;
+                    if (prev >= 0) chain.Add(g.Segments[prev].Next.First(c => g.Segments[c].ToLane == lane));
+                    chain.Add(lane);
+                    prev = lane;
+                    covered++;
+                }
+                TestContext.WriteLine($"   lap breaks at {lapBreak}");
             }
             Assert.That(covered, Is.GreaterThan(2), "the lap could not be followed through the lane graph");
 
