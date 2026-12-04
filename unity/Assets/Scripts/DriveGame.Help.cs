@@ -10,7 +10,8 @@ namespace LToLocal.Game
         private void DrawHelp(float W, float H)
         {
             Fill(new Rect(0, 0, W, H), new Color(0.05f, 0.06f, 0.08f, 0.96f));
-            var pages = Help.Pages;
+            var pages = new System.Collections.Generic.List<LToLocal.Rules.HelpPages.Page>(Help.Pages);
+            pages.AddRange(Judging.Pages); // how you are judged: minor, serious and dangerous faults, stars, the mock test
             float x = W * 0.1f, w = W * 0.8f, y = H * 0.05f;
             if (pages.Count == 0)
             {

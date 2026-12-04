@@ -284,7 +284,7 @@ namespace LToLocal.Game
                 bool playable = LessonSession.Playable(l);
                 bool open = playable && (LessonSession.UnlockAll || LessonSession.Progress.Unlocked(l, lessons, LessonSession.Progression, LessonSession.StagePlayable));
                 int stars = LessonSession.Progress.StarsFor(l.Id);
-                string label = $"{l.Order}. {l.Title}{(l.FreeTier ? "  (free)" : "")}   {new string('★', stars)}{new string('☆', 3 - stars)}   {LessonSession.DifficultyWord(LessonSession.Difficulty(l))}{(!playable ? "   Coming soon" : open ? "" : "   Locked")}";
+                string label = $"{l.Order}. {l.Title}{(l.FreeTier ? "  (free)" : "")}   {new string('★', stars)}{new string('☆', 3 - stars)}   {LessonSession.DifficultyWord(LessonSession.Difficulty(l))}{(l.EstimatedMinutes > 0 ? $" · {l.EstimatedMinutes} min" : "")}{(!playable ? "   Coming soon" : open ? "" : "   Locked")}";
                 GUI.enabled = open;
                 if (GUI.Button(new Rect(0, cy, w - 30, rowH), label, _rowStyle) && !_scrollBlock)
                 {
@@ -326,6 +326,7 @@ namespace LToLocal.Game
             Fill(new Rect(0, 0, W, H), new Color(0.05f, 0.06f, 0.08f, 0.95f));
             DrawExitLesson(W, H);
             GUI.Label(new Rect(W * 0.05f, H * 0.03f, W * 0.9f, H * 0.08f), l.Title, _bigStyle);
+            if (!string.IsNullOrEmpty(l.Summary)) GUI.Label(new Rect(W * 0.05f, H * 0.105f, W * 0.9f, H * 0.05f), l.Summary + (l.EstimatedMinutes > 0 ? $"  About {l.EstimatedMinutes} min." : ""), _smallStyle);
 
             float size = H * 0.66f;
             var tex = LessonSession.Diagram(l.Id);

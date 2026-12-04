@@ -49,7 +49,7 @@ namespace LToLocal.Rules
         {
             var result = new HelpPages();
             var root = MiniJson.Obj(MiniJson.Parse(json));
-            if (root.Get("pages") is List<object?> list)
+            if ((root.Get("pages") ?? root.Get("cards")) is List<object?> list)
                 foreach (var o in list)
                     if (o is Dictionary<string, object?> d)
                         result.Pages.Add(new Page { Id = d.Get("id") as string ?? "", Title = d.Get("title") as string ?? "", Body = d.Get("body") as string ?? "" });

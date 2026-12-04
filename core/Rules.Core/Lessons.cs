@@ -19,6 +19,9 @@ namespace LToLocal.Rules
         public string Id = "", Title = "", GovUkUrl = "", Diagram = "";
         public int Stage, Order;
         public bool FreeTier;
+        /// <summary>From the lesson file (added in R56): 1 to 3, minutes the lesson takes, and a one-line summary. 0 or empty when absent.</summary>
+        public int Difficulty, EstimatedMinutes;
+        public string Summary = "";
         public List<string> LearnBlocks = new List<string>();
         public List<string> RuleIds = new List<string>();
         public List<ScenarioRef> Scenarios = new List<ScenarioRef>();
@@ -31,6 +34,7 @@ namespace LToLocal.Rules
             {
                 Id = S(o, "id"), Title = S(o, "title"), Stage = (int)N(o, "stage"), Order = (int)N(o, "order"),
                 FreeTier = o.Get("freeTier") is bool b && b,
+                Difficulty = (int)N(o, "difficulty"), EstimatedMinutes = (int)N(o, "estimatedMinutes"), Summary = S(o, "summary"),
             };
             if (o.Get("learnCard") is Dictionary<string, object?> card)
             {

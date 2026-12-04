@@ -93,6 +93,7 @@ namespace LToLocal.EditorTools
                 ("../content/countries/gb/strings/en/explainers.json", "explainers.json"),
                 ("../content/countries/gb/strings/en/rule_topics.json", "rule_topics.json"),
                 ("../content/countries/gb/strings/en/help.json", "help.json"),
+                ("../content/countries/gb/strings/en/judging.json", "judging.json"),
                 ("../content/countries/gb/test_marking.yaml", "test_marking.txt"),
                 ("../content/cities/wolverhampton/roadpack.json", "wolverhampton_roadpack.json"),
                 ("../content/cities/wolverhampton/pois.json", "wolverhampton_pois.json"),

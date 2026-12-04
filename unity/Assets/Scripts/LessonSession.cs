@@ -79,6 +79,7 @@ namespace LToLocal.Game
         /// <summary>1 (easy) to 3 (hard): the hardest of the lesson's scenarios, from the difficulty rating in each scenario file.</summary>
         public static int Difficulty(LessonDef lesson)
         {
+            if (lesson.Difficulty >= 1) return System.Math.Min(3, lesson.Difficulty); // rated in the lesson file
             if (s_difficulty.TryGetValue(lesson.Id, out var cached)) return cached;
             int worst = 1;
             foreach (var s in lesson.Scenarios)

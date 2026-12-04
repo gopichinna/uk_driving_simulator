@@ -34,6 +34,17 @@ namespace LToLocal.Rules.Tests
         }
 
         [Test]
+        public void LessonsCarryDifficultyMinutesAndSummary()
+        {
+            var dir = new DirectoryInfo(TestContext.CurrentContext.TestDirectory);
+            while (dir != null && !Directory.Exists(Path.Combine(dir.FullName, "content"))) dir = dir.Parent;
+            var lesson = LessonDef.FromJson(File.ReadAllText(Path.Combine(dir!.FullName, "content", "lessons", "gb", "04-give-way-tjunctions.json")));
+            Assert.That(lesson.Difficulty, Is.InRange(1, 3));
+            Assert.That(lesson.EstimatedMinutes, Is.GreaterThan(0));
+            Assert.That(lesson.Summary, Is.Not.Empty);
+        }
+
+        [Test]
         public void TheHelpPagesLoad()
         {
             var h = HelpPages.FromJson(Strings("help.json"));

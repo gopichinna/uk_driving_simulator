@@ -31,7 +31,7 @@ namespace LToLocal.Game
         private static RuleStrings s_rules;
         private static RuleExplainers s_explainers;
         private static RuleTopics s_topics;
-        private static HelpPages s_help;
+        private static HelpPages s_help, s_judging;
         private static TestMarking s_marking;
 
         private static UiStrings Ui => s_ui ??= Load("Content/ui", UiStrings.FromJson, UiStrings.Empty);
@@ -39,6 +39,7 @@ namespace LToLocal.Game
         private static RuleExplainers Explainers => s_explainers ??= Load("Content/explainers", RuleExplainers.FromJson, RuleExplainers.Empty);
         private static RuleTopics Topics => s_topics ??= Load("Content/rule_topics", RuleTopics.FromJson, RuleTopics.Empty);
         private static HelpPages Help => s_help ??= Load("Content/help", HelpPages.FromJson, HelpPages.Empty);
+        private static HelpPages Judging => s_judging ??= Load("Content/judging", HelpPages.FromJson, HelpPages.Empty);
         private static TestMarking Marking => s_marking ??= Load("Content/test_marking", TestMarking.FromYaml, new TestMarking());
 
         private static T Load<T>(string path, System.Func<string, T> parse, T fallback)

@@ -82,6 +82,74 @@ namespace LToLocal.EditorTools
             Save(cam, "Builds/Previews/queslett_top.png");
         }
 
+        /// <summary>
+        /// Renders the 3D store screenshots listed in content/store/screenshots.json (the shots whose screen is "drive") from the given map,
+        /// position, heading and height, looking ahead and a little down, into Builds/StoreShots/&lt;id&gt;.png (the shots of menus need the
+        /// app on a phone). Needs graphics, so run without -nographics:
+        /// Unity -batchmode -projectPath unity -executeMethod LToLocal.EditorTools.PreviewRenderer.RenderStoreShots -quit
+        /// </summary>
+        public static void RenderStoreShots()
+        {
+            Directory.CreateDirectory("Builds/StoreShots");
+            var root = LToLocal.Sim.MiniJson.Obj(LToLocal.Sim.MiniJson.Parse(File.ReadAllText("../content/store/screenshots.json")));
+            string SceneFor(string map) => map switch
+            {
+                "wolverhampton" => ProjectSetup.WolverhamptonScene, "wolverhampton-test-area" => ProjectSetup.TestAreaScene,
+                "m54-j2" => ProjectSetup.MotorwayScene, "suburb_practice" => ProjectSetup.SuburbScene, "rural_practice" => ProjectSetup.RuralScene,
+                "ring_road_practice" => ProjectSetup.RingRoadScene, "coventry" => ProjectSetup.CoventryScene, "queslett_roundabout" => ProjectSetup.QueslettScene,
+                _ => "",
+            };
+            string openScene = "";
+            DriveGame? game = null;
+            foreach (var o in LToLocal.Sim.MiniJson.Arr(root["shots"]))
+            {
+                var s = LToLocal.Sim.MiniJson.Obj(o);
+                if ((s["screen"] as string) != "drive") continue;
+                string scene = SceneFor(s["map"] as string ?? "");
+                if (scene.Length == 0) continue;
+                if (scene != openScene)
+                {
+                    EditorSceneManager.OpenScene(scene);
+                    openScene = scene;
+                    game = Object.FindAnyObjectByType<DriveGame>();
+                    Save(game!.chaseCamera, "Builds/StoreShots/_warmup.png");
+                }
+                var cam = game!.chaseCamera;
+                cam.fieldOfView = 60f;
+                cam.nearClipPlane = 0.3f;
+                float heading = (float)LToLocal.Sim.MiniJson.Num(s["headingDeg"]);
+                var at = new Vector3((float)LToLocal.Sim.MiniJson.Num(s["x"]), (float)LToLocal.Sim.MiniJson.Num(s["height"]), (float)LToLocal.Sim.MiniJson.Num(s["z"]));
+                string id = s["id"] as string ?? "";
+                // Aim at the real subject when the listed position misses it: the first roundabout of the map, or the first school sign.
+                string cityDir = "../content/cities/" + (s["map"] as string) + "/";
+                if (id.Contains("roundabout") && File.Exists(cityDir + "roundabout_lanes.json"))
+                {
+                    var rl = LToLocal.Sim.MiniJson.Arr(LToLocal.Sim.MiniJson.Obj(LToLocal.Sim.MiniJson.Parse(File.ReadAllText(cityDir + "roundabout_lanes.json")))["roundabouts"]);
+                    if (rl.Count > 0)
+                    {
+                        var r0 = LToLocal.Sim.MiniJson.Obj(rl[0]);
+                        var centre = new Vector3((float)LToLocal.Sim.MiniJson.Num(r0["centerX"]), 0, (float)LToLocal.Sim.MiniJson.Num(r0["centerZ"]));
+                        at = centre - Quaternion.Euler(0, heading, 0) * Vector3.forward * 38f + Vector3.up * (float)LToLocal.Sim.MiniJson.Num(s["height"]);
+                    }
+                }
+                else if (id.Contains("school") && File.Exists(cityDir + "warning_signs.json"))
+                {
+                    foreach (var w in LToLocal.Sim.MiniJson.Arr(LToLocal.Sim.MiniJson.Obj(LToLocal.Sim.MiniJson.Parse(File.ReadAllText(cityDir + "warning_signs.json")))["warningSigns"]))
+                    {
+                        var wo = LToLocal.Sim.MiniJson.Obj(w);
+                        if ((wo["kind"] as string) != "school") continue;
+                        heading = (float)LToLocal.Sim.MiniJson.Num(wo["heading"]);
+                        var sign = new Vector3((float)LToLocal.Sim.MiniJson.Num(wo["x"]), 0, (float)LToLocal.Sim.MiniJson.Num(wo["z"]));
+                        at = sign - Quaternion.Euler(0, heading, 0) * Vector3.forward * 42f + Vector3.up * 8f; // back and up from the sign, clear of trees
+                        break;
+                    }
+                }
+                cam.transform.SetPositionAndRotation(at, Quaternion.Euler(id.Contains("school") ? 14f : 28f, heading, 0));
+                Save(cam, $"Builds/StoreShots/{s["id"]}.png");
+            }
+            Debug.Log("[LToLocal] Store screenshots written to Builds/StoreShots.");
+        }
+
         public static void RenderViews()
         {
             Directory.CreateDirectory("Builds/Previews");
