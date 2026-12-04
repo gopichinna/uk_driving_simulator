@@ -29,10 +29,12 @@ namespace LToLocal.Game
 
         private static UiStrings s_ui;
         private static RuleStrings s_rules;
+        private static RuleExplainers s_explainers;
         private static TestMarking s_marking;
 
         private static UiStrings Ui => s_ui ??= Load("Content/ui", UiStrings.FromJson, UiStrings.Empty);
         private static RuleStrings Rules => s_rules ??= Load("Content/rules", RuleStrings.FromJson, RuleStrings.Empty);
+        private static RuleExplainers Explainers => s_explainers ??= Load("Content/explainers", RuleExplainers.FromJson, RuleExplainers.Empty);
         private static TestMarking Marking => s_marking ??= Load("Content/test_marking", TestMarking.FromYaml, new TestMarking());
 
         private static T Load<T>(string path, System.Func<string, T> parse, T fallback)
@@ -210,7 +212,7 @@ namespace LToLocal.Game
             {
                 float rowH = H * 0.085f, headH = H * 0.06f;
                 float content = 0;
-                foreach (var g in s.Groups) content += headH + g.Faults.Count * (rowH + 4) + 8;
+                foreach (var g in s.Groups) content += headH + (Explainers.For(g.RuleId) != null ? H * 0.1f : 0) + g.Faults.Count * (rowH + 4) + 8;
                 _scroll = GUI.BeginScrollView(view, _scroll, new Rect(0, 0, w - 30, content));
                 float cy = 0;
                 foreach (var g in s.Groups)
@@ -220,6 +222,13 @@ namespace LToLocal.Game
                     GUI.Label(new Rect(0, cy, w - 30, headH), $"{(string.IsNullOrEmpty(title) ? g.RuleId : title)}  ({SeverityWord(g.Worst)})", _textStyle);
                     GUI.color = Color.white;
                     cy += headH;
+                    var card = Explainers.For(g.RuleId);
+                    if (card != null)
+                    {
+                        // The short "why it matters" card for this rule, so every fault comes with a reason.
+                        GUI.Label(new Rect(H * 0.03f, cy, w - 30 - H * 0.03f, H * 0.1f), $"{card.Rule} Why: {card.Why} Common mistake: {card.Mistake}", _smallStyle);
+                        cy += H * 0.1f;
+                    }
                     foreach (var e in g.Faults)
                     {
                         if (GUI.Button(new Rect(H * 0.03f, cy, w - 30 - H * 0.03f, rowH), $"{Clock(e.Time)}   {SeverityWord(e.Severity)}: {e.Message}", _rowStyle))
@@ -329,6 +338,9 @@ namespace LToLocal.Game
                 if (_confirmReset) { ResetProgress(); _confirmReset = false; }
                 else _confirmReset = true;
             }
+
+            if (GUI.Button(new Rect(x, y + bh + H * 0.02f, bw * 1.4f, bh * 0.9f), "Copy bug report", _buttonStyle)) CopyBugReport();
+            if (_bugReportStatus.Length > 0) GUI.Label(new Rect(x + bw * 1.4f + W * 0.02f, y + bh + H * 0.02f, W * 0.4f, bh * 0.9f), _bugReportStatus, _smallStyle);
 
             if (GUI.Button(new Rect(W * 0.5f - bw / 2, H - bh - H * 0.04f, bw, bh), Ui.Get("settings.close", "Close"), _buttonStyle))
                 SetMode(Mode.Driving);
