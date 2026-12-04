@@ -486,6 +486,26 @@ Branch: `hydrogen/r55-minis-help-voice-shots`. Start after R54.
 - [ ] R55.5 **Short learn cards.** Phone screens fit about 5 short bullets. Audit every lesson's `learnCard`: more than 5 bullets or any bullet over 22 words gets split or trimmed (meaning unchanged, Highway Code references kept), and add a test that fails above those limits.
 - [ ] R55.6 **Wrap-up.** Regenerate reports, add a dated note in `docs/08` §6, `ruff`, `pytest` and the readability linter green, one PR titled `Hydrogen R55:`.
 
+## Round 56: laps that work, lesson metadata for the menu, "how you are judged" text (pipeline data + content)
+Branch: `hydrogen/r56-laps-lesson-meta`, from `main`. Start after R55. Claude is building in parallel: a lap-driving check, difficulty and variant buttons in the lesson screens, a "Quick 10" and "wrong answers" theory mode, roundabout hints and a pedestrian check in the lap driver.
+
+- [ ] R56.1 **Fix the Wolverhampton lap.** Claude's careful-driver check (`core/Rules.Core.Tests/LapFalsePositiveTests.cs`) follows 11 of the 29 links of `wolverhampton/lap.json` before the lane graph breaks (it prints which link). Add a pipeline check that walks every lap through the pack's links using turn restrictions and one-way rules, repair the lap so the whole lap is connected, and keep a test. Report the break in `docs/specs/lap-routes.md`.
+- [ ] R56.2 **More laps per pack.** Make `lap.json` hold 3 laps per pack (`routes` array): the existing one, a left-turns-only lap, and a lap with the most roundabouts or right turns the pack has. Each 2 to 4 minutes, `expectedResult: {faults: 0}`, all legal and connected. The check reads only `routes[0]` today; Claude will update it to run all of them.
+- [ ] R56.3 **Lesson metadata for the menu.** Give every lesson `difficulty` (1 to 3, the highest of its scenarios' ratings), `estimatedMinutes` (sum of the scenarios' `durationS`, rounded up) and a one-line `summary` of at most 14 words in plain English (additive `lesson.v0` fields, pre-agreed). Tests for all three.
+- [ ] R56.4 **Variant labels.** Each lesson variant (from R40.2, the `variants` array) gets a short `label` of at most 3 words that says how it differs ("Busier road", "Wet weather", "Different junction") and a `blurb` of at most 12 words. Tests.
+- [ ] R56.5 **"How you are judged" text.** `strings/en/judging.json` (strings kind, pre-agreed): 6 short cards for first run and Settings: what a minor, serious and dangerous fault each mean (matching `test_marking.yaml`), what gets you a star, what happens in the mock test, what the debrief shows, and that the thresholds are being checked by an instructor. At most 50 words each, plain B1, with `en-XA` and an `a11y.*` description.
+- [ ] R56.6 **Wrap-up.** Regenerate reports, add a dated note in `docs/08` §6, `ruff`, `pytest` and the readability linter green, one PR titled `Hydrogen R56:`.
+
+## Round 57: diagrams, badges, sounds, string keys, pack dashboard (content)
+Branch: `hydrogen/r57-diagrams-badges-pack-status`. Start after R56.
+
+- [ ] R57.1 **Diagrams for the new rules.** Top-down SVG and 1024 x 1024 PNG learn-card diagrams in the style of `diagrams.py` for `GB.SIG.MISLEADING` (indicator left on), `GB.JCT.TURN_NEAR` (signal 2 s early), `GB.JCT.TURN_FAR_GAP` (gap in oncoming traffic), `GB.VRU.PASS_PEDESTRIAN` (2 m of room), `GB.POS.DUAL_KEEP_LEFT` (left lane) and `GB.RBT.MINI` (go round the painted circle). Link them from the lessons that teach those rules, with `a11y` text.
+- [ ] R57.2 **Badges.** Make sure every lesson (including 29 to 34 and the Stage 5 and 6 lessons added in R47) has a badge PNG and SVG and an `a11y` string, using the existing generator, and add a test that fails when a lesson has none.
+- [ ] R57.3 **Sounds.** Look again for CC0 sources for `road_noise_motorway.wav` and `brake_squeal_soft.wav` and a short polite car horn tap (`horn_short.wav` exists; add a long warning horn only if a CC0 source exists). Record licences in `LICENCES.md`; skip any that is not clearly CC0 and say so.
+- [ ] R57.4 **String keys for learn cards.** Following `docs/specs/l10n-extraction-plan.md`, step 1: move each lesson's `learnCard` blocks and `title` into `strings/en/lessons.json` under keys such as `lesson.gb-s0-01.title` and `lesson.gb-s0-01.card.1`, keep the lesson files working (the lesson file keeps the English text as the fallback, plus a `titleKey` and `blockKeys`), add `en-XA`, and a test that the keys and fallbacks match.
+- [ ] R57.5 **Pack dashboard.** Generate `docs/PACK_STATUS.md` with `python -m ltl_pipeline.pack_status`: for every pack, which furniture and data files exist, item counts, file sizes, lap status (connected, how many links the game can follow), pedestrian route kinds, school signs, roundabouts and mini-roundabouts, and any failing check. Link it from `docs/CONTENT_HEALTH.md` and add a warning-only CI step.
+- [ ] R57.6 **Wrap-up.** Regenerate reports, add a dated note in `docs/08` §6, `ruff`, `pytest` and the readability linter green, one PR titled `Hydrogen R57:`.
+
 ---
 
 ## Requests from Claude
