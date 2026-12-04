@@ -94,6 +94,15 @@ def transform_strings_doc(data: dict[str, Any]) -> dict[str, Any]:
             item["a11yDescription"] = pseudolocalise(page["a11yDescription"])
             new_pages.append(item)
         result["pages"] = new_pages
+    elif kind == "judging":
+        new_cards: list[dict[str, Any]] = []
+        for card in data["cards"]:
+            item = dict(card)
+            item["title"] = pseudolocalise(card["title"])
+            item["body"] = pseudolocalise(card["body"])
+            item["a11yDescription"] = pseudolocalise(card["a11yDescription"])
+            new_cards.append(item)
+        result["cards"] = new_cards
 
     return result
 
