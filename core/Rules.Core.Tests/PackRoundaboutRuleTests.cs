@@ -169,6 +169,49 @@ namespace LToLocal.Rules.Tests
         }
 
         [Test]
+        public void EveryRouteTheLaneGraphAllowsIsFreeOfStayInLaneFaults()
+        {
+            // The data (ring lane to exit lane) is partly a guess from UK defaults, so check it never contradicts the lane graph itself.
+            var b = Build(out var ring);
+            int judged = 0;
+            foreach (var route in Routes(b, ring).Where(r => r.LastRing - r.FirstRing >= 100))
+            {
+                var events = DriveWithLanes(b, ring, route);
+                judged++;
+                Assert.That(events.Where(e => e.RuleId == RoundaboutRule.RuleStayInLane), Is.Empty, "a legal route was faulted for changing lane");
+            }
+            Assert.That(judged, Is.GreaterThan(5));
+        }
+
+        [Test]
+        public void ChangingLaneOnTheWayOutIsAFaultWhenTheArrowsSayOtherwise()
+        {
+            var b = Build(out var ring);
+            var (_, laneOf) = LaneInfo(b);
+            // Find a route that leaves by an arm with two lanes, then describe that arm with the ring lanes swapped.
+            foreach (var route in Routes(b, ring).Where(r => r.LastRing - r.FirstRing >= 100))
+            {
+                int lastRing = route.Segs.FindLastIndex(id => b.Graph.Segments[id].Kind == SegmentKind.Lane && ring.Contains(b.Graph.Segments[id].SourceId));
+                if (lastRing < 0 || lastRing + 2 >= route.Segs.Count) continue;
+                var exitInfo = laneOf(route.Segs[lastRing + 2]);
+                if (exitInfo == null || b.LinkLanes[exitInfo.Value.Item1].forward.Count < 2) continue;
+                var swapped = RoundaboutLaneData.FromJson("{\"roundabouts\":[{\"entryArms\":[],\"exitArms\":[{\"armLinkId\":\"" + exitInfo.Value.Item1 + "\",\"exitLanes\":["
+                    + "{\"lane\":0,\"fromRingLanes\":[1],\"source\":\"markings_guess\"},{\"lane\":1,\"fromRingLanes\":[0],\"source\":\"markings_guess\"}]}]}]}");
+                var rule = new PackRoundaboutRule(b.Graph, ring) { LaneData = swapped, ApproachLaneOf = laneOf };
+                var events = new List<RuleEvent>();
+                double tm = 0;
+                foreach (var sm in route.Samples)
+                {
+                    rule.OnFrame(new DriverFrame(tm, new CarState { X = sm.Pos.X, Z = sm.Pos.Z, Heading = sm.Heading, SpeedMps = 8 }, 0), events);
+                    tm += 0.025;
+                }
+                Assert.That(events.Any(e => e.RuleId == RoundaboutRule.RuleStayInLane), Is.True);
+                return;
+            }
+            Assert.Inconclusive("no route leaves by a two-lane arm in this pack");
+        }
+
+        [Test]
         public void TheLeftLaneForARightExitIsAFaultTellingYouToUseTheRightLane()
         {
             var b = Build(out var ring);

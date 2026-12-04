@@ -27,7 +27,7 @@ namespace LToLocal.Rules
         private readonly LaneGraph _g;
         private readonly HashSet<string> _ring;
         private readonly int _leftSign;
-        private int _lastApproachSeg = -1, _approachSeg = -1;
+        private int _lastApproachSeg = -1, _approachSeg = -1, _lastRingSeg = -1, _firstExitSeg = -1;
         /// <summary>Which exits each entry lane serves (optional).</summary>
         public RoundaboutLaneData? LaneData;
         /// <summary>Maps a lane segment to its source link and lane number (0 = nearside); needed with <see cref="LaneData"/>.</summary>
@@ -108,6 +108,8 @@ namespace LToLocal.Rules
                 _passedNodes.Clear();
                 _lastRingLink = seg!.SourceId;
                 _lastRingEndNode = seg.EndNode;
+                _lastRingSeg = seg.Id;
+                _firstExitSeg = -1;
                 _wrongWaySince = double.NaN;
                 _wrongWayReported = false;
                 (_approachLeftS, _approachRightS) = SignalTime(f.Time - ApproachWindowS, f.Time + 0.5);
@@ -118,6 +120,8 @@ namespace LToLocal.Rules
             {
                 _offDist = 0;
                 _lastOnRingTime = f.Time;
+                _lastRingSeg = seg!.Id;
+                _firstExitSeg = -1;
                 // Passing from one ring link to the next means we have gone past the node between them; an exit there is an exit passed.
                 if (seg!.SourceId != _lastRingLink)
                 {
@@ -144,6 +148,7 @@ namespace LToLocal.Rules
             }
 
             // Off the ring: the visit ends once we are well clear of it. Brief gaps (a neighbouring lane being nearer) do not end it.
+            if (_firstExitSeg < 0 && seg != null && dist <= MaxLaneDistM) _firstExitSeg = seg.Id; // the lane we left by
             _offDist += f.Ego.SpeedMps * dt;
             if (_offDist >= ExitMeasureM || f.Time - _lastOnRingTime > 4.0)
             {
@@ -176,6 +181,7 @@ namespace LToLocal.Rules
             }
 
             CheckApproachLane(exits, exitName, time, output, ref fault);
+            CheckStayInLane(time, output, ref fault);
 
             if (!fault)
                 output.Add(new RuleEvent(RoundaboutRule.RuleSignalExit, RuleOutcome.GoodPractice, Severity.None, time,
@@ -186,6 +192,28 @@ namespace LToLocal.Rules
                 fault = true;
                 output.Add(new RuleEvent(id, RuleOutcome.Violation, Severity.Driving, time, message, Src186));
             }
+        }
+
+        /// <summary>GB.RBT.STAY_IN_LANE (rule 186): leave by the exit lane that your ring lane feeds, not by cutting across.</summary>
+        private void CheckStayInLane(double time, List<RuleEvent> output, ref bool fault)
+        {
+            if (LaneData == null || ApproachLaneOf == null || _lastRingSeg < 0 || _firstExitSeg < 0) return;
+            var ringInfo = ApproachLaneOf(_lastRingSeg);
+            var exitInfo = ApproachLaneOf(_firstExitSeg);
+            if (ringInfo == null || exitInfo == null) return;
+            var exit = LaneData.ExitByLink(exitInfo.Value.link);
+            if (exit == null || exit.FromRingLanes.Count < 2) return;            // a single exit lane: nothing to choose
+            if (!exit.FromRingLanes.TryGetValue(exitInfo.Value.lane, out var feeds)) return;
+            int ringLane = ringInfo.Value.lane;
+            if (feeds.Contains(ringLane)) return;
+            bool someoneFeedsFromOurLane = false;
+            foreach (var kv in exit.FromRingLanes) if (kv.Value.Contains(ringLane)) someoneFeedsFromOurLane = true;
+            if (!someoneFeedsFromOurLane) return;                                // the data does not say where our lane goes
+            fault = true;
+            output.Add(new RuleEvent(RoundaboutRule.RuleStayInLane, RuleOutcome.Violation, Severity.Driving, time,
+                ringLane == 0
+                    ? "Stay in your lane as you leave. From the outer lane, use the left-hand exit lane."
+                    : "Stay in your lane as you leave. From the inner lane, use the right-hand exit lane: cutting across to the left lane puts you in front of outer-lane traffic.", Src186));
         }
 
         private void CheckApproachLane(int exits, string exitName, double time, List<RuleEvent> output, ref bool fault)

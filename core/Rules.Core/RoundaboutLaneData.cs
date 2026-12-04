@@ -26,7 +26,18 @@ namespace LToLocal.Rules
             public List<EntryLane> Lanes = new List<EntryLane>();
         }
 
+        /// <summary>An exit arm: which ring lanes feed each of its lanes.</summary>
+        public sealed class ExitArm
+        {
+            public string LinkId = "";
+            public Dictionary<int, List<int>> FromRingLanes = new Dictionary<int, List<int>>(); // exit lane -> ring lanes that lead to it
+            public bool IsGuess = true;
+        }
+
         private readonly Dictionary<string, Arm> _arms = new Dictionary<string, Arm>();
+        private readonly Dictionary<string, ExitArm> _exits = new Dictionary<string, ExitArm>();
+
+        public ExitArm? ExitByLink(string linkId) => _exits.TryGetValue(linkId, out var e) ? e : null;
 
         public int ArmCount => _arms.Count;
 
@@ -37,6 +48,22 @@ namespace LToLocal.Rules
             var data = new RoundaboutLaneData();
             var root = MiniJson.Obj(MiniJson.Parse(json));
             foreach (var ro in MiniJson.Arr(root["roundabouts"]))
+            {
+                if (MiniJson.Obj(ro).Get("exitArms") is List<object?> exitArms)
+                    foreach (var eo in exitArms)
+                    {
+                        var e = MiniJson.Obj(eo);
+                        var ea = new ExitArm { LinkId = (string)e["armLinkId"]! };
+                        foreach (var lo in MiniJson.Arr(e["exitLanes"]))
+                        {
+                            var l = MiniJson.Obj(lo);
+                            var from = new List<int>();
+                            foreach (var x in MiniJson.Arr(l["fromRingLanes"])) from.Add((int)MiniJson.Num(x));
+                            ea.FromRingLanes[(int)MiniJson.Num(l["lane"])] = from;
+                            if ((string?)l.Get("source") == "osm_turn_lanes") ea.IsGuess = false;
+                        }
+                        data._exits[ea.LinkId] = ea;
+                    }
                 foreach (var ao in MiniJson.Arr(MiniJson.Obj(ro)["entryArms"]))
                 {
                     var a = MiniJson.Obj(ao);
@@ -50,6 +77,7 @@ namespace LToLocal.Rules
                     }
                     data._arms[arm.LinkId] = arm;
                 }
+            }
             return data;
         }
 
