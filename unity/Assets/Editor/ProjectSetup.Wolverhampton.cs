@@ -278,6 +278,42 @@ namespace LToLocal.EditorTools
             Debug.Log($"[LToLocal] {s_city}: {signs} roundabout signs and {boards} chevron boards drawn.");
         }
 
+        /// <summary>
+        /// Slip-road joins and splits (slip_joins.json) as a broken white edge line along the main carriageway where the two run side by side:
+        /// from the split forward for a diverge, and up to the join for a merge.
+        /// </summary>
+        private static void DrawSlipJoins(MeshBuilder lines, RoadPack pack, RoadPackGraph built, float laneWidth)
+        {
+            string file = CityFile("slip_joins.json");
+            if (!File.Exists(file)) return;
+            var g = built.Graph;
+            int drawn = 0;
+            foreach (var o in MiniJson.Arr(MiniJson.Obj(MiniJson.Parse(File.ReadAllText(file)))["joins"]))
+            {
+                var j = MiniJson.Obj(o);
+                string mainId = j["mainLinkId"] as string ?? "";
+                if (!built.LinkLanes.TryGetValue(mainId, out var ml) || ml.forward.Count == 0) continue;
+                bool nearside = (j.Get("mainSideAtJoin") as string ?? "nearside") == "nearside";
+                bool merge = (j["kind"] as string) == "merge";
+                int lane = nearside ? ml.forward[0] : ml.forward[ml.forward.Count - 1];
+                var seg = g.Segments[lane];
+                double joinS = System.Math.Min(j.Get("joinS") is double js ? js : 0, seg.Length);
+                double len = System.Math.Max(20, System.Math.Min(60, j.Get("parallelLengthM") is double pl ? pl : 40));
+                double from = merge ? System.Math.Max(0, joinS - len) : joinS, to = merge ? joinS : System.Math.Min(seg.Length, joinS + len);
+                if (to - from < 10) continue;
+                double side = nearside ? laneWidth / 2 : -laneWidth / 2;
+                var poly = new List<Vec2>();
+                for (double s = from; s <= to + 0.01; s += 4)
+                {
+                    var (p, h) = seg.Path.Sample(System.Math.Min(s, seg.Length));
+                    poly.Add(p + Vec2.FromHeading(h).LeftNormal * side);
+                }
+                Dashes(lines, poly, 0.9, 3.0);
+                drawn++;
+            }
+            Debug.Log($"[LToLocal] {s_city}: {drawn} slip road joins drawn.");
+        }
+
         private static Vec2 LerpV(Vec2 a, Vec2 b, double t) => a + (b - a) * t;
 
         private static void DrawLaneTapers(MeshBuilder lines, RoadPack pack, RoadPackGraph built, float laneWidth)
@@ -664,6 +700,7 @@ namespace LToLocal.EditorTools
             }
 
             DrawLaneTapers(lines, pack, built, w);
+            DrawSlipJoins(lines, pack, built, w);
 
             // Turning paths, and one surface per junction joining all its lane ends (convex hull).
             var atNode = new Dictionary<int, List<Vec2>>();

@@ -422,8 +422,14 @@ namespace LToLocal.Rules
         private double _leftSince = double.NaN;
         private bool _inside;
         private double _entryHeading, _turnStartTime = double.NaN, _leftOnFor;
-        private bool _judged, _roadUserOnInside;
+        private bool _judged, _roadUserOnInside, _tookTurn;
 
+        /// <summary>
+        /// With a lane graph, only a real turn counts: the car must have driven a turning connector (a turn off one road onto another),
+        /// not just followed a road that bends through a junction. Without one (tests, fixtures), any turn counts.
+        /// </summary>
+        public LaneGraph? Graph;
+        public TurnKind TurnKindJudged = TurnKind.Near;
         public LeftTurnSignalRule(List<Vec2> junctionCentres, DrivingSide side = DrivingSide.Left)
         {
             _junctions = junctionCentres;
@@ -453,10 +459,16 @@ namespace LToLocal.Rules
             {
                 _entryHeading = f.Ego.Heading;
                 _judged = false;
+                _tookTurn = Graph == null;
                 _turnStartTime = double.NaN;
             }
             _inside = inside;
             if (!inside || _judged) return;
+            if (!_tookTurn)
+            {
+                var near = Graph!.Nearest(c, out _, out double nd);
+                if (near != null && nd < 2.5 && near.Kind == SegmentKind.Connector && near.Turn == TurnKindJudged) _tookTurn = true;
+            }
 
             double turned = LaneGraph.Angle(f.Ego.Heading - _entryHeading) * _leftSign; // > 0 = turned toward the nearside
             if (double.IsNaN(_turnStartTime) && turned > TurnStartRad)
@@ -473,6 +485,7 @@ namespace LToLocal.Rules
                 }
             }
             if (turned < TurnRad) return;
+            if (!_tookTurn) return; // followed a bend in the road, not a turn
 
             _judged = true;
             if (_leftOnFor >= SignalLeadS)
@@ -502,7 +515,10 @@ namespace LToLocal.Rules
 
         private readonly List<Vec2> _junctions;
         private readonly int _rightSign;
-        private bool _inside, _turning, _sawOncoming, _committedJudged;
+        private bool _inside, _turning, _sawOncoming, _committedJudged, _tookTurn;
+
+        /// <summary>With a lane graph, only a real right turn (a turning connector) is judged, not a road that bends right through a junction.</summary>
+        public LaneGraph? Graph;
         private double _entryHeading;
         private Severity _reported;
 
@@ -527,14 +543,19 @@ namespace LToLocal.Rules
             bool inside = false;
             foreach (var j in _junctions) if ((j - c).Length <= RadiusM) { inside = true; break; }
 
-            if (inside && !_inside) { _entryHeading = f.Ego.Heading; _turning = _sawOncoming = _committedJudged = false; _reported = Severity.None; }
+            if (inside && !_inside) { _entryHeading = f.Ego.Heading; _turning = _sawOncoming = _committedJudged = false; _reported = Severity.None; _tookTurn = Graph == null; }
+            if (inside && !_tookTurn)
+            {
+                var near = Graph!.Nearest(c, out _, out double nd);
+                if (near != null && nd < 2.5 && near.Kind == SegmentKind.Connector && near.Turn == TurnKind.Far) _tookTurn = true;
+            }
             bool leaving = _inside && !inside;
             _inside = inside;
 
             if (inside)
             {
                 double turned = LaneGraph.Angle(f.Ego.Heading - _entryHeading) * _rightSign;
-                if (!_turning && turned > TurnStartRad) _turning = true;
+                if (!_turning && turned > TurnStartRad && _tookTurn) _turning = true;
                 if (_turning) Judge(f, c, users, output);
             }
             else if (leaving && _turning)
@@ -807,8 +828,8 @@ namespace LToLocal.Rules
             Lights = new TrafficLightRule(approaches);
             GiveWay = new GiveWayRule(giveWays);
             StopSign = new StopSignRule(stops);
-            LeftTurn = new LeftTurnSignalRule(junctions, side);
-            RightTurnGap = new RightTurnGapRule(junctions, side);
+            LeftTurn = new LeftTurnSignalRule(junctions, side) { Graph = g };
+            RightTurnGap = new RightTurnGapRule(junctions, side) { Graph = g };
             DualKeepLeft = new DualKeepLeftRule(g, side);
             MiniRoundabout = new MiniRoundaboutRule(miniRoundabouts ?? new List<(Vec2, double)>());
             Roundabout = new PackRoundaboutRule(g, ringLinkIds ?? Array.Empty<string>(), side) { LaneData = roundaboutLanes, ApproachLaneOf = approachLaneOf };
