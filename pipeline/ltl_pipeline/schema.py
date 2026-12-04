@@ -61,6 +61,9 @@ LANECHANGES_SCHEMA_PATH = (
 SIGNALLEDCROSSINGS_SCHEMA_PATH = (
     REPO_ROOT / "content" / "schemas" / "signalledcrossings.v0.schema.json"
 )
+ZEBRACROSSINGS_SCHEMA_PATH = (
+    REPO_ROOT / "content" / "schemas" / "zebracrossings.v0.schema.json"
+)
 BUSLANES_SCHEMA_PATH = (
     REPO_ROOT / "content" / "schemas" / "buslanes.v0.schema.json"
 )
@@ -156,6 +159,11 @@ def validate_dualcarriageways_file(path: Path) -> dict[str, Any]:
 def validate_signalledcrossings_file(path: Path) -> dict[str, Any]:
     """Validate signalled_crossings.json against signalledcrossings.v0.schema.json."""
     return _validate_json_with_schema(path, SIGNALLEDCROSSINGS_SCHEMA_PATH)
+
+
+def validate_zebracrossings_file(path: Path) -> dict[str, Any]:
+    """Validate zebra_crossings.json against zebracrossings.v0.schema.json."""
+    return _validate_json_with_schema(path, ZEBRACROSSINGS_SCHEMA_PATH)
 
 
 def validate_buslanes_file(path: Path) -> dict[str, Any]:

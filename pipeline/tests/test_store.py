@@ -103,3 +103,58 @@ def test_every_claim_has_valid_evidence_files() -> None:
         for rel_path in evidence:
             target = REPO_ROOT / rel_path
             assert target.is_file(), f"Claim {claim['id']} points to missing file: {rel_path}"
+
+
+def test_docs_store_listing_limits_and_claims() -> None:
+    import json
+
+    docs_listing = REPO_ROOT / "docs" / "store" / "listing.md"
+    assert docs_listing.is_file()
+    text = docs_listing.read_text(encoding="utf-8")
+
+    # No banned wording
+    lower = text.lower()
+    for banned in ("official", "dvsa", "dvla"):
+        assert not re.search(rf"\b{banned}\b", lower), f"Banned word found: {banned}"
+
+    title_m = re.search(r"## Title[^\n]*\n+([^\n#]+)", text)
+    short_m = re.search(r"## Short description[^\n]*\n+([^\n#]+)", text)
+    full_m = re.search(
+        r"## Full description[^\n]*\n+(.*?)\n## Screenshot captions",
+        text,
+        flags=re.DOTALL,
+    )
+    new_m = re.search(r"## What's new[^\n]*\n+([^\n#]+)", text)
+    assert title_m and short_m and full_m and new_m
+
+    assert 1 <= len(title_m.group(1).strip()) <= 30
+    assert 1 <= len(short_m.group(1).strip()) <= 80
+    assert 100 <= len(full_m.group(1).strip()) <= 4000
+    assert 1 <= len(new_m.group(1).strip()) <= 500
+
+    # Verify 8 screenshot captions match content/store/screenshots.json
+    shots_data = json.loads(
+        (REPO_ROOT / "content" / "store" / "screenshots.json").read_text(encoding="utf-8")
+    )
+    valid_captions = {s["id"]: s["caption"] for s in shots_data["shots"]}
+    cap_sec = re.search(r"## Screenshot captions[^\n]*\n+(.*?)\n## Keywords", text, flags=re.DOTALL)
+    assert cap_sec is not None
+    cap_lines = [ln for ln in cap_sec.group(1).strip().splitlines() if ln.strip()]
+    assert len(cap_lines) == 8
+    for ln in cap_lines:
+        m = re.match(r"^\d+\.\s*`([a-z0-9_]+)`:\s*(.+)$", ln.strip())
+        assert m is not None, f"Bad caption line: {ln}"
+        sid, cap = m.group(1), m.group(2).strip()
+        assert valid_captions.get(sid) == cap
+
+    # Every claim tag in Full description is a shipped claim in claims.yaml
+    claims_data = yaml.safe_load(CLAIMS_PATH.read_text(encoding="utf-8"))
+    shipped_ids = {c["id"] for c in claims_data["claims"] if c["status"] == "shipped"}
+    found_claims = re.findall(r"<!--\s*claim:\s*([a-z0-9_]+)\s*-->", full_m.group(1))
+    assert len(found_claims) >= 5
+    for cid in found_claims:
+        assert cid in shipped_ids, f"Unshipped or unknown claim: {cid}"
+
+    assert "18+" in text
+    assert "£14.99" in text
+    assert "© OpenStreetMap contributors" in text
