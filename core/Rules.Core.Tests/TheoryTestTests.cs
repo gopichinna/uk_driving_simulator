@@ -42,6 +42,35 @@ namespace LToLocal.Rules.Tests
         }
 
         [Test]
+        public void ShuffledAnswersKeepTheRightAnswerRightAndAreRepeatable()
+        {
+            var set = Tiny();
+            var a = new TheoryTestSession(set, 42);
+            var b = new TheoryTestSession(set, 42);
+            var c = new TheoryTestSession(set, 43);
+            bool movedSomewhere = false;
+            for (int i = 0; i < 4; i++)
+            {
+                Assert.That(a.ShownOptions(i), Is.EqualTo(b.ShownOptions(i)), "same seed, same order");
+                Assert.That(a.ShownOptions(i)[a.CorrectShownIndex(i)], Is.EqualTo(set.Questions[i].Options[set.Questions[i].AnswerIndex]), "the right text is where we say it is");
+                Assert.That(a.ShownOptions(i).OrderBy(x => x), Is.EqualTo(set.Questions[i].Options.OrderBy(x => x)), "nothing lost");
+                if (!a.ShownOptions(i).SequenceEqual(c.ShownOptions(i))) movedSomewhere = true;
+            }
+            Assert.That(movedSomewhere, Is.True, "a different seed gives a different order");
+            for (int i = 0; i < 4; i++) { a.GoTo(i); a.Choose(a.CorrectShownIndex(i)); }
+            a.Finish();
+            Assert.That(a.Score, Is.EqualTo(4));
+        }
+
+        [Test]
+        public void WithoutASeedTheOrderIsTheOriginal()
+        {
+            var set = Tiny();
+            var t = new TheoryTestSession(set);
+            for (int i = 0; i < 4; i++) Assert.That(t.CorrectShownIndex(i), Is.EqualTo(set.Questions[i].AnswerIndex));
+        }
+
+        [Test]
         public void ScoresAndPassesAtThePassMark()
         {
             var t = new TheoryTestSession(Tiny());

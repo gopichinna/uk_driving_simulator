@@ -74,15 +74,36 @@ namespace LToLocal.Rules
     {
         public const int NoAnswer = -1;
 
-        public TheoryTestSession(TheorySetDef set)
+        /// <summary>
+        /// A new attempt. With a <paramref name="shuffleSeed"/> each question's answers are shown in a different order (the same seed gives the
+        /// same order), so the right answer is not always in the same place. Answers are stored as the position shown on screen.
+        /// </summary>
+        public TheoryTestSession(TheorySetDef set, int? shuffleSeed = null)
         {
             Set = set;
+            _order = new int[set.Questions.Count][];
+            var rng = shuffleSeed.HasValue ? new Random(shuffleSeed.Value * 7919 + set.SetNumber) : null;
+            for (int i = 0; i < set.Questions.Count; i++)
+            {
+                var o = Enumerable.Range(0, set.Questions[i].Options.Count).ToArray();
+                if (rng != null)
+                    for (int k = o.Length - 1; k > 0; k--) { int j = rng.Next(k + 1); (o[k], o[j]) = (o[j], o[k]); } // Fisher-Yates
+                _order[i] = o;
+            }
             Answers = Enumerable.Repeat(NoAnswer, set.Questions.Count).ToArray();
             Flags = new bool[set.Questions.Count];
             TimeLeftS = set.TimeLimitMinutes * 60.0;
         }
 
+        private readonly int[][] _order; // _order[question][shown position] = original option index
+
         public TheorySetDef Set { get; }
+
+        /// <summary>The options of question <paramref name="i"/> in the order shown on screen.</summary>
+        public List<string> ShownOptions(int i) => _order[i].Select(o => Set.Questions[i].Options[o]).ToList();
+
+        /// <summary>Where the right answer of question <paramref name="i"/> appears on screen.</summary>
+        public int CorrectShownIndex(int i) => Array.IndexOf(_order[i], Set.Questions[i].AnswerIndex);
         public int[] Answers { get; }
         public bool[] Flags { get; }
         public int Index { get; private set; }
@@ -113,7 +134,7 @@ namespace LToLocal.Rules
         /// <summary>Picks an answer for the current question. Choosing the same one again clears it.</summary>
         public void Choose(int option)
         {
-            if (Finished || option < 0 || option >= Current.Options.Count) return;
+            if (Finished || option < 0 || option >= Current.Options.Count) return; // option = position on screen
             Answers[Index] = Answers[Index] == option ? NoAnswer : option;
         }
 
@@ -123,7 +144,7 @@ namespace LToLocal.Rules
         public List<int> NeedsReview() =>
             Enumerable.Range(0, Count).Where(i => Answers[i] == NoAnswer || Flags[i]).ToList();
 
-        public bool IsCorrect(int i) => Answers[i] == Set.Questions[i].AnswerIndex;
+        public bool IsCorrect(int i) => Answers[i] == CorrectShownIndex(i);
 
         public void Finish()
         {

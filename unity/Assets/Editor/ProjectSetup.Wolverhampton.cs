@@ -604,7 +604,8 @@ namespace LToLocal.EditorTools
             var lampOff = Mat("LampOff", new Color(0.13f, 0.13f, 0.14f));
 
             var pack = RoadPack.Parse(File.ReadAllText(PackPath));
-            var built = new RoadPackGraph(pack);
+            var minisFile = CityFile("mini_roundabouts.json");
+            var built = new RoadPackGraph(pack, true, 3.25, File.Exists(minisFile) ? RoadPackGraph.ParseMiniRoundabouts(File.ReadAllText(minisFile)) : null); // roads curve round mini-roundabout discs
             var g = built.Graph;
             var world = new GameObject("World").transform;
             // The ground covers the whole pack (a long motorway corridor or an offset city would otherwise leave bare sky).

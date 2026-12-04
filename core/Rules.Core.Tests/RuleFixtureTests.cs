@@ -64,6 +64,11 @@ namespace LToLocal.Rules.Tests
                 var rule = new RightTurnGapRule(env.Junctions);
                 return (in DriverFrame f, IReadOnlyList<RoadUser> u, IReadOnlyList<Pedestrian> p, List<RuleEvent> o) => rule.OnFrame(f, u, o);
             },
+            [MiniRoundaboutRule.RuleId] = env =>
+            {
+                var rule = new MiniRoundaboutRule(env.Junctions.Select(j => (j, 3.0)));
+                return (in DriverFrame f, IReadOnlyList<RoadUser> u, IReadOnlyList<Pedestrian> p, List<RuleEvent> o) => rule.OnFrame(f, u, o);
+            },
             [PedestrianPassingRule.RuleId] = env =>
             {
                 var rule = new PedestrianPassingRule();
@@ -92,6 +97,8 @@ namespace LToLocal.Rules.Tests
                 "the fixture's clearance is centre-to-centre (the car body is 0.9 m wide, so 2.2 m is really 1.3 m of room) and the car swings back in while still passing. Hold the lateral offset steady through the pass and make it 3.1 m or more.",
             ["GB.VRU.PASS_PEDESTRIAN:minor_22mph_21m_wide"] =
                 "same: the clearance should be body-to-person (2.1 m means a car-centre offset of 3.0 m) held through the pass.",
+            ["GB.RBT.MINI:pass_slow_clean_arc"] =
+                "the fixture has only 4 position points, so the straight lines between them cut across the middle (within 1.0 m of the centre) although the drive says 2.6 m. Add keyframes every 10 degrees round the arc.",
             ["GB.SIG.MISLEADING:serious_mislead_waiting_car"] =
                 "needs the side road's position: the fixture's environment has no junction positions. Ask Hydrogen to add environment.junctionCentres.",
         };

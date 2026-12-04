@@ -108,6 +108,12 @@ namespace LToLocal.Sim
         public LaneGraph(bool leftHandTraffic = true) => LeftHandTraffic = leftHandTraffic;
 
         public bool LeftHandTraffic { get; }
+
+        /// <summary>
+        /// Mini-roundabouts (centre and diameter of the painted disc). A connector at a junction centred on one goes round the disc in the
+        /// direction of traffic instead of straight across it.
+        /// </summary>
+        public readonly List<(Vec2 centre, double diameterM)> MiniDiscs = new List<(Vec2, double)>();
         public List<Segment> Segments { get; } = new List<Segment>();
         public List<JunctionNode> Nodes { get; } = new List<JunctionNode>();
         public List<CrossingArea> CrossingAreas { get; } = new List<CrossingArea>();
@@ -135,6 +141,27 @@ namespace LToLocal.Sim
         }
 
         /// <summary>Curved connector from the end of one lane to the start of another, through a junction.</summary>
+        /// <summary>A path from one lane end to another that goes round a mini-roundabout's disc the way the traffic goes (clockwise in the UK).</summary>
+        private List<Vec2> RoundDisc(Vec2 from, Vec2 to, Vec2 centre, double radius)
+        {
+            double Bearing(Vec2 p) => Math.Atan2(p.X - centre.X, p.Z - centre.Z); // clockwise from +Z, like headings
+            double a0 = Bearing(from), a1 = Bearing(to);
+            double sweep = LeftHandTraffic ? a1 - a0 : a0 - a1;                     // clockwise in the UK, anticlockwise elsewhere
+            sweep %= 2 * Math.PI;
+            if (sweep < 0) sweep += 2 * Math.PI;
+            if (sweep > 1.75 * Math.PI) sweep = 0.05;                              // leaving by the arm you came in: a tiny hop
+            Vec2 OnCircle(double a) => centre + new Vec2(Math.Sin(a), Math.Cos(a)) * radius;
+            var pts = new List<Vec2> { from, OnCircle(a0) };
+            int steps = Math.Max(1, (int)Math.Ceiling(sweep / (Math.PI / 12)));
+            for (int i = 1; i <= steps; i++)
+            {
+                double a = LeftHandTraffic ? a0 + sweep * i / steps : a0 - sweep * i / steps;
+                pts.Add(OnCircle(a));
+            }
+            pts.Add(to);
+            return pts;
+        }
+
         public int AddConnector(int fromLane, int toLane, int node)
         {
             Segment a = Segments[fromLane], b = Segments[toLane];
@@ -144,6 +171,13 @@ namespace LToLocal.Sim
             h3 = (p3b - p3).Length > 1e-6 ? (p3b - p3).Heading : h3;
             double k = (p3 - p0).Length * 0.45;
             var pts = PathPolyline.Bezier(p0, p0 + Vec2.FromHeading(h0) * k, p3 - Vec2.FromHeading(h3) * k, p3, 16);
+            if (node >= 0 && node < Nodes.Count)
+                foreach (var (centre, dia) in MiniDiscs)
+                    if ((Nodes[node].Centre - centre).Length < 6 && !ReferenceEquals(a, b))
+                    {
+                        pts = RoundDisc(p0, p3, centre, dia / 2 + 1.2);
+                        break;
+                    }
 
             double turn = Angle(h3 - h0);
             TurnKind kind = Math.Abs(turn) < 0.5 ? TurnKind.Ahead

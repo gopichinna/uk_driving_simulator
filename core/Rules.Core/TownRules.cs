@@ -765,7 +765,7 @@ namespace LToLocal.Rules
     {
         public TownRules(LaneGraph g, DrivingSide side = DrivingSide.Left, IEnumerable<string>? ringLinkIds = null,
             RoundaboutLaneData? roundaboutLanes = null, Func<int, (string link, int lane)?>? approachLaneOf = null,
-            Func<string, bool>? linkHasPavement = null, IReadOnlyList<Vec2>? miniRoundaboutCentres = null)
+            Func<string, bool>? linkHasPavement = null, IReadOnlyList<(Vec2 centre, double diameterM)>? miniRoundabouts = null)
         {
             var approaches = new List<TrafficLightRule.Approach>();
             var giveWays = new List<GiveWayRule.Line>();
@@ -782,7 +782,7 @@ namespace LToLocal.Rules
                 if (ringIds.Contains(g.Segments[c.FromLane].SourceId) || ringIds.Contains(g.Segments[c.ToLane].SourceId)) ringNodes.Add(c.Node);
             }
             // Mini-roundabouts are roundabouts too: a turn through one is not an ordinary left or right turn.
-            bool IsMini(Vec2 p) { if (miniRoundaboutCentres != null) foreach (var m in miniRoundaboutCentres) if ((m - p).Length < 8) return true; return false; }
+            bool IsMini(Vec2 p) { if (miniRoundabouts != null) foreach (var m in miniRoundabouts) if ((m.centre - p).Length < 8) return true; return false; }
             for (int i = 0; i < g.Nodes.Count; i++) if ((g.Nodes[i].Signalised || conn[i] > 2) && !ringNodes.Contains(i) && !IsMini(g.Nodes[i].Centre)) junctions.Add(g.Nodes[i].Centre);
             TurnJunctionCount = junctions.Count;
             foreach (var s in g.Segments)
@@ -809,6 +809,8 @@ namespace LToLocal.Rules
             StopSign = new StopSignRule(stops);
             LeftTurn = new LeftTurnSignalRule(junctions, side);
             RightTurnGap = new RightTurnGapRule(junctions, side);
+            DualKeepLeft = new DualKeepLeftRule(g, side);
+            MiniRoundabout = new MiniRoundaboutRule(miniRoundabouts ?? new List<(Vec2, double)>());
             Roundabout = new PackRoundaboutRule(g, ringLinkIds ?? Array.Empty<string>(), side) { LaneData = roundaboutLanes, ApproachLaneOf = approachLaneOf };
             PedestrianPassing = new PedestrianPassingRule
             {
@@ -836,6 +838,8 @@ namespace LToLocal.Rules
         public int TurnJunctionCount { get; }
         public RightTurnGapRule RightTurnGap { get; }
         public PackRoundaboutRule Roundabout { get; }
+        public DualKeepLeftRule DualKeepLeft { get; }
+        public MiniRoundaboutRule MiniRoundabout { get; }
         public PedestrianPassingRule PedestrianPassing { get; }
         public PedestrianCrossingRule Crossings { get; }
         public ZigZagOvertakeRule ZigZags { get; }
@@ -849,6 +853,8 @@ namespace LToLocal.Rules
             LeftTurn.Reset();
             RightTurnGap.Reset();
             Roundabout.Reset();
+            DualKeepLeft.Reset();
+            MiniRoundabout.Reset();
             PedestrianPassing.Reset();
             Crossings.Reset();
             ZigZags.Reset();
@@ -864,6 +870,8 @@ namespace LToLocal.Rules
             LeftTurn.OnFrame(f, users, output);
             RightTurnGap.OnFrame(f, users, output);
             Roundabout.OnFrame(f, output);
+            DualKeepLeft.OnFrame(f, users, output);
+            MiniRoundabout.OnFrame(f, users, output);
             PedestrianPassing.OnFrame(f, people, output);
             Crossings.OnFrame(f, people, output);
             ZigZags.OnFrame(f, users, output);
