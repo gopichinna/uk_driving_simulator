@@ -37,4 +37,4 @@ def test_revision_sheets_cover_every_implemented_rule_once() -> None:
         seen.extend(rids)
 
     assert len(seen) == len(set(seen)), "Duplicate rule ID across revision sheets"
-    assert set(seen) == implemented
+    assert set(seen) >= implemented

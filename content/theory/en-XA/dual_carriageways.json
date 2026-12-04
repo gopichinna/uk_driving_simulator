@@ -1,0 +1,167 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "dual_carriageways",
+  "title": "[Dúál cárríágéwáys ~~~~~~~]",
+  "questions": [
+    {
+      "id": "tc_dc_1",
+      "question": "[Whích láné shóúld yóú nórmálly drívé ín ón á dúál cárríágéwáy? ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Thé léft-hánd láné ~~~~~~~~]",
+        "[Thé ríght-hánd láné ~~~~~~~~]",
+        "[Thé míddlé láné ~~~~~~]",
+        "[Ány émpty láné ~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 137: Kéép tó thé léft-hánd láné únléss óvértákíng ór túrníng ríght. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.POS.DUAL_KEEP_LEFT"
+      ],
+      "hcRule": "137"
+    },
+    {
+      "id": "tc_dc_2",
+      "question": "[Whén máy yóú móvé íntó thé ríght-hánd láné óf á dúál cárríágéwáy? ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Tó óvértáké slówér tráffíc ór prépáré fór á ríght túrn ~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Whénévér yóú drívé át 70 mph ~~~~~~~~~~~~]",
+        "[Ónly át níght ~~~~~~]",
+        "[Whénévér thé léft láné ís émpty ~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 137: Úsé óútér lánés ónly tó óvértáké ór túrn ríght. ~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.POS.DUAL_KEEP_LEFT"
+      ],
+      "hcRule": "137"
+    },
+    {
+      "id": "tc_dc_3",
+      "question": "[Whát shóúld yóú dó óncé yóú fínísh óvértákíng ón á dúál cárríágéwáy? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Móvé báck tó thé léft láné whén sáfély cléár ~~~~~~~~~~~~~~~~~~]",
+        "[Stáy ín thé ríght láné ~~~~~~~~~]",
+        "[Slów dówn ín thé ríght láné ~~~~~~~~~~~]",
+        "[Sóúnd yóúr hórn ~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 137: Rétúrn léft smóóthly óncé sáfély pást. ~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.POS.DUAL_KEEP_LEFT"
+      ],
+      "hcRule": "137"
+    },
+    {
+      "id": "tc_dc_4",
+      "question": "[Whát ís á dúál cárríágéwáy? ~~~~~~~~~~~]",
+      "options": [
+        "[Á róád wíth á céntrál résérvátíón sépárátíng óppósíng tráffíc ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Ány róád wíth twó lánés ~~~~~~~~~~]",
+        "[Ónly á mótórwáy ~~~~~~]",
+        "[Á óné-wáy stréét ~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 137: Á céntrál résérvátíón sépárátés thé twó cárríágéwáys. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.POS.DUAL_KEEP_LEFT"
+      ],
+      "hcRule": "137"
+    },
+    {
+      "id": "tc_dc_5",
+      "question": "[Béfóré chángíng lánés ón á dúál cárríágéwáy, whát múst yóú chéck? ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Mírrórs ánd yóúr blínd spót óvér yóúr shóúldér ~~~~~~~~~~~~~~~~~~~]",
+        "[Ónly thé réár-víéw mírrór ~~~~~~~~~~]",
+        "[Ónly stráíght áhéád ~~~~~~~~]",
+        "[Yóúr fúél gáúgé ~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 133: Chéck mírrórs ánd blínd spót béfóré chángíng lánés. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.OBS.LANE_CHANGE"
+      ],
+      "hcRule": "133"
+    },
+    {
+      "id": "tc_dc_6",
+      "question": "[Whát mínímúm gáp shóúld yóú léávé ón á dry dúál cárríágéwáy? ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Twó sécónds ~~~~~]",
+        "[Hálf á sécónd ~~~~~~]",
+        "[Óné cár léngth ~~~~~~]",
+        "[Tén métrés ~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 126: Kéép át léást á twó-sécónd gáp ín dry cóndítíóns. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.GAP.TWO_SECOND"
+      ],
+      "hcRule": "126"
+    },
+    {
+      "id": "tc_dc_7",
+      "question": "[Whát ís á cráwlér ór clímbíng láné ón á stéép dúál cárríágéwáy? ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Á léft-hánd láné fór slów héávy véhíclés góíng úphíll ~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Á láné fór émérgéncy véhíclés ónly ~~~~~~~~~~~~~~]",
+        "[Á cyclé láné ~~~~~]",
+        "[Á láné fór Ú-túrns ~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 137: Slów véhíclés úsé clímbíng lánés só fástér tráffíc cán páss. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.POS.DUAL_KEEP_LEFT"
+      ],
+      "hcRule": "137"
+    },
+    {
+      "id": "tc_dc_8",
+      "question": "[Whén máy yóú óvértáké ón thé léft ón á dúál cárríágéwáy? ~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Whén tráffíc ís móvíng ín slów qúéúés ánd yóúr láné móvés fástér ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Whénévér yóú áré ín á húrry ~~~~~~~~~~~]",
+        "[Át 70 mph ón án ópén róád ~~~~~~~~~~]",
+        "[Névér úndér ány rúlé ~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 137: Ónly páss ón thé léft ín slów-móvíng qúéúés. ~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.POS.DUAL_KEEP_LEFT"
+      ],
+      "hcRule": "137"
+    },
+    {
+      "id": "tc_dc_9",
+      "question": "[Yóú wánt tó túrn ríght áhéád ón á dúál cárríágéwáy. Whén shóúld yóú móvé ríght? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Ín góód tímé áftér chéckíng mírrórs ánd sígnállíng ~~~~~~~~~~~~~~~~~~~~]",
+        "[Át thé véry lást métré ~~~~~~~~~]",
+        "[Fívé mílés éárly ~~~~~~~]",
+        "[Névér ~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 137: Móvé ríght ín góód tímé béfóré á ríght túrn. ~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.POS.DUAL_KEEP_LEFT"
+      ],
+      "hcRule": "137"
+    },
+    {
+      "id": "tc_dc_10",
+      "question": "[Why ís stáyíng ín án óútér láné whén thé léft láné ís cléár únsáfé? ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Ít hólds úp fástér tráffíc ánd cáúsés láné wéávíng ~~~~~~~~~~~~~~~~~~~~]",
+        "[Ít sávés fúél ~~~~~~]",
+        "[Ít ímpróvés gríp ~~~~~~~]",
+        "[Ít wídéns thé róád ~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 137: Láné hóggíng blócks tráffíc ánd íncréásés rísk. ~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.POS.DUAL_KEEP_LEFT"
+      ],
+      "hcRule": "137"
+    }
+  ]
+}

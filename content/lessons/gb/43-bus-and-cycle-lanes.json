@@ -1,0 +1,159 @@
+{
+  "lessonFormatVersion": "0.1",
+  "id": "gb-s4-43-bus-and-cycle-lanes",
+  "stage": 4,
+  "order": 43,
+  "title": "Bus and cycle lanes",
+  "titleKey": "lesson.gb-s4-43-bus-and-cycle-lanes.title",
+  "difficulty": 2,
+  "estimatedMinutes": 6,
+  "summary": "Keep out of active bus lanes and solid-line mandatory cycle lanes.",
+  "freeTier": false,
+  "learnCard": {
+    "blocks": [
+      "Stay out of bus lanes during the hours shown on the blue sign.",
+      "Never drive or park inside a cycle lane marked with a solid white line.",
+      "Only cross into a bus or cycle lane at dashed lines for a turn."
+    ],
+    "blockKeys": [
+      "lesson.gb-s4-43-bus-and-cycle-lanes.card.1",
+      "lesson.gb-s4-43-bus-and-cycle-lanes.card.2",
+      "lesson.gb-s4-43-bus-and-cycle-lanes.card.3"
+    ],
+    "ruleIds": [
+      "GB.BUS.LANE_HOURS",
+      "GB.VRU.CYCLE_LANE_SOLID",
+      "GB.VRU.PASS_CYCLIST"
+    ],
+    "govUkUrl": "https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158",
+    "diagram": "content/lessons/gb/diagrams/gb-s4-43-bus-and-cycle-lanes.png"
+  },
+  "scenarios": [
+    {
+      "id": "s4_43_wolv_bus_lane",
+      "course": "wolverhampton",
+      "anchor": "start",
+      "goal": "Keep out of active Wolverhampton bus lanes and hold the main lane.",
+      "rulesJudged": [
+        "GB.BUS.LANE_HOURS",
+        "GB.POS.KEEP_LEFT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.3,
+          0.45
+        ],
+        "cyclistShare": 0.1,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s4_43_ring_cycle_lane",
+      "course": "ring_road_practice",
+      "anchor": "start",
+      "goal": "Stay right of solid cycle-lane lines and give cyclists 1.5 metres.",
+      "rulesJudged": [
+        "GB.VRU.CYCLE_LANE_SOLID",
+        "GB.VRU.PASS_CYCLIST"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.35,
+          0.55
+        ],
+        "cyclistShare": 0.2,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s4_43_cov_bus_cycle_mix",
+      "course": "coventry",
+      "anchor": "start",
+      "goal": "Navigate Coventry bus and cycle lanes cleanly while turning at dashed zones.",
+      "rulesJudged": [
+        "GB.BUS.LANE_HOURS",
+        "GB.VRU.CYCLE_LANE_SOLID",
+        "GB.JCT.TURN_NEAR"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.4,
+          0.6
+        ],
+        "cyclistShare": 0.15,
+        "pedestrianIntent": "random",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    }
+  ],
+  "variants": [
+    {
+      "id": "s4_43_wolv_bus_lane_b",
+      "course": "wolverhampton",
+      "anchor": "start",
+      "label": "Dusk traffic",
+      "blurb": "Drive this scenario in dusk light with busier traffic.",
+      "goal": "Replay variant: Avoid active bus lanes in dusk Wolverhampton traffic.",
+      "rulesJudged": [
+        "GB.BUS.LANE_HOURS",
+        "GB.POS.KEEP_LEFT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.45,
+          0.65
+        ],
+        "cyclistShare": 0.1,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "dusk"
+      },
+      "passCriteria": {
+        "maxMinor": 1,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s4_43_wolv_bus_lane_c",
+      "course": "coventry",
+      "anchor": "start",
+      "label": "Busier road",
+      "blurb": "Handle heavier traffic with tighter minor-fault limits.",
+      "goal": "Replay variant: Keep clear of Coventry bus and cycle lanes in heavy flow.",
+      "rulesJudged": [
+        "GB.BUS.LANE_HOURS",
+        "GB.VRU.CYCLE_LANE_SOLID"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.55,
+          0.75
+        ],
+        "cyclistShare": 0.2,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 1,
+        "maxSerious": 0
+      }
+    }
+  ],
+  "recap": [
+    "Check blue bus-lane time signs and stay out during active hours.",
+    "Keep left wheels clear of solid white cycle-lane lines."
+  ]
+}

@@ -71,6 +71,9 @@ LESSON_SIGN_MAP: dict[str, tuple[str, str]] = {
     "gb-s4-39-mini-roundabouts": ("roundabout_ahead", "roundabout"),
     "gb-s5-40-dual-carriageways": ("ahead_only", "arrow_up"),
     "gb-s4-41-people-in-the-road": ("pedestrian_crossing_ahead", "pedestrian"),
+    "gb-s3-42-lights-and-crossings": ("traffic_signals_ahead", "signals"),
+    "gb-s4-43-bus-and-cycle-lanes": ("ahead_only", "cyclist"),
+    "gb-s5-44-speed-limit-changes": ("national_speed_limit", "nsl"),
 }
 
 RULE_GROUP_SPECS: list[dict[str, str]] = [

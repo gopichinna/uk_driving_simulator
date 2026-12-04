@@ -359,6 +359,32 @@ def _render_lesson_diagram(lesson_id: str) -> _Canvas:
         c.polyline_arrow([(436, 700), (500, 540), (500, 360), (436, 200)])
         return c
 
+    if "lights-and-crossings" in lesson_id:
+        c.rect(362, 0, 300, SIZE, ROAD)
+        c.geom.centrelines.append((512.0, 960.0, 512.0, 60.0))
+        for y in range(0, SIZE, 60):
+            c.rect(508, y, 8, 34, WHITE)
+        # Solid stop line and crossing band
+        c.rect(362, 560, 150, 14, WHITE)
+        for x in range(372, 650, 36):
+            c.rect(x, 470, 20, 70, WHITE)
+        c.circle(345, 505, 16, AMBER)
+        c.car(436, 760, PLAYER_BLUE)
+        c.polyline_arrow([(436, 700), (436, 595)])
+        return c
+
+    if "bus-and-cycle-lanes" in lesson_id:
+        c.rect(322, 0, 380, SIZE, ROAD)
+        c.geom.centrelines.append((512.0, 960.0, 512.0, 60.0))
+        # Solid white cycle/bus lane line on the left
+        c.rect(396, 0, 10, SIZE, WHITE)
+        for y in range(0, SIZE, 60):
+            c.rect(508, y, 8, 34, WHITE)
+        c.circle(360, 460, 16, AMBER)
+        c.car(454, 760, PLAYER_BLUE)
+        c.polyline_arrow([(454, 700), (454, 420)])
+        return c
+
     if "moving-off-msm" in lesson_id:
         c.rect(362, 0, 300, SIZE, ROAD)
         c.geom.centrelines.append((512.0, 960.0, 512.0, 60.0))

@@ -1,0 +1,158 @@
+{
+  "lessonFormatVersion": "0.1",
+  "id": "gb-s5-44-speed-limit-changes",
+  "stage": 5,
+  "order": 44,
+  "title": "Speed limit changes",
+  "titleKey": "lesson.gb-s5-44-speed-limit-changes.title",
+  "difficulty": 2,
+  "estimatedMinutes": 6,
+  "summary": "Slow down before passing lower speed-limit signs and match every zone.",
+  "freeTier": false,
+  "learnCard": {
+    "blocks": [
+      "Every new speed limit starts right at the circular sign, not after it.",
+      "Ease off early so your speed matches the lower sign as you pass it.",
+      "Watch closely for 20 mph school zones and sudden drops near town entries."
+    ],
+    "blockKeys": [
+      "lesson.gb-s5-44-speed-limit-changes.card.1",
+      "lesson.gb-s5-44-speed-limit-changes.card.2",
+      "lesson.gb-s5-44-speed-limit-changes.card.3"
+    ],
+    "ruleIds": [
+      "GB.SPD.ZONE_CHANGE",
+      "GB.SPD.OVER_LIMIT",
+      "GB.SCH.SLOW"
+    ],
+    "govUkUrl": "https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158",
+    "diagram": "content/lessons/gb/diagrams/gb-s5-44-speed-limit-changes.png"
+  },
+  "scenarios": [
+    {
+      "id": "s5_44_cov_zone_drop",
+      "course": "coventry",
+      "anchor": "start",
+      "goal": "Slow down before Coventry 30 mph and 20 mph speed-limit signs.",
+      "rulesJudged": [
+        "GB.SPD.ZONE_CHANGE",
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.3,
+          0.45
+        ],
+        "cyclistShare": 0.05,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s5_44_ring_zone_steps",
+      "course": "ring_road_practice",
+      "anchor": "start",
+      "goal": "Match stepped speed changes along the ring road before passing each sign.",
+      "rulesJudged": [
+        "GB.SPD.ZONE_CHANGE",
+        "GB.GAP.TWO_SECOND"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.35,
+          0.55
+        ],
+        "cyclistShare": 0.05,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s5_44_wolv_school_drop",
+      "course": "wolverhampton",
+      "anchor": "start",
+      "goal": "Drop speed cleanly into Wolverhampton 20 mph school and town zones.",
+      "rulesJudged": [
+        "GB.SPD.ZONE_CHANGE",
+        "GB.SCH.SLOW"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.4,
+          0.55
+        ],
+        "cyclistShare": 0.1,
+        "pedestrianIntent": "random",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    }
+  ],
+  "variants": [
+    {
+      "id": "s5_44_cov_zone_drop_b",
+      "course": "coventry",
+      "anchor": "start",
+      "label": "Dusk traffic",
+      "blurb": "Drive this scenario in dusk light with busier traffic.",
+      "goal": "Replay variant: Spot lower speed signs early in dusk light.",
+      "rulesJudged": [
+        "GB.SPD.ZONE_CHANGE",
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.45,
+          0.65
+        ],
+        "cyclistShare": 0.05,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "dusk"
+      },
+      "passCriteria": {
+        "maxMinor": 1,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s5_44_cov_zone_drop_c",
+      "course": "wolverhampton",
+      "anchor": "start",
+      "label": "Busier road",
+      "blurb": "Handle heavier traffic with tighter minor-fault limits.",
+      "goal": "Replay variant: Hit every lower limit before the sign in busier flow.",
+      "rulesJudged": [
+        "GB.SPD.ZONE_CHANGE",
+        "GB.SCH.SLOW"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.55,
+          0.75
+        ],
+        "cyclistShare": 0.1,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 1,
+        "maxSerious": 0
+      }
+    }
+  ],
+  "recap": [
+    "Slow down before each lower speed sign, not after passing it.",
+    "Hold 20 mph or less past school warning signs."
+  ]
+}

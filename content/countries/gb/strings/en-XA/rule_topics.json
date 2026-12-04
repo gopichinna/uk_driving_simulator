@@ -10,7 +10,8 @@
       "description": "[Mátch yóúr spééd tó róád sígns ánd léávé á sáfé gáp. ~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.SPD.OVER_LIMIT",
-        "GB.GAP.TWO_SECOND"
+        "GB.GAP.TWO_SECOND",
+        "GB.SPD.ZONE_CHANGE"
       ]
     },
     {
@@ -20,7 +21,8 @@
       "ruleIds": [
         "GB.POS.KEEP_LEFT",
         "GB.POS.DUAL_KEEP_LEFT",
-        "GB.OBS.LANE_CHANGE"
+        "GB.OBS.LANE_CHANGE",
+        "GB.BUS.LANE_HOURS"
       ]
     },
     {
@@ -75,7 +77,8 @@
       "description": "[Stóp fór péóplé át zébrá cróssíngs ánd névér páss ínsídé zíg-zágs. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.XNG.ZEBRA",
-        "GB.XNG.ZIGZAG_OVERTAKE"
+        "GB.XNG.ZIGZAG_OVERTAKE",
+        "GB.XNG.LIGHT_CROSSINGS"
       ]
     },
     {
@@ -86,7 +89,8 @@
         "GB.VRU.PASS_CYCLIST",
         "GB.VRU.PASS_PEDESTRIAN",
         "GB.JCT.H2_PEDESTRIANS",
-        "GB.SCH.SLOW"
+        "GB.SCH.SLOW",
+        "GB.VRU.CYCLE_LANE_SOLID"
       ]
     }
   ]

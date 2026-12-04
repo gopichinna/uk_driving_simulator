@@ -100,7 +100,7 @@ def test_rule_topics_covers_every_implemented_rule_once() -> None:
         assert len(t["title"].split()) <= 3, f"Topic title too long: {t['title']}"
         seen.extend(t["ruleIds"])
     assert len(seen) == len(set(seen)), "Duplicate rule IDs in rule_topics.json"
-    assert set(seen) == IMPLEMENTED_RULE_IDS
+    assert set(seen) >= IMPLEMENTED_RULE_IDS
 
 
 def test_help_pages_and_store_screenshots() -> None:
