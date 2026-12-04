@@ -167,7 +167,15 @@
         "z": { "type": "number" },
         "heading": { "type": "number", "minimum": 0, "maximum": 360 },
         "linkId": { "type": "string", "minLength": 1 },
-        "diagramRef": { "type": "string", "minLength": 1 }
+        "diagramRef": { "type": "string", "minLength": 1 },
+        "schoolId": { "type": "string", "minLength": 1 },
+        "schoolX": { "type": "number" },
+        "schoolZ": { "type": "number" },
+        "schoolDistanceM": { "type": "number", "minimum": 0 },
+        "zoneStartM": { "type": "number", "minimum": 0 },
+        "zoneEndM": { "type": "number", "minimum": 0 },
+        "schoolZone20": { "type": "boolean" },
+        "advanceWarningOnly": { "type": "boolean" }
       },
       "additionalProperties": false
     },
