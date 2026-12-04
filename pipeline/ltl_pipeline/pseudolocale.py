@@ -85,6 +85,15 @@ def transform_strings_doc(data: dict[str, Any]) -> dict[str, Any]:
             item["description"] = pseudolocalise(topic["description"])
             new_topics.append(item)
         result["topics"] = new_topics
+    elif kind == "help":
+        new_pages: list[dict[str, Any]] = []
+        for page in data["pages"]:
+            item = dict(page)
+            item["title"] = pseudolocalise(page["title"])
+            item["body"] = pseudolocalise(page["body"])
+            item["a11yDescription"] = pseudolocalise(page["a11yDescription"])
+            new_pages.append(item)
+        result["pages"] = new_pages
 
     return result
 
