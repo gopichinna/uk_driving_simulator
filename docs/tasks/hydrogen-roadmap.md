@@ -546,6 +546,24 @@ Branch: `hydrogen/r61-store-zebra-health`. Start after R60.
 - [ ] R61.4 **Content health.** Refresh `docs/CONTENT_HEALTH.md`: per pack and per lesson, what is present and what is missing (voice, `.tip`, diagram, badge, quiz, variants, summary, revision sheet, theory set), sorted by what blocks the most lessons. Fix the top five gaps you can fix in data.
 - [ ] R61.5 **Wrap-up.** Regenerate reports, dated note in `docs/08` §6, `ruff`, `pytest`, readability linter green; one PR per round titled `Hydrogen R60:` and `Hydrogen R61:`.
 
+## Round 62: zebra fixtures, more theory sets, three lessons, a Birmingham pack (data + content)
+Branch: `hydrogen/r62-zebra-theory-birmingham`. Start after R61. R60 is merged and in use.
+
+- [ ] R62.1 **Zebra rule pack.** Using `docs/specs/zebra.md` (R61.2): replayable fixtures for `GB.XNG.ZEBRA` and `GB.XNG.ZIGZAG_OVERTAKE` (2 pass, 1 minor, 1 serious or dangerous each; `environment` extended and linted), explainer cards, voice lines (`.fault`, `.v2`, `.v3`, `.tip`), diagrams, `rule_index.json`, `rule_topics.json`. Check the existing zebra cards first so nothing is duplicated.
+- [ ] R62.2 **Five more theory sets.** Original 10-question sets: "Motorways", "Roundabout lanes and signals", "Signals and signs", "School zones and pedestrians", "Weather and night driving". Same layout and checks as R60.4; no DVSA wording; every question with a Highway Code rule and a one-line reason.
+- [ ] R62.3 **Three lessons.** Optional lessons 43 "Zebra crossings" (3 scenarios), 44 "School streets" (3 scenarios on packs that have `school` warning signs with zone extents) and 45 "Dual carriageway driving" (3 scenarios on `ring_road_practice`, `m54-j2` and `coventry` links from `dual_carriageways.json`), each with quiz, voice, diagram, badge, 2 variants with labels, difficulty, minutes, summary, `progression.json`, `rule_index.json`.
+- [ ] R62.4 **Second mock test.** Look at how the mock test is assembled today (`gb-s8-mock-test` and `docs/specs`), then add a second, different mock test (new route and scenarios from `lap.json` laps, same marking rules in `test_marking.yaml`) so the learner can retake without the same drive; document how the game should choose between them.
+- [ ] R62.5 **Birmingham pack.** A 2 x 2 km `content/cities/birmingham-centre/` pack (OSM, ODbL, same files as `coventry`: roadpack, buildings, pois, signs, furniture, lights, trees, lane changes, slip joins, roundabout lanes, minis, dual carriageways, signalled crossings, bus and cycle lanes, speed zones, `lap.json` with 3 connected laps, `SOURCE.md`, `QA.md`) under 5 MB for the roadpack, with all the pack tests passing. Choose an area with bus lanes, at least one multi-lane roundabout and a ring road section.
+
+## Round 63: audits and the owner's test sheet (docs)
+Branch: `hydrogen/r63-audits-test-sheet`. Start after R62.
+
+- [ ] R63.1 **Accessibility audit refresh.** Update `docs/specs/accessibility-audit.md` for the screens added since: Rules, rule card, revision page, What's new page, How to play, theory test (Quick 10, wrong-answer practice), Settings buttons. For each: text size (read the sizes from `unity/Assets/Scripts`), contrast of the colours used, touch target size against 48 dp, whether every text has an `a11y.*` key, and what to fix, in priority order.
+- [ ] R63.2 **Download size.** Refresh `docs/specs/download-size.md` from real numbers: the APK is about 99 MB (sounds 11 MB after Ogg compression, meshes 80 MB, textures 32 MB); list the five biggest assets per category from `unity/Builds` logs if present, and propose what to cut or split (Play Asset Delivery for city packs, lower-detail meshes, texture sizes) with the saving of each.
+- [ ] R63.3 **String extraction.** Count the player-facing string literals still left in `unity/Assets/Scripts/*.cs` after the R59.4 wiring (read only), and list them in `docs/specs/ui-strings-to-wire-2.md` with file, line, text and new key; add the keys to `ui.json` and `en-XA` as before (at most 22 characters for buttons).
+- [ ] R63.4 **Owner test sheet.** `docs/TESTING.md`: for each feature added in the last three builds (take them from `docs/CHANGELOG.md`), a 3-line check for someone holding the phone: where to tap, what to drive, what you should see or hear, and what a bug looks like. Group by screen. Plain English.
+- [ ] R63.5 **Wrap-up.** Regenerate reports, dated note in `docs/08` §6, `ruff`, `pytest`, readability linter green; one PR per round titled `Hydrogen R62:` and `Hydrogen R63:`.
+
 ---
 
 ## Requests from Claude
