@@ -274,7 +274,7 @@ namespace LToLocal.Game
                 ResetDrive();
             if (GUI.Button(Slot(2), Ui.Get("hud.course", "Course"), _buttonStyle))
                 NextCourse();
-            if (GUI.Button(Slot(3), "Lessons", _buttonStyle))
+            if (GUI.Button(Slot(3), Ui.Get("menu.lessons", "Lessons"), _buttonStyle))
                 OpenLessonMenu();
             if (GUI.Button(Slot(4), Ui.Get("hud.finish_drive", "Finish"), _buttonStyle))
                 if (!FinishLessonPart()) OpenDebrief();

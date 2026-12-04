@@ -41,7 +41,7 @@ namespace LToLocal.Game
         /// <summary>The Exit button for the top right of the question and review screens.</summary>
         private void DrawTheoryExitButton(float x, float w, float y, float H)
         {
-            if (GUI.Button(new Rect(x + w * 0.80f, y, w * 0.20f, H * 0.07f), "Exit", _buttonStyle)) _theoryConfirmExit = true;
+            if (GUI.Button(new Rect(x + w * 0.80f, y, w * 0.20f, H * 0.07f), Ui.Get("nav.exit", "Exit"), _buttonStyle)) _theoryConfirmExit = true;
         }
 
         /// <summary>The "leave this test?" dialog, drawn last so it sits on top (the screen under it is disabled while it is open).</summary>
@@ -145,8 +145,8 @@ namespace LToLocal.Game
             GUI.EndScrollView();
 
             float bw = W * 0.22f, bh = H * 0.09f;
-            if (GUI.Button(new Rect(W * 0.5f - bw / 2, H - bh - H * 0.03f, bw, bh), "Back", _buttonStyle)) OpenLessonMenu();
-            if (GUI.Button(new Rect(W * 0.9f - bw * 1.4f, H - bh - H * 0.03f, bw * 1.4f, bh), "Quick 10", _buttonStyle)) StartQuick();
+            if (GUI.Button(new Rect(W * 0.5f - bw / 2, H - bh - H * 0.03f, bw, bh), Ui.Get("nav.back", "Back"), _buttonStyle)) OpenLessonMenu();
+            if (GUI.Button(new Rect(W * 0.9f - bw * 1.4f, H - bh - H * 0.03f, bw * 1.4f, bh), Ui.Get("theory.quick_10", "Quick 10"), _buttonStyle)) StartQuick();
         }
 
         private void DrawTheory(float W, float H)
@@ -191,7 +191,7 @@ namespace LToLocal.Game
             bx += bw + gap;
             if (t.Index < t.Count - 1)
             {
-                if (GUI.Button(new Rect(bx, by, bw, bh), "Next", _buttonStyle)) t.Next();
+                if (GUI.Button(new Rect(bx, by, bw, bh), Ui.Get("nav.next", "Next"), _buttonStyle)) t.Next();
             }
             else if (GUI.Button(new Rect(bx, by, bw, bh), "Finish", _buttonStyle)) { _theoryConfirmFinish = false; SetMode(Mode.TheoryReview); }
             DrawTheoryExitDialog(W, H);
@@ -226,7 +226,7 @@ namespace LToLocal.Game
             GUI.Label(new Rect(x, y + 5 * (ch + 4) + H * 0.01f, w, H * 0.05f), "Blue: answered     Yellow: flagged     Red: not answered", _smallStyle);
 
             float bw = W * 0.26f, bh = H * 0.09f, by = H - bh - H * 0.03f;
-            if (GUI.Button(new Rect(x, by, bw, bh), "Back to questions", _buttonStyle)) SetMode(Mode.Theory);
+            if (GUI.Button(new Rect(x, by, bw, bh), Ui.Get("theory.back_to_questions", "Back to questions"), _buttonStyle)) SetMode(Mode.Theory);
             if (!_theoryConfirmFinish)
             {
                 if (GUI.Button(new Rect(x + w - bw, by, bw, bh), "Finish test", _buttonStyle)) _theoryConfirmFinish = true;
@@ -317,7 +317,7 @@ namespace LToLocal.Game
             GUI.enabled = true;
             if (GUI.Button(new Rect(W * 0.5f - bw / 2, by, bw, bh), "Result", _buttonStyle)) SetMode(Mode.TheoryResult);
             GUI.enabled = _theoryWrongIndex < wrong.Count - 1;
-            if (GUI.Button(new Rect(x + w - bw, by, bw, bh), "Next", _buttonStyle)) _theoryWrongIndex++;
+            if (GUI.Button(new Rect(x + w - bw, by, bw, bh), Ui.Get("nav.next", "Next"), _buttonStyle)) _theoryWrongIndex++;
             GUI.enabled = true;
         }
     }

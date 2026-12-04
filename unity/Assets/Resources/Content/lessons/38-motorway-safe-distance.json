@@ -17,7 +17,12 @@
       "GB.OBS.LANE_CHANGE"
     ],
     "govUkUrl": "https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158",
-    "diagram": "content/lessons/gb/diagrams/gb-s6-38-motorway-safe-distance.png"
+    "diagram": "content/lessons/gb/diagrams/gb-s6-38-motorway-safe-distance.png",
+    "blockKeys": [
+      "lesson.gb-s6-38-motorway-safe-distance.card.1",
+      "lesson.gb-s6-38-motorway-safe-distance.card.2",
+      "lesson.gb-s6-38-motorway-safe-distance.card.3"
+    ]
   },
   "scenarios": [
     {
@@ -114,7 +119,9 @@
       "passCriteria": {
         "maxMinor": 2,
         "maxSerious": 0
-      }
+      },
+      "label": "Different junction",
+      "blurb": "Try the same rules at a different road junction."
     },
     {
       "id": "s6_38_mwy_two_sec_c",
@@ -138,11 +145,17 @@
       "passCriteria": {
         "maxMinor": 1,
         "maxSerious": 0
-      }
+      },
+      "label": "Busier road",
+      "blurb": "Handle heavier traffic with tighter minor-fault limits."
     }
   ],
   "recap": [
     "Keep at least a 2-second gap in dry motorway traffic.",
     "At 50 mph stopping takes 53 m. At 60 mph it is 73 m, or 96 m at 70 mph."
-  ]
+  ],
+  "difficulty": 3,
+  "estimatedMinutes": 5,
+  "summary": "Keep at least a 2-second gap from the vehicle ahead in dry motorway traffic.",
+  "titleKey": "lesson.gb-s6-38-motorway-safe-distance.title"
 }

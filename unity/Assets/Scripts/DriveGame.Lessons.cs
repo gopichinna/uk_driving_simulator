@@ -213,7 +213,7 @@ namespace LToLocal.Game
         /// <summary>An "Exit lesson" button for the top right of every lesson screen: ends the lesson and goes back to free driving.</summary>
         private void DrawExitLesson(float W, float H)
         {
-            if (GUI.Button(new Rect(W * 0.79f, H * 0.02f, W * 0.19f, H * 0.075f), "Exit", _buttonStyle))
+            if (GUI.Button(new Rect(W * 0.79f, H * 0.02f, W * 0.19f, H * 0.075f), Ui.Get("nav.exit", "Exit"), _buttonStyle))
             {
                 LessonSession.End();
                 _director = null;
@@ -297,9 +297,9 @@ namespace LToLocal.Game
             GUI.EndScrollView();
 
             float bw = W * 0.22f, bh = H * 0.09f;
-            if (GUI.Button(new Rect(W * 0.1f, H - bh - H * 0.03f, bw, bh), "Theory test", _buttonStyle)) OpenTheoryMenu();
-            if (GUI.Button(new Rect(W * 0.9f - bw, H - bh - H * 0.03f, bw, bh), "Rules", _buttonStyle)) OpenRulesList();
-            if (GUI.Button(new Rect(W * 0.5f - bw / 2, H - bh - H * 0.03f, bw, bh), "Free drive", _buttonStyle))
+            if (GUI.Button(new Rect(W * 0.1f, H - bh - H * 0.03f, bw, bh), Ui.Get("menu.theory_test", "Theory test"), _buttonStyle)) OpenTheoryMenu();
+            if (GUI.Button(new Rect(W * 0.9f - bw, H - bh - H * 0.03f, bw, bh), Ui.Get("menu.rules", "Rules"), _buttonStyle)) OpenRulesList();
+            if (GUI.Button(new Rect(W * 0.5f - bw / 2, H - bh - H * 0.03f, bw, bh), Ui.Get("menu.free_drive", "Free drive"), _buttonStyle))
             {
                 LessonSession.End();
                 _director = null;
@@ -343,10 +343,10 @@ namespace LToLocal.Game
             GUI.Label(new Rect(tx, ty, tw, H * 0.06f), $"{l.Scenarios.Count} short drives, then a quick quiz.", _smallStyle);
 
             float bw = W * 0.2f, bh2 = H * 0.09f, by = H - bh2 - H * 0.03f;
-            if (GUI.Button(new Rect(W * 0.05f, by, bw, bh2), "Back", _buttonStyle)) { LessonSession.End(); SetMode(Mode.LessonMenu); }
+            if (GUI.Button(new Rect(W * 0.05f, by, bw, bh2), Ui.Get("nav.back", "Back"), _buttonStyle)) { LessonSession.End(); SetMode(Mode.LessonMenu); }
             if (!string.IsNullOrEmpty(l.GovUkUrl) && GUI.Button(new Rect(W * 0.5f - bw / 2, by, bw, bh2), "Highway Code", _buttonStyle))
                 Application.OpenURL(l.GovUkUrl);
-            if (GUI.Button(new Rect(W * 0.95f - bw, by, bw, bh2), "Start driving", _buttonStyle))
+            if (GUI.Button(new Rect(W * 0.95f - bw, by, bw, bh2), Ui.Get("lesson.start_driving", "Start driving"), _buttonStyle))
             {
                 SetMode(Mode.Driving);
                 LessonSession.StartScenario();
@@ -384,7 +384,7 @@ namespace LToLocal.Game
                 SetMode(Mode.Driving);
                 LessonSession.StartScenario();
             }
-            if (GUI.Button(new Rect(W * 0.5f + bw * 0.6f, by, bw, bh), "Next", _buttonStyle))
+            if (GUI.Button(new Rect(W * 0.5f + bw * 0.6f, by, bw, bh), Ui.Get("nav.next", "Next"), _buttonStyle))
             {
                 if (LessonSession.IsReview)
                 {
@@ -436,7 +436,7 @@ namespace LToLocal.Game
             bool right = _quizChoice == q.AnswerIndex;
             GUI.Label(new Rect(x, y, w, H * 0.12f), (right ? "Correct. " : "Not quite. ") + q.Explanation, _textStyle);
             float bw = W * 0.2f, bh = H * 0.09f;
-            if (GUI.Button(new Rect(W * 0.9f - bw, H - bh - H * 0.03f, bw, bh), "Next", _buttonStyle))
+            if (GUI.Button(new Rect(W * 0.9f - bw, H - bh - H * 0.03f, bw, bh), Ui.Get("nav.next", "Next"), _buttonStyle))
             {
                 _quizChoice = -1;
                 if (++_quizIndex >= _quiz.Questions.Count) FinishLesson(_quizCorrect == _quiz.Questions.Count);
@@ -483,7 +483,7 @@ namespace LToLocal.Game
                 LessonSession.Begin(l);
                 SetMode(Mode.LearnCard);
             }
-            if (GUI.Button(new Rect(W * 0.5f + W * 0.01f, by, bw, bh), "Back to lessons", _buttonStyle))
+            if (GUI.Button(new Rect(W * 0.5f + W * 0.01f, by, bw, bh), Ui.Get("nav.back_to_lessons", "Back to lessons"), _buttonStyle))
             {
                 LessonSession.End();
                 OpenLessonMenu();

@@ -16,7 +16,12 @@
       "GB.TL.CLEAR_JUNCTION"
     ],
     "govUkUrl": "https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203",
-    "diagram": "content/lessons/gb/diagrams/gb-s2-10-box-junctions.png"
+    "diagram": "content/lessons/gb/diagrams/gb-s2-10-box-junctions.png",
+    "blockKeys": [
+      "lesson.gb-s2-10-box-junctions.card.1",
+      "lesson.gb-s2-10-box-junctions.card.2",
+      "lesson.gb-s2-10-box-junctions.card.3"
+    ]
   },
   "scenarios": [
     {
@@ -92,7 +97,9 @@
       "passCriteria": {
         "maxMinor": 1,
         "maxSerious": 0
-      }
+      },
+      "label": "Dusk traffic",
+      "blurb": "Drive this scenario in dusk light with busier traffic."
     },
     {
       "id": "s2_10_box_straight_c",
@@ -115,7 +122,13 @@
       "passCriteria": {
         "maxMinor": 1,
         "maxSerious": 0
-      }
+      },
+      "label": "Busier road",
+      "blurb": "Handle heavier traffic with tighter minor-fault limits."
     }
-  ]
+  ],
+  "difficulty": 1,
+  "estimatedMinutes": 4,
+  "summary": "A yellow box junction keeps busy crossroads clear.",
+  "titleKey": "lesson.gb-s2-10-box-junctions.title"
 }

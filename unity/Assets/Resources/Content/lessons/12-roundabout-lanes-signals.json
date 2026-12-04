@@ -17,7 +17,12 @@
       "GB.RBT.SIGNAL_EXIT"
     ],
     "govUkUrl": "https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203",
-    "diagram": "content/lessons/gb/diagrams/gb-s3-12-roundabout-lanes-signals.png"
+    "diagram": "content/lessons/gb/diagrams/gb-s3-12-roundabout-lanes-signals.png",
+    "blockKeys": [
+      "lesson.gb-s3-12-roundabout-lanes-signals.card.1",
+      "lesson.gb-s3-12-roundabout-lanes-signals.card.2",
+      "lesson.gb-s3-12-roundabout-lanes-signals.card.3"
+    ]
   },
   "scenarios": [
     {
@@ -120,7 +125,9 @@
       "passCriteria": {
         "maxMinor": 2,
         "maxSerious": 0
-      }
+      },
+      "label": "Dusk traffic",
+      "blurb": "Drive this scenario in dusk light with busier traffic."
     },
     {
       "id": "s3_12_right_exit_c",
@@ -144,7 +151,13 @@
       "passCriteria": {
         "maxMinor": 2,
         "maxSerious": 0
-      }
+      },
+      "label": "Busier road",
+      "blurb": "Handle heavier traffic with tighter minor-fault limits."
     }
-  ]
+  ],
+  "difficulty": 2,
+  "estimatedMinutes": 5,
+  "summary": "Read lane arrows early on the approach to a two-lane roundabout.",
+  "titleKey": "lesson.gb-s3-12-roundabout-lanes-signals.title"
 }

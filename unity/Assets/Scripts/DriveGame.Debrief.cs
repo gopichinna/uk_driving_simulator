@@ -11,7 +11,7 @@ namespace LToLocal.Game
     /// </summary>
     public sealed partial class DriveGame
     {
-        private enum Mode { Driving, Debrief, Replay, Settings, LessonMenu, LearnCard, ScenarioDone, Quiz, LessonDone, TheoryMenu, Theory, TheoryReview, TheoryResult, TheoryWrong, RulesList, RuleCard, Help }
+        private enum Mode { Driving, Debrief, Replay, Settings, LessonMenu, LearnCard, ScenarioDone, Quiz, LessonDone, TheoryMenu, Theory, TheoryReview, TheoryResult, TheoryWrong, RulesList, RuleCard, Help, TextPage }
         private Mode _mode = Mode.Driving;
 
         private readonly DriveRecorder _recorder = new DriveRecorder();
@@ -161,6 +161,7 @@ namespace LToLocal.Game
                 case Mode.RulesList: DrawRulesList(W, H); break;
                 case Mode.RuleCard: DrawRuleCard(W, H); break;
                 case Mode.Help: DrawHelp(W, H); break;
+                case Mode.TextPage: DrawTextPage(W, H); break;
             }
         }
 
@@ -262,12 +263,12 @@ namespace LToLocal.Game
             }
             if (_debriefReturn != Mode.Driving)
             {
-                if (GUI.Button(new Rect(W * 0.5f - bw / 2, by, bw, bh), "Back", _buttonStyle)) SetMode(_debriefReturn);
+                if (GUI.Button(new Rect(W * 0.5f - bw / 2, by, bw, bh), Ui.Get("nav.back", "Back"), _buttonStyle)) SetMode(_debriefReturn);
                 return;
             }
             if (_mockDebrief)
             {
-                if (GUI.Button(new Rect(W * 0.5f - bw / 2, by, bw, bh), "Back to lessons", _buttonStyle)) { _mockDebrief = false; LessonSession.End(); SetMode(Mode.Driving); ResetDrive(); OpenLessonMenu(); }
+                if (GUI.Button(new Rect(W * 0.5f - bw / 2, by, bw, bh), Ui.Get("nav.back_to_lessons", "Back to lessons"), _buttonStyle)) { _mockDebrief = false; LessonSession.End(); SetMode(Mode.Driving); ResetDrive(); OpenLessonMenu(); }
                 return;
             }
             if (GUI.Button(new Rect(W * 0.5f - bw - W * 0.01f, by, bw, bh), Ui.Get("debrief.drive_again", "Drive again"), _buttonStyle)) { SetMode(Mode.Driving); ResetDrive(); }
@@ -351,8 +352,10 @@ namespace LToLocal.Game
                 else _confirmReset = true;
             }
 
-            if (GUI.Button(new Rect(x, y + bh + H * 0.02f, bw * 1.4f, bh * 0.9f), "Copy bug report", _buttonStyle)) CopyBugReport();
-            if (GUI.Button(new Rect(x + bw * 1.4f + W * 0.02f, y + bh + H * 0.02f, bw, bh * 0.9f), "How to play", _buttonStyle)) { _helpPage = 0; SetMode(Mode.Help); }
+            if (GUI.Button(new Rect(x, y + bh + H * 0.02f, bw * 1.4f, bh * 0.9f), Ui.Get("settings.copy_bug_report", "Copy bug report"), _buttonStyle)) CopyBugReport();
+            if (GUI.Button(new Rect(x + bw * 1.4f + W * 0.02f, y + bh + H * 0.02f, bw, bh * 0.9f), Ui.Get("settings.how_to_play", "How to play"), _buttonStyle)) { _helpPage = 0; SetMode(Mode.Help); }
+            if (GUI.Button(new Rect(x + bw * 1.4f + W * 0.02f + bw + W * 0.02f, y + bh + H * 0.02f, bw, bh * 0.9f), Ui.Get("settings.whats_new", "What's new"), _buttonStyle))
+                OpenTextPage("What's new", ResourceText("Content/changelog"), Mode.Settings);
             if (_bugReportStatus.Length > 0) GUI.Label(new Rect(x, y + bh * 1.9f + H * 0.04f, W * 0.8f, bh * 0.6f), _bugReportStatus, _smallStyle);
 
             if (GUI.Button(new Rect(W * 0.5f - bw / 2, H - bh - H * 0.04f, bw, bh), Ui.Get("settings.close", "Close"), _buttonStyle))

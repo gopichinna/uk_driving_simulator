@@ -31,9 +31,9 @@ namespace LToLocal.Game
             GUI.enabled = _helpPage > 0;
             if (GUI.Button(new Rect(x, by, bw, bth), "Previous", _buttonStyle)) _helpPage--;
             GUI.enabled = pages.Count > 0 && _helpPage < pages.Count - 1;
-            if (GUI.Button(new Rect(x + w - bw, by, bw, bth), "Next", _buttonStyle)) _helpPage++;
+            if (GUI.Button(new Rect(x + w - bw, by, bw, bth), Ui.Get("nav.next", "Next"), _buttonStyle)) _helpPage++;
             GUI.enabled = true;
-            if (GUI.Button(new Rect(W * 0.5f - bw / 2, by, bw, bth), "Back", _buttonStyle)) SetMode(Mode.Settings);
+            if (GUI.Button(new Rect(W * 0.5f - bw / 2, by, bw, bth), Ui.Get("nav.back", "Back"), _buttonStyle)) SetMode(Mode.Settings);
         }
     }
 }

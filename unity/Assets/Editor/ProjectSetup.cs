@@ -93,6 +93,7 @@ namespace LToLocal.EditorTools
                 ("../content/countries/gb/strings/en/explainers.json", "explainers.json"),
                 ("../content/countries/gb/strings/en/rule_topics.json", "rule_topics.json"),
                 ("../content/countries/gb/strings/en/help.json", "help.json"),
+                ("../docs/CHANGELOG.md", "changelog.txt"),
                 ("../content/countries/gb/strings/en/judging.json", "judging.json"),
                 ("../content/countries/gb/test_marking.yaml", "test_marking.txt"),
                 ("../content/cities/wolverhampton/roadpack.json", "wolverhampton_roadpack.json"),
@@ -152,6 +153,9 @@ namespace LToLocal.EditorTools
                 ("../content/lessons/gb/progression.json", "progression.json"),
                 ("../content/lessons/gb/rule_index.json", "rule_index.json"),
             };
+            Directory.CreateDirectory(dest + "/revision");
+            foreach (var md in Directory.GetFiles("../content/revision", "*.md")) // the short revision sheets, one per topic
+                File.Copy(md, $"{dest}/revision/{Path.GetFileNameWithoutExtension(md)}.txt", true);
             foreach (var (from, to) in files)
             {
                 if (!File.Exists(from)) { Debug.Log($"[LToLocal] Optional content file not present: {from}"); continue; }

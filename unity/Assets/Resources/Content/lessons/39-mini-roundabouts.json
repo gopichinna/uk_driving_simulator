@@ -17,7 +17,12 @@
       "GB.RBT.SIGNAL_APPROACH"
     ],
     "govUkUrl": "https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203",
-    "diagram": "content/lessons/gb/diagrams/gb-s4-33-queslett-roundabout.png"
+    "diagram": "content/lessons/gb/diagrams/gb-s4-39-mini-roundabouts.png",
+    "blockKeys": [
+      "lesson.gb-s4-39-mini-roundabouts.card.1",
+      "lesson.gb-s4-39-mini-roundabouts.card.2",
+      "lesson.gb-s4-39-mini-roundabouts.card.3"
+    ]
   },
   "scenarios": [
     {
@@ -140,7 +145,9 @@
       "passCriteria": {
         "maxMinor": 1,
         "maxSerious": 0
-      }
+      },
+      "label": "Dusk traffic",
+      "blurb": "Drive this scenario in dusk light with busier traffic."
     },
     {
       "id": "s4_39_mini_coventry_left_c",
@@ -164,11 +171,17 @@
       "passCriteria": {
         "maxMinor": 1,
         "maxSerious": 0
-      }
+      },
+      "label": "Wet weather",
+      "blurb": "Same route in wet conditions with extra stopping distance."
     }
   ],
   "recap": [
     "Treat a mini-roundabout like a full roundabout and give way to your right.",
     "Always drive clockwise round the painted centre circle instead of over it."
-  ]
+  ],
+  "difficulty": 2,
+  "estimatedMinutes": 8,
+  "summary": "Mini-roundabouts have a painted white circle in the centre instead of a raised island.",
+  "titleKey": "lesson.gb-s4-39-mini-roundabouts.title"
 }

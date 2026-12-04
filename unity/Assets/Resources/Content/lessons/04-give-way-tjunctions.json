@@ -16,7 +16,12 @@
       "GB.JCT.EMERGE_LOOK"
     ],
     "govUkUrl": "https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203",
-    "diagram": "content/lessons/gb/diagrams/gb-s1-04-give-way-tjunctions.png"
+    "diagram": "content/lessons/gb/diagrams/gb-s1-04-give-way-tjunctions.png",
+    "blockKeys": [
+      "lesson.gb-s1-04-give-way-tjunctions.card.1",
+      "lesson.gb-s1-04-give-way-tjunctions.card.2",
+      "lesson.gb-s1-04-give-way-tjunctions.card.3"
+    ]
   },
   "scenarios": [
     {
@@ -94,7 +99,9 @@
       "passCriteria": {
         "maxMinor": 2,
         "maxSerious": 0
-      }
+      },
+      "label": "Dusk traffic",
+      "blurb": "Drive this scenario in dusk light with busier traffic."
     },
     {
       "id": "s1_04_tjunction_north_c",
@@ -118,7 +125,9 @@
       "passCriteria": {
         "maxMinor": 2,
         "maxSerious": 0
-      }
+      },
+      "label": "Busier road",
+      "blurb": "Handle heavier traffic with tighter minor-fault limits."
     },
     {
       "id": "s1_04_tjunction_south_b",
@@ -141,7 +150,9 @@
       "passCriteria": {
         "maxMinor": 2,
         "maxSerious": 0
-      }
+      },
+      "label": "Dusk traffic",
+      "blurb": "Drive this scenario in dusk light with busier traffic."
     },
     {
       "id": "s1_04_tjunction_south_c",
@@ -164,7 +175,13 @@
       "passCriteria": {
         "maxMinor": 2,
         "maxSerious": 0
-      }
+      },
+      "label": "Busier road",
+      "blurb": "Handle heavier traffic with tighter minor-fault limits."
     }
-  ]
+  ],
+  "difficulty": 1,
+  "estimatedMinutes": 3,
+  "summary": "Broken double white lines mean you must give way.",
+  "titleKey": "lesson.gb-s1-04-give-way-tjunctions.title"
 }

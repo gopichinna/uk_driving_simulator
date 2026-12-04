@@ -16,7 +16,12 @@
       "GB.RBT.WRONG_WAY"
     ],
     "govUkUrl": "https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203",
-    "diagram": "content/lessons/gb/diagrams/gb-s3-11-roundabout-give-way.png"
+    "diagram": "content/lessons/gb/diagrams/gb-s3-11-roundabout-give-way.png",
+    "blockKeys": [
+      "lesson.gb-s3-11-roundabout-give-way.card.1",
+      "lesson.gb-s3-11-roundabout-give-way.card.2",
+      "lesson.gb-s3-11-roundabout-give-way.card.3"
+    ]
   },
   "scenarios": [
     {
@@ -115,7 +120,9 @@
       "passCriteria": {
         "maxMinor": 1,
         "maxSerious": 0
-      }
+      },
+      "label": "Dusk traffic",
+      "blurb": "Drive this scenario in dusk light with busier traffic."
     },
     {
       "id": "s3_11_single_rbt_give_way_c",
@@ -138,7 +145,13 @@
       "passCriteria": {
         "maxMinor": 1,
         "maxSerious": 0
-      }
+      },
+      "label": "Busier road",
+      "blurb": "Handle heavier traffic with tighter minor-fault limits."
     }
-  ]
+  ],
+  "difficulty": 2,
+  "estimatedMinutes": 5,
+  "summary": "In the UK, all roundabouts circulate clockwise around the central island.",
+  "titleKey": "lesson.gb-s3-11-roundabout-give-way.title"
 }

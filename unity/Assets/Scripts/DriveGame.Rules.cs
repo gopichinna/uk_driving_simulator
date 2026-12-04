@@ -74,6 +74,10 @@ namespace LToLocal.Game
                 GUI.color = new Color(1f, 0.85f, 0.4f);
                 GUI.Label(new Rect(0, cy, w - 30, headH), kv.Key, _textStyle);
                 GUI.color = Color.white;
+                string topicId = Topics.Topics.Find(t => t.Title == kv.Key)?.Id ?? "";
+                string sheet = topicId.Length > 0 ? ResourceText("Content/revision/" + topicId) : "";
+                if (sheet.Length > 0 && GUI.Button(new Rect(w - 30 - W * 0.16f, cy, W * 0.16f, headH * 0.92f), Ui.Get("rules.revise", "Revise"), _buttonStyle) && !_scrollBlock)
+                    OpenTextPage(kv.Key + ": revision", sheet, Mode.RulesList);
                 cy += headH;
                 foreach (var id in kv.Value)
                 {
@@ -89,7 +93,7 @@ namespace LToLocal.Game
             GUI.EndScrollView();
 
             float bw = W * 0.22f, bh = H * 0.09f;
-            if (GUI.Button(new Rect(W * 0.5f - bw / 2, H - bh - H * 0.03f, bw, bh), "Back", _buttonStyle)) OpenLessonMenu();
+            if (GUI.Button(new Rect(W * 0.5f - bw / 2, H - bh - H * 0.03f, bw, bh), Ui.Get("nav.back", "Back"), _buttonStyle)) OpenLessonMenu();
         }
 
         private void DrawRuleCard(float W, float H)
@@ -119,7 +123,7 @@ namespace LToLocal.Game
             if (!string.IsNullOrEmpty(card.HighwayCode)) GUI.Label(new Rect(x, y, w, H * 0.06f), "Highway Code " + card.HighwayCode, _smallStyle);
 
             float bwid = W * 0.22f, bhei = H * 0.09f;
-            if (GUI.Button(new Rect(W * 0.5f - bwid / 2, H - bhei - H * 0.03f, bwid, bhei), "Back", _buttonStyle)) SetMode(Mode.RulesList);
+            if (GUI.Button(new Rect(W * 0.5f - bwid / 2, H - bhei - H * 0.03f, bwid, bhei), Ui.Get("nav.back", "Back"), _buttonStyle)) SetMode(Mode.RulesList);
         }
     }
 }

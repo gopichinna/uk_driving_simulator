@@ -17,7 +17,12 @@
       "GB.GAP.TWO_SECOND"
     ],
     "govUkUrl": "https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158",
-    "diagram": "content/lessons/gb/diagrams/gb-s5-35-national-speed-limit.png"
+    "diagram": "content/lessons/gb/diagrams/gb-s5-35-national-speed-limit.png",
+    "blockKeys": [
+      "lesson.gb-s5-35-national-speed-limit.card.1",
+      "lesson.gb-s5-35-national-speed-limit.card.2",
+      "lesson.gb-s5-35-national-speed-limit.card.3"
+    ]
   },
   "scenarios": [
     {
@@ -113,7 +118,9 @@
       "passCriteria": {
         "maxMinor": 2,
         "maxSerious": 0
-      }
+      },
+      "label": "Different junction",
+      "blurb": "Try the same rules at a different road junction."
     },
     {
       "id": "s5_35_nsl_single_c",
@@ -137,11 +144,17 @@
       "passCriteria": {
         "maxMinor": 1,
         "maxSerious": 0
-      }
+      },
+      "label": "Busier road",
+      "blurb": "Handle heavier traffic with tighter minor-fault limits."
     }
   ],
   "recap": [
     "White circle with a black stripe means national speed limit.",
     "For cars: 60 mph on two-way roads, 70 mph on divided roads."
-  ]
+  ],
+  "difficulty": 3,
+  "estimatedMinutes": 5,
+  "summary": "A white circle with a black diagonal stripe means the national speed limit applies.",
+  "titleKey": "lesson.gb-s5-35-national-speed-limit.title"
 }

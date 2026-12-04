@@ -17,7 +17,12 @@
       "GB.XNG.KEEP_CLEAR"
     ],
     "govUkUrl": "https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203",
-    "diagram": "content/lessons/gb/diagrams/gb-s2-09-zebra-zigzags.png"
+    "diagram": "content/lessons/gb/diagrams/gb-s2-09-zebra-zigzags.png",
+    "blockKeys": [
+      "lesson.gb-s2-09-zebra-zigzags.card.1",
+      "lesson.gb-s2-09-zebra-zigzags.card.2",
+      "lesson.gb-s2-09-zebra-zigzags.card.3"
+    ]
   },
   "scenarios": [
     {
@@ -95,7 +100,9 @@
       "passCriteria": {
         "maxMinor": 1,
         "maxSerious": 0
-      }
+      },
+      "label": "Dusk traffic",
+      "blurb": "Drive this scenario in dusk light with busier traffic."
     },
     {
       "id": "s2_09_zebra_yield_c",
@@ -119,7 +126,13 @@
       "passCriteria": {
         "maxMinor": 1,
         "maxSerious": 0
-      }
+      },
+      "label": "Busier road",
+      "blurb": "Handle heavier traffic with tighter minor-fault limits."
     }
-  ]
+  ],
+  "difficulty": 1,
+  "estimatedMinutes": 3,
+  "summary": "Flashing orange beacons warn you of a zebra crossing ahead.",
+  "titleKey": "lesson.gb-s2-09-zebra-zigzags.title"
 }
