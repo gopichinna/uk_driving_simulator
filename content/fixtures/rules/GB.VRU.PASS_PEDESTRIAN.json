@@ -384,6 +384,96 @@
           "timeS": 4.0
         }
       ]
+    },
+    {
+      "id": "pass_pedestrian_different_street",
+      "kind": "pass",
+      "description": "Pedestrian on a parallel side street level with the car must not fault.",
+      "environment": {
+        "pack": "rural_practice",
+        "speedLimitMph": 30
+      },
+      "playerKeyframes": [
+        {
+          "t": 0.0,
+          "x": 0.0,
+          "z": 0.0,
+          "headingDeg": 0,
+          "speedMps": 11.0,
+          "indicator": "off"
+        },
+        {
+          "t": 4.0,
+          "x": 0.0,
+          "z": 44.0,
+          "headingDeg": 0,
+          "speedMps": 11.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "ped_side_street",
+          "kind": "pedestrian",
+          "keyframes": [
+            { "t": 0.0, "x": 9.0, "z": 22.0, "headingDeg": 90, "speedMps": 1.2, "indicator": "off" },
+            { "t": 4.0, "x": 13.8, "z": 22.0, "headingDeg": 90, "speedMps": 1.2, "indicator": "off" }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.VRU.PASS_PEDESTRIAN",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 4.0
+        }
+      ]
+    },
+    {
+      "id": "minor_walking_along_unpaved_road",
+      "kind": "minor",
+      "description": "Pass a pedestrian walking along a road with no pavement slightly too fast.",
+      "environment": {
+        "pack": "rural_practice",
+        "speedLimitMph": 30
+      },
+      "playerKeyframes": [
+        {
+          "t": 0.0,
+          "x": 0.0,
+          "z": 0.0,
+          "headingDeg": 0,
+          "speedMps": 10.5,
+          "indicator": "off"
+        },
+        {
+          "t": 4.0,
+          "x": 0.0,
+          "z": 42.0,
+          "headingDeg": 0,
+          "speedMps": 10.5,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "ped_no_pavement",
+          "kind": "pedestrian",
+          "keyframes": [
+            { "t": 0.0, "x": -1.9, "z": 18.0, "headingDeg": 180, "speedMps": 1.1, "indicator": "off" },
+            { "t": 4.0, "x": -1.9, "z": 13.6, "headingDeg": 180, "speedMps": 1.1, "indicator": "off" }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.VRU.PASS_PEDESTRIAN",
+          "outcome": "fault",
+          "severity": "Driving",
+          "timeS": 2.0
+        }
+      ]
     }
   ]
 }

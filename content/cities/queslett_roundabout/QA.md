@@ -9,3 +9,7 @@
 - Slip-road joins: 0 (merge=0, diverge=0)
 - Furniture: direction_signs=14, speed_signs=40, street_names=66, bus_stops=5, warning_signs=0, pois=5, anchors=1
 - World props: street_lights=169, trees=109, crossing_furniture=2, small_furniture=3
+
+## Bus & Cycle Lanes (R58.2)
+- Bus lanes: 0
+- Cycle lanes: 0

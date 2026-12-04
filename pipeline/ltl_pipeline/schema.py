@@ -58,6 +58,18 @@ RULEFIXTURE_SCHEMA_PATH = (
 LANECHANGES_SCHEMA_PATH = (
     REPO_ROOT / "content" / "schemas" / "lanechanges.v0.schema.json"
 )
+SIGNALLEDCROSSINGS_SCHEMA_PATH = (
+    REPO_ROOT / "content" / "schemas" / "signalledcrossings.v0.schema.json"
+)
+BUSLANES_SCHEMA_PATH = (
+    REPO_ROOT / "content" / "schemas" / "buslanes.v0.schema.json"
+)
+CYCLELANES_SCHEMA_PATH = (
+    REPO_ROOT / "content" / "schemas" / "cyclelanes.v0.schema.json"
+)
+SPEEDZONES_SCHEMA_PATH = (
+    REPO_ROOT / "content" / "schemas" / "speedzones.v0.schema.json"
+)
 
 
 def load_schema(schema_path: Path) -> dict[str, Any]:
@@ -139,6 +151,26 @@ def validate_roundaboutlanes_file(
 def validate_dualcarriageways_file(path: Path) -> dict[str, Any]:
     """Validate dual_carriageways.json against dualcarriageways.v0.schema.json."""
     return _validate_json_with_schema(path, DUALCARRIAGEWAYS_SCHEMA_PATH)
+
+
+def validate_signalledcrossings_file(path: Path) -> dict[str, Any]:
+    """Validate signalled_crossings.json against signalledcrossings.v0.schema.json."""
+    return _validate_json_with_schema(path, SIGNALLEDCROSSINGS_SCHEMA_PATH)
+
+
+def validate_buslanes_file(path: Path) -> dict[str, Any]:
+    """Validate bus_lanes.json against buslanes.v0.schema.json."""
+    return _validate_json_with_schema(path, BUSLANES_SCHEMA_PATH)
+
+
+def validate_cyclelanes_file(path: Path) -> dict[str, Any]:
+    """Validate cycle_lanes.json against cyclelanes.v0.schema.json."""
+    return _validate_json_with_schema(path, CYCLELANES_SCHEMA_PATH)
+
+
+def validate_speedzones_file(path: Path) -> dict[str, Any]:
+    """Validate speed_zones.json against speedzones.v0.schema.json."""
+    return _validate_json_with_schema(path, SPEEDZONES_SCHEMA_PATH)
 
 
 def validate_slipjoins_file(

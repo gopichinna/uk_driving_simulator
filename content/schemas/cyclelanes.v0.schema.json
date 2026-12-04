@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ltolocal.app/schemas/cyclelanes.v0.schema.json",
+  "title": "L to Local Cycle Lanes v0",
+  "description": "Cycle lanes and tracks per city RoadPack for GB.VRU.CYCLE_LANE_SOLID and BROKEN.",
+  "type": "object",
+  "required": ["cycleLanesFormatVersion", "packId", "lanes"],
+  "additionalProperties": false,
+  "properties": {
+    "cycleLanesFormatVersion": { "const": "0.1" },
+    "packId": { "type": "string", "minLength": 1 },
+    "lanes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["linkId", "side", "kind", "widthM"],
+        "additionalProperties": false,
+        "properties": {
+          "linkId": { "type": "string", "minLength": 1 },
+          "side": { "enum": ["left", "right", "both"] },
+          "kind": { "enum": ["mandatory_solid", "advisory_broken", "cycle_track"] },
+          "widthM": { "type": "number", "minimum": 0.5 }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,258 @@
+{
+  "fixtureFormatVersion": "0.1",
+  "ruleId": "GB.RBT.STAY_IN_LANE",
+  "hcRule": "Rule 186",
+  "drives": [
+    {
+      "id": "pass_outer_ring_to_left_exit",
+      "kind": "pass",
+      "description": "Enter outer ring lane (lane 0) and exit cleanly into left exit lane.",
+      "environment": {
+        "pack": "queslett_roundabout",
+        "junctionKind": "roundabout",
+        "speedLimitMph": 30,
+        "junctionCentres": [
+          {
+            "x": 0.0,
+            "z": 30.0
+          }
+        ]
+      },
+      "playerKeyframes": [
+        {
+          "t": 0.0,
+          "x": -1.8,
+          "z": 0.0,
+          "headingDeg": 0,
+          "speedMps": 7.0,
+          "indicator": "left"
+        },
+        {
+          "t": 3.5,
+          "x": -10.5,
+          "z": 22.0,
+          "headingDeg": 320,
+          "speedMps": 6.5,
+          "indicator": "left"
+        },
+        {
+          "t": 4.79,
+          "x": -14.0,
+          "z": 30.0,
+          "headingDeg": 270,
+          "speedMps": 7.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.RBT.STAY_IN_LANE",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 4.79
+        }
+      ]
+    },
+    {
+      "id": "pass_inner_ring_to_right_exit",
+      "kind": "pass",
+      "description": "Hold inner ring lane (lane 1) past first two exits, then spiral out cleanly.",
+      "environment": {
+        "pack": "queslett_roundabout",
+        "junctionKind": "roundabout",
+        "speedLimitMph": 30,
+        "junctionCentres": [
+          {
+            "x": 0.0,
+            "z": 30.0
+          }
+        ]
+      },
+      "playerKeyframes": [
+        {
+          "t": 0.0,
+          "x": 1.8,
+          "z": 0.0,
+          "headingDeg": 0,
+          "speedMps": 7.0,
+          "indicator": "right"
+        },
+        {
+          "t": 4.68,
+          "x": -8.0,
+          "z": 30.0,
+          "headingDeg": 0,
+          "speedMps": 6.5,
+          "indicator": "right"
+        },
+        {
+          "t": 6.42,
+          "x": 0.0,
+          "z": 38.0,
+          "headingDeg": 90,
+          "speedMps": 6.5,
+          "indicator": "left"
+        },
+        {
+          "t": 8.72,
+          "x": 14.0,
+          "z": 30.0,
+          "headingDeg": 90,
+          "speedMps": 7.5,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.RBT.STAY_IN_LANE",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 8.72
+        }
+      ]
+    },
+    {
+      "id": "minor_brief_lane_drift_empty_ring",
+      "kind": "minor",
+      "description": "Drift briefly across the dashed ring lane line when no car is alongside.",
+      "environment": {
+        "pack": "queslett_roundabout",
+        "junctionKind": "roundabout",
+        "speedLimitMph": 30,
+        "junctionCentres": [
+          {
+            "x": 0.0,
+            "z": 30.0
+          }
+        ]
+      },
+      "playerKeyframes": [
+        {
+          "t": 0.0,
+          "x": 1.8,
+          "z": 0.0,
+          "headingDeg": 0,
+          "speedMps": 7.5,
+          "indicator": "right"
+        },
+        {
+          "t": 4.35,
+          "x": -11.0,
+          "z": 30.0,
+          "headingDeg": 0,
+          "speedMps": 7.5,
+          "indicator": "right"
+        },
+        {
+          "t": 5.49,
+          "x": -8.0,
+          "z": 38.0,
+          "headingDeg": 60,
+          "speedMps": 7.5,
+          "indicator": "right"
+        },
+        {
+          "t": 8.51,
+          "x": 14.0,
+          "z": 30.0,
+          "headingDeg": 90,
+          "speedMps": 8.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.RBT.STAY_IN_LANE",
+          "outcome": "fault",
+          "severity": "Driving",
+          "timeS": 8.51
+        }
+      ]
+    },
+    {
+      "id": "serious_cut_across_outer_lane_traffic",
+      "kind": "serious",
+      "description": "Cut from inner ring lane across outer lane traffic without checking.",
+      "environment": {
+        "pack": "queslett_roundabout",
+        "junctionKind": "roundabout",
+        "speedLimitMph": 30,
+        "junctionCentres": [
+          {
+            "x": 0.0,
+            "z": 30.0
+          }
+        ]
+      },
+      "playerKeyframes": [
+        {
+          "t": 0.0,
+          "x": 1.8,
+          "z": 0.0,
+          "headingDeg": 0,
+          "speedMps": 8.0,
+          "indicator": "off"
+        },
+        {
+          "t": 3.95,
+          "x": -8.0,
+          "z": 30.0,
+          "headingDeg": 0,
+          "speedMps": 8.0,
+          "indicator": "off"
+        },
+        {
+          "t": 5.58,
+          "x": -14.0,
+          "z": 42.0,
+          "headingDeg": 315,
+          "speedMps": 8.5,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "outer_car",
+          "kind": "car",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": -1.8,
+              "z": 2.0,
+              "headingDeg": 0,
+              "speedMps": 7.5,
+              "indicator": "off"
+            },
+            {
+              "t": 3.97,
+              "x": -12.0,
+              "z": 30.0,
+              "headingDeg": 0,
+              "speedMps": 7.5,
+              "indicator": "off"
+            },
+            {
+              "t": 5.6,
+              "x": -10.0,
+              "z": 40.0,
+              "headingDeg": 30,
+              "speedMps": 5.0,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.RBT.STAY_IN_LANE",
+          "outcome": "fault",
+          "severity": "Serious",
+          "timeS": 5.58
+        }
+      ]
+    }
+  ]
+}

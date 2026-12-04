@@ -212,6 +212,42 @@
           "timeS": 16.0
         }
       ]
+    },
+    {
+      "id": "pass_right_lane_junction_ahead",
+      "kind": "pass",
+      "description": "Use right lane within 120 m of a right-turn junction ahead.",
+      "environment": {
+        "pack": "ring_road_practice",
+        "speedLimitMph": 40
+      },
+      "playerKeyframes": [
+        {
+          "t": 0.0,
+          "x": 1.8,
+          "z": 0.0,
+          "headingDeg": 0,
+          "speedMps": 15.0,
+          "indicator": "right"
+        },
+        {
+          "t": 5.0,
+          "x": 1.8,
+          "z": 75.0,
+          "headingDeg": 0,
+          "speedMps": 14.0,
+          "indicator": "right"
+        }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.POS.DUAL_KEEP_LEFT",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 5.0
+        }
+      ]
     }
   ]
 }

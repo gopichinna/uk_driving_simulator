@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ltolocal.app/schemas/buslanes.v0.schema.json",
+  "title": "L to Local Bus Lanes v0",
+  "description": "Bus lane stretches per city RoadPack for GB.BUS.LANE_HOURS.",
+  "type": "object",
+  "required": ["busLanesFormatVersion", "packId", "lanes"],
+  "additionalProperties": false,
+  "properties": {
+    "busLanesFormatVersion": { "const": "0.1" },
+    "packId": { "type": "string", "minLength": 1 },
+    "lanes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["linkId", "side", "hours", "kind", "widthM"],
+        "additionalProperties": false,
+        "properties": {
+          "linkId": { "type": "string", "minLength": 1 },
+          "side": { "enum": ["left", "right", "both"] },
+          "hours": { "type": ["string", "null"] },
+          "kind": { "enum": ["with_flow", "contra_flow"] },
+          "widthM": { "type": "number", "minimum": 1.0 }
+        }
+      }
+    }
+  }
+}
