@@ -127,6 +127,7 @@ namespace LToLocal.Game
 
                 _events.Clear();
                 _course.Step(_clock.StepSeconds, _curr, _clock.SimTime, _indicator, _events);
+                CrossingLights.Tick(_clock.SimTime);
                 var frame = new DriverFrame(_clock.SimTime, _curr, _indicator);
                 _speedRule.OnFrame(frame, _course.SpeedLimitMph(_curr), _events);
                 _zoneChangeRule.OnFrame(frame, _course.SpeedLimitMph(_curr), _events);

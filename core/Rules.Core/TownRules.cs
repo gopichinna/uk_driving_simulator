@@ -868,6 +868,46 @@ namespace LToLocal.Rules
         public DualKeepLeftRule DualKeepLeft { get; }
         /// <summary>Set when the map has bus lanes (see <see cref="SetBusLanes"/>).</summary>
         public BusLaneRule? BusLane { get; private set; }
+        public LightCrossingRule? LightCrossings { get; private set; }
+        public LightCrossingSet? CrossingSet { get; private set; }
+
+        /// <summary>Judges the signalled crossings (pelican, puffin, toucan): stopping at the line on red. The same set drives the lights the game draws.</summary>
+        public void SetLightCrossings(LightCrossingSet set)
+        {
+            CrossingSet = set;
+            LightCrossings = set.Count == 0 ? null : new LightCrossingRule(set.Lines, set.Headings, set.Phase);
+        }
+
+        public CycleLaneRule? CycleSolid { get; private set; }
+        public CycleLaneRule? CycleBroken { get; private set; }
+
+        /// <summary>
+        /// Judges the cycle lanes: each is a strip of the given width on the kerb side of the lane edge of the listed lane segment. The car is "in"
+        /// one when its body crosses the lane edge while heading roughly along the lane.
+        /// </summary>
+        public void SetCycleLanes(IEnumerable<(int laneSegmentId, double widthM, bool mandatory)> lanes, double laneWidthM)
+        {
+            var solid = new List<(PathPolyline path, double w)>();
+            var broken = new List<(PathPolyline path, double w)>();
+            foreach (var (id, w, mandatory) in lanes) (mandatory ? solid : broken).Add((_laneGraph.Segments[id].Path, w));
+            Func<List<(PathPolyline path, double w)>, Func<CarState, double>> make = list => car =>
+            {
+                var c = CarBody.Centre(car);
+                foreach (var (path, w) in list)
+                {
+                    var (s, _, d) = path.Project(c);
+                    if (d > 4 || s <= 0.5 || s >= path.Length - 0.5) continue;
+                    var (p, h) = path.Sample(s);
+                    if (Math.Abs(LaneGraph.Angle(car.Heading - h)) > 0.6) continue;           // turning or crossing, not driving along it
+                    double lateral = (c - p).Dot(Vec2.FromHeading(h).LeftNormal);          // + is towards the kerb
+                    double bodyEdge = lateral + 0.9;                                         // the car's kerb-side edge
+                    if (bodyEdge > laneWidthM / 2 && lateral - 0.9 < laneWidthM / 2 + w) return bodyEdge - laneWidthM / 2;
+                }
+                return 0;
+            };
+            CycleSolid = solid.Count == 0 ? null : new CycleLaneRule(true, make(solid));
+            CycleBroken = broken.Count == 0 ? null : new CycleLaneRule(false, make(broken));
+        }
 
         /// <summary>Judges driving in the given lane segments (the bus lanes of the map): the car is "in" one when its centre is within 1.6 m of the lane's line.</summary>
         public void SetBusLanes(IEnumerable<int> laneSegmentIds)
@@ -892,6 +932,9 @@ namespace LToLocal.Rules
             Roundabout.Reset();
             DualKeepLeft.Reset();
             BusLane?.Reset();
+            CycleSolid?.Reset();
+            LightCrossings?.Reset();
+            CycleBroken?.Reset();
             MiniRoundabout.Reset();
             PedestrianPassing.Reset();
             Crossings.Reset();
@@ -910,6 +953,9 @@ namespace LToLocal.Rules
             Roundabout.OnFrame(f, output);
             DualKeepLeft.OnFrame(f, users, output);
             BusLane?.OnFrame(f, users, output);
+            CycleSolid?.OnFrame(f, users, output);
+            LightCrossings?.OnFrame(f, people, output);
+            CycleBroken?.OnFrame(f, users, output);
             MiniRoundabout.OnFrame(f, users, output);
             PedestrianPassing.OnFrame(f, people, output);
             Crossings.OnFrame(f, people, output);

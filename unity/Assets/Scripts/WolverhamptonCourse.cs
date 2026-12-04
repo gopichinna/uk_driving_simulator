@@ -122,6 +122,8 @@ namespace LToLocal.Game
             var (schoolCentres, schoolHeadings, schoolExtents) = LoadSchoolZones();
             LoadClimbingLanes();
             LoadBusLanes(b);
+            LoadCycleLanes(b);
+            LoadLightCrossings();
             _school = new SchoolSlowRule(schoolCentres, schoolHeadings, schoolExtents);
             _keepLeft = new KeepLeftRule(b.Graph, DrivingSide.Left);
             for (int i = 0; i < b.Signals.GroupCount; i++) _lights.Add(LightState.Red);
@@ -148,6 +150,35 @@ namespace LToLocal.Game
                 if ((side == "right" || side == "both") && ll.backward.Count > 1) ids.Add(ll.backward[0]);
             }
             _rules.SetBusLanes(ids);
+        }
+
+        /// <summary>Signalled crossings (signalled_crossings.json): judged by the lights rule, and drawn as lights at each stop line.</summary>
+        private void LoadLightCrossings()
+        {
+            var asset = Resources.Load<TextAsset>($"Content/{resourcePrefix}_signalled_crossings");
+            if (asset == null) { CrossingLights.Build(null); return; }
+            var set = new LightCrossingSet(SignalledCrossing.ListFromJson(asset.text));
+            _rules.SetLightCrossings(set);
+            CrossingLights.Build(set);
+        }
+
+        /// <summary>Cycle lanes (cycle_lanes.json): a strip beside the nearside lane, mandatory (solid line) or advisory (broken line). Separate cycle tracks are not part of the road.</summary>
+        private void LoadCycleLanes(RoadPackGraph b)
+        {
+            var asset = Resources.Load<TextAsset>($"Content/{resourcePrefix}_cycle_lanes");
+            if (asset == null || !(MiniJson.Parse(asset.text) is Dictionary<string, object> root) || !root.TryGetValue("lanes", out var list)) return;
+            var lanes = new List<(int, double, bool)>();
+            foreach (var o in MiniJson.Arr(list))
+            {
+                var d = MiniJson.Obj(o);
+                string kind = d.TryGetValue("kind", out var kv) ? kv as string ?? "" : "";
+                if (kind == "cycle_track" || !b.LinkLanes.TryGetValue((string)d["linkId"], out var ll)) continue;
+                string side = d.TryGetValue("side", out var sv) ? sv as string ?? "left" : "left";
+                double width = System.Math.Max(1.2, System.Math.Min(2.0, d.TryGetValue("widthM", out var wv) && wv is double wd ? wd : 1.5));
+                if ((side == "left" || side == "both") && ll.forward.Count > 0) lanes.Add((ll.forward[0], width, kind == "mandatory_solid"));
+                if ((side == "right" || side == "both") && ll.backward.Count > 0) lanes.Add((ll.backward[0], width, kind == "mandatory_solid"));
+            }
+            _rules.SetCycleLanes(lanes, 3.25);
         }
 
         /// <summary>Links with a climbing or overtaking lane (dual_carriageways.json) are left out of the keep-left-on-a-dual-carriageway rule.</summary>

@@ -23,6 +23,9 @@ namespace LToLocal.Rules.Tests
             public double LimitMph = 30;
             public List<Vec2> Junctions = new List<Vec2>(), SchoolSigns = new List<Vec2>();
             public List<LaneLine> StopLines = new List<LaneLine>();
+            public double CycleWidth = 1.5;
+            public List<(double t, CrossingPhase phase)> Signals = new List<(double, CrossingPhase)>();
+            public List<double> StopHeadings = new List<double>();
             public List<(double minX, double maxX)> BusLanes = new List<(double, double)>();
             public List<(double startZ, double endZ, double mph)> SpeedZones = new List<(double, double, double)>();
         }
@@ -35,11 +38,23 @@ namespace LToLocal.Rules.Tests
             if (e.Get("schoolSigns") != null) env.SchoolSigns = MiniJson.Arr(e["schoolSigns"]).Select(P).ToList();
             if (e.Get("stopLines") != null)
                 env.StopLines = MiniJson.Arr(e["stopLines"]).Select(o => LaneLine.Across(P(o), MiniJson.Num(MiniJson.Obj(o)["headingDeg"]) * Math.PI / 180)).ToList();
+            if (e.Get("signals") != null)
+                env.Signals = MiniJson.Arr(e["signals"]).Select(o => { var q = MiniJson.Obj(o); return (MiniJson.Num(q["t"]), Enum.Parse<CrossingPhase>((string)q["phase"]!.ToString()!.Replace("_", ""), true)); }).ToList();
+            if (e.Get("stopLines") != null) env.StopHeadings = MiniJson.Arr(e["stopLines"]).Select(o => MiniJson.Num(MiniJson.Obj(o)["headingDeg"]) * Math.PI / 180).ToList();
+            if (e.Get("cycleLanes") != null) env.CycleWidth = MiniJson.Num(MiniJson.Obj(MiniJson.Arr(e["cycleLanes"])[0])["widthM"]);
             if (e.Get("busLanes") != null) // a bus lane down the left of the scripted road (x runs from -width to the lane edge at 0.1)
                 env.BusLanes = MiniJson.Arr(e["busLanes"]).Select(o => { var b = MiniJson.Obj(o); double w = MiniJson.Num(b["widthM"]); return (-w + 0.1, 0.1); }).ToList();
             if (e.Get("speedZones") != null)
                 env.SpeedZones = MiniJson.Arr(e["speedZones"]).Select(o => { var z = MiniJson.Obj(o); return (MiniJson.Num(z["startZ"]), MiniJson.Num(z["endZ"]), MiniJson.Num(z["mph"])); }).ToList();
             return env;
+        }
+
+        /// <summary>The scripted road runs along +z with the cycle lane to the left of the line at x = 0.1 (so it spans x from 0.1 minus its width to 0.1).</summary>
+        private static Runner CycleRunner(Env env, bool mandatory)
+        {
+            double edge = 0.1, w = env.CycleWidth;
+            var rule = new CycleLaneRule(mandatory, car => car.X - 0.9 < edge && car.X + 0.9 > edge - w ? 1 : 0);
+            return (in DriverFrame f, IReadOnlyList<RoadUser> u, IReadOnlyList<Pedestrian> p, List<RuleEvent> o) => rule.OnFrame(f, u, o);
         }
 
         /// <summary>Rules that can be replayed so far: ruleId → a factory for a fresh runner per drive.</summary>
@@ -65,6 +80,20 @@ namespace LToLocal.Rules.Tests
                 bool In(Vec2 p) { foreach (var l in env.BusLanes) if (p.X >= l.minX && p.X <= l.maxX) return true; return false; }
                 var rule = new BusLaneRule(In, env.Junctions);
                 return (in DriverFrame f, IReadOnlyList<RoadUser> u, IReadOnlyList<Pedestrian> p, List<RuleEvent> o) => rule.OnFrame(f, u, o);
+            },
+            [CycleLaneRule.SolidId] = env => CycleRunner(env, true),
+            [CycleLaneRule.BrokenId] = env => CycleRunner(env, false),
+            [LightCrossingRule.RuleId] = env =>
+            {
+                CrossingPhase PhaseAt(int i, double t) { var ph = CrossingPhase.Green; foreach (var s in env.Signals) if (t >= s.t) ph = s.phase; return ph; }
+                var rule = new LightCrossingRule(env.StopLines, env.StopHeadings, PhaseAt);
+                // The scripted positions are where the front of the car is, so move the car back by half its length.
+                return (in DriverFrame f, IReadOnlyList<RoadUser> u, IReadOnlyList<Pedestrian> p, List<RuleEvent> o) =>
+                {
+                    var e = f.Ego; var back = Vec2.FromHeading(e.Heading) * CarBody.HalfLength;
+                    var shifted = new CarState { X = e.X - back.X, Z = e.Z - back.Z, Heading = e.Heading, SpeedMps = e.SpeedMps };
+                    rule.OnFrame(new DriverFrame(f.Time, shifted, f.Indicator), p, o);
+                };
             },
             [SchoolSlowRule.RuleId] = env =>
             {

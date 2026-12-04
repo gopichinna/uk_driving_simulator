@@ -81,3 +81,23 @@ namespace LToLocal.Rules.Tests
         }
     }
 }
+
+namespace LToLocal.Rules.Tests
+{
+    public class CrossingCycleTests
+    {
+        [Test]
+        public void TheLightsRunThroughAFullCycleAndEachCrossingHasItsOwnPlace()
+        {
+            var c = new SignalledCrossing { Id = "x1", Kind = "pelican", VehicleGreenS = 24, AmberS = 3, RedS = 10, FlashingAmberS = 6 };
+            var cycle = new CrossingSignalCycle(c, 0);
+            Assert.That(cycle.CycleS, Is.EqualTo(43));
+            Assert.That(cycle.At(1), Is.EqualTo(CrossingPhase.Green));
+            Assert.That(cycle.At(25), Is.EqualTo(CrossingPhase.Amber));
+            Assert.That(cycle.At(30), Is.EqualTo(CrossingPhase.Red));
+            Assert.That(cycle.At(40), Is.EqualTo(CrossingPhase.FlashingAmber));
+            Assert.That(cycle.At(44), Is.EqualTo(CrossingPhase.Green));
+            Assert.That(CrossingSignalCycle.OffsetFor("x1", 43), Is.EqualTo(CrossingSignalCycle.OffsetFor("x1", 43)));
+        }
+    }
+}

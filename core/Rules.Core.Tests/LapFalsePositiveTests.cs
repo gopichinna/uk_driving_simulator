@@ -145,6 +145,19 @@ namespace LToLocal.Rules.Tests
                     }
                 rules.SetBusLanes(busIds);
             }
+            string cycleFile = Path.Combine(dir, "cycle_lanes.json");
+            if (File.Exists(cycleFile))
+            {
+                var cyc = new List<(int, double, bool)>();
+                foreach (var lane in LaneRestriction.ListFromJson(File.ReadAllText(cycleFile), false))
+                    if (lane.Kind != "cycle_track" && b.LinkLanes.TryGetValue(lane.LinkId, out var ll))
+                    {
+                        double cw = Math.Max(1.2, Math.Min(2.0, lane.WidthM > 0 ? lane.WidthM : 1.5));
+                        if ((lane.Side == "left" || lane.Side == "both") && ll.forward.Count > 0) cyc.Add((ll.forward[0], cw, lane.Kind == "mandatory_solid"));
+                        if ((lane.Side == "right" || lane.Side == "both") && ll.backward.Count > 0) cyc.Add((ll.backward[0], cw, lane.Kind == "mandatory_solid"));
+                    }
+                rules.SetCycleLanes(cyc, 3.25);
+            }
             var speed = new SpeedRule();
             var zoneChange = new SpeedZoneChangeRule();
             var keepLeft = new KeepLeftRule(g);
