@@ -1,0 +1,202 @@
+{
+  "fixtureFormatVersion": "0.1",
+  "ruleId": "GB.XNG.ZIGZAG_OVERTAKE",
+  "hcRule": "Rule 191",
+  "drives": [
+    {
+      "id": "pass_hold_behind_lead_car_in_zigzags",
+      "kind": "pass",
+      "description": "Stay behind the lead vehicle through the white zig-zag zone before the crossing.",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "zebra",
+        "speedLimitMph": 30,
+        "crossings": [
+          {
+            "x": 0,
+            "z": 40,
+            "kind": "zebra"
+          }
+        ],
+        "stopLines": [
+          {
+            "x": 0,
+            "z": 38,
+            "headingDeg": 0
+          }
+        ]
+      },
+      "playerKeyframes": [
+        { "t": 0, "x": 0, "z": 0, "headingDeg": 0, "speedMps": 9.0, "indicator": "off" },
+        { "t": 4, "x": 0, "z": 26, "headingDeg": 0, "speedMps": 4.0, "indicator": "off" },
+        { "t": 6, "x": 0, "z": 30, "headingDeg": 0, "speedMps": 0.0, "indicator": "off" }
+      ],
+      "otherUsers": [
+        {
+          "id": "lead1",
+          "kind": "car",
+          "keyframes": [
+            { "t": 0, "x": 0, "z": 12, "headingDeg": 0, "speedMps": 8.0, "indicator": "off" },
+            { "t": 5, "x": 0, "z": 32, "headingDeg": 0, "speedMps": 0.0, "indicator": "off" }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.XNG.ZIGZAG_OVERTAKE",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 5.0
+        }
+      ]
+    },
+    {
+      "id": "pass_follow_moving_car_over_zigzags",
+      "kind": "pass",
+      "description": "Follow the moving vehicle in single file across the zig-zags without overtaking.",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "zebra",
+        "speedLimitMph": 30,
+        "crossings": [
+          {
+            "x": 0,
+            "z": 40,
+            "kind": "zebra"
+          }
+        ],
+        "stopLines": [
+          {
+            "x": 0,
+            "z": 38,
+            "headingDeg": 0
+          }
+        ]
+      },
+      "playerKeyframes": [
+        { "t": 0, "x": 0, "z": 0, "headingDeg": 0, "speedMps": 10.0, "indicator": "off" },
+        { "t": 5, "x": 0, "z": 50, "headingDeg": 0, "speedMps": 10.0, "indicator": "off" }
+      ],
+      "otherUsers": [
+        {
+          "id": "lead1",
+          "kind": "car",
+          "keyframes": [
+            { "t": 0, "x": 0, "z": 18, "headingDeg": 0, "speedMps": 10.0, "indicator": "off" },
+            { "t": 5, "x": 0, "z": 68, "headingDeg": 0, "speedMps": 10.0, "indicator": "off" }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.XNG.ZIGZAG_OVERTAKE",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 5.0
+        }
+      ]
+    },
+    {
+      "id": "minor_overtake_moving_car_near_zigzag_entry",
+      "kind": "minor",
+      "description": "Pull out to pass the moving lead vehicle just inside the zig-zag boundary.",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "zebra",
+        "speedLimitMph": 30,
+        "crossings": [
+          {
+            "x": 0,
+            "z": 40,
+            "kind": "zebra"
+          }
+        ],
+        "stopLines": [
+          {
+            "x": 0,
+            "z": 38,
+            "headingDeg": 0
+          }
+        ]
+      },
+      "playerKeyframes": [
+        { "t": 0, "x": 0, "z": 10, "headingDeg": 0, "speedMps": 11.0, "indicator": "off" },
+        { "t": 2, "x": 3.2, "z": 31.77, "headingDeg": 0, "speedMps": 11.0, "indicator": "off" },
+        { "t": 4, "x": 0, "z": 53.54, "headingDeg": 0, "speedMps": 11.0, "indicator": "off" }
+      ],
+      "otherUsers": [
+        {
+          "id": "lead1",
+          "kind": "car",
+          "keyframes": [
+            { "t": 0, "x": 0, "z": 20, "headingDeg": 0, "speedMps": 6.0, "indicator": "off" },
+            { "t": 4, "x": 0, "z": 44, "headingDeg": 0, "speedMps": 6.0, "indicator": "off" }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.XNG.ZIGZAG_OVERTAKE",
+          "outcome": "fault",
+          "severity": "Driving",
+          "timeS": 2.5
+        }
+      ]
+    },
+    {
+      "id": "serious_overtake_stopped_car_on_zigzags",
+      "kind": "serious",
+      "description": "Overtake a car that has stopped on the zig-zags to give way at the zebra crossing.",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "zebra",
+        "speedLimitMph": 30,
+        "crossings": [
+          {
+            "x": 0,
+            "z": 40,
+            "kind": "zebra"
+          }
+        ],
+        "stopLines": [
+          {
+            "x": 0,
+            "z": 38,
+            "headingDeg": 0
+          }
+        ]
+      },
+      "playerKeyframes": [
+        { "t": 0, "x": 0, "z": 10, "headingDeg": 0, "speedMps": 12.0, "indicator": "off" },
+        { "t": 2, "x": 3.4, "z": 33.76, "headingDeg": 0, "speedMps": 12.0, "indicator": "off" },
+        { "t": 4, "x": 0, "z": 57.52, "headingDeg": 0, "speedMps": 12.0, "indicator": "off" }
+      ],
+      "otherUsers": [
+        {
+          "id": "lead1",
+          "kind": "car",
+          "keyframes": [
+            { "t": 0, "x": 0, "z": 37, "headingDeg": 0, "speedMps": 0.0, "indicator": "off" },
+            { "t": 4, "x": 0, "z": 37, "headingDeg": 0, "speedMps": 0.0, "indicator": "off" }
+          ]
+        },
+        {
+          "id": "p1",
+          "kind": "pedestrian",
+          "keyframes": [
+            { "t": 0, "x": -2.5, "z": 40, "headingDeg": 90, "speedMps": 1.2, "indicator": "off" },
+            { "t": 4, "x": 2.3, "z": 40, "headingDeg": 90, "speedMps": 1.2, "indicator": "off" }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.XNG.ZIGZAG_OVERTAKE",
+          "outcome": "fault",
+          "severity": "Serious",
+          "timeS": 2.5
+        }
+      ]
+    }
+  ]
+}

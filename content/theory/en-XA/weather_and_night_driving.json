@@ -1,0 +1,167 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "weather_and_night_driving",
+  "title": "[Wéáthér ánd níght drívíng ~~~~~~~~~~]",
+  "questions": [
+    {
+      "id": "tc_wn_1",
+      "question": "[Hów múch fóllówíng dístáncé shóúld yóú léávé ín wét wéáthér? ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Át léást fóúr sécónds (dóúblé thé dry gáp) ~~~~~~~~~~~~~~~~~]",
+        "[Twó sécónds ~~~~~]",
+        "[Óné sécónd ~~~~]",
+        "[Óné cár léngth ~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 126: Dóúblé yóúr fóllówíng dístáncé tó fóúr sécónds ín thé wét. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.DST.TWO_SECONDS"
+      ],
+      "hcRule": "126"
+    },
+    {
+      "id": "tc_wn_2",
+      "question": "[Whén múst yóú swítch ón héádlíghts ín rédúcéd vísíbílíty? ~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Whén vísíbílíty dróps bélów 100 métrés, ór át níght ~~~~~~~~~~~~~~~~~~~~~]",
+        "[Ónly áftér mídníght ~~~~~~~~]",
+        "[Ónly ón mótórwáys ~~~~~~~]",
+        "[Névér ín búílt-úp áréás ~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 226: Úsé héádlíghts whén yóú cánnót séé fór móré thán 100 métrés. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.WX.LIGHTS_REDUCED_VIS"
+      ],
+      "hcRule": "226"
+    },
+    {
+      "id": "tc_wn_3",
+      "question": "[Whén máy yóú úsé frónt ór réár fóg líghts? ~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Ónly whén vísíbílíty ís séríóúsly rédúcéd bélów 100 métrés ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Whénévér ít ís ráíníng líghtly ~~~~~~~~~~~~]",
+        "[Évéry níght ón cóúntry róáds ~~~~~~~~~~~~]",
+        "[Ín qúéúés óf slów cíty tráffíc ~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 236: Ónly úsé fóg líghts whén vísíbílíty ís úndér 100 métrés. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.WX.FOG_LIGHTS_MISUSE"
+      ],
+      "hcRule": "236"
+    },
+    {
+      "id": "tc_wn_4",
+      "question": "[Whát múst yóú dó wíth fóg líghts ás sóón ás vísíbílíty ímpróvés? ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Swítch thém óff stráíght áwáy ~~~~~~~~~~~~]",
+        "[Léávé réár fóg líghts ón úntíl hómé ~~~~~~~~~~~~~~]",
+        "[Swítch tó fúll béám ínstéád ~~~~~~~~~~~]",
+        "[Kéép frónt fóg líghts ón ín tówn ~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 236: Swítch fóg líghts óff óncé vísíbílíty ímpróvés tó ávóíd dázzlé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.WX.FOG_LIGHTS_MISUSE"
+      ],
+      "hcRule": "236"
+    },
+    {
+      "id": "tc_wn_5",
+      "question": "[Whát shóúld yóúr spééd állów yóú tó dó ín thíck fóg? ~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Stóp wéll wíthín thé dístáncé yóú cán séé cléárly ~~~~~~~~~~~~~~~~~~~~]",
+        "[Mátch thé spééd óf thé cár béhínd ~~~~~~~~~~~~~~]",
+        "[Kéép át thé póstéd spééd límít ~~~~~~~~~~~~]",
+        "[Fóllów clósé tó thé táíl líghts áhéád ~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 235: Álwáys drívé só yóú cán stóp wíthín yóúr síght dístáncé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.WX.FOG_STOPPING"
+      ],
+      "hcRule": "235"
+    },
+    {
+      "id": "tc_wn_6",
+      "question": "[Whén drívíng át níght wíth óncómíng tráffíc áhéád, whích líghts shóúld yóú úsé? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Díppéd héádlíghts ~~~~~~~]",
+        "[Fúll-béám héádlíghts ~~~~~~~~]",
+        "[Házárd wárníng líghts ~~~~~~~~~]",
+        "[Sídélíghts ónly ~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 114: Díp yóúr héádlíghts só yóú dó nót dázzlé óncómíng drívérs. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.WX.LIGHTS_REDUCED_VIS"
+      ],
+      "hcRule": "114"
+    },
+    {
+      "id": "tc_wn_7",
+      "question": "[Whén fóllówíng clósély béhínd ánóthér véhíclé át níght, whích héádlíghts shóúld yóú úsé? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Díppéd héádlíghts ~~~~~~~]",
+        "[Fúll-béám héádlíghts ~~~~~~~~]",
+        "[Réár fóg líghts ~~~~~~]",
+        "[Nó héádlíghts ~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 114: Úsé díppéd héádlíghts béhínd ánóthér véhíclé tó ávóíd dázzlé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.WX.LIGHTS_REDUCED_VIS"
+      ],
+      "hcRule": "114"
+    },
+    {
+      "id": "tc_wn_8",
+      "question": "[Why shóúld yóú nót chásé thé táíl líghts óf thé cár áhéád ín fóg? ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Théy gívé á fálsé sénsé óf spééd ánd dístáncé ~~~~~~~~~~~~~~~~~~]",
+        "[Táíl líghts áré ónly úséd ón mótórwáys ~~~~~~~~~~~~~~~~]",
+        "[Ít úsés móré fúél ~~~~~~~]",
+        "[Ít díms yóúr héádlíghts ~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 235: Dó nót háng óntó táíl líghts ín fóg; kéép á sáfé gáp. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.WX.FOG_STOPPING"
+      ],
+      "hcRule": "235"
+    },
+    {
+      "id": "tc_wn_9",
+      "question": "[Hów dó stóppíng dístáncés chángé ón ícy róáds cómpáréd wíth dry róáds? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Théy cán bé úp tó tén tímés lóngér ~~~~~~~~~~~~~~]",
+        "[Théy stáy ábóút thé sámé ~~~~~~~~~~]",
+        "[Théy áré slíghtly shórtér ~~~~~~~~~~]",
+        "[Théy dóúblé át móst ~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 230: Stóppíng dístáncés cán bé tén tímés gréátér ín ícé ánd snów. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.DST.TWO_SECONDS"
+      ],
+      "hcRule": "230"
+    },
+    {
+      "id": "tc_wn_10",
+      "question": "[Íf yóú féél thé cár áqúápláníng ín héávy súrfácé wátér, whát shóúld yóú dó? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Éásé óff thé áccélérátór ánd hóld thé stééríng stéády ~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Bráké hárd ímmédíátély ~~~~~~~~~]",
+        "[Túrn thé whéél shárply léft ánd ríght ~~~~~~~~~~~~~~~]",
+        "[Áccéléráté tó cléár thé wátér ~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 227: Éásé óff thé áccélérátór géntly íf tyrés lósé gríp ín wátér. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.WX.LIGHTS_REDUCED_VIS"
+      ],
+      "hcRule": "227"
+    }
+  ]
+}

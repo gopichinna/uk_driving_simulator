@@ -1,0 +1,27 @@
+pack_id: birmingham-centre
+display_name: "Birmingham City Centre & Ring Road"
+country: GB
+region: GB-ENG
+driving_side: left
+
+origin:
+  lat: 52.4820
+  lon: -1.8940
+
+# 2 km x 2 km bounding box [min_lon, min_lat, max_lon, max_lat]
+bbox: [-1.9085, 52.4730, -1.8795, 52.4910]
+
+bbox_reason: >
+  Birmingham City Centre, Queensway / A38 ring road section, and Lancaster Circus
+  multi-lane roundabout — chosen for bus lanes, multi-lane roundabouts, and urban
+  ring-road sections.
+
+extract:
+  name: "geofabrik west-midlands-latest.osm.pbf"
+  pbf_url: "https://download.geofabrik.de/europe/united-kingdom/england/west-midlands-latest.osm.pbf"
+  md5_url: "https://download.geofabrik.de/europe/united-kingdom/england/west-midlands-latest.osm.pbf.md5"
+
+exclude:
+  railway_types:
+    - tram
+  reason: "Standard exclusion"

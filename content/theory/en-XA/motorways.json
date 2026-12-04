@@ -1,0 +1,167 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "motorways",
+  "title": "[Mótórwáys ~~~~]",
+  "questions": [
+    {
+      "id": "tc_mw_1",
+      "question": "[Whích láné shóúld yóú nórmálly úsé ón á thréé-láné mótórwáy? ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Thé léft-hánd láné ~~~~~~~~]",
+        "[Thé míddlé láné ~~~~~~]",
+        "[Thé ríght-hánd láné ~~~~~~~~]",
+        "[Thé hárd shóúldér ~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 264: Kéép tó thé léft láné únléss óvértákíng. ~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.MWY.KEEP_LEFT"
+      ],
+      "hcRule": "264"
+    },
+    {
+      "id": "tc_mw_2",
+      "question": "[Whén jóíníng á mótórwáy fróm á slíp róád, whó hás príóríty? ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Tráffíc álréády ón thé mótórwáy ~~~~~~~~~~~~~]",
+        "[Tráffíc ón thé slíp róád ~~~~~~~~~~]",
+        "[Whíchévér véhíclé ís fástér ~~~~~~~~~~~]",
+        "[Lárgér góóds véhíclés ~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 259: Gívé wáy tó tráffíc álréády ón thé mótórwáy. ~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.MWY.JOIN_SLIP"
+      ],
+      "hcRule": "259"
+    },
+    {
+      "id": "tc_mw_3",
+      "question": "[Whát ís thé nátíónál spééd límít fór á cár ón á mótórwáy? ~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[70 mph ~~~~]",
+        "[60 mph ~~~~]",
+        "[80 mph ~~~~]",
+        "[50 mph ~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 261: Thé mótórwáy nátíónál límít fór cárs ís 70 mph. ~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.SPD.LIMIT"
+      ],
+      "hcRule": "261"
+    },
+    {
+      "id": "tc_mw_4",
+      "question": "[Whát dó fláshíng réd X líghts ábóvé á mótórwáy láné méán? ~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Thé láné ís clóséd; yóú múst nót drívé ín ít ~~~~~~~~~~~~~~~~~~]",
+        "[Slów dówn tó 40 mph ín thát láné ~~~~~~~~~~~~~]",
+        "[Héávy góóds véhíclés ónly ~~~~~~~~~~]",
+        "[Éxít át thé néxt júnctíón ~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 258: Á réd X clósés thát láné tó áll tráffíc. ~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.MWY.RED_X"
+      ],
+      "hcRule": "258"
+    },
+    {
+      "id": "tc_mw_5",
+      "question": "[Whén máy yóú drívé ón á mótórwáy hárd shóúldér? ~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Ónly ín án émérgéncy ór whén sígns díréct yóú ~~~~~~~~~~~~~~~~~~]",
+        "[Whénévér tráffíc ís móvíng slówly ~~~~~~~~~~~~~~]",
+        "[Tó óvértáké á slów lórry ~~~~~~~~~~]",
+        "[Tó ánswér á phóné cáll ~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 269: Dó nót úsé thé hárd shóúldér éxcépt ín án émérgéncy. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.MWY.HARD_SHOULDER"
+      ],
+      "hcRule": "269"
+    },
+    {
+      "id": "tc_mw_6",
+      "question": "[Íf yóúr cár bréáks dówn ón á mótórwáy, whéré shóúld yóú wáít? ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Béhínd thé sáféty bárríér áwáy fróm tráffíc ~~~~~~~~~~~~~~~~~~]",
+        "[Ínsídé thé cár wíth yóúr séát bélt ón ~~~~~~~~~~~~~~~]",
+        "[Stándíng ín thé léft-hánd láné ~~~~~~~~~~~~]",
+        "[Síttíng ón thé bárríér ~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 275: Léávé thé véhíclé ánd wáít béhínd thé bárríér. ~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.MWY.BREAKDOWN"
+      ],
+      "hcRule": "275"
+    },
+    {
+      "id": "tc_mw_7",
+      "question": "[Whát mínímúm fóllówíng gáp shóúld yóú léávé ín dry mótórwáy tráffíc? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Át léást twó sécónds ~~~~~~~~]",
+        "[Hálf á sécónd ~~~~~~]",
+        "[Óné cár léngth ~~~~~~]",
+        "[Fívé métrés ~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 126: Léávé át léást á twó-sécónd gáp ín dry wéáthér. ~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.DST.TWO_SECONDS"
+      ],
+      "hcRule": "126"
+    },
+    {
+      "id": "tc_mw_8",
+      "question": "[Áftér óvértákíng ón á mótórwáy, whát shóúld yóú dó? ~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Rétúrn tó thé léft láné whén sáfé ~~~~~~~~~~~~~~]",
+        "[Stáy ín thé míddlé láné ~~~~~~~~~~]",
+        "[Flásh yóúr héádlíghts ~~~~~~~~~]",
+        "[Bráké shárply béfóré púllíng ín ~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 264: Móvé báck tó thé léft láné óncé ít ís sáfé. ~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.MWY.KEEP_LEFT"
+      ],
+      "hcRule": "264"
+    },
+    {
+      "id": "tc_mw_9",
+      "question": "[Whát shóúld yóú dó íf yóú míss yóúr mótórwáy éxít? ~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Cóntínúé tó thé néxt éxít ~~~~~~~~~~]",
+        "[Révérsé álóng thé hárd shóúldér ~~~~~~~~~~~~~]",
+        "[Máké á Ú-túrn ácróss thé céntrál résérvátíón ~~~~~~~~~~~~~~~~~~]",
+        "[Stóp ón thé slíp róád ~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 273: Cárry ón tó thé néxt éxít íf yóú míss yóúrs. ~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.MWY.LEAVE_SLIP"
+      ],
+      "hcRule": "273"
+    },
+    {
+      "id": "tc_mw_10",
+      "question": "[Whén léávíng á mótórwáy, whén shóúld yóú sígnál léft? ~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Ín góód tímé béfóré thé décélérátíón láné ~~~~~~~~~~~~~~~~~]",
+        "[Ónly áftér éntéríng thé slíp róád ~~~~~~~~~~~~~~]",
+        "[Névér ón á mótórwáy ~~~~~~~~]",
+        "[Át thé 100-yárd márkér ónly ~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 273: Sígnál léft ín góód tímé béfóré léávíng. ~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.MWY.LEAVE_SLIP"
+      ],
+      "hcRule": "273"
+    }
+  ]
+}

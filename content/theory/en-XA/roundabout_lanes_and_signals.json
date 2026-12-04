@@ -1,0 +1,167 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "roundabout_lanes_and_signals",
+  "title": "[Róúndábóút lánés ánd sígnáls ~~~~~~~~~~~~]",
+  "questions": [
+    {
+      "id": "tc_rl_1",
+      "question": "[Ín Gréát Brítáín, whích wáy dó yóú trávél áróúnd á róúndábóút? ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Clóckwísé ~~~~]",
+        "[Ántíclóckwísé ~~~~~~]",
+        "[Éíthér wáy ón qúíét róáds ~~~~~~~~~~]",
+        "[Stráíght óvér thé céntré ~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 185: Álwáys gó clóckwísé áróúnd róúndábóúts ín thé ÚK. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.RBT.WRONG_WAY"
+      ],
+      "hcRule": "185"
+    },
+    {
+      "id": "tc_rl_2",
+      "question": "[Whó múst yóú gívé wáy tó whén éntéríng á róúndábóút? ~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Tráffíc áppróáchíng fróm yóúr ríght ~~~~~~~~~~~~~~]",
+        "[Tráffíc áppróáchíng fróm yóúr léft ~~~~~~~~~~~~~~]",
+        "[Ónly búsés ánd lórríés ~~~~~~~~~]",
+        "[Véhíclés béhínd yóú ~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 185: Gívé príóríty tó tráffíc áppróáchíng fróm yóúr ríght. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.RBT.GIVE_WAY"
+      ],
+      "hcRule": "185"
+    },
+    {
+      "id": "tc_rl_3",
+      "question": "[Whích láné ánd sígnál shóúld yóú úsé tó táké thé fírst éxít léft? ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Léft láné wíth á léft sígnál ón áppróách ~~~~~~~~~~~~~~~~]",
+        "[Ríght láné wíth á ríght sígnál ~~~~~~~~~~~~]",
+        "[Léft láné wíth nó sígnál át áll ~~~~~~~~~~~~~]",
+        "[Míddlé láné wíth házárd líghts ~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 186: Áppróách ín thé léft láné ánd sígnál léft. ~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.RBT.LANE_CHOICE"
+      ],
+      "hcRule": "186"
+    },
+    {
+      "id": "tc_rl_4",
+      "question": "[Whén góíng stráíght áhéád át á twó-láné róúndábóút, whén dó yóú sígnál léft? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Júst áftér pássíng thé éxít béfóré yóúrs ~~~~~~~~~~~~~~~~]",
+        "[Béfóré éntéríng thé róúndábóút ~~~~~~~~~~~~]",
+        "[Névér whén góíng stráíght áhéád ~~~~~~~~~~~~~]",
+        "[Ónly áftér léávíng thé róúndábóút ~~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 186: Sígnál léft áftér pássíng thé éxít béfóré thé óné yóú wánt. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.RBT.EXIT_SIGNAL"
+      ],
+      "hcRule": "186"
+    },
+    {
+      "id": "tc_rl_5",
+      "question": "[Whích láné shóúld yóú nórmálly chóósé tó túrn ríght át á róúndábóút? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Thé ríght-hánd láné, únléss sígns ór márkíngs sáy óthérwísé ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Álwáys thé léft-hánd láné ~~~~~~~~~~]",
+        "[Ány láné yóú réách fírst ~~~~~~~~~~]",
+        "[Thé cyclé láné ~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 186: Úsé thé ríght-hánd láné whén túrníng ríght. ~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.RBT.LANE_CHOICE"
+      ],
+      "hcRule": "186"
+    },
+    {
+      "id": "tc_rl_6",
+      "question": "[Ón á múltí-láné róúndábóút, whát shóúld yóú dó bétwéén lánés? ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Kéép wíthín yóúr márkéd láné ~~~~~~~~~~~~]",
+        "[Stráddlé twó lánés fór cómfórt ~~~~~~~~~~~~]",
+        "[Cút ácróss lánés wíthóút chéckíng ~~~~~~~~~~~~~~]",
+        "[Stóp ín thé míddlé tó réád sígns ~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 186: Stáy ín yóúr láné únléss móvíng léft sáfély tó éxít. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.RBT.STAY_IN_LANE"
+      ],
+      "hcRule": "186"
+    },
+    {
+      "id": "tc_rl_7",
+      "question": "[Hów shóúld yóú tréát á páíntéd míní-róúndábóút? ~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Drívé áróúnd thé whíté céntré círclé clóckwísé ~~~~~~~~~~~~~~~~~~~]",
+        "[Drívé stráíght óvér thé páíntéd círclé ~~~~~~~~~~~~~~~~]",
+        "[Máké á Ú-túrn béfóré thé círclé ~~~~~~~~~~~~~]",
+        "[Ígnóré gívé-wáy línés ~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 188: Páss áróúnd thé céntrál márkíngs óf á míní-róúndábóút. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.RBT.MINI"
+      ],
+      "hcRule": "188"
+    },
+    {
+      "id": "tc_rl_8",
+      "question": "[Why shóúld yóú ávóíd sígnállíng ríght béfóré góíng stráíght áhéád át á róúndábóút? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Ít mísléáds wáítíng drívérs íntó thínkíng yóú áré túrníng ríght ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Ít úsés tóó múch báttéry ~~~~~~~~~~]",
+        "[Ríght sígnáls áré bánnéd ón róúndábóúts ~~~~~~~~~~~~~~~~]",
+        "[Ít blócks yóúr mírrórs ~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 186: Dó nót sígnál ríght whén góíng stráíght áhéád. ~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.SIG.MISLEADING"
+      ],
+      "hcRule": "186"
+    },
+    {
+      "id": "tc_rl_9",
+      "question": "[Whén túrníng ríght át á míní-róúndábóút, whéré ís ít sáfé tó máké á Ú-túrn? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Ávóíd Ú-túrns át míní-róúndábóúts bécáúsé spácé ís tíght ~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Álwáys máké Ú-túrns át fúll spééd ~~~~~~~~~~~~~~]",
+        "[Ú-túrns hávé príóríty óvér áll tráffíc ~~~~~~~~~~~~~~~~]",
+        "[Révérsé áróúnd thé círclé ~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 188: Ávóíd Ú-túrns át míní-róúndábóúts. ~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.RBT.MINI"
+      ],
+      "hcRule": "188"
+    },
+    {
+      "id": "tc_rl_10",
+      "question": "[Béfóré móvíng fróm án ínnér róúndábóút láné tówárds yóúr éxít, whát múst yóú chéck? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Mírrórs ánd yóúr léft blínd spót ~~~~~~~~~~~~~]",
+        "[Ónly thé wíndscréén áhéád ~~~~~~~~~~]",
+        "[Nóthíng íf yóú sígnálléd ~~~~~~~~~~]",
+        "[Ónly thé ríght dóór mírrór ~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 186: Wátch óút fór tráffíc ón yóúr léft béfóré móvíng óvér. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.RBT.STAY_IN_LANE"
+      ],
+      "hcRule": "186"
+    }
+  ]
+}

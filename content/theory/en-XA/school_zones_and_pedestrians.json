@@ -1,0 +1,167 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "school_zones_and_pedestrians",
+  "title": "[Schóól zónés ánd pédéstríáns ~~~~~~~~~~~~]",
+  "questions": [
+    {
+      "id": "tc_sp_1",
+      "question": "[Whát múst yóú dó whén á schóól cróssíng pátról hólds úp á Stóp sígn? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Stóp ánd wáít úntíl thé pátról stéps báck ~~~~~~~~~~~~~~~~~]",
+        "[Slów tó 10 mph ánd páss cáréfúlly ~~~~~~~~~~~~~~]",
+        "[Wávé chíldrén ácróss yóúrsélf ~~~~~~~~~~~~]",
+        "[Páss ón thé óthér sídé óf thé róád ~~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 210: Yóú múst stóp whén á schóól cróssíng pátról shóws thé Stóp sígn. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.XNG.SCHOOL_PATROL"
+      ],
+      "hcRule": "210"
+    },
+    {
+      "id": "tc_sp_2",
+      "question": "[Whát spééd límít ápplíés óútsídé mány schóóls whén ámbér líghts flásh? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[20 mph ~~~~]",
+        "[30 mph ~~~~]",
+        "[40 mph ~~~~]",
+        "[50 mph ~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 208: Slów tó 20 mph whén schóól zóné wárníng líghts flásh. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.SPD.SCHOOL_ZONE"
+      ],
+      "hcRule": "208"
+    },
+    {
+      "id": "tc_sp_3",
+      "question": "[Whén túrníng íntó á sídé róád, whó shóúld yóú gívé wáy tó? ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Pédéstríáns cróssíng ór wáítíng tó cróss thé sídé róád ~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Ónly pédéstríáns álréády hálfwáy ácróss ~~~~~~~~~~~~~~~~]",
+        "[Nó óné íf yóú áré túrníng léft ~~~~~~~~~~~~]",
+        "[Ónly cyclísts béhínd yóú ~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé H2: Gívé wáy tó pédéstríáns cróssíng ór wáítíng tó cróss. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.JCT.H2_PEDESTRIANS"
+      ],
+      "hcRule": "H2"
+    },
+    {
+      "id": "tc_sp_4",
+      "question": "[Whát múst yóú dó át á zébrá cróssíng óncé á pédéstríán stéps óntó ít? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Yóú múst stóp ánd gívé wáy ~~~~~~~~~~~]",
+        "[Sóúnd yóúr hórn tó wárn thém ~~~~~~~~~~~~]",
+        "[Drívé béhínd thém qúíckly ~~~~~~~~~~]",
+        "[Flásh yóúr héádlíghts ~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 195: Yóú múst gívé wáy óncé sóméóné hás móvéd óntó á zébrá cróssíng. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.XNG.ZEBRA"
+      ],
+      "hcRule": "195"
+    },
+    {
+      "id": "tc_sp_5",
+      "question": "[Whát shóúld yóú dó íf sóméóné ís wáítíng ón thé kérb át á zébrá cróssíng? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Slów dówn ánd bé réády tó stóp tó lét thém cróss ~~~~~~~~~~~~~~~~~~~~]",
+        "[Spééd úp béfóré théy stép óút ~~~~~~~~~~~~]",
+        "[Wávé thém tó stáy ón thé pávémént ~~~~~~~~~~~~~~]",
+        "[Óvértáké thé cár áhéád ~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 195: Lóók óút fór péóplé wáítíng ánd bé prépáréd tó stóp. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.XNG.ZEBRA"
+      ],
+      "hcRule": "195"
+    },
+    {
+      "id": "tc_sp_6",
+      "question": "[Whát ís bánnéd ínsídé thé whíté zíg-zág línés át á pédéstríán cróssíng? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Párkíng ánd óvértákíng thé léád véhíclé ~~~~~~~~~~~~~~~~]",
+        "[Stóppíng tó lét pédéstríáns cróss ~~~~~~~~~~~~~~]",
+        "[Sígnállíng léft ór ríght ~~~~~~~~~~]",
+        "[Drívíng bélów 20 mph ~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 191: Névér párk ór óvértáké ín á cróssíng zíg-zág áréá. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.XNG.ZIGZAG_OVERTAKE"
+      ],
+      "hcRule": "191"
+    },
+    {
+      "id": "tc_sp_7",
+      "question": "[Hów múch róóm shóúld yóú léávé whén pássíng pédéstríáns wálkíng ín thé róád? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Át léást 2 métrés át lów spééd ~~~~~~~~~~~~]",
+        "[Hálf á métré ~~~~~]",
+        "[Óné wíng-mírrór wídth ~~~~~~~~~]",
+        "[Nó éxtrá róóm ís néédéd ~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 163: Léávé át léást 2 métrés ánd kéép yóúr spééd lów. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.VRU.PASS_PEDESTRIAN"
+      ],
+      "hcRule": "163"
+    },
+    {
+      "id": "tc_sp_8",
+      "question": "[Hów múch spácé shóúld yóú léávé whén óvértákíng á cyclíst úp tó 30 mph? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Át léást 1.5 métrés ~~~~~~~~]",
+        "[Hálf á métré ~~~~~]",
+        "[Óné métré ~~~~]",
+        "[Fívé métrés ~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 163: Léávé át léást 1.5 métrés whén pássíng cyclísts úp tó 30 mph. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.VRU.PASS_CYCLIST"
+      ],
+      "hcRule": "163"
+    },
+    {
+      "id": "tc_sp_9",
+      "question": "[Why múst yóú táké éxtrá cáré néár párkéd cárs óútsídé á schóól? ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Chíldrén máy stép óút fróm bétwéén párkéd véhíclés ~~~~~~~~~~~~~~~~~~~~]",
+        "[Stréét líghts áré álwáys óff ~~~~~~~~~~~~]",
+        "[Spééd límíts áré híghér néár schóóls ~~~~~~~~~~~~~~~]",
+        "[Búsés névér stóp néár schóóls ~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 208: Wátch cáréfúlly fór chíldrén stéppíng óút néár párkéd cárs. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.SPD.SCHOOL_ZONE"
+      ],
+      "hcRule": "208"
+    },
+    {
+      "id": "tc_sp_10",
+      "question": "[Whén máy yóú drívé ón áftér stóppíng át á zébrá cróssíng? ~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Whén thé cróssíng ís cléár ánd nó óné élsé ís wáítíng ~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Ás sóón ás thé pérsón pássés yóúr bónnét ~~~~~~~~~~~~~~~~]",
+        "[Ímmédíátély áftér fláshíng yóúr líghts ~~~~~~~~~~~~~~~~]",
+        "[Whílé théy áré stíll ón thé strípés ~~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 195: Wáít úntíl pédéstríáns hávé fíníshéd cróssíng béfóré móvíng ón. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.XNG.ZEBRA"
+      ],
+      "hcRule": "195"
+    }
+  ]
+}
