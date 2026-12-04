@@ -1,0 +1,81 @@
+{
+  "routeFormatVersion": "0.1",
+  "packId": "suburb_practice",
+  "routes": [
+    {
+      "id": "suburb-practice-zero-fault-lap",
+      "name": "suburb_practice zero-fault lap",
+      "description": "Careful 2-4 minute legal lap at speed limit with zero expected faults.",
+      "estimatedMinutes": 2.36,
+      "expectedResult": {
+        "faults": 0
+      },
+      "start": {
+        "linkId": "l_101008255_0",
+        "offsetM": 5
+      },
+      "links": [
+        {
+          "linkId": "l_101008255_0",
+          "direction": "forward"
+        },
+        {
+          "linkId": "l_101008255_1",
+          "direction": "forward"
+        },
+        {
+          "linkId": "l_643936649_0",
+          "direction": "forward"
+        },
+        {
+          "linkId": "l_643936649_1",
+          "direction": "forward"
+        },
+        {
+          "linkId": "l_43073373_1",
+          "direction": "backward"
+        },
+        {
+          "linkId": "l_43073373_0",
+          "direction": "backward"
+        },
+        {
+          "linkId": "l_43144586_1",
+          "direction": "backward"
+        },
+        {
+          "linkId": "l_43144586_0",
+          "direction": "backward"
+        },
+        {
+          "linkId": "l_23389069_7",
+          "direction": "backward"
+        },
+        {
+          "linkId": "l_23389069_6",
+          "direction": "backward"
+        },
+        {
+          "linkId": "l_23389069_5",
+          "direction": "backward"
+        },
+        {
+          "linkId": "l_23389069_4",
+          "direction": "backward"
+        },
+        {
+          "linkId": "l_23389069_3",
+          "direction": "backward"
+        },
+        {
+          "linkId": "l_23389069_2",
+          "direction": "backward"
+        }
+      ],
+      "features": [
+        "roundabout",
+        "signals"
+      ]
+    }
+  ]
+}

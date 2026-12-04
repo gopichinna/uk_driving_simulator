@@ -1,0 +1,77 @@
+{
+  "routeFormatVersion": "0.1",
+  "packId": "rural_practice",
+  "routes": [
+    {
+      "id": "rural-practice-zero-fault-lap",
+      "name": "rural_practice zero-fault lap",
+      "description": "Careful 2-4 minute legal lap at speed limit with zero expected faults.",
+      "estimatedMinutes": 2.36,
+      "expectedResult": {
+        "faults": 0
+      },
+      "start": {
+        "linkId": "l_122683107_0",
+        "offsetM": 5
+      },
+      "links": [
+        {
+          "linkId": "l_122683107_0",
+          "direction": "forward"
+        },
+        {
+          "linkId": "l_122683107_1",
+          "direction": "forward"
+        },
+        {
+          "linkId": "l_283244181_0",
+          "direction": "forward"
+        },
+        {
+          "linkId": "l_283244181_1",
+          "direction": "forward"
+        },
+        {
+          "linkId": "l_283244181_2",
+          "direction": "forward"
+        },
+        {
+          "linkId": "l_283244181_3",
+          "direction": "forward"
+        },
+        {
+          "linkId": "l_162872529_7",
+          "direction": "backward"
+        },
+        {
+          "linkId": "l_162872529_6",
+          "direction": "backward"
+        },
+        {
+          "linkId": "l_162872529_5",
+          "direction": "backward"
+        },
+        {
+          "linkId": "l_162872529_4",
+          "direction": "backward"
+        },
+        {
+          "linkId": "l_162872529_3",
+          "direction": "backward"
+        },
+        {
+          "linkId": "l_162872529_2",
+          "direction": "backward"
+        },
+        {
+          "linkId": "l_162872529_1",
+          "direction": "backward"
+        }
+      ],
+      "features": [
+        "roundabout",
+        "signals"
+      ]
+    }
+  ]
+}
