@@ -535,6 +535,8 @@ Branch: `hydrogen/r60-next-rules-specs`, from `main`. R58 and R59 are merged and
 - [ ] R60.4 **Theory sets.** Five new original 10-question sets in `content/theory/` (check how the existing sets are laid out): "Signalled crossings", "Bus and cycle lanes", "Speed limits and zones", "Dual carriageways", "Mini-roundabouts". Four options each, one right answer, a one-line reason, `ruleIds` and Highway Code rule per question, no DVSA wording, B1 English, `en-XA`.
 - [ ] R60.5 **Three lessons.** Optional lessons 40 "Lights and crossings" (3 scenarios in `coventry`), 41 "Bus and cycle lanes" (3 scenarios where `bus_lanes.json` and `cycle_lanes.json` have data) and 42 "Speed limit changes" (3 scenarios along `speed_zones.json` stretches), each with quiz, voice, diagrams, badge, 2 variants with labels, difficulty, minutes, summary, `progression.json`, `rule_index.json`. Start anchors must be on the right links (use the existing validators).
 
+- [ ] R60.6 **Three UI keys.** Add to `strings/en/ui.json` and `en-XA` (fallbacks are in the game already): `settings.whats_new` ("What's new"), `rules.revise` ("Revise") and `nav.previous` ("Previous"), each at most 22 characters. The game now shows the revision sheets (from `content/revision/`) and `docs/CHANGELOG.md` as "What's new"; keep both in plain B1 English with no tables, since the game shows them as text.
+
 ## Round 61: store text, zebra data, release hygiene, content health (docs + data)
 Branch: `hydrogen/r61-store-zebra-health`. Start after R60.
 

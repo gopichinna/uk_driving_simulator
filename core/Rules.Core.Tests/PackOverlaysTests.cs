@@ -1,0 +1,83 @@
+using System.IO;
+using System.Linq;
+using LToLocal.Rules;
+using NUnit.Framework;
+
+namespace LToLocal.Rules.Tests
+{
+    public class PackOverlaysTests
+    {
+        private static string Cities()
+        {
+            var dir = new DirectoryInfo(TestContext.CurrentContext.TestDirectory);
+            while (dir != null && !Directory.Exists(Path.Combine(dir.FullName, "content"))) dir = dir.Parent;
+            return Path.Combine(dir!.FullName, "content", "cities");
+        }
+
+        [Test]
+        public void EveryPackLoadsItsCrossingsLanesAndZones()
+        {
+            int crossings = 0, lanes = 0, zones = 0;
+            foreach (var pack in Directory.GetDirectories(Cities()))
+            {
+                string P(string f) => Path.Combine(pack, f);
+                if (File.Exists(P("signalled_crossings.json")))
+                    foreach (var c in SignalledCrossing.ListFromJson(File.ReadAllText(P("signalled_crossings.json"))))
+                    {
+                        crossings++;
+                        Assert.That(c.Id, Is.Not.Empty); Assert.That(c.StopLines, Is.Not.Empty, c.Id); Assert.That(c.CycleS, Is.GreaterThan(10), c.Id);
+                    }
+                if (File.Exists(P("bus_lanes.json"))) lanes += LaneRestriction.ListFromJson(File.ReadAllText(P("bus_lanes.json")), true).Count;
+                if (File.Exists(P("cycle_lanes.json"))) lanes += LaneRestriction.ListFromJson(File.ReadAllText(P("cycle_lanes.json")), false).Count;
+                if (File.Exists(P("speed_zones.json")))
+                    foreach (var z in SpeedZone.ListFromJson(File.ReadAllText(P("speed_zones.json"))))
+                    {
+                        zones++;
+                        Assert.That(z.Mph, Is.InRange(5, 70), z.Id); Assert.That(z.LinkIds, Is.Not.Empty, z.Id);
+                    }
+            }
+            Assert.That(crossings, Is.GreaterThan(10));
+            Assert.That(lanes, Is.GreaterThan(3));
+            Assert.That(zones, Is.GreaterThan(50));
+        }
+
+        [Test]
+        public void BrokenJsonGivesEmptyLists()
+        {
+            Assert.That(SignalledCrossing.ListFromJson("{\"crossings\":[1]}"), Is.Empty);
+            Assert.That(LaneRestriction.ListFromJson("{\"lanes\":7}", true), Is.Empty);
+            Assert.That(SpeedZone.ListFromJson("{}"), Is.Empty);
+        }
+    }
+}
+
+namespace LToLocal.Rules.Tests
+{
+    public class SpeedZoneConsistencyTests
+    {
+        [TestCase("wolverhampton")]
+        [TestCase("wolverhampton-test-area")]
+        [TestCase("suburb_practice")]
+        [TestCase("rural_practice")]
+        [TestCase("ring_road_practice")]
+        [TestCase("coventry")]
+        [TestCase("queslett_roundabout")]
+        [TestCase("m54-j2")]
+        public void ZonesAgreeWithTheLimitsTheSimUses(string city)
+        {
+            var dir = new DirectoryInfo(TestContext.CurrentContext.TestDirectory);
+            while (dir != null && !Directory.Exists(Path.Combine(dir.FullName, "content"))) dir = dir.Parent;
+            string pack = Path.Combine(dir!.FullName, "content", "cities", city);
+            if (!File.Exists(Path.Combine(pack, "speed_zones.json"))) Assert.Ignore("no speed zones");
+            var g = new LToLocal.Sim.RoadPackGraph(LToLocal.Sim.RoadPack.Parse(File.ReadAllText(Path.Combine(pack, "roadpack.json")))).Graph;
+            var limits = g.Segments.Where(s => s.SourceId.Length > 0).GroupBy(s => s.SourceId).ToDictionary(x => x.Key, x => x.First().SpeedLimitMph);
+            var bad = new System.Collections.Generic.List<string>();
+            int checkedLinks = 0;
+            foreach (var z in SpeedZone.ListFromJson(File.ReadAllText(Path.Combine(pack, "speed_zones.json"))))
+                foreach (var id in z.LinkIds)
+                    if (limits.TryGetValue(id, out var mph)) { checkedLinks++; if (System.Math.Abs(mph - z.Mph) > 0.5 && bad.Count < 8) bad.Add($"{z.Id}/{id}: zone {z.Mph} mph, sim {mph} mph"); }
+            Assert.That(checkedLinks, Is.GreaterThan(0));
+            Assert.That(bad, Is.Empty, $"{city}: zone limit differs from the sim's limit");
+        }
+    }
+}

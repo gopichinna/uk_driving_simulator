@@ -140,11 +140,11 @@ namespace LToLocal.EditorTools
                         if ((wo["kind"] as string) != "school") continue;
                         heading = (float)LToLocal.Sim.MiniJson.Num(wo["heading"]);
                         var sign = new Vector3((float)LToLocal.Sim.MiniJson.Num(wo["x"]), 0, (float)LToLocal.Sim.MiniJson.Num(wo["z"]));
-                        at = sign - Quaternion.Euler(0, heading, 0) * Vector3.forward * 42f + Vector3.up * 8f; // back and up from the sign, clear of trees
+                        at = sign - Quaternion.Euler(0, heading, 0) * Vector3.forward * 34f + Quaternion.Euler(0, heading + 90f, 0) * Vector3.forward * 3f + Vector3.up * 3.5f; // a driver coming up to the sign, a little to the side to clear the roadside trees // back and up from the sign, clear of trees
                         break;
                     }
                 }
-                cam.transform.SetPositionAndRotation(at, Quaternion.Euler(id.Contains("school") ? 14f : 28f, heading, 0));
+                cam.transform.SetPositionAndRotation(at, Quaternion.Euler(id.Contains("school") ? 6f : 28f, heading, 0));
                 Save(cam, $"Builds/StoreShots/{s["id"]}.png");
             }
             Debug.Log("[LToLocal] Store screenshots written to Builds/StoreShots.");
