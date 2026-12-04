@@ -348,7 +348,7 @@ def _render_lesson_diagram(lesson_id: str) -> _Canvas:
         c.polyline_arrow([(436, 700), (436, 580), (360, 512), (180, 512)])
         return c
 
-    if "rural-roads" in lesson_id:
+    if "rural-roads" in lesson_id or "people-in-the-road" in lesson_id:
         c.rect(362, 0, 300, SIZE, ROAD)
         c.geom.centrelines.append((512.0, 960.0, 512.0, 60.0))
         for y in range(0, SIZE, 60):
