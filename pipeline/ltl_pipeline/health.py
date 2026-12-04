@@ -271,12 +271,136 @@ def generate_health_report(repo_root: Path = REPO_ROOT) -> str:
             "",
         ]
     )
-    return "\n".join(lines)
+    return "\n".join(lines) + "\n" + "\n".join(_collect_pack_and_lesson_health(repo_root))
+
+
+def _collect_pack_and_lesson_health(repo_root: Path) -> list[str]:
+    """Build per-pack and per-lesson coverage sections sorted by most-blocking gaps."""
+    pack_checks = [
+        "roadpack.json",
+        "QA.md",
+        "SOURCE.md",
+        "buildings.json",
+        "roundabout_lanes.json",
+        "dual_carriageways.json",
+        "slip_joins.json",
+        "signalled_crossings.json",
+        "zebra_crossings.json",
+        "bus_lanes.json",
+        "cycle_lanes.json",
+        "speed_zones.json",
+    ]
+    cities_dir = repo_root / "content" / "cities"
+    pack_rows: list[tuple[str, int, list[str]]] = []
+    if cities_dir.is_dir():
+        for pdir in sorted(p for p in cities_dir.iterdir() if p.is_dir()):
+            missing = [f for f in pack_checks if not (pdir / f).is_file()]
+            pack_rows.append((pdir.name, len(pack_checks) - len(missing), missing))
+    pack_rows.sort(key=lambda r: (-len(r[2]), r[0]))
+
+    lessons_dir = repo_root / "content" / "lessons" / "gb"
+    voice_manifest = json.loads(
+        (repo_root / "content" / "audio" / "voice" / "en" / "manifest.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    voice_keys = {e.get("key", "") for e in voice_manifest.get("entries", [])}
+    rules_en = json.loads(
+        (repo_root / "content" / "countries" / "gb" / "strings" / "en" / "rules.json").read_text(
+            encoding="utf-8"
+        )
+    ).get("rules", {})
+    theory_rules: set[str] = set()
+    theory_dir = repo_root / "content" / "theory"
+    if theory_dir.is_dir():
+        for tp in theory_dir.glob("*.json"):
+            td = json.loads(tp.read_text(encoding="utf-8"))
+            for q in td.get("questions", []):
+                theory_rules.update(q.get("ruleIds", []))
+
+    checks = (
+        "voice",
+        ".tip",
+        "diagram",
+        "badge",
+        "quiz",
+        "variants",
+        "summary",
+        "revision",
+        "theory",
+    )
+    gap_counts: dict[str, int] = {k: 0 for k in checks}
+    lesson_rows: list[tuple[str, list[str], dict[str, bool]]] = []
+    for lf in sorted(lessons_dir.glob("[0-9][0-9]-*.json")):
+        d = json.loads(lf.read_text(encoding="utf-8"))
+        lid = d["id"]
+        rids = set(d["learnCard"].get("ruleIds", []))
+        for sc in d["scenarios"]:
+            rids.update(sc.get("rulesJudged", []))
+        diag = d["learnCard"].get("diagram")
+        status = {
+            "voice": f"lesson.{lid}.learn" in voice_keys,
+            ".tip": bool(rids) and all(bool(rules_en.get(r, {}).get("tip")) for r in rids),
+            "diagram": bool(diag and (repo_root / diag).is_file()),
+            "badge": (lessons_dir / "badges" / f"{lid}.png").is_file(),
+            "quiz": (lessons_dir / "quiz" / f"{lid}.json").is_file(),
+            "variants": any(bool(sc.get("variations")) for sc in d["scenarios"]),
+            "summary": bool(d.get("summary")),
+            "revision": bool(d.get("recap")),
+            "theory": bool(rids & theory_rules),
+        }
+        missing = [k for k in checks if not status[k]]
+        for k in missing:
+            gap_counts[k] += 1
+        lesson_rows.append((lid, missing, status))
+
+    sorted_gaps = sorted(gap_counts.items(), key=lambda kv: (-kv[1], kv[0]))
+    lesson_rows.sort(key=lambda r: (-len(r[1]), r[0]))
+
+    out = [
+        "",
+        "## Per-Pack Coverage (Sorted by Missing Items)",
+        "",
+        "| Pack | Present | Missing |",
+        "|---|---|---|",
+    ]
+    for name, present, missing in pack_rows:
+        miss_str = ", ".join(f"`{m}`" for m in missing) if missing else "None"
+        out.append(f"| `{name}` | {present}/{len(pack_checks)} | {miss_str} |")
+
+    out.extend(
+        [
+            "",
+            "## Lesson Asset Gaps (Sorted by Lessons Blocked)",
+            "",
+            "| Asset | Lessons Missing |",
+            "|---|---|",
+        ]
+    )
+    for key, cnt in sorted_gaps:
+        out.append(f"| `{key}` | {cnt}/{len(lesson_rows)} |")
+
+    out.extend(
+        [
+            "",
+            "## Per-Lesson Asset Matrix (Sorted by Most Missing)",
+            "",
+            "| Lesson | voice | .tip | diagram | badge | quiz | variants | summary | revision |"
+            " theory | Missing |",
+            "|---|---|---|---|---|---|---|---|---|---|---|",
+        ]
+    )
+    for lid, missing, st in lesson_rows:
+        marks = " | ".join("ok" if st[k] else "MISSING" for k in checks)
+        out.append(f"| `{lid}` | {marks} | {len(missing)} |")
+    out.append("")
+    return out
 
 
 def write_health_report(out_path: Path = OUT_PATH) -> Path:
     """Write docs/CONTENT_HEALTH.md."""
-    out_path.write_text(generate_health_report(), encoding="utf-8")
+    repo_root = out_path.parents[1]
+    out_path.write_text(generate_health_report(repo_root), encoding="utf-8")
     return out_path
 
 
