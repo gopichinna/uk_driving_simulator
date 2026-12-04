@@ -8,7 +8,7 @@ namespace LToLocal.Rules
     {
         public sealed class Card
         {
-            public string Rule = "", Why = "", Mistake = "", HighwayCode = "", Tip = "";
+            public string Rule = "", Why = "", Mistake = "", HighwayCode = "", Tip = "", MinorNote = "", SeriousNote = "";
         }
 
         public static readonly RuleExplainers Empty = new RuleExplainers();
@@ -39,6 +39,8 @@ namespace LToLocal.Rules
                     {
                         Rule = o.Get("rule") as string ?? "", Why = o.Get("why") as string ?? "", Mistake = o.Get("mistake") as string ?? "",
                         HighwayCode = o.Get("hcRule") as string ?? "", Tip = o.Get("tip") as string ?? "",
+                        MinorNote = (o.Get("severityNotes") as Dictionary<string, object?>)?.Get("minor") as string ?? "",
+                        SeriousNote = (o.Get("severityNotes") as Dictionary<string, object?>)?.Get("serious") as string ?? "",
                     };
                 }
             return result;

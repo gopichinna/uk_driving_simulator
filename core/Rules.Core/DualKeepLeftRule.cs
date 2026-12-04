@@ -22,6 +22,9 @@ namespace LToLocal.Rules
         private double _since = double.NaN;
         private bool _reported;
 
+        /// <summary>Links with a climbing or overtaking lane (from dual_carriageways.json): the lane layout there is not a plain keep-left road, so they are not judged.</summary>
+        public HashSet<string> SkipLinks { get; } = new HashSet<string>();
+
         public double MinLimitMph = 40, AfterS = 10, ClearAheadM = 40, JunctionM = 120, MinSpeedMps = 8;
 
         public DualKeepLeftRule(LaneGraph graph, DrivingSide side = DrivingSide.Left)
@@ -71,7 +74,7 @@ namespace LToLocal.Rules
         {
             var pos = CarBody.Centre(f.Ego);
             var seg = _g.Nearest(pos, out double s, out double d, lanesOnly: true);
-            if (seg == null || d > 2.5 || seg.Group < 0 || seg.SpeedLimitMph < MinLimitMph) { Reset(); return; }
+            if (seg == null || d > 2.5 || seg.Group < 0 || seg.SpeedLimitMph < MinLimitMph || SkipLinks.Contains(seg.SourceId)) { Reset(); return; }
             int index = LaneIndex(seg, s);
             if (index <= 0) { Reset(); return; }                                    // nearside lane, or not a multi-lane road
             if (seg.EndNode >= 0 && seg.Length - s < JunctionM) { _since = double.NaN; return; }

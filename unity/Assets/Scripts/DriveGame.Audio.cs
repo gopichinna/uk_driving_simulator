@@ -107,6 +107,15 @@ namespace LToLocal.Game
             // The coach has up to three wordings per fault (key, key.v2, key.v3): pick one at random.
             string[] variants = { key, key + ".v2", key + ".v3" };
             string pick = variants[Random.Range(0, variants.Length)];
+            // Second time you make the same fault this drive, the coach gives the tip instead ("what to do next time").
+            int before = 0;
+            foreach (var prev in _driveEvents) if (prev.RuleId == e.RuleId && prev.Outcome == RuleOutcome.Violation) before++;
+            if (before >= 1)
+            {
+                string tipKey = $"voice.{e.RuleId}.tip";
+                if (!_voiceClips.TryGetValue(tipKey, out var tipClip)) { tipClip = Resources.Load<AudioClip>($"Content/audio/voice/{tipKey}"); _voiceClips[tipKey] = tipClip; }
+                if (tipClip != null) pick = tipKey;
+            }
             if (!_voiceClips.TryGetValue(pick, out var clip))
             {
                 clip = Resources.Load<AudioClip>($"Content/audio/voice/{pick}");

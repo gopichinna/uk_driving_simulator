@@ -1,0 +1,93 @@
+{
+  "stringsFormatVersion": "0.1",
+  "country": "GB",
+  "language": "en",
+  "kind": "rule_topics",
+  "topics": [
+    {
+      "id": "speed_and_space",
+      "title": "Speed and space",
+      "description": "Match your speed to road signs and leave a safe gap.",
+      "ruleIds": [
+        "GB.SPD.OVER_LIMIT",
+        "GB.GAP.TWO_SECOND"
+      ]
+    },
+    {
+      "id": "lane_position",
+      "title": "Lane position",
+      "description": "Keep left when clear and check blind spots before moving lanes.",
+      "ruleIds": [
+        "GB.POS.KEEP_LEFT",
+        "GB.POS.DUAL_KEEP_LEFT",
+        "GB.OBS.LANE_CHANGE"
+      ]
+    },
+    {
+      "id": "signals",
+      "title": "Signals",
+      "description": "Give clear early signals and cancel them promptly after turning.",
+      "ruleIds": [
+        "GB.SIG.TIMELY",
+        "GB.SIG.MISLEADING"
+      ]
+    },
+    {
+      "id": "traffic_lights",
+      "title": "Traffic lights",
+      "description": "Stop cleanly on red and amber and keep cycle boxes free.",
+      "ruleIds": [
+        "GB.TL.RED",
+        "GB.TL.AMBER",
+        "GB.TL.RED_AMBER",
+        "GB.TL.ASL"
+      ]
+    },
+    {
+      "id": "junctions",
+      "title": "Junctions",
+      "description": "Give way, stop at Stop signs, and keep box junctions clear.",
+      "ruleIds": [
+        "GB.JCT.GIVE_WAY",
+        "GB.JCT.STOP_SIGN",
+        "GB.JCT.TURN_NEAR",
+        "GB.JCT.TURN_FAR_GAP",
+        "GB.JCT.BOX"
+      ]
+    },
+    {
+      "id": "roundabouts",
+      "title": "Roundabouts",
+      "description": "Give way right, pick the right lane, and signal your exit.",
+      "ruleIds": [
+        "GB.RBT.GIVE_WAY_RIGHT",
+        "GB.RBT.APPROACH_LANE",
+        "GB.RBT.SIGNAL_APPROACH",
+        "GB.RBT.SIGNAL_EXIT",
+        "GB.RBT.STAY_IN_LANE",
+        "GB.RBT.WRONG_WAY",
+        "GB.RBT.MINI"
+      ]
+    },
+    {
+      "id": "crossings",
+      "title": "Pedestrian crossings",
+      "description": "Stop for people at zebra crossings and never pass inside zig-zags.",
+      "ruleIds": [
+        "GB.XNG.ZEBRA",
+        "GB.XNG.ZIGZAG_OVERTAKE"
+      ]
+    },
+    {
+      "id": "vulnerable_users",
+      "title": "Vulnerable road users",
+      "description": "Give cyclists, pedestrians, and school zones extra room and lower speed.",
+      "ruleIds": [
+        "GB.VRU.PASS_CYCLIST",
+        "GB.VRU.PASS_PEDESTRIAN",
+        "GB.JCT.H2_PEDESTRIANS",
+        "GB.SCH.SLOW"
+      ]
+    }
+  ]
+}

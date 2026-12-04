@@ -91,6 +91,8 @@ namespace LToLocal.EditorTools
                 ("../content/countries/gb/strings/en/ui.json", "ui.json"),
                 ("../content/countries/gb/strings/en/rules.json", "rules.json"),
                 ("../content/countries/gb/strings/en/explainers.json", "explainers.json"),
+                ("../content/countries/gb/strings/en/rule_topics.json", "rule_topics.json"),
+                ("../content/countries/gb/strings/en/help.json", "help.json"),
                 ("../content/countries/gb/test_marking.yaml", "test_marking.txt"),
                 ("../content/cities/wolverhampton/roadpack.json", "wolverhampton_roadpack.json"),
                 ("../content/cities/wolverhampton/pois.json", "wolverhampton_pois.json"),
@@ -102,6 +104,14 @@ namespace LToLocal.EditorTools
                 ("../content/cities/wolverhampton-test-area/warning_signs.json", "wolverhampton_test_area_warning_signs.json"),
                 ("../content/cities/m54-j2/roadpack.json", "m54_j2_roadpack.json"),
                 ("../content/cities/m54-j2/pois.json", "m54_j2_pois.json"),
+                ("../content/cities/coventry/dual_carriageways.json", "coventry_dual_carriageways.json"),
+                ("../content/cities/m54-j2/dual_carriageways.json", "m54_j2_dual_carriageways.json"),
+                ("../content/cities/queslett_roundabout/dual_carriageways.json", "queslett_roundabout_dual_carriageways.json"),
+                ("../content/cities/ring_road_practice/dual_carriageways.json", "ring_road_practice_dual_carriageways.json"),
+                ("../content/cities/rural_practice/dual_carriageways.json", "rural_practice_dual_carriageways.json"),
+                ("../content/cities/suburb_practice/dual_carriageways.json", "suburb_practice_dual_carriageways.json"),
+                ("../content/cities/wolverhampton/dual_carriageways.json", "wolverhampton_dual_carriageways.json"),
+                ("../content/cities/wolverhampton-test-area/dual_carriageways.json", "wolverhampton_test_area_dual_carriageways.json"),
                 ("../content/cities/coventry/mini_roundabouts.json", "coventry_mini_roundabouts.json"),
                 ("../content/cities/m54-j2/mini_roundabouts.json", "m54_j2_mini_roundabouts.json"),
                 ("../content/cities/queslett_roundabout/mini_roundabouts.json", "queslett_roundabout_mini_roundabouts.json"),
@@ -157,6 +167,7 @@ namespace LToLocal.EditorTools
             ConvertAudioDir("../content/audio/sfx", $"{dest}/audio/sfx", _ => true); // free CC0 recordings (owner chose free sounds only)
             ConvertAudioDir("../content/audio/voice/en", $"{dest}/audio/voice", _ => true);
             AssetDatabase.Refresh();
+            ApplyAudioCompression();
         }
 
         private static void ConvertAudioDir(string from, string to, System.Func<string, bool> keep)

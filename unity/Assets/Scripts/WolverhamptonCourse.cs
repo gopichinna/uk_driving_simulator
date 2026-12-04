@@ -120,6 +120,7 @@ namespace LToLocal.Game
             foreach (var l in b.Pack.Links) if (l.Sidewalk != "none") pavedLinks.Add(l.Id);
             _rules = new TownRules(b.Graph, DrivingSide.Left, ringLinks, laneData, id => laneOf.TryGetValue(id, out var v) ? v : ((string, int)?)null, id => pavedLinks.Contains(id), _minis);
             var (schoolCentres, schoolHeadings, schoolExtents) = LoadSchoolZones();
+            LoadClimbingLanes();
             _school = new SchoolSlowRule(schoolCentres, schoolHeadings, schoolExtents);
             _keepLeft = new KeepLeftRule(b.Graph, DrivingSide.Left);
             for (int i = 0; i < b.Signals.GroupCount; i++) _lights.Add(LightState.Red);
@@ -128,6 +129,18 @@ namespace LToLocal.Game
                 foreach (var t in signalsRoot.GetComponentsInChildren<Transform>(true))
                     if (t.name.StartsWith("SignalHead_g") && int.TryParse(t.name.Substring("SignalHead_g".Length), out int group))
                         _heads.Add((group, Lamp(t, "Red"), Lamp(t, "Amber"), Lamp(t, "Green")));
+        }
+
+        /// <summary>Links with a climbing or overtaking lane (dual_carriageways.json) are left out of the keep-left-on-a-dual-carriageway rule.</summary>
+        private void LoadClimbingLanes()
+        {
+            var asset = Resources.Load<TextAsset>($"Content/{resourcePrefix}_dual_carriageways");
+            if (asset == null || !(MiniJson.Parse(asset.text) is Dictionary<string, object> root) || !root.TryGetValue("links", out var list)) return;
+            foreach (var o in MiniJson.Arr(list))
+            {
+                var d = MiniJson.Obj(o);
+                if (d.TryGetValue("climbingLane", out var c) && c is bool cb && cb) _rules.DualKeepLeft.SkipLinks.Add((string)d["linkId"]);
+            }
         }
 
         /// <summary>School warning signs from the pack's warning_signs.json: where each one stands and the way its traffic is going.</summary>

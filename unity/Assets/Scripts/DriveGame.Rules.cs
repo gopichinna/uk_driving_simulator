@@ -42,13 +42,27 @@ namespace LToLocal.Game
             y += H * 0.08f;
 
             var ids = Explainers.Ids();
-            var byTopic = new SortedDictionary<string, List<string>>();
-            foreach (var id in ids)
+            var groups = new List<KeyValuePair<string, List<string>>>();
+            var placed = new HashSet<string>();
+            foreach (var topic in Topics.Topics)            // the learner-friendly topics, in the order they are listed
             {
-                string t = TopicOf(id);
-                if (!byTopic.TryGetValue(t, out var l)) byTopic[t] = l = new List<string>();
-                l.Add(id);
+                var members = topic.RuleIds.FindAll(id => Explainers.For(id) != null);
+                foreach (var id in members) placed.Add(id);
+                if (members.Count > 0) groups.Add(new KeyValuePair<string, List<string>>(topic.Title, members));
             }
+            var rest = ids.FindAll(id => !placed.Contains(id)); // rules without a topic yet: grouped by the area in their id
+            if (rest.Count > 0)
+            {
+                var byArea = new SortedDictionary<string, List<string>>();
+                foreach (var id in rest)
+                {
+                    string t = TopicOf(id);
+                    if (!byArea.TryGetValue(t, out var l)) byArea[t] = l = new List<string>();
+                    l.Add(id);
+                }
+                foreach (var kv in byArea) groups.Add(kv);
+            }
+            var byTopic = groups;
             float rowH = H * 0.075f, headH = H * 0.06f, content = 0;
             foreach (var kv in byTopic) content += headH + kv.Value.Count * (rowH + 4);
             var view = new Rect(x, y, w, H * 0.86f - y);

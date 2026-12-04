@@ -11,7 +11,7 @@ namespace LToLocal.Game
     /// </summary>
     public sealed partial class DriveGame
     {
-        private enum Mode { Driving, Debrief, Replay, Settings, LessonMenu, LearnCard, ScenarioDone, Quiz, LessonDone, TheoryMenu, Theory, TheoryReview, TheoryResult, TheoryWrong, RulesList, RuleCard }
+        private enum Mode { Driving, Debrief, Replay, Settings, LessonMenu, LearnCard, ScenarioDone, Quiz, LessonDone, TheoryMenu, Theory, TheoryReview, TheoryResult, TheoryWrong, RulesList, RuleCard, Help }
         private Mode _mode = Mode.Driving;
 
         private readonly DriveRecorder _recorder = new DriveRecorder();
@@ -30,11 +30,15 @@ namespace LToLocal.Game
         private static UiStrings s_ui;
         private static RuleStrings s_rules;
         private static RuleExplainers s_explainers;
+        private static RuleTopics s_topics;
+        private static HelpPages s_help;
         private static TestMarking s_marking;
 
         private static UiStrings Ui => s_ui ??= Load("Content/ui", UiStrings.FromJson, UiStrings.Empty);
         private static RuleStrings Rules => s_rules ??= Load("Content/rules", RuleStrings.FromJson, RuleStrings.Empty);
         private static RuleExplainers Explainers => s_explainers ??= Load("Content/explainers", RuleExplainers.FromJson, RuleExplainers.Empty);
+        private static RuleTopics Topics => s_topics ??= Load("Content/rule_topics", RuleTopics.FromJson, RuleTopics.Empty);
+        private static HelpPages Help => s_help ??= Load("Content/help", HelpPages.FromJson, HelpPages.Empty);
         private static TestMarking Marking => s_marking ??= Load("Content/test_marking", TestMarking.FromYaml, new TestMarking());
 
         private static T Load<T>(string path, System.Func<string, T> parse, T fallback)
@@ -155,6 +159,7 @@ namespace LToLocal.Game
                 case Mode.TheoryWrong: DrawTheoryWrong(W, H); break;
                 case Mode.RulesList: DrawRulesList(W, H); break;
                 case Mode.RuleCard: DrawRuleCard(W, H); break;
+                case Mode.Help: DrawHelp(W, H); break;
             }
         }
 
@@ -214,7 +219,7 @@ namespace LToLocal.Game
             {
                 float rowH = H * 0.085f, headH = H * 0.06f;
                 float content = 0;
-                foreach (var g in s.Groups) content += headH + (Explainers.For(g.RuleId) != null ? H * 0.1f : 0) + g.Faults.Count * (rowH + 4) + 8;
+                foreach (var g in s.Groups) content += headH + (Explainers.For(g.RuleId) != null ? H * 0.16f : 0) + g.Faults.Count * (rowH + 4) + 8;
                 _scroll = GUI.BeginScrollView(view, _scroll, new Rect(0, 0, w - 30, content));
                 float cy = 0;
                 foreach (var g in s.Groups)
@@ -228,8 +233,12 @@ namespace LToLocal.Game
                     if (card != null)
                     {
                         // The short "why it matters" card for this rule, so every fault comes with a reason.
-                        GUI.Label(new Rect(H * 0.03f, cy, w - 30 - H * 0.03f, H * 0.1f), $"{card.Rule} Why: {card.Why} Common mistake: {card.Mistake}", _smallStyle);
-                        cy += H * 0.1f;
+                        string note = g.Worst >= Severity.Serious ? card.SeriousNote : card.MinorNote;
+                        string text = $"{card.Rule} Why: {card.Why} Common mistake: {card.Mistake}"
+                            + (note.Length > 0 ? $" Why this one counted as {SeverityWord(g.Worst).ToLower()}: {note}" : "")
+                            + (card.Tip.Length > 0 ? $" Next time: {card.Tip}" : "");
+                        GUI.Label(new Rect(H * 0.03f, cy, w - 30 - H * 0.03f, H * 0.16f), text, _smallStyle);
+                        cy += H * 0.16f;
                     }
                     foreach (var e in g.Faults)
                     {
@@ -342,7 +351,8 @@ namespace LToLocal.Game
             }
 
             if (GUI.Button(new Rect(x, y + bh + H * 0.02f, bw * 1.4f, bh * 0.9f), "Copy bug report", _buttonStyle)) CopyBugReport();
-            if (_bugReportStatus.Length > 0) GUI.Label(new Rect(x + bw * 1.4f + W * 0.02f, y + bh + H * 0.02f, W * 0.4f, bh * 0.9f), _bugReportStatus, _smallStyle);
+            if (GUI.Button(new Rect(x + bw * 1.4f + W * 0.02f, y + bh + H * 0.02f, bw, bh * 0.9f), "How to play", _buttonStyle)) { _helpPage = 0; SetMode(Mode.Help); }
+            if (_bugReportStatus.Length > 0) GUI.Label(new Rect(x, y + bh * 1.9f + H * 0.04f, W * 0.8f, bh * 0.6f), _bugReportStatus, _smallStyle);
 
             if (GUI.Button(new Rect(W * 0.5f - bw / 2, H - bh - H * 0.04f, bw, bh), Ui.Get("settings.close", "Close"), _buttonStyle))
                 SetMode(Mode.Driving);

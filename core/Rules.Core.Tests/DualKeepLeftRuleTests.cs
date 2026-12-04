@@ -52,6 +52,15 @@ namespace LToLocal.Rules.Tests
         }
 
         [Test]
+        public void LinksWithAClimbingLaneAreNotJudged()
+        {
+            var b = Build(); var rule = new DualKeepLeftRule(b.Graph);
+            var lanes = Road(b, rule);
+            rule.SkipLinks.Add(lanes[1].SourceId);
+            Assert.That(Drive(b, rule, lanes[1]), Is.Empty);
+        }
+
+        [Test]
         public void TheLeftLaneIsFine()
         {
             var b = Build(); var rule = new DualKeepLeftRule(b.Graph);
