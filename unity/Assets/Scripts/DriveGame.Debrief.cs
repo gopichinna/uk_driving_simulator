@@ -11,7 +11,7 @@ namespace LToLocal.Game
     /// </summary>
     public sealed partial class DriveGame
     {
-        private enum Mode { Driving, Debrief, Replay, Settings, LessonMenu, LearnCard, ScenarioDone, Quiz, LessonDone, TheoryMenu, Theory, TheoryReview, TheoryResult, TheoryWrong }
+        private enum Mode { Driving, Debrief, Replay, Settings, LessonMenu, LearnCard, ScenarioDone, Quiz, LessonDone, TheoryMenu, Theory, TheoryReview, TheoryResult, TheoryWrong, RulesList, RuleCard }
         private Mode _mode = Mode.Driving;
 
         private readonly DriveRecorder _recorder = new DriveRecorder();
@@ -153,6 +153,8 @@ namespace LToLocal.Game
                 case Mode.TheoryReview: DrawTheoryReview(W, H); break;
                 case Mode.TheoryResult: DrawTheoryResult(W, H); break;
                 case Mode.TheoryWrong: DrawTheoryWrong(W, H); break;
+                case Mode.RulesList: DrawRulesList(W, H); break;
+                case Mode.RuleCard: DrawRuleCard(W, H); break;
             }
         }
 

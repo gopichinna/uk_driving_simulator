@@ -22,12 +22,13 @@ namespace LToLocal.Game
         {
             if (m == Mode.LessonMenu) return ref _menuScroll;
             if (m == Mode.TheoryMenu) return ref _theoryScroll;
+            if (m == Mode.RulesList) return ref _rulesScroll;
             return ref _noScroll;
         }
 
         private void UpdateTouchScroll()
         {
-            if (_mode != Mode.LessonMenu && _mode != Mode.TheoryMenu)
+            if (_mode != Mode.LessonMenu && _mode != Mode.TheoryMenu && _mode != Mode.RulesList)
             {
                 _scrollFinger = -1; _scrollDragging = _scrollBlock = false; _scrollVelocity = 0;
                 _touchScrollRect = Rect.zero;

@@ -1,0 +1,111 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace LToLocal.Game
+{
+    /// <summary>
+    /// The Rules screen: every rule the game judges, grouped by topic, each with its card (what it says, why it matters, the common mistake).
+    /// Opened from the Lessons menu.
+    /// </summary>
+    public sealed partial class DriveGame
+    {
+        private Vector2 _rulesScroll;
+        private string _openRuleId = "";
+
+        private static readonly Dictionary<string, string> TopicNames = new Dictionary<string, string>
+        {
+            ["POS"] = "Road position", ["SPD"] = "Speed", ["JCT"] = "Junctions", ["TL"] = "Traffic lights", ["RBT"] = "Roundabouts",
+            ["SIG"] = "Signals", ["XNG"] = "Crossings", ["VRU"] = "Cyclists, walkers and horses", ["GAP"] = "Following distance",
+            ["OBS"] = "Looking and observation", ["MWY"] = "Motorways", ["SCH"] = "Schools", ["OVT"] = "Overtaking", ["WX"] = "Weather",
+            ["BUS"] = "Buses", ["EMG"] = "Emergency vehicles",
+        };
+
+        private static string TopicOf(string ruleId)
+        {
+            var parts = ruleId.Split('.');
+            return parts.Length > 1 && TopicNames.TryGetValue(parts[1], out var n) ? n : "Other";
+        }
+
+        private void OpenRulesList()
+        {
+            _rulesScroll = Vector2.zero;
+            SetMode(Mode.RulesList);
+        }
+
+        private void DrawRulesList(float W, float H)
+        {
+            Fill(new Rect(0, 0, W, H), new Color(0.05f, 0.06f, 0.08f, 0.95f));
+            float x = W * 0.1f, w = W * 0.8f, y = H * 0.04f;
+            GUI.Label(new Rect(x, y, w, H * 0.08f), "Rules", _bigStyle);
+            y += H * 0.09f;
+            GUI.Label(new Rect(x, y, w, H * 0.06f), "Every rule the game checks, in plain English. Tap one for a short card.", _smallStyle);
+            y += H * 0.08f;
+
+            var ids = Explainers.Ids();
+            var byTopic = new SortedDictionary<string, List<string>>();
+            foreach (var id in ids)
+            {
+                string t = TopicOf(id);
+                if (!byTopic.TryGetValue(t, out var l)) byTopic[t] = l = new List<string>();
+                l.Add(id);
+            }
+            float rowH = H * 0.075f, headH = H * 0.06f, content = 0;
+            foreach (var kv in byTopic) content += headH + kv.Value.Count * (rowH + 4);
+            var view = new Rect(x, y, w, H * 0.86f - y);
+            _touchScrollRect = view;
+            _rulesScroll = GUI.BeginScrollView(view, _rulesScroll, new Rect(0, 0, w - 30, content));
+            float cy = 0;
+            foreach (var kv in byTopic)
+            {
+                GUI.color = new Color(1f, 0.85f, 0.4f);
+                GUI.Label(new Rect(0, cy, w - 30, headH), kv.Key, _textStyle);
+                GUI.color = Color.white;
+                cy += headH;
+                foreach (var id in kv.Value)
+                {
+                    string title = Rules.For(id)?.Title;
+                    if (GUI.Button(new Rect(0, cy, w - 30, rowH), string.IsNullOrEmpty(title) ? id : title, _rowStyle) && !_scrollBlock)
+                    {
+                        _openRuleId = id;
+                        SetMode(Mode.RuleCard);
+                    }
+                    cy += rowH + 4;
+                }
+            }
+            GUI.EndScrollView();
+
+            float bw = W * 0.22f, bh = H * 0.09f;
+            if (GUI.Button(new Rect(W * 0.5f - bw / 2, H - bh - H * 0.03f, bw, bh), "Back", _buttonStyle)) OpenLessonMenu();
+        }
+
+        private void DrawRuleCard(float W, float H)
+        {
+            var card = Explainers.For(_openRuleId);
+            if (card == null) { SetMode(Mode.RulesList); return; }
+            Fill(new Rect(0, 0, W, H), new Color(0.05f, 0.06f, 0.08f, 0.95f));
+            float x = W * 0.1f, w = W * 0.8f, y = H * 0.04f;
+            string title = Rules.For(_openRuleId)?.Title;
+            GUI.Label(new Rect(x, y, w, H * 0.1f), string.IsNullOrEmpty(title) ? _openRuleId : title, _bigStyle);
+            y += H * 0.12f;
+            void Block(string head, string body)
+            {
+                if (string.IsNullOrEmpty(body)) return;
+                GUI.color = new Color(1f, 0.85f, 0.4f);
+                GUI.Label(new Rect(x, y, w, H * 0.06f), head, _textStyle);
+                GUI.color = Color.white;
+                y += H * 0.065f;
+                float bh = _textStyle.CalcHeight(new GUIContent(body), w);
+                GUI.Label(new Rect(x, y, w, bh), body, _textStyle);
+                y += bh + H * 0.03f;
+            }
+            Block("The rule", card.Rule);
+            Block("Why it matters", card.Why);
+            Block("A common mistake", card.Mistake);
+            Block("Next time", card.Tip);
+            if (!string.IsNullOrEmpty(card.HighwayCode)) GUI.Label(new Rect(x, y, w, H * 0.06f), "Highway Code " + card.HighwayCode, _smallStyle);
+
+            float bwid = W * 0.22f, bhei = H * 0.09f;
+            if (GUI.Button(new Rect(W * 0.5f - bwid / 2, H - bhei - H * 0.03f, bwid, bhei), "Back", _buttonStyle)) SetMode(Mode.RulesList);
+        }
+    }
+}

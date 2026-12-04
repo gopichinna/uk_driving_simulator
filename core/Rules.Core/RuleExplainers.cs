@@ -17,6 +17,14 @@ namespace LToLocal.Rules
 
         public int Count => _cards.Count;
 
+        /// <summary>Rule ids that have a card, in order.</summary>
+        public List<string> Ids()
+        {
+            var ids = new List<string>(_cards.Keys);
+            ids.Sort(System.StringComparer.Ordinal);
+            return ids;
+        }
+
         public Card? For(string ruleId) => _cards.TryGetValue(ruleId, out var c) ? c : null;
 
         public static RuleExplainers FromJson(string json)
