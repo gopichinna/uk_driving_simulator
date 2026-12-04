@@ -11,7 +11,7 @@
     "packId": { "type": "string", "pattern": "^[a-z0-9_-]+$" },
     "routes": {
       "type": "array",
-      "minItems": 20,
+      "minItems": 1,
       "maxItems": 40,
       "items": { "$ref": "#/$defs/pedRoute" }
     }
@@ -29,6 +29,7 @@
       "additionalProperties": false,
       "properties": {
         "id": { "type": "string", "pattern": "^[a-z0-9_-]+$" },
+        "kind": { "enum": ["crossing", "along_pavement", "along_road"] },
         "points": {
           "type": "array",
           "minItems": 2,
