@@ -118,7 +118,9 @@
       "passCriteria": {
         "maxMinor": 2,
         "maxSerious": 0
-      }
+      },
+      "label": "Different junction",
+      "blurb": "Try the same rules at a different road junction."
     },
     {
       "id": "s5_36_rural_bends_c",
@@ -142,11 +144,16 @@
       "passCriteria": {
         "maxMinor": 1,
         "maxSerious": 0
-      }
+      },
+      "label": "Busier road",
+      "blurb": "Handle heavier traffic with tighter minor-fault limits."
     }
   ],
   "recap": [
     "Slow down before bends, narrow lanes, and blind crests.",
     "Keep left and give cyclists at least 1.5 metres."
-  ]
+  ],
+  "difficulty": 3,
+  "estimatedMinutes": 5,
+  "summary": "The speed limit is a maximum, not a target on narrow rural roads."
 }

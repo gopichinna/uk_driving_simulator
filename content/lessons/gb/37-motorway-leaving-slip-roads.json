@@ -114,7 +114,9 @@
       "passCriteria": {
         "maxMinor": 2,
         "maxSerious": 0
-      }
+      },
+      "label": "Different junction",
+      "blurb": "Try the same rules at a different road junction."
     },
     {
       "id": "s6_37_mwy_countdown_c",
@@ -138,11 +140,16 @@
       "passCriteria": {
         "maxMinor": 1,
         "maxSerious": 0
-      }
+      },
+      "label": "Busier road",
+      "blurb": "Handle heavier traffic with tighter minor-fault limits."
     }
   ],
   "recap": [
     "Move left in good time at the 300, 200, 100 yard markers.",
     "Signal early and slow down only on the exit slip road."
-  ]
+  ],
+  "difficulty": 3,
+  "estimatedMinutes": 5,
+  "summary": "Move into the left-hand lane in good time and signal left early."
 }

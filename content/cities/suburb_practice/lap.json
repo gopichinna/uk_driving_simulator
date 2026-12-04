@@ -76,6 +76,128 @@
         "roundabout",
         "signals"
       ]
+    },
+    {
+      "id": "suburb-practice-left-turns-lap",
+      "name": "suburb_practice left-turns lap",
+      "description": "Careful 2-4 minute lap favouring left turns and straight-ahead links.",
+      "estimatedMinutes": 3.29,
+      "expectedResult": {
+        "faults": 0
+      },
+      "start": {
+        "linkId": "l_101008255_0",
+        "offsetM": 5
+      },
+      "links": [
+        {
+          "linkId": "l_101008255_0",
+          "direction": "forward"
+        },
+        {
+          "linkId": "l_101008255_1",
+          "direction": "forward"
+        },
+        {
+          "linkId": "l_643936649_0",
+          "direction": "forward"
+        },
+        {
+          "linkId": "l_643936649_1",
+          "direction": "forward"
+        },
+        {
+          "linkId": "l_643936649_2",
+          "direction": "forward"
+        },
+        {
+          "linkId": "l_31959651_0",
+          "direction": "forward"
+        },
+        {
+          "linkId": "l_31959651_1",
+          "direction": "forward"
+        }
+      ],
+      "features": [
+        "roundabout",
+        "signals"
+      ]
+    },
+    {
+      "id": "suburb-practice-roundabouts-right-lap",
+      "name": "suburb_practice roundabouts and right-turns lap",
+      "description": "Careful 2-4 minute lap covering roundabouts and right turns.",
+      "estimatedMinutes": 2.25,
+      "expectedResult": {
+        "faults": 0
+      },
+      "start": {
+        "linkId": "l_101008255_0",
+        "offsetM": 5
+      },
+      "links": [
+        {
+          "linkId": "l_101008255_0",
+          "direction": "forward"
+        },
+        {
+          "linkId": "l_101008255_1",
+          "direction": "forward"
+        },
+        {
+          "linkId": "l_643936649_0",
+          "direction": "forward"
+        },
+        {
+          "linkId": "l_87055361_1",
+          "direction": "backward"
+        },
+        {
+          "linkId": "l_87055361_0",
+          "direction": "backward"
+        },
+        {
+          "linkId": "l_43144586_3",
+          "direction": "backward"
+        },
+        {
+          "linkId": "l_466337522_0",
+          "direction": "forward"
+        },
+        {
+          "linkId": "l_466337523_0",
+          "direction": "forward"
+        },
+        {
+          "linkId": "l_87055361_0",
+          "direction": "forward"
+        },
+        {
+          "linkId": "l_87055361_1",
+          "direction": "forward"
+        },
+        {
+          "linkId": "l_643936649_1",
+          "direction": "forward"
+        },
+        {
+          "linkId": "l_43073373_1",
+          "direction": "backward"
+        },
+        {
+          "linkId": "l_43073373_0",
+          "direction": "backward"
+        },
+        {
+          "linkId": "l_43144586_2",
+          "direction": "forward"
+        }
+      ],
+      "features": [
+        "roundabout",
+        "signals"
+      ]
     }
   ]
 }

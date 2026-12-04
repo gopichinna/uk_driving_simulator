@@ -101,3 +101,18 @@ def test_every_lesson_has_short_learn_card() -> None:
         for idx, bullet in enumerate(blocks):
             w = len(bullet.split())
             assert w <= 22, f"{lf.name}: bullet {idx} has {w} words (> 22)"
+
+
+def test_every_lesson_has_menu_metadata_and_variant_labels() -> None:
+    """R56.3 & R56.4: lesson difficulty, estimatedMinutes, summary <= 14w; variant label/blurb."""
+    for lf in sorted(LESSONS_DIR.glob("[0-9][0-9]-*.json")):
+        lesson = json.loads(lf.read_text(encoding="utf-8"))
+        assert lesson.get("difficulty") in (1, 2, 3), f"{lf.name}: missing/bad difficulty"
+        assert isinstance(lesson.get("estimatedMinutes"), int) and lesson["estimatedMinutes"] >= 1
+        summary = lesson.get("summary", "")
+        assert summary and len(summary.split()) <= 14, f"{lf.name}: summary > 14 words: {summary}"
+        for v in lesson.get("variants", []):
+            label = v.get("label", "")
+            blurb = v.get("blurb", "")
+            assert label and len(label.split()) <= 3, f"{lf.name}/{v['id']}: label > 3 words"
+            assert blurb and len(blurb.split()) <= 12, f"{lf.name}/{v['id']}: blurb > 12 words"

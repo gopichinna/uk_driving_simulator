@@ -120,3 +120,14 @@ def test_help_pages_and_store_screenshots() -> None:
     assert 8 <= len(shots) <= 10
     for s in shots:
         assert len(s["caption"].split()) <= 8, f"shot {s['id']} caption > 8 words"
+
+    en_judging = validate_strings_file(
+        REPO_ROOT / "content" / "countries" / "gb" / "strings" / "en" / "judging.json"
+    )
+    xa_judging = validate_strings_file(
+        REPO_ROOT / "content" / "countries" / "gb" / "strings" / "en-XA" / "judging.json"
+    )
+    assert len(en_judging["cards"]) == 6
+    assert len(xa_judging["cards"]) == 6
+    for c in en_judging["cards"]:
+        assert len(c["body"].split()) <= 50, f"judging card {c['id']} > 50 words"
