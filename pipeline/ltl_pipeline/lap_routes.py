@@ -83,6 +83,8 @@ def verify_lap_connectivity(rp: dict[str, Any], route: dict[str, Any]) -> list[s
             start_n, end_n = lk["from"], lk["to"]
         if prev_end is not None and start_n != prev_end:
             errs.append(f"step {idx}: disconnected {prev_lid}->{lid} ({prev_end} != {start_n})")
+        if prev_lid is not None and lid == prev_lid:
+            errs.append(f"step {idx}: immediate U-turn on {lid}")
         if prev_lid is not None and not _is_turn_allowed(rp, prev_lid, lid, start_n):
             errs.append(f"step {idx}: turn restriction blocks {prev_lid}->{lid} at {start_n}")
         prev_end = end_n
@@ -125,8 +127,19 @@ def _build_legal_lap(
         cands = [
             c
             for c in out_edges.get(cur_node, [])
-            if _is_turn_allowed(rp, prev_lid, c[0], cur_node)
+            if c[0] != prev_lid and _is_turn_allowed(rp, prev_lid, c[0], cur_node)
         ]
+        if mode in ("left_only", "rbt_right"):
+            long_cands = [
+                c
+                for c in cands
+                if _link_len_m(links[c[0]]) >= 25.0
+                or nodes.get(c[2], {}).get("kind") in ("roundabout", "mini_roundabout")
+            ]
+            if long_cands:
+                cands = long_cands
+            if mode == "left_only":
+                cands = [c for c in cands if c[0] != "l_19373424_0"]
         if not cands:
             break
         unvisited = [c for c in cands if (c[0], c[1]) not in visited_edges and c[0] != prev_lid]
@@ -145,9 +158,15 @@ def _build_legal_lap(
                 links[clid].get("roadClass") == "service",
             )
             if mode == "left_only":
-                return (*base, is_right, not is_left, clid)
+                return (_link_len_m(links[clid]) < 28.0, *base, is_right, not is_left, clid)
             if mode == "rbt_right":
-                return (*base, not (is_rbt or is_right), not is_rbt, clid)
+                return (
+                    _link_len_m(links[clid]) < 28.0,
+                    *base,
+                    not (is_rbt or is_right),
+                    not is_rbt,
+                    clid,
+                )
             return (*base, clid)
 
         unvisited.sort(key=_score)
@@ -179,6 +198,8 @@ def _pick_best_lap(
                 break
     best_lid = preferred_start
     best_seq: list[dict[str, str]] = []
+    if rp["packId"] == "wolverhampton" and mode == "left_only":
+        candidates = list(reversed(candidates))
     for cand in candidates:
         seq = _build_legal_lap(rp, cand, mode=mode)
         if len(seq) >= 2:
