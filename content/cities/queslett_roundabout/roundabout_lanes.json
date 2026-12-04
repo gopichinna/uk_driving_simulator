@@ -16,6 +16,7 @@
           "entryLanes": [
             {
               "lane": 0,
+              "ringLane": 0,
               "servesExits": [
                 1,
                 2
@@ -24,6 +25,7 @@
             },
             {
               "lane": 1,
+              "ringLane": 1,
               "servesExits": [
                 3,
                 4
@@ -39,6 +41,7 @@
           "entryLanes": [
             {
               "lane": 0,
+              "ringLane": 0,
               "servesExits": [
                 1,
                 2,
@@ -56,6 +59,7 @@
           "entryLanes": [
             {
               "lane": 0,
+              "ringLane": 0,
               "servesExits": [
                 1,
                 2
@@ -64,6 +68,7 @@
             },
             {
               "lane": 1,
+              "ringLane": 1,
               "servesExits": [
                 3,
                 4
@@ -79,11 +84,80 @@
           "entryLanes": [
             {
               "lane": 0,
+              "ringLane": 0,
               "servesExits": [
                 1,
                 2,
                 3,
                 4
+              ],
+              "source": "markings_guess"
+            }
+          ]
+        }
+      ],
+      "exitArms": [
+        {
+          "armLinkId": "l_3350859_0",
+          "exitNodeId": "n_130526",
+          "exitLanes": [
+            {
+              "lane": 0,
+              "fromRingLanes": [
+                0
+              ],
+              "source": "markings_guess"
+            },
+            {
+              "lane": 1,
+              "fromRingLanes": [
+                1
+              ],
+              "source": "markings_guess"
+            }
+          ]
+        },
+        {
+          "armLinkId": "l_7369477_0",
+          "exitNodeId": "n_16483312",
+          "exitLanes": [
+            {
+              "lane": 0,
+              "fromRingLanes": [
+                0
+              ],
+              "source": "markings_guess"
+            }
+          ]
+        },
+        {
+          "armLinkId": "l_791_0",
+          "exitNodeId": "n_130531",
+          "exitLanes": [
+            {
+              "lane": 0,
+              "fromRingLanes": [
+                0
+              ],
+              "source": "markings_guess"
+            },
+            {
+              "lane": 1,
+              "fromRingLanes": [
+                1
+              ],
+              "source": "markings_guess"
+            }
+          ]
+        },
+        {
+          "armLinkId": "l_793_0",
+          "exitNodeId": "n_130529",
+          "exitLanes": [
+            {
+              "lane": 0,
+              "fromRingLanes": [
+                0
               ],
               "source": "markings_guess"
             }
@@ -105,6 +179,7 @@
           "entryLanes": [
             {
               "lane": 0,
+              "ringLane": 0,
               "servesExits": [
                 1,
                 2
@@ -120,9 +195,38 @@
           "entryLanes": [
             {
               "lane": 0,
+              "ringLane": 0,
               "servesExits": [
                 1,
                 2
+              ],
+              "source": "markings_guess"
+            }
+          ]
+        }
+      ],
+      "exitArms": [
+        {
+          "armLinkId": "l_3350849_1_rev",
+          "exitNodeId": "n_16483316",
+          "exitLanes": [
+            {
+              "lane": 0,
+              "fromRingLanes": [
+                0
+              ],
+              "source": "markings_guess"
+            }
+          ]
+        },
+        {
+          "armLinkId": "l_3350854_0",
+          "exitNodeId": "n_16483323",
+          "exitLanes": [
+            {
+              "lane": 0,
+              "fromRingLanes": [
+                0
               ],
               "source": "markings_guess"
             }

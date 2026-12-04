@@ -107,18 +107,18 @@ def build_roundabout_lanes_for_pack(
         cx = round(sum(nodes[c]["x"] for c in comp) / len(comp), 3)
         cz = round(sum(nodes[c]["z"] for c in comp) / len(comp), 3)
 
-        exit_nodes: list[tuple[str, str]] = []
+        exit_nodes: list[tuple[dict[str, Any], str, str, bool]] = []
         entry_arms_raw: list[tuple[dict[str, Any], str, bool]] = []
         for lk in rp["links"]:
             u, v = lk["from"], lk["to"]
             if u in comp and v not in comp:
-                exit_nodes.append((lk["id"], u))
+                exit_nodes.append((lk, lk["id"], u, True))
                 if not lk.get("oneway", False) and int(lk.get("lanesBackward", 0)) > 0:
                     entry_arms_raw.append((lk, u, False))
             elif v in comp and u not in comp:
                 entry_arms_raw.append((lk, v, True))
                 if not lk.get("oneway", False) and int(lk.get("lanesBackward", 0)) > 0:
-                    exit_nodes.append((lk["id"] + "_rev", v))
+                    exit_nodes.append((lk, lk["id"] + "_rev", v, False))
 
         if not exit_nodes or not entry_arms_raw:
             continue
@@ -144,6 +144,7 @@ def build_roundabout_lanes_for_pack(
                         entry_lanes.append(
                             {
                                 "lane": lane_i,
+                                "ringLane": min(lane_i, ring_lanes - 1),
                                 "servesExits": mapped,
                                 "source": "osm_turn_lanes",
                             }
@@ -152,6 +153,7 @@ def build_roundabout_lanes_for_pack(
                         entry_lanes.append(
                             {
                                 "lane": lane_i,
+                                "ringLane": min(lane_i, ring_lanes - 1),
                                 "servesExits": _default_serves_exits(
                                     lane_i, len(parts), exit_count
                                 ),
@@ -163,6 +165,7 @@ def build_roundabout_lanes_for_pack(
                     entry_lanes.append(
                         {
                             "lane": lane_i,
+                            "ringLane": min(lane_i, ring_lanes - 1),
                             "servesExits": _default_serves_exits(
                                 lane_i, num_lanes, exit_count
                             ),
@@ -179,6 +182,35 @@ def build_roundabout_lanes_for_pack(
                 }
             )
 
+        exit_arms: list[dict[str, Any]] = []
+        for lk, arm_id, exit_nid, is_forward in sorted(exit_nodes, key=lambda x: x[1]):
+            num_exit_lanes = max(
+                1,
+                int(lk.get("lanesForward", 1) if is_forward else lk.get("lanesBackward", 1)),
+            )
+            exit_lanes: list[dict[str, Any]] = []
+            for j in range(num_exit_lanes):
+                if j == 0:
+                    from_ring = [0]
+                elif j == num_exit_lanes - 1:
+                    from_ring = list(range(min(j, ring_lanes - 1), ring_lanes))
+                else:
+                    from_ring = [min(j, ring_lanes - 1)]
+                exit_lanes.append(
+                    {
+                        "lane": j,
+                        "fromRingLanes": from_ring,
+                        "source": "markings_guess",
+                    }
+                )
+            exit_arms.append(
+                {
+                    "armLinkId": arm_id,
+                    "exitNodeId": exit_nid,
+                    "exitLanes": exit_lanes,
+                }
+            )
+
         roundabouts.append(
             {
                 "id": f"rbt_{idx:03d}",
@@ -187,6 +219,7 @@ def build_roundabout_lanes_for_pack(
                 "ringLanes": ring_lanes,
                 "exitCount": exit_count,
                 "entryArms": entry_arms,
+                "exitArms": exit_arms,
             }
         )
 

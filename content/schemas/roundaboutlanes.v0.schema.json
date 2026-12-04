@@ -40,9 +40,40 @@
                     "additionalProperties": false,
                     "properties": {
                       "lane": { "type": "integer", "minimum": 0 },
+                      "ringLane": { "type": "integer", "minimum": 0 },
                       "servesExits": {
                         "type": "array",
                         "items": { "type": "integer", "minimum": 1 }
+                      },
+                      "source": { "enum": ["osm_turn_lanes", "markings_guess"] }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "exitArms": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["armLinkId", "exitNodeId", "exitLanes"],
+              "additionalProperties": false,
+              "properties": {
+                "armLinkId": { "type": "string", "minLength": 1 },
+                "exitNodeId": { "type": "string", "minLength": 1 },
+                "exitLanes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "required": ["lane", "fromRingLanes", "source"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "lane": { "type": "integer", "minimum": 0 },
+                      "fromRingLanes": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": { "type": "integer", "minimum": 0 }
                       },
                       "source": { "enum": ["osm_turn_lanes", "markings_guess"] }
                     }

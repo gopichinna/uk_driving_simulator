@@ -18,14 +18,31 @@ TESTS_DIR = REPO_ROOT / "content" / "quizzes" / "gb" / "tests"
 
 
 def validate_bank_question(item: dict[str, Any], banned: list[str]) -> list[str]:
-    """Validate one theory-bank question against R21 constraints."""
+    """Validate one theory-bank question against R21/R54 constraints."""
     errs: list[str] = []
-    required = {"id", "rule", "question", "options", "answer", "explain", "hc_rule", "difficulty"}
+    required = {
+        "id",
+        "rule",
+        "topic",
+        "question",
+        "options",
+        "answer",
+        "explain",
+        "hc_rule",
+        "difficulty",
+    }
     if set(item.keys()) != required:
         errs.append(f"{item.get('id')}: keys {set(item.keys())} != {required}")
         return errs
+    if not isinstance(item["topic"], str) or not item["topic"]:
+        errs.append(f"{item['id']}: missing topic")
     if not isinstance(item["options"], list) or len(item["options"]) != 4:
         errs.append(f"{item['id']}: options must be 4 strings")
+    else:
+        for opt in item["options"]:
+            low_opt = opt.lower()
+            if "all of the above" in low_opt or "none of the above" in low_opt:
+                errs.append(f"{item['id']}: forbidden option '{opt}'")
     if not isinstance(item["answer"], int) or not (0 <= item["answer"] <= 3):
         errs.append(f"{item['id']}: answer {item['answer']} out of 0..3")
     if not isinstance(item["difficulty"], int) or not (1 <= item["difficulty"] <= 3):

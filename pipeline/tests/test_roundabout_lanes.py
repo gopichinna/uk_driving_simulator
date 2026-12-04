@@ -38,6 +38,15 @@ def test_city_pack_roundabout_lanes(pack_name: str) -> None:
             assert [ln["lane"] for ln in lanes] == list(range(len(lanes)))
             for ln in lanes:
                 assert all(1 <= e <= arm["exitCount"] for e in ln["servesExits"])
+                assert 0 <= ln["ringLane"] < rbt["ringLanes"]
+        assert len(rbt["exitArms"]) == rbt["exitCount"]
+        for earm in rbt["exitArms"]:
+            assert earm["exitNodeId"] in node_ids
+            ex_lanes = earm["exitLanes"]
+            assert [ln["lane"] for ln in ex_lanes] == list(range(len(ex_lanes)))
+            assert 0 in ex_lanes[0]["fromRingLanes"]
+            for ln in ex_lanes:
+                assert all(0 <= rl < rbt["ringLanes"] for rl in ln["fromRingLanes"])
 
 
 def test_highway_code_rule_186_default_four_exit_two_lane() -> None:

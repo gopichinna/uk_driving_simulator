@@ -65,13 +65,26 @@ def transform_strings_doc(data: dict[str, Any]) -> dict[str, Any]:
     elif kind in ("ui", "voice"):
         result["entries"] = {k: pseudolocalise(v) for k, v in data["entries"].items()}
     elif kind == "explainers":
-        new_explainers: dict[str, dict[str, str]] = {}
+        new_explainers: dict[str, dict[str, Any]] = {}
         for rid, card in data["explainers"].items():
             new_card = dict(card)
-            for field in ("rule", "why", "mistake"):
-                new_card[field] = pseudolocalise(card[field])
+            for field in ("rule", "why", "mistake", "tip"):
+                if field in card:
+                    new_card[field] = pseudolocalise(card[field])
+            if "severityNotes" in card:
+                new_card["severityNotes"] = {
+                    k: pseudolocalise(v) for k, v in card["severityNotes"].items()
+                }
             new_explainers[rid] = new_card
         result["explainers"] = new_explainers
+    elif kind == "rule_topics":
+        new_topics: list[dict[str, Any]] = []
+        for topic in data["topics"]:
+            item = dict(topic)
+            item["title"] = pseudolocalise(topic["title"])
+            item["description"] = pseudolocalise(topic["description"])
+            new_topics.append(item)
+        result["topics"] = new_topics
 
     return result
 

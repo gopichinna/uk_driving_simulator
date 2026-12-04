@@ -25,7 +25,7 @@ def test_every_implemented_rule_has_eight_valid_bank_questions() -> None:
         path = BANK_DIR / f"{rid}.json"
         assert path.is_file(), f"Missing quiz bank file for {rid}: {path}"
         items = json.loads(path.read_text(encoding="utf-8"))
-        assert len(items) >= 8, f"{rid} has only {len(items)} questions"
+        assert len(items) >= 20, f"{rid} has only {len(items)} questions (< 20)"
         for q in items:
             assert q["rule"] == rid
             assert validate_bank_question(q, banned) == []

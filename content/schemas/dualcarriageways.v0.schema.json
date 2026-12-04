@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ltolocal.app/schemas/dualcarriageways.v0.schema.json",
+  "title": "L to Local Dual Carriageways v0",
+  "description": "Multi-lane separated carriageway links per city RoadPack for GB.POS.DUAL_KEEP_LEFT.",
+  "type": "object",
+  "required": ["dualCarriagewaysFormatVersion", "packId", "links"],
+  "additionalProperties": false,
+  "properties": {
+    "dualCarriagewaysFormatVersion": { "const": "0.1" },
+    "packId": { "type": "string", "minLength": 1 },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["linkId", "lanes", "speedLimitMph", "climbingLane", "juncAhead", "lengthM"],
+        "additionalProperties": false,
+        "properties": {
+          "linkId": { "type": "string", "minLength": 1 },
+          "lanes": { "type": "integer", "minimum": 2 },
+          "speedLimitMph": { "type": "integer", "minimum": 5 },
+          "climbingLane": { "type": "boolean" },
+          "juncAhead": { "type": ["number", "null"], "minimum": 0 },
+          "lengthM": { "type": "number", "minimum": 0 }
+        }
+      }
+    }
+  }
+}
