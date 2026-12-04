@@ -231,6 +231,22 @@ rules:
     status: implemented
     class: LToLocal.Rules.SpeedRule
     file: core/Rules.Core/SpeedRule.cs
+- id: GB.SPD.ZONE_CHANGE
+  group: B. Speed (SPD)
+  plainEnglish: Slow down to the new lower speed limit before passing the sign
+  source:
+    text: GEN 124
+    rules:
+    - '124'
+    url: https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158
+  force: MUST
+  verified: verified
+  severity: D (+2–4 mph decelerating ≤ 2.5 s) → S (≥ +5 mph at sign or > 2.5 s over) → X (≥ +15 mph, or ≥ +10 mph in school20)
+    `ASSUMPTION`
+  phase: P
+  verifiedOn: '2026-11-25'
+  detection: '`speed > newLimit + 1 mph` at speed-limit sign line'
+  teachingMoment: Highlights the upcoming lower speed sign and target speed early
 - id: GB.SPD.NATIONAL_LIMIT
   group: B. Speed (SPD)
   plainEnglish: 'National speed limit sign for cars: 60 mph single carriageway, 70 mph dual carriageway and motorway'

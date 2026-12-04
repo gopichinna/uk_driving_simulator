@@ -1,0 +1,167 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "bus_and_cycle_lanes",
+  "title": "[Bús ánd cyclé lánés ~~~~~~~~]",
+  "questions": [
+    {
+      "id": "tc_bc_1",
+      "question": "[Whén máy yóú drívé ín á bús láné márkéd wíth ópérátíng hóúrs? ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Óútsídé thé hóúrs shówn ón thé blúé sígn ~~~~~~~~~~~~~~~~]",
+        "[Whénévér tráffíc ís slów ~~~~~~~~~~]",
+        "[Át ány tímé íf úndér 20 mph ~~~~~~~~~~~]",
+        "[Névér úndér ány rúlé ~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 141: Bús lánés áré ópén tó óthér tráffíc óútsídé théír sígnéd hóúrs. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.BUS.LANE_HOURS"
+      ],
+      "hcRule": "141"
+    },
+    {
+      "id": "tc_bc_2",
+      "question": "[Á bús láné sígn shóws nó tímés ón ít. Whén dóés ít ápply? ~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Át áll tímés, 24 hóúrs á dáy ~~~~~~~~~~~~]",
+        "[Ónly át rúsh hóúr ~~~~~~~]",
+        "[Ónly ón wéékdáys ~~~~~~~]",
+        "[Ónly ín wíntér ~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 141: Á bús láné sígn wíth nó tímés ápplíés 24 hóúrs á dáy. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.BUS.LANE_HOURS"
+      ],
+      "hcRule": "141"
+    },
+    {
+      "id": "tc_bc_3",
+      "question": "[Whát dóés á sólíd whíté líné bésídé á cyclé láné méán? ~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Dó nót drívé ór párk ín ít dúríng íts hóúrs ~~~~~~~~~~~~~~~~~~]",
+        "[Párk théré fór fívé mínútés ~~~~~~~~~~~]",
+        "[Úsé ít tó óvértáké cárs ~~~~~~~~~~]",
+        "[Ónly lórríés múst stáy óút ~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 140: Dó nót drívé ór párk ín á sólíd-líné cyclé láné. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.VRU.CYCLE_LANE_SOLID"
+      ],
+      "hcRule": "140"
+    },
+    {
+      "id": "tc_bc_4",
+      "question": "[Whát dóés á brókén whíté líné bésídé á cyclé láné méán? ~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Dó nót éntér únléss únávóídáblé ánd ít ís sáfé ~~~~~~~~~~~~~~~~~~~]",
+        "[Drívé ín ít fréély ~~~~~~~~]",
+        "[Párk théré ánytímé ~~~~~~~~]",
+        "[Úsé ít ás á fást láné ~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 140: Kéép óút óf brókén-líné cyclé lánés únléss únávóídáblé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.VRU.CYCLE_LANE_BROKEN"
+      ],
+      "hcRule": "140"
+    },
+    {
+      "id": "tc_bc_5",
+      "question": "[Yóú nééd tó túrn léft ácróss á bús láné dúríng íts áctívé hóúrs. Whéré shóúld yóú cróss? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Whéré thé dáshéd whíté líné márks thé túrn zóné ~~~~~~~~~~~~~~~~~~~]",
+        "[Hálf á mílé éárly ~~~~~~~]",
+        "[Óvér thé kérb ~~~~~~]",
+        "[Névér ~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 141: Cróss ónly whéré dáshéd márkíngs állów túrníng tráffíc. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.BUS.LANE_HOURS"
+      ],
+      "hcRule": "141"
+    },
+    {
+      "id": "tc_bc_6",
+      "question": "[Whó hás príóríty whén yóú túrn léft ácróss án áctívé cyclé láné? ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Cyclísts rídíng stráíght áhéád ín thé cyclé láné ~~~~~~~~~~~~~~~~~~~~]",
+        "[Túrníng cárs ~~~~~]",
+        "[Délívéry váns ~~~~~~]",
+        "[Whóévér sígnáls fírst ~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 182: Gívé wáy tó cyclísts góíng stráíght áhéád. ~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.JCT.TURN_NEAR"
+      ],
+      "hcRule": "182"
+    },
+    {
+      "id": "tc_bc_7",
+      "question": "[Whát ís á cóntrá-flów bús láné? ~~~~~~~~~~~~~]",
+      "options": [
+        "[Á láné whéré búsés trávél ágáínst thé máín tráffíc díréctíón ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Á láné fór bícyclés ónly ~~~~~~~~~~]",
+        "[Á mótórwáy hárd shóúldér ~~~~~~~~~~]",
+        "[Á párkíng báy ~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 141: Névér éntér á cóntrá-flów bús láné. ~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.BUS.LANE_HOURS"
+      ],
+      "hcRule": "141"
+    },
+    {
+      "id": "tc_bc_8",
+      "question": "[Why shóúld yóú léávé thé léft féédér láné cléár áppróáchíng réd líghts? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Só cyclísts cán réách thé ádváncé stóp bóx sáfély ~~~~~~~~~~~~~~~~~~~~]",
+        "[Tó sávé tármác ~~~~~~]",
+        "[Tó lét cárs úndértáké ~~~~~~~~~]",
+        "[Tó tést mírrórs ~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 178: Kéép cyclé féédér lánés cléár fór cyclísts réáchíng thé bóx. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.TL.ASL"
+      ],
+      "hcRule": "178"
+    },
+    {
+      "id": "tc_bc_9",
+      "question": "[Hów múch sídé róóm shóúld yóú léávé pássíng á cyclíst úp tó 30 mph? ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Át léást 1.5 métrés ~~~~~~~~]",
+        "[0.5 métrés ~~~~]",
+        "[0.8 métrés ~~~~]",
+        "[Júst énóúgh nót tó tóúch ~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 163: Léávé át léást 1.5 métrés úp tó 30 mph. ~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.VRU.PASS_CYCLIST"
+      ],
+      "hcRule": "163"
+    },
+    {
+      "id": "tc_bc_10",
+      "question": "[Whéré shóúld yóú chéck béfóré cróssíng á dáshéd cyclé láné tó túrn léft? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Yóúr léft mírrór ánd blínd spót fór áppróáchíng cyclísts ~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Ónly áhéád ~~~~]",
+        "[Ónly yóúr ríght mírrór ~~~~~~~~~]",
+        "[Nówhéré íf yóú sígnál ~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 140: Álwáys chéck mírrórs ánd blínd spót béfóré cróssíng á cyclé láné. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.VRU.CYCLE_LANE_SOLID"
+      ],
+      "hcRule": "140"
+    }
+  ]
+}

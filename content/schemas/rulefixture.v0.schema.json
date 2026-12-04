@@ -122,6 +122,61 @@
                   "kind": { "type": "string", "minLength": 1 }
                 }
               }
+            },
+            "signals": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["t", "phase"],
+                "additionalProperties": false,
+                "properties": {
+                  "t": { "type": "number", "minimum": 0 },
+                  "phase": { "enum": ["green", "amber", "red", "red_amber", "flashing_amber"] }
+                }
+              }
+            },
+            "busLanes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["side", "kind", "widthM", "active"],
+                "additionalProperties": false,
+                "properties": {
+                  "side": { "enum": ["left", "right", "both"] },
+                  "kind": { "enum": ["with_flow", "contra_flow"] },
+                  "widthM": { "type": "number", "minimum": 1.0 },
+                  "hours": { "type": ["string", "null"] },
+                  "active": { "type": "boolean" }
+                }
+              }
+            },
+            "cycleLanes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["side", "kind", "widthM"],
+                "additionalProperties": false,
+                "properties": {
+                  "side": { "enum": ["left", "right", "both"] },
+                  "kind": { "enum": ["mandatory_solid", "advisory_broken", "cycle_track"] },
+                  "widthM": { "type": "number", "minimum": 0.5 }
+                }
+              }
+            },
+            "speedZones": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["startZ", "endZ", "mph", "signed"],
+                "additionalProperties": false,
+                "properties": {
+                  "startZ": { "type": "number" },
+                  "endZ": { "type": "number" },
+                  "mph": { "type": "integer", "minimum": 5 },
+                  "signed": { "type": "boolean" },
+                  "school20": { "type": "boolean" }
+                }
+              }
             }
           }
         },

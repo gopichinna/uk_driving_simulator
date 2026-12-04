@@ -1,0 +1,95 @@
+{
+  "fixtureFormatVersion": "0.1",
+  "ruleId": "GB.SPD.ZONE_CHANGE",
+  "hcRule": "Rule 124",
+  "drives": [
+    {
+      "id": "pass_slow_before_30_sign",
+      "kind": "pass",
+      "description": "Decelerate from 40 mph to 29 mph before passing the 30 mph zone sign at z=50.",
+      "environment": {
+        "pack": "coventry",
+        "speedLimitMph": 40,
+        "speedZones": [
+          { "startZ": 0, "endZ": 50, "mph": 40, "signed": true, "school20": false },
+          { "startZ": 50, "endZ": 120, "mph": 30, "signed": true, "school20": false }
+        ]
+      },
+      "playerKeyframes": [
+        { "t": 0.0, "x": -1.8, "z": 0.0, "headingDeg": 0, "speedMps": 17.5, "indicator": "off" },
+        { "t": 3.3, "x": -1.8, "z": 50.0, "headingDeg": 0, "speedMps": 12.8, "indicator": "off" },
+        { "t": 6.4, "x": -1.8, "z": 90.0, "headingDeg": 0, "speedMps": 13.0, "indicator": "off" }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        { "ruleId": "GB.SPD.ZONE_CHANGE", "outcome": "pass", "severity": "none", "timeS": 6.4 }
+      ]
+    },
+    {
+      "id": "pass_slow_before_school_20_sign",
+      "kind": "pass",
+      "description": "Slow from 30 mph to 19 mph before passing a 20 mph school zone sign at z=40.",
+      "environment": {
+        "pack": "wolverhampton",
+        "speedLimitMph": 30,
+        "speedZones": [
+          { "startZ": 0, "endZ": 40, "mph": 30, "signed": true, "school20": false },
+          { "startZ": 40, "endZ": 100, "mph": 20, "signed": true, "school20": true }
+        ]
+      },
+      "playerKeyframes": [
+        { "t": 0.0, "x": -1.8, "z": 0.0, "headingDeg": 0, "speedMps": 13.0, "indicator": "off" },
+        { "t": 3.7, "x": -1.8, "z": 40.0, "headingDeg": 0, "speedMps": 8.5, "indicator": "off" },
+        { "t": 7.2, "x": -1.8, "z": 70.0, "headingDeg": 0, "speedMps": 8.5, "indicator": "off" }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        { "ruleId": "GB.SPD.ZONE_CHANGE", "outcome": "pass", "severity": "none", "timeS": 7.2 }
+      ]
+    },
+    {
+      "id": "minor_pass_30_sign_at_33mph_decelerating",
+      "kind": "minor",
+      "description": "Cross the 30 mph sign at 33 mph while actively braking down to 29 mph within 1.5 s.",
+      "environment": {
+        "pack": "coventry",
+        "speedLimitMph": 40,
+        "speedZones": [
+          { "startZ": 0, "endZ": 50, "mph": 40, "signed": true, "school20": false },
+          { "startZ": 50, "endZ": 120, "mph": 30, "signed": true, "school20": false }
+        ]
+      },
+      "playerKeyframes": [
+        { "t": 0.0, "x": -1.8, "z": 0.0, "headingDeg": 0, "speedMps": 17.5, "indicator": "off" },
+        { "t": 3.1, "x": -1.8, "z": 50.0, "headingDeg": 0, "speedMps": 14.8, "indicator": "off" },
+        { "t": 4.6, "x": -1.8, "z": 70.7, "headingDeg": 0, "speedMps": 12.8, "indicator": "off" }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        { "ruleId": "GB.SPD.ZONE_CHANGE", "outcome": "fault", "severity": "Driving", "timeS": 3.1 }
+      ]
+    },
+    {
+      "id": "serious_stay_40mph_past_30_sign",
+      "kind": "serious",
+      "description": "Stay at 40 mph past the 30 mph sign at z=50 without slowing down.",
+      "environment": {
+        "pack": "coventry",
+        "speedLimitMph": 40,
+        "speedZones": [
+          { "startZ": 0, "endZ": 50, "mph": 40, "signed": true, "school20": false },
+          { "startZ": 50, "endZ": 120, "mph": 30, "signed": true, "school20": false }
+        ]
+      },
+      "playerKeyframes": [
+        { "t": 0.0, "x": -1.8, "z": 0.0, "headingDeg": 0, "speedMps": 17.8, "indicator": "off" },
+        { "t": 2.8, "x": -1.8, "z": 50.0, "headingDeg": 0, "speedMps": 17.8, "indicator": "off" },
+        { "t": 5.6, "x": -1.8, "z": 100.0, "headingDeg": 0, "speedMps": 17.8, "indicator": "off" }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        { "ruleId": "GB.SPD.ZONE_CHANGE", "outcome": "fault", "severity": "Serious", "timeS": 2.8 }
+      ]
+    }
+  ]
+}

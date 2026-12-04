@@ -95,6 +95,12 @@
       "durationS": 10.39
     },
     {
+      "key": "lesson.gb-s3-42-lights-and-crossings.learn",
+      "file": "lesson.gb-s3-42-lights-and-crossings.learn.wav",
+      "text": "Stop behind the white line whenever a pelican, puffin, or toucan crossing shows red. On flashing amber at a pelican crossing, give way to anyone still crossing. Never stop on top of the crossing or overtake inside white zig-zag lines.",
+      "durationS": 13.423
+    },
+    {
       "key": "lesson.gb-s4-15-overtaking-cyclists.learn",
       "file": "lesson.gb-s4-15-overtaking-cyclists.learn.wav",
       "text": "Leave at least 1.5 metres when passing a cyclist up to 30 mph. Give even more room at speeds above 30 mph. Wait behind if oncoming traffic prevents a wide, safe pass.",
@@ -137,6 +143,12 @@
       "durationS": 12.837
     },
     {
+      "key": "lesson.gb-s4-43-bus-and-cycle-lanes.learn",
+      "file": "lesson.gb-s4-43-bus-and-cycle-lanes.learn.wav",
+      "text": "Stay out of bus lanes during the hours shown on the blue sign. Never drive or park inside a cycle lane marked with a solid white line. Only cross into a bus or cycle lane at dashed lines for a turn.",
+      "durationS": 11.099
+    },
+    {
       "key": "lesson.gb-s5-17-dual-carriageway-lanes.learn",
       "file": "lesson.gb-s5-17-dual-carriageway-lanes.learn.wav",
       "text": "Drive in the left lane on a two-lane dual carriageway. Use the right lane only to overtake slower traffic or turn right. Signal early and check your blind spot before changing lanes.",
@@ -171,6 +183,12 @@
       "file": "lesson.gb-s5-40-dual-carriageways.learn.wav",
       "text": "Use the left lane on a dual carriageway unless overtaking or turning right. Return to the left lane smoothly once you are safely past slower traffic. Keep at least a two-second gap from the vehicle ahead at higher speeds.",
       "durationS": 11.908
+    },
+    {
+      "key": "lesson.gb-s5-44-speed-limit-changes.learn",
+      "file": "lesson.gb-s5-44-speed-limit-changes.learn.wav",
+      "text": "Every new speed limit starts right at the circular sign, not after it. Ease off early so your speed matches the lower sign as you pass it. Watch closely for 20 mph school zones and sudden drops near town entries.",
+      "durationS": 13.081
     },
     {
       "key": "lesson.gb-s6-24-motorway-joining-leaving.learn",
@@ -461,6 +479,24 @@
       "durationS": 3.423
     },
     {
+      "key": "scenario.s3_42_cov_pelican_amber.brief",
+      "file": "scenario.s3_42_cov_pelican_amber.brief.wav",
+      "text": "Yield to crossing pedestrians on flashing amber and wait until clear.",
+      "durationS": 3.651
+    },
+    {
+      "key": "scenario.s3_42_cov_puffin_stop.brief",
+      "file": "scenario.s3_42_cov_puffin_stop.brief.wav",
+      "text": "Stop cleanly behind the white line at Coventry puffin crossings on red.",
+      "durationS": 3.924
+    },
+    {
+      "key": "scenario.s3_42_cov_toucan_mixed.brief",
+      "file": "scenario.s3_42_cov_toucan_mixed.brief.wav",
+      "text": "Keep toucan and zebra crossings clear in steady Coventry traffic.",
+      "durationS": 3.476
+    },
+    {
       "key": "scenario.s4_15_dual_cyclist.brief",
       "file": "scenario.s4_15_dual_cyclist.brief.wav",
       "text": "Change lanes smoothly to give cyclists extra space at 40 mph.",
@@ -599,6 +635,24 @@
       "durationS": 4.583
     },
     {
+      "key": "scenario.s4_43_cov_bus_cycle_mix.brief",
+      "file": "scenario.s4_43_cov_bus_cycle_mix.brief.wav",
+      "text": "Navigate Coventry bus and cycle lanes cleanly while turning at dashed zones.",
+      "durationS": 4.648
+    },
+    {
+      "key": "scenario.s4_43_ring_cycle_lane.brief",
+      "file": "scenario.s4_43_ring_cycle_lane.brief.wav",
+      "text": "Stay right of solid cycle-lane lines and give cyclists 1.5 metres.",
+      "durationS": 4.577
+    },
+    {
+      "key": "scenario.s4_43_wolv_bus_lane.brief",
+      "file": "scenario.s4_43_wolv_bus_lane.brief.wav",
+      "text": "Keep out of active Wolverhampton bus lanes and hold the main lane.",
+      "durationS": 3.795
+    },
+    {
       "key": "scenario.s5_17_busy_dual.brief",
       "file": "scenario.s5_17_busy_dual.brief.wav",
       "text": "Keep left when clear and stay within the 40 mph limit.",
@@ -693,6 +747,24 @@
       "file": "scenario.s5_40_dual_overtake_return.brief.wav",
       "text": "Overtake slower traffic cleanly, then move back into the left lane.",
       "durationS": 3.716
+    },
+    {
+      "key": "scenario.s5_44_cov_zone_drop.brief",
+      "file": "scenario.s5_44_cov_zone_drop.brief.wav",
+      "text": "Slow down before Coventry 30 mph and 20 mph speed-limit signs.",
+      "durationS": 4.859
+    },
+    {
+      "key": "scenario.s5_44_ring_zone_steps.brief",
+      "file": "scenario.s5_44_ring_zone_steps.brief.wav",
+      "text": "Match stepped speed changes along the ring road before passing each sign.",
+      "durationS": 3.713
+    },
+    {
+      "key": "scenario.s5_44_wolv_school_drop.brief",
+      "file": "scenario.s5_44_wolv_school_drop.brief.wav",
+      "text": "Drop speed cleanly into Wolverhampton 20 mph school and town zones.",
+      "durationS": 4.353
     },
     {
       "key": "scenario.s6_24_mwy_join.brief",
@@ -861,6 +933,48 @@
       "file": "scenario.s8_31_coventry_mock_signs.brief.wav",
       "text": "Follow Coventry direction signs cleanly through busy city junctions.",
       "durationS": 3.589
+    },
+    {
+      "key": "voice.GB.BUS.LANE_HOURS.fault",
+      "file": "voice.GB.BUS.LANE_HOURS.fault.wav",
+      "text": "Keep out of the bus lane during active hours.",
+      "durationS": 2.314
+    },
+    {
+      "key": "voice.GB.BUS.LANE_HOURS.fault.v2",
+      "file": "voice.GB.BUS.LANE_HOURS.fault.v2.wav",
+      "text": "Stay in the main lane while the bus lane operates.",
+      "durationS": 2.651
+    },
+    {
+      "key": "voice.GB.BUS.LANE_HOURS.fault.v3",
+      "file": "voice.GB.BUS.LANE_HOURS.fault.v3.wav",
+      "text": "Check the bus lane times sign before moving left.",
+      "durationS": 2.739
+    },
+    {
+      "key": "voice.GB.BUS.LANE_HOURS.good",
+      "file": "voice.GB.BUS.LANE_HOURS.good.wav",
+      "text": "Good lane discipline past the active bus lane.",
+      "durationS": 2.601
+    },
+    {
+      "key": "voice.GB.BUS.LANE_HOURS.good.v2",
+      "file": "voice.GB.BUS.LANE_HOURS.good.v2.wav",
+      "text": "Nice, you stayed clear of the bus lane.",
+      "durationS": 1.839
+    },
+    {
+      "key": "voice.GB.BUS.LANE_HOURS.good.v3",
+      "file": "voice.GB.BUS.LANE_HOURS.good.v3.wav",
+      "text": "Clean driving outside the bus lane hours.",
+      "durationS": 2.144
+    },
+    {
+      "key": "voice.GB.BUS.LANE_HOURS.tip",
+      "file": "voice.GB.BUS.LANE_HOURS.tip.wav",
+      "text": "Read the blue bus lane sign and stay out during hours.",
+      "durationS": 2.907
     },
     {
       "key": "voice.GB.GAP.TWO_SECOND.fault",
@@ -1787,6 +1901,48 @@
       "durationS": 2.71
     },
     {
+      "key": "voice.GB.SPD.ZONE_CHANGE.fault",
+      "file": "voice.GB.SPD.ZONE_CHANGE.fault.wav",
+      "text": "Slow down before you pass the lower speed sign.",
+      "durationS": 2.364
+    },
+    {
+      "key": "voice.GB.SPD.ZONE_CHANGE.fault.v2",
+      "file": "voice.GB.SPD.ZONE_CHANGE.fault.v2.wav",
+      "text": "Match the new lower speed limit before the sign.",
+      "durationS": 2.645
+    },
+    {
+      "key": "voice.GB.SPD.ZONE_CHANGE.fault.v3",
+      "file": "voice.GB.SPD.ZONE_CHANGE.fault.v3.wav",
+      "text": "Ease off earlier so you reach the new limit on time.",
+      "durationS": 2.309
+    },
+    {
+      "key": "voice.GB.SPD.ZONE_CHANGE.good",
+      "file": "voice.GB.SPD.ZONE_CHANGE.good.wav",
+      "text": "Smoothly slowed down before the lower speed sign.",
+      "durationS": 2.689
+    },
+    {
+      "key": "voice.GB.SPD.ZONE_CHANGE.good.v2",
+      "file": "voice.GB.SPD.ZONE_CHANGE.good.v2.wav",
+      "text": "Nice early braking for the new speed limit.",
+      "durationS": 2.347
+    },
+    {
+      "key": "voice.GB.SPD.ZONE_CHANGE.good.v3",
+      "file": "voice.GB.SPD.ZONE_CHANGE.good.v3.wav",
+      "text": "Good speed control entering the lower speed zone.",
+      "durationS": 2.474
+    },
+    {
+      "key": "voice.GB.SPD.ZONE_CHANGE.tip",
+      "file": "voice.GB.SPD.ZONE_CHANGE.tip.wav",
+      "text": "Brake early so you pass each speed sign at the new limit.",
+      "durationS": 2.639
+    },
+    {
       "key": "voice.GB.TL.AMBER.fault",
       "file": "voice.GB.TL.AMBER.fault.wav",
       "text": "Stop on amber unless you are too close to stop safely.",
@@ -1953,6 +2109,48 @@
       "file": "voice.GB.TL.RED_AMBER.tip.wav",
       "text": "Keep your brakes on until the green light shows.",
       "durationS": 2.341
+    },
+    {
+      "key": "voice.GB.VRU.CYCLE_LANE_SOLID.fault",
+      "file": "voice.GB.VRU.CYCLE_LANE_SOLID.fault.wav",
+      "text": "Stay out of the solid-line mandatory cycle lane.",
+      "durationS": 2.608
+    },
+    {
+      "key": "voice.GB.VRU.CYCLE_LANE_SOLID.fault.v2",
+      "file": "voice.GB.VRU.CYCLE_LANE_SOLID.fault.v2.wav",
+      "text": "Keep your tyres right of the solid white cycle line.",
+      "durationS": 2.731
+    },
+    {
+      "key": "voice.GB.VRU.CYCLE_LANE_SOLID.fault.v3",
+      "file": "voice.GB.VRU.CYCLE_LANE_SOLID.fault.v3.wav",
+      "text": "Do not cross into a mandatory solid-line cycle lane.",
+      "durationS": 2.894
+    },
+    {
+      "key": "voice.GB.VRU.CYCLE_LANE_SOLID.good",
+      "file": "voice.GB.VRU.CYCLE_LANE_SOLID.good.wav",
+      "text": "Good clearance beside the mandatory cycle lane.",
+      "durationS": 2.595
+    },
+    {
+      "key": "voice.GB.VRU.CYCLE_LANE_SOLID.good.v2",
+      "file": "voice.GB.VRU.CYCLE_LANE_SOLID.good.v2.wav",
+      "text": "Nice, you stayed clear of the solid cycle lane.",
+      "durationS": 2.713
+    },
+    {
+      "key": "voice.GB.VRU.CYCLE_LANE_SOLID.good.v3",
+      "file": "voice.GB.VRU.CYCLE_LANE_SOLID.good.v3.wav",
+      "text": "Clean position outside the solid cycle-lane line.",
+      "durationS": 2.533
+    },
+    {
+      "key": "voice.GB.VRU.CYCLE_LANE_SOLID.tip",
+      "file": "voice.GB.VRU.CYCLE_LANE_SOLID.tip.wav",
+      "text": "Never cross a solid white cycle-lane line while driving.",
+      "durationS": 3.144
     },
     {
       "key": "voice.GB.VRU.PASS_CYCLIST.fault",
@@ -2247,6 +2445,48 @@
       "file": "voice.GB.WX.NO_DAZZLE.tip.wav",
       "text": "Dip your headlights as soon as another vehicle comes into view.",
       "durationS": 2.939
+    },
+    {
+      "key": "voice.GB.XNG.LIGHT_CROSSINGS.fault",
+      "file": "voice.GB.XNG.LIGHT_CROSSINGS.fault.wav",
+      "text": "Stop behind the white line and yield on flashing amber.",
+      "durationS": 2.986
+    },
+    {
+      "key": "voice.GB.XNG.LIGHT_CROSSINGS.fault.v2",
+      "file": "voice.GB.XNG.LIGHT_CROSSINGS.fault.v2.wav",
+      "text": "Wait behind the crossing line until the lights and walkers clear.",
+      "durationS": 3.311
+    },
+    {
+      "key": "voice.GB.XNG.LIGHT_CROSSINGS.fault.v3",
+      "file": "voice.GB.XNG.LIGHT_CROSSINGS.fault.v3.wav",
+      "text": "Keep the signal crossing clear and stop on red.",
+      "durationS": 2.658
+    },
+    {
+      "key": "voice.GB.XNG.LIGHT_CROSSINGS.good",
+      "file": "voice.GB.XNG.LIGHT_CROSSINGS.good.wav",
+      "text": "Clean stop at the signalled crossing.",
+      "durationS": 1.798
+    },
+    {
+      "key": "voice.GB.XNG.LIGHT_CROSSINGS.good.v2",
+      "file": "voice.GB.XNG.LIGHT_CROSSINGS.good.v2.wav",
+      "text": "Nice timing giving way at the pelican crossing.",
+      "durationS": 2.31
+    },
+    {
+      "key": "voice.GB.XNG.LIGHT_CROSSINGS.good.v3",
+      "file": "voice.GB.XNG.LIGHT_CROSSINGS.good.v3.wav",
+      "text": "Good, you waited until the crossing was clear.",
+      "durationS": 1.979
+    },
+    {
+      "key": "voice.GB.XNG.LIGHT_CROSSINGS.tip",
+      "file": "voice.GB.XNG.LIGHT_CROSSINGS.tip.wav",
+      "text": "Stop behind the white line on red and watch flashing amber.",
+      "durationS": 3.488
     },
     {
       "key": "voice.GB.XNG.ZEBRA.fault",

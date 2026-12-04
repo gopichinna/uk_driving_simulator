@@ -1,0 +1,167 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "speed_limits_and_zones",
+  "title": "[Spééd límíts ánd zónés ~~~~~~~~~]",
+  "questions": [
+    {
+      "id": "tc_sz_1",
+      "question": "[Whén éntéríng á lówér spééd límít, whéré múst yóú réách thé néw spééd? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Béfóré pássíng thé lówér spééd sígn ~~~~~~~~~~~~~~]",
+        "[50 métrés áftér thé sígn ~~~~~~~~~~]",
+        "[Át thé néxt júnctíón ~~~~~~~~]",
+        "[Wíthín óné mínúté ~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 124: Slów dówn béfóré yóú páss thé lówér spééd sígn. ~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.SPD.ZONE_CHANGE"
+      ],
+      "hcRule": "124"
+    },
+    {
+      "id": "tc_sz_2",
+      "question": "[Whát ís thé nátíónál spééd límít fór cárs ón á sínglé cárríágéwáy? ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[60 mph ~~~~]",
+        "[70 mph ~~~~]",
+        "[50 mph ~~~~]",
+        "[40 mph ~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 124: Cárs hávé á 60 mph nátíónál límít ón sínglé cárríágéwáys. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "hcRule": "124"
+    },
+    {
+      "id": "tc_sz_3",
+      "question": "[Whát ís thé nátíónál spééd límít fór cárs ón á dúál cárríágéwáy? ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[70 mph ~~~~]",
+        "[60 mph ~~~~]",
+        "[50 mph ~~~~]",
+        "[80 mph ~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 124: Cárs hávé á 70 mph nátíónál límít ón dúál cárríágéwáys. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "hcRule": "124"
+    },
+    {
+      "id": "tc_sz_4",
+      "question": "[Whát límít nórmálly ápplíés ón á stréét wíth stréét líghts ánd nó spééd sígns? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[30 mph (ór 20 mph ín Wálés) ~~~~~~~~~~~]",
+        "[40 mph ~~~~]",
+        "[50 mph ~~~~]",
+        "[60 mph ~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 124: Stréét líghts índícáté 30 mph únléss sígnéd óthérwísé (20 mph ín Wálés). ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "hcRule": "124"
+    },
+    {
+      "id": "tc_sz_5",
+      "question": "[Whát spééd shóúld yóú dróp tó pást fláshíng schóól wárníng líghts? ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[20 mph ór slówér ~~~~~~~]",
+        "[35 mph ~~~~]",
+        "[40 mph ~~~~]",
+        "[50 mph ~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 208: Slów dówn tó 20 mph ór léss pást schóól wárníng sígns. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.SCH.SLOW"
+      ],
+      "hcRule": "208"
+    },
+    {
+      "id": "tc_sz_6",
+      "question": "[Whát dóés á whíté círclé wíth á bláck díágónál strípé méán? ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Nátíónál spééd límít ápplíés ~~~~~~~~~~~~]",
+        "[Nó éntry ~~~~]",
+        "[20 mph zóné ~~~~~]",
+        "[Énd óf dúál cárríágéwáy ~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 124: Thé whíté círclé wíth bláck strípé méáns nátíónál spééd límít. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "hcRule": "124"
+    },
+    {
+      "id": "tc_sz_7",
+      "question": "[Why múst yóú tréát spééd límíts ás á máxímúm, nót á tárgét? ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Wét róáds, bénds, ór pédéstríáns óftén nééd slówér spééds ~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Cárs rún béttér fástér ~~~~~~~~~]",
+        "[Sígns ónly ápply ín tówn ~~~~~~~~~~]",
+        "[Límíts chángé évéry mílé ~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 124: Álwáys mátch yóúr spééd tó róád ánd wéáthér cóndítíóns. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "hcRule": "124"
+    },
+    {
+      "id": "tc_sz_8",
+      "question": "[Hów fár áhéád shóúld yóú stárt éásíng óff whén yóú spót á lówér spééd sígn? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Éárly énóúgh tó cóást smóóthly tó thé néw spééd béfóré thé sígn ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Ríght úndér thé sígn ~~~~~~~~]",
+        "[Áftér pássíng thé sígn ~~~~~~~~~]",
+        "[Ónly íf á cámérá ís vísíblé ~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 124: Bráké ór éásé óff éárly béfóré thé térmínál sígn. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.SPD.ZONE_CHANGE"
+      ],
+      "hcRule": "124"
+    },
+    {
+      "id": "tc_sz_9",
+      "question": "[Whát háppéns tó stóppíng dístáncé whén spééd rísés fróm 20 mph tó 30 mph? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Óvéráll stóppíng dístáncé néárly dóúblés fróm 12 m tó 23 m ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Ít stáys thé sámé ~~~~~~~]",
+        "[Ít dróps slíghtly ~~~~~~~]",
+        "[Ít rísés by 1 métré ~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 126: Stóppíng dístáncé júmps fróm 12 m tó 23 m. ~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "hcRule": "126"
+    },
+    {
+      "id": "tc_sz_10",
+      "question": "[Whéré cán smáll répéátér spééd sígns bé plácéd? ~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Álóng róáds wíth límíts óthér thán thé défáúlt stréét-lít límít ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Ónly át mótórwáy éxíts ~~~~~~~~~]",
+        "[Ónly ón róúndábóúts ~~~~~~~~]",
+        "[Névér ínsídé tówns ~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 124: Répéátérs rémínd drívérs óf límíts líké 20, 40, ór 50 mph. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.SPD.ZONE_CHANGE"
+      ],
+      "hcRule": "124"
+    }
+  ]
+}

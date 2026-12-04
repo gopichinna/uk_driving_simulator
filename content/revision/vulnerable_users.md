@@ -7,6 +7,7 @@ Give cyclists, pedestrians, and school zones extra room and lower speed.
 - `GB.VRU.PASS_PEDESTRIAN` ([Rule 163](https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203)): Leave at least 2 metres and drive slowly past pedestrians walking in the road.
 - `GB.JCT.H2_PEDESTRIANS` ([Rule H2](https://www.gov.uk/guidance/the-highway-code/introduction)): Give way to pedestrians crossing or waiting to cross a side road.
 - `GB.SCH.SLOW` ([Rule 208](https://www.gov.uk/guidance/the-highway-code/road-users-requiring-extra-care-204-to-225)): Slow down past school warning signs and watch closely for children.
+- `GB.VRU.CYCLE_LANE_SOLID` ([Rule 140](https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158)): Never drive or park inside a cycle lane marked by a solid white line.
 
 ## 3 common mistakes
 - Squeezing past a cyclist in the same lane near oncoming traffic.
