@@ -1,0 +1,190 @@
+{
+  "fixtureFormatVersion": "0.1",
+  "ruleId": "GB.VRU.PASS_PEDESTRIAN",
+  "hcRule": "Rule 163",
+  "drives": [
+    {
+      "id": "pass_crossing_side_road_ahead",
+      "kind": "pass",
+      "description": "Person crossing a side road ahead (heading 90 deg, perpendicular to roadHeadingDeg 0): no PASS_PEDESTRIAN fault.",
+      "environment": {
+        "pack": "suburb_practice",
+        "junctionKind": "side_road",
+        "speedLimitMph": 30,
+        "roadHeadingDeg": 0
+      },
+      "playerKeyframes": [
+        {
+          "t": 0.0,
+          "x": 0.0,
+          "z": 0.0,
+          "headingDeg": 0,
+          "speedMps": 10.0,
+          "indicator": "off"
+        },
+        {
+          "t": 4.0,
+          "x": 0.0,
+          "z": 40.0,
+          "headingDeg": 0,
+          "speedMps": 10.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "ped",
+          "kind": "pedestrian",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": -3.5,
+              "z": 20.0,
+              "headingDeg": 90,
+              "speedMps": 1.3,
+              "indicator": "off"
+            },
+            {
+              "t": 4.0,
+              "x": 1.7,
+              "z": 20.0,
+              "headingDeg": 90,
+              "speedMps": 1.3,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.VRU.PASS_PEDESTRIAN",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 4.0
+        }
+      ]
+    },
+    {
+      "id": "pass_standing_at_kerb",
+      "kind": "pass",
+      "description": "Person standing stationary at the kerb (speedMps 0, x=-2.6): no PASS_PEDESTRIAN fault.",
+      "environment": {
+        "pack": "suburb_practice",
+        "junctionKind": "residential_street",
+        "speedLimitMph": 30,
+        "roadHeadingDeg": 0
+      },
+      "playerKeyframes": [
+        {
+          "t": 0.0,
+          "x": 0.0,
+          "z": 0.0,
+          "headingDeg": 0,
+          "speedMps": 11.2,
+          "indicator": "off"
+        },
+        {
+          "t": 4.0,
+          "x": 0.0,
+          "z": 44.8,
+          "headingDeg": 0,
+          "speedMps": 11.2,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "ped",
+          "kind": "pedestrian",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": -2.6,
+              "z": 22.0,
+              "headingDeg": 90,
+              "speedMps": 0.0,
+              "indicator": "off"
+            },
+            {
+              "t": 4.0,
+              "x": -2.6,
+              "z": 22.0,
+              "headingDeg": 90,
+              "speedMps": 0.0,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.VRU.PASS_PEDESTRIAN",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 4.0
+        }
+      ]
+    },
+    {
+      "id": "pass_walking_on_pavement",
+      "kind": "pass",
+      "description": "Person walking on pavement beside the road (x=-3.2, 2.3 m body clearance): no PASS_PEDESTRIAN fault.",
+      "environment": {
+        "pack": "suburb_practice",
+        "junctionKind": "residential_street",
+        "speedLimitMph": 30,
+        "roadHeadingDeg": 0
+      },
+      "playerKeyframes": [
+        {
+          "t": 0.0,
+          "x": 0.0,
+          "z": 0.0,
+          "headingDeg": 0,
+          "speedMps": 11.2,
+          "indicator": "off"
+        },
+        {
+          "t": 4.0,
+          "x": 0.0,
+          "z": 44.8,
+          "headingDeg": 0,
+          "speedMps": 11.2,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "ped",
+          "kind": "pedestrian",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": -3.2,
+              "z": 18.0,
+              "headingDeg": 0,
+              "speedMps": 1.2,
+              "indicator": "off"
+            },
+            {
+              "t": 4.0,
+              "x": -3.2,
+              "z": 22.8,
+              "headingDeg": 0,
+              "speedMps": 1.2,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.VRU.PASS_PEDESTRIAN",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 4.0
+        }
+      ]
+    }
+  ]
+}

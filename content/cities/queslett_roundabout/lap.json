@@ -1,0 +1,117 @@
+{
+  "routeFormatVersion": "0.1",
+  "packId": "queslett_roundabout",
+  "routes": [
+    {
+      "id": "queslett-roundabout-zero-fault-lap",
+      "name": "queslett_roundabout zero-fault lap",
+      "description": "Careful 2-4 minute legal lap at speed limit with zero expected faults.",
+      "estimatedMinutes": 2.26,
+      "expectedResult": {
+        "faults": 0
+      },
+      "start": {
+        "linkId": "l_790_2",
+        "offsetM": 5
+      },
+      "links": [
+        {
+          "linkId": "l_790_2",
+          "direction": "forward"
+        },
+        {
+          "linkId": "l_792_2",
+          "direction": "forward"
+        },
+        {
+          "linkId": "l_633069094_0",
+          "direction": "forward"
+        },
+        {
+          "linkId": "l_633069078_0",
+          "direction": "forward"
+        },
+        {
+          "linkId": "l_3350859_0",
+          "direction": "forward"
+        },
+        {
+          "linkId": "l_3350849_0",
+          "direction": "forward"
+        },
+        {
+          "linkId": "l_142383683_1",
+          "direction": "backward"
+        },
+        {
+          "linkId": "l_8113686_0",
+          "direction": "backward"
+        },
+        {
+          "linkId": "l_8114448_0",
+          "direction": "forward"
+        },
+        {
+          "linkId": "l_629267100_1",
+          "direction": "forward"
+        },
+        {
+          "linkId": "l_1107171330_0",
+          "direction": "forward"
+        },
+        {
+          "linkId": "l_629267085_0",
+          "direction": "forward"
+        },
+        {
+          "linkId": "l_71204710_0",
+          "direction": "forward"
+        },
+        {
+          "linkId": "l_792_0",
+          "direction": "forward"
+        },
+        {
+          "linkId": "l_791_0",
+          "direction": "forward"
+        },
+        {
+          "linkId": "l_791_1",
+          "direction": "forward"
+        },
+        {
+          "linkId": "l_6132924_0",
+          "direction": "backward"
+        },
+        {
+          "linkId": "l_6132934_0",
+          "direction": "backward"
+        },
+        {
+          "linkId": "l_6132933_1",
+          "direction": "backward"
+        },
+        {
+          "linkId": "l_3350607_2",
+          "direction": "backward"
+        },
+        {
+          "linkId": "l_3350605_0",
+          "direction": "forward"
+        },
+        {
+          "linkId": "l_3350605_1",
+          "direction": "forward"
+        },
+        {
+          "linkId": "l_3350605_0",
+          "direction": "backward"
+        }
+      ],
+      "features": [
+        "roundabout",
+        "signals"
+      ]
+    }
+  ]
+}
