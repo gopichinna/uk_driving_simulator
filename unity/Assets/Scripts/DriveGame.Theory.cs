@@ -32,7 +32,7 @@ namespace LToLocal.Game
             var asset = Resources.Load<TextAsset>($"Content/theory/set-{setNumber:00}");
             if (asset == null) { Debug.LogWarning($"[LToLocal] Theory set {setNumber} not found."); return; }
             _theorySetNumber = setNumber;
-            _theory = new TheoryTestSession(TheorySetDef.FromJson(asset.text));
+            _theory = new TheoryTestSession(TheorySetDef.FromJson(asset.text), System.Environment.TickCount); // a fresh answer order every attempt
             _theoryConfirmFinish = _theoryConfirmExit = false;
             SetMode(Mode.Theory);
         }
@@ -131,11 +131,12 @@ namespace LToLocal.Game
             GUI.Label(new Rect(x, y, w, qh), q.Text, _textStyle);
             y += qh + H * 0.03f;
 
-            for (int i = 0; i < q.Options.Count; i++)
+            var shown = t.ShownOptions(t.Index);
+            for (int i = 0; i < shown.Count; i++)
             {
                 bool chosen = t.Answers[t.Index] == i;
                 if (chosen) GUI.color = new Color(0.55f, 0.8f, 1f);
-                if (GUI.Button(new Rect(x, y, w, H * 0.09f), $"{(char)('A' + i)}.  {q.Options[i]}", _rowStyle)) t.Choose(i);
+                if (GUI.Button(new Rect(x, y, w, H * 0.09f), $"{(char)('A' + i)}.  {shown[i]}", _rowStyle)) t.Choose(i);
                 GUI.color = Color.white;
                 y += H * 0.105f;
             }
@@ -253,11 +254,13 @@ namespace LToLocal.Game
             float qh = _textStyle.CalcHeight(new GUIContent(q.Text), w);
             GUI.Label(new Rect(x, y, w, qh), q.Text, _textStyle);
             y += qh + H * 0.03f;
-            for (int i = 0; i < q.Options.Count; i++)
+            var shownWrong = t.ShownOptions(qi);
+            int right = t.CorrectShownIndex(qi);
+            for (int i = 0; i < shownWrong.Count; i++)
             {
-                GUI.color = i == q.AnswerIndex ? new Color(0.5f, 1f, 0.6f) : i == t.Answers[qi] ? new Color(1f, 0.5f, 0.45f) : Color.white;
-                string tag = i == q.AnswerIndex ? "   (right answer)" : i == t.Answers[qi] ? "   (your answer)" : "";
-                GUI.Button(new Rect(x, y, w, H * 0.08f), $"{(char)('A' + i)}.  {q.Options[i]}{tag}", _rowStyle);
+                GUI.color = i == right ? new Color(0.5f, 1f, 0.6f) : i == t.Answers[qi] ? new Color(1f, 0.5f, 0.45f) : Color.white;
+                string tag = i == right ? "   (right answer)" : i == t.Answers[qi] ? "   (your answer)" : "";
+                GUI.Button(new Rect(x, y, w, H * 0.08f), $"{(char)('A' + i)}.  {shownWrong[i]}{tag}", _rowStyle);
                 GUI.color = Color.white;
                 y += H * 0.092f;
             }

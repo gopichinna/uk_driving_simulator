@@ -248,8 +248,7 @@ namespace LToLocal.Rules.Tests
             while (dir != null && !Directory.Exists(Path.Combine(dir.FullName, "content"))) dir = dir.Parent;
             string c = Path.Combine(dir!.FullName, "content", "cities", "coventry");
             var b = new RoadPackGraph(RoadPack.Parse(File.ReadAllText(Path.Combine(c, "roadpack.json"))));
-            var minis = MiniJson.Arr(MiniJson.Obj(MiniJson.Parse(File.ReadAllText(Path.Combine(c, "mini_roundabouts.json"))))["miniRoundabouts"])
-                .Select(o => { var m = MiniJson.Obj(o); return new Vec2(MiniJson.Num(m["x"]), MiniJson.Num(m["z"])); }).ToList();
+            var minis = RoadPackGraph.ParseMiniRoundabouts(File.ReadAllText(Path.Combine(c, "mini_roundabouts.json")));
             int without = new TownRules(b.Graph, DrivingSide.Left).TurnJunctionCount;
             int with = new TownRules(b.Graph, DrivingSide.Left, null, null, null, null, minis).TurnJunctionCount;
             Assert.That(minis.Count, Is.GreaterThan(0));

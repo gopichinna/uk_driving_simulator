@@ -219,11 +219,25 @@ namespace LToLocal.Sim
             public double Heading;        // travel heading at the node
         }
 
-        public RoadPackGraph(RoadPack pack, bool mainNetworkOnly = true, double laneWidthM = 3.25)
+        /// <summary>Reads the centres and diameters from a pack's mini_roundabouts.json (for the <paramref name="miniRoundabouts"/> argument).</summary>
+        public static List<(Vec2 centre, double diameterM)> ParseMiniRoundabouts(string json)
+        {
+            var list = new List<(Vec2, double)>();
+            if (MiniJson.Parse(json) is Dictionary<string, object?> root && root.Get("miniRoundabouts") is List<object?> arr)
+                foreach (var o in arr)
+                {
+                    var m = MiniJson.Obj(o);
+                    list.Add((new Vec2(MiniJson.Num(m["x"]), MiniJson.Num(m["z"])), m.Get("diameterM") is double d ? d : 3.0));
+                }
+            return list;
+        }
+
+        public RoadPackGraph(RoadPack pack, bool mainNetworkOnly = true, double laneWidthM = 3.25, IEnumerable<(Vec2 centre, double diameterM)>? miniRoundabouts = null)
         {
             Pack = pack;
             LaneWidthM = laneWidthM;
             Graph = new LaneGraph(pack.LeftHandTraffic);
+            if (miniRoundabouts != null) Graph.MiniDiscs.AddRange(miniRoundabouts);
             var links = new List<RoadPack.Link>();
             foreach (var l in pack.Links)
                 if ((!mainNetworkOnly || l.InMainNetwork) && l.Geometry.Count >= 2 && pack.Nodes.ContainsKey(l.From) && pack.Nodes.ContainsKey(l.To))
