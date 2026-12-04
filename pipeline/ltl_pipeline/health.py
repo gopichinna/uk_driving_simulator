@@ -264,7 +264,9 @@ def generate_health_report(repo_root: Path = REPO_ROOT) -> str:
             "",
             (
                 "See also: [Rule status table](specs/rule-status.md)"
-                " (`python -m ltl_pipeline.rule_status`)."
+                " (`python -m ltl_pipeline.rule_status`) and"
+                " [City pack dashboard](PACK_STATUS.md)"
+                " (`python -m ltl_pipeline.pack_status`)."
             ),
             "",
         ]
