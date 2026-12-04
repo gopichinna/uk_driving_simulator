@@ -133,7 +133,20 @@ namespace LToLocal.Rules.Tests
             Assert.That(covered, Is.GreaterThan(2), "the lap could not be followed through the lane graph");
 
             var rules = new TownRules(g, DrivingSide.Left, ring, null, null, id => paved.Contains(id), minis);
+            string busFile = Path.Combine(dir, "bus_lanes.json");
+            if (File.Exists(busFile)) // the same lanes the game judges: the nearside lane where there is another lane beside it
+            {
+                var busIds = new List<int>();
+                foreach (var lane in LaneRestriction.ListFromJson(File.ReadAllText(busFile), true))
+                    if (b.LinkLanes.TryGetValue(lane.LinkId, out var ll))
+                    {
+                        if ((lane.Side == "left" || lane.Side == "both") && ll.forward.Count > 1) busIds.Add(ll.forward[0]);
+                        if ((lane.Side == "right" || lane.Side == "both") && ll.backward.Count > 1) busIds.Add(ll.backward[0]);
+                    }
+                rules.SetBusLanes(busIds);
+            }
             var speed = new SpeedRule();
+            var zoneChange = new SpeedZoneChangeRule();
             var keepLeft = new KeepLeftRule(g);
             var cancel = new SignalCancelRule();
             var follow = new FollowingDistanceRule();
@@ -218,6 +231,7 @@ namespace LToLocal.Rules.Tests
                                 nearPeople.Add((t, $"person {pp.Id} {pp.State} heading {pp.Heading * 180 / Math.PI:0}° {nd:0.0} m from lane of {ns?.SourceId} ({ns?.Name}, sidewalk {(ns != null ? rp.Links.Find(l => l.Id == ns.SourceId)?.Sidewalk : "?")})"));
                             }
                     speed.OnFrame(frame, seg.SpeedLimitMph, events);
+                    zoneChange.OnFrame(frame, seg.SpeedLimitMph, events);
                     keepLeft.OnFrame(frame, users, events);
                     cancel.OnFrame(frame, events);
                     follow.OnFrame(frame, users, events);

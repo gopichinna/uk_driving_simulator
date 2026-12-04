@@ -1,0 +1,157 @@
+{
+  "lessonFormatVersion": "0.1",
+  "id": "gb-s4-41-people-in-the-road",
+  "stage": 4,
+  "order": 41,
+  "title": "People in the road",
+  "titleKey": "lesson.gb-s4-41-people-in-the-road.title",
+  "difficulty": 2,
+  "estimatedMinutes": 6,
+  "summary": "Slow down and leave two metres past pedestrians walking in unpaved roads.",
+  "freeTier": false,
+  "learnCard": {
+    "blocks": [
+      "On rural lanes without pavements, pedestrians walk along the edge of the road.",
+      "Slow down to 20 mph and leave at least 2 metres when passing them.",
+      "Wait behind pedestrians if oncoming traffic stops you leaving enough room."
+    ],
+    "blockKeys": [
+      "lesson.gb-s4-41-people-in-the-road.card.1",
+      "lesson.gb-s4-41-people-in-the-road.card.2",
+      "lesson.gb-s4-41-people-in-the-road.card.3"
+    ],
+    "ruleIds": [
+      "GB.VRU.PASS_PEDESTRIAN",
+      "GB.SPD.OVER_LIMIT"
+    ],
+    "govUkUrl": "https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203",
+    "diagram": "content/lessons/gb/diagrams/gb-s4-41-people-in-the-road.png"
+  },
+  "scenarios": [
+    {
+      "id": "s4_41_ped_rural_clear",
+      "course": "rural_practice",
+      "anchor": "start",
+      "goal": "Slow down and leave two metres past pedestrians on an unpaved lane.",
+      "rulesJudged": [
+        "GB.VRU.PASS_PEDESTRIAN",
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.2,
+          0.35
+        ],
+        "cyclistShare": 0.05,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s4_41_ped_rural_oncoming",
+      "course": "rural_practice",
+      "anchor": "start",
+      "goal": "Hold back behind walkers until oncoming traffic passes before overtaking wide.",
+      "rulesJudged": [
+        "GB.VRU.PASS_PEDESTRIAN",
+        "GB.POS.KEEP_LEFT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.35,
+          0.55
+        ],
+        "cyclistShare": 0.05,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s4_41_ped_rural_bend",
+      "course": "rural_practice",
+      "anchor": "start",
+      "goal": "Keep speed low around rural bends and pass road-edge walkers cleanly.",
+      "rulesJudged": [
+        "GB.VRU.PASS_PEDESTRIAN",
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.3,
+          0.5
+        ],
+        "cyclistShare": 0.05,
+        "pedestrianIntent": "random",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    }
+  ],
+  "variants": [
+    {
+      "id": "s4_41_ped_rural_clear_b",
+      "course": "rural_practice",
+      "anchor": "start",
+      "label": "Dusk traffic",
+      "blurb": "Drive this scenario in dusk light with busier traffic.",
+      "goal": "Replay variant: Spot walkers early in dusk light and pass at 20 mph.",
+      "rulesJudged": [
+        "GB.VRU.PASS_PEDESTRIAN",
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.4,
+          0.6
+        ],
+        "cyclistShare": 0.05,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "dusk"
+      },
+      "passCriteria": {
+        "maxMinor": 1,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s4_41_ped_rural_clear_c",
+      "course": "rural_practice",
+      "anchor": "start",
+      "label": "Busier road",
+      "blurb": "Handle heavier traffic with tighter minor-fault limits.",
+      "goal": "Replay variant: Pass pedestrians in busier rural flow with 2 metres room.",
+      "rulesJudged": [
+        "GB.VRU.PASS_PEDESTRIAN",
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.55,
+          0.75
+        ],
+        "cyclistShare": 0.1,
+        "pedestrianIntent": "random",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 1,
+        "maxSerious": 0
+      }
+    }
+  ],
+  "recap": [
+    "Slow down to 20 mph when passing people walking in the road.",
+    "Leave at least 2 metres of space, or wait until the opposite lane is clear."
+  ]
+}

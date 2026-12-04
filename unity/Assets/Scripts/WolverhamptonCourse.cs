@@ -121,6 +121,7 @@ namespace LToLocal.Game
             _rules = new TownRules(b.Graph, DrivingSide.Left, ringLinks, laneData, id => laneOf.TryGetValue(id, out var v) ? v : ((string, int)?)null, id => pavedLinks.Contains(id), _minis);
             var (schoolCentres, schoolHeadings, schoolExtents) = LoadSchoolZones();
             LoadClimbingLanes();
+            LoadBusLanes(b);
             _school = new SchoolSlowRule(schoolCentres, schoolHeadings, schoolExtents);
             _keepLeft = new KeepLeftRule(b.Graph, DrivingSide.Left);
             for (int i = 0; i < b.Signals.GroupCount; i++) _lights.Add(LightState.Red);
@@ -129,6 +130,24 @@ namespace LToLocal.Game
                 foreach (var t in signalsRoot.GetComponentsInChildren<Transform>(true))
                     if (t.name.StartsWith("SignalHead_g") && int.TryParse(t.name.Substring("SignalHead_g".Length), out int group))
                         _heads.Add((group, Lamp(t, "Red"), Lamp(t, "Amber"), Lamp(t, "Green")));
+        }
+
+        /// <summary>Bus lanes (bus_lanes.json): the nearside lane of the link going forward ("left") or the other way ("right"), judged by the bus lane rule.</summary>
+        private void LoadBusLanes(RoadPackGraph b)
+        {
+            var asset = Resources.Load<TextAsset>($"Content/{resourcePrefix}_bus_lanes");
+            if (asset == null || !(MiniJson.Parse(asset.text) is Dictionary<string, object> root) || !root.TryGetValue("lanes", out var list)) return;
+            var ids = new List<int>();
+            foreach (var o in MiniJson.Arr(list))
+            {
+                var d = MiniJson.Obj(o);
+                if (!b.LinkLanes.TryGetValue((string)d["linkId"], out var ll)) continue;
+                string side = d.TryGetValue("side", out var sv) ? sv as string ?? "left" : "left";
+                // Only where there is another lane to use: a road whose only lane is the "bus lane" cannot be avoided.
+                if ((side == "left" || side == "both") && ll.forward.Count > 1) ids.Add(ll.forward[0]);
+                if ((side == "right" || side == "both") && ll.backward.Count > 1) ids.Add(ll.backward[0]);
+            }
+            _rules.SetBusLanes(ids);
         }
 
         /// <summary>Links with a climbing or overtaking lane (dual_carriageways.json) are left out of the keep-left-on-a-dual-carriageway rule.</summary>

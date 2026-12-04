@@ -23,6 +23,8 @@ namespace LToLocal.Rules.Tests
             public double LimitMph = 30;
             public List<Vec2> Junctions = new List<Vec2>(), SchoolSigns = new List<Vec2>();
             public List<LaneLine> StopLines = new List<LaneLine>();
+            public List<(double minX, double maxX)> BusLanes = new List<(double, double)>();
+            public List<(double startZ, double endZ, double mph)> SpeedZones = new List<(double, double, double)>();
         }
 
         private static Env ReadEnv(Dictionary<string, object?> e)
@@ -33,6 +35,10 @@ namespace LToLocal.Rules.Tests
             if (e.Get("schoolSigns") != null) env.SchoolSigns = MiniJson.Arr(e["schoolSigns"]).Select(P).ToList();
             if (e.Get("stopLines") != null)
                 env.StopLines = MiniJson.Arr(e["stopLines"]).Select(o => LaneLine.Across(P(o), MiniJson.Num(MiniJson.Obj(o)["headingDeg"]) * Math.PI / 180)).ToList();
+            if (e.Get("busLanes") != null) // a bus lane down the left of the scripted road (x runs from -width to the lane edge at 0.1)
+                env.BusLanes = MiniJson.Arr(e["busLanes"]).Select(o => { var b = MiniJson.Obj(o); double w = MiniJson.Num(b["widthM"]); return (-w + 0.1, 0.1); }).ToList();
+            if (e.Get("speedZones") != null)
+                env.SpeedZones = MiniJson.Arr(e["speedZones"]).Select(o => { var z = MiniJson.Obj(o); return (MiniJson.Num(z["startZ"]), MiniJson.Num(z["endZ"]), MiniJson.Num(z["mph"])); }).ToList();
             return env;
         }
 
@@ -43,6 +49,22 @@ namespace LToLocal.Rules.Tests
             {
                 var rule = new SignalCancelRule();
                 return (in DriverFrame f, IReadOnlyList<RoadUser> u, IReadOnlyList<Pedestrian> p, List<RuleEvent> o) => rule.OnFrame(f, o);
+            },
+            [SpeedZoneChangeRule.RuleId] = env =>
+            {
+                var rule = new SpeedZoneChangeRule();
+                return (in DriverFrame f, IReadOnlyList<RoadUser> u, IReadOnlyList<Pedestrian> p, List<RuleEvent> o) =>
+                {
+                    double mph = env.LimitMph;
+                    foreach (var z in env.SpeedZones) if (f.Ego.Z >= z.startZ && f.Ego.Z < z.endZ) mph = z.mph;
+                    rule.OnFrame(f, mph, o);
+                };
+            },
+            [BusLaneRule.RuleId] = env =>
+            {
+                bool In(Vec2 p) { foreach (var l in env.BusLanes) if (p.X >= l.minX && p.X <= l.maxX) return true; return false; }
+                var rule = new BusLaneRule(In, env.Junctions);
+                return (in DriverFrame f, IReadOnlyList<RoadUser> u, IReadOnlyList<Pedestrian> p, List<RuleEvent> o) => rule.OnFrame(f, u, o);
             },
             [SchoolSlowRule.RuleId] = env =>
             {
@@ -89,6 +111,7 @@ namespace LToLocal.Rules.Tests
         /// <summary>Fixture drives whose scripted data does not match the rule's wording yet; each names what to fix.</summary>
         private static readonly Dictionary<string, string> KnownMismatches = new Dictionary<string, string>
         {
+            ["GB.BUS.LANE_HOURS:minor_drive_bus_lane_5s"] = "the drive stays in the bus lane for 5 s and 55 m, which the spec (docs/specs/r60-rule-specs.md) makes serious (4 s or 30 m); the fixture expects minor. Ask Hydrogen to shorten it to under 4 s and 30 m, or change the spec.",
             ["GB.JCT.STOP_SIGN:minor_slow_roll_04mps"] =
                 "judgement call for the ADI: is rolling over the STOP line at 0.4 m/s (about 1 mph) a minor fault or a serious one? The game says serious (it must stop).",
             ["GB.JCT.TURN_FAR_GAP:minor_tight_gap_38s"] =

@@ -150,6 +150,22 @@ namespace LToLocal.EditorTools
             Debug.Log("[LToLocal] Store screenshots written to Builds/StoreShots.");
         }
 
+        /// <summary>One view for checking a detail: -shot "&lt;scene name&gt; x z headingDeg height pitchDeg file.png" on the command line.</summary>
+        public static void RenderAt()
+        {
+            string[] args = System.Environment.GetCommandLineArgs();
+            int i = System.Array.IndexOf(args, "-shot");
+            var p = args[i + 1].Split(' ');
+            EditorSceneManager.OpenScene($"Assets/Scenes/{p[0]}.unity");
+            var game = Object.FindAnyObjectByType<DriveGame>();
+            var cam = game.chaseCamera;
+            cam.fieldOfView = 60f;
+            cam.transform.SetPositionAndRotation(new Vector3(float.Parse(p[1]), float.Parse(p[4]), float.Parse(p[2])), Quaternion.Euler(float.Parse(p[5]), float.Parse(p[3]), 0));
+            Directory.CreateDirectory("Builds/StoreShots");
+            Save(cam, "Builds/StoreShots/" + p[6]);
+            Save(cam, "Builds/StoreShots/" + p[6]);
+        }
+
         public static void RenderViews()
         {
             Directory.CreateDirectory("Builds/Previews");

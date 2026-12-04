@@ -835,6 +835,7 @@ namespace LToLocal.Rules
             LeftTurn = new LeftTurnSignalRule(junctions, side) { Graph = g };
             RightTurnGap = new RightTurnGapRule(junctions, side) { Graph = g };
             DualKeepLeft = new DualKeepLeftRule(g, side);
+            _laneGraph = g;
             MiniRoundabout = new MiniRoundaboutRule(miniRoundabouts ?? new List<(Vec2, double)>());
             Roundabout = new PackRoundaboutRule(g, ringLinkIds ?? Array.Empty<string>(), side) { LaneData = roundaboutLanes, ApproachLaneOf = approachLaneOf };
             PedestrianPassing = new PedestrianPassingRule
@@ -863,7 +864,18 @@ namespace LToLocal.Rules
         public int TurnJunctionCount { get; }
         public RightTurnGapRule RightTurnGap { get; }
         public PackRoundaboutRule Roundabout { get; }
+        private readonly LaneGraph _laneGraph;
         public DualKeepLeftRule DualKeepLeft { get; }
+        /// <summary>Set when the map has bus lanes (see <see cref="SetBusLanes"/>).</summary>
+        public BusLaneRule? BusLane { get; private set; }
+
+        /// <summary>Judges driving in the given lane segments (the bus lanes of the map): the car is "in" one when its centre is within 1.6 m of the lane's line.</summary>
+        public void SetBusLanes(IEnumerable<int> laneSegmentIds)
+        {
+            var paths = new List<PathPolyline>();
+            foreach (var id in laneSegmentIds) paths.Add(_laneGraph.Segments[id].Path);
+            BusLane = paths.Count == 0 ? null : new BusLaneRule(p => { foreach (var path in paths) if (path.Project(p).Item3 <= 1.6) return true; return false; });
+        }
         public MiniRoundaboutRule MiniRoundabout { get; }
         public PedestrianPassingRule PedestrianPassing { get; }
         public PedestrianCrossingRule Crossings { get; }
@@ -879,6 +891,7 @@ namespace LToLocal.Rules
             RightTurnGap.Reset();
             Roundabout.Reset();
             DualKeepLeft.Reset();
+            BusLane?.Reset();
             MiniRoundabout.Reset();
             PedestrianPassing.Reset();
             Crossings.Reset();
@@ -896,6 +909,7 @@ namespace LToLocal.Rules
             RightTurnGap.OnFrame(f, users, output);
             Roundabout.OnFrame(f, output);
             DualKeepLeft.OnFrame(f, users, output);
+            BusLane?.OnFrame(f, users, output);
             MiniRoundabout.OnFrame(f, users, output);
             PedestrianPassing.OnFrame(f, people, output);
             Crossings.OnFrame(f, people, output);
