@@ -193,6 +193,10 @@ rules:
   detection: In the right lane > 15 s with no slower vehicle within 150 m ahead in the left lane and no right turn within
     500 m
   teachingMoment: '"Overtake, then move back left."'
+  implementation:
+    status: implemented
+    class: LToLocal.Rules.DualKeepLeftRule
+    file: core/Rules.Core/DualKeepLeftRule.cs
 - id: GB.POS.THREE_LANE_SINGLE
   group: A. Observation, signalling, road position (OBS / SIG / POS)
   plainEnglish: On a 3-lane single carriageway, the middle lane is only for overtaking or turning right
@@ -853,6 +857,10 @@ rules:
   phase: M
   verifiedOn: '2026-11-25'
   detection: Wheel path over the central disc polygon
+  implementation:
+    status: implemented
+    class: LToLocal.Rules.MiniRoundaboutRule
+    file: core/Rules.Core/MiniRoundaboutRule.cs
 - id: GB.RBT.DOUBLE_MINI
   group: F. Roundabouts (RBT)
   plainEnglish: 'Double or multiple mini-roundabouts: treat each separately and give way to the right at each'
