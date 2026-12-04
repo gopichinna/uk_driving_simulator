@@ -152,7 +152,10 @@ namespace LToLocal.Game
         }
 
         /// <summary>A short hint for the HUD about where you are (for example "School zone").</summary>
-        public string AreaHint => _school != null && _school.InZone ? "School zone: drive slowly (20 mph or less)" : null;
+        public string AreaHint =>
+            _school != null && _school.InZone ? "School zone: drive slowly (20 mph or less)"
+            : _rules != null && _rules.Roundabout.OnRoundabout ? "Roundabout: go clockwise, signal left to leave"
+            : null;
 
         private static GameObject Lamp(Transform head, string colour)
         {

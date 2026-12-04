@@ -21,12 +21,14 @@ namespace LToLocal.Rules.Tests
         private static readonly Dictionary<string, int> Baseline = new Dictionary<string, int>
         {
             // Two turns within 8 m of each other: the simple driver cannot signal properly for both ("signalled too late"). Not a rule bug.
-            ["wolverhampton-test-area"] = 1,
+            ["wolverhampton-test-area/0"] = 1,
         };
 
         private static readonly HashSet<string> NotJudged = new HashSet<string>
         {
             "GB.RBT.SIGNAL_APPROACH", "GB.RBT.SIGNAL_EXIT", "GB.RBT.APPROACH_LANE", "GB.JCT.STOP_SIGN",
+            // The careful driver does not stop for people at crossings or side roads (it only models speed, signals and lane), so these are not judged.
+            "GB.XNG.ZEBRA", "GB.JCT.H2_PEDESTRIANS", "GB.JCT.GIVE_WAY",
         };
 
         private static string Cities()
@@ -36,12 +38,23 @@ namespace LToLocal.Rules.Tests
             return Path.Combine(dir!.FullName, "content", "cities");
         }
 
-        public static IEnumerable<string> Packs() =>
-            Directory.GetDirectories(Cities()).Where(d => File.Exists(Path.Combine(d, "lap.json"))).Select(Path.GetFileName)!;
-
-        [TestCaseSource(nameof(Packs))]
-        public void ACarefulDriverGetsNoFaultsOnTheZeroFaultLap(string pack)
+        /// <summary>Every lap of every pack (a pack's lap.json may hold several routes): "pack/index".</summary>
+        public static IEnumerable<string> Laps()
         {
+            foreach (var d in Directory.GetDirectories(Cities()).OrderBy(x => x))
+            {
+                string file = Path.Combine(d, "lap.json");
+                if (!File.Exists(file)) continue;
+                int n = MiniJson.Arr(MiniJson.Obj(MiniJson.Parse(File.ReadAllText(file)))["routes"]).Count;
+                for (int i = 0; i < n; i++) yield return $"{Path.GetFileName(d)}/{i}";
+            }
+        }
+
+        [TestCaseSource(nameof(Laps))]
+        public void ACarefulDriverGetsNoFaultsOnTheZeroFaultLap(string lap)
+        {
+            string pack = lap.Split('/')[0];
+            int lapIndex = int.Parse(lap.Split('/')[1]);
             string dir = Path.Combine(Cities(), pack);
             var minis = File.Exists(Path.Combine(dir, "mini_roundabouts.json")) ? RoadPackGraph.ParseMiniRoundabouts(File.ReadAllText(Path.Combine(dir, "mini_roundabouts.json"))) : new List<(Vec2, double)>();
             var rp = RoadPack.Parse(File.ReadAllText(Path.Combine(dir, "roadpack.json")));
@@ -50,7 +63,7 @@ namespace LToLocal.Rules.Tests
             var ring = rp.Links.Where(l => l.Roundabout).Select(l => l.Id).ToList();
             var paved = new HashSet<string>(rp.Links.Where(l => l.Sidewalk != "none").Select(l => l.Id));
             var root = MiniJson.Obj(MiniJson.Parse(File.ReadAllText(Path.Combine(dir, "lap.json"))));
-            var lapObj = MiniJson.Obj(MiniJson.Arr(root["routes"])[0]);
+            var lapObj = MiniJson.Obj(MiniJson.Arr(root["routes"])[lapIndex]);
             var linkEntries = MiniJson.Arr(lapObj["links"]).Select(MiniJson.Obj).ToList();
 
             // Chain: lane, connector, lane, ... along the lap. The driver prefers the nearside lane but takes whichever lane lets it make
@@ -128,7 +141,34 @@ namespace LToLocal.Rules.Tests
             var events = new List<RuleEvent>();
             var users = new List<RoadUser>();
             var where = new List<(double t, string name, int ind, double s, double len)>();
-            var people = new List<Pedestrian>();
+            var nearPeople = new List<(double t, string text)>();
+            // The map's own pedestrians walk about while the careful driver passes (no cars).
+            TownPedestrians? peds = null;
+            TownTraffic? traffic = null;
+            foreach (var pf in new[] { "pedestrian_routes.json", "pedestrians.json" })
+                if (peds == null && File.Exists(Path.Combine(dir, pf)))
+                {
+                    traffic = new TownTraffic(g, b.Signals, new TownTrafficParams { TargetCars = 0 }, 11);
+                    peds = new TownPedestrians(g, b.LoadPedestrianRoutes(File.ReadAllText(Path.Combine(dir, pf))), 16, 5);
+                }
+            var noPeople = new List<Pedestrian>();
+
+            // School zones, as the game runs them (sign positions, headings and zone extents from warning_signs.json); the careful driver slows to 20 mph inside one.
+            SchoolSlowRule? school = null;
+            string signsFile = Path.Combine(dir, "warning_signs.json");
+            if (File.Exists(signsFile))
+            {
+                var centres = new List<Vec2>(); var heads = new List<double>(); var ext = new List<(double, double)>();
+                foreach (var o in MiniJson.Arr(MiniJson.Obj(MiniJson.Parse(File.ReadAllText(signsFile)))["warningSigns"]))
+                {
+                    var sg = MiniJson.Obj(o);
+                    if ((string?)sg.Get("kind") != "school" || (sg.Get("advanceWarningOnly") is bool aw && aw)) continue;
+                    centres.Add(new Vec2(MiniJson.Num(sg["x"]), MiniJson.Num(sg["z"])));
+                    heads.Add(MiniJson.Num(sg["heading"]) * Math.PI / 180);
+                    ext.Add((sg.Get("zoneStartM") is double zs ? zs : 90, sg.Get("zoneEndM") is double ze ? ze : 30));
+                }
+                if (centres.Count > 0) school = new SchoolSlowRule(centres, heads, ext);
+            }
 
             // Where each turn starts and ends along the lap (metres from the start): the driver signals from 40 m before to 8 m after.
             var turns = new List<(double from, double to, int dir)>();
@@ -149,6 +189,8 @@ namespace LToLocal.Rules.Tests
             {
                 var seg = g.Segments[chain[ci]];
                 double v = Math.Min(seg.SpeedLimitMph * 0.44704 * 0.92, 12.5);
+                bool inSchool = school != null && school.InZone;
+                if (inSchool) v = Math.Min(v, 8.5);
                 double s0 = ci == 0 ? Math.Min(5, seg.Length) : 0;
                 double segStart = dist;
                 for (double s = s0; s < seg.Length; s += v * dt, t += dt)
@@ -160,7 +202,21 @@ namespace LToLocal.Rules.Tests
                     var (p, h) = seg.Path.Sample(Math.Min(s, seg.Length));
                     where.Add((t, seg.Name + (seg.Kind == SegmentKind.Connector ? " [" + seg.Turn + "]" : ""), indicator, s, seg.Length));
                     var frame = new DriverFrame(t, new CarState { X = p.X, Z = p.Z, Heading = h, SpeedMps = v }, indicator);
-                    rules.OnFrame(frame, lights, people, users, events);
+                    if (school != null)
+                    {
+                        school.OnFrame(frame, peds != null ? peds.People : noPeople, events);
+                        v = school.InZone ? Math.Min(Math.Min(seg.SpeedLimitMph * 0.44704 * 0.92, 12.5), 8.5) : Math.Min(seg.SpeedLimitMph * 0.44704 * 0.92, 12.5);
+                    }
+                    var driverState = new CarState { X = p.X, Z = p.Z, Heading = h, SpeedMps = v };
+                    if (peds != null) { peds.Step(dt, traffic!, driverState); }
+                    rules.OnFrame(frame, lights, peds != null ? peds.People : noPeople, users, events);
+                    if (peds != null)
+                        foreach (var pp in peds.People)
+                            if ((pp.Position - new Vec2(p.X, p.Z)).Length < 25)
+                            {
+                                var ns = g.Nearest(pp.Position, out _, out double nd, lanesOnly: true);
+                                nearPeople.Add((t, $"person {pp.Id} {pp.State} heading {pp.Heading * 180 / Math.PI:0}° {nd:0.0} m from lane of {ns?.SourceId} ({ns?.Name}, sidewalk {(ns != null ? rp.Links.Find(l => l.Id == ns.SourceId)?.Sidewalk : "?")})"));
+                            }
                     speed.OnFrame(frame, seg.SpeedLimitMph, events);
                     keepLeft.OnFrame(frame, users, events);
                     cancel.OnFrame(frame, events);
@@ -171,14 +227,16 @@ namespace LToLocal.Rules.Tests
 
             var faults = events.Where(e => e.Outcome == RuleOutcome.Violation && !NotJudged.Contains(e.RuleId)).ToList();
             var tally = faults.GroupBy(e => e.RuleId + " " + e.Severity).OrderByDescending(x => x.Count()).Select(x => $"{x.Count()} x {x.Key}");
-            TestContext.WriteLine($"LAP {pack}: followed {covered} of {linkEntries.Count} links, {t:0} s, {faults.Count} false faults: {string.Join("; ", tally)}");
+            TestContext.WriteLine($"LAP {lap}: followed {covered} of {linkEntries.Count} links, {t:0} s, {faults.Count} false faults: {string.Join("; ", tally)}");
             foreach (var f in faults.Take(6))
             {
                 var w = where.OrderBy(x => Math.Abs(x.t - f.Time)).First();
+                if (f.RuleId == PedestrianPassingRule.RuleId)
+                    foreach (var np in nearPeople.Where(x => Math.Abs(x.t - f.Time) < 4).Select(x => x.text).Distinct().Take(4)) TestContext.WriteLine("      near: " + np);
                 TestContext.WriteLine($"   {f.Time:0.0}s {f.RuleId} on '{w.name}' at {w.s:0}/{w.len:0} m, indicator {w.ind}: {f.Message}");
             }
 
-            int allowed = Baseline.TryGetValue(pack, out var n) ? n : 0; // a pack with no entry must be spotless
+            int allowed = Baseline.TryGetValue(lap, out var n) ? n : 0; // a pack with no entry must be spotless
             Assert.That(faults.Count, Is.LessThanOrEqualTo(allowed), $"{pack}: the careful driver got more false faults than before");
         }
     }

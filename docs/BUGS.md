@@ -1,6 +1,6 @@
 # Known bugs
 
-## B1. "You passed someone in the road at N mph" fires with nobody there (Tettenhall / `suburb_practice`): FIXED in code 2026-11-29, needs a phone check
+## B1. "You passed someone in the road at N mph" fires with nobody there (Tettenhall / `suburb_practice`): FIXED 2026-12-05 (the real cause), needs a phone check
 - **Seen:** owner video `Tet_bug.mp4` (2026-11-28) and again on the next build (2026-11-29): a Dangerous, then a Minor ("you passed someone in the road at 26 mph, slow down to 20") while driving at about 26 to 30 mph on the 30 mph main road. Nobody was visible. The school zone sign was about 500 m away at the time, so it is not the school rule.
 - **Rule:** `GB.VRU.PASS_PEDESTRIAN` (`core/Rules.Core/PedestrianPassingRule.cs`), wired in `TownRules`.
 - **Already tried:** a fix that ignores people crossing the road (commit `990a055`). The bug is still there.
@@ -21,3 +21,5 @@
 
 ## Automatic careful-driver check (added 2026-12-05)
 `core/Rules.Core.Tests/LapFalsePositiveTests.cs` drives every pack's zero-fault lap (`content/cities/<pack>/lap.json`, from Hydrogen R52.3) with an automatic careful driver (under the limit, nearside lane, signals 40 m before each turn and cancels 8 m after, no traffic, all lights green) through the real rules. It currently finds 0 false faults on 6 of 7 packs, 1 on `wolverhampton-test-area` (two turns within 8 m of each other, a limit of the simple driver). It caught one real rule flaw already: the left and right turn rules treated a road that bends through a junction as a turn (now they need the car to take a turning connector). The Wolverhampton lap only follows 11 of its 29 links because the lane graph breaks there; ask Hydrogen to check that lap. Roundabout signalling and STOP lines are not modelled by the driver.
+
+- **The real cause (2026-12-05):** the rule only checked how far ahead or behind a person was, not how far to the side. Anyone standing in any road within 10 m along the car's direction of travel counted as someone passed, even on another street 50 m away. The 2026-11-29 pavement filter hid part of it. Found by the careful-driver lap check, which reproduced the fault on the Tettenhall lap with the map's own pedestrians. Fix: only people within 7 m to the side count (`PedestrianPassingRule.LateralM`); test `SomeoneOnAnotherStreetLevelWithTheCarIsNotPassed`; the Tettenhall lap now gets 0 faults.

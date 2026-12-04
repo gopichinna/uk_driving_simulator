@@ -343,6 +343,18 @@ namespace LToLocal.Rules.Tests
             Assert.That(events, Is.Empty);
         }
 
+        [Test]
+        public void SomeoneOnAnotherStreetLevelWithTheCarIsNotPassed()
+        {
+            // The person is in a road 50 m to the side (the rule used to look only at how far ahead or behind they were).
+            var rule = new PedestrianPassingRule { RoadHeadingAt = _ => 0.0 };
+            var events = new List<RuleEvent>();
+            var s = new CarState { X = 0, Z = 0, Heading = 0, SpeedMps = 13 };
+            var ped = new Pedestrian { Id = 1, Position = new Vec2(50, 30), Heading = 0 };
+            for (double t = 0; s.Z < 60; t += Drive.Dt) { rule.OnFrame(new DriverFrame(t, s, 0), new List<Pedestrian> { ped }, events); s.Z += s.SpeedMps * Drive.Dt; }
+            Assert.That(events, Is.Empty);
+        }
+
         [Test] public void PeopleOnThePavementAreNotJudged() => Assert.That(Pass(30, 1.2, inRoad: false), Is.Empty);
 
         [Test]

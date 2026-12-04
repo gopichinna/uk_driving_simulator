@@ -66,6 +66,10 @@ namespace LToLocal.Rules
 
         public bool HasRoundabouts => _ring.Count > 0;
 
+        /// <summary>True while you are on a roundabout ring (the game shows a hint).</summary>
+        public bool OnRoundabout => _visit && _onRingNow;
+        private bool _onRingNow;
+
         public void Reset()
         {
             _history.Clear();
@@ -89,6 +93,7 @@ namespace LToLocal.Rules
             var pos = CarBody.Centre(f.Ego);
             var seg = _g.Nearest(pos, out double s, out double dist, lanesOnly: true);
             bool onRing = seg != null && dist <= MaxLaneDistM && _ring.Contains(seg.SourceId);
+            _onRingNow = onRing;
 
             if (!_visit && seg != null && dist <= MaxLaneDistM && !onRing) _lastApproachSeg = seg.Id;
 

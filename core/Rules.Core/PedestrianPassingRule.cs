@@ -32,7 +32,7 @@ namespace LToLocal.Rules
         /// <summary>A person whose walking direction is within this angle (cosine) of the road's direction is walking along it.</summary>
         public double AlongTolerance = 0.75;
 
-        public double WindowM = 10, MinGapM = 2.0, DangerousGapM = 1.0, SlowMph = 20, DangerousMph = 30;
+        public double LateralM = 7, WindowM = 10, MinGapM = 2.0, DangerousGapM = 1.0, SlowMph = 20, DangerousMph = 30;
 
         public void Reset() => _passes.Clear();
 
@@ -49,7 +49,9 @@ namespace LToLocal.Rules
                     if (road == null) continue;                                      // on the pavement
                     if (Math.Abs(Math.Cos(p.Heading - road.Value)) < AlongTolerance) continue; // crossing the road, not walking along it
                 }
-                double along = (p.Position - centre).Dot(fwd);
+                Vec2 rel = p.Position - centre;
+                double along = rel.Dot(fwd);
+                if (Math.Abs(rel.Dot(fwd.LeftNormal)) > LateralM) continue; // somewhere else entirely (another street), not beside our car
                 _seen.Add(p.Id);
                 if (!_passes.TryGetValue(p.Id, out var ps)) { ps = new Pass(); _passes[p.Id] = ps; }
 
