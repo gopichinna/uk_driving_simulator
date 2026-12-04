@@ -116,3 +116,26 @@ def test_every_lesson_has_menu_metadata_and_variant_labels() -> None:
             blurb = v.get("blurb", "")
             assert label and len(label.split()) <= 3, f"{lf.name}/{v['id']}: label > 3 words"
             assert blurb and len(blurb.split()) <= 12, f"{lf.name}/{v['id']}: blurb > 12 words"
+
+
+def test_lesson_string_keys_and_fallbacks_match() -> None:
+    """R57.4: every lesson has titleKey + learnCard.blockKeys matching strings/en/lessons.json."""
+    from ltl_pipeline.schema import validate_strings_file
+
+    en_lessons = validate_strings_file(
+        REPO_ROOT / "content" / "countries" / "gb" / "strings" / "en" / "lessons.json"
+    )["entries"]
+    xa_lessons = validate_strings_file(
+        REPO_ROOT / "content" / "countries" / "gb" / "strings" / "en-XA" / "lessons.json"
+    )["entries"]
+    assert set(xa_lessons.keys()) == set(en_lessons.keys())
+
+    for lf in sorted(LESSONS_DIR.glob("[0-9][0-9]-*.json")):
+        lesson = json.loads(lf.read_text(encoding="utf-8"))
+        tkey = lesson.get("titleKey")
+        assert tkey and en_lessons.get(tkey) == lesson["title"], f"{lf.name}: titleKey mismatch"
+        bkeys = lesson["learnCard"].get("blockKeys", [])
+        blocks = lesson["learnCard"]["blocks"]
+        assert len(bkeys) == len(blocks), f"{lf.name}: blockKeys length mismatch"
+        for k, txt in zip(bkeys, blocks):
+            assert en_lessons.get(k) == txt, f"{lf.name}: blockKey {k} mismatch"

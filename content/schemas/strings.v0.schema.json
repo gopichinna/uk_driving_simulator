@@ -49,7 +49,7 @@
           "type": "object",
           "additionalProperties": false,
           "patternProperties": {
-            "^[a-z0-9_]+(\\.[a-z0-9_]+)+$": { "type": "string", "minLength": 1 }
+            "^[a-z0-9_]+(\\.[A-Za-z0-9_]+)+$": { "type": "string", "minLength": 1 }
           }
         }
       }
@@ -168,6 +168,23 @@
               "a11yKey": { "type": "string", "pattern": "^a11y\\.[a-z0-9_.]+$" },
               "a11yDescription": { "type": "string", "minLength": 1 }
             }
+          }
+        }
+      }
+    },
+    {
+      "required": ["stringsFormatVersion", "country", "language", "kind", "entries"],
+      "additionalProperties": false,
+      "properties": {
+        "stringsFormatVersion": { "const": "0.1" },
+        "country": { "type": "string", "pattern": "^[A-Z]{2}$" },
+        "language": { "type": "string", "pattern": "^[a-z]{2}(-[A-Z]{2})?$" },
+        "kind": { "const": "lessons" },
+        "entries": {
+          "type": "object",
+          "additionalProperties": false,
+          "patternProperties": {
+            "^lesson\\.[a-z0-9-]+\\.(title|card\\.[0-9]+)$": { "type": "string", "minLength": 1 }
           }
         }
       }

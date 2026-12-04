@@ -34,6 +34,13 @@ def test_all_27_lesson_badges_exist_as_svg_and_256px_png() -> None:
         assert png.is_file(), f"Missing badge PNG: {png}"
         assert _png_size(png) == (256, 256)
 
+    en_ui = json.loads(
+        (LESSONS_DIR.parents[1] / "countries" / "gb" / "strings" / "en" / "ui.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert "a11y.badge.lesson" in en_ui["entries"]
+
 
 def test_fault_icons_and_rule_groups_mapping() -> None:
     mapping_path = ICONS_DIR / "rule_groups.json"

@@ -48,3 +48,8 @@ If you want a dedicated small-petrol-hatchback multi-RPM set before launch, thes
 1. **Petrol Car Engine SFX Pack** (Stormwave Audio) — **$4.99**, Standard Unity Asset Store EULA.
 2. **Realistic Engine Sounds — Lite Edition** (Skril Studio) — **$24.99**, Standard Unity Asset Store EULA.
 3. **Realistic Engine Sounds — Plus Edition** (Skril Studio) — **$39.99**, Standard Unity Asset Store EULA.
+
+### Pending CC0 Candidates Checked (R57.3, `2026-12-04`)
+- `horn.wav` and `horn_short.wav` are already shipped from CC0 source `https://freesound.org/people/boedie/sounds/457425/` (long warning horn + short tap).
+- `road_noise_motorway.wav`: verified CC0 candidates `https://freesound.org/people/Agonda/sounds/227568/` (`motorway ambient background.wav`, CC0) and `https://freesound.org/people/qubodup/sounds/861359/` (`Autobahn Bridge`, CC0). Skipped automated download because Freesound full-quality WAV downloads require interactive web login.
+- `brake_squeal_soft.wav`: verified CC0 candidate `https://freesound.org/people/monnie101/packs/2290/` (`Car_Stop_Breaks_Screech_Engine-Rev`, CC0). Skipped automated download because Freesound WAV downloads require interactive web login.

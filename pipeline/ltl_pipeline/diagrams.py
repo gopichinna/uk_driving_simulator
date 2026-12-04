@@ -324,7 +324,52 @@ def _render_lesson_diagram(lesson_id: str) -> _Canvas:
             c.polyline_arrow([(446, 780), (446, 645)])
         return c
 
-    if "dual" in lesson_id or "two-second" in lesson_id:
+    if "mini-roundabouts" in lesson_id:
+        c.rect(402, 0, 220, SIZE, ROAD)
+        c.rect(0, 402, SIZE, 220, ROAD)
+        c.circle(512, 512, 165, ROAD)
+        # Painted white central disc (not a raised island)
+        c.circle(512, 512, 58, WHITE)
+        c.geom.islands.append((512.0, 512.0, 58.0))
+        c.geom.centrelines.append((512.0, 960.0, 512.0, 60.0))
+        c.car(454, 760, PLAYER_BLUE)
+        c.polyline_arrow([(454, 700), (416, 560), (430, 450), (512, 412), (610, 454), (760, 454)])
+        return c
+
+    if "turning-left-right" in lesson_id:
+        c.rect(362, 0, 300, SIZE, ROAD)
+        c.rect(0, 362, 512, 300, ROAD)
+        c.geom.centrelines.append((512.0, 960.0, 512.0, 60.0))
+        for y in range(0, SIZE, 60):
+            c.rect(508, y, 8, 34, WHITE)
+        c.car(586, 220, OTHER_GREY)
+        c.car(436, 760, PLAYER_BLUE)
+        c.circle(406, 730, 10, AMBER)
+        c.polyline_arrow([(436, 700), (436, 580), (360, 512), (180, 512)])
+        return c
+
+    if "rural-roads" in lesson_id:
+        c.rect(362, 0, 300, SIZE, ROAD)
+        c.geom.centrelines.append((512.0, 960.0, 512.0, 60.0))
+        for y in range(0, SIZE, 60):
+            c.rect(508, y, 8, 34, WHITE)
+        # Pedestrian walking on left edge, player leaves >= 2m clearance
+        c.circle(390, 460, 18, AMBER)
+        c.car(436, 760, PLAYER_BLUE)
+        c.polyline_arrow([(436, 700), (500, 540), (500, 360), (436, 200)])
+        return c
+
+    if "moving-off-msm" in lesson_id:
+        c.rect(362, 0, 300, SIZE, ROAD)
+        c.geom.centrelines.append((512.0, 960.0, 512.0, 60.0))
+        for y in range(0, SIZE, 60):
+            c.rect(508, y, 8, 34, WHITE)
+        c.car(412, 760, PLAYER_BLUE)
+        c.circle(440, 730, 10, AMBER)
+        c.polyline_arrow([(412, 700), (436, 540), (436, 260)])
+        return c
+
+    if "dual" in lesson_id or "two-second" in lesson_id or "ring-road" in lesson_id:
         c.rect(240, 0, 240, SIZE, ROAD)
         c.rect(544, 0, 240, SIZE, ROAD)
         c.geom.centrelines.append((512.0, 960.0, 512.0, 60.0))
