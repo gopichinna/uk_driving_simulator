@@ -43,7 +43,7 @@ ALLOWED_COURSE_ANCHORS: dict[str, set[str]] = {
 
 def test_lessons_validate_and_match_constraints() -> None:
     lesson_files = sorted(LESSONS_DIR.glob("[0-9][0-9]-*.json"))
-    assert len(lesson_files) == 38
+    assert len(lesson_files) == 39
 
     rules_data = yaml.safe_load(RULES_YAML.read_text(encoding="utf-8"))
     valid_rule_ids = {r["id"] for r in rules_data["rules"]}
@@ -88,5 +88,16 @@ def test_lessons_validate_and_match_constraints() -> None:
             for rid in sc["rulesJudged"]:
                 assert rid in valid_rule_ids, f"{lf.name}/{sc['id']}: unknown rule {rid}"
 
-    assert sorted(all_orders) == list(range(1, 39))
+    assert sorted(all_orders) == list(range(1, 40))
     assert sorted(free_orders) == [1, 2, 3]
+
+
+def test_every_lesson_has_short_learn_card() -> None:
+    """R55.5: every lesson learnCard has <= 5 bullets and each bullet <= 22 words."""
+    for lf in sorted(LESSONS_DIR.glob("[0-9][0-9]-*.json")):
+        lesson = json.loads(lf.read_text(encoding="utf-8"))
+        blocks = lesson["learnCard"]["blocks"]
+        assert len(blocks) <= 5, f"{lf.name}: learnCard has {len(blocks)} bullets (> 5)"
+        for idx, bullet in enumerate(blocks):
+            w = len(bullet.split())
+            assert w <= 22, f"{lf.name}: bullet {idx} has {w} words (> 22)"

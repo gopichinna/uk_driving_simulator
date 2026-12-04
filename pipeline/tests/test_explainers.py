@@ -101,3 +101,22 @@ def test_rule_topics_covers_every_implemented_rule_once() -> None:
         seen.extend(t["ruleIds"])
     assert len(seen) == len(set(seen)), "Duplicate rule IDs in rule_topics.json"
     assert set(seen) == IMPLEMENTED_RULE_IDS
+
+
+def test_help_pages_and_store_screenshots() -> None:
+    en_help = validate_strings_file(
+        REPO_ROOT / "content" / "countries" / "gb" / "strings" / "en" / "help.json"
+    )
+    xa_help = validate_strings_file(
+        REPO_ROOT / "content" / "countries" / "gb" / "strings" / "en-XA" / "help.json"
+    )
+    assert len(en_help["pages"]) == 5
+    assert len(xa_help["pages"]) == 5
+    for p in en_help["pages"]:
+        assert len(p["body"].split()) <= 60, f"help page {p['id']} > 60 words"
+
+    shots_path = REPO_ROOT / "content" / "store" / "screenshots.json"
+    shots = json.loads(shots_path.read_text(encoding="utf-8"))["shots"]
+    assert 8 <= len(shots) <= 10
+    for s in shots:
+        assert len(s["caption"].split()) <= 8, f"shot {s['id']} caption > 8 words"

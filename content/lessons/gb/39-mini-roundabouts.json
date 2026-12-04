@@ -1,0 +1,174 @@
+{
+  "lessonFormatVersion": "0.1",
+  "id": "gb-s4-39-mini-roundabouts",
+  "stage": 4,
+  "order": 39,
+  "title": "Mini-roundabouts",
+  "freeTier": false,
+  "learnCard": {
+    "blocks": [
+      "Mini-roundabouts have a painted white circle in the centre instead of a raised island.",
+      "Approach slowly, give way to traffic from your right, and signal clearly.",
+      "Drive clockwise round the painted centre unless your vehicle is too large to turn."
+    ],
+    "ruleIds": [
+      "GB.RBT.MINI",
+      "GB.RBT.GIVE_WAY_RIGHT",
+      "GB.RBT.SIGNAL_APPROACH"
+    ],
+    "govUkUrl": "https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203",
+    "diagram": "content/lessons/gb/diagrams/gb-s4-33-queslett-roundabout.png"
+  },
+  "scenarios": [
+    {
+      "id": "s4_39_mini_coventry_left",
+      "course": "coventry",
+      "anchor": "start",
+      "goal": "Slow down, give way to the right, and turn left round the painted centre.",
+      "rulesJudged": [
+        "GB.RBT.MINI",
+        "GB.RBT.GIVE_WAY_RIGHT",
+        "GB.RBT.SIGNAL_APPROACH"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.25,
+          0.4
+        ],
+        "cyclistShare": 0.05,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s4_39_mini_coventry_right",
+      "course": "coventry",
+      "anchor": "start",
+      "goal": "Signal right and arc clockwise round the painted centre without cutting it.",
+      "rulesJudged": [
+        "GB.RBT.MINI",
+        "GB.RBT.GIVE_WAY_RIGHT",
+        "GB.RBT.WRONG_WAY"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.3,
+          0.45
+        ],
+        "cyclistShare": 0.05,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s4_39_mini_ring_road",
+      "course": "ring_road_practice",
+      "anchor": "start",
+      "goal": "Handle busy ring-road mini-roundabouts by giving way right and steering round the disc.",
+      "rulesJudged": [
+        "GB.RBT.MINI",
+        "GB.RBT.GIVE_WAY_RIGHT",
+        "GB.RBT.SIGNAL_APPROACH"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.35,
+          0.55
+        ],
+        "cyclistShare": 0.05,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s4_39_mini_tettenhall",
+      "course": "wolverhampton-test-area",
+      "anchor": "start",
+      "goal": "Negotiate Tettenhall mini-roundabouts cleanly while watching pedestrians on the arms.",
+      "rulesJudged": [
+        "GB.RBT.MINI",
+        "GB.RBT.GIVE_WAY_RIGHT",
+        "GB.JCT.H2_PEDESTRIANS"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.35,
+          0.55
+        ],
+        "cyclistShare": 0.05,
+        "pedestrianIntent": "random",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    }
+  ],
+  "variants": [
+    {
+      "id": "s4_39_mini_coventry_left_b",
+      "course": "coventry",
+      "anchor": "start",
+      "goal": "Replay variant: Give way right and turn round the painted centre in busier traffic.",
+      "rulesJudged": [
+        "GB.RBT.MINI",
+        "GB.RBT.GIVE_WAY_RIGHT",
+        "GB.RBT.SIGNAL_APPROACH"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.5,
+          0.7
+        ],
+        "cyclistShare": 0.1,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "dusk"
+      },
+      "passCriteria": {
+        "maxMinor": 1,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s4_39_mini_coventry_left_c",
+      "course": "coventry",
+      "anchor": "start",
+      "goal": "Replay variant: Complete the mini-roundabout sequence in rain with zero serious faults.",
+      "rulesJudged": [
+        "GB.RBT.MINI",
+        "GB.RBT.GIVE_WAY_RIGHT",
+        "GB.RBT.SIGNAL_APPROACH"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.55,
+          0.75
+        ],
+        "cyclistShare": 0.1,
+        "pedestrianIntent": "random",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 1,
+        "maxSerious": 0
+      }
+    }
+  ],
+  "recap": [
+    "Treat a mini-roundabout like a full roundabout and give way to your right.",
+    "Always drive clockwise round the painted centre circle instead of over it."
+  ]
+}

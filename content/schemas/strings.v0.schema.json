@@ -117,6 +117,33 @@
           }
         }
       }
+    },
+    {
+      "required": ["stringsFormatVersion", "country", "language", "kind", "pages"],
+      "additionalProperties": false,
+      "properties": {
+        "stringsFormatVersion": { "const": "0.1" },
+        "country": { "type": "string", "pattern": "^[A-Z]{2}$" },
+        "language": { "type": "string", "pattern": "^[a-z]{2}(-[A-Z]{2})?$" },
+        "kind": { "const": "help" },
+        "pages": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "required": ["id", "title", "body", "a11yKey", "a11yDescription"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+              "title": { "type": "string", "minLength": 1 },
+              "body": { "type": "string", "minLength": 1 },
+              "a11yKey": { "type": "string", "pattern": "^a11y\\.[a-z0-9_.]+$" },
+              "a11yDescription": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
     }
   ],
   "$defs": {
