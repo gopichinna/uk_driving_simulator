@@ -97,3 +97,19 @@ gantt
 
 ## Backlog (ideas for later, not scheduled)
 - **Complex roundabouts with 4, 5 and 6 exits** (owner request, 2026-11-27). Today's roundabout code handles the 3-exit, one-lane and two-lane cases (`Sim.Core/Roundabout.cs`, `TwoLaneRoundabout.cs`). To do later: generalise the exit count and lane layout in the sim and rules (lane choice per exit, signalling for exits past 12 o'clock, exit numbering), add test fixtures, then ask Hydrogen for practice packs and lessons (real UK examples to be found on OSM and checked), and a Stage 4/5 lesson that uses them. Needs a short design note before any code.
+
+---
+
+## Current State & Next 3 Builds (Refreshed 2026-12-05, R70.5)
+
+- **Done (see `docs/08-parallel-work-plan.md` §6, `docs/CONTENT_HEALTH.md`, `docs/CHANGELOG.md`):**
+  - `35+` implemented rules in `core/Rules.Core` with 100% `RuleCoverage` parity, replayable `RuleFixtureTests`, and 0 readability errors across `content/`.
+  - `51` GB lessons (Stages 0–8, including 3 Mock Tests and Birmingham City Centre + Parking lessons), `9` OSM city/practice packs (`wolverhampton`, `wolverhampton-test-area`, `m54-j2`, `suburb_practice`, `rural_practice`, `ring_road_practice`, `queslett_roundabout`, `coventry`, `birmingham-centre`), 207+ Piper voice WAVs, CC0 SFX, 10 mixed + 13 topic theory sets, and store/compliance docs (`docs/store/`).
+- **New / Updated Risks:**
+  - **R13 — OSM data gaps:** 6 of 9 city packs currently have `0` `parking_restrictions.json` entries in the OSM extract (`docs/specs/lesson-route-check.md`), limiting where `GB.PARK.*` lessons can run without manual overlays.
+  - **R14 — Single tester:** Play-testing so far is owner-only on OnePlus 12; closed-beta feedback (`docs/beta/tester-guide.md`) from 10–20 adult learners is needed before launch.
+  - **R15 — ADI thresholds unreviewed:** Several rule thresholds remain marked `ASSUMPTION` in `docs/adi-review/thresholds.md` pending an Approved Driving Instructor review.
+- **Next 3 Builds:**
+  1. **Build 1 (Internal QA / Owner Smoke Build):** Wire remaining UI/a11y keys (`ui-strings-to-wire.md`, `ui-strings-to-wire-2.md`), apply colour-blind shapes (`docs/specs/colour-accessibility.md`), and complete `docs/TESTING.md` on OnePlus 12.
+  2. **Build 2 (Closed Beta — Play Internal / TestFlight):** Ship to 10–20 adult learners with `docs/beta/tester-guide.md`, triage P0/P1 issues (`docs/beta/triage.md`), and run ADI review (`docs/adi-review/`).
+  3. **Build 3 (Soft Launch RC — Great Britain):** Finalise legal/privacy URLs (`docs/store/open-items.md`), decide offline vs RevenueCat + opt-out telemetry (`docs/specs/purchase-flow.md`, `telemetry.md`), and submit GB soft launch.

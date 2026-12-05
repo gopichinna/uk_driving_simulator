@@ -1,0 +1,164 @@
+{
+  "lessonFormatVersion": "0.1",
+  "id": "gb-s4-49-birmingham-city-centre",
+  "stage": 4,
+  "order": 49,
+  "title": "City centre driving",
+  "titleKey": "lesson.gb-s4-49-birmingham-city-centre.title",
+  "difficulty": 2,
+  "estimatedMinutes": 8,
+  "summary": "Handle bus lanes, cycle lanes, crossings, and ring-road sections in Birmingham.",
+  "freeTier": false,
+  "learnCard": {
+    "blocks": [
+      "Keep out of marked bus lanes when their sign times are active.",
+      "Never drive or park inside a cycle lane with a solid white line.",
+      "Watch for signalled crossings, zebra crossings, and clear ring-road lane markings."
+    ],
+    "blockKeys": [
+      "lesson.gb-s4-49-birmingham-city-centre.card.1",
+      "lesson.gb-s4-49-birmingham-city-centre.card.2",
+      "lesson.gb-s4-49-birmingham-city-centre.card.3"
+    ],
+    "ruleIds": [
+      "GB.BUS.LANE_HOURS",
+      "GB.VRU.CYCLE_LANE_SOLID",
+      "GB.XNG.LIGHT_CROSSINGS",
+      "GB.XNG.ZEBRA",
+      "GB.POS.DUAL_KEEP_LEFT"
+    ],
+    "govUkUrl": "https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158#rule141",
+    "diagram": "content/lessons/gb/diagrams/gb-s4-49-birmingham-city-centre.png"
+  },
+  "scenarios": [
+    {
+      "id": "s4_49_bham_bus_cycle",
+      "course": "birmingham-centre",
+      "anchor": "start",
+      "goal": "Keep out of active bus lanes and solid cycle lanes in Birmingham.",
+      "rulesJudged": [
+        "GB.BUS.LANE_HOURS",
+        "GB.VRU.CYCLE_LANE_SOLID",
+        "GB.VRU.CYCLE_LANE_BROKEN"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.35,
+          0.55
+        ],
+        "cyclistShare": 0.2,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s4_49_bham_crossings",
+      "course": "birmingham-centre",
+      "anchor": "join",
+      "goal": "Stop cleanly at red crossing lights and give way at zebra crossings.",
+      "rulesJudged": [
+        "GB.XNG.LIGHT_CROSSINGS",
+        "GB.XNG.ZEBRA",
+        "GB.TL.RED"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.4,
+          0.6
+        ],
+        "cyclistShare": 0.15,
+        "pedestrianIntent": "cross",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s4_49_bham_city_loop",
+      "course": "birmingham-centre",
+      "anchor": "start",
+      "goal": "Keep left on Birmingham ring-road sections and hold your roundabout lane.",
+      "rulesJudged": [
+        "GB.POS.DUAL_KEEP_LEFT",
+        "GB.RBT.STAY_IN_LANE",
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.45,
+          0.65
+        ],
+        "cyclistShare": 0.1,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    }
+  ],
+  "variants": [
+    {
+      "id": "s4_49_bham_bus_cycle_b",
+      "course": "birmingham-centre",
+      "anchor": "start",
+      "label": "Morning rush",
+      "blurb": "Drive Birmingham bus and cycle lanes in heavy morning traffic.",
+      "goal": "Replay variant: Avoid bus and cycle lanes in busy morning traffic.",
+      "rulesJudged": [
+        "GB.BUS.LANE_HOURS",
+        "GB.VRU.CYCLE_LANE_SOLID"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.6,
+          0.8
+        ],
+        "cyclistShare": 0.25,
+        "pedestrianIntent": "cross",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s4_49_bham_bus_cycle_c",
+      "course": "birmingham-centre",
+      "anchor": "start",
+      "label": "Wet weather",
+      "blurb": "Spot Birmingham lane markings early in steady rain.",
+      "goal": "Replay variant: Spot bus and cycle markings early in wet weather.",
+      "rulesJudged": [
+        "GB.BUS.LANE_HOURS",
+        "GB.VRU.CYCLE_LANE_SOLID",
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.4,
+          0.55
+        ],
+        "cyclistShare": 0.15,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    }
+  ],
+  "recap": [
+    "Read bus lane hours on the blue sign before entering the left lane.",
+    "Give cyclists plenty of room and never cross a solid cycle-lane line."
+  ]
+}

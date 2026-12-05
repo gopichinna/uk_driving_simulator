@@ -107,3 +107,12 @@ I write the code; you run builds on the phone, test and decide. Milestone durati
 - I write the code in small PR-sized steps with tests. You run each build on your phone and tell me what feels wrong.
 - Every rule change goes through doc 02 first (source, force, severity), then fixtures, then code.
 - Nothing in this plan starts until you approve it.
+
+---
+
+## 8. Prototype Status Update (Refreshed 2026-12-05, R70.5)
+
+The project has moved well beyond the initial 8-rule prototype scope:
+- **Rules & Core:** 35+ rules implemented in `core/Rules.Core` with automated `RuleFixtureTests`, `RuleCoverage` parity, and headless simulation.
+- **Content & Cities:** 51 GB lessons across Stages 0–8, 9 OSM city/practice packs, 207+ Piper voice WAVs, CC0 SFX, and 23 theory sets.
+- **Remaining Prototype Exit Items (`§6`):** Real-device 30 fps p95 profiling on a mid-range Android phone, closed-beta H1–H5 play-test report from 5–10+ adult learners (`docs/beta/tester-guide.md`), and ADI threshold sign-off (`docs/adi-review/thresholds.md`).

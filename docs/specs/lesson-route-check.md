@@ -13,3 +13,14 @@ Paper play-test of all scenarios and variants in Lessons 39 to 45 against `ancho
 | **45: Zebra crossings** | `coventry` (`start`), `ring_road_practice` (`start`), `wolverhampton` (`start`) | Yes (all 5) | Yes (all 5) | `zebra_crossings`: 32 (`coventry`), 5 (`ring_road_practice`), 3 (`wolverhampton`) | Zebra crossings + zig-zags present on all 3 packs. |
 
 **Summary:** `36 / 36` scenario and variant entries across Lessons 39–45 have valid `start` anchors and the taught road features present on their target packs. No data fixes were required.
+
+---
+
+## Lessons 49–51 & Parking Data Coverage (`R70.1`–`R70.2`)
+
+| Pack | `parking_restrictions.json` Entries | Used For |
+|---|---|---|
+| `birmingham-centre` | **76** | Lesson 49 (`City centre driving`), Lesson 50 (`Mock test C: Birmingham`), Lesson 51 (`Parking and stopping`) |
+| `coventry` | **45** | Lesson 51 (`s4_51_cov_zigzag_crossing`) |
+| `m54-j2` | **21** | Motorway corridor (not suitable for urban kerbside parking lessons) |
+| `wolverhampton`, `wolverhampton-test-area`, `queslett_roundabout`, `suburb_practice`, `rural_practice`, `ring_road_practice` | **0** | **OSM data gap:** 0 kerbside parking restriction tags in current OSM extract, so Lesson 51 uses `birmingham-centre` and `coventry` instead. |
