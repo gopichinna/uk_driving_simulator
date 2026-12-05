@@ -53,7 +53,7 @@ See also `docs/store/privacy-policy.md` for the player-facing privacy policy.
 The answers above assume the first build ships offline-only. Before enabling any of the following planned features (`docs/04-architecture.md`), update both Google Play Data Safety and Apple Privacy Labels:
 
 - **In-app purchases (`£14.99` full unlock via RevenueCat / Play Billing / StoreKit):** Declare **Purchase History** and **User ID / Identifiers** (app functionality, linked to user if synced).
-- **Crash reporting (e.g., Firebase Crashlytics):** Declare **Crash Data / Diagnostics** and **Device or Other IDs** (app functionality / analytics).
+- **Crash reporting & anonymous telemetry (`docs/specs/telemetry.md`):** Declare **Crash Data / Diagnostics** and **App Activity / Device or Other IDs** (random install ID only, with an in-app opt-out switch).
 - **User accounts or cloud progress sync (e.g., Firebase Auth / Firestore):** Declare **Email Address / User ID** and **Gameplay Progress / App Activity** (account management & app functionality).
 
 ## Needs the owner

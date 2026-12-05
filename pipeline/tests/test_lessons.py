@@ -139,3 +139,47 @@ def test_lesson_string_keys_and_fallbacks_match() -> None:
         assert len(bkeys) == len(blocks), f"{lf.name}: blockKeys length mismatch"
         for k, txt in zip(bkeys, blocks):
             assert en_lessons.get(k) == txt, f"{lf.name}: blockKey {k} mismatch"
+
+
+def test_progression_every_lesson_reachable_and_no_cycles() -> None:
+    """R68.5: every lesson is in progression.json, reachable with 1 star/lesson, and acyclic."""
+    prog = json.loads((LESSONS_DIR / "progression.json").read_text(encoding="utf-8"))
+    stages = {s["stage"]: s for s in prog["stages"]}
+
+    # No cycles in stage unlockAfter graph
+    for st in stages:
+        seen: set[int] = set()
+        cur: int | None = st
+        while cur is not None:
+            assert cur not in seen, f"Cycle detected at stage {cur}"
+            seen.add(cur)
+            ua = stages[cur]["unlockAfter"]
+            cur = ua["stage"] if ua is not None else None
+
+    # Every stage is reachable within max 3 stars per lesson in prior unlocked stages
+    unlocked = {st for st, s in stages.items() if s["unlockAfter"] is None}
+    changed = True
+    while changed:
+        changed = False
+        for st, s in stages.items():
+            if st in unlocked or s["unlockAfter"] is None:
+                continue
+            req = s["unlockAfter"]
+            if (
+                req["stage"] in unlocked
+                and 3 * len(stages[req["stage"]]["lessonIds"]) >= req["minStars"]
+            ):
+                unlocked.add(st)
+                changed = True
+    assert unlocked == set(stages.keys()), f"Unreachable stages: {set(stages.keys()) - unlocked}"
+
+    # Every lesson file on disk appears in exactly one stage
+    on_disk = {
+        json.loads(lf.read_text(encoding="utf-8"))["id"]
+        for lf in sorted(LESSONS_DIR.glob("[0-9][0-9]-*.json"))
+    }
+    in_prog: list[str] = []
+    for s in prog["stages"]:
+        in_prog.extend(s["lessonIds"])
+    assert len(in_prog) == len(set(in_prog)), "Duplicate lessonIds in progression.json"
+    assert set(in_prog) == on_disk

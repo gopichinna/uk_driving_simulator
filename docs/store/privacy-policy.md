@@ -30,7 +30,7 @@ The app includes pre-packaged map and road-rule data from **OpenStreetMap** (ODb
 L to Local is designed for learner drivers aged **18 and over**. We do not knowingly collect personal data from children.
 
 ## 7. Changes & Contact
-If we add optional cloud sync, crash reporting, or in-app purchases in a future update, we will update this policy before releasing that version.  
+If we add optional cloud sync, crash reporting, anonymous opt-out telemetry (`docs/specs/telemetry.md`), or in-app purchases in a future update, we will update this policy before releasing that version.  
 Questions? Email gopi.parthiban.uk@gmail.com.
 
 ## Needs the owner
