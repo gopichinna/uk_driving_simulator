@@ -4,6 +4,10 @@ Kept by Claude. Newest group first. Tick them off (or delete them) once you have
 Everything below passes the automated tests; the phone is the only place these can be judged.
 
 ## Not yet in any build (needs a new build first)
+- [ ] **Settings layout.** The bottom buttons are now two rows of three: Copy bug report, How to play, What's new; then Credits, Show welcome. Check nothing overlaps the Close button or runs off the screen, on your phone.
+- [ ] **Credits page** (Settings > Credits): the OpenStreetMap, Highway Code, coach voice (CC BY 4.0) and sound credits read well and scroll. The voice credit is a licence requirement, so tell me if it is cut off.
+- [ ] **Hints at the top of the screen** for the new things: "Bus lane: keep out while it is in use", "Cycle lane: keep out", and at signalled crossings (within about 40 m) the light state, such as "Crossing lights red: stop at the line". Check they appear at the right time and do not hide the road.
+- [ ] **Zig-zag lines** beside zebra crossings (most visible on Coventry): white zig-zags along both kerbs. Some may stop short on one side.
 - [ ] **First-run screens.** Clear the app's data (or install on a fresh phone): Welcome, Age check (18 or older), then "Try 3 lessons free", then the lesson menu. "I am under 18" shows the notice and a Close button. They should not appear again on the next launch. The line "Map data © OpenStreetMap contributors" is at the bottom.
 - [ ] **Flashing amber at pelican crossings.** Drive up while the light flashes amber with the crossing clear: no fault. Someone on the crossing and you drive over the line: serious fault. (Only pelicans flash; puffins and toucans do not.)
 - [ ] **Lessons 39 to 44** (mini-roundabouts, lights and crossings, bus and cycle lanes, speed limit changes): each opens, the start position is on a sensible road, the lesson's rule actually comes up on the route, and the explanation after the drive matches what happened. Tell me which lesson and scenario number if a route is wrong.

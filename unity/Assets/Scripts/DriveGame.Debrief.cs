@@ -353,11 +353,17 @@ namespace LToLocal.Game
                 else _confirmReset = true;
             }
 
-            if (GUI.Button(new Rect(x, y + bh + H * 0.02f, bw * 1.4f, bh * 0.9f), Ui.Get("settings.copy_bug_report", "Copy bug report"), _buttonStyle)) CopyBugReport();
-            if (GUI.Button(new Rect(x + bw * 1.4f + W * 0.02f, y + bh + H * 0.02f, bw, bh * 0.9f), Ui.Get("settings.how_to_play", "How to play"), _buttonStyle)) { _helpPage = 0; SetMode(Mode.Help); }
-            if (GUI.Button(new Rect(x + bw * 1.4f + W * 0.02f + bw + W * 0.02f, y + bh + H * 0.02f, bw, bh * 0.9f), Ui.Get("settings.whats_new", "What's new"), _buttonStyle))
+            // Three columns of equal buttons, two rows.
+            float colW = (w - 2 * W * 0.02f) / 3f;
+            float colX(int k) => x + k * (colW + W * 0.02f);
+            float row1 = y + bh + H * 0.02f, row2 = row1 + bh * 0.9f + H * 0.015f;
+            if (GUI.Button(new Rect(colX(0), row1, colW, bh * 0.9f), Ui.Get("settings.copy_bug_report", "Copy bug report"), _buttonStyle)) CopyBugReport();
+            if (GUI.Button(new Rect(colX(1), row1, colW, bh * 0.9f), Ui.Get("settings.how_to_play", "How to play"), _buttonStyle)) { _helpPage = 0; SetMode(Mode.Help); }
+            if (GUI.Button(new Rect(colX(2), row1, colW, bh * 0.9f), Ui.Get("settings.whats_new", "What's new"), _buttonStyle))
                 OpenTextPage("What's new", ResourceText("Content/changelog"), Mode.Settings);
-            if (_bugReportStatus.Length > 0) GUI.Label(new Rect(x, y + bh * 1.9f + H * 0.04f, W * 0.8f, bh * 0.6f), _bugReportStatus, _smallStyle);
+            if (GUI.Button(new Rect(colX(0), row2, colW, bh * 0.9f), Ui.Get("settings.credits", "Credits"), _buttonStyle)) OpenCredits();
+            if (GUI.Button(new Rect(colX(1), row2, colW, bh * 0.9f), Ui.Get("settings.show_welcome", "Show welcome"), _buttonStyle)) { PlayerPrefs.SetInt(FirstRunKey, 0); StartFirstRun(); }
+            if (_bugReportStatus.Length > 0) GUI.Label(new Rect(colX(2), row2, colW, bh * 0.9f), _bugReportStatus, _smallStyle);
 
             if (GUI.Button(new Rect(W * 0.5f - bw / 2, H - bh - H * 0.04f, bw, bh), Ui.Get("settings.close", "Close"), _buttonStyle))
                 SetMode(Mode.Driving);

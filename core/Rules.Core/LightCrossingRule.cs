@@ -53,6 +53,7 @@ namespace LToLocal.Rules
         private readonly Func<int, double, CrossingPhase> _phaseAt;
         private Vec2 _prevFront;
         private bool _hasPrev;
+        /// <summary>True from the first frame the car is in the lane until it leaves it (for the HUD hint).</summary>
 
         public LightCrossingRule(IReadOnlyList<LaneLine> stopLines, IReadOnlyList<double> headings, Func<int, double, CrossingPhase> phaseAt)
         {
@@ -122,6 +123,28 @@ namespace LToLocal.Rules
         }
 
         public int Count => Lines.Count;
+
+        /// <summary>A short hint when you are coming up to a signalled crossing you face (within 40 m), or null: what the lights say and what to do.</summary>
+        public string? HintFor(in CarState car, double timeS)
+        {
+            var front = CarBody.Front(car);
+            for (int i = 0; i < Count; i++)
+            {
+                if (Math.Abs(LaneGraph.Angle(car.Heading - Headings[i])) > 0.8) continue;
+                var rel = Points[i] - front;
+                var fwd = Vec2.FromHeading(Headings[i]);
+                double ahead = rel.Dot(fwd), side = Math.Abs(rel.Dot(fwd.LeftNormal));
+                if (ahead < -1 || ahead > 40 || side > 7) continue;
+                return Phase(i, timeS) switch
+                {
+                    CrossingPhase.Red => "Crossing lights red: stop at the line",
+                    CrossingPhase.Amber => "Crossing lights amber: stop if you safely can",
+                    CrossingPhase.FlashingAmber => "Flashing amber: give way to people on the crossing",
+                    _ => "Crossing lights green: check the crossing is clear",
+                };
+            }
+            return null;
+        }
         public CrossingPhase Phase(int i, double timeS) => Cycles[i].At(timeS);
     }
 }

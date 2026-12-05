@@ -362,6 +362,43 @@ namespace LToLocal.EditorTools
             Debug.Log($"[LToLocal] {s_city}: {nBus} bus lanes and {nCycle} cycle lanes drawn.");
         }
 
+        /// <summary>
+        /// The white zig-zag lines either side of a zebra crossing (zebra_crossings.json: how far they run before and after it), along the kerb edge of the
+        /// nearside lane of each direction. Where you must not park or overtake.
+        /// </summary>
+        private static void DrawZigZags(MeshBuilder lines, RoadPack pack, RoadPackGraph built, float laneWidth)
+        {
+            string file = CityFile("zebra_crossings.json");
+            if (!File.Exists(file) || !(MiniJson.Parse(File.ReadAllText(file)) is Dictionary<string, object> root) || !root.TryGetValue("crossings", out var list)) return;
+            var at = new Dictionary<string, Vec2>();
+            foreach (var c in pack.Crossings) at[c.Id] = c.Pos;
+            var g = built.Graph;
+            int drawn = 0;
+            foreach (var o in MiniJson.Arr(list))
+            {
+                var e = MiniJson.Obj(o);
+                if (!at.TryGetValue(e["crossingId"] as string ?? "", out var pos) || !built.LinkLanes.TryGetValue(e["linkId"] as string ?? "", out var ll)) continue;
+                double before = e.Get("zigZagBeforeM") is double b ? b : 0, after = e.Get("zigZagAfterM") is double a ? a : 0;
+                foreach (var lane in new[] { ll.forward.Count > 0 ? ll.forward[0] : -1, ll.backward.Count > 0 ? ll.backward[0] : -1 })
+                {
+                    if (lane < 0) continue;
+                    var path = g.Segments[lane].Path;
+                    var (s0, _, d) = path.Project(pos);
+                    if (d > 12) continue;
+                    var pts = new List<Vec2>();
+                    double from = System.Math.Max(0, s0 - before), to = System.Math.Min(path.Length, s0 + after);
+                    int k = 0;
+                    for (double s = from; s <= to; s += 0.9, k++)
+                    {
+                        var (p, h) = path.Sample(s);
+                        pts.Add(p + Vec2.FromHeading(h).LeftNormal * (laneWidth / 2 - (k % 2 == 0 ? 0.15 : 0.55)));   // zig, then zag, at the kerb side of the lane
+                    }
+                    if (pts.Count > 2) { lines.Strip(pts, 0.12f, 0.0135f); drawn++; }
+                }
+            }
+            Debug.Log($"[LToLocal] {s_city}: {drawn} zig-zag runs drawn.");
+        }
+
         private static Vec2 LerpV(Vec2 a, Vec2 b, double t) => a + (b - a) * t;
 
         private static void DrawLaneTapers(MeshBuilder lines, RoadPack pack, RoadPackGraph built, float laneWidth)
@@ -752,6 +789,7 @@ namespace LToLocal.EditorTools
             var busPaint = new MeshBuilder();
             var cyclePaint = new MeshBuilder();
             DrawLaneRestrictions(lines, busPaint, cyclePaint, pack, built, w);
+            DrawZigZags(lines, pack, built, w);
 
             // Turning paths, and one surface per junction joining all its lane ends (convex hull).
             var atNode = new Dictionary<int, List<Vec2>>();

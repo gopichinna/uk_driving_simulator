@@ -28,7 +28,8 @@ namespace LToLocal.Game
         private List<(Vec2 centre, double diameterM)> _minis = new List<(Vec2 centre, double diameterM)>();
         private SchoolSlowRule _school;
         private KeepLeftRule _keepLeft;
-        private double _time;
+        private double _time, _simTime;
+        private CarState _lastPlayer;
         private string _attribution = "© OpenStreetMap contributors";
         private readonly List<LightState> _lights = new List<LightState>();
         private readonly List<VehicleSnapshot> _snap = new List<VehicleSnapshot>();
@@ -218,7 +219,10 @@ namespace LToLocal.Game
         public string AreaHint =>
             _school != null && _school.InZone ? "School zone: drive slowly (20 mph or less)"
             : _rules != null && _rules.Roundabout.OnRoundabout ? "Roundabout: go clockwise, signal left to leave"
-            : null;
+            : _rules?.BusLane != null && _rules.BusLane.InLane ? "Bus lane: keep out while it is in use"
+            : _rules?.CycleSolid != null && _rules.CycleSolid.Inside ? "Cycle lane: keep out"
+            : _rules?.CycleBroken != null && _rules.CycleBroken.Inside ? "Cycle lane: keep out if you can"
+            : _rules?.CrossingSet?.HintFor(_lastPlayer, _simTime);
 
         private static GameObject Lamp(Transform head, string colour)
         {
@@ -261,6 +265,8 @@ namespace LToLocal.Game
         public void Step(double dt, in CarState player, double simTime, int indicator, List<RuleEvent> events)
         {
             _time += dt;
+            _lastPlayer = player;
+            _simTime = simTime;
             _peds?.Step(dt, _traffic, player);
             _traffic.Step(dt, player, _time);
             UpdateLights();

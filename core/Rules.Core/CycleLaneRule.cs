@@ -29,6 +29,9 @@ namespace LToLocal.Rules
             _intrusion = intrusionM;
         }
 
+        /// <summary>True while any part of the car is in the cycle lane (for the HUD hint).</summary>
+        public bool Inside { get; private set; }
+
         public string RuleId => _mandatory ? SolidId : BrokenId;
 
         public void Reset()
@@ -38,7 +41,8 @@ namespace LToLocal.Rules
 
         public void OnFrame(in DriverFrame f, IReadOnlyList<RoadUser> users, List<RuleEvent> output)
         {
-            bool inside = _intrusion(f.Ego) > 0 && !(_mandatory && f.Indicator < 0);
+            Inside = _intrusion(f.Ego) > 0;
+            bool inside = Inside && !(_mandatory && f.Indicator < 0);
             if (!inside) { _since = double.NaN; _reported = Severity.None; return; }
             if (double.IsNaN(_since)) _since = f.Time;
             double dwell = f.Time - _since;

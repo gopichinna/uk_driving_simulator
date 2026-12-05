@@ -28,9 +28,12 @@ namespace LToLocal.Rules
             _junctions = junctions ?? Array.Empty<Vec2>();
         }
 
+        /// <summary>True while the car is in the bus lane (for the HUD hint).</summary>
+        public bool InLane { get; private set; }
+
         public void Reset()
         {
-            _since = double.NaN; _metres = 0; _reported = Severity.None;
+            _since = double.NaN; _metres = 0; _reported = Severity.None; InLane = false;
         }
 
         public void OnFrame(in DriverFrame f, IReadOnlyList<RoadUser> users, List<RuleEvent> output)
@@ -38,7 +41,8 @@ namespace LToLocal.Rules
             var pos = CarBody.Centre(f.Ego);
             bool exempt = f.Indicator < 0; // signalling left: turning into a side road
             foreach (var j in _junctions) if ((j - pos).Length < JunctionM) exempt = true;
-            if (exempt || !_inLane(pos))
+            InLane = _inLane(pos);
+            if (exempt || !InLane)
             {
                 _since = double.NaN; _metres = 0;
                 if (!exempt) _reported = Severity.None;
