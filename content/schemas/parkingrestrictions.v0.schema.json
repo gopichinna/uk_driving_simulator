@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ltolocal.app/schemas/parkingrestrictions.v0.schema.json",
+  "title": "L to Local Parking Restrictions v0",
+  "description": "Kerbside parking and waiting restrictions extracted from OSM tags per city pack.",
+  "type": "object",
+  "required": ["parkingRestrictionsFormatVersion", "packId", "coverage", "restrictions"],
+  "additionalProperties": false,
+  "properties": {
+    "parkingRestrictionsFormatVersion": { "const": "0.1" },
+    "packId": { "type": "string", "minLength": 1 },
+    "coverage": {
+      "type": "object",
+      "required": ["totalLinks", "taggedLinks", "coveragePct", "note"],
+      "additionalProperties": false,
+      "properties": {
+        "totalLinks": { "type": "integer", "minimum": 0 },
+        "taggedLinks": { "type": "integer", "minimum": 0 },
+        "coveragePct": { "type": "number", "minimum": 0, "maximum": 100 },
+        "note": { "type": "string", "minLength": 1 }
+      }
+    },
+    "restrictions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["linkId", "side", "kind", "condition", "source"],
+        "additionalProperties": false,
+        "properties": {
+          "linkId": { "type": "string", "minLength": 1 },
+          "side": { "enum": ["left", "right", "both"] },
+          "kind": { "enum": ["double_yellow", "no_stopping", "no_parking", "conditional"] },
+          "condition": { "type": ["string", "null"] },
+          "source": { "enum": ["osm_tag", "inferred"] }
+        }
+      }
+    }
+  }
+}

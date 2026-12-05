@@ -98,7 +98,7 @@
     },
     {
       "id": "minor_overtake_moving_car_near_zigzag_entry",
-      "kind": "minor",
+      "kind": "serious",
       "description": "Pull out to pass the moving lead vehicle just inside the zig-zag boundary.",
       "environment": {
         "pack": "town",
@@ -138,7 +138,7 @@
         {
           "ruleId": "GB.XNG.ZIGZAG_OVERTAKE",
           "outcome": "fault",
-          "severity": "Driving",
+          "severity": "Serious",
           "timeS": 2.5
         }
       ]

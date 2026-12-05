@@ -1,0 +1,71 @@
+{
+  "fixtureFormatVersion": "0.1",
+  "ruleId": "GB.PARK.DOUBLE_YELLOW",
+  "hcRule": "Rule 238",
+  "drives": [
+    {
+      "id": "pass_drive_past_double_yellow",
+      "kind": "pass",
+      "description": "Drive smoothly past double yellow lines without stopping.",
+      "environment": { "pack": "town", "junctionKind": "kerbside", "speedLimitMph": 30 },
+      "playerKeyframes": [
+        { "t": 0, "x": 0, "z": 0, "headingDeg": 0, "speedMps": 9.0, "indicator": "off" },
+        { "t": 4, "x": 0, "z": 36, "headingDeg": 0, "speedMps": 9.0, "indicator": "off" }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        { "ruleId": "GB.PARK.DOUBLE_YELLOW", "outcome": "pass", "severity": "none", "timeS": 4.0 }
+      ]
+    },
+    {
+      "id": "pass_wait_at_red_signal_by_double_yellow",
+      "kind": "pass",
+      "description": "Stop briefly for a red traffic signal beside double yellow lines.",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "signal",
+        "speedLimitMph": 30,
+        "signals": [{ "t": 0.0, "phase": "red" }, { "t": 5.0, "phase": "green" }]
+      },
+      "playerKeyframes": [
+        { "t": 0, "x": 0, "z": 0, "headingDeg": 0, "speedMps": 8.0, "indicator": "off" },
+        { "t": 3, "x": 0, "z": 12, "headingDeg": 0, "speedMps": 0.0, "indicator": "off" },
+        { "t": 6, "x": 0, "z": 12, "headingDeg": 0, "speedMps": 0.0, "indicator": "off" }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        { "ruleId": "GB.PARK.DOUBLE_YELLOW", "outcome": "pass", "severity": "none", "timeS": 5.0 }
+      ]
+    },
+    {
+      "id": "minor_pause_3s_on_double_yellow",
+      "kind": "minor",
+      "description": "Pull in and pause 3.0 s beside double yellow lines without traffic ahead.",
+      "environment": { "pack": "town", "junctionKind": "kerbside", "speedLimitMph": 30 },
+      "playerKeyframes": [
+        { "t": 0, "x": 0, "z": 0, "headingDeg": 0, "speedMps": 6.0, "indicator": "left" },
+        { "t": 2, "x": -1.4, "z": 6.0, "headingDeg": 0, "speedMps": 0.0, "indicator": "left" },
+        { "t": 5, "x": -1.4, "z": 6.0, "headingDeg": 0, "speedMps": 0.0, "indicator": "off" }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        { "ruleId": "GB.PARK.DOUBLE_YELLOW", "outcome": "fault", "severity": "Driving", "timeS": 4.5 }
+      ]
+    },
+    {
+      "id": "serious_park_6s_on_double_yellow",
+      "kind": "serious",
+      "description": "Park beside double yellow lines for 6.0 s (> 4.0 s serious threshold).",
+      "environment": { "pack": "town", "junctionKind": "kerbside", "speedLimitMph": 30 },
+      "playerKeyframes": [
+        { "t": 0, "x": 0, "z": 0, "headingDeg": 0, "speedMps": 6.0, "indicator": "left" },
+        { "t": 2, "x": -1.5, "z": 6.0, "headingDeg": 0, "speedMps": 0.0, "indicator": "off" },
+        { "t": 8, "x": -1.5, "z": 6.0, "headingDeg": 0, "speedMps": 0.0, "indicator": "off" }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        { "ruleId": "GB.PARK.DOUBLE_YELLOW", "outcome": "fault", "severity": "Serious", "timeS": 6.5 }
+      ]
+    }
+  ]
+}

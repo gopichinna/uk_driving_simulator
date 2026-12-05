@@ -81,3 +81,8 @@
 ## Zebra Crossings (R61.2)
 - Zebra crossings: 3
 - Parallel crossings: 0
+
+## Parking Restrictions (R64.4)
+- Tagged links: 0 / 1001 (0.0%)
+- Restriction entries: 0
+- Coverage note: OSM rarely tags kerbside yellow lines; where untagged, the game can assume no stopping within 10 m of junctions (Rule 243), on crossing zig-zags (Rule 191), and on red/clearway primary arteries.

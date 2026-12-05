@@ -112,7 +112,7 @@
     {
       "id": "minor_drive_bus_lane_5s",
       "kind": "minor",
-      "description": "Drive 55 m down active bus lane for 5.0 s.",
+      "description": "Drive 25 m down active bus lane for 2.5 s (under 4 s / 30 m serious threshold).",
       "environment": {
         "pack": "coventry",
         "junctionKind": "bus_lane",
@@ -133,15 +133,15 @@
           "x": -1.5,
           "z": 0,
           "headingDeg": 0,
-          "speedMps": 11.0,
+          "speedMps": 10.0,
           "indicator": "off"
         },
         {
-          "t": 5,
+          "t": 2.5,
           "x": -1.5,
-          "z": 55.0,
+          "z": 25.0,
           "headingDeg": 0,
-          "speedMps": 11.0,
+          "speedMps": 10.0,
           "indicator": "off"
         }
       ],
@@ -151,7 +151,7 @@
           "ruleId": "GB.BUS.LANE_HOURS",
           "outcome": "fault",
           "severity": "Driving",
-          "timeS": 2.5
+          "timeS": 2.0
         }
       ]
     },
