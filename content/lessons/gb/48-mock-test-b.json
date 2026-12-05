@@ -1,0 +1,119 @@
+{
+  "lessonFormatVersion": "0.1",
+  "id": "gb-s8-48-mock-test-b",
+  "stage": 8,
+  "order": 48,
+  "title": "Mock test B: ring road and city",
+  "titleKey": "lesson.gb-s8-48-mock-test-b.title",
+  "difficulty": 3,
+  "estimatedMinutes": 25,
+  "summary": "Retake a full mock test on ring-road and city laps with standard marking.",
+  "freeTier": false,
+  "learnCard": {
+    "blocks": [
+      "This second mock test uses fresh ring-road and city routes.",
+      "The same marking rules apply: at most 15 driving faults and zero serious faults.",
+      "Follow lane markings, speed signs, and crossing rules without prompts."
+    ],
+    "blockKeys": [
+      "lesson.gb-s8-48-mock-test-b.card.1",
+      "lesson.gb-s8-48-mock-test-b.card.2",
+      "lesson.gb-s8-48-mock-test-b.card.3"
+    ],
+    "ruleIds": [
+      "GB.POS.KEEP_LEFT",
+      "GB.POS.DUAL_KEEP_LEFT",
+      "GB.RBT.STAY_IN_LANE",
+      "GB.SPD.OVER_LIMIT",
+      "GB.GAP.TWO_SECOND"
+    ],
+    "govUkUrl": "https://www.gov.uk/driving-test/driving-test-faults-result",
+    "diagram": "content/lessons/gb/diagrams/gb-s8-48-mock-test-b.png"
+  },
+  "scenarios": [
+    {
+      "id": "s8_48_mock_b_ring_lap",
+      "course": "ring_road_practice",
+      "anchor": "start",
+      "goal": "Drive the ring-road mock lap with at most 15 driving faults and no serious faults.",
+      "rulesJudged": [
+        "GB.POS.DUAL_KEEP_LEFT",
+        "GB.RBT.STAY_IN_LANE",
+        "GB.SPD.OVER_LIMIT",
+        "GB.GAP.TWO_SECOND"
+      ],
+      "variations": {
+        "trafficDensity": [0.45, 0.7],
+        "cyclistShare": 0.05,
+        "pedestrianIntent": "random",
+        "timeOfDay": "day"
+      },
+      "passCriteria": { "maxMinor": 15, "maxSerious": 0 }
+    },
+    {
+      "id": "s8_48_mock_b_wolv_lap",
+      "course": "wolverhampton",
+      "anchor": "start",
+      "goal": "Complete the Wolverhampton city lap following independent route prompts.",
+      "rulesJudged": [
+        "GB.POS.KEEP_LEFT",
+        "GB.TL.RED",
+        "GB.XNG.ZEBRA",
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "variations": {
+        "trafficDensity": [0.45, 0.65],
+        "cyclistShare": 0.1,
+        "pedestrianIntent": "random",
+        "timeOfDay": "day"
+      },
+      "passCriteria": { "maxMinor": 15, "maxSerious": 0 }
+    }
+  ],
+  "variants": [
+    {
+      "id": "s8_48_mock_b_ring_lap_b",
+      "course": "ring_road_practice",
+      "anchor": "start",
+      "label": "Peak hour",
+      "blurb": "Drive Mock Test B during peak traffic flow.",
+      "goal": "Replay variant: Pass Mock Test B in heavier ring-road traffic.",
+      "rulesJudged": [
+        "GB.POS.DUAL_KEEP_LEFT",
+        "GB.RBT.STAY_IN_LANE",
+        "GB.GAP.TWO_SECOND"
+      ],
+      "variations": {
+        "trafficDensity": [0.6, 0.8],
+        "cyclistShare": 0.05,
+        "pedestrianIntent": "random",
+        "timeOfDay": "day"
+      },
+      "passCriteria": { "maxMinor": 15, "maxSerious": 0 }
+    },
+    {
+      "id": "s8_48_mock_b_ring_lap_c",
+      "course": "ring_road_practice",
+      "anchor": "start",
+      "label": "Evening test",
+      "blurb": "Complete Mock Test B in dusk lighting.",
+      "goal": "Replay variant: Pass Mock Test B in dusk city traffic.",
+      "rulesJudged": [
+        "GB.POS.KEEP_LEFT",
+        "GB.TL.RED",
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "variations": {
+        "trafficDensity": [0.45, 0.65],
+        "cyclistShare": 0.1,
+        "pedestrianIntent": "random",
+        "timeOfDay": "dusk"
+      },
+      "passCriteria": { "maxMinor": 15, "maxSerious": 0 }
+    }
+  ],
+  "recap": [
+    "Keep driving faults at 15 or fewer with zero serious or dangerous faults.",
+    "Use Mock Test A and Mock Test B alternately so every retake feels fresh."
+  ]
+}

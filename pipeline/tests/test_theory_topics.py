@@ -20,6 +20,11 @@ EXPECTED_SETS = {
     "speed_limits_and_zones",
     "dual_carriageways",
     "mini_roundabouts",
+    "motorways",
+    "roundabout_lanes_and_signals",
+    "signals_and_signs",
+    "school_zones_and_pedestrians",
+    "weather_and_night_driving",
 }
 
 

@@ -17,9 +17,6 @@
 
 ## Attribution
 © OpenStreetMap contributors (ODbL-1.0).
-- Lane-change tapers: 7 of 542 entries (lane_drop=1, lane_gain=6, slip_merge=0, slip_diverge=0)
-- Slip-road joins: 0 (merge=0, diverge=0)
-- World props: street_lights=128, trees=40, crossing_furniture=26, small_furniture=38
 
 ## Bus & Cycle Lanes (R58.2)
 - Bus lanes: 0

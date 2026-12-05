@@ -1,0 +1,128 @@
+{
+  "lessonFormatVersion": "0.1",
+  "id": "gb-s2-45-zebra-crossings",
+  "stage": 2,
+  "order": 45,
+  "title": "Zebra crossings",
+  "titleKey": "lesson.gb-s2-45-zebra-crossings.title",
+  "difficulty": 1,
+  "estimatedMinutes": 5,
+  "summary": "Give way to people waiting at zebra crossings and never overtake on zig-zags.",
+  "freeTier": false,
+  "learnCard": {
+    "blocks": [
+      "Look for flashing orange Belisha beacons and white zig-zag lines ahead.",
+      "Slow down and stop behind the dashed line whenever someone waits to cross.",
+      "You must stop once anyone steps onto the stripes, and never overtake on zig-zags."
+    ],
+    "blockKeys": [
+      "lesson.gb-s2-45-zebra-crossings.card.1",
+      "lesson.gb-s2-45-zebra-crossings.card.2",
+      "lesson.gb-s2-45-zebra-crossings.card.3"
+    ],
+    "ruleIds": [
+      "GB.XNG.ZEBRA",
+      "GB.XNG.ZIGZAG_OVERTAKE",
+      "GB.JCT.H2_PEDESTRIANS"
+    ],
+    "govUkUrl": "https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203#rule195",
+    "diagram": "content/lessons/gb/diagrams/gb-s2-45-zebra-crossings.png"
+  },
+  "scenarios": [
+    {
+      "id": "s2_45_cov_zebra_wait",
+      "course": "coventry",
+      "anchor": "start",
+      "goal": "Stop cleanly for pedestrians waiting at Coventry zebra crossings.",
+      "rulesJudged": [
+        "GB.XNG.ZEBRA",
+        "GB.XNG.ZIGZAG_OVERTAKE"
+      ],
+      "variations": {
+        "trafficDensity": [0.3, 0.45],
+        "cyclistShare": 0.05,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": { "maxMinor": 2, "maxSerious": 0 }
+    },
+    {
+      "id": "s2_45_ring_zebra_queue",
+      "course": "ring_road_practice",
+      "anchor": "start",
+      "goal": "Hold behind slower traffic inside zebra crossing zig-zag zones.",
+      "rulesJudged": [
+        "GB.XNG.ZEBRA",
+        "GB.XNG.ZIGZAG_OVERTAKE"
+      ],
+      "variations": {
+        "trafficDensity": [0.4, 0.6],
+        "cyclistShare": 0.05,
+        "pedestrianIntent": "cross",
+        "timeOfDay": "day"
+      },
+      "passCriteria": { "maxMinor": 2, "maxSerious": 0 }
+    },
+    {
+      "id": "s2_45_wolv_zebra_cross",
+      "course": "wolverhampton",
+      "anchor": "start",
+      "goal": "Wait until pedestrians finish crossing Wolverhampton zebra stripes.",
+      "rulesJudged": [
+        "GB.XNG.ZEBRA",
+        "GB.JCT.H2_PEDESTRIANS"
+      ],
+      "variations": {
+        "trafficDensity": [0.3, 0.5],
+        "cyclistShare": 0.05,
+        "pedestrianIntent": "cross",
+        "timeOfDay": "day"
+      },
+      "passCriteria": { "maxMinor": 2, "maxSerious": 0 }
+    }
+  ],
+  "variants": [
+    {
+      "id": "s2_45_cov_zebra_wait_b",
+      "course": "coventry",
+      "anchor": "start",
+      "label": "Rainy dusk",
+      "blurb": "Spot waiting pedestrians early in wet dusk light.",
+      "goal": "Replay variant: Yield smoothly at zebra crossings in wet dusk light.",
+      "rulesJudged": [
+        "GB.XNG.ZEBRA",
+        "GB.XNG.ZIGZAG_OVERTAKE"
+      ],
+      "variations": {
+        "trafficDensity": [0.45, 0.65],
+        "cyclistShare": 0.05,
+        "pedestrianIntent": "cross",
+        "timeOfDay": "dusk"
+      },
+      "passCriteria": { "maxMinor": 1, "maxSerious": 0 }
+    },
+    {
+      "id": "s2_45_cov_zebra_wait_c",
+      "course": "wolverhampton",
+      "anchor": "start",
+      "label": "Busy town",
+      "blurb": "Handle heavy footfall and queues with tighter minor limits.",
+      "goal": "Replay variant: Keep zig-zags clear and wait for every pedestrian.",
+      "rulesJudged": [
+        "GB.XNG.ZEBRA",
+        "GB.JCT.H2_PEDESTRIANS"
+      ],
+      "variations": {
+        "trafficDensity": [0.55, 0.75],
+        "cyclistShare": 0.1,
+        "pedestrianIntent": "cross",
+        "timeOfDay": "day"
+      },
+      "passCriteria": { "maxMinor": 1, "maxSerious": 0 }
+    }
+  ],
+  "recap": [
+    "Stop behind the dashed line when someone waits or crosses at a zebra.",
+    "Never overtake or park inside the white zig-zag lines."
+  ]
+}

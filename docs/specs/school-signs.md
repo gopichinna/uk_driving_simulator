@@ -5,6 +5,7 @@ Removes `school` warning signs > 150 m from the nearest `amenity=school` site, a
 
 | Pack | Initial | Kept (<= 150 m) | Removed (> 150 m) | `schoolZone20` | Advance Only | Max Dist (m) | Min Next-on-Link (m) |
 |---|---:|---:|---:|---:|---:|---:|---:|
+| `birmingham-centre` | 60 | 59 | 1 | 0 | 15 | 148.7 | - |
 | `coventry` | 65 | 65 | 0 | 0 | 7 | 137.9 | - |
 | `queslett_roundabout` | 0 | 0 | 0 | 0 | 0 | 0.0 | - |
 | `ring_road_practice` | 14 | 14 | 0 | 0 | 2 | 117.5 | - |

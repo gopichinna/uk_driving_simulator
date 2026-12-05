@@ -1,0 +1,128 @@
+{
+  "lessonFormatVersion": "0.1",
+  "id": "gb-s5-47-dual-carriageway-driving",
+  "stage": 5,
+  "order": 47,
+  "title": "Dual carriageway driving",
+  "titleKey": "lesson.gb-s5-47-dual-carriageway-driving.title",
+  "difficulty": 2,
+  "estimatedMinutes": 7,
+  "summary": "Keep left on dual carriageways, match speed limits, and leave a two-second gap.",
+  "freeTier": false,
+  "learnCard": {
+    "blocks": [
+      "Drive in the left lane on dual carriageways unless overtaking.",
+      "Check mirrors and blind spots before moving out, then return left.",
+      "Leave at least a two-second gap in dry weather and watch for slips."
+    ],
+    "blockKeys": [
+      "lesson.gb-s5-47-dual-carriageway-driving.card.1",
+      "lesson.gb-s5-47-dual-carriageway-driving.card.2",
+      "lesson.gb-s5-47-dual-carriageway-driving.card.3"
+    ],
+    "ruleIds": [
+      "GB.POS.DUAL_KEEP_LEFT",
+      "GB.SPD.OVER_LIMIT",
+      "GB.GAP.TWO_SECOND"
+    ],
+    "govUkUrl": "https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158#rule137",
+    "diagram": "content/lessons/gb/diagrams/gb-s5-47-dual-carriageway-driving.png"
+  },
+  "scenarios": [
+    {
+      "id": "s5_47_ring_dual_keep_left",
+      "course": "ring_road_practice",
+      "anchor": "start",
+      "goal": "Stay in the left lane between overtakes on the Wolverhampton ring road.",
+      "rulesJudged": [
+        "GB.POS.DUAL_KEEP_LEFT",
+        "GB.GAP.TWO_SECOND"
+      ],
+      "variations": {
+        "trafficDensity": [0.35, 0.55],
+        "cyclistShare": 0.0,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": { "maxMinor": 2, "maxSerious": 0 }
+    },
+    {
+      "id": "s5_47_m54_dual_approach",
+      "course": "dual_carriageway",
+      "anchor": "start",
+      "goal": "Hold the left lane and two-second gap on the A449 dual carriageway.",
+      "rulesJudged": [
+        "GB.POS.DUAL_KEEP_LEFT",
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "variations": {
+        "trafficDensity": [0.4, 0.6],
+        "cyclistShare": 0.0,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": { "maxMinor": 2, "maxSerious": 0 }
+    },
+    {
+      "id": "s5_47_cov_dual_overtake",
+      "course": "coventry",
+      "anchor": "start",
+      "goal": "Overtake cleanly on Coventry dual carriageways and return left.",
+      "rulesJudged": [
+        "GB.POS.DUAL_KEEP_LEFT",
+        "GB.GAP.TWO_SECOND"
+      ],
+      "variations": {
+        "trafficDensity": [0.35, 0.55],
+        "cyclistShare": 0.0,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": { "maxMinor": 2, "maxSerious": 0 }
+    }
+  ],
+  "variants": [
+    {
+      "id": "s5_47_ring_dual_keep_left_b",
+      "course": "ring_road_practice",
+      "anchor": "start",
+      "label": "Faster flow",
+      "blurb": "Keep two seconds behind fast-moving ring-road traffic.",
+      "goal": "Replay variant: Hold a steady two-second gap and return left promptly.",
+      "rulesJudged": [
+        "GB.POS.DUAL_KEEP_LEFT",
+        "GB.GAP.TWO_SECOND"
+      ],
+      "variations": {
+        "trafficDensity": [0.55, 0.75],
+        "cyclistShare": 0.0,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": { "maxMinor": 1, "maxSerious": 0 }
+    },
+    {
+      "id": "s5_47_ring_dual_keep_left_c",
+      "course": "dual_carriageway",
+      "anchor": "start",
+      "label": "Dusk dual",
+      "blurb": "Judge lane changes cleanly in dusk traffic.",
+      "goal": "Replay variant: Keep left and match speed limits at dusk.",
+      "rulesJudged": [
+        "GB.POS.DUAL_KEEP_LEFT",
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "variations": {
+        "trafficDensity": [0.45, 0.65],
+        "cyclistShare": 0.0,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "dusk"
+      },
+      "passCriteria": { "maxMinor": 1, "maxSerious": 0 }
+    }
+  ],
+  "recap": [
+    "Always return to the left lane after overtaking on a dual carriageway.",
+    "Maintain at least a two-second gap behind the vehicle ahead."
+  ]
+}

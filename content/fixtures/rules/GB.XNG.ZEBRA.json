@@ -1,0 +1,184 @@
+{
+  "fixtureFormatVersion": "0.1",
+  "ruleId": "GB.XNG.ZEBRA",
+  "hcRule": "Rule 195",
+  "drives": [
+    {
+      "id": "pass_stop_for_pedestrian_crossing",
+      "kind": "pass",
+      "description": "Stop before the zebra crossing while a pedestrian crosses.",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "zebra",
+        "speedLimitMph": 30,
+        "crossings": [
+          {
+            "x": 0,
+            "z": 24,
+            "kind": "zebra"
+          }
+        ],
+        "stopLines": [
+          {
+            "x": 0,
+            "z": 22,
+            "headingDeg": 0
+          }
+        ]
+      },
+      "playerKeyframes": [
+        { "t": 0, "x": 0, "z": 0, "headingDeg": 0, "speedMps": 10.0, "indicator": "off" },
+        { "t": 3, "x": 0, "z": 15, "headingDeg": 0, "speedMps": 0.0, "indicator": "off" },
+        { "t": 7, "x": 0, "z": 15, "headingDeg": 0, "speedMps": 0.0, "indicator": "off" }
+      ],
+      "otherUsers": [
+        {
+          "id": "p1",
+          "kind": "pedestrian",
+          "keyframes": [
+            { "t": 1, "x": -3, "z": 24, "headingDeg": 90, "speedMps": 1.3, "indicator": "off" },
+            { "t": 6, "x": 3, "z": 24, "headingDeg": 90, "speedMps": 1.3, "indicator": "off" }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.XNG.ZEBRA",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 5.0
+        }
+      ]
+    },
+    {
+      "id": "pass_clear_zebra_steady_speed",
+      "kind": "pass",
+      "description": "Proceed smoothly over an empty zebra crossing with nobody waiting.",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "zebra",
+        "speedLimitMph": 30,
+        "crossings": [
+          {
+            "x": 0,
+            "z": 24,
+            "kind": "zebra"
+          }
+        ],
+        "stopLines": [
+          {
+            "x": 0,
+            "z": 22,
+            "headingDeg": 0
+          }
+        ]
+      },
+      "playerKeyframes": [
+        { "t": 0, "x": 0, "z": 0, "headingDeg": 0, "speedMps": 10.0, "indicator": "off" },
+        { "t": 4, "x": 0, "z": 40, "headingDeg": 0, "speedMps": 10.0, "indicator": "off" }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.XNG.ZEBRA",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 4.0
+        }
+      ]
+    },
+    {
+      "id": "minor_creep_past_waiting_pedestrian",
+      "kind": "minor",
+      "description": "Roll onto the zebra crossing above 5 mph while a pedestrian waits on the kerb.",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "zebra",
+        "speedLimitMph": 30,
+        "crossings": [
+          {
+            "x": 0,
+            "z": 24,
+            "kind": "zebra"
+          }
+        ],
+        "stopLines": [
+          {
+            "x": 0,
+            "z": 22,
+            "headingDeg": 0
+          }
+        ]
+      },
+      "playerKeyframes": [
+        { "t": 0, "x": 0, "z": 0, "headingDeg": 0, "speedMps": 6.0, "indicator": "off" },
+        { "t": 4, "x": 0, "z": 20, "headingDeg": 0, "speedMps": 4.0, "indicator": "off" },
+        { "t": 6, "x": 0, "z": 29, "headingDeg": 0, "speedMps": 5.0, "indicator": "off" }
+      ],
+      "otherUsers": [
+        {
+          "id": "p1",
+          "kind": "pedestrian",
+          "keyframes": [
+            { "t": 0, "x": -3.5, "z": 24, "headingDeg": 90, "speedMps": 0.0, "indicator": "off" },
+            { "t": 6, "x": -3.5, "z": 24, "headingDeg": 90, "speedMps": 0.0, "indicator": "off" }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.XNG.ZEBRA",
+          "outcome": "fault",
+          "severity": "Driving",
+          "timeS": 4.0
+        }
+      ]
+    },
+    {
+      "id": "serious_fail_to_stop_person_on_zebra",
+      "kind": "serious",
+      "description": "Drive over the zebra crossing while a pedestrian is already on the stripes.",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "zebra",
+        "speedLimitMph": 30,
+        "crossings": [
+          {
+            "x": 0,
+            "z": 24,
+            "kind": "zebra"
+          }
+        ],
+        "stopLines": [
+          {
+            "x": 0,
+            "z": 22,
+            "headingDeg": 0
+          }
+        ]
+      },
+      "playerKeyframes": [
+        { "t": 0, "x": 0, "z": 0, "headingDeg": 0, "speedMps": 12.0, "indicator": "off" },
+        { "t": 3, "x": 0, "z": 36, "headingDeg": 0, "speedMps": 12.0, "indicator": "off" }
+      ],
+      "otherUsers": [
+        {
+          "id": "p1",
+          "kind": "pedestrian",
+          "keyframes": [
+            { "t": 0, "x": -2.5, "z": 24, "headingDeg": 90, "speedMps": 1.2, "indicator": "off" },
+            { "t": 4, "x": 2.3, "z": 24, "headingDeg": 90, "speedMps": 1.2, "indicator": "off" }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.XNG.ZEBRA",
+          "outcome": "fault",
+          "severity": "Serious",
+          "timeS": 2.0
+        }
+      ]
+    }
+  ]
+}
