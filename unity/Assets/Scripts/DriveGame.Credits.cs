@@ -24,8 +24,27 @@ L to Local is a learning game. It is not an official test and is not made by the
 
         private void OpenCredits()
         {
-            string fromPack = ResourceText("Content/credits");
-            OpenTextPage(Ui.Get("credits.credits", "Credits"), fromPack.Length > 0 ? fromPack : BuiltInCredits, Mode.Settings);
+            // The credits file from the content pack (strings/en/credits.json), one paragraph per entry; the built-in text is the fallback.
+            string json = ResourceText("Content/credits"), text = BuiltInCredits, title = Ui.Get("credits.credits", "Credits");
+            if (json.Length > 0)
+            {
+                try
+                {
+                    var root = LToLocal.Sim.MiniJson.Obj(LToLocal.Sim.MiniJson.Parse(json));
+                    if (root.TryGetValue("entries", out var eo) && eo is System.Collections.Generic.Dictionary<string, object> entries)
+                    {
+                        var sb = new System.Text.StringBuilder();
+                        foreach (var kv in entries)
+                        {
+                            if (kv.Key == "credits.title") { title = kv.Value as string ?? title; continue; }
+                            sb.Append(kv.Value as string).Append("\n\n");
+                        }
+                        if (sb.Length > 0) text = sb.ToString().Trim();
+                    }
+                }
+                catch (System.Exception) { }
+            }
+            OpenTextPage(title, text, Mode.Settings);
         }
     }
 }

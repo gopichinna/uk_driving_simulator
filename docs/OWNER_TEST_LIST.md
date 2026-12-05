@@ -4,6 +4,9 @@ Kept by Claude. Newest group first. Tick them off (or delete them) once you have
 Everything below passes the automated tests; the phone is the only place these can be judged.
 
 ## Not yet in any build (needs a new build first)
+- [ ] **Sat-nav voice.** In an independent-driving drive or the mock test, the sat-nav now speaks ("In 200 metres, turn left", "Now, turn left", "Recalculating your route", "You have arrived"). Check each is said once per step, is not cut off by the coach, and matches the text on screen. Switch Coach voice off in Settings: it should go quiet.
+- [ ] **Colour changes for colour-blind players.** Crossing lights green is now blue-green; cycle lanes are teal (not green); debrief Serious is amber-orange and Dangerous is pinker; Pass and Fail colours changed. Check they still look right and the three severities are easy to tell apart.
+- [ ] **Credits page** now shows the full list from the content pack (maps, Highway Code, voice, sounds, fonts, engine).
 - [ ] **Keep left on dual carriageways (rule changed).** Staying in the right-hand lane with nothing to overtake now gives a minor fault after 6 s (was 10 s), and a serious one if faster traffic is close behind you for 3 s. Check on the ring road and M54 that this feels fair, not nagging.
 - [ ] **Stopping on zig-zags (new rule `GB.PARK.ZIGZAG`).** Zig-zag lines beside a crossing: stop on them for 2 s with nobody crossing: minor fault; over 3 s: serious. Stopping for someone waiting or crossing, or behind a stopped car, should be fine.
 - [ ] **Amber at crossing lights.** Drive towards lights at about 25 mph; when they turn amber with plenty of room you should stop; going through gives a serious fault. Very close when it turns amber: no fault.

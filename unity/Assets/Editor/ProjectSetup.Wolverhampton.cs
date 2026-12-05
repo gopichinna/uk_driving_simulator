@@ -851,7 +851,7 @@ namespace LToLocal.EditorTools
             lines.Save($"{MeshPrefix}_Lines", world, m.White);
             zebraWhite.Save($"{MeshPrefix}_Zebras", world, m.White);
             busPaint.Save($"{MeshPrefix}_BusLanes", world, Mat("BusLane", new Color(0.72f, 0.25f, 0.25f)));
-            cyclePaint.Save($"{MeshPrefix}_CycleLanes", world, Mat("CycleLane", new Color(0.30f, 0.62f, 0.38f)));
+            cyclePaint.Save($"{MeshPrefix}_CycleLanes", world, Mat("CycleLane", new Color(0.18f, 0.72f, 0.54f)));
 
             // Buildings (merged per colour).
             var signals = new GameObject("Signals").transform;

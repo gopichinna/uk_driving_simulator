@@ -182,7 +182,7 @@ namespace LToLocal.Game
                 if (_director.IsIndependentDriving)
                 {
                     line = $"Independent driving · {(int)_director.TimeLeft / 60}:{(int)_director.TimeLeft % 60:00} left\n";
-                    if (_nav != null) { var (what, dist) = _nav.Next(_curr); line += SatNav.Describe(what, dist); }
+                    if (_nav != null) { var (what, dist) = _nav.Next(_curr); line += SatNav.Describe(what, dist); NavVoice(what, dist); }
                     else line += _director.IndependentInstruction;
                 }
                 else
@@ -195,6 +195,7 @@ namespace LToLocal.Game
             else if (_nav != null)
             {
                 var (what, dist) = _nav.Next(_curr);
+                NavVoice(what, dist);
                 double left = System.Math.Max(0, _plan.DurationS - (_clock.SimTime - _mockStart));
                 line = $"Mock test · independent driving · {(int)left / 60}:{(int)left % 60:00} left\n{SatNav.Describe(what, dist)}";
             }

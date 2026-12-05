@@ -177,8 +177,8 @@ namespace LToLocal.Game
         private static Color SeverityColour(Severity s) => s switch
         {
             Severity.Driving => new Color(1f, 0.85f, 0.4f),
-            Severity.Serious => new Color(1f, 0.55f, 0.35f),
-            Severity.Dangerous => new Color(1f, 0.35f, 0.35f),
+            Severity.Serious => new Color(1f, 0.65f, 0.30f),       // amber-orange, apart from the magenta-red below even for red-green colour blindness
+            Severity.Dangerous => new Color(1f, 0.35f, 0.5f),
             _ => Color.white,
         };
 
@@ -195,7 +195,7 @@ namespace LToLocal.Game
             var s = _summary;
 
             GUI.Label(new Rect(x, y, w * 0.6f, H * 0.08f), _mockDebrief ? "Mock test result" : Ui.Get("debrief.title", "Drive debrief"), _bigStyle);
-            GUI.color = s.Passed ? new Color(0.5f, 1f, 0.6f) : new Color(1f, 0.5f, 0.45f);
+            GUI.color = s.Passed ? new Color(0.4f, 1f, 0.7f) : new Color(1f, 0.45f, 0.4f);
             GUI.Label(new Rect(x + w * 0.6f, y, w * 0.4f, H * 0.08f), s.Passed ? Ui.Get("debrief.result.pass", "Practice pass") : Ui.Get("debrief.result.fail", "Practice fail"), _bigStyle);
             GUI.color = Color.white;
             y += H * 0.085f;

@@ -32,7 +32,7 @@ namespace LToLocal.Game
             s_off = Copy(new Color(0.08f, 0.08f, 0.09f));
             s_red = Copy(new Color(1f, 0.15f, 0.12f));
             s_amber = Copy(new Color(1f, 0.7f, 0.1f));
-            s_green = Copy(new Color(0.2f, 0.95f, 0.35f));
+            s_green = Copy(new Color(0.0f, 0.9f, 0.6f));   // blue-green, so it is not mistaken for amber (colour-blind check, docs/specs/colour-accessibility.md)
             Object.Destroy(probe);
 
             var root = new GameObject("CrossingLights").transform;

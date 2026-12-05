@@ -79,6 +79,23 @@ namespace LToLocal.Sim
             return (Manoeuvre.Arrive, dist + (p - _destination).Length * 0);
         }
 
+        /// <summary>
+        /// The key of the voice line for an instruction (satnav.turn_left.200 and so on; see docs/specs/satnav-voice.md), or null when there is no line
+        /// for that distance. The distance steps are the ones the recorded lines use: 300, 200, 100, 50 metres and "now".
+        /// </summary>
+        public static string? VoiceKey(Manoeuvre m, double distanceM)
+        {
+            string step = distanceM < 30 ? "now" : distanceM < 75 ? "50" : distanceM < 150 ? "100" : distanceM < 250 ? "200" : "300";
+            switch (m)
+            {
+                case Manoeuvre.TurnLeft: return $"satnav.turn_left.{step}";
+                case Manoeuvre.TurnRight: return $"satnav.turn_right.{step}";
+                case Manoeuvre.StraightOn: return step == "now" || step == "100" || step == "200" ? $"satnav.straight_on.{step}" : step == "300" ? "satnav.straight_on.200" : null;
+                case Manoeuvre.Arrive: return distanceM < 30 ? "satnav.arrived" : step == "50" || step == "100" ? "satnav.follow_road.100" : $"satnav.follow_road.{(step == "200" ? "200" : "300")}";
+                default: return null;
+            }
+        }
+
         public static string Describe(Manoeuvre m, double distanceM)
         {
             string when = distanceM < 30 ? "Now" : $"In {Math.Round(distanceM / 10) * 10:0} m";

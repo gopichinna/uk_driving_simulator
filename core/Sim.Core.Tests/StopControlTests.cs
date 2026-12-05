@@ -100,4 +100,30 @@ namespace LToLocal.Sim.Tests
             }
         }
     }
+
+    public class SatNavVoiceTests
+    {
+        [TestCase(Manoeuvre.TurnLeft, 20.0, "satnav.turn_left.now")]
+        [TestCase(Manoeuvre.TurnLeft, 60.0, "satnav.turn_left.50")]
+        [TestCase(Manoeuvre.TurnRight, 120.0, "satnav.turn_right.100")]
+        [TestCase(Manoeuvre.TurnRight, 400.0, "satnav.turn_right.300")]
+        [TestCase(Manoeuvre.StraightOn, 180.0, "satnav.straight_on.200")]
+        [TestCase(Manoeuvre.Arrive, 10.0, "satnav.arrived")]
+        [TestCase(Manoeuvre.Arrive, 100.0, "satnav.follow_road.100")]
+        public void ChoosesTheRecordedLine(Manoeuvre m, double distance, string key) => Assert.That(SatNav.VoiceKey(m, distance), Is.EqualTo(key));
+
+        [Test]
+        public void EveryKeyItCanReturnHasAVoiceFile()
+        {
+            var dir = new System.IO.DirectoryInfo(NUnit.Framework.TestContext.CurrentContext.TestDirectory);
+            while (dir != null && !System.IO.Directory.Exists(System.IO.Path.Combine(dir.FullName, "content"))) dir = dir.Parent;
+            string voice = System.IO.Path.Combine(dir!.FullName, "content", "audio", "voice", "en");
+            foreach (var m in new[] { Manoeuvre.TurnLeft, Manoeuvre.TurnRight, Manoeuvre.StraightOn, Manoeuvre.Arrive })
+                for (double d = 0; d < 600; d += 5)
+                {
+                    var key = SatNav.VoiceKey(m, d);
+                    if (key != null) Assert.That(System.IO.File.Exists(System.IO.Path.Combine(voice, key + ".wav")), Is.True, key);
+                }
+        }
+    }
 }
