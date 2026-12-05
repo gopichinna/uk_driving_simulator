@@ -1,6 +1,8 @@
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using LToLocal.Rules;
+using LToLocal.Sim;
 using NUnit.Framework;
 
 namespace LToLocal.Rules.Tests
@@ -98,6 +100,28 @@ namespace LToLocal.Rules.Tests
             Assert.That(cycle.At(40), Is.EqualTo(CrossingPhase.FlashingAmber));
             Assert.That(cycle.At(44), Is.EqualTo(CrossingPhase.Green));
             Assert.That(CrossingSignalCycle.OffsetFor("x1", 43), Is.EqualTo(CrossingSignalCycle.OffsetFor("x1", 43)));
+        }
+
+        private static List<RuleEvent> Pass(CrossingPhase phase, bool person, double speed)
+        {
+            var line = LaneLine.Across(new Vec2(0, 20), 0);
+            var rule = new LightCrossingRule(new[] { line }, new[] { 0.0 }, (i, t) => phase);
+            var people = person ? new List<Pedestrian> { new Pedestrian { Id = 1, Position = new Vec2(0, 25.5), Heading = 1.57 } } : new List<Pedestrian>();
+            var events = new List<RuleEvent>();
+            for (double z = 10; z < 30; z += speed * 0.02 + 0.001)
+                rule.OnFrame(new DriverFrame(z, new CarState { X = 0, Z = z, Heading = 0, SpeedMps = speed }, 0), people, events);
+            return events;
+        }
+
+        [Test]
+        public void FlashingAmberWithSomeoneOnTheCrossingIsAFaultButAClearCrossingIsFine()
+        {
+            Assert.That(Pass(CrossingPhase.FlashingAmber, false, 8), Is.Empty);
+            var fault = Pass(CrossingPhase.FlashingAmber, true, 8);
+            Assert.That(fault, Has.Count.EqualTo(1));
+            Assert.That(fault[0].Severity, Is.EqualTo(Severity.Serious));
+            Assert.That(Pass(CrossingPhase.Green, true, 8), Is.Empty);
+            Assert.That(Pass(CrossingPhase.Red, false, 8)[0].Severity, Is.EqualTo(Severity.Serious));
         }
     }
 }

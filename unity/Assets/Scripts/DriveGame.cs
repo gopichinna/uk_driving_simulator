@@ -85,6 +85,7 @@ namespace LToLocal.Game
             PrepareLessonStart();
             ResetDrive();
             if (LessonSession.OpenMenuOnLoad) { LessonSession.OpenMenuOnLoad = false; OpenLessonMenu(); }
+            else if (NeedsFirstRun && !LessonSession.Active) StartFirstRun();
         }
 
         private readonly SteeringAssistor _assistor = new SteeringAssistor();

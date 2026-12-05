@@ -40,7 +40,7 @@ namespace LToLocal.Rules
     /// <summary>
     /// GB.XNG.LIGHT_CROSSINGS (rules 196 to 198): stop at the line when the crossing lights are red. Judged when the car's front crosses the stop line on a
     /// red light: creeping over it slowly (under 2 m/s) is a minor fault, going over it is serious, and going over it at 3 m/s or more with a person
-    /// on the crossing is dangerous. Amber and flashing amber are not judged yet. ASSUMPTIONs pending ADI review (docs/specs/r60-rule-specs.md).
+    /// on the crossing is dangerous. On a flashing amber light (pelican) you must give way to anyone on the crossing: driving over the line with someone there is serious, and dangerous if fast and within 1.5 m. Steady amber is not judged yet. ASSUMPTIONs pending ADI review (docs/specs/r60-rule-specs.md).
     /// </summary>
     public sealed class LightCrossingRule
     {
@@ -69,11 +69,21 @@ namespace LToLocal.Rules
                 {
                     if (!_lines[i].CrossedBy(_prevFront, front)) continue;
                     if (Math.Abs(LaneGraph.Angle(f.Ego.Heading - _headings[i])) > 0.8) continue;   // not driving the way the line faces
-                    if (_phaseAt(i, f.Time) != CrossingPhase.Red) continue;
+                    var phase = _phaseAt(i, f.Time);
+                    if (phase != CrossingPhase.Red && phase != CrossingPhase.FlashingAmber) continue;
                     double v = f.Ego.SpeedMps;
                     var centre = front + Vec2.FromHeading(_headings[i]) * CrossingCentreM;
                     bool person = false;
-                    foreach (var p in people) if ((p.Position - centre).Length <= PersonRadiusM) person = true;
+                    double nearest = double.MaxValue;
+                    foreach (var p in people) { double d = (p.Position - centre).Length; nearest = Math.Min(nearest, d); if (d <= PersonRadiusM) person = true; }
+                    if (phase == CrossingPhase.FlashingAmber)
+                    {
+                        // Flashing amber (pelican): you may go on if the crossing is clear, but you must give way to anyone on it.
+                        if (!person) continue;
+                        output.Add(new RuleEvent(RuleId, RuleOutcome.Violation, v >= DangerMps && nearest <= 1.5 ? Severity.Dangerous : Severity.Serious, f.Time,
+                            "The crossing lights were flashing amber and someone was on the crossing. Give way to people on the crossing until it is clear.", Source));
+                        continue;
+                    }
                     Severity s = v >= DangerMps && person ? Severity.Dangerous : v < CreepMps ? Severity.Driving : Severity.Serious;
                     output.Add(new RuleEvent(RuleId, RuleOutcome.Violation, s, f.Time,
                         person ? "You went through the crossing on a red light with someone on it. Stop at the line when the lights are red."

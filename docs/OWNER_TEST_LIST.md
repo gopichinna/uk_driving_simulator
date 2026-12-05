@@ -4,6 +4,8 @@ Kept by Claude. Newest group first. Tick them off (or delete them) once you have
 Everything below passes the automated tests; the phone is the only place these can be judged.
 
 ## Not yet in any build (needs a new build first)
+- [ ] **First-run screens.** Clear the app's data (or install on a fresh phone): Welcome, Age check (18 or older), then "Try 3 lessons free", then the lesson menu. "I am under 18" shows the notice and a Close button. They should not appear again on the next launch. The line "Map data © OpenStreetMap contributors" is at the bottom.
+- [ ] **Flashing amber at pelican crossings.** Drive up while the light flashes amber with the crossing clear: no fault. Someone on the crossing and you drive over the line: serious fault. (Only pelicans flash; puffins and toucans do not.)
 - [ ] **Lessons 39 to 44** (mini-roundabouts, lights and crossings, bus and cycle lanes, speed limit changes): each opens, the start position is on a sensible road, the lesson's rule actually comes up on the route, and the explanation after the drive matches what happened. Tell me which lesson and scenario number if a route is wrong.
 - [ ] **Hydrogen R62 is not merged yet**, so zebra fixtures, three more lessons, Mock Test B and the Birmingham map are not in the app.
 - [ ] **Speed limit drops (new rule `GB.SPD.ZONE_CHANGE`).** Drive from a 40 mph road onto a 30 mph road at 40 mph: expect a fault saying you reached the sign too fast. Slowing down before the sign: no fault. Watch for false faults when the limit changes at a junction.
