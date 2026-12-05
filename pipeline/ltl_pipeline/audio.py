@@ -82,6 +82,10 @@ def collect_voice_and_narration_entries(
     """Return {key: text} for voice.json plus lesson learn cards and scenario briefings."""
     voice_data = json.loads(voice_json_path.read_text(encoding="utf-8"))
     entries: dict[str, str] = dict(voice_data["entries"])
+    satnav_path = voice_json_path.parent / "satnav.json"
+    if satnav_path.is_file():
+        satnav_data = json.loads(satnav_path.read_text(encoding="utf-8"))
+        entries.update(satnav_data.get("entries", {}))
     for lf in sorted(lessons_dir.glob("[0-9][0-9]-*.json")):
         lesson = json.loads(lf.read_text(encoding="utf-8"))
         lid = lesson["id"]

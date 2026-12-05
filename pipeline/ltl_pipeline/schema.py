@@ -67,6 +67,9 @@ ZEBRACROSSINGS_SCHEMA_PATH = (
 PARKINGRESTRICTIONS_SCHEMA_PATH = (
     REPO_ROOT / "content" / "schemas" / "parkingrestrictions.v0.schema.json"
 )
+CONDITIONS_SCHEMA_PATH = (
+    REPO_ROOT / "content" / "schemas" / "conditions.v0.schema.json"
+)
 BUSLANES_SCHEMA_PATH = (
     REPO_ROOT / "content" / "schemas" / "buslanes.v0.schema.json"
 )
@@ -172,6 +175,11 @@ def validate_zebracrossings_file(path: Path) -> dict[str, Any]:
 def validate_parkingrestrictions_file(path: Path) -> dict[str, Any]:
     """Validate parking_restrictions.json against parkingrestrictions.v0.schema.json."""
     return _validate_json_with_schema(path, PARKINGRESTRICTIONS_SCHEMA_PATH)
+
+
+def validate_conditions_file(path: Path) -> dict[str, Any]:
+    """Validate conditions.json against conditions.v0.schema.json."""
+    return _validate_json_with_schema(path, CONDITIONS_SCHEMA_PATH)
 
 
 def validate_buslanes_file(path: Path) -> dict[str, Any]:

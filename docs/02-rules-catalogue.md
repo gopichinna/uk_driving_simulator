@@ -189,6 +189,7 @@ Each tick, the rules engine receives a `DriverFrame` (doc 04, section 6). These 
 | GB.OVT.DOUBLE_WHITE | Don't cross double white lines where the line nearest you is solid | ROAD 165, GEN 129 · MUST NOT · ✅ | Crossing the line polygon outside the exception conditions (entering premises/side road, passing stationary vehicle, or overtaking cycle/horse/works vehicle ≤ 10 mph) | S | | M |
 | GB.OVT.NO_OVERTAKING | Don't overtake after a No Overtaking sign until it's cancelled | ROAD 165 · MUST NOT · ✅ | Overtake event inside the zone | S | | V1 |
 | GB.OVT.INTO_LANE | Don't overtake into a bus, tram or cycle lane while it's in operation | ROAD 165 · MUST NOT · ✅ | Overtake path through an active lane polygon | S | | M |
+| GB.OVT.PARKED_GIVE_WAY | Give way to oncoming traffic before passing parked vehicles on your side | ROAD 162, 163 · should · ✅ | Oncoming TTC < 2.8 s while in opposite lane past parked car | D → S | `docs/specs/hazards.md` | V1 |
 
 ### M. Motorways (MWY)
 | rule_id | Rule | Source · Force · V | Detection | Severity | Teaching moment | Ph |
@@ -273,6 +274,13 @@ Each tick, the rules engine receives a `DriverFrame` (doc 04, section 6). These 
 | GB.ZON.CONGESTION | London Congestion Charge | TfL · ❌ `UNVERIFIED` | L |
 | GB.ZON.CAZ | Clean Air Zones in other English cities | GOV.UK · ❌ `UNVERIFIED` | L |
 | GB.ZON.TOLLS | Dartford Crossing (Dart Charge), M6 Toll | GOV.UK / operator · ❌ `UNVERIFIED` | L |
+
+### U. Hazard awareness (HAZ)
+| rule_id | Rule | Source · Force · V | Detection | Severity | Teaching moment | Ph |
+|---|---|---|---|---|---|---|
+| GB.HAZ.PEDESTRIAN_STEP_OUT | Slow down and give room when a pedestrian steps out from parked cars | GEN 146, ROAD 205 · should · ✅ | Speed > 15 mph or clearance < 1.2 m after step-out trigger | D → S | `docs/specs/hazards.md` | V1 |
+| GB.HAZ.SIDE_ROAD_PULL_OUT | Brake early when a vehicle edges out from a side road | GEN 146, ROAD 172 · should · ✅ | Failure to brake within 1.5 s when TTC < 3.0 s | D → S | `docs/specs/hazards.md` | V1 |
+| GB.HAZ.BUS_PULL_OUT | Give priority to buses signalling to pull away from a stop when safe | GEN 146, ROAD 223 · should · ✅ | Passing signalling bus with stopping room (`4.5 m/s2`) | D → S | `docs/specs/hazards.md` | V1 |
 
 **Totals:** 130 entries. 113 are detected in the simulation; 17 are information only (`i` severity plus the 4 rows in table T). Prototype: 22 entries. MVP (prototype + M): 91 entries, of which 85 are detected in the simulation.
 

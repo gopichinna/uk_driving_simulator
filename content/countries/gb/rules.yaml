@@ -1395,6 +1395,22 @@ rules:
   phase: M
   verifiedOn: '2026-11-25'
   detection: Overtake path through an active lane polygon
+- id: GB.OVT.PARKED_GIVE_WAY
+  group: L. Overtaking (OVT)
+  plainEnglish: Give way to oncoming traffic before passing parked vehicles on your side
+  source:
+    text: ROAD 162, 163
+    rules:
+    - '162'
+    - '163'
+    url: https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203
+  force: should
+  verified: verified
+  severity: D → S
+  phase: V1
+  verifiedOn: '2026-11-25'
+  detection: Oncoming TTC < 2.8 s while in opposite lane past parked car
+  teachingMoment: '`docs/specs/hazards.md`'
 - id: GB.MWY.LEARNERS
   group: M. Motorways (MWY)
   plainEnglish: Learners may use motorways only with an ADI in a dual-control car
@@ -1872,6 +1888,10 @@ rules:
   verifiedOn: '2026-11-25'
   detection: Stationary > 3 s inside crossing zig-zag lines
   teachingMoment: '`docs/specs/next-rules-6.md`'
+  implementation:
+    status: implemented
+    class: LToLocal.Rules.ZigZagParkingRule
+    file: core/Rules.Core/ZigZagParkingRule.cs
 - id: GB.PARK.PAVEMENT
   group: P. Parking and waiting (PRK)
   plainEnglish: Do not drive or park on a pavement
@@ -2145,3 +2165,51 @@ rules:
   verified: unverified
   severity: i
   phase: L
+- id: GB.HAZ.PEDESTRIAN_STEP_OUT
+  group: U. Hazard awareness (HAZ)
+  plainEnglish: Slow down and give room when a pedestrian steps out from parked cars
+  source:
+    text: GEN 146, ROAD 205
+    rules:
+    - '146'
+    - '205'
+    url: https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158
+  force: should
+  verified: verified
+  severity: D → S
+  phase: V1
+  verifiedOn: '2026-11-25'
+  detection: Speed > 15 mph or clearance < 1.2 m after step-out trigger
+  teachingMoment: '`docs/specs/hazards.md`'
+- id: GB.HAZ.SIDE_ROAD_PULL_OUT
+  group: U. Hazard awareness (HAZ)
+  plainEnglish: Brake early when a vehicle edges out from a side road
+  source:
+    text: GEN 146, ROAD 172
+    rules:
+    - '146'
+    - '172'
+    url: https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158
+  force: should
+  verified: verified
+  severity: D → S
+  phase: V1
+  verifiedOn: '2026-11-25'
+  detection: Failure to brake within 1.5 s when TTC < 3.0 s
+  teachingMoment: '`docs/specs/hazards.md`'
+- id: GB.HAZ.BUS_PULL_OUT
+  group: U. Hazard awareness (HAZ)
+  plainEnglish: Give priority to buses signalling to pull away from a stop when safe
+  source:
+    text: GEN 146, ROAD 223
+    rules:
+    - '146'
+    - '223'
+    url: https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158
+  force: should
+  verified: verified
+  severity: D → S
+  phase: V1
+  verifiedOn: '2026-11-25'
+  detection: Passing signalling bus with stopping room (`4.5 m/s2`)
+  teachingMoment: '`docs/specs/hazards.md`'

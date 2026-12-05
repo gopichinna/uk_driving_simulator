@@ -1,0 +1,120 @@
+{
+  "fixtureFormatVersion": "0.1",
+  "ruleId": "GB.OVT.PARKED_GIVE_WAY",
+  "hcRule": "Rule 162",
+  "drives": [
+    {
+      "id": "pass_wait_for_oncoming_then_pass_parked",
+      "kind": "pass",
+      "description": "Wait behind the parked car until oncoming traffic clears, then pass.",
+      "environment": { "pack": "town", "junctionKind": "kerbside", "speedLimitMph": 30 },
+      "playerKeyframes": [
+        { "t": 0, "x": 0, "z": 0, "headingDeg": 0, "speedMps": 8.0, "indicator": "off" },
+        { "t": 2.5, "x": 0, "z": 10.0, "headingDeg": 0, "speedMps": 0.0, "indicator": "off" },
+        { "t": 5.0, "x": 0, "z": 10.0, "headingDeg": 0, "speedMps": 0.0, "indicator": "right" },
+        { "t": 8.0, "x": 2.0, "z": 22.0, "headingDeg": 0, "speedMps": 8.0, "indicator": "off" }
+      ],
+      "otherUsers": [
+        {
+          "id": "parked1",
+          "kind": "car",
+          "keyframes": [
+            { "t": 0, "x": -0.8, "z": 16, "headingDeg": 0, "speedMps": 0.0, "indicator": "off" },
+            { "t": 8, "x": -0.8, "z": 16, "headingDeg": 0, "speedMps": 0.0, "indicator": "off" }
+          ]
+        },
+        {
+          "id": "onc1",
+          "kind": "car",
+          "keyframes": [
+            { "t": 0, "x": 2.8, "z": 45, "headingDeg": 180, "speedMps": 10.0, "indicator": "off" },
+            { "t": 4.5, "x": 2.8, "z": 0, "headingDeg": 180, "speedMps": 10.0, "indicator": "off" }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        { "ruleId": "GB.OVT.PARKED_GIVE_WAY", "outcome": "pass", "severity": "none", "timeS": 8.0 }
+      ]
+    },
+    {
+      "id": "pass_clear_road_pass_parked_wide",
+      "kind": "pass",
+      "description": "Pass a parked car cleanly with 1.2 m door clearance when opposite lane is clear.",
+      "environment": { "pack": "town", "junctionKind": "kerbside", "speedLimitMph": 30 },
+      "playerKeyframes": [
+        { "t": 0, "x": 0, "z": 0, "headingDeg": 0, "speedMps": 8.0, "indicator": "right" },
+        { "t": 2, "x": 2.2, "z": 16.0, "headingDeg": 0, "speedMps": 8.0, "indicator": "off" },
+        { "t": 4, "x": 0, "z": 32.0, "headingDeg": 0, "speedMps": 8.0, "indicator": "off" }
+      ],
+      "otherUsers": [
+        {
+          "id": "parked1",
+          "kind": "car",
+          "keyframes": [
+            { "t": 0, "x": -0.8, "z": 16, "headingDeg": 0, "speedMps": 0.0, "indicator": "off" },
+            { "t": 4, "x": -0.8, "z": 16, "headingDeg": 0, "speedMps": 0.0, "indicator": "off" }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        { "ruleId": "GB.OVT.PARKED_GIVE_WAY", "outcome": "pass", "severity": "none", "timeS": 4.0 }
+      ]
+    },
+    {
+      "id": "minor_pass_parked_slightly_tight_08m",
+      "kind": "minor",
+      "description": "Pass a parked car with only 0.8 m clearance when road is clear.",
+      "environment": { "pack": "town", "junctionKind": "kerbside", "speedLimitMph": 30 },
+      "playerKeyframes": [
+        { "t": 0, "x": 0, "z": 0, "headingDeg": 0, "speedMps": 8.0, "indicator": "right" },
+        { "t": 2, "x": 1.6, "z": 16.0, "headingDeg": 0, "speedMps": 8.0, "indicator": "off" },
+        { "t": 4, "x": 0, "z": 32.0, "headingDeg": 0, "speedMps": 8.0, "indicator": "off" }
+      ],
+      "otherUsers": [
+        {
+          "id": "parked1",
+          "kind": "car",
+          "keyframes": [
+            { "t": 0, "x": -0.8, "z": 16, "headingDeg": 0, "speedMps": 0.0, "indicator": "off" },
+            { "t": 4, "x": -0.8, "z": 16, "headingDeg": 0, "speedMps": 0.0, "indicator": "off" }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        { "ruleId": "GB.OVT.PARKED_GIVE_WAY", "outcome": "fault", "severity": "Driving", "timeS": 2.0 }
+      ]
+    },
+    {
+      "id": "serious_force_oncoming_brake_past_parked",
+      "kind": "serious",
+      "description": "Pull out past parked car into oncoming traffic (TTC < 2.8 s).",
+      "environment": { "pack": "town", "junctionKind": "kerbside", "speedLimitMph": 30 },
+      "playerKeyframes": [
+        { "t": 0, "x": 0, "z": 0, "headingDeg": 0, "speedMps": 10.0, "indicator": "right" },
+        { "t": 2, "x": 2.4, "z": 20.0, "headingDeg": 0, "speedMps": 10.0, "indicator": "off" },
+        { "t": 4, "x": 0, "z": 40.0, "headingDeg": 0, "speedMps": 10.0, "indicator": "off" }
+      ],
+      "otherUsers": [
+        {
+          "id": "parked1",
+          "kind": "car",
+          "keyframes": [
+            { "t": 0, "x": -0.8, "z": 20, "headingDeg": 0, "speedMps": 0.0, "indicator": "off" },
+            { "t": 4, "x": -0.8, "z": 20, "headingDeg": 0, "speedMps": 0.0, "indicator": "off" }
+          ]
+        },
+        {
+          "id": "onc1",
+          "kind": "car",
+          "keyframes": [
+            { "t": 0, "x": 2.8, "z": 42, "headingDeg": 180, "speedMps": 10.0, "indicator": "off" },
+            { "t": 2, "x": 2.8, "z": 32, "headingDeg": 180, "speedMps": 2.0, "indicator": "off" }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        { "ruleId": "GB.OVT.PARKED_GIVE_WAY", "outcome": "fault", "severity": "Serious", "timeS": 2.0 }
+      ]
+    }
+  ]
+}
