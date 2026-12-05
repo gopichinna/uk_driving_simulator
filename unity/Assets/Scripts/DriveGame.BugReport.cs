@@ -22,6 +22,7 @@ namespace LToLocal.Game
             sb.AppendLine($"Lesson: {(LessonSession.Lesson != null ? LessonSession.Lesson.Id + " scenario " + (LessonSession.ScenarioIndex + 1) : LessonSession.MockTest ? "mock test" : "none (free drive)")}");
             sb.AppendLine($"Car: x {_curr.X:0.0}, z {_curr.Z:0.0}, heading {_curr.Heading * Mathf.Rad2Deg:0}°, speed {_curr.SpeedMph:0.0} mph, limit {_course?.SpeedLimitMph(_curr):0} mph, indicator {_indicator}");
             sb.AppendLine($"Settings: steering help {AssistSetting}, unlock all lessons {LessonSession.UnlockAll}");
+            sb.Append(Diagnostics.Report());
             sb.AppendLine("Last faults and good points this drive (newest last):");
             foreach (var e in _driveEvents.Skip(Math.Max(0, _driveEvents.Count - 25))) sb.AppendLine("  " + e);
             if (_driveEvents.Count == 0) sb.AppendLine("  (none)");

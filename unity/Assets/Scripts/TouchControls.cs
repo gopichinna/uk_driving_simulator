@@ -127,6 +127,7 @@ namespace LToLocal.Game
                 {
                     _lookFingerId = t.fingerId;
                     _lookLast = t.position;
+                    Diagnostics.FreeLookUsed();
                 }
                 if (t.fingerId == _lookFingerId)
                 {

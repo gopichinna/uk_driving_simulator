@@ -50,6 +50,7 @@ namespace LToLocal.Game
         private readonly SignalCancelRule _signalCancelRule = new SignalCancelRule();
         private readonly CyclistPassingRule _cyclistRule = new CyclistPassingRule();
         private readonly FollowingDistanceRule _gapRule = new FollowingDistanceRule();
+        private readonly FollowingDistanceRule _wetGapRule = FollowingDistanceRule.Wet();   // used instead of the two-second rule while it rains
         private readonly List<RoadUser> _roadUsers = new List<RoadUser>();
         private readonly List<RuleEvent> _events = new List<RuleEvent>();
         private ICourse _course;
@@ -101,6 +102,7 @@ namespace LToLocal.Game
             _signalCancelRule.Reset();
             _cyclistRule.Reset();
             _gapRule.Reset();
+            _wetGapRule.Reset();
             _course.ResetCourse();
             if (feedback != null) feedback.ResetTally();
             _chasePos = Vector3.zero;
@@ -111,6 +113,7 @@ namespace LToLocal.Game
 
         private void Update()
         {
+            Diagnostics.Frame(Time.unscaledDeltaTime);
             if (_mode != Mode.Driving) { UpdatePaused(); return; }
             int tap = _controls.ConsumeIndicatorTap();
             if (tap != 0) ToggleIndicator(tap);
@@ -135,7 +138,7 @@ namespace LToLocal.Game
                 _signalCancelRule.OnFrame(frame, _events);
                 _course.GetRoadUsers(_roadUsers);
                 _cyclistRule.OnFrame(frame, _roadUsers, _events);
-                _gapRule.OnFrame(frame, _roadUsers, _events);
+                (_raining ? _wetGapRule : _gapRule).OnFrame(frame, _roadUsers, _events);
                 if (feedback != null) foreach (var e in _events) feedback.Push(e);
                 foreach (var e in _events) RuleAudio(e);
                 _driveEvents.AddRange(_events);

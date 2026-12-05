@@ -172,6 +172,11 @@ namespace LToLocal.Rules.Tests
                 var rule = new SpeedRule();
                 return (in DriverFrame f, IReadOnlyList<RoadUser> u, IReadOnlyList<Pedestrian> p, List<RuleEvent> o) => rule.OnFrame(f, env.LimitMph, o);
             },
+            [FollowingDistanceRule.WetRuleId] = env =>
+            {
+                var rule = FollowingDistanceRule.Wet();
+                return (in DriverFrame f, IReadOnlyList<RoadUser> u, IReadOnlyList<Pedestrian> p, List<RuleEvent> o) => rule.OnFrame(f, u, o);
+            },
             [FollowingDistanceRule.RuleId] = env =>
             {
                 var rule = new FollowingDistanceRule();

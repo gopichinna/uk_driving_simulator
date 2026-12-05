@@ -16,6 +16,17 @@ namespace LToLocal.Rules
         private const string Source = "Highway Code rule 126";
         private const double PlayerLength = 4.3;
 
+        /// <summary>The id the faults are reported under: GB.GAP.TWO_SECOND normally, GB.WX.WET_GAP for <see cref="Wet"/>.</summary>
+        public string EventRuleId = RuleId;
+        public const string WetRuleId = "GB.WX.WET_GAP";
+        private string _gapWords = "two-second";
+
+        /// <summary>The rule for wet roads (rule 126: double the gap to at least 4 s). It replaces the two-second rule while it rains, so one tailgating moment never gives two faults.</summary>
+        public static FollowingDistanceRule Wet() => new FollowingDistanceRule
+        {
+            EventRuleId = WetRuleId, MinSpeedMph = 15, MinGapS = 4.0, DangerGapS = 2.5, MinorAfterS = 3.0, SeriousAfterS = 2.5, _gapWords = "four-second",
+        };
+
         public double MinSpeedMph = 20;
         public double MinGapS = 2.0;
         public double DangerGapS = 1.0;
@@ -73,14 +84,16 @@ namespace LToLocal.Rules
             if (!double.IsNaN(_dangerSince) && f.Time - _dangerSince >= SeriousAfterS && _reported < Severity.Serious)
             {
                 _reported = Severity.Serious;
-                output.Add(new RuleEvent(RuleId, RuleOutcome.Violation, Severity.Serious, f.Time,
-                    $"Far too close: less than one second behind {who} in front. Drop back to at least two seconds.", Source));
+                output.Add(new RuleEvent(EventRuleId, RuleOutcome.Violation, Severity.Serious, f.Time,
+                    EventRuleId == WetRuleId ? $"Far too close for a wet road: about {h:0.0} s behind {who} in front. Stopping takes much longer in the rain: drop back to at least four seconds."
+                                             : $"Far too close: less than one second behind {who} in front. Drop back to at least two seconds.", Source));
             }
             else if (f.Time - _closeSince >= MinorAfterS && _reported < Severity.Driving)
             {
                 _reported = Severity.Driving;
-                output.Add(new RuleEvent(RuleId, RuleOutcome.Violation, Severity.Driving, f.Time,
-                    $"Too close to {who} in front (about {h:0.0} s). Leave at least a two-second gap; three is safer.", Source));
+                output.Add(new RuleEvent(EventRuleId, RuleOutcome.Violation, Severity.Driving, f.Time,
+                    EventRuleId == WetRuleId ? $"Too close to {who} in front for a wet road (about {h:0.0} s). In the rain leave at least a four-second gap."
+                                             : $"Too close to {who} in front (about {h:0.0} s). Leave at least a {_gapWords} gap; three is safer.", Source));
             }
         }
     }
