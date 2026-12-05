@@ -168,9 +168,9 @@ namespace LToLocal.Game
 
         private static string SeverityWord(Severity s) => s switch
         {
-            Severity.Driving => "Minor",
-            Severity.Serious => "Serious",
-            Severity.Dangerous => "Dangerous",
+            Severity.Driving => Ui.Get("debrief.minor", "Minor"),
+            Severity.Serious => Ui.Get("debrief.serious", "Serious"),
+            Severity.Dangerous => Ui.Get("debrief.dangerous", "Dangerous"),
             _ => "",
         };
 
@@ -291,7 +291,7 @@ namespace LToLocal.Game
             GUI.Label(new Rect(x, y + H * 0.245f, w, H * 0.05f), e.Source, _smallStyle);
 
             double rel = _replayTime - e.Time;
-            string when = rel < -0.2 ? $"{-rel:0.0} s before" : rel < 0.6 ? "This moment" : $"{rel:0.0} s after";
+            string when = rel < -0.2 ? $"{-rel:0.0} s before" : rel < 0.6 ? Ui.Get("debrief.this_moment", "This moment") : $"{rel:0.0} s after";
             GUI.Box(new Rect(W * 0.5f - H * 0.25f, H * 0.36f, H * 0.5f, H * 0.07f), when, _hudStyle);
 
             float bw = W * 0.2f, bh = H * 0.09f;
@@ -335,8 +335,8 @@ namespace LToLocal.Game
             y += H * 0.12f;
 
             float tw = W * 0.2f, th = H * 0.08f;
-            if (GUI.Button(new Rect(x, y, tw, th), SoundOn ? "Sounds: on" : "Sounds: off", _buttonStyle)) { SoundOn = !SoundOn; ApplySoundSetting(); }
-            if (GUI.Button(new Rect(x + tw + W * 0.02f, y, tw, th), VoiceOn ? "Coach voice: on" : "Coach voice: off", _buttonStyle)) VoiceOn = !VoiceOn;
+            if (GUI.Button(new Rect(x, y, tw, th), SoundOn ? Ui.Get("debrief.sounds_on", "Sounds: on") : "Sounds: off", _buttonStyle)) { SoundOn = !SoundOn; ApplySoundSetting(); }
+            if (GUI.Button(new Rect(x + tw + W * 0.02f, y, tw, th), VoiceOn ? Ui.Get("debrief.coach_voice_on", "Coach voice: on") : "Coach voice: off", _buttonStyle)) VoiceOn = !VoiceOn;
             string help = AssistSetting == AssistLevel.Full ? "full" : AssistSetting == AssistLevel.Light ? "light" : "off";
             if (GUI.Button(new Rect(x + 2 * (tw + W * 0.02f), y, tw, th), $"Steering help: {help}", _buttonStyle))
                 AssistSetting = AssistSetting == AssistLevel.Full ? AssistLevel.Light : AssistSetting == AssistLevel.Light ? AssistLevel.Off : AssistLevel.Full;
@@ -344,7 +344,7 @@ namespace LToLocal.Game
 
             float bw = W * 0.26f, bh = H * 0.09f;
             // Testing switch for the lesson menu (on while the game is in beta).
-            if (GUI.Button(new Rect(x + bw * 2f + W * 0.04f, y, tw * 1.5f, bh), LessonSession.UnlockAll ? "Unlock all lessons: on" : "Unlock all lessons: off", _buttonStyle))
+            if (GUI.Button(new Rect(x + bw * 2f + W * 0.04f, y, tw * 1.5f, bh), LessonSession.UnlockAll ? Ui.Get("debrief.unlock_all_lessons_on", "Unlock all lessons: on") : "Unlock all lessons: off", _buttonStyle))
                 LessonSession.UnlockAll = !LessonSession.UnlockAll;
             string resetLabel = _confirmReset ? Ui.Get("settings.reset_progress.confirm", "Clear all saved progress?") : Ui.Get("settings.reset_progress.label", "Reset progress");
             if (GUI.Button(new Rect(x, y, bw * (_confirmReset ? 2f : 1f), bh), resetLabel, _buttonStyle))
@@ -360,7 +360,7 @@ namespace LToLocal.Game
             if (GUI.Button(new Rect(colX(0), row1, colW, bh * 0.9f), Ui.Get("settings.copy_bug_report", "Copy bug report"), _buttonStyle)) CopyBugReport();
             if (GUI.Button(new Rect(colX(1), row1, colW, bh * 0.9f), Ui.Get("settings.how_to_play", "How to play"), _buttonStyle)) { _helpPage = 0; SetMode(Mode.Help); }
             if (GUI.Button(new Rect(colX(2), row1, colW, bh * 0.9f), Ui.Get("settings.whats_new", "What's new"), _buttonStyle))
-                OpenTextPage("What's new", ResourceText("Content/changelog"), Mode.Settings);
+                OpenTextPage(Ui.Get("settings.whats_new", "What's new"), ResourceText("Content/changelog"), Mode.Settings);
             if (GUI.Button(new Rect(colX(0), row2, colW, bh * 0.9f), Ui.Get("settings.credits", "Credits"), _buttonStyle)) OpenCredits();
             if (GUI.Button(new Rect(colX(1), row2, colW, bh * 0.9f), Ui.Get("settings.show_welcome", "Show welcome"), _buttonStyle)) { PlayerPrefs.SetInt(FirstRunKey, 0); StartFirstRun(); }
             if (_bugReportStatus.Length > 0) GUI.Label(new Rect(colX(2), row2, colW, bh * 0.9f), _bugReportStatus, _smallStyle);

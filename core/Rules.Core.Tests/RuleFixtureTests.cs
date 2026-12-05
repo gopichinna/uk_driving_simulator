@@ -24,6 +24,7 @@ namespace LToLocal.Rules.Tests
             public List<Vec2> Junctions = new List<Vec2>(), SchoolSigns = new List<Vec2>();
             public List<LaneLine> StopLines = new List<LaneLine>();
             public double CycleWidth = 1.5;
+            public List<Vec2> CrossingCentres = new List<Vec2>();
             public List<(double t, CrossingPhase phase)> Signals = new List<(double, CrossingPhase)>();
             public List<double> StopHeadings = new List<double>();
             public List<(double minX, double maxX)> BusLanes = new List<(double, double)>();
@@ -38,6 +39,7 @@ namespace LToLocal.Rules.Tests
             if (e.Get("schoolSigns") != null) env.SchoolSigns = MiniJson.Arr(e["schoolSigns"]).Select(P).ToList();
             if (e.Get("stopLines") != null)
                 env.StopLines = MiniJson.Arr(e["stopLines"]).Select(o => LaneLine.Across(P(o), MiniJson.Num(MiniJson.Obj(o)["headingDeg"]) * Math.PI / 180)).ToList();
+            if (e.Get("crossings") != null) env.CrossingCentres = MiniJson.Arr(e["crossings"]).Select(P).ToList();
             if (e.Get("signals") != null)
                 env.Signals = MiniJson.Arr(e["signals"]).Select(o => { var q = MiniJson.Obj(o); return (MiniJson.Num(q["t"]), Enum.Parse<CrossingPhase>((string)q["phase"]!.ToString()!.Replace("_", ""), true)); }).ToList();
             if (e.Get("stopLines") != null) env.StopHeadings = MiniJson.Arr(e["stopLines"]).Select(o => MiniJson.Num(MiniJson.Obj(o)["headingDeg"]) * Math.PI / 180).ToList();
@@ -95,6 +97,24 @@ namespace LToLocal.Rules.Tests
                     rule.OnFrame(new DriverFrame(f.Time, shifted, f.Indicator), p, o);
                 };
             },
+            [PedestrianCrossingRule.ZebraId] = env =>
+            {
+                // The scripted road runs along +z; each crossing is a deck 3 m along the road and 7 m across it.
+                var areas = env.CrossingCentres.Select((c, i) => new CrossingArea { Id = i, Kind = CrossingKind.Zebra, Polygon = Geo2.Rect(c, 0, 1.5, 3.5) }).ToList();
+                var rule = new PedestrianCrossingRule(areas);
+                return (in DriverFrame f, IReadOnlyList<RoadUser> u, IReadOnlyList<Pedestrian> p, List<RuleEvent> o) =>
+                {
+                    // A person who is moving is crossing; one standing at the kerb is waiting (the script gives positions and speeds only).
+                    foreach (var person in p) { person.Crossing = 0; person.State = person.SpeedMps > 0.3 ? PedState.Crossing : PedState.Waiting; }
+                    rule.OnFrame(f, p, o);
+                };
+            },
+            [ZigZagOvertakeRule.RuleId] = env =>
+            {
+                // The zig-zag area runs 17 m each side of the crossing (the UK standard) and 4 m across.
+                var rule = new ZigZagOvertakeRule(env.CrossingCentres.Select(c => Geo2.Rect(c, 0, 17, 4)).ToList());
+                return (in DriverFrame f, IReadOnlyList<RoadUser> u, IReadOnlyList<Pedestrian> p, List<RuleEvent> o) => rule.OnFrame(f, u, o);
+            },
             [SchoolSlowRule.RuleId] = env =>
             {
                 var rule = new SchoolSlowRule(env.SchoolSigns);
@@ -140,6 +160,8 @@ namespace LToLocal.Rules.Tests
         /// <summary>Fixture drives whose scripted data does not match the rule's wording yet; each names what to fix.</summary>
         private static readonly Dictionary<string, string> KnownMismatches = new Dictionary<string, string>
         {
+            ["GB.XNG.ZIGZAG_OVERTAKE:minor_overtake_moving_car_near_zigzag_entry"] = "the rule has a single tier (serious) for passing a vehicle inside the zig-zags; the fixture expects a minor fault just inside the boundary. Either say in docs/specs/zebra.md how far inside the boundary counts as minor, or make this a serious drive.",
+            ["GB.XNG.ZEBRA:serious_fail_to_stop_person_on_zebra"] = "the pedestrian is within 1 m of the car when it passes at 27 mph, so the rule also (correctly) reports dangerous; the fixture expects only serious. Keep the person at least 1.5 m from the car's body as it passes (or expect dangerous).",
             ["GB.BUS.LANE_HOURS:minor_drive_bus_lane_5s"] = "the drive stays in the bus lane for 5 s and 55 m, which the spec (docs/specs/r60-rule-specs.md) makes serious (4 s or 30 m); the fixture expects minor. Ask Hydrogen to shorten it to under 4 s and 30 m, or change the spec.",
             ["GB.JCT.STOP_SIGN:minor_slow_roll_04mps"] =
                 "judgement call for the ADI: is rolling over the STOP line at 0.4 m/s (about 1 mph) a minor fault or a serious one? The game says serious (it must stop).",
@@ -241,7 +263,7 @@ namespace LToLocal.Rules.Tests
                 foreach (var (uid, kind, keys) in others)
                 {
                     var k = At(keys, t);
-                    if (kind == "pedestrian") { people.Add(new Pedestrian { Id = ++n, Position = new Vec2(k.X, k.Z), Heading = k.Heading }); continue; }
+                    if (kind == "pedestrian") { people.Add(new Pedestrian { Id = ++n, Position = new Vec2(k.X, k.Z), Heading = k.Heading, SpeedMps = k.Speed }); continue; }
                     // Braking is read from the script: speed falling over the last 0.5 s, and counted as braking for the player.
                     double accel = (k.Speed - At(keys, t - 0.5).Speed) / 0.5;
                     users.Add(new RoadUser(++n, new Vec2(k.X, k.Z), k.Heading, k.Speed, kind == "cyclist", 0, accel, accel < -0.5));

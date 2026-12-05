@@ -1,0 +1,147 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "motorways",
+  "title": "Motorways",
+  "questions": [
+    {
+      "id": "tc_mw_1",
+      "question": "Which lane should you normally use on a three-lane motorway?",
+      "options": [
+        "The left-hand lane",
+        "The middle lane",
+        "The right-hand lane",
+        "The hard shoulder"
+      ],
+      "answer": 0,
+      "reason": "Rule 264: Keep to the left lane unless overtaking.",
+      "ruleIds": ["GB.MWY.KEEP_LEFT"],
+      "hcRule": "264"
+    },
+    {
+      "id": "tc_mw_2",
+      "question": "When joining a motorway from a slip road, who has priority?",
+      "options": [
+        "Traffic already on the motorway",
+        "Traffic on the slip road",
+        "Whichever vehicle is faster",
+        "Larger goods vehicles"
+      ],
+      "answer": 0,
+      "reason": "Rule 259: Give way to traffic already on the motorway.",
+      "ruleIds": ["GB.MWY.JOIN_SLIP"],
+      "hcRule": "259"
+    },
+    {
+      "id": "tc_mw_3",
+      "question": "What is the national speed limit for a car on a motorway?",
+      "options": [
+        "70 mph",
+        "60 mph",
+        "80 mph",
+        "50 mph"
+      ],
+      "answer": 0,
+      "reason": "Rule 261: The motorway national limit for cars is 70 mph.",
+      "ruleIds": ["GB.SPD.LIMIT"],
+      "hcRule": "261"
+    },
+    {
+      "id": "tc_mw_4",
+      "question": "What do flashing red X lights above a motorway lane mean?",
+      "options": [
+        "The lane is closed; you must not drive in it",
+        "Slow down to 40 mph in that lane",
+        "Heavy goods vehicles only",
+        "Exit at the next junction"
+      ],
+      "answer": 0,
+      "reason": "Rule 258: A red X closes that lane to all traffic.",
+      "ruleIds": ["GB.MWY.RED_X"],
+      "hcRule": "258"
+    },
+    {
+      "id": "tc_mw_5",
+      "question": "When may you drive on a motorway hard shoulder?",
+      "options": [
+        "Only in an emergency or when signs direct you",
+        "Whenever traffic is moving slowly",
+        "To overtake a slow lorry",
+        "To answer a phone call"
+      ],
+      "answer": 0,
+      "reason": "Rule 269: Do not use the hard shoulder except in an emergency.",
+      "ruleIds": ["GB.MWY.HARD_SHOULDER"],
+      "hcRule": "269"
+    },
+    {
+      "id": "tc_mw_6",
+      "question": "If your car breaks down on a motorway, where should you wait?",
+      "options": [
+        "Behind the safety barrier away from traffic",
+        "Inside the car with your seat belt on",
+        "Standing in the left-hand lane",
+        "Sitting on the barrier"
+      ],
+      "answer": 0,
+      "reason": "Rule 275: Leave the vehicle and wait behind the barrier.",
+      "ruleIds": ["GB.MWY.BREAKDOWN"],
+      "hcRule": "275"
+    },
+    {
+      "id": "tc_mw_7",
+      "question": "What minimum following gap should you leave in dry motorway traffic?",
+      "options": [
+        "At least two seconds",
+        "Half a second",
+        "One car length",
+        "Five metres"
+      ],
+      "answer": 0,
+      "reason": "Rule 126: Leave at least a two-second gap in dry weather.",
+      "ruleIds": ["GB.DST.TWO_SECONDS"],
+      "hcRule": "126"
+    },
+    {
+      "id": "tc_mw_8",
+      "question": "After overtaking on a motorway, what should you do?",
+      "options": [
+        "Return to the left lane when safe",
+        "Stay in the middle lane",
+        "Flash your headlights",
+        "Brake sharply before pulling in"
+      ],
+      "answer": 0,
+      "reason": "Rule 264: Move back to the left lane once it is safe.",
+      "ruleIds": ["GB.MWY.KEEP_LEFT"],
+      "hcRule": "264"
+    },
+    {
+      "id": "tc_mw_9",
+      "question": "What should you do if you miss your motorway exit?",
+      "options": [
+        "Continue to the next exit",
+        "Reverse along the hard shoulder",
+        "Make a U-turn across the central reservation",
+        "Stop on the slip road"
+      ],
+      "answer": 0,
+      "reason": "Rule 273: Carry on to the next exit if you miss yours.",
+      "ruleIds": ["GB.MWY.LEAVE_SLIP"],
+      "hcRule": "273"
+    },
+    {
+      "id": "tc_mw_10",
+      "question": "When leaving a motorway, when should you signal left?",
+      "options": [
+        "In good time before the deceleration lane",
+        "Only after entering the slip road",
+        "Never on a motorway",
+        "At the 100-yard marker only"
+      ],
+      "answer": 0,
+      "reason": "Rule 273: Signal left in good time before leaving.",
+      "ruleIds": ["GB.MWY.LEAVE_SLIP"],
+      "hcRule": "273"
+    }
+  ]
+}

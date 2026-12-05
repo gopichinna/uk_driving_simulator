@@ -1,0 +1,128 @@
+{
+  "lessonFormatVersion": "0.1",
+  "id": "gb-s4-46-school-streets",
+  "stage": 4,
+  "order": 46,
+  "title": "School streets",
+  "titleKey": "lesson.gb-s4-46-school-streets.title",
+  "difficulty": 2,
+  "estimatedMinutes": 6,
+  "summary": "Slow to 20 mph in school zones and obey every school crossing patrol.",
+  "freeTier": false,
+  "learnCard": {
+    "blocks": [
+      "Watch for triangular school warning signs and flashing amber lights.",
+      "Drop to 20 mph before entering the marked school zone.",
+      "Stop at once when a school crossing patrol holds up a Stop sign."
+    ],
+    "blockKeys": [
+      "lesson.gb-s4-46-school-streets.card.1",
+      "lesson.gb-s4-46-school-streets.card.2",
+      "lesson.gb-s4-46-school-streets.card.3"
+    ],
+    "ruleIds": [
+      "GB.SCH.SLOW",
+      "GB.SPD.ZONE_CHANGE",
+      "GB.XNG.SCHOOL_PATROL"
+    ],
+    "govUkUrl": "https://www.gov.uk/guidance/the-highway-code/road-users-requiring-extra-care-204-to-225#rule208",
+    "diagram": "content/lessons/gb/diagrams/gb-s4-46-school-streets.png"
+  },
+  "scenarios": [
+    {
+      "id": "s4_46_cov_school_zone",
+      "course": "coventry",
+      "anchor": "start",
+      "goal": "Hold 20 mph through Coventry school warning zones.",
+      "rulesJudged": [
+        "GB.SCH.SLOW",
+        "GB.SPD.ZONE_CHANGE"
+      ],
+      "variations": {
+        "trafficDensity": [0.35, 0.5],
+        "cyclistShare": 0.1,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": { "maxMinor": 2, "maxSerious": 0 }
+    },
+    {
+      "id": "s4_46_wolv_school_patrol",
+      "course": "wolverhampton",
+      "anchor": "start",
+      "goal": "Slow early for school signs and stop for the crossing patrol.",
+      "rulesJudged": [
+        "GB.SCH.SLOW",
+        "GB.XNG.SCHOOL_PATROL"
+      ],
+      "variations": {
+        "trafficDensity": [0.35, 0.55],
+        "cyclistShare": 0.1,
+        "pedestrianIntent": "cross",
+        "timeOfDay": "day"
+      },
+      "passCriteria": { "maxMinor": 2, "maxSerious": 0 }
+    },
+    {
+      "id": "s4_46_suburb_school_drop",
+      "course": "suburb_practice",
+      "anchor": "start",
+      "goal": "Watch for children stepping out near parked cars on suburban school streets.",
+      "rulesJudged": [
+        "GB.SCH.SLOW",
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "variations": {
+        "trafficDensity": [0.3, 0.45],
+        "cyclistShare": 0.1,
+        "pedestrianIntent": "cross",
+        "timeOfDay": "day"
+      },
+      "passCriteria": { "maxMinor": 2, "maxSerious": 0 }
+    }
+  ],
+  "variants": [
+    {
+      "id": "s4_46_cov_school_zone_b",
+      "course": "coventry",
+      "anchor": "start",
+      "label": "Morning rush",
+      "blurb": "Navigate busy drop-off traffic past parked cars.",
+      "goal": "Replay variant: Keep 20 mph and stop for every patrol signal.",
+      "rulesJudged": [
+        "GB.SCH.SLOW",
+        "GB.XNG.SCHOOL_PATROL"
+      ],
+      "variations": {
+        "trafficDensity": [0.5, 0.7],
+        "cyclistShare": 0.15,
+        "pedestrianIntent": "cross",
+        "timeOfDay": "day"
+      },
+      "passCriteria": { "maxMinor": 1, "maxSerious": 0 }
+    },
+    {
+      "id": "s4_46_cov_school_zone_c",
+      "course": "wolverhampton",
+      "anchor": "start",
+      "label": "Dusk pickup",
+      "blurb": "Spot school signs and patrols in lower dusk light.",
+      "goal": "Replay variant: Slow before the 20 mph sign in dusk traffic.",
+      "rulesJudged": [
+        "GB.SCH.SLOW",
+        "GB.SPD.ZONE_CHANGE"
+      ],
+      "variations": {
+        "trafficDensity": [0.45, 0.65],
+        "cyclistShare": 0.1,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "dusk"
+      },
+      "passCriteria": { "maxMinor": 1, "maxSerious": 0 }
+    }
+  ],
+  "recap": [
+    "Slow down to 20 mph before passing flashing school warning lights.",
+    "Always stop when a school crossing patrol raises the Stop sign."
+  ]
+}

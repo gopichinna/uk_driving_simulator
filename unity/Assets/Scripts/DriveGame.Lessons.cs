@@ -146,7 +146,7 @@ namespace LToLocal.Game
             {
                 ScenarioId = LessonSession.CurrentRef?.Id ?? "",
                 Completed = completed,
-                Note = completed ? note : "You ended this drive early.",
+                Note = completed ? note : Ui.Get("lessons.you_ended_this_drive_early", "You ended this drive early."),
                 Summary = DriveSummary.From(_driveEvents, Marking),
             };
             _director = null;
@@ -234,7 +234,7 @@ namespace LToLocal.Game
             Fill(new Rect(0, 0, W, H), new Color(0.05f, 0.06f, 0.08f, 0.95f));
             DrawExitLesson(W, H);
             float x = W * 0.1f, w = W * 0.8f, y = H * 0.04f;
-            GUI.Label(new Rect(x, y, w * 0.6f, H * 0.08f), "Lessons", _bigStyle);
+            GUI.Label(new Rect(x, y, w * 0.6f, H * 0.08f), Ui.Get("menu.lessons", "Lessons"), _bigStyle);
             if (LessonSession.HasLicence)
             {
                 GUI.color = new Color(0.5f, 1f, 0.6f);
@@ -344,7 +344,7 @@ namespace LToLocal.Game
 
             float bw = W * 0.2f, bh2 = H * 0.09f, by = H - bh2 - H * 0.03f;
             if (GUI.Button(new Rect(W * 0.05f, by, bw, bh2), Ui.Get("nav.back", "Back"), _buttonStyle)) { LessonSession.End(); SetMode(Mode.LessonMenu); }
-            if (!string.IsNullOrEmpty(l.GovUkUrl) && GUI.Button(new Rect(W * 0.5f - bw / 2, by, bw, bh2), "Highway Code", _buttonStyle))
+            if (!string.IsNullOrEmpty(l.GovUkUrl) && GUI.Button(new Rect(W * 0.5f - bw / 2, by, bw, bh2), Ui.Get("lessons.highway_code", "Highway Code"), _buttonStyle))
                 Application.OpenURL(l.GovUkUrl);
             if (GUI.Button(new Rect(W * 0.95f - bw, by, bw, bh2), Ui.Get("lesson.start_driving", "Start driving"), _buttonStyle))
             {
@@ -362,7 +362,7 @@ namespace LToLocal.Game
             float x = W * 0.1f, w = W * 0.8f, y = H * 0.06f;
             bool passed = sref != null && r.Passed(sref);
             GUI.color = passed ? new Color(0.5f, 1f, 0.6f) : new Color(1f, 0.75f, 0.45f);
-            GUI.Label(new Rect(x, y, w, H * 0.08f), passed ? "Well driven" : "Not quite yet", _bigStyle);
+            GUI.Label(new Rect(x, y, w, H * 0.08f), passed ? Ui.Get("lessons.well_driven", "Well driven") : "Not quite yet", _bigStyle);
             GUI.color = Color.white;
             y += H * 0.1f;
             if (sref != null) { GUI.Label(new Rect(x, y, w, H * 0.08f), sref.Goal, _textStyle); y += H * 0.09f; }
@@ -374,12 +374,12 @@ namespace LToLocal.Game
             if (!string.IsNullOrEmpty(r.Note)) GUI.Label(new Rect(x, y, w, H * 0.06f), r.Note, _smallStyle);
 
             float bw = W * 0.2f, bh = H * 0.09f, by = H - bh - H * 0.04f;
-            if (s.Groups.Count > 0 && GUI.Button(new Rect(W * 0.5f - bw * 1.6f, by, bw, bh), "See faults", _buttonStyle))
+            if (s.Groups.Count > 0 && GUI.Button(new Rect(W * 0.5f - bw * 1.6f, by, bw, bh), Ui.Get("lessons.see_faults", "See faults"), _buttonStyle))
             {
                 OpenDebrief();
                 _debriefReturn = Mode.ScenarioDone;
             }
-            if (GUI.Button(new Rect(W * 0.5f - bw / 2, by, bw, bh), "Try again", _buttonStyle))
+            if (GUI.Button(new Rect(W * 0.5f - bw / 2, by, bw, bh), Ui.Get("lesson.retry", "Try again"), _buttonStyle))
             {
                 SetMode(Mode.Driving);
                 LessonSession.StartScenario();
@@ -455,7 +455,7 @@ namespace LToLocal.Game
             Fill(new Rect(0, 0, W, H), new Color(0.05f, 0.06f, 0.08f, 0.95f));
             DrawExitLesson(W, H);
             float x = W * 0.1f, w = W * 0.8f, y = H * 0.06f;
-            GUI.Label(new Rect(x, y, w, H * 0.08f), l != null ? l.Title : "Lesson complete", _bigStyle);
+            GUI.Label(new Rect(x, y, w, H * 0.08f), l != null ? l.Title : Ui.Get("lesson.complete", "Lesson complete"), _bigStyle);
             y += H * 0.1f;
             var stars = new GUIStyle(_bigStyle) { fontSize = Mathf.RoundToInt(H * 0.12f) };
             GUI.color = new Color(1f, 0.85f, 0.3f);
@@ -465,9 +465,9 @@ namespace LToLocal.Game
             GUI.Label(new Rect(x, y, w, H * 0.06f), _lessonStars switch
             {
                 3 => "Perfect: no faults and every quiz answer right.",
-                2 => "Passed. For 3 stars, drive with no faults and get every quiz answer right.",
-                1 => "Finished. Pass each drive within its fault limits for 2 stars.",
-                _ => "Not finished yet.",
+                2 => Ui.Get("lessons.passed_for_3_stars_drive_with_no", "Passed. For 3 stars, drive with no faults and get every quiz answer right."),
+                1 => Ui.Get("lessons.finished_pass_each_drive_within_", "Finished. Pass each drive within its fault limits for 2 stars."),
+                _ => Ui.Get("lessons.not_finished_yet", "Not finished yet."),
             }, _smallStyle);
             y += H * 0.08f;
             if (l != null)
@@ -478,7 +478,7 @@ namespace LToLocal.Game
                 }
 
             float bw = W * 0.22f, bh = H * 0.09f, by = H - bh - H * 0.04f;
-            if (GUI.Button(new Rect(W * 0.5f - bw - W * 0.01f, by, bw, bh), "Try again", _buttonStyle) && l != null)
+            if (GUI.Button(new Rect(W * 0.5f - bw - W * 0.01f, by, bw, bh), Ui.Get("lesson.retry", "Try again"), _buttonStyle) && l != null)
             {
                 LessonSession.Begin(l);
                 SetMode(Mode.LearnCard);

@@ -52,9 +52,9 @@ namespace LToLocal.Game
             Fill(new Rect(0, 0, W, H), new Color(0, 0, 0, 0.72f));
             float bw = W * 0.28f, bh = H * 0.12f, cx = W * 0.5f, cy = H * 0.5f;
             GUI.Label(new Rect(W * 0.15f, cy - H * 0.22f, W * 0.7f, H * 0.16f), "Leave this test? Your answers will not be saved.", _textStyle);
-            if (GUI.Button(new Rect(cx - bw - W * 0.02f, cy, bw, bh), "Keep going", _buttonStyle)) _theoryConfirmExit = false;
+            if (GUI.Button(new Rect(cx - bw - W * 0.02f, cy, bw, bh), Ui.Get("theory.keep_going", "Keep going"), _buttonStyle)) _theoryConfirmExit = false;
             GUI.color = new Color(1f, 0.6f, 0.55f);
-            if (GUI.Button(new Rect(cx + W * 0.02f, cy, bw, bh), "Leave test", _buttonStyle)) { _theoryConfirmExit = false; OpenTheoryMenu(); }
+            if (GUI.Button(new Rect(cx + W * 0.02f, cy, bw, bh), Ui.Get("theory.leave_test", "Leave test"), _buttonStyle)) { _theoryConfirmExit = false; OpenTheoryMenu(); }
             GUI.color = Color.white;
         }
 
@@ -152,7 +152,7 @@ namespace LToLocal.Game
         {
             Fill(new Rect(0, 0, W, H), new Color(0.05f, 0.06f, 0.08f, 0.95f));
             float x = W * 0.1f, w = W * 0.8f, y = H * 0.04f;
-            GUI.Label(new Rect(x, y, w, H * 0.08f), "Theory test practice", _bigStyle);
+            GUI.Label(new Rect(x, y, w, H * 0.08f), Ui.Get("theory.title", "Theory test practice"), _bigStyle);
             y += H * 0.09f;
             GUI.Label(new Rect(x, y, w, H * 0.1f), "50 questions, 57 minutes. You need 43 right to pass, like the real test. You can change answers and flag questions before you finish.", _smallStyle);
             y += H * 0.11f;
@@ -164,13 +164,13 @@ namespace LToLocal.Game
             for (int n = 1; n <= TheorySetCount; n++)
             {
                 int best = TheoryBest(n);
-                string result = best < 0 ? "Not tried" : best >= 43 ? $"Best {best}/50  Passed" : $"Best {best}/50";
+                string result = best < 0 ? Ui.Get("theory.not_tried", "Not tried") : best >= 43 ? $"Best {best}/50  Passed" : $"Best {best}/50";
                 if (best >= 43) GUI.color = new Color(0.5f, 1f, 0.6f);
                 if (GUI.Button(new Rect(0, (n - 1) * (rowH + 6), w - 30, rowH), $"Practice test {n}     {result}", _rowStyle) && !_scrollBlock) StartTheory(n);
                 GUI.color = Color.white;
             }
             float ty = TheorySetCount * (rowH + 6);
-            if (TopicSets.Count > 0) { GUI.color = new Color(1f, 0.85f, 0.4f); GUI.Label(new Rect(0, ty, w - 30, rowH), "Short tests by topic", _textStyle); GUI.color = Color.white; ty += rowH + 6; }
+            if (TopicSets.Count > 0) { GUI.color = new Color(1f, 0.85f, 0.4f); GUI.Label(new Rect(0, ty, w - 30, rowH), Ui.Get("theory.short_tests_by_topic", "Short tests by topic"), _textStyle); GUI.color = Color.white; ty += rowH + 6; }
             foreach (var topic in TopicSets)
             {
                 if (GUI.Button(new Rect(0, ty, w - 30, rowH), $"{topic.Title}     {topic.Questions.Count} questions", _rowStyle) && !_scrollBlock) StartTopic(topic);
@@ -216,18 +216,18 @@ namespace LToLocal.Game
             float bw = W * 0.18f, bh = H * 0.09f, by = H - bh - H * 0.03f, gap = W * 0.015f;
             float bx = x;
             GUI.enabled = t.Index > 0;
-            if (GUI.Button(new Rect(bx, by, bw, bh), "Previous", _buttonStyle)) t.Previous();
+            if (GUI.Button(new Rect(bx, by, bw, bh), Ui.Get("nav.previous", "Previous"), _buttonStyle)) t.Previous();
             GUI.enabled = !_theoryConfirmExit;
             bx += bw + gap;
-            if (GUI.Button(new Rect(bx, by, bw, bh), t.Flags[t.Index] ? "Unflag" : "Flag", _buttonStyle)) t.ToggleFlag();
+            if (GUI.Button(new Rect(bx, by, bw, bh), t.Flags[t.Index] ? Ui.Get("theory.unflag", "Unflag") : "Flag", _buttonStyle)) t.ToggleFlag();
             bx += bw + gap;
-            if (GUI.Button(new Rect(bx, by, bw, bh), "Review", _buttonStyle)) { _theoryConfirmFinish = false; SetMode(Mode.TheoryReview); }
+            if (GUI.Button(new Rect(bx, by, bw, bh), Ui.Get("theory.review", "Review"), _buttonStyle)) { _theoryConfirmFinish = false; SetMode(Mode.TheoryReview); }
             bx += bw + gap;
             if (t.Index < t.Count - 1)
             {
                 if (GUI.Button(new Rect(bx, by, bw, bh), Ui.Get("nav.next", "Next"), _buttonStyle)) t.Next();
             }
-            else if (GUI.Button(new Rect(bx, by, bw, bh), "Finish", _buttonStyle)) { _theoryConfirmFinish = false; SetMode(Mode.TheoryReview); }
+            else if (GUI.Button(new Rect(bx, by, bw, bh), Ui.Get("theory.finish", "Finish"), _buttonStyle)) { _theoryConfirmFinish = false; SetMode(Mode.TheoryReview); }
             DrawTheoryExitDialog(W, H);
         }
 
@@ -237,7 +237,7 @@ namespace LToLocal.Game
             Fill(new Rect(0, 0, W, H), new Color(0.05f, 0.06f, 0.08f, 0.97f));
             GUI.enabled = !_theoryConfirmExit;
             float x = W * 0.08f, w = W * 0.84f, y = H * 0.03f;
-            GUI.Label(new Rect(x, y, w * 0.45f, H * 0.08f), "Review your answers", _bigStyle);
+            GUI.Label(new Rect(x, y, w * 0.45f, H * 0.08f), Ui.Get("theory.review_your_answers", "Review your answers"), _bigStyle);
             GUI.Label(new Rect(x + w * 0.46f, y, w * 0.32f, H * 0.06f), $"Time left {TheoryClock(t.TimeLeftS)}", _smallStyle);
             DrawTheoryExitButton(x, w, y, H);
             y += H * 0.09f;
@@ -263,14 +263,14 @@ namespace LToLocal.Game
             if (GUI.Button(new Rect(x, by, bw, bh), Ui.Get("theory.back_to_questions", "Back to questions"), _buttonStyle)) SetMode(Mode.Theory);
             if (!_theoryConfirmFinish)
             {
-                if (GUI.Button(new Rect(x + w - bw, by, bw, bh), "Finish test", _buttonStyle)) _theoryConfirmFinish = true;
+                if (GUI.Button(new Rect(x + w - bw, by, bw, bh), Ui.Get("theory.finish_test", "Finish test"), _buttonStyle)) _theoryConfirmFinish = true;
             }
             else
             {
                 GUI.Label(new Rect(x + w * 0.3f, by - H * 0.07f, w * 0.7f, H * 0.06f),
                     t.UnansweredCount > 0 ? $"{t.UnansweredCount} unanswered will count as wrong. Finish now?" : "Finish and see your result?", _smallStyle);
                 GUI.color = new Color(0.5f, 1f, 0.6f);
-                if (GUI.Button(new Rect(x + w - bw, by, bw, bh), "Yes, finish", _buttonStyle)) FinishTheory();
+                if (GUI.Button(new Rect(x + w - bw, by, bw, bh), Ui.Get("theory.yes_finish", "Yes, finish"), _buttonStyle)) FinishTheory();
                 GUI.color = Color.white;
             }
             DrawTheoryExitDialog(W, H);
@@ -291,7 +291,7 @@ namespace LToLocal.Game
             y += H * 0.08f;
 
             var topics = t.Topics();
-            GUI.Label(new Rect(x, y, w, H * 0.06f), "Topics to work on", _textStyle);
+            GUI.Label(new Rect(x, y, w, H * 0.06f), Ui.Get("theory.topics_to_work_on", "Topics to work on"), _textStyle);
             y += H * 0.065f;
             int shown = 0;
             foreach (var tr in topics)
@@ -302,19 +302,19 @@ namespace LToLocal.Game
                 y += H * 0.05f;
                 shown++;
             }
-            if (shown == 0) GUI.Label(new Rect(x, y, w, H * 0.05f), "Nothing. Every answer was right.", _smallStyle);
+            if (shown == 0) GUI.Label(new Rect(x, y, w, H * 0.05f), Ui.Get("theory.nothing_every_answer_was_right", "Nothing. Every answer was right."), _smallStyle);
 
             float bw = W * 0.24f, bh = H * 0.09f, by = H - bh - H * 0.03f, gap = W * 0.02f;
             GUI.enabled = t.WrongQuestions().Count > 0;
-            if (GUI.Button(new Rect(x, by, bw, bh), "See wrong answers", _buttonStyle)) { _theoryWrongIndex = 0; SetMode(Mode.TheoryWrong); }
+            if (GUI.Button(new Rect(x, by, bw, bh), Ui.Get("theory.see_wrong_answers", "See wrong answers"), _buttonStyle)) { _theoryWrongIndex = 0; SetMode(Mode.TheoryWrong); }
             GUI.enabled = true;
-            if (GUI.Button(new Rect(x + bw + gap, by, bw, bh), t.WrongQuestions().Count > 0 ? "Practise wrong ones" : (_theoryIsCustom ? "Another 10" : "Try again"), _buttonStyle))
+            if (GUI.Button(new Rect(x + bw + gap, by, bw, bh), t.WrongQuestions().Count > 0 ? Ui.Get("theory.practise_wrong", "Practise wrong ones") : (_theoryIsCustom ? "Another 10" : "Try again"), _buttonStyle))
             {
                 if (t.WrongQuestions().Count > 0) StartWrongAnswers();
                 else if (_theoryIsCustom) StartQuick();
                 else StartTheory(_theorySetNumber);
             }
-            if (GUI.Button(new Rect(x + 2 * (bw + gap), by, bw, bh), "All tests", _buttonStyle)) OpenTheoryMenu();
+            if (GUI.Button(new Rect(x + 2 * (bw + gap), by, bw, bh), Ui.Get("theory.all_tests", "All tests"), _buttonStyle)) OpenTheoryMenu();
         }
 
         private void DrawTheoryWrong(float W, float H)
@@ -342,14 +342,14 @@ namespace LToLocal.Game
                 GUI.color = Color.white;
                 y += H * 0.092f;
             }
-            if (t.Answers[qi] == TheoryTestSession.NoAnswer) { GUI.Label(new Rect(x, y, w, H * 0.05f), "You did not answer this one.", _smallStyle); y += H * 0.05f; }
+            if (t.Answers[qi] == TheoryTestSession.NoAnswer) { GUI.Label(new Rect(x, y, w, H * 0.05f), Ui.Get("theory.you_did_not_answer_this_one", "You did not answer this one."), _smallStyle); y += H * 0.05f; }
             GUI.Label(new Rect(x, y, w, H * 0.14f), q.Explanation + (q.HighwayCodeRule.Length > 0 ? $"  (Highway Code rule {q.HighwayCodeRule})" : ""), _textStyle);
 
             float bw = W * 0.2f, bh = H * 0.09f, by = H - bh - H * 0.03f;
             GUI.enabled = _theoryWrongIndex > 0;
-            if (GUI.Button(new Rect(x, by, bw, bh), "Previous", _buttonStyle)) _theoryWrongIndex--;
+            if (GUI.Button(new Rect(x, by, bw, bh), Ui.Get("nav.previous", "Previous"), _buttonStyle)) _theoryWrongIndex--;
             GUI.enabled = true;
-            if (GUI.Button(new Rect(W * 0.5f - bw / 2, by, bw, bh), "Result", _buttonStyle)) SetMode(Mode.TheoryResult);
+            if (GUI.Button(new Rect(W * 0.5f - bw / 2, by, bw, bh), Ui.Get("theory.result", "Result"), _buttonStyle)) SetMode(Mode.TheoryResult);
             GUI.enabled = _theoryWrongIndex < wrong.Count - 1;
             if (GUI.Button(new Rect(x + w - bw, by, bw, bh), Ui.Get("nav.next", "Next"), _buttonStyle)) _theoryWrongIndex++;
             GUI.enabled = true;

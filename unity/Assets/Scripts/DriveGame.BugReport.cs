@@ -14,7 +14,7 @@ namespace LToLocal.Game
         private void CopyBugReport()
         {
             var sb = new StringBuilder();
-            sb.AppendLine("L to Local bug report");
+            sb.AppendLine(Ui.Get("bugreport.l_to_local_bug_report", "L to Local bug report"));
             sb.AppendLine($"Time: {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
             sb.AppendLine($"App: {Application.version}, Unity {Application.unityVersion}, {(Debug.isDebugBuild ? "development" : "release")} build");
             sb.AppendLine($"Device: {SystemInfo.deviceModel}, {SystemInfo.operatingSystem}, screen {Screen.width}x{Screen.height}");
@@ -31,9 +31,9 @@ namespace LToLocal.Game
             {
                 string path = Path.Combine(Application.persistentDataPath, $"bug_report_{DateTime.Now:yyyyMMdd_HHmmss}.txt");
                 File.WriteAllText(path, text);
-                _bugReportStatus = "Copied. Paste it into your message. Also saved as a file.";
+                _bugReportStatus = Ui.Get("bugreport.copied_paste_it_into_your_messag", "Copied. Paste it into your message. Also saved as a file.");
             }
-            catch (Exception) { _bugReportStatus = "Copied. Paste it into your message."; }
+            catch (Exception) { _bugReportStatus = Ui.Get("bugreport.copied_paste_it_into_your_messag", "Copied. Paste it into your message."); }
         }
     }
 }
