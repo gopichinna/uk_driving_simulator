@@ -1,52 +1,57 @@
-# Phone Tester Checklist v2 — L to Local ("Keep Left")
+# Owner Phone Test Sheet
 
-Use this checklist on an Android phone (for example OnePlus 12).
-If something fails, write one line: `Screen / Lesson | What you tapped | What happened`.
+Plain-English checks for every feature added in the last three builds (`docs/CHANGELOG.md`, newest first). Group by screen on the phone.
 
-## 1. Controls, Steering & Audio
-- [ ] **Steering wheel & pedals:** Steer left/right with the redesigned wheel, accelerate, and brake smoothly in both right-hand-drive seat view and chase view.
-- [ ] **Indicators:** Tap the left/right indicator buttons above the wheel and brake; confirm clear click (`indicator_on.wav` / `indicator_off.wav`).
-- [ ] **Aim assist & mirrors:** Check aim assist feels natural in corners and live rear-view + door mirrors update smoothly.
-- [ ] **Audio & `.tip` coach lines:** Listen for smooth engine loops (`engine_idle.mp3` -> `engine_low.wav` -> `engine_mid.mp3` -> `engine_high.wav`) and verify a short `.tip` line plays if you fail the same rule twice.
+---
 
-## 2. Theory Test Mode
-- [ ] **10 mock tests:** Open Theory Tests, start any set (`set-01` to `set-10`), and confirm 50 questions, 57-minute timer, and 43/50 pass mark.
-- [ ] **Bug check:** Any question with missing options or cut-off text -> log set number and question ID.
+## First-Run & Onboarding Screen
+- **18+ age check & welcome flow:**
+  - **Tap / Drive:** Open the app fresh (or tap **Settings -> Show welcome**), tap **Get started**, then **I am 18 or older**.
+  - **See / Hear:** Clean welcome card, age check, and free-3-lessons screen ending on the Lessons menu.
+  - **Bug looks like:** Screen freezes, text overlaps the button, or tapping **I am under 18** still lets you into lessons.
 
-## 3. Core Stages (0–7) & New Rules
-- [ ] **Stage 0 (Free, Lessons 1–3):** Keep left, MSM moving off, 20/30/40 mph speed limits.
-- [ ] **Stage 1 (Turning & Signalling, Lesson 29):** Signal early before left/right turns and wait for safe gaps when turning right.
-- [ ] **Stage 1 (STOP & Give Way, Lesson 4):** Come to a complete stop at the solid white line at STOP junctions; yield at broken give-way lines.
-- [ ] **Stage 2 (Lights & Crossings, Lessons 7–10):** Stop on red/amber, keep cycle boxes and yellow box junctions clear, stop for zebra crossings, never overtake on zig-zags.
-- [ ] **Stage 3 (Roundabouts, Lessons 11–14):** Give way to the right, pick approach lane early, stay in lane, and signal left to exit.
-- [ ] **Stage 4 (School Zones, Lesson 28):** Slow down past school warning signs and watch for pedestrians near the school gate.
-- [ ] **Stage 4 (Coventry Ring Road, Lesson 32):** Run all 6 short Coventry practice drives (`ring lanes`, `roundabout`, `signals`, `pedestrians`, `speed change`, `give way`).
-- [ ] **Stages 5–7 (Dual Carriageways, Motorways, Conditions):** Check 2-second gap at speed, Red X / variable gantry limits, and night/rain/fog lights & wipers.
+## Lessons & Driving Screen
+- **Free 3 lessons / £14.99 unlock:**
+  - **Tap / Drive:** Open Lessons 1–3, then tap Lesson 4.
+  - **See / Hear:** Lessons 1–3 launch straight away; Lesson 4 shows the unlock prompt (unless **Unlock all lessons** is on in Settings).
+  - **Bug looks like:** Lesson 1 asks for payment, or Lesson 4 opens with unlock turned off.
+- **Stage 5 & 6 lessons + variants (difficulty ladders):**
+  - **Tap / Drive:** Pick Lesson 32 (Coventry ring road), Lesson 33 (Queslett roundabout), or Lesson 39 (Mini-roundabouts), and try a variant.
+  - **See / Hear:** Learn card, voice brief, and scenario launch cleanly; curved mini-roundabouts steer round the painted circle.
+  - **Bug looks like:** Car spawns off the road, voice brief is silent, or mini-roundabout path cuts straight across the centre.
+- **Signalled crossings, bus/cycle lanes & speed zones:**
+  - **Tap / Drive:** Drive Lesson 42 (Lights and crossings), Lesson 43 (Bus and cycle lanes), and Lesson 44 (Speed limit changes).
+  - **See / Hear:** Crossing lights cycle red/amber/green, bus lanes show red markings, cycle lanes show green, and speed signs drop limits at the sign.
+  - **Bug looks like:** Crossing lights stay dark, bus-lane fault triggers outside active hours, or speed fault triggers before the sign.
+- **Pedestrian sideways clearance & school zones:**
+  - **Tap / Drive:** Drive Lesson 28 (School zones) or Lesson 41 (People in the road).
+  - **See / Hear:** 20 mph zone applies through the marked school extent; passing pedestrians closely triggers a clear fault and chime.
+  - **Bug looks like:** Fault triggers from the opposite pavement, or school zone never ends.
+- **Mock Driving Test (Lessons 30 & 31):**
+  - **Tap / Drive:** Open Stage 8 and drive Lesson 30 (Suburbs & rural) or Lesson 31 (Coventry ring road).
+  - **See / Hear:** Connected lap with zero-fault path possible, sat-nav/sign prompts, and full pass/fail marking (`<= 15` minor, `0` serious).
+  - **Bug looks like:** Route hits a dead end, or a serious fault still shows **Practice pass**.
 
-## 4. Difficulty, Variants & Mock Tests
-- [ ] **Difficulty ladder:** Confirm each lesson starts easy (`1`) and ramps smoothly without sudden spikes.
-- [ ] **Replay variants (`_b` / `_c`):** Open Lessons 2, 4, 7, 9, 10, 11, 12, 28, 29 and try a `_b` or `_c` replay variant; confirm stars are not blocked by variants.
-- [ ] **Mock Driving Tests (Stage 8, Lessons 19–20, 30–31):** Complete a Wolverhampton test-area mock drive and a Coventry mock drive; verify debrief replays and fault counts.
+## Debrief Screen
+- **Explainer cards, tips & fault notes:**
+  - **Tap / Drive:** Finish any drive with at least one fault, then tap the fault row on the debrief screen.
+  - **See / Hear:** Plain-English rule card with **Tip**, **Minor/Serious** notes, and replay of that moment.
+  - **Bug looks like:** Raw key name (`GB.XNG.ZEBRA`) appears instead of English text, or replay shows an empty sky.
 
-## 5. New Build Checks (R46)
+## Rules & Revision Screens
+- **Topic-grouped Rules, rule card & Revise page:**
+  - **Tap / Drive:** Tap **Rules**, pick **Roundabouts**, tap a rule, then tap **Revise**.
+  - **See / Hear:** Rules grouped cleanly by topic; rule card shows why/mistake/tip; Revise page shows plain-English bullets with no broken tables.
+  - **Bug looks like:** Empty topic list, raw Markdown `|---|` pipes, or **Back** button stuck off-screen.
 
-- [ ] **Free drive start (M54 / multi-lane road):**
-  - **What to do:** Launch Free Drive from the main menu.
-  - **What should happen:** The car spawns on the M54 motorway or a multi-lane road with clear lane markings ahead.
-  - **What is a bug:** Spawning on a narrow single-lane residential street or falling back to the default Town map.
-- [ ] **Theory test Exit button & drag-scrolling:**
-  - **What to do:** Open Theory Tests, start a mock set, drag-scroll up and down through a long question or answer list, and tap **Exit**.
-  - **What should happen:** The list scrolls smoothly under finger drag without accidental taps, and **Exit** returns cleanly to the Theory menu.
-  - **What is a bug:** List fails to scroll, taps register while dragging, or **Exit** freezes / ignores input.
-- [ ] **Pack roundabouts (Coventry, Ring Road, Queslett):**
-  - **What to do:** Drive a roundabout in Coventry, Ring Road Practice, or Queslett (e.g. Lesson 33). Enter with a signal if turning, go clockwise, and signal left before your exit (also test exiting without signalling or turning anti-clockwise in a separate run).
-  - **What should happen:** The game judges approach signals, the left exit signal, and wrong-way driving; lane choice is **not** faulted yet on these packs.
-  - **What is a bug:** Being faulted for roundabout lane choice on these packs, or failing to trigger a fault when going anti-clockwise / skipping the exit signal.
-- [ ] **Left-turn and right-turn rules (`GB.JCT.TURN_NEAR` / `GB.JCT.TURN_FAR_GAP`):**
-  - **What to do:** In Lesson 29 or free town driving, make a left turn and a right turn across oncoming traffic (test both signalling early with a safe gap and turning across close oncoming traffic).
-  - **What should happen:** Clean early signals with safe gaps pass; cutting across close oncoming traffic or turning without signalling triggers a clear turn/gap fault.
-  - **What is a bug:** No fault when cutting off an oncoming car, or a false fault when waiting for a safe gap.
-- [ ] **Indicator left on (`GB.SIG.MISLEADING` / `GB.SIG.CANCEL`):**
-  - **What to do:** Signal left or right, complete the turn (or drive past a junction), and leave the indicator blinking for several seconds on a straight road.
-  - **What should happen:** Leaving an indicator on after a turn or past a junction triggers a fault explaining that misleading signals confuse other drivers.
-  - **What is a bug:** Driving indefinitely with an uncancelled indicator without any warning or fault.
+## Theory Test Screen
+- **Quick 10, Practise wrong ones & shuffled answers:**
+  - **Tap / Drive:** Tap **Theory test -> Quick 10**, answer 10 questions (get at least 1 wrong), finish, then tap **Practise wrong ones**.
+  - **See / Hear:** Answer choices appear in varied order, wrong-answer review shows the rule and one-line reason, and **Practise wrong ones** drills missed items.
+  - **Bug looks like:** Correct answer is always option A, or **Practise wrong ones** shows zero questions when you missed one.
+
+## Settings & Help Screens
+- **How to play, What's new & Copy bug report:**
+  - **Tap / Drive:** Open **Settings**, tap **How to play** (page through with **Next**/**Previous**), open **What's new**, and tap **Copy bug report**.
+  - **See / Hear:** Plain-English help pages and changelog text load cleanly; **Copy bug report** confirms text was copied to clipboard.
+  - **Bug looks like:** Blank page on **How to play**/**What's new**, or **Copy bug report** crashes on tap.
