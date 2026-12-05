@@ -4,6 +4,8 @@ Kept by Claude. Newest group first. Tick them off (or delete them) once you have
 Everything below passes the automated tests; the phone is the only place these can be judged.
 
 ## Not yet in any build (needs a new build first)
+- [ ] **Lessons 39 to 44** (mini-roundabouts, lights and crossings, bus and cycle lanes, speed limit changes): each opens, the start position is on a sensible road, the lesson's rule actually comes up on the route, and the explanation after the drive matches what happened. Tell me which lesson and scenario number if a route is wrong.
+- [ ] **Hydrogen R62 is not merged yet**, so zebra fixtures, three more lessons, Mock Test B and the Birmingham map are not in the app.
 - [ ] **Speed limit drops (new rule `GB.SPD.ZONE_CHANGE`).** Drive from a 40 mph road onto a 30 mph road at 40 mph: expect a fault saying you reached the sign too fast. Slowing down before the sign: no fault. Watch for false faults when the limit changes at a junction.
 - [ ] **Bus lanes (new rule `GB.BUS.LANE_HOURS`).** Red lane with a white edge line. Drive in one for 2 s: minor fault; for about 4 s or 30 m: serious. Signalling left into a side road should not fault. Check they look right on Wolverhampton (Ring Road) and the ring road map.
 - [ ] **Cycle lanes (new rules `GB.VRU.CYCLE_LANE_SOLID` and `GB.VRU.CYCLE_LANE_BROKEN`).** A green strip beside the left lane, with a solid (mandatory) or broken (advisory) edge line. Drive normally in the lane: no fault. Drift left so the car sits on the strip: minor fault after a moment (solid) or after about 3 s (broken); worse with a cyclist near. Check the strip does not look like part of the driving lane or cover pavements oddly.
