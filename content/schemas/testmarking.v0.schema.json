@@ -30,6 +30,19 @@
         "checkedOn": { "type": "string", "format": "date" },
         "verified": { "type": "boolean" }
       }
+    },
+    "rules": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["category", "canBeSerious", "canBeDangerous"],
+        "additionalProperties": false,
+        "properties": {
+          "category": { "type": "string", "minLength": 1 },
+          "canBeSerious": { "type": "boolean" },
+          "canBeDangerous": { "type": "boolean" }
+        }
+      }
     }
   }
 }
