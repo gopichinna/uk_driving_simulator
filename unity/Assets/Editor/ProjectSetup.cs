@@ -30,7 +30,7 @@ namespace LToLocal.EditorTools
         public const string ApkPath = "Builds/Android/LToLocal.apk";
 
         /// <summary>Build order = order of the "Course" button. The first one opens when the app starts.</summary>
-        private static readonly string[] Scenes = { TownScene, WolverhamptonScene, TestAreaScene, MotorwayScene, TwoLaneRoundaboutScene, RoundaboutScene, DualCarriagewayScene, SuburbScene, RuralScene, RingRoadScene, CoventryScene, QueslettScene };
+        private static readonly string[] Scenes = { TownScene, WolverhamptonScene, TestAreaScene, MotorwayScene, TwoLaneRoundaboutScene, RoundaboutScene, DualCarriagewayScene, SuburbScene, RuralScene, RingRoadScene, CoventryScene, BirminghamScene, QueslettScene };
 
         [MenuItem("L to Local/Setup Project (player settings, URP, all scenes)")]
         public static void SetupAll()
@@ -188,7 +188,20 @@ namespace LToLocal.EditorTools
             Directory.CreateDirectory(dest + "/revision");
             foreach (var md in Directory.GetFiles("../content/revision", "*.md")) // the short revision sheets, one per topic
                 File.Copy(md, $"{dest}/revision/{Path.GetFileNameWithoutExtension(md)}.txt", true);
-            foreach (var (from, to) in files)
+            // Every city pack's runtime files, not only those listed above (a new pack needs no edit here).
+            var all = new System.Collections.Generic.List<(string from, string to)>(files);
+            foreach (var dir in Directory.GetDirectories("../content/cities"))
+            {
+                string pack = Path.GetFileName(dir), prefix = pack.Replace('-', '_');
+                foreach (var (name, target) in new[] { ("roadpack.json", "roadpack.json"), ("pois.json", "pois.json"), ("pedestrian_routes.json", "pedestrians.json"), ("warning_signs.json", "warning_signs.json"),
+                    ("zebra_crossings.json", "zebra_crossings.json"), ("signalled_crossings.json", "signalled_crossings.json"), ("cycle_lanes.json", "cycle_lanes.json"), ("bus_lanes.json", "bus_lanes.json"),
+                    ("dual_carriageways.json", "dual_carriageways.json"), ("mini_roundabouts.json", "mini_roundabouts.json"), ("roundabout_lanes.json", "roundabout_lanes.json") })
+                {
+                    string to = $"{prefix}_{target}";
+                    if (File.Exists(Path.Combine(dir, name)) && !all.Exists(x => x.to == to)) all.Add((Path.Combine(dir, name).Replace('\\', '/'), to));
+                }
+            }
+            foreach (var (from, to) in all)
             {
                 if (!File.Exists(from)) { Debug.Log($"[LToLocal] Optional content file not present: {from}"); continue; }
                 File.Copy(from, $"{dest}/{to}", overwrite: true);
