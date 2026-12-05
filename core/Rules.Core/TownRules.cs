@@ -853,6 +853,7 @@ namespace LToLocal.Rules
             };
             Crossings = new PedestrianCrossingRule(g.CrossingAreas);
             ZigZags = new ZigZagOvertakeRule(g.ZigZags);
+            ZigZagParking = new ZigZagParkingRule(g.ZigZags);
             Box = new BoxJunctionRule(boxes, side);
         }
 
@@ -920,6 +921,7 @@ namespace LToLocal.Rules
         public PedestrianPassingRule PedestrianPassing { get; }
         public PedestrianCrossingRule Crossings { get; }
         public ZigZagOvertakeRule ZigZags { get; }
+        public ZigZagParkingRule ZigZagParking { get; }
         public BoxJunctionRule Box { get; }
 
         public void Reset()
@@ -939,6 +941,7 @@ namespace LToLocal.Rules
             PedestrianPassing.Reset();
             Crossings.Reset();
             ZigZags.Reset();
+            ZigZagParking.Reset();
             Box.Reset();
         }
 
@@ -960,6 +963,7 @@ namespace LToLocal.Rules
             PedestrianPassing.OnFrame(f, people, output);
             Crossings.OnFrame(f, people, output);
             ZigZags.OnFrame(f, users, output);
+            ZigZagParking.OnFrame(f, users, people, output);
             Box.OnFrame(f, output);
         }
     }

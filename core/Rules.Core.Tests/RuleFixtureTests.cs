@@ -115,6 +115,15 @@ namespace LToLocal.Rules.Tests
                 var rule = new ZigZagOvertakeRule(env.CrossingCentres.Select(c => Geo2.Rect(c, 0, 17, 4)).ToList());
                 return (in DriverFrame f, IReadOnlyList<RoadUser> u, IReadOnlyList<Pedestrian> p, List<RuleEvent> o) => rule.OnFrame(f, u, o);
             },
+            [ZigZagParkingRule.RuleId] = env =>
+            {
+                var rule = new ZigZagParkingRule(env.CrossingCentres.Select(c => Geo2.Rect(c, 0, 17, 4)).ToList());
+                return (in DriverFrame f, IReadOnlyList<RoadUser> u, IReadOnlyList<Pedestrian> p, List<RuleEvent> o) =>
+                {
+                    foreach (var person in p) person.State = person.SpeedMps > 0.3 ? PedState.Crossing : PedState.Waiting;
+                    rule.OnFrame(f, u, p, o);
+                };
+            },
             [SchoolSlowRule.RuleId] = env =>
             {
                 var rule = new SchoolSlowRule(env.SchoolSigns);
