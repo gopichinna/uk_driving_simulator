@@ -2001,12 +2001,12 @@ rules:
     rules:
     - '113'
     - '226'
-    url: https://www.gov.uk/guidance/the-highway-code/driving-in-adverse-weather-conditions-226-to-237
+    url: https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158
   force: MUST
   verified: verified
   severity: D → S
   phase: V1
-  verifiedOn: '2026-12-05'
+  verifiedOn: '2026-11-25'
   detection: '`env.timeOfDay` / `weather` with `headlights == off`'
   teachingMoment: '`docs/specs/next-rules-7.md`'
 - id: GB.WX.WET_GAP
@@ -2016,12 +2016,12 @@ rules:
     text: GEN 126
     rules:
     - '126'
-    url: https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158#rule126
+    url: https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158
   force: should
   verified: verified
   severity: D → S
   phase: V1
-  verifiedOn: '2026-12-05'
+  verifiedOn: '2026-11-25'
   detection: '`env.weather == rain` and `timeGapS < 4.0 s`'
   teachingMoment: '`docs/specs/next-rules-7.md`'
 - id: GB.WX.FOG_LIGHTS_MISUSE
@@ -2031,12 +2031,12 @@ rules:
     text: WX 236
     rules:
     - '236'
-    url: https://www.gov.uk/guidance/the-highway-code/driving-in-adverse-weather-conditions-226-to-237#rule236
+    url: https://www.gov.uk/guidance/the-highway-code/driving-in-adverse-weather-conditions-226-to-237
   force: MUST
   verified: verified
   severity: D → S
   phase: V1
-  verifiedOn: '2026-12-05'
+  verifiedOn: '2026-11-25'
   detection: '`fogLights == true` with `visibilityM >= 100 m`'
   teachingMoment: '`docs/specs/next-rules-7.md`'
 - id: GB.RUR.SINGLE_TRACK
@@ -2267,12 +2267,12 @@ rules:
     rules:
     - '239'
     - '163'
-    url: https://www.gov.uk/guidance/the-highway-code/waiting-and-parking-238-to-252#rule239
+    url: https://www.gov.uk/guidance/the-highway-code/waiting-and-parking-238-to-252
   force: should
   verified: verified
   severity: D → S
   phase: V1
-  verifiedOn: '2026-12-05'
+  verifiedOn: '2026-11-25'
   detection: Passing parked car `< 1.0 m` from open door edge
   teachingMoment: '`docs/specs/hazards.md`'
 - id: GB.HAZ.CYCLIST_PASS_PARKED
@@ -2283,11 +2283,11 @@ rules:
     rules:
     - '163'
     - '213'
-    url: https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203#rule163
+    url: https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203
   force: should
   verified: verified
   severity: D → S
   phase: V1
-  verifiedOn: '2026-12-05'
+  verifiedOn: '2026-11-25'
   detection: Overtaking cyclist alongside parked car `< 1.5 m`
   teachingMoment: '`docs/specs/hazards.md`'
