@@ -1888,6 +1888,10 @@ rules:
   verifiedOn: '2026-11-25'
   detection: Stationary > 3 s inside crossing zig-zag lines
   teachingMoment: '`docs/specs/next-rules-6.md`'
+  implementation:
+    status: implemented
+    class: LToLocal.Rules.ZigZagParkingRule
+    file: core/Rules.Core/ZigZagParkingRule.cs
 - id: GB.PARK.PAVEMENT
   group: P. Parking and waiting (PRK)
   plainEnglish: Do not drive or park on a pavement
