@@ -59,6 +59,33 @@ namespace LToLocal.Game
         }
 
         private const int QuickCount = 10;
+        private List<TheorySetDef> _topicSets;
+
+        /// <summary>The topic sets (signalled crossings, bus and cycle lanes, and so on): one short test per topic.</summary>
+        private List<TheorySetDef> TopicSets
+        {
+            get
+            {
+                if (_topicSets != null) return _topicSets;
+                _topicSets = new List<TheorySetDef>();
+                foreach (var a in Resources.LoadAll<TextAsset>("Content/theory_topics"))
+                {
+                    try { var s = TheorySetDef.FromJson(a.text); if (s.Questions.Count > 0) _topicSets.Add(s); }
+                    catch (System.Exception e) { Debug.LogWarning($"[LToLocal] Theory topic {a.name}: {e.Message}"); }
+                }
+                _topicSets.Sort((x, y) => string.CompareOrdinal(x.Title, y.Title));
+                return _topicSets;
+            }
+        }
+
+        private void StartTopic(TheorySetDef set)
+        {
+            _theorySetNumber = 0;
+            _theoryIsCustom = true;
+            _theory = new TheoryTestSession(TheorySetDef.FromQuestions(set.Id, (int)System.Math.Ceiling(set.Questions.Count * 0.9), System.Math.Max(5, set.Questions.Count), set.Questions), System.Environment.TickCount);
+            _theoryConfirmFinish = _theoryConfirmExit = false;
+            SetMode(Mode.Theory);
+        }
         private bool _theoryIsCustom;   // quick test or practising wrong answers (no saved best score)
 
         private TheorySetDef LoadAllSets()
@@ -133,7 +160,7 @@ namespace LToLocal.Game
             float rowH = H * 0.08f;
             var view = new Rect(x, y, w, H * 0.86f - y);
             _touchScrollRect = view;
-            _theoryScroll = GUI.BeginScrollView(view, _theoryScroll, new Rect(0, 0, w - 30, TheorySetCount * (rowH + 6)));
+            _theoryScroll = GUI.BeginScrollView(view, _theoryScroll, new Rect(0, 0, w - 30, (TheorySetCount + TopicSets.Count + 1) * (rowH + 6)));
             for (int n = 1; n <= TheorySetCount; n++)
             {
                 int best = TheoryBest(n);
@@ -141,6 +168,13 @@ namespace LToLocal.Game
                 if (best >= 43) GUI.color = new Color(0.5f, 1f, 0.6f);
                 if (GUI.Button(new Rect(0, (n - 1) * (rowH + 6), w - 30, rowH), $"Practice test {n}     {result}", _rowStyle) && !_scrollBlock) StartTheory(n);
                 GUI.color = Color.white;
+            }
+            float ty = TheorySetCount * (rowH + 6);
+            if (TopicSets.Count > 0) { GUI.color = new Color(1f, 0.85f, 0.4f); GUI.Label(new Rect(0, ty, w - 30, rowH), "Short tests by topic", _textStyle); GUI.color = Color.white; ty += rowH + 6; }
+            foreach (var topic in TopicSets)
+            {
+                if (GUI.Button(new Rect(0, ty, w - 30, rowH), $"{topic.Title}     {topic.Questions.Count} questions", _rowStyle) && !_scrollBlock) StartTopic(topic);
+                ty += rowH + 6;
             }
             GUI.EndScrollView();
 

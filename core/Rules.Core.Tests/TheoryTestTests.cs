@@ -173,5 +173,27 @@ namespace LToLocal.Rules.Tests
             Assert.That(topics[0].Wrong, Is.EqualTo(2));
             Assert.That(topics[1].Correct, Is.EqualTo(1));
         }
-    }
+    
+        [Test]
+        public void TopicSetsLoadFromTheirOwnLayout()
+        {
+            var dir = new System.IO.DirectoryInfo(NUnit.Framework.TestContext.CurrentContext.TestDirectory);
+            while (dir != null && !System.IO.Directory.Exists(System.IO.Path.Combine(dir.FullName, "content"))) dir = dir.Parent;
+            var files = System.IO.Directory.GetFiles(System.IO.Path.Combine(dir!.FullName, "content", "theory"), "*.json");
+            Assert.That(files.Length, Is.GreaterThanOrEqualTo(5));
+            foreach (var f in files)
+            {
+                var set = TheorySetDef.FromJson(System.IO.File.ReadAllText(f));
+                Assert.That(set.Title, Is.Not.Empty, f);
+                Assert.That(set.Questions.Count, Is.GreaterThanOrEqualTo(10), f);
+                foreach (var q in set.Questions)
+                {
+                    Assert.That(q.Options.Count, Is.EqualTo(4), q.Id);
+                    Assert.That(q.AnswerIndex, Is.InRange(0, 3), q.Id);
+                    Assert.That(q.Explanation, Is.Not.Empty, q.Id);
+                    Assert.That(q.RuleId, Is.Not.Empty, q.Id);
+                }
+            }
+        }
+}
 }

@@ -47,12 +47,25 @@ namespace LToLocal.Rules
             return FromQuestions($"quick-{seed}", (int)Math.Ceiling(pick.Count * 0.9), Math.Max(5, pick.Count), pick);
         }
 
+        /// <summary>The set's name, for topic sets (those have a "title"); the numbered practice tests leave it empty.</summary>
+        public string Title = "";
+
+        private static string FirstOf(Dictionary<string, object?> o, string a, string b) { var v = LessonDef.S(o, a); return v.Length > 0 ? v : LessonDef.S(o, b); }
+
+        /// <summary>The rule a question tests: "rule", or the first of "ruleIds" in the topic sets.</summary>
+        private static string FirstRuleId(Dictionary<string, object?> o)
+        {
+            var v = LessonDef.S(o, "rule");
+            if (v.Length > 0) return v;
+            return o.Get("ruleIds") is List<object?> l && l.Count > 0 && l[0] is string s ? s : "";
+        }
+
         public static TheorySetDef FromJson(string json)
         {
             var o = MiniJson.Obj(MiniJson.Parse(json));
             var set = new TheorySetDef
             {
-                Id = LessonDef.S(o, "id"),
+                Id = LessonDef.S(o, "id"), Title = LessonDef.S(o, "title"),
                 SetNumber = (int)LessonDef.N(o, "setNumber"),
                 PassMark = (int)LessonDef.N(o, "passMark"),
                 TimeLimitMinutes = (int)LessonDef.N(o, "timeLimitMinutes"),
@@ -63,8 +76,8 @@ namespace LToLocal.Rules
                     var qo = MiniJson.Obj(x);
                     var q = new Question
                     {
-                        Id = LessonDef.S(qo, "id"), Text = LessonDef.S(qo, "question"), Explanation = LessonDef.S(qo, "explain"),
-                        RuleId = LessonDef.S(qo, "rule"), HighwayCodeRule = LessonDef.S(qo, "hc_rule"),
+                        Id = LessonDef.S(qo, "id"), Text = LessonDef.S(qo, "question"), Explanation = FirstOf(qo, "explain", "reason"),
+                        RuleId = FirstRuleId(qo), HighwayCodeRule = FirstOf(qo, "hc_rule", "hcRule"),
                         AnswerIndex = (int)LessonDef.N(qo, "answer"), Difficulty = (int)LessonDef.N(qo, "difficulty"),
                     };
                     LessonDef.Strings(qo.Get("options"), q.Options);

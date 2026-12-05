@@ -9,6 +9,8 @@ Everything below passes the automated tests; the phone is the only place these c
 - [ ] **Cycle lanes (new rules `GB.VRU.CYCLE_LANE_SOLID` and `GB.VRU.CYCLE_LANE_BROKEN`).** A green strip beside the left lane, with a solid (mandatory) or broken (advisory) edge line. Drive normally in the lane: no fault. Drift left so the car sits on the strip: minor fault after a moment (solid) or after about 3 s (broken); worse with a cyclist near. Check the strip does not look like part of the driving lane or cover pavements oddly.
 - [ ] **Crossing lights (new rule `GB.XNG.LIGHT_CROSSINGS`).** Pelican, puffin and toucan crossings now have a pole with red, amber and green lights, each on its own cycle (about 40 s). Drive up on red and stop behind the line: no fault. Drive over the line on red: fault (serious; minor if you only creep over). Check the lights are visible from a distance, face the oncoming car, and change colour. Not judged yet: amber, flashing amber, blocking the crossing.
 
+- [ ] **Short theory tests by topic.** Theory menu, scroll below the 10 practice tests: five topic tests (signalled crossings, bus and cycle lanes, speed limits and zones, dual carriageways, mini-roundabouts). Each opens a short test; check the questions read well and the answers are right.
+
 ## In the last build (installed on the phone)
 - [ ] **How to play** (Settings): the help pages and the "how you are judged" cards read well and scroll.
 - [ ] **Rules screen:** grouped by topic; each topic has a **Revise** button that opens a short sheet.
