@@ -637,6 +637,24 @@ Branch: `hydrogen/r71-theory-variants-a11y`. Start after R70.
 - [ ] R71.4 **Accessibility keys.** From the R63.1 audit (`docs/specs/accessibility-audit.md`), add every missing `a11y.*` key for the screens listed there (Rules, rule card, revision, What's new, How to play, theory test, Credits, first-run, Settings) with `en-XA`, and write each as a short description for a screen reader (what it is and what it does, at most 15 words); list the keys with the screen and control in `docs/specs/a11y-keys-to-wire.md` so Claude can attach them.
 - [ ] R71.5 **Wrap-up.** Regenerate reports, dated note in `docs/08` §6, `ruff`, `pytest`, readability linter green; one PR per round titled `Hydrogen R70:` and `Hydrogen R71:`.
 
+## Round 72: weather rules, a night-and-rain lesson, the remaining hazards (specs + content)
+Branch: `hydrogen/r72-weather-hazards`. Start after R71. Claude is applying `conditions.json` in the game (dusk and night lighting, headlights, traffic density, tighter minor limits) and playing the sat-nav lines.
+
+- [ ] R72.1 **Weather and light rule specs.** `docs/specs/next-rules-7.md`: `GB.WX.LIGHTS_REDUCED_VIS` (dipped headlights on at dusk, night and in rain or fog, Rule 113 and 226), `GB.WX.WET_GAP` (a gap of at least 4 seconds on wet roads, Rule 126; say what the game can measure and how it matches the existing `GB.GAP.TWO_SECOND` rule), and `GB.WX.FOG_LIGHTS_MISUSE` (fog lights on when visibility is not under 100 m, Rule 236), each with Highway Code links (checked), thresholds, severities, what the game state must provide (lights state, weather, gap), and `UNVERIFIED` where unchecked.
+- [ ] R72.2 **Weather fixtures and cards.** Replayable fixtures for the three rules (2 pass, 1 minor, 1 serious each; `environment` extended with `timeOfDay`, `weather`, `headlights`, `fogLights`, linted), explainer cards, voice (`.fault`, `.v2`, `.v3`, `.tip`), diagrams, `rule_index.json`, `rule_topics.json`.
+- [ ] R72.3 **Lesson: driving in the rain and the dark.** Optional lesson with 3 scenarios using the `dusk`, `night` and `rain` variants in `content/conditions.json` on packs that have street lights, quiz, voice, diagram, badge, two variants, difficulty, minutes, summary, index entries.
+- [ ] R72.4 **Remaining hazard rules.** From `docs/specs/hazards.md`, the hazards you did not do in R66.2: spec thresholds are there, so add fixtures (2 pass, 1 minor, 1 serious each), cards, voice, diagrams, index entries.
+- [ ] R72.5 **Website copy.** `docs/store/website.md`: landing page text (headline, three benefits, how it works in three steps, FAQ link, privacy and terms links, credits), plain English, no claims that need evidence, an `OWNER:` line wherever the owner must supply something.
+
+## Round 73: another city, pack comparison, instructor packet, voice review (data + docs)
+Branch: `hydrogen/r73-leeds-compare-adi`. Start after R72.
+
+- [ ] R73.1 **Leeds pack.** A 2 x 2 km `content/cities/leeds-centre/` pack with the same files and tests as `birmingham-centre` (roadpack under 5 MB, bus and cycle lanes, signalled and zebra crossings, speed zones, `lap.json` with three connected laps, `SOURCE.md` with the ODbL line, `QA.md`), chosen for variety (an inner ring road, a one-way system, bus lanes).
+- [ ] R73.2 **Pack comparison.** `docs/PACK_STATUS.md` refreshed with a table of every pack: size, links, junctions, signals, crossings by kind, roundabouts and minis, bus and cycle lanes, speed zones, school signs, laps, which lessons use it, and what each pack is good for teaching; flag anything missing from a pack that its lessons need.
+- [ ] R73.3 **Instructor packet v2.** Refresh `docs/adi-review/` for all rules added since R59 (bus lane, cycle lanes, crossing lights including amber and flashing amber and blocking the crossing, speed limit change, zig-zag stopping, dual carriageway lane with its 6 s and holding-up tiers, parking, hazards, weather): read the thresholds from `core/Rules.Core/*.cs`, one question for the instructor per row, in one printable `docs/adi-review/review-sheet.md` of at most 4 pages.
+- [ ] R73.4 **Voice review 2.** As R59.5 for every voice line added since: tone, no repeats, no jargon, consistent names, at most 12 words, regenerate only what changed; report in `docs/specs/voice-review.md`.
+- [ ] R73.5 **Wrap-up.** Regenerate reports, dated note in `docs/08` §6, `ruff`, `pytest`, readability linter green; one PR per round titled `Hydrogen R72:` and `Hydrogen R73:`.
+
 ---
 
 ## Requests from Claude
