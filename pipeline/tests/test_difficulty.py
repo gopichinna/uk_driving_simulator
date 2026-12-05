@@ -36,7 +36,7 @@ def test_ten_central_scenarios_have_b_and_c_variants() -> None:
         lesson = json.loads(lf.read_text(encoding="utf-8"))
         for v in lesson.get("variants", []):
             vid = v["id"]
-            assert vid.endswith(("_b", "_c")), f"{lf.name}: unexpected variant id {vid}"
+            assert vid.endswith(("_b", "_c", "_d")), f"{lf.name}: unexpected variant id {vid}"
             sdata = validate_scenario_file(SCENARIOS_DIR / f"{vid}.json")
             assert sdata["scenarioId"] == vid
             variant_bases.add(vid[:-2])

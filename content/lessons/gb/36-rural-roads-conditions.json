@@ -152,6 +152,32 @@
       },
       "label": "Busier road",
       "blurb": "Handle heavier traffic with tighter minor-fault limits."
+    },
+    {
+      "id": "s5_36_rural_bends_d",
+      "course": "rural_practice",
+      "anchor": "start",
+      "label": "Rainy dusk",
+      "blurb": "Wet roads in fading dusk light.",
+      "goal": "Replay variant: Keep left through rural bends and stay safely within the limit.",
+      "rulesJudged": [
+        "GB.SPD.OVER_LIMIT",
+        "GB.POS.KEEP_LEFT",
+        "GB.VRU.PASS_PEDESTRIAN"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.45,
+          0.65
+        ],
+        "cyclistShare": 0.05,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "dusk"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
     }
   ],
   "recap": [

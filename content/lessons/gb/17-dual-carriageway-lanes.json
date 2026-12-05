@@ -81,5 +81,85 @@
   "difficulty": 1,
   "estimatedMinutes": 4,
   "summary": "Drive in the left lane on a two-lane dual carriageway.",
-  "titleKey": "lesson.gb-s5-17-dual-carriageway-lanes.title"
+  "titleKey": "lesson.gb-s5-17-dual-carriageway-lanes.title",
+  "variants": [
+    {
+      "id": "s5_17_overtake_and_return_b",
+      "course": "dual_carriageway",
+      "anchor": "start",
+      "label": "Rainy dusk",
+      "blurb": "Wet roads in fading dusk light.",
+      "goal": "Replay variant: Overtake slower vehicles safely, then move back to the left lane.",
+      "rulesJudged": [
+        "GB.POS.DUAL_KEEP_LEFT",
+        "GB.OBS.LANE_CHANGE",
+        "GB.SIG.TIMELY"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.45,
+          0.65
+        ],
+        "cyclistShare": 0.05,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "dusk"
+      },
+      "passCriteria": {
+        "maxMinor": 1,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s5_17_overtake_and_return_c",
+      "course": "dual_carriageway",
+      "anchor": "start",
+      "label": "Faster flow",
+      "blurb": "Higher traffic flow on the main road.",
+      "goal": "Replay variant: Overtake slower vehicles safely, then move back to the left lane.",
+      "rulesJudged": [
+        "GB.POS.DUAL_KEEP_LEFT",
+        "GB.OBS.LANE_CHANGE",
+        "GB.SIG.TIMELY"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.55,
+          0.75
+        ],
+        "cyclistShare": 0.05,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 1,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s5_17_overtake_and_return_d",
+      "course": "dual_carriageway",
+      "anchor": "start",
+      "label": "Dusk traffic",
+      "blurb": "Fading light with dipped headlights.",
+      "goal": "Replay variant: Overtake slower vehicles safely, then move back to the left lane.",
+      "rulesJudged": [
+        "GB.POS.DUAL_KEEP_LEFT",
+        "GB.OBS.LANE_CHANGE",
+        "GB.SIG.TIMELY"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.45,
+          0.65
+        ],
+        "cyclistShare": 0.05,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "dusk"
+      },
+      "passCriteria": {
+        "maxMinor": 1,
+        "maxSerious": 0
+      }
+    }
+  ]
 }

@@ -150,6 +150,31 @@
         "maxMinor": 2,
         "maxSerious": 0
       }
+    },
+    {
+      "id": "s4_51_bham_double_yellow_d",
+      "course": "birmingham-centre",
+      "anchor": "start",
+      "label": "Rainy dusk",
+      "blurb": "Wet roads in fading dusk light.",
+      "goal": "Replay variant: Find a legal stopping space clear of double yellow lines and pavements.",
+      "rulesJudged": [
+        "GB.PARK.DOUBLE_YELLOW",
+        "GB.PARK.PAVEMENT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.45,
+          0.65
+        ],
+        "cyclistShare": 0.1,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "dusk"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
     }
   ],
   "recap": [

@@ -78,5 +78,82 @@
   "difficulty": 1,
   "estimatedMinutes": 4,
   "summary": "Keep enough space behind the car ahead to stop safely.",
-  "titleKey": "lesson.gb-s4-16-following-distance-town.title"
+  "titleKey": "lesson.gb-s4-16-following-distance-town.title",
+  "variants": [
+    {
+      "id": "s4_16_town_traffic_b",
+      "course": "town",
+      "anchor": "start",
+      "label": "Rainy dusk",
+      "blurb": "Wet roads in fading dusk light.",
+      "goal": "Replay variant: Maintain a safe following gap in steady town traffic.",
+      "rulesJudged": [
+        "GB.GAP.TWO_SECOND",
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.45,
+          0.65
+        ],
+        "cyclistShare": 0.1,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "dusk"
+      },
+      "passCriteria": {
+        "maxMinor": 1,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s4_16_town_traffic_c",
+      "course": "town",
+      "anchor": "start",
+      "label": "Faster flow",
+      "blurb": "Higher traffic flow on the main road.",
+      "goal": "Replay variant: Maintain a safe following gap in steady town traffic.",
+      "rulesJudged": [
+        "GB.GAP.TWO_SECOND",
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.55,
+          0.75
+        ],
+        "cyclistShare": 0.1,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 1,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s4_16_town_traffic_d",
+      "course": "town",
+      "anchor": "start",
+      "label": "Dusk traffic",
+      "blurb": "Fading light with dipped headlights.",
+      "goal": "Replay variant: Maintain a safe following gap in steady town traffic.",
+      "rulesJudged": [
+        "GB.GAP.TWO_SECOND",
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.45,
+          0.65
+        ],
+        "cyclistShare": 0.1,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "dusk"
+      },
+      "passCriteria": {
+        "maxMinor": 1,
+        "maxSerious": 0
+      }
+    }
+  ]
 }

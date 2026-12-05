@@ -28,6 +28,8 @@ EXPECTED_SETS = {
     "warning_signs",
     "regulatory_signs",
     "road_markings",
+    "junction_priority",
+    "vulnerable_road_users",
 }
 
 

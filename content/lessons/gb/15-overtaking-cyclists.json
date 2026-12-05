@@ -79,5 +79,82 @@
   "difficulty": 2,
   "estimatedMinutes": 4,
   "summary": "Leave at least 1.5 metres when passing a cyclist up to 30 mph.",
-  "titleKey": "lesson.gb-s4-15-overtaking-cyclists.title"
+  "titleKey": "lesson.gb-s4-15-overtaking-cyclists.title",
+  "variants": [
+    {
+      "id": "s4_15_town_cyclist_b",
+      "course": "town",
+      "anchor": "start",
+      "label": "Rainy dusk",
+      "blurb": "Wet roads in fading dusk light.",
+      "goal": "Replay variant: Leave at least 1.5 metres when overtaking cyclists in town.",
+      "rulesJudged": [
+        "GB.VRU.PASS_CYCLIST",
+        "GB.POS.KEEP_LEFT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.45,
+          0.65
+        ],
+        "cyclistShare": 0.4,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "dusk"
+      },
+      "passCriteria": {
+        "maxMinor": 1,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s4_15_town_cyclist_c",
+      "course": "town",
+      "anchor": "start",
+      "label": "Faster flow",
+      "blurb": "Higher traffic flow on the main road.",
+      "goal": "Replay variant: Leave at least 1.5 metres when overtaking cyclists in town.",
+      "rulesJudged": [
+        "GB.VRU.PASS_CYCLIST",
+        "GB.POS.KEEP_LEFT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.55,
+          0.75
+        ],
+        "cyclistShare": 0.4,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 1,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s4_15_town_cyclist_d",
+      "course": "town",
+      "anchor": "start",
+      "label": "Dusk traffic",
+      "blurb": "Fading light with dipped headlights.",
+      "goal": "Replay variant: Leave at least 1.5 metres when overtaking cyclists in town.",
+      "rulesJudged": [
+        "GB.VRU.PASS_CYCLIST",
+        "GB.POS.KEEP_LEFT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.45,
+          0.65
+        ],
+        "cyclistShare": 0.4,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "dusk"
+      },
+      "passCriteria": {
+        "maxMinor": 1,
+        "maxSerious": 0
+      }
+    }
+  ]
 }

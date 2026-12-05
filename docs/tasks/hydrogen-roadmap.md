@@ -631,11 +631,11 @@ Branch: `hydrogen/r70-birmingham-parking-signs`. Start after R69. R64 and R65 ar
 ## Round 71: more theory, variants, health, accessibility keys (content)
 Branch: `hydrogen/r71-theory-variants-a11y`. Start after R70.
 
-- [ ] R71.1 **Two more theory sets.** "Junction priority" and "Vulnerable road users" (people walking, cyclists, horses, motorcyclists, children), original, 10 questions each, same checks.
-- [ ] R71.2 **Third variant for stage 4 and 5 lessons.** Every optional or required lesson in stages 4 and 5 with fewer than three variants gets a third (labelled, different traffic or conditions, using the entries in `content/conditions.json` from R66.3), with the same checks as before.
-- [ ] R71.3 **Content health pass.** Refresh `docs/CONTENT_HEALTH.md` and fix the five gaps that block the most lessons, as in R61.4.
-- [ ] R71.4 **Accessibility keys.** From the R63.1 audit (`docs/specs/accessibility-audit.md`), add every missing `a11y.*` key for the screens listed there (Rules, rule card, revision, What's new, How to play, theory test, Credits, first-run, Settings) with `en-XA`, and write each as a short description for a screen reader (what it is and what it does, at most 15 words); list the keys with the screen and control in `docs/specs/a11y-keys-to-wire.md` so Claude can attach them.
-- [ ] R71.5 **Wrap-up.** Regenerate reports, dated note in `docs/08` §6, `ruff`, `pytest`, readability linter green; one PR per round titled `Hydrogen R70:` and `Hydrogen R71:`.
+- [x] R71.1 **Two more theory sets.** "Junction priority" and "Vulnerable road users" (people walking, cyclists, horses, motorcyclists, children), original, 10 questions each, same checks.
+- [x] R71.2 **Third variant for stage 4 and 5 lessons.** Every optional or required lesson in stages 4 and 5 with fewer than three variants gets a third (labelled, different traffic or conditions, using the entries in `content/conditions.json` from R66.3), with the same checks as before.
+- [x] R71.3 **Content health pass.** Refresh `docs/CONTENT_HEALTH.md` and fix the five gaps that block the most lessons, as in R61.4.
+- [x] R71.4 **Accessibility keys.** From the R63.1 audit (`docs/specs/accessibility-audit.md`), add every missing `a11y.*` key for the screens listed there (Rules, rule card, revision, What's new, How to play, theory test, Credits, first-run, Settings) with `en-XA`, and write each as a short description for a screen reader (what it is and what it does, at most 15 words); list the keys with the screen and control in `docs/specs/a11y-keys-to-wire.md` so Claude can attach them.
+- [x] R71.5 **Wrap-up.** Regenerate reports, dated note in `docs/08` §6, `ruff`, `pytest`, readability linter green; one PR per round titled `Hydrogen R70:` and `Hydrogen R71:`.
 
 ## Round 72: weather rules, a night-and-rain lesson, the remaining hazards (specs + content)
 Branch: `hydrogen/r72-weather-hazards`. Start after R71. Claude is applying `conditions.json` in the game (dusk and night lighting, headlights, traffic density, tighter minor limits) and playing the sat-nav lines.
