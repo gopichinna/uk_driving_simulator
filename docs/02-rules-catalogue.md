@@ -249,6 +249,9 @@ Each tick, the rules engine receives a `DriverFrame` (doc 04, section 6). These 
 | GB.WX.FOG_LIGHTS | Use fog lights only when visibility is seriously reduced; switch them off when it improves | WX 236 · MUST NOT · ✅ | Fog light on with visibility > 100 m for > 20 s (`ASSUMPTION`) | D | | V1 |
 | GB.WX.NO_DAZZLE | Don't dazzle others; dip your lights | GEN 114 · MUST NOT · ✅ | High beam with oncoming traffic < 150 m, or a lead car < 100 m | D | | M |
 | GB.WX.FOG_STOPPING | In fog, be able to pull up well within the distance you can see clearly | WX 235 · should · ✅ | Stopping distance exceeds `env.visibility` | S | | V1 |
+| GB.WX.LIGHTS_REDUCED_VIS | Use dipped headlights at dusk, night, or in rain/fog so you can see and be seen | GEN 113, WX 226 · MUST · ✅ | `env.timeOfDay` / `weather` with `headlights == off` | D → S | `docs/specs/next-rules-7.md` | V1 |
+| GB.WX.WET_GAP | Leave at least a 4-second gap behind the vehicle ahead on wet roads | GEN 126 · should · ✅ | `env.weather == rain` and `timeGapS < 4.0 s` | D → S | `docs/specs/next-rules-7.md` | V1 |
+| GB.WX.FOG_LIGHTS_MISUSE | Switch off front and rear fog lights once visibility improves above 100 m | WX 236 · MUST NOT · ✅ | `fogLights == true` with `visibilityM >= 100 m` | D → S | `docs/specs/next-rules-7.md` | V1 |
 
 ### R. Rural and rare (RUR)
 | rule_id | Rule | Source · Force · V | Detection | Severity | Teaching moment | Ph |
@@ -281,6 +284,8 @@ Each tick, the rules engine receives a `DriverFrame` (doc 04, section 6). These 
 | GB.HAZ.PEDESTRIAN_STEP_OUT | Slow down and give room when a pedestrian steps out from parked cars | GEN 146, ROAD 205 · should · ✅ | Speed > 15 mph or clearance < 1.2 m after step-out trigger | D → S | `docs/specs/hazards.md` | V1 |
 | GB.HAZ.SIDE_ROAD_PULL_OUT | Brake early when a vehicle edges out from a side road | GEN 146, ROAD 172 · should · ✅ | Failure to brake within 1.5 s when TTC < 3.0 s | D → S | `docs/specs/hazards.md` | V1 |
 | GB.HAZ.BUS_PULL_OUT | Give priority to buses signalling to pull away from a stop when safe | GEN 146, ROAD 223 · should · ✅ | Passing signalling bus with stopping room (`4.5 m/s2`) | D → S | `docs/specs/hazards.md` | V1 |
+| GB.HAZ.CAR_DOOR_OPENS | Leave at least 1 m door-width room when passing parked vehicles | PARK 239, USE 163 · should · ✅ | Passing parked car `< 1.0 m` from open door edge | D → S | `docs/specs/hazards.md` | V1 |
+| GB.HAZ.CYCLIST_PASS_PARKED | Hold back or leave 1.5 m room when a cyclist pulls out past a parked car | USE 163, ROAD 213 · should · ✅ | Overtaking cyclist alongside parked car `< 1.5 m` | D → S | `docs/specs/hazards.md` | V1 |
 
 **Totals:** 130 entries. 113 are detected in the simulation; 17 are information only (`i` severity plus the 4 rows in table T). Prototype: 22 entries. MVP (prototype + M): 91 entries, of which 85 are detected in the simulation.
 

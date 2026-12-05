@@ -81,6 +81,7 @@ LESSON_SIGN_MAP: dict[str, tuple[str, str]] = {
     "gb-s4-49-birmingham-city-centre": ("ahead_only", "cyclist"),
     "gb-s8-50-mock-test-c-birmingham": ("ahead_only", "mock_test"),
     "gb-s4-51-parking-and-stopping": ("stop", "gaps"),
+    "gb-s7-52-driving-in-rain-and-dark": ("traffic_signals_ahead", "signals"),
 }
 
 RULE_GROUP_SPECS: list[dict[str, str]] = [

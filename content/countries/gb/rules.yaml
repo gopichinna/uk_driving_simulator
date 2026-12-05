@@ -1993,6 +1993,52 @@ rules:
   phase: V1
   verifiedOn: '2026-11-25'
   detection: Stopping distance exceeds `env.visibility`
+- id: GB.WX.LIGHTS_REDUCED_VIS
+  group: Q. Lights and weather (WX)
+  plainEnglish: Use dipped headlights at dusk, night, or in rain/fog so you can see and be seen
+  source:
+    text: GEN 113, WX 226
+    rules:
+    - '113'
+    - '226'
+    url: https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158
+  force: MUST
+  verified: verified
+  severity: D → S
+  phase: V1
+  verifiedOn: '2026-11-25'
+  detection: '`env.timeOfDay` / `weather` with `headlights == off`'
+  teachingMoment: '`docs/specs/next-rules-7.md`'
+- id: GB.WX.WET_GAP
+  group: Q. Lights and weather (WX)
+  plainEnglish: Leave at least a 4-second gap behind the vehicle ahead on wet roads
+  source:
+    text: GEN 126
+    rules:
+    - '126'
+    url: https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158
+  force: should
+  verified: verified
+  severity: D → S
+  phase: V1
+  verifiedOn: '2026-11-25'
+  detection: '`env.weather == rain` and `timeGapS < 4.0 s`'
+  teachingMoment: '`docs/specs/next-rules-7.md`'
+- id: GB.WX.FOG_LIGHTS_MISUSE
+  group: Q. Lights and weather (WX)
+  plainEnglish: Switch off front and rear fog lights once visibility improves above 100 m
+  source:
+    text: WX 236
+    rules:
+    - '236'
+    url: https://www.gov.uk/guidance/the-highway-code/driving-in-adverse-weather-conditions-226-to-237
+  force: MUST
+  verified: verified
+  severity: D → S
+  phase: V1
+  verifiedOn: '2026-11-25'
+  detection: '`fogLights == true` with `visibilityM >= 100 m`'
+  teachingMoment: '`docs/specs/next-rules-7.md`'
 - id: GB.RUR.SINGLE_TRACK
   group: R. Rural and rare (RUR)
   plainEnglish: Pull into a passing place on your left, or wait opposite one on your right; give way to uphill traffic; never
@@ -2212,4 +2258,36 @@ rules:
   phase: V1
   verifiedOn: '2026-11-25'
   detection: Passing signalling bus with stopping room (`4.5 m/s2`)
+  teachingMoment: '`docs/specs/hazards.md`'
+- id: GB.HAZ.CAR_DOOR_OPENS
+  group: U. Hazard awareness (HAZ)
+  plainEnglish: Leave at least 1 m door-width room when passing parked vehicles
+  source:
+    text: PARK 239, USE 163
+    rules:
+    - '239'
+    - '163'
+    url: https://www.gov.uk/guidance/the-highway-code/waiting-and-parking-238-to-252
+  force: should
+  verified: verified
+  severity: D → S
+  phase: V1
+  verifiedOn: '2026-11-25'
+  detection: Passing parked car `< 1.0 m` from open door edge
+  teachingMoment: '`docs/specs/hazards.md`'
+- id: GB.HAZ.CYCLIST_PASS_PARKED
+  group: U. Hazard awareness (HAZ)
+  plainEnglish: Hold back or leave 1.5 m room when a cyclist pulls out past a parked car
+  source:
+    text: USE 163, ROAD 213
+    rules:
+    - '163'
+    - '213'
+    url: https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203
+  force: should
+  verified: verified
+  severity: D → S
+  phase: V1
+  verifiedOn: '2026-11-25'
+  detection: Overtaking cyclist alongside parked car `< 1.5 m`
   teachingMoment: '`docs/specs/hazards.md`'

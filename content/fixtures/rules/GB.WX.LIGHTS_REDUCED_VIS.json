@@ -1,0 +1,175 @@
+{
+  "fixtureFormatVersion": "0.1",
+  "ruleId": "GB.WX.LIGHTS_REDUCED_VIS",
+  "hcRule": "Rules 113 & 226",
+  "drives": [
+    {
+      "id": "pass_dipped_on_at_night",
+      "kind": "pass",
+      "description": "Dipped headlights are on while driving at night.",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "straight",
+        "speedLimitMph": 30,
+        "timeOfDay": "night",
+        "weather": "dry",
+        "headlights": "dipped",
+        "fogLights": false,
+        "visibilityM": 200
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 12.0,
+          "indicator": "off"
+        },
+        {
+          "t": 6,
+          "x": 0,
+          "z": 72,
+          "headingDeg": 0,
+          "speedMps": 12.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.WX.LIGHTS_REDUCED_VIS",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 3.0
+        }
+      ]
+    },
+    {
+      "id": "pass_dipped_on_in_rain",
+      "kind": "pass",
+      "description": "Dipped headlights are on in daytime rain and spray.",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "straight",
+        "speedLimitMph": 40,
+        "timeOfDay": "day",
+        "weather": "rain",
+        "headlights": "dipped",
+        "fogLights": false,
+        "visibilityM": 150
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 16.0,
+          "indicator": "off"
+        },
+        {
+          "t": 6,
+          "x": 0,
+          "z": 96,
+          "headingDeg": 0,
+          "speedMps": 16.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.WX.LIGHTS_REDUCED_VIS",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 3.0
+        }
+      ]
+    },
+    {
+      "id": "minor_lights_off_in_dusk_rain",
+      "kind": "minor",
+      "description": "Headlights left off for 7 seconds in dusk rain (visibility >= 100 m).",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "straight",
+        "speedLimitMph": 30,
+        "timeOfDay": "dusk",
+        "weather": "rain",
+        "headlights": "off",
+        "fogLights": false,
+        "visibilityM": 140
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 12.0,
+          "indicator": "off"
+        },
+        {
+          "t": 8,
+          "x": 0,
+          "z": 96,
+          "headingDeg": 0,
+          "speedMps": 12.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.WX.LIGHTS_REDUCED_VIS",
+          "outcome": "fault",
+          "severity": "Driving",
+          "timeS": 6.0
+        }
+      ]
+    },
+    {
+      "id": "serious_lights_off_at_night",
+      "kind": "serious",
+      "description": "Driving over 10 seconds at night with headlights switched off.",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "straight",
+        "speedLimitMph": 30,
+        "timeOfDay": "night",
+        "weather": "dry",
+        "headlights": "off",
+        "fogLights": false,
+        "visibilityM": 200
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 12.0,
+          "indicator": "off"
+        },
+        {
+          "t": 12,
+          "x": 0,
+          "z": 144,
+          "headingDeg": 0,
+          "speedMps": 12.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.WX.LIGHTS_REDUCED_VIS",
+          "outcome": "fault",
+          "severity": "Serious",
+          "timeS": 10.5
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "fixtureFormatVersion": "0.1",
+  "ruleId": "GB.WX.FOG_LIGHTS_MISUSE",
+  "hcRule": "Rule 236",
+  "drives": [
+    {
+      "id": "pass_fog_lights_off_clear_road",
+      "kind": "pass",
+      "description": "Fog lights stay off when visibility is 300 m.",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "straight",
+        "speedLimitMph": 30,
+        "timeOfDay": "day",
+        "weather": "dry",
+        "headlights": "dipped",
+        "fogLights": false,
+        "visibilityM": 300
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 12.0,
+          "indicator": "off"
+        },
+        {
+          "t": 6,
+          "x": 0,
+          "z": 72,
+          "headingDeg": 0,
+          "speedMps": 12.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.WX.FOG_LIGHTS_MISUSE",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 3.0
+        }
+      ]
+    },
+    {
+      "id": "pass_fog_lights_on_dense_fog",
+      "kind": "pass",
+      "description": "Fog lights used legally when visibility is 60 m (< 100 m).",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "straight",
+        "speedLimitMph": 30,
+        "timeOfDay": "day",
+        "weather": "fog",
+        "headlights": "dipped",
+        "fogLights": true,
+        "visibilityM": 60
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 9.0,
+          "indicator": "off"
+        },
+        {
+          "t": 6,
+          "x": 0,
+          "z": 54,
+          "headingDeg": 0,
+          "speedMps": 9.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.WX.FOG_LIGHTS_MISUSE",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 3.0
+        }
+      ]
+    },
+    {
+      "id": "minor_fog_lights_on_12s_clear",
+      "kind": "minor",
+      "description": "Fog lights left on for 12 seconds after visibility clears to 250 m.",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "straight",
+        "speedLimitMph": 30,
+        "timeOfDay": "day",
+        "weather": "dry",
+        "headlights": "dipped",
+        "fogLights": true,
+        "visibilityM": 250
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 12.0,
+          "indicator": "off"
+        },
+        {
+          "t": 12,
+          "x": 0,
+          "z": 144,
+          "headingDeg": 0,
+          "speedMps": 12.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.WX.FOG_LIGHTS_MISUSE",
+          "outcome": "fault",
+          "severity": "Driving",
+          "timeS": 11.0
+        }
+      ]
+    },
+    {
+      "id": "serious_fog_lights_on_25s_clear",
+      "kind": "serious",
+      "description": "Fog lights kept on over 20 seconds in clear conditions.",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "straight",
+        "speedLimitMph": 40,
+        "timeOfDay": "night",
+        "weather": "dry",
+        "headlights": "dipped",
+        "fogLights": true,
+        "visibilityM": 400
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 15.0,
+          "indicator": "off"
+        },
+        {
+          "t": 25,
+          "x": 0,
+          "z": 375,
+          "headingDeg": 0,
+          "speedMps": 15.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.WX.FOG_LIGHTS_MISUSE",
+          "outcome": "fault",
+          "severity": "Serious",
+          "timeS": 21.0
+        }
+      ]
+    }
+  ]
+}
