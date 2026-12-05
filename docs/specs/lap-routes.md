@@ -5,6 +5,7 @@ Each `content/cities/<pack>/lap.json` holds 3 connected `route.v0` laps with `ex
 
 | Pack | Links | Est. Minutes | Junction Nodes | Roundabout Nodes | Crossings | School Signs |
 |---|---:|---:|---:|---:|---:|---:|
+| `birmingham-centre` | 29 | 2.30 | 22 | 0 | 6 | 2 |
 | `coventry` | 29 | 2.29 | 25 | 0 | 5 | 2 |
 | `queslett_roundabout` | 23 | 2.26 | 13 | 8 | 0 | 0 |
 | `ring_road_practice` | 29 | 2.33 | 17 | 0 | 6 | 0 |

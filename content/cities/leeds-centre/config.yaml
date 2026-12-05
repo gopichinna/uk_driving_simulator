@@ -1,0 +1,27 @@
+pack_id: leeds-centre
+display_name: "Leeds City Centre & Inner Ring Road"
+country: GB
+region: GB-ENG
+driving_side: left
+
+origin:
+  lat: 53.7990
+  lon: -1.5460
+
+# 2 km x 2 km bounding box [min_lon, min_lat, max_lon, max_lat]
+bbox: [-1.5610, 53.7900, -1.5310, 53.8080]
+
+bbox_reason: >
+  Leeds City Centre, A58(M) Inner Ring Road, The Headrow, and City Square
+  one-way loop — chosen for inner ring road, one-way systems, bus lanes,
+  cycle lanes, and signalled/zebra crossings.
+
+extract:
+  name: "geofabrik west-yorkshire-latest.osm.pbf"
+  pbf_url: "https://download.geofabrik.de/europe/united-kingdom/england/west-yorkshire-latest.osm.pbf"
+  md5_url: "https://download.geofabrik.de/europe/united-kingdom/england/west-yorkshire-latest.osm.pbf.md5"
+
+exclude:
+  railway_types:
+    - tram
+  reason: "Standard exclusion"

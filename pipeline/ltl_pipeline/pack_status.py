@@ -141,8 +141,124 @@ def build_pack_status_report(cities_dir: Path = CITIES_DIR) -> str:
             f"| {mini_cnt} | {issue_str} |"
         )
 
-    lines.append("")
+    lines.extend(_build_comparison_section(cities_dir))
     return "\n".join(lines)
+
+
+PACK_TEACHING_FOCUS: dict[str, str] = {
+    "birmingham-centre": "Bus lanes, cycle lanes, parking restrictions, ring road",
+    "coventry": "Ring road weaving, mini-roundabouts, zebra crossings",
+    "leeds-centre": "Inner ring road, one-way loops, signalled & zebra crossings",
+    "m54-j2": "Motorway slip joins/leaves, gantries, hard shoulder",
+    "queslett_roundabout": "Multi-arm 4-exit roundabout lane choice",
+    "ring_road_practice": "40 mph dual-carriageway ring road, bus/cycle lanes",
+    "rural_practice": "National speed limit bends, rural pedestrians",
+    "suburb_practice": "30 mph residential, STOP sign, school zones",
+    "wolverhampton": "City centre junctions, signals, lit night streets",
+    "wolverhampton-test-area": "DVSA test-centre approach roads, roundabouts",
+}
+
+
+def _build_comparison_section(cities_dir: Path) -> list[str]:
+    lessons_dir = REPO_ROOT / "content" / "lessons" / "gb"
+    course_lessons: dict[str, list[int]] = {}
+    course_rules: dict[str, set[str]] = {}
+    for lf in sorted(lessons_dir.glob("[0-9][0-9]-*.json")):
+        ldoc = json.loads(lf.read_text(encoding="utf-8"))
+        for sc in ldoc.get("scenarios", []):
+            c = sc.get("course", "")
+            course_lessons.setdefault(c, [])
+            if ldoc["order"] not in course_lessons[c]:
+                course_lessons[c].append(ldoc["order"])
+            course_rules.setdefault(c, set()).update(sc.get("rulesJudged", []))
+
+    out = [
+        "",
+        "## Pack Comparison & Lesson Coverage",
+        "",
+        (
+            "| Pack | Size (MB) | Links | Junctions | Signals | Crossings (sig/zeb)"
+            " | Rbt / Mini | Bus / Cycle | Speed Zones | School | Laps"
+            " | Lessons | Good For Teaching | Missing for Lessons |"
+        ),
+        "|---|---:|---:|---:|---:|---|---|---|---|---:|---:|---|---|---|",
+    ]
+    for cdir in sorted(p for p in cities_dir.iterdir() if p.is_dir()):
+        rp_path = cdir / "roadpack.json"
+        rp = json.loads(rp_path.read_text(encoding="utf-8")) if rp_path.is_file() else {}
+        size_mb = (
+            sum(f.stat().st_size for f in cdir.iterdir() if f.is_file()) / (1024 * 1024)
+        )
+        links = len(rp.get("links", []))
+        jcts = len(rp.get("junctionPriority", []))
+        sigs = len(rp.get("signalPlans", []))
+        sc_cnt = (
+            len(json.loads((cdir / "signalled_crossings.json").read_text()).get("crossings", []))
+            if (cdir / "signalled_crossings.json").is_file()
+            else 0
+        )
+        zc_cnt = (
+            len(json.loads((cdir / "zebra_crossings.json").read_text()).get("crossings", []))
+            if (cdir / "zebra_crossings.json").is_file()
+            else 0
+        )
+        rbt = (
+            _json_item_count(cdir / "roundabout_lanes.json")
+            if (cdir / "roundabout_lanes.json").is_file()
+            else 0
+        )
+        mini = (
+            _json_item_count(cdir / "mini_roundabouts.json")
+            if (cdir / "mini_roundabouts.json").is_file()
+            else 0
+        )
+        bus = (
+            len(json.loads((cdir / "bus_lanes.json").read_text()).get("lanes", []))
+            if (cdir / "bus_lanes.json").is_file()
+            else 0
+        )
+        cyc = (
+            len(json.loads((cdir / "cycle_lanes.json").read_text()).get("lanes", []))
+            if (cdir / "cycle_lanes.json").is_file()
+            else 0
+        )
+        sz = (
+            len(json.loads((cdir / "speed_zones.json").read_text()).get("zones", []))
+            if (cdir / "speed_zones.json").is_file()
+            else 0
+        )
+        ws = (
+            json.loads((cdir / "warning_signs.json").read_text()).get("warningSigns", [])
+            if (cdir / "warning_signs.json").is_file()
+            else []
+        )
+        sch = sum(1 for w in ws if w.get("kind") == "school")
+        laps = (
+            len(json.loads((cdir / "lap.json").read_text()).get("routes", []))
+            if (cdir / "lap.json").is_file()
+            else 0
+        )
+        l_nums = course_lessons.get(cdir.name, [])
+        l_str = ", ".join(str(n) for n in l_nums) if l_nums else "none yet"
+        rules = course_rules.get(cdir.name, set())
+        missing_feats: list[str] = []
+        if any(r.startswith("GB.BUS.") for r in rules) and bus == 0:
+            missing_feats.append("bus_lanes=0")
+        if any(r == "GB.XNG.ZEBRA" for r in rules) and zc_cnt == 0:
+            missing_feats.append("zebra=0")
+        if any(r == "GB.XNG.LIGHT_CROSSINGS" for r in rules) and sc_cnt == 0:
+            missing_feats.append("sig_crossings=0")
+        if any(r == "GB.RBT.MINI" for r in rules) and mini == 0:
+            missing_feats.append("mini_rbt=0")
+        miss_str = ", ".join(missing_feats) if missing_feats else "none"
+        teach = PACK_TEACHING_FOCUS.get(cdir.name, "General driving")
+        out.append(
+            f"| `{cdir.name}` | {size_mb:.2f} | {links} | {jcts} | {sigs} "
+            f"| {sc_cnt}/{zc_cnt} | {rbt}/{mini} | {bus}/{cyc} | {sz} | {sch} "
+            f"| {laps} | {l_str} | {teach} | {miss_str} |"
+        )
+    out.append("")
+    return out
 
 
 def write_pack_status(out_path: Path = PACK_STATUS_MD) -> Path:

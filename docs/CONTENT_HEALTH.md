@@ -59,6 +59,7 @@ See also: [Rule status table](specs/rule-status.md) (`python -m ltl_pipeline.rul
 | `m54-j2` | 11/12 | `buildings.json` |
 | `birmingham-centre` | 12/12 | None |
 | `coventry` | 12/12 | None |
+| `leeds-centre` | 12/12 | None |
 | `queslett_roundabout` | 12/12 | None |
 | `ring_road_practice` | 12/12 | None |
 | `rural_practice` | 12/12 | None |

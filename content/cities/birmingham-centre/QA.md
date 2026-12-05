@@ -117,7 +117,6 @@
   - `l_1011012003_8` (5.05 m): between `junction` and `junction`
   - `l_1011012003_9` (7.3 m): between `junction` and `end`
   - `l_1011012004_2` (2.37 m): between `end` and `end`
-- World props: street_lights=60, trees=1200, crossing_furniture=440, small_furniture=629
 
 ## Zebra Crossings (R61.2)
 - Zebra crossings: 5
@@ -127,3 +126,4 @@
 - Tagged links: 76 / 2979 (2.55%)
 - Restriction entries: 76
 - Coverage note: OSM rarely tags kerbside yellow lines; where untagged, the game can assume no stopping within 10 m of junctions (Rule 243), on crossing zig-zags (Rule 191), and on red/clearway primary arteries.
+- World props: street_lights=60, trees=1200, crossing_furniture=440, small_furniture=629
