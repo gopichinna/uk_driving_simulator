@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 
 import yaml
@@ -158,3 +159,77 @@ def test_docs_store_listing_limits_and_claims() -> None:
     assert "18+" in text
     assert "£14.99" in text
     assert "© OpenStreetMap contributors" in text
+
+
+def test_credits_cover_all_audio_licences() -> None:
+    licences_md = (REPO_ROOT / "content" / "audio" / "LICENCES.md").read_text(encoding="utf-8")
+    credits_json = json.loads(
+        (REPO_ROOT / "content" / "countries" / "gb" / "strings" / "en" / "credits.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    credits_xa = (
+        REPO_ROOT / "content" / "countries" / "gb" / "strings" / "en-XA" / "credits.json"
+    )
+    assert credits_xa.is_file()
+    credits_md = (REPO_ROOT / "docs" / "store" / "credits.md").read_text(encoding="utf-8")
+    credits_text = "\n".join(credits_json["entries"].values())
+
+    expected_markers = [
+        "© OpenStreetMap contributors",
+        "ODbL",
+        "Open Government Licence",
+        "MIT Licence",
+        "CC BY 4.0",
+        "Public Domain",
+        "CC0 1.0 Universal",
+        "owner-supplied",
+    ]
+    for marker in expected_markers:
+        assert marker in licences_md or marker in {
+            "© OpenStreetMap contributors",
+            "ODbL",
+            "Open Government Licence",
+        }
+        assert marker in credits_text, f"Missing {marker!r} in credits.json"
+        assert marker in credits_md, f"Missing {marker!r} in docs/store/credits.md"
+
+
+def test_release_notes_and_screenshot_captions() -> None:
+    rn_path = REPO_ROOT / "docs" / "store" / "release-notes.md"
+    assert rn_path.is_file()
+    text = rn_path.read_text(encoding="utf-8")
+
+    play_m = re.search(
+        r"## Google Play Release Notes[^\n]*\n+(.*?)\n---",
+        text,
+        flags=re.DOTALL,
+    )
+    web_m = re.search(
+        r"## Website Release Notes[^\n]*\n+(.*?)\n---",
+        text,
+        flags=re.DOTALL,
+    )
+    assert play_m is not None and web_m is not None
+    play_notes = play_m.group(1).strip()
+    web_notes = web_m.group(1).strip()
+    assert 50 <= len(play_notes) <= 500
+    assert len(web_notes) > len(play_notes)
+
+    shots_data = json.loads(
+        (REPO_ROOT / "content" / "store" / "screenshots.json").read_text(encoding="utf-8")
+    )
+    expected_ids = [s["id"] for s in shots_data["shots"]]
+    assert len(expected_ids) == 9
+
+    rows = re.findall(
+        r"^\|\s*`([a-z0-9_]+)`\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|$",
+        text,
+        flags=re.MULTILINE,
+    )
+    assert [r[0] for r in rows] == expected_ids
+    for sid, short_cap, long_cap in rows:
+        assert 1 <= len(short_cap) <= 40, f"{sid} short caption too long: {len(short_cap)}"
+        assert len(short_cap) < len(long_cap) <= 90, (
+            f"{sid} long caption invalid length: {len(long_cap)}"
+        )
