@@ -36,9 +36,9 @@ namespace LToLocal.Game
         {
             Fill(new Rect(0, 0, W, H), new Color(0.05f, 0.06f, 0.08f, 0.95f));
             float x = W * 0.1f, w = W * 0.8f, y = H * 0.04f;
-            GUI.Label(new Rect(x, y, w, H * 0.08f), "Rules", _bigStyle);
+            GUI.Label(new Rect(x, y, w, H * 0.08f), Ui.Get("menu.rules", "Rules"), _bigStyle);
             y += H * 0.09f;
-            GUI.Label(new Rect(x, y, w, H * 0.06f), "Every rule the game checks, in plain English. Tap one for a short card.", _smallStyle);
+            GUI.Label(new Rect(x, y, w, H * 0.06f), Ui.Get("rules.every_rule_the_game_checks_in_pl", "Every rule the game checks, in plain English. Tap one for a short card."), _smallStyle);
             y += H * 0.08f;
 
             var ids = Explainers.Ids();
@@ -116,10 +116,10 @@ namespace LToLocal.Game
                 GUI.Label(new Rect(x, y, w, bh), body, _textStyle);
                 y += bh + H * 0.03f;
             }
-            Block("The rule", card.Rule);
-            Block("Why it matters", card.Why);
-            Block("A common mistake", card.Mistake);
-            Block("Next time", card.Tip);
+            Block(Ui.Get("rules.the_rule", "The rule"), card.Rule);
+            Block(Ui.Get("rules.why_it_matters", "Why it matters"), card.Why);
+            Block(Ui.Get("rules.a_common_mistake", "A common mistake"), card.Mistake);
+            Block(Ui.Get("rules.next_time", "Next time"), card.Tip);
             if (!string.IsNullOrEmpty(card.HighwayCode)) GUI.Label(new Rect(x, y, w, H * 0.06f), "Highway Code " + card.HighwayCode, _smallStyle);
 
             float bwid = W * 0.22f, bhei = H * 0.09f;

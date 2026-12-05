@@ -52,7 +52,7 @@ namespace LToLocal.Game
             float bw = W * 0.34f, bth = H * 0.1f, by = H * 0.7f;
             if (_firstRunStep == 1 && _under18)
             {
-                if (GUI.Button(new Rect(W * 0.5f - bw / 2, by, bw, bth), "Close the app", _buttonStyle)) Application.Quit();
+                if (GUI.Button(new Rect(W * 0.5f - bw / 2, by, bw, bth), Ui.Get("firstrun.close_the_app", "Close the app"), _buttonStyle)) Application.Quit();
                 if (GUI.Button(new Rect(W * 0.5f - bw / 2, by + bth * 1.2f, bw, bth * 0.8f), Ui.Get("nav.back", "Back"), _buttonStyle)) _under18 = false;
             }
             else
@@ -67,9 +67,9 @@ namespace LToLocal.Game
                         OpenLessonMenu();
                     }
                 }
-                if (_firstRunStep == 1 && GUI.Button(new Rect(W * 0.5f - bw / 2, by + bth * 1.2f, bw, bth * 0.8f), "I am under 18", _buttonStyle)) _under18 = true;
+                if (_firstRunStep == 1 && GUI.Button(new Rect(W * 0.5f - bw / 2, by + bth * 1.2f, bw, bth * 0.8f), Ui.Get("firstrun.i_am_under_18", "I am under 18"), _buttonStyle)) _under18 = true;
             }
-            GUI.Label(new Rect(x, H - H * 0.07f, w, H * 0.05f), "Map data © OpenStreetMap contributors", _smallStyle);
+            GUI.Label(new Rect(x, H - H * 0.07f, w, H * 0.05f), Ui.Get("firstrun.map_data_openstreetmap_contribut", "Map data © OpenStreetMap contributors"), _smallStyle);
         }
     }
 }

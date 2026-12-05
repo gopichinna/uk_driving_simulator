@@ -15,7 +15,7 @@ namespace LToLocal.Game
             float x = W * 0.1f, w = W * 0.8f, y = H * 0.05f;
             if (pages.Count == 0)
             {
-                GUI.Label(new Rect(x, y, w, H * 0.1f), "No help pages found.", _textStyle);
+                GUI.Label(new Rect(x, y, w, H * 0.1f), Ui.Get("help.no_help_pages_found", "No help pages found."), _textStyle);
             }
             else
             {
@@ -29,7 +29,7 @@ namespace LToLocal.Game
             }
             float bw = W * 0.2f, bth = H * 0.09f, by = H - bth - H * 0.03f;
             GUI.enabled = _helpPage > 0;
-            if (GUI.Button(new Rect(x, by, bw, bth), "Previous", _buttonStyle)) _helpPage--;
+            if (GUI.Button(new Rect(x, by, bw, bth), Ui.Get("nav.previous", "Previous"), _buttonStyle)) _helpPage--;
             GUI.enabled = pages.Count > 0 && _helpPage < pages.Count - 1;
             if (GUI.Button(new Rect(x + w - bw, by, bw, bth), Ui.Get("nav.next", "Next"), _buttonStyle)) _helpPage++;
             GUI.enabled = true;

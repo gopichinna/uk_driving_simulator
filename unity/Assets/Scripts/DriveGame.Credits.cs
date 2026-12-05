@@ -25,7 +25,7 @@ L to Local is a learning game. It is not an official test and is not made by the
         private void OpenCredits()
         {
             string fromPack = ResourceText("Content/credits");
-            OpenTextPage("Credits", fromPack.Length > 0 ? fromPack : BuiltInCredits, Mode.Settings);
+            OpenTextPage(Ui.Get("credits.credits", "Credits"), fromPack.Length > 0 ? fromPack : BuiltInCredits, Mode.Settings);
         }
     }
 }
