@@ -92,7 +92,7 @@ def test_rule_topics_covers_every_implemented_rule_once() -> None:
     en_topics = validate_strings_file(EN_TOPICS)
     xa_topics = validate_strings_file(XA_TOPICS)
     topics = en_topics["topics"]
-    assert 8 <= len(topics) <= 10
+    assert 8 <= len(topics) <= 12
     assert len(xa_topics["topics"]) == len(topics)
 
     seen: list[str] = []

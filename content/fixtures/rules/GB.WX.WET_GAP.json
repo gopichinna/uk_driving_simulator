@@ -1,0 +1,271 @@
+{
+  "fixtureFormatVersion": "0.1",
+  "ruleId": "GB.WX.WET_GAP",
+  "hcRule": "Rule 126",
+  "drives": [
+    {
+      "id": "pass_4_5s_gap_in_rain",
+      "kind": "pass",
+      "description": "Keep a 4.5-second gap behind the car ahead in wet weather.",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "straight",
+        "speedLimitMph": 40,
+        "timeOfDay": "day",
+        "weather": "rain",
+        "headlights": "dipped",
+        "fogLights": false
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 15.0,
+          "indicator": "off"
+        },
+        {
+          "t": 6,
+          "x": 0,
+          "z": 90,
+          "headingDeg": 0,
+          "speedMps": 15.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "lead1",
+          "kind": "car",
+          "keyframes": [
+            {
+              "t": 0,
+              "x": 0,
+              "z": 68,
+              "headingDeg": 0,
+              "speedMps": 15.0,
+              "indicator": "off"
+            },
+            {
+              "t": 6,
+              "x": 0,
+              "z": 158,
+              "headingDeg": 0,
+              "speedMps": 15.0,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.WX.WET_GAP",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 3.0
+        }
+      ]
+    },
+    {
+      "id": "pass_ease_back_to_4s_wet",
+      "kind": "pass",
+      "description": "Ease off early in rain so gap opens back above 4 seconds.",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "straight",
+        "speedLimitMph": 30,
+        "timeOfDay": "day",
+        "weather": "rain",
+        "headlights": "dipped",
+        "fogLights": false
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 12.0,
+          "indicator": "off"
+        },
+        {
+          "t": 2,
+          "x": 0,
+          "z": 20,
+          "headingDeg": 0,
+          "speedMps": 8.0,
+          "indicator": "off"
+        },
+        {
+          "t": 6,
+          "x": 0,
+          "z": 52,
+          "headingDeg": 0,
+          "speedMps": 10.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "lead1",
+          "kind": "car",
+          "keyframes": [
+            {
+              "t": 0,
+              "x": 0,
+              "z": 40,
+              "headingDeg": 0,
+              "speedMps": 12.0,
+              "indicator": "off"
+            },
+            {
+              "t": 6,
+              "x": 0,
+              "z": 112,
+              "headingDeg": 0,
+              "speedMps": 12.0,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.WX.WET_GAP",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 4.0
+        }
+      ]
+    },
+    {
+      "id": "minor_wet_gap_3s",
+      "kind": "minor",
+      "description": "Follow at 3.0 seconds in rain (below 4 s wet-weather target).",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "straight",
+        "speedLimitMph": 40,
+        "timeOfDay": "day",
+        "weather": "rain",
+        "headlights": "dipped",
+        "fogLights": false
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 15.0,
+          "indicator": "off"
+        },
+        {
+          "t": 6,
+          "x": 0,
+          "z": 90,
+          "headingDeg": 0,
+          "speedMps": 15.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "lead1",
+          "kind": "car",
+          "keyframes": [
+            {
+              "t": 0,
+              "x": 0,
+              "z": 45,
+              "headingDeg": 0,
+              "speedMps": 15.0,
+              "indicator": "off"
+            },
+            {
+              "t": 6,
+              "x": 0,
+              "z": 135,
+              "headingDeg": 0,
+              "speedMps": 15.0,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.WX.WET_GAP",
+          "outcome": "fault",
+          "severity": "Driving",
+          "timeS": 3.5
+        }
+      ]
+    },
+    {
+      "id": "serious_wet_tailgate_1_5s",
+      "kind": "serious",
+      "description": "Tailgate at 1.5 seconds on a wet 40 mph road.",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "straight",
+        "speedLimitMph": 40,
+        "timeOfDay": "day",
+        "weather": "rain",
+        "headlights": "dipped",
+        "fogLights": false
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 17.0,
+          "indicator": "off"
+        },
+        {
+          "t": 5,
+          "x": 0,
+          "z": 85,
+          "headingDeg": 0,
+          "speedMps": 17.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "lead1",
+          "kind": "car",
+          "keyframes": [
+            {
+              "t": 0,
+              "x": 0,
+              "z": 25.5,
+              "headingDeg": 0,
+              "speedMps": 17.0,
+              "indicator": "off"
+            },
+            {
+              "t": 5,
+              "x": 0,
+              "z": 110.5,
+              "headingDeg": 0,
+              "speedMps": 17.0,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.WX.WET_GAP",
+          "outcome": "fault",
+          "severity": "Serious",
+          "timeS": 3.0
+        }
+      ]
+    }
+  ]
+}

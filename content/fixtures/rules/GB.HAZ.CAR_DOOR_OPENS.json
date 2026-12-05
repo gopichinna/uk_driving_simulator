@@ -1,0 +1,263 @@
+{
+  "fixtureFormatVersion": "0.1",
+  "ruleId": "GB.HAZ.CAR_DOOR_OPENS",
+  "hcRule": "Rules 239 & 163",
+  "drives": [
+    {
+      "id": "pass_wide_2m_door_clearance",
+      "kind": "pass",
+      "description": "Give 2.0 m lateral clearance past parked car as offside door opens.",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "kerbside",
+        "speedLimitMph": 30
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 8.0,
+          "indicator": "off"
+        },
+        {
+          "t": 2,
+          "x": 0.8,
+          "z": 16,
+          "headingDeg": 0,
+          "speedMps": 8.0,
+          "indicator": "off"
+        },
+        {
+          "t": 4,
+          "x": 0.8,
+          "z": 32,
+          "headingDeg": 0,
+          "speedMps": 8.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "parked1",
+          "kind": "car",
+          "keyframes": [
+            {
+              "t": 0,
+              "x": -1.8,
+              "z": 20,
+              "headingDeg": 0,
+              "speedMps": 0.0,
+              "indicator": "off"
+            },
+            {
+              "t": 4,
+              "x": -1.8,
+              "z": 20,
+              "headingDeg": 0,
+              "speedMps": 0.0,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.HAZ.CAR_DOOR_OPENS",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 2.5
+        }
+      ]
+    },
+    {
+      "id": "pass_stop_before_open_door",
+      "kind": "pass",
+      "description": "Slow and stop smoothly when oncoming traffic prevents moving out for open door.",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "kerbside",
+        "speedLimitMph": 30
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 8.0,
+          "indicator": "off"
+        },
+        {
+          "t": 2,
+          "x": 0,
+          "z": 8.0,
+          "headingDeg": 0,
+          "speedMps": 0.0,
+          "indicator": "off"
+        },
+        {
+          "t": 4,
+          "x": 0,
+          "z": 8.0,
+          "headingDeg": 0,
+          "speedMps": 0.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "parked1",
+          "kind": "car",
+          "keyframes": [
+            {
+              "t": 0,
+              "x": -1.5,
+              "z": 20,
+              "headingDeg": 0,
+              "speedMps": 0.0,
+              "indicator": "off"
+            },
+            {
+              "t": 4,
+              "x": -1.5,
+              "z": 20,
+              "headingDeg": 0,
+              "speedMps": 0.0,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.HAZ.CAR_DOOR_OPENS",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 2.0
+        }
+      ]
+    },
+    {
+      "id": "minor_tight_0_8m_door_zone",
+      "kind": "minor",
+      "description": "Pass open door at 18 mph with 0.85 m clearance from door edge.",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "kerbside",
+        "speedLimitMph": 30
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 8.0,
+          "indicator": "off"
+        },
+        {
+          "t": 4,
+          "x": 0,
+          "z": 32,
+          "headingDeg": 0,
+          "speedMps": 8.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "parked1",
+          "kind": "car",
+          "keyframes": [
+            {
+              "t": 0,
+              "x": -1.75,
+              "z": 18,
+              "headingDeg": 0,
+              "speedMps": 0.0,
+              "indicator": "off"
+            },
+            {
+              "t": 4,
+              "x": -1.75,
+              "z": 18,
+              "headingDeg": 0,
+              "speedMps": 0.0,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.HAZ.CAR_DOOR_OPENS",
+          "outcome": "fault",
+          "severity": "Driving",
+          "timeS": 2.3
+        }
+      ]
+    },
+    {
+      "id": "serious_fast_close_pass_open_door",
+      "kind": "serious",
+      "description": "Pass open car door at 28 mph with < 0.6 m clearance.",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "kerbside",
+        "speedLimitMph": 30
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 12.5,
+          "indicator": "off"
+        },
+        {
+          "t": 3,
+          "x": 0,
+          "z": 37.5,
+          "headingDeg": 0,
+          "speedMps": 12.5,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "parked1",
+          "kind": "car",
+          "keyframes": [
+            {
+              "t": 0,
+              "x": -1.45,
+              "z": 20,
+              "headingDeg": 0,
+              "speedMps": 0.0,
+              "indicator": "off"
+            },
+            {
+              "t": 3,
+              "x": -1.45,
+              "z": 20,
+              "headingDeg": 0,
+              "speedMps": 0.0,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.HAZ.CAR_DOOR_OPENS",
+          "outcome": "fault",
+          "severity": "Serious",
+          "timeS": 1.6
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,339 @@
+{
+  "fixtureFormatVersion": "0.1",
+  "ruleId": "GB.HAZ.CYCLIST_PASS_PARKED",
+  "hcRule": "Rules 163 & 213",
+  "drives": [
+    {
+      "id": "pass_hold_back_for_cyclist",
+      "kind": "pass",
+      "description": "Hold back >= 2 s while cyclist pulls out past a parked car.",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "kerbside",
+        "speedLimitMph": 30
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 9.0,
+          "indicator": "off"
+        },
+        {
+          "t": 2,
+          "x": 0,
+          "z": 12,
+          "headingDeg": 0,
+          "speedMps": 5.0,
+          "indicator": "off"
+        },
+        {
+          "t": 5,
+          "x": 0,
+          "z": 27,
+          "headingDeg": 0,
+          "speedMps": 5.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "parked1",
+          "kind": "car",
+          "keyframes": [
+            {
+              "t": 0,
+              "x": -1.5,
+              "z": 25,
+              "headingDeg": 0,
+              "speedMps": 0.0,
+              "indicator": "off"
+            },
+            {
+              "t": 5,
+              "x": -1.5,
+              "z": 25,
+              "headingDeg": 0,
+              "speedMps": 0.0,
+              "indicator": "off"
+            }
+          ]
+        },
+        {
+          "id": "cyc1",
+          "kind": "cyclist",
+          "keyframes": [
+            {
+              "t": 0,
+              "x": -1.0,
+              "z": 18,
+              "headingDeg": 0,
+              "speedMps": 5.0,
+              "indicator": "right"
+            },
+            {
+              "t": 2,
+              "x": 0.2,
+              "z": 28,
+              "headingDeg": 0,
+              "speedMps": 5.0,
+              "indicator": "off"
+            },
+            {
+              "t": 5,
+              "x": -1.0,
+              "z": 43,
+              "headingDeg": 0,
+              "speedMps": 5.0,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.HAZ.CYCLIST_PASS_PARKED",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 2.5
+        }
+      ]
+    },
+    {
+      "id": "pass_overtake_wide_after_clear",
+      "kind": "pass",
+      "description": "Pass cyclist with 1.8 m room once clear of the parked car.",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "kerbside",
+        "speedLimitMph": 30
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 9.0,
+          "indicator": "off"
+        },
+        {
+          "t": 3,
+          "x": 1.0,
+          "z": 27,
+          "headingDeg": 0,
+          "speedMps": 9.0,
+          "indicator": "off"
+        },
+        {
+          "t": 5,
+          "x": 1.0,
+          "z": 45,
+          "headingDeg": 0,
+          "speedMps": 9.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "cyc1",
+          "kind": "cyclist",
+          "keyframes": [
+            {
+              "t": 0,
+              "x": -1.0,
+              "z": 14,
+              "headingDeg": 0,
+              "speedMps": 5.0,
+              "indicator": "off"
+            },
+            {
+              "t": 5,
+              "x": -1.0,
+              "z": 39,
+              "headingDeg": 0,
+              "speedMps": 5.0,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.HAZ.CYCLIST_PASS_PARKED",
+          "outcome": "pass",
+          "severity": "none",
+          "timeS": 3.5
+        }
+      ]
+    },
+    {
+      "id": "minor_close_gap_behind_cyclist",
+      "kind": "minor",
+      "description": "Close within 1.3 seconds behind cyclist pulling out around parked car.",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "kerbside",
+        "speedLimitMph": 30
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 10.0,
+          "indicator": "off"
+        },
+        {
+          "t": 2.5,
+          "x": 0,
+          "z": 21,
+          "headingDeg": 0,
+          "speedMps": 5.5,
+          "indicator": "off"
+        },
+        {
+          "t": 5,
+          "x": 0,
+          "z": 35,
+          "headingDeg": 0,
+          "speedMps": 5.5,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "cyc1",
+          "kind": "cyclist",
+          "keyframes": [
+            {
+              "t": 0,
+              "x": -0.8,
+              "z": 16,
+              "headingDeg": 0,
+              "speedMps": 5.0,
+              "indicator": "right"
+            },
+            {
+              "t": 2.5,
+              "x": 0.2,
+              "z": 28.5,
+              "headingDeg": 0,
+              "speedMps": 5.0,
+              "indicator": "off"
+            },
+            {
+              "t": 5,
+              "x": -0.8,
+              "z": 41,
+              "headingDeg": 0,
+              "speedMps": 5.0,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.HAZ.CYCLIST_PASS_PARKED",
+          "outcome": "fault",
+          "severity": "Driving",
+          "timeS": 2.5
+        }
+      ]
+    },
+    {
+      "id": "serious_squeeze_past_cyclist_and_parked_car",
+      "kind": "serious",
+      "description": "Overtake cyclist alongside parked car with < 1.1 m clearance.",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "kerbside",
+        "speedLimitMph": 30
+      },
+      "playerKeyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "z": 0,
+          "headingDeg": 0,
+          "speedMps": 12.0,
+          "indicator": "off"
+        },
+        {
+          "t": 4,
+          "x": 0.3,
+          "z": 48,
+          "headingDeg": 0,
+          "speedMps": 12.0,
+          "indicator": "off"
+        }
+      ],
+      "otherUsers": [
+        {
+          "id": "parked1",
+          "kind": "car",
+          "keyframes": [
+            {
+              "t": 0,
+              "x": -1.6,
+              "z": 24,
+              "headingDeg": 0,
+              "speedMps": 0.0,
+              "indicator": "off"
+            },
+            {
+              "t": 4,
+              "x": -1.6,
+              "z": 24,
+              "headingDeg": 0,
+              "speedMps": 0.0,
+              "indicator": "off"
+            }
+          ]
+        },
+        {
+          "id": "cyc1",
+          "kind": "cyclist",
+          "keyframes": [
+            {
+              "t": 0,
+              "x": -0.8,
+              "z": 14,
+              "headingDeg": 0,
+              "speedMps": 5.0,
+              "indicator": "right"
+            },
+            {
+              "t": 2,
+              "x": -0.3,
+              "z": 24,
+              "headingDeg": 0,
+              "speedMps": 5.0,
+              "indicator": "off"
+            },
+            {
+              "t": 4,
+              "x": -0.8,
+              "z": 34,
+              "headingDeg": 0,
+              "speedMps": 5.0,
+              "indicator": "off"
+            }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        {
+          "ruleId": "GB.HAZ.CYCLIST_PASS_PARKED",
+          "outcome": "fault",
+          "severity": "Serious",
+          "timeS": 2.0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "lessonFormatVersion": "0.1",
+  "id": "gb-s7-52-driving-in-rain-and-dark",
+  "stage": 7,
+  "order": 52,
+  "title": "Driving in rain and dark",
+  "titleKey": "lesson.gb-s7-52-driving-in-rain-and-dark.title",
+  "difficulty": 3,
+  "estimatedMinutes": 8,
+  "summary": "Use dipped headlights in dusk, night, and rain, and keep a 4-second wet gap.",
+  "freeTier": false,
+  "learnCard": {
+    "blocks": [
+      "Switch on dipped headlights at dusk, night, and whenever rain reduces visibility.",
+      "Double your following gap to at least 4 seconds on wet roads.",
+      "Keep fog lights off unless visibility drops below 100 metres."
+    ],
+    "blockKeys": [
+      "lesson.gb-s7-52-driving-in-rain-and-dark.card.1",
+      "lesson.gb-s7-52-driving-in-rain-and-dark.card.2",
+      "lesson.gb-s7-52-driving-in-rain-and-dark.card.3"
+    ],
+    "ruleIds": [
+      "GB.WX.LIGHTS_REDUCED_VIS",
+      "GB.WX.WET_GAP",
+      "GB.WX.FOG_LIGHTS_MISUSE"
+    ],
+    "govUkUrl": "https://www.gov.uk/guidance/the-highway-code/driving-in-adverse-weather-conditions-226-to-237#rule226",
+    "diagram": "content/lessons/gb/diagrams/gb-s7-52-driving-in-rain-and-dark.png"
+  },
+  "scenarios": [
+    {
+      "id": "s7_52_wolv_night",
+      "course": "wolverhampton",
+      "anchor": "start",
+      "goal": "Drive lit Wolverhampton streets at night with dipped headlights on.",
+      "rulesJudged": [
+        "GB.WX.LIGHTS_REDUCED_VIS",
+        "GB.WX.FOG_LIGHTS_MISUSE"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.35,
+          0.5
+        ],
+        "cyclistShare": 0.1,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "night"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s7_52_ring_rain",
+      "course": "ring_road_practice",
+      "anchor": "start",
+      "goal": "Hold a 4-second gap and use dipped headlights in steady ring-road rain.",
+      "rulesJudged": [
+        "GB.WX.WET_GAP",
+        "GB.WX.LIGHTS_REDUCED_VIS"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.4,
+          0.6
+        ],
+        "cyclistShare": 0.05,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s7_52_cov_dusk",
+      "course": "coventry",
+      "anchor": "start",
+      "goal": "Drive Coventry at dusk with dipped headlights on and fog lights off.",
+      "rulesJudged": [
+        "GB.WX.LIGHTS_REDUCED_VIS",
+        "GB.WX.FOG_LIGHTS_MISUSE",
+        "GB.WX.WET_GAP"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.4,
+          0.6
+        ],
+        "cyclistShare": 0.1,
+        "pedestrianIntent": "cross",
+        "timeOfDay": "dusk"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    }
+  ],
+  "variants": [
+    {
+      "id": "s7_52_wolv_night_b",
+      "course": "wolverhampton",
+      "anchor": "start",
+      "label": "Rainy dusk",
+      "blurb": "Drive Wolverhampton in rainy dusk with dipped headlights and a 4-second gap.",
+      "goal": "Replay variant: Use dipped headlights and a 4-second gap in rainy dusk.",
+      "rulesJudged": [
+        "GB.WX.LIGHTS_REDUCED_VIS",
+        "GB.WX.WET_GAP"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.45,
+          0.65
+        ],
+        "cyclistShare": 0.1,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "dusk"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s7_52_wolv_night_c",
+      "course": "wolverhampton",
+      "anchor": "start",
+      "label": "Wet weather",
+      "blurb": "Hold a 4-second following gap through wet Wolverhampton streets.",
+      "goal": "Replay variant: Keep a 4-second gap and dipped lights in rain.",
+      "rulesJudged": [
+        "GB.WX.WET_GAP",
+        "GB.WX.LIGHTS_REDUCED_VIS"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.4,
+          0.55
+        ],
+        "cyclistShare": 0.1,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    }
+  ],
+  "recap": [
+    "Always switch dipped headlights on before dusk, rain, or darkness sets in.",
+    "Leave 4 seconds in the rain and keep fog lights off above 100 m visibility."
+  ]
+}
