@@ -5,16 +5,17 @@ Specs for `GB.XNG.LIGHT_CROSSINGS`, `GB.BUS.LANE_HOURS`, `GB.VRU.CYCLE_LANE_SOLI
 ---
 
 ## 1. `GB.XNG.LIGHT_CROSSINGS` — Signalled pedestrian & cycle crossings
-- **Highway Code:** Rules 196, 197, 198 ([Using the road (159 to 203)](https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203)).
-- **Force:** `MUST` (red stop line, Rule 196/197) / `MUST` (flashing amber give way at pelican, Rule 196).
+- **Highway Code:** Rules 192, 196, 197, 198, 199 ([Using the road (159 to 203)](https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203)).
+- **Force:** `MUST` (red stop line, Rules 196/197/199) / `MUST` (flashing amber give way at pelican, Rule 196) / `should` (do not block crossing in queuing traffic, Rule 192).
 - **What pack data provides (`signalled_crossings.json`):** `crossingId`, `kind` (`pelican`, `puffin`, `toucan`), `linkId`, directional `stopLine` (`x`, `z`, `headingDeg`), `pedestrianSignals`, and `cycle` timings (`vehicleGreenS`, `amberS`, `redS`, `flashingAmberS`, `pedestrianGreenS`, `source`).
 - **What must be assumed (`ASSUMPTION`):**
   - Default cycle (`24s` green, `3s` amber, `10s` red, `6s` flashing amber for pelicans, `6s` pedestrian green) where OSM has no timing tags (`source: "default"`).
   - Crossing deck width `3.0 m` (`±1.5 m` past `stopLine`) for "stopping on the crossing".
+  - Comfortable-to-firm stopping deceleration at amber onset: **`4.5 m/s²`** (`d_stop = v² / (2 * 4.5)` from the ego's position at the onset of amber).
 - **Thresholds & Severities (`ASSUMPTION`):**
-  - **Pass:** Stop behind `stopLine` (`<= 0.2 m/s`) on red; on pelican `flashingAmber`, proceed only when no pedestrian/cyclist is within `1.5 m` of the carriageway crossing path; never stop `>= 2.0 s` on the crossing deck.
+  - **Pass:** Stop behind `stopLine` (`<= 0.2 m/s`) on red; at amber onset, stop behind `stopLine` when distance `>= v² / 9.0` (4.5 m/s²), or proceed cleanly if closer than `v² / 9.0`; on pelican `flashingAmber`, give way to anyone on the crossing and proceed only when clear; never stop `> 4.0 s` on the crossing deck.
   - **Minor (`Driving`):** Creep `<= 0.5 m` over `stopLine` on red/amber without entering the crossing deck, OR pause `2.0–4.0 s` on the crossing deck when traffic clears.
-  - **Serious (`Serious`):** Cross `stopLine` (`> 0.5 m`) on steady red with no pedestrian on the crossing, OR fail to yield during pelican `flashingAmber` when a pedestrian is waiting on the kerb, OR block the crossing `> 4.0 s`.
+  - **Serious (`Serious`):** Cross `stopLine` (`> 0.5 m`) on steady red or avoidable amber (`distance >= v² / 9.0` at `4.5 m/s²`), OR fail to yield during pelican `flashingAmber` when a pedestrian is on or waiting at the crossing, OR stop on the crossing deck for `> 4.0 s`.
   - **Dangerous (`Dangerous`):** Cross `stopLine` on red (`> 3.0 m/s`) while a pedestrian/cyclist is on the crossing, OR pass within `1.5 m` of someone on the crossing during `flashingAmber`.
 
 ---

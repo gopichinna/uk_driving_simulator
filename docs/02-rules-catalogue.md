@@ -235,6 +235,10 @@ Each tick, the rules engine receives a `DriverFrame` (doc 04, section 6). These 
 | GB.PRK.NIGHT_FACING | At night, don't park facing against the traffic flow unless in a recognised space | PARK 248 · MUST NOT · ✅ | Park heading against the lane direction at night | D | | V1 |
 | GB.PRK.SCOTLAND_PAVEMENT | **Scotland**: no parking on pavements or at dropped kerbs | PARK 243–244, UPD 2025-04-10 · MUST NOT · ✅ | Region overlay `GB-SCT`; footprint over the footway polygon | D | A regional difference | V1 |
 | GB.PRK.BAYS | Permit, disabled, loading and pay-and-display bays follow their signs | SIGNS · MUST · ✅ | Sign-reading quiz | i | | V1 |
+| GB.PARK.DOUBLE_YELLOW | Do not stop or park on double yellow lines | PARK 238, MARK · MUST NOT · ✅ | Stationary > 2 s beside double yellow lines | D → S | `docs/specs/next-rules-6.md` | V1 |
+| GB.PARK.ZIGZAG | Never stop or park on zig-zag lines at a crossing | ROAD 191, PARK 243 · MUST NOT · ✅ | Stationary > 3 s inside crossing zig-zag lines | D → S | `docs/specs/next-rules-6.md` | V1 |
+| GB.PARK.PAVEMENT | Do not drive or park on a pavement | GEN 145, PARK 244 · MUST NOT · ✅ | Wheel overlap onto pavement polygon | D → S | `docs/specs/next-rules-6.md` | V1 |
+| GB.PARK.JUNCTION_10M | Do not park within 10 m of a junction | PARK 243 · should · ✅ | Stationary > 4 s within 10 m of junction node | D → S | `docs/specs/next-rules-6.md` | V1 |
 
 ### Q. Lights and weather (WX)
 | rule_id | Rule | Source · Force · V | Detection | Severity | Teaching moment | Ph |

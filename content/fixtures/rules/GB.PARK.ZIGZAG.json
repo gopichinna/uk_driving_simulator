@@ -1,0 +1,99 @@
+{
+  "fixtureFormatVersion": "0.1",
+  "ruleId": "GB.PARK.ZIGZAG",
+  "hcRule": "Rule 191",
+  "drives": [
+    {
+      "id": "pass_clear_zebra_zigzags",
+      "kind": "pass",
+      "description": "Drive smoothly past crossing zig-zags when the crossing is clear.",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "zebra",
+        "speedLimitMph": 30,
+        "crossings": [{ "x": 0, "z": 30, "kind": "zebra" }],
+        "stopLines": [{ "x": 0, "z": 28, "headingDeg": 0 }]
+      },
+      "playerKeyframes": [
+        { "t": 0, "x": 0, "z": 0, "headingDeg": 0, "speedMps": 10.0, "indicator": "off" },
+        { "t": 5, "x": 0, "z": 50, "headingDeg": 0, "speedMps": 10.0, "indicator": "off" }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        { "ruleId": "GB.PARK.ZIGZAG", "outcome": "pass", "severity": "none", "timeS": 5.0 }
+      ]
+    },
+    {
+      "id": "pass_yield_for_pedestrian_in_zigzags",
+      "kind": "pass",
+      "description": "Stop behind the zebra stop line inside zig-zags to let a pedestrian cross.",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "zebra",
+        "speedLimitMph": 30,
+        "crossings": [{ "x": 0, "z": 30, "kind": "zebra" }],
+        "stopLines": [{ "x": 0, "z": 28, "headingDeg": 0 }]
+      },
+      "playerKeyframes": [
+        { "t": 0, "x": 0, "z": 12, "headingDeg": 0, "speedMps": 8.0, "indicator": "off" },
+        { "t": 3, "x": 0, "z": 24, "headingDeg": 0, "speedMps": 0.0, "indicator": "off" },
+        { "t": 7, "x": 0, "z": 24, "headingDeg": 0, "speedMps": 0.0, "indicator": "off" }
+      ],
+      "otherUsers": [
+        {
+          "id": "p1",
+          "kind": "pedestrian",
+          "keyframes": [
+            { "t": 1, "x": -2.5, "z": 30, "headingDeg": 90, "speedMps": 1.2, "indicator": "off" },
+            { "t": 6, "x": 3.5, "z": 30, "headingDeg": 90, "speedMps": 1.2, "indicator": "off" }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        { "ruleId": "GB.PARK.ZIGZAG", "outcome": "pass", "severity": "none", "timeS": 6.0 }
+      ]
+    },
+    {
+      "id": "minor_pause_25s_on_clear_zigzags",
+      "kind": "minor",
+      "description": "Pause unnecessarily for 2.5 s inside clear crossing zig-zags.",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "zebra",
+        "speedLimitMph": 30,
+        "crossings": [{ "x": 0, "z": 30, "kind": "zebra" }],
+        "stopLines": [{ "x": 0, "z": 28, "headingDeg": 0 }]
+      },
+      "playerKeyframes": [
+        { "t": 0, "x": 0, "z": 0, "headingDeg": 0, "speedMps": 8.0, "indicator": "left" },
+        { "t": 4, "x": -1.2, "z": 16, "headingDeg": 0, "speedMps": 0.0, "indicator": "left" },
+        { "t": 6.5, "x": -1.2, "z": 16, "headingDeg": 0, "speedMps": 0.0, "indicator": "off" }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        { "ruleId": "GB.PARK.ZIGZAG", "outcome": "fault", "severity": "Driving", "timeS": 6.2 }
+      ]
+    },
+    {
+      "id": "serious_park_5s_on_zigzags",
+      "kind": "serious",
+      "description": "Park inside white crossing zig-zags for 5.0 s with no crossing pedestrian.",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "zebra",
+        "speedLimitMph": 30,
+        "crossings": [{ "x": 0, "z": 30, "kind": "zebra" }],
+        "stopLines": [{ "x": 0, "z": 28, "headingDeg": 0 }]
+      },
+      "playerKeyframes": [
+        { "t": 0, "x": 0, "z": 0, "headingDeg": 0, "speedMps": 8.0, "indicator": "left" },
+        { "t": 4, "x": -1.3, "z": 16, "headingDeg": 0, "speedMps": 0.0, "indicator": "off" },
+        { "t": 9, "x": -1.3, "z": 16, "headingDeg": 0, "speedMps": 0.0, "indicator": "off" }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        { "ruleId": "GB.PARK.ZIGZAG", "outcome": "fault", "severity": "Serious", "timeS": 7.5 }
+      ]
+    }
+  ]
+}

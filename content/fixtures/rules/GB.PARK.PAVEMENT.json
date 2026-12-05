@@ -1,0 +1,66 @@
+{
+  "fixtureFormatVersion": "0.1",
+  "ruleId": "GB.PARK.PAVEMENT",
+  "hcRule": "Rule 244",
+  "drives": [
+    {
+      "id": "pass_park_parallel_on_road",
+      "kind": "pass",
+      "description": "Park parallel to the kerb with all four wheels on the carriageway.",
+      "environment": { "pack": "town", "junctionKind": "kerbside", "speedLimitMph": 30 },
+      "playerKeyframes": [
+        { "t": 0, "x": 0, "z": 0, "headingDeg": 0, "speedMps": 6.0, "indicator": "left" },
+        { "t": 3, "x": -1.4, "z": 9.0, "headingDeg": 0, "speedMps": 0.0, "indicator": "off" },
+        { "t": 6, "x": -1.4, "z": 9.0, "headingDeg": 0, "speedMps": 0.0, "indicator": "off" }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        { "ruleId": "GB.PARK.PAVEMENT", "outcome": "pass", "severity": "none", "timeS": 5.0 }
+      ]
+    },
+    {
+      "id": "pass_keep_clear_of_kerb_driving",
+      "kind": "pass",
+      "description": "Hold steady lane position clear of the left kerb and pavement.",
+      "environment": { "pack": "town", "junctionKind": "kerbside", "speedLimitMph": 30 },
+      "playerKeyframes": [
+        { "t": 0, "x": 0, "z": 0, "headingDeg": 0, "speedMps": 9.0, "indicator": "off" },
+        { "t": 4, "x": 0, "z": 36, "headingDeg": 0, "speedMps": 9.0, "indicator": "off" }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        { "ruleId": "GB.PARK.PAVEMENT", "outcome": "pass", "severity": "none", "timeS": 4.0 }
+      ]
+    },
+    {
+      "id": "minor_clip_kerb_02m_briefly",
+      "kind": "minor",
+      "description": "Brush 0.2 m over the pavement edge for 1.2 s while pulling in slowly.",
+      "environment": { "pack": "town", "junctionKind": "kerbside", "speedLimitMph": 30 },
+      "playerKeyframes": [
+        { "t": 0, "x": 0, "z": 0, "headingDeg": 0, "speedMps": 4.0, "indicator": "left" },
+        { "t": 2, "x": -2.7, "z": 5.4, "headingDeg": 0, "speedMps": 2.0, "indicator": "left" },
+        { "t": 4, "x": -1.5, "z": 7.0, "headingDeg": 0, "speedMps": 0.0, "indicator": "off" }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        { "ruleId": "GB.PARK.PAVEMENT", "outcome": "fault", "severity": "Driving", "timeS": 2.5 }
+      ]
+    },
+    {
+      "id": "serious_park_half_on_pavement",
+      "kind": "serious",
+      "description": "Mount and park with left wheels 0.6 m onto the pavement for 5.0 s.",
+      "environment": { "pack": "town", "junctionKind": "kerbside", "speedLimitMph": 30 },
+      "playerKeyframes": [
+        { "t": 0, "x": 0, "z": 0, "headingDeg": 0, "speedMps": 5.0, "indicator": "left" },
+        { "t": 2, "x": -3.1, "z": 3.9, "headingDeg": 0, "speedMps": 0.0, "indicator": "off" },
+        { "t": 7, "x": -3.1, "z": 3.9, "headingDeg": 0, "speedMps": 0.0, "indicator": "off" }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        { "ruleId": "GB.PARK.PAVEMENT", "outcome": "fault", "severity": "Serious", "timeS": 4.5 }
+      ]
+    }
+  ]
+}

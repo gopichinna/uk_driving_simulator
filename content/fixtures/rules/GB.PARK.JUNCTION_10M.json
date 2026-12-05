@@ -1,0 +1,97 @@
+{
+  "fixtureFormatVersion": "0.1",
+  "ruleId": "GB.PARK.JUNCTION_10M",
+  "hcRule": "Rule 243",
+  "drives": [
+    {
+      "id": "pass_park_15m_from_junction",
+      "kind": "pass",
+      "description": "Pull over and park 15 m away from the junction mouth.",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "tjunction",
+        "speedLimitMph": 30,
+        "junctionCentres": [{ "x": 0, "z": 35 }]
+      },
+      "playerKeyframes": [
+        { "t": 0, "x": 0, "z": 9.5, "headingDeg": 0, "speedMps": 7.0, "indicator": "left" },
+        { "t": 3, "x": -1.4, "z": 20.0, "headingDeg": 0, "speedMps": 0.0, "indicator": "off" },
+        { "t": 8, "x": -1.4, "z": 20.0, "headingDeg": 0, "speedMps": 0.0, "indicator": "off" }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        { "ruleId": "GB.PARK.JUNCTION_10M", "outcome": "pass", "severity": "none", "timeS": 7.0 }
+      ]
+    },
+    {
+      "id": "pass_give_way_at_junction_then_turn",
+      "kind": "pass",
+      "description": "Stop briefly at a junction give-way line to yield, not to park.",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "tjunction",
+        "speedLimitMph": 30,
+        "junctionCentres": [{ "x": 0, "z": 25 }]
+      },
+      "playerKeyframes": [
+        { "t": 0, "x": 0, "z": 10, "headingDeg": 0, "speedMps": 8.0, "indicator": "left" },
+        { "t": 3, "x": 0, "z": 22, "headingDeg": 0, "speedMps": 0.0, "indicator": "left" },
+        { "t": 5, "x": 0, "z": 22, "headingDeg": 0, "speedMps": 0.0, "indicator": "left" },
+        { "t": 7, "x": -4, "z": 26, "headingDeg": 270, "speedMps": 5.6, "indicator": "off" }
+      ],
+      "otherUsers": [
+        {
+          "id": "c1",
+          "kind": "car",
+          "keyframes": [
+            { "t": 0, "x": 20, "z": 25, "headingDeg": 270, "speedMps": 10.0, "indicator": "off" },
+            { "t": 5, "x": -30, "z": 25, "headingDeg": 270, "speedMps": 10.0, "indicator": "off" }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        { "ruleId": "GB.PARK.JUNCTION_10M", "outcome": "pass", "severity": "none", "timeS": 7.0 }
+      ]
+    },
+    {
+      "id": "minor_park_9m_from_junction",
+      "kind": "minor",
+      "description": "Pull over and park 9.0 m from the junction mouth (just inside 10 m).",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "tjunction",
+        "speedLimitMph": 30,
+        "junctionCentres": [{ "x": 0, "z": 35 }]
+      },
+      "playerKeyframes": [
+        { "t": 0, "x": 0, "z": 10, "headingDeg": 0, "speedMps": 8.0, "indicator": "left" },
+        { "t": 4, "x": -1.4, "z": 26.0, "headingDeg": 0, "speedMps": 0.0, "indicator": "off" },
+        { "t": 9, "x": -1.4, "z": 26.0, "headingDeg": 0, "speedMps": 0.0, "indicator": "off" }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        { "ruleId": "GB.PARK.JUNCTION_10M", "outcome": "fault", "severity": "Driving", "timeS": 8.5 }
+      ]
+    },
+    {
+      "id": "serious_park_4m_from_junction",
+      "kind": "serious",
+      "description": "Park 4.0 m from the junction mouth for 5.0 s, blocking sightlines.",
+      "environment": {
+        "pack": "town",
+        "junctionKind": "tjunction",
+        "speedLimitMph": 30,
+        "junctionCentres": [{ "x": 0, "z": 35 }]
+      },
+      "playerKeyframes": [
+        { "t": 0, "x": 0, "z": 15, "headingDeg": 0, "speedMps": 8.0, "indicator": "left" },
+        { "t": 4, "x": -1.4, "z": 31.0, "headingDeg": 0, "speedMps": 0.0, "indicator": "off" },
+        { "t": 9, "x": -1.4, "z": 31.0, "headingDeg": 0, "speedMps": 0.0, "indicator": "off" }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        { "ruleId": "GB.PARK.JUNCTION_10M", "outcome": "fault", "severity": "Serious", "timeS": 8.5 }
+      ]
+    }
+  ]
+}

@@ -1841,6 +1841,68 @@ rules:
   phase: V1
   verifiedOn: '2026-11-25'
   detection: Sign-reading quiz
+- id: GB.PARK.DOUBLE_YELLOW
+  group: P. Parking and waiting (PRK)
+  plainEnglish: Do not stop or park on double yellow lines
+  source:
+    text: PARK 238, MARK
+    rules:
+    - '238'
+    url: https://www.gov.uk/guidance/the-highway-code/waiting-and-parking-238-to-252
+  force: MUST
+  verified: verified
+  severity: D → S
+  phase: V1
+  verifiedOn: '2026-11-25'
+  detection: Stationary > 2 s beside double yellow lines
+  teachingMoment: '`docs/specs/next-rules-6.md`'
+- id: GB.PARK.ZIGZAG
+  group: P. Parking and waiting (PRK)
+  plainEnglish: Never stop or park on zig-zag lines at a crossing
+  source:
+    text: ROAD 191, PARK 243
+    rules:
+    - '191'
+    - '243'
+    url: https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203
+  force: MUST
+  verified: verified
+  severity: D → S
+  phase: V1
+  verifiedOn: '2026-11-25'
+  detection: Stationary > 3 s inside crossing zig-zag lines
+  teachingMoment: '`docs/specs/next-rules-6.md`'
+- id: GB.PARK.PAVEMENT
+  group: P. Parking and waiting (PRK)
+  plainEnglish: Do not drive or park on a pavement
+  source:
+    text: GEN 145, PARK 244
+    rules:
+    - '145'
+    - '244'
+    url: https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158
+  force: MUST
+  verified: verified
+  severity: D → S
+  phase: V1
+  verifiedOn: '2026-11-25'
+  detection: Wheel overlap onto pavement polygon
+  teachingMoment: '`docs/specs/next-rules-6.md`'
+- id: GB.PARK.JUNCTION_10M
+  group: P. Parking and waiting (PRK)
+  plainEnglish: Do not park within 10 m of a junction
+  source:
+    text: PARK 243
+    rules:
+    - '243'
+    url: https://www.gov.uk/guidance/the-highway-code/waiting-and-parking-238-to-252
+  force: should
+  verified: verified
+  severity: D → S
+  phase: V1
+  verifiedOn: '2026-11-25'
+  detection: Stationary > 4 s within 10 m of junction node
+  teachingMoment: '`docs/specs/next-rules-6.md`'
 - id: GB.WX.HEADLIGHTS_NIGHT
   group: Q. Lights and weather (WX)
   plainEnglish: Use headlights at night (30 min after sunset to 30 min before sunrise) except on lit roads; always use sidelights
