@@ -3,7 +3,7 @@
 ## OpenStreetMap (Map & RoadPack Data)
 - **Attribution:** © OpenStreetMap contributors
 - **Licence:** Open Database Licence (ODbL-1.0) — https://opendatacommons.org/licenses/odbl/1-0/
-- **Scope:** `content/cities/wolverhampton/roadpack.json` and any OSM-derived city RoadPacks are Derivative Databases under ODbL-1.0.
+- **Scope:** All OSM-derived city RoadPacks under `content/cities/` (`wolverhampton`, `wolverhampton-test-area`, `m54-j2`, `suburb_practice`, `rural_practice`, `ring_road_practice`, `queslett_roundabout`, `coventry`, and `birmingham-centre`) are Derivative Databases under ODbL-1.0. Derived road-pack data and build scripts are available under ODbL-1.0 (see `docs/store/odbl-notice.md`).
 
 ## The Highway Code (GB Rules & Guidance)
 - **Source:** GOV.UK — https://www.gov.uk/guidance/the-highway-code

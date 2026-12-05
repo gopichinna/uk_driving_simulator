@@ -30,6 +30,7 @@ ALLOWED_COURSE_ANCHORS: dict[str, set[str]] = {
     "ring_road_practice": {"start"},
     "coventry": {"start"},
     "queslett_roundabout": {"start"},
+    "birmingham-centre": {"start", "join"},
 }
 
 
@@ -40,7 +41,7 @@ def test_every_lesson_scenario_has_valid_file() -> None:
         for sc in lesson["scenarios"]:
             expected[sc["id"]] = (sc["course"], sc["anchor"])
 
-    assert len(expected) == 122
+    assert len(expected) == 130
     for sc_id, (course, anchor) in expected.items():
         path = SCENARIOS_DIR / f"{sc_id}.json"
         assert path.is_file(), f"Missing scenario file: {path}"
@@ -107,6 +108,7 @@ def test_all_scenarios_on_new_city_packs_have_valid_anchors() -> None:
         "ring_road_practice",
         "coventry",
         "queslett_roundabout",
+        "birmingham-centre",
     }
     for path in sorted(SCENARIOS_DIR.glob("*.json")):
         data = validate_scenario_file(path)

@@ -233,3 +233,16 @@ def test_release_notes_and_screenshot_captions() -> None:
         assert len(short_cap) < len(long_cap) <= 90, (
             f"{sid} long caption invalid length: {len(long_cap)}"
         )
+
+
+def test_every_city_pack_source_md_has_osm_attribution() -> None:
+    cities_dir = REPO_ROOT / "content" / "cities"
+    pack_dirs = sorted(p for p in cities_dir.iterdir() if p.is_dir())
+    assert len(pack_dirs) >= 9
+    for pack_dir in pack_dirs:
+        src = pack_dir / "SOURCE.md"
+        assert src.is_file(), f"Missing SOURCE.md in {pack_dir.name}"
+        text = src.read_text(encoding="utf-8")
+        assert "© OpenStreetMap contributors" in text, (
+            f"{pack_dir.name}/SOURCE.md missing '© OpenStreetMap contributors'"
+        )

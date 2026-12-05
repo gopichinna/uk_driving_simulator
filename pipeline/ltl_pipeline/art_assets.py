@@ -74,6 +74,13 @@ LESSON_SIGN_MAP: dict[str, tuple[str, str]] = {
     "gb-s3-42-lights-and-crossings": ("traffic_signals_ahead", "signals"),
     "gb-s4-43-bus-and-cycle-lanes": ("ahead_only", "cyclist"),
     "gb-s5-44-speed-limit-changes": ("national_speed_limit", "nsl"),
+    "gb-s2-45-zebra-crossings": ("pedestrian_crossing_ahead", "pedestrian"),
+    "gb-s4-46-school-streets": ("pedestrian_crossing_ahead", "pedestrian"),
+    "gb-s5-47-dual-carriageway-driving": ("ahead_only", "arrow_up"),
+    "gb-s8-48-mock-test-b": ("ahead_only", "mock_test"),
+    "gb-s4-49-birmingham-city-centre": ("ahead_only", "cyclist"),
+    "gb-s8-50-mock-test-c-birmingham": ("ahead_only", "mock_test"),
+    "gb-s4-51-parking-and-stopping": ("stop", "gaps"),
 }
 
 RULE_GROUP_SPECS: list[dict[str, str]] = [

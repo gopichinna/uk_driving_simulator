@@ -25,6 +25,9 @@ EXPECTED_SETS = {
     "signals_and_signs",
     "school_zones_and_pedestrians",
     "weather_and_night_driving",
+    "warning_signs",
+    "regulatory_signs",
+    "road_markings",
 }
 
 
