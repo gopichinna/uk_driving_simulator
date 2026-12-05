@@ -200,7 +200,7 @@ namespace LToLocal.Game
                 chaseCamera.nearClipPlane = 0.05f;
                 chaseCamera.fieldOfView = cockpitFov;
                 pos = car.TransformPoint(cockpitOffset);
-                rot = car.rotation * Quaternion.Euler(cockpitPitch, 0f, 0f);
+                rot = car.rotation * Quaternion.Euler(cockpitPitch - _controls.LookPitchDeg * 0.6f, _controls.LookYawDeg, 0f);   // free look: turn your head
             }
             else
             {
@@ -211,6 +211,14 @@ namespace LToLocal.Game
                 _chasePos = _chasePos == Vector3.zero ? target : Vector3.Lerp(_chasePos, target, 1f - Mathf.Exp(-8f * Time.deltaTime));
                 pos = _chasePos;
                 rot = Quaternion.LookRotation(car.position + fwd * camLookAhead + Vector3.up * 1.0f - pos);
+                if (Mathf.Abs(_controls.LookYawDeg) > 0.1f || Mathf.Abs(_controls.LookPitchDeg) > 0.1f)
+                {
+                    // Free look: swing the camera round the car (yaw) and raise or lower it (pitch), still looking at the car.
+                    Vector3 pivot = car.position + Vector3.up * 1.0f;
+                    Vector3 off = Quaternion.AngleAxis(_controls.LookYawDeg, Vector3.up) * (pos - pivot);
+                    pos = pivot + off + Vector3.up * (_controls.LookPitchDeg * 0.12f);
+                    rot = Quaternion.LookRotation(pivot + fwd * camLookAhead * 0.15f - pos);
+                }
             }
 
             _lookBlend = Mathf.MoveTowards(_lookBlend, _controls.Look, shoulderTurnSpeed * Time.deltaTime);
@@ -273,6 +281,7 @@ namespace LToLocal.Game
             float bw = W * 0.082f, bh = H * 0.085f, by = rearMirrorBottom + H * 0.02f, gap = bw * 1.06f;
             bw = W * 0.072f; gap = bw * 1.06f;
             Rect Slot(int i) => new Rect(W * 0.5f + (i - 2.5f) * gap - bw / 2, by, bw, bh);
+            TouchControls.HudBarRect = new Rect(Slot(0).x - bw * 0.2f, by - bh * 0.2f, Slot(5).xMax - Slot(0).x + bw * 0.4f, bh * 1.5f);
             if (GUI.Button(Slot(0), s_view == View.Chase ? Ui.Get("hud.view_seat", "Seat") : Ui.Get("hud.view_chase", "Chase"), _buttonStyle))
                 s_view = s_view == View.Chase ? View.Cockpit : View.Chase;
             if (GUI.Button(Slot(1), Ui.Get("hud.reset", "Reset"), _buttonStyle))

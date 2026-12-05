@@ -22,6 +22,13 @@ namespace LToLocal.Game
         private static Material s_off, s_red, s_amber, s_green;
         private static CrossingPhase[] s_last = new CrossingPhase[0];
 
+        /// <summary>Forgets the lights (they belong to a scene that has been unloaded).</summary>
+        public static void Clear()
+        {
+            s_heads.Clear();
+            s_set = null;
+        }
+
         public static void Build(LightCrossingSet set, double roadHalfWidthM = 5.0)
         {
             s_heads.Clear();
@@ -68,6 +75,9 @@ namespace LToLocal.Game
         public static void Tick(double timeS)
         {
             if (s_set == null) return;
+            // The lights live in the scene that built them. After a change of course they are destroyed, but these statics survive: drop them
+            // instead of touching them (that threw an exception every frame, which was the stutter on the roundabout course).
+            if (s_heads.Count > 0 && (s_heads[0].Red == null || s_heads[0].Amber == null || s_heads[0].Green == null)) { Clear(); return; }
             foreach (var h in s_heads)
             {
                 var ph = s_set.Phase(h.Index, timeS);

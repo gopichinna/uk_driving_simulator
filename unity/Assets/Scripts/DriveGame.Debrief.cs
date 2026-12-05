@@ -334,12 +334,14 @@ namespace LToLocal.Game
             GUI.Label(new Rect(x, y, w, H * 0.06f), Ui.Get("settings.units.hint", "UK roads use mph (30 mph ≈ 48 km/h)."), _textStyle);
             y += H * 0.12f;
 
-            float tw = W * 0.2f, th = H * 0.08f;
+            float tw = (w - 3 * W * 0.02f) / 4f, th = H * 0.08f;
             if (GUI.Button(new Rect(x, y, tw, th), SoundOn ? Ui.Get("debrief.sounds_on", "Sounds: on") : "Sounds: off", _buttonStyle)) { SoundOn = !SoundOn; ApplySoundSetting(); }
             if (GUI.Button(new Rect(x + tw + W * 0.02f, y, tw, th), VoiceOn ? Ui.Get("debrief.coach_voice_on", "Coach voice: on") : "Coach voice: off", _buttonStyle)) VoiceOn = !VoiceOn;
             string help = AssistSetting == AssistLevel.Full ? "full" : AssistSetting == AssistLevel.Light ? "light" : "off";
             if (GUI.Button(new Rect(x + 2 * (tw + W * 0.02f), y, tw, th), $"Steering help: {help}", _buttonStyle))
                 AssistSetting = AssistSetting == AssistLevel.Full ? AssistLevel.Light : AssistSetting == AssistLevel.Light ? AssistLevel.Off : AssistLevel.Full;
+            if (GUI.Button(new Rect(x + 3 * (tw + W * 0.02f), y, tw, th), TouchControls.SteerWithButtons ? "Steering: buttons" : "Steering: wheel", _buttonStyle))
+                TouchControls.SteerWithButtons = !TouchControls.SteerWithButtons;
             y += th + H * 0.04f;
 
             float bw = W * 0.26f, bh = H * 0.09f;

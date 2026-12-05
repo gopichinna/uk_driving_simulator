@@ -26,6 +26,26 @@ namespace LToLocal.Game
             set { PlayerPrefs.SetFloat("steering_sensitivity", Mathf.Clamp(value, 0.3f, 1.5f)); PlayerPrefs.Save(); }
         }
 
+        /// <summary>Steer with two buttons (hold left or right) instead of the wheel. On by default; Settings can switch back to the wheel.</summary>
+        public static bool SteerWithButtons
+        {
+            get => PlayerPrefs.GetInt("steer_buttons", 1) == 1;
+            set { PlayerPrefs.SetInt("steer_buttons", value ? 1 : 0); PlayerPrefs.Save(); }
+        }
+
+        [Tooltip("With the steering buttons: how fast the wheel turns while a button is held (full lock per second).")]
+        public float buttonSteerRate = 1.7f;
+
+        /// <summary>Free look: swipe anywhere that is not a control and the view turns that way; let go and it swings back ahead.</summary>
+        public float LookYawDeg { get; private set; }
+        public float LookPitchDeg { get; private set; }
+        public bool FreeLooking => _lookFingerId >= 0;
+        private int _lookFingerId = -1;
+        private Vector2 _lookLast;
+        /// <summary>The bar of HUD buttons at the top (set by DriveGame each frame) so a tap there is not taken as a swipe.</summary>
+        public static Rect HudBarRect;
+        public float lookDegreesPerScreenWidth = 260f, lookReturnRate = 7f, maxLookYaw = 140f;
+
         [Tooltip("How fast steering returns to centre when you let go (per second).")]
         public float selfCentreRate = 3f;
 
@@ -55,6 +75,10 @@ namespace LToLocal.Game
         // Both indicators sit above the brake, side by side, where the right thumb already is.
         public static Rect IndicatorLeftRect => new Rect(Screen.width * 0.70f, Screen.height * 0.47f, Screen.width * 0.07f, Screen.height * 0.13f);
 
+        // Steering buttons (bottom left, where the wheel was): hold to steer, let go to centre.
+        public static Rect SteerLeftRect => new Rect(Screen.width * 0.03f, Screen.height * 0.66f, Screen.width * 0.14f, Screen.height * 0.29f);
+        public static Rect SteerRightRect => new Rect(Screen.width * 0.18f, Screen.height * 0.66f, Screen.width * 0.14f, Screen.height * 0.29f);
+
         // Pedals, like a real car: the wide brake on the left, the tall gas on the right, a gap between them.
         // The right indicator sits right above the brake.
         private static Rect GasRect => new Rect(Screen.width * 0.87f, Screen.height * 0.50f, Screen.width * 0.11f, Screen.height * 0.45f);
@@ -65,6 +89,11 @@ namespace LToLocal.Game
         /// <summary>A tap on an indicator button since last asked: -1 left, +1 right, 0 none. Read from the raw touches so a tap works while the other thumb is steering.</summary>
         public int ConsumeIndicatorTap() { int t = _indicatorTap; _indicatorTap = 0; return t; }
 
+        /// <summary>Is this point on a control (pedals, indicators, steering, the HUD button bar), so not the start of a look swipe?</summary>
+        private static bool OverAControl(Vector2 gui, bool buttons) =>
+            GasRect.Contains(gui) || BrakeRect.Contains(gui) || IndicatorLeftRect.Contains(gui) || IndicatorRightRect.Contains(gui) || HudBarRect.Contains(gui)
+            || (buttons ? (SteerLeftRect.Contains(gui) || SteerRightRect.Contains(gui)) : Vector2.Distance(gui, WheelCentre) <= WheelRadius * 1.3f);
+
         private static float AngleAround(Vector2 centre, Vector2 p) => Mathf.Atan2(p.x - centre.x, -(p.y - centre.y)) * Mathf.Rad2Deg; // 0 = straight up, + = clockwise
         private static float SensitivityFactor => Mathf.Clamp(SteeringSensitivity / 0.6f, 0.5f, 2.5f);
 
@@ -74,6 +103,9 @@ namespace LToLocal.Game
             _go = false;
             _brake = false;
             _look = 0;
+            int buttonDir = 0;
+            bool buttons = SteerWithButtons;
+            bool lookHeld = false;
 
             for (int i = 0; i < Input.touchCount; i++)
             {
@@ -85,14 +117,31 @@ namespace LToLocal.Game
                     if (IndicatorLeftRect.Contains(gui)) { _indicatorTap = -1; continue; }
                     if (IndicatorRightRect.Contains(gui)) { _indicatorTap = 1; continue; }
                 }
-                if (LookLeftRect.Contains(gui)) { _look = -1; continue; }
-                if (LookRightRect.Contains(gui)) { _look = 1; continue; }
                 if (GasRect.Contains(gui)) { _go = true; continue; }
                 if (BrakeRect.Contains(gui)) { _brake = true; continue; }
+                if (buttons && SteerLeftRect.Contains(gui)) { buttonDir -= 1; continue; }
+                if (buttons && SteerRightRect.Contains(gui)) { buttonDir += 1; continue; }
+
+                // Free look: a finger that starts on empty screen turns the view as it moves.
+                if (t.phase == TouchPhase.Began && _lookFingerId < 0 && _steerFingerId != t.fingerId && !OverAControl(gui, buttons))
+                {
+                    _lookFingerId = t.fingerId;
+                    _lookLast = t.position;
+                }
+                if (t.fingerId == _lookFingerId)
+                {
+                    if (t.phase == TouchPhase.Ended || t.phase == TouchPhase.Canceled) { _lookFingerId = -1; continue; }
+                    Vector2 d = t.position - _lookLast;
+                    _lookLast = t.position;
+                    LookYawDeg = Mathf.Clamp(LookYawDeg - d.x / Screen.width * lookDegreesPerScreenWidth, -maxLookYaw, maxLookYaw);   // swipe right: look right
+                    LookPitchDeg = Mathf.Clamp(LookPitchDeg + d.y / Screen.height * 90f, -12f, 30f);
+                    lookHeld = true;
+                    continue;
+                }
 
                 // Steering wheel: a finger that lands on the wheel grabs it, and turning it steers.
                 Vector2 centre = WheelCentre;
-                if (t.phase == TouchPhase.Began && _steerFingerId < 0 && Vector2.Distance(gui, centre) <= WheelRadius * 1.3f)
+                if (!buttons && t.phase == TouchPhase.Began && _steerFingerId < 0 && Vector2.Distance(gui, centre) <= WheelRadius * 1.3f)
                 {
                     _steerFingerId = t.fingerId;
                     _grabAngle = AngleAround(centre, gui);
@@ -113,6 +162,17 @@ namespace LToLocal.Game
                         steering = true;
                     }
                 }
+            }
+
+            if (buttons)
+            {
+                if (buttonDir != 0) { _steer = Mathf.MoveTowards(_steer, buttonDir, buttonSteerRate * SensitivityFactor * Time.deltaTime); steering = true; }
+            }
+            if (!lookHeld)   // let go: the view swings back to straight ahead
+            {
+                _lookFingerId = -1;
+                LookYawDeg = Mathf.MoveTowards(LookYawDeg, 0f, Mathf.Max(30f, Mathf.Abs(LookYawDeg) * lookReturnRate) * Time.deltaTime);
+                LookPitchDeg = Mathf.MoveTowards(LookPitchDeg, 0f, Mathf.Max(20f, Mathf.Abs(LookPitchDeg) * lookReturnRate) * Time.deltaTime);
             }
 
             if (Input.touchCount == 0 && Input.GetMouseButtonDown(0))   // mouse, in the editor
@@ -144,24 +204,27 @@ namespace LToLocal.Game
                 fontStyle = FontStyle.Bold,
             };
 
-            var lookStyle = new GUIStyle(style) { fontSize = Mathf.RoundToInt(Screen.height * 0.035f) };
-            GUI.color = _look < 0 ? new Color(1f, 0.85f, 0.3f, 0.95f) : new Color(1f, 1f, 1f, 0.7f);
-            GUI.Box(LookLeftRect, "Look left", lookStyle);
-            GUI.color = _look > 0 ? new Color(1f, 0.85f, 0.3f, 0.95f) : new Color(1f, 1f, 1f, 0.7f);
-            GUI.Box(LookRightRect, "Look right", lookStyle);
+            if (SteerWithButtons)
+            {
+                DrawPedal(SteerLeftRect, "<", _steer < -0.02f, new Color(0.45f, 0.7f, 1f), style);
+                DrawPedal(SteerRightRect, ">", _steer > 0.02f, new Color(0.45f, 0.7f, 1f), style);
+            }
 
             DrawPedal(GasRect, "GAS", _go, new Color(0.35f, 0.85f, 0.45f), style);
             DrawPedal(BrakeRect, "BRAKE", _brake, new Color(0.95f, 0.4f, 0.4f), style);
 
-            // The wheel: fixed in place, turning with your thumb (or with the keyboard in the editor).
+            // The wheel (when steering with the wheel instead of the buttons): fixed in place, turning with your thumb.
             if (s_wheel == null) s_wheel = MakeWheelTexture();
             Vector2 c = WheelCentre;
             float r = WheelRadius;
-            GUI.color = _steerFingerId >= 0 ? new Color(1f, 1f, 1f, 0.95f) : new Color(1f, 1f, 1f, 0.8f);
-            Matrix4x4 old = GUI.matrix;
-            GUIUtility.RotateAroundPivot(_steer / SensitivityFactor * fullLockDegrees, c);   // your wheel, as you turn it
-            GUI.DrawTexture(new Rect(c.x - r, c.y - r, r * 2, r * 2), s_wheel);
-            GUI.matrix = old;
+            if (!SteerWithButtons)
+            {
+                GUI.color = _steerFingerId >= 0 ? new Color(1f, 1f, 1f, 0.95f) : new Color(1f, 1f, 1f, 0.8f);
+                Matrix4x4 old = GUI.matrix;
+                GUIUtility.RotateAroundPivot(_steer / SensitivityFactor * fullLockDegrees, c);   // your wheel, as you turn it
+                GUI.DrawTexture(new Rect(c.x - r, c.y - r, r * 2, r * 2), s_wheel);
+                GUI.matrix = old;
+            }
 
             // "Assist" marker beside the wheel: lights up while the game is helping hold your line.
             float glow = Mathf.Clamp01(AssistAmount * 6f);
@@ -169,7 +232,7 @@ namespace LToLocal.Game
             {
                 var tag = new GUIStyle(style) { fontSize = Mathf.RoundToInt(Screen.height * 0.034f) };
                 GUI.color = new Color(0.4f, 1f, 0.5f, 0.35f + 0.65f * glow);
-                GUI.Box(new Rect(c.x - r - Screen.width * 0.115f, c.y - Screen.height * 0.03f, Screen.width * 0.1f, Screen.height * 0.06f), "ASSIST", tag);
+                GUI.Box(SteerWithButtons ? new Rect(Screen.width * 0.03f, Screen.height * 0.60f, Screen.width * 0.1f, Screen.height * 0.05f) : new Rect(c.x - r - Screen.width * 0.115f, c.y - Screen.height * 0.03f, Screen.width * 0.1f, Screen.height * 0.06f), "ASSIST", tag);
             }
             GUI.color = Color.white;
         }
