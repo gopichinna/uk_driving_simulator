@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ltolocal.app/schemas/conditions.v0.schema.json",
+  "title": "L to Local Conditions v0",
+  "description": "Mapping from lesson variant labels to time of day, weather, traffic/pedestrian multipliers, and fault-limit overrides.",
+  "type": "object",
+  "required": ["conditionsFormatVersion", "variants"],
+  "additionalProperties": false,
+  "properties": {
+    "conditionsFormatVersion": { "const": "0.1" },
+    "variants": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["timeOfDay", "weather", "trafficDensity", "pedestrianDensity"],
+        "additionalProperties": false,
+        "properties": {
+          "timeOfDay": { "enum": ["day", "dusk", "night"] },
+          "weather": { "enum": ["dry", "rain", "fog"] },
+          "trafficDensity": { "type": "number", "minimum": 0.5, "maximum": 2.0 },
+          "pedestrianDensity": { "type": "number", "minimum": 0.5, "maximum": 2.0 },
+          "maxMinor": { "type": ["integer", "null"], "minimum": 0 }
+        }
+      }
+    }
+  }
+}

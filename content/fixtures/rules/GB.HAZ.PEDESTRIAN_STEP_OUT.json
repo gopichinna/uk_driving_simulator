@@ -1,0 +1,111 @@
+{
+  "fixtureFormatVersion": "0.1",
+  "ruleId": "GB.HAZ.PEDESTRIAN_STEP_OUT",
+  "hcRule": "Rule 205",
+  "drives": [
+    {
+      "id": "pass_slow_early_for_step_out",
+      "kind": "pass",
+      "description": "Slow to 12 mph within 1.5 s when pedestrian steps out from parked cars.",
+      "environment": { "pack": "town", "junctionKind": "kerbside", "speedLimitMph": 30 },
+      "playerKeyframes": [
+        { "t": 0, "x": 0, "z": 0, "headingDeg": 0, "speedMps": 11.0, "indicator": "off" },
+        { "t": 1.5, "x": 0, "z": 12.0, "headingDeg": 0, "speedMps": 5.0, "indicator": "off" },
+        { "t": 4.0, "x": 0.6, "z": 24.5, "headingDeg": 0, "speedMps": 5.0, "indicator": "off" }
+      ],
+      "otherUsers": [
+        {
+          "id": "parked1",
+          "kind": "car",
+          "keyframes": [
+            { "t": 0, "x": -2.0, "z": 18, "headingDeg": 0, "speedMps": 0.0, "indicator": "off" },
+            { "t": 4, "x": -2.0, "z": 18, "headingDeg": 0, "speedMps": 0.0, "indicator": "off" }
+          ]
+        },
+        {
+          "id": "p1",
+          "kind": "pedestrian",
+          "keyframes": [
+            { "t": 0, "x": -2.2, "z": 22, "headingDeg": 90, "speedMps": 0.8, "indicator": "off" },
+            { "t": 2, "x": -1.2, "z": 22, "headingDeg": 90, "speedMps": 0.0, "indicator": "off" },
+            { "t": 4, "x": -1.2, "z": 22, "headingDeg": 90, "speedMps": 0.0, "indicator": "off" }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        { "ruleId": "GB.HAZ.PEDESTRIAN_STEP_OUT", "outcome": "pass", "severity": "none", "timeS": 4.0 }
+      ]
+    },
+    {
+      "id": "pass_stop_for_pedestrian_crossing_from_parked",
+      "kind": "pass",
+      "description": "Stop smoothly before the gap while pedestrian crosses ahead.",
+      "environment": { "pack": "town", "junctionKind": "kerbside", "speedLimitMph": 30 },
+      "playerKeyframes": [
+        { "t": 0, "x": 0, "z": 0, "headingDeg": 0, "speedMps": 10.0, "indicator": "off" },
+        { "t": 2.5, "x": 0, "z": 12.5, "headingDeg": 0, "speedMps": 0.0, "indicator": "off" },
+        { "t": 5.0, "x": 0, "z": 12.5, "headingDeg": 0, "speedMps": 0.0, "indicator": "off" }
+      ],
+      "otherUsers": [
+        {
+          "id": "p1",
+          "kind": "pedestrian",
+          "keyframes": [
+            { "t": 0, "x": -2.0, "z": 20, "headingDeg": 90, "speedMps": 1.2, "indicator": "off" },
+            { "t": 4, "x": 2.8, "z": 20, "headingDeg": 90, "speedMps": 1.2, "indicator": "off" }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        { "ruleId": "GB.HAZ.PEDESTRIAN_STEP_OUT", "outcome": "pass", "severity": "none", "timeS": 4.5 }
+      ]
+    },
+    {
+      "id": "minor_late_slow_18mph_past_step_out",
+      "kind": "minor",
+      "description": "React late (1.8 s) and pass at 18 mph with 1.3 m room.",
+      "environment": { "pack": "town", "junctionKind": "kerbside", "speedLimitMph": 30 },
+      "playerKeyframes": [
+        { "t": 0, "x": 0, "z": 0, "headingDeg": 0, "speedMps": 11.0, "indicator": "off" },
+        { "t": 2.0, "x": 0.2, "z": 19.0, "headingDeg": 0, "speedMps": 8.0, "indicator": "off" },
+        { "t": 3.5, "x": 0.2, "z": 31.0, "headingDeg": 0, "speedMps": 8.0, "indicator": "off" }
+      ],
+      "otherUsers": [
+        {
+          "id": "p1",
+          "kind": "pedestrian",
+          "keyframes": [
+            { "t": 0, "x": -2.0, "z": 22, "headingDeg": 90, "speedMps": 0.5, "indicator": "off" },
+            { "t": 2, "x": -1.1, "z": 22, "headingDeg": 90, "speedMps": 0.0, "indicator": "off" }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        { "ruleId": "GB.HAZ.PEDESTRIAN_STEP_OUT", "outcome": "fault", "severity": "Driving", "timeS": 2.3 }
+      ]
+    },
+    {
+      "id": "serious_pass_28mph_no_brake_step_out",
+      "kind": "serious",
+      "description": "Maintain 28 mph past a pedestrian stepping out between parked cars.",
+      "environment": { "pack": "town", "junctionKind": "kerbside", "speedLimitMph": 30 },
+      "playerKeyframes": [
+        { "t": 0, "x": 0, "z": 0, "headingDeg": 0, "speedMps": 12.5, "indicator": "off" },
+        { "t": 3, "x": 0, "z": 37.5, "headingDeg": 0, "speedMps": 12.5, "indicator": "off" }
+      ],
+      "otherUsers": [
+        {
+          "id": "p1",
+          "kind": "pedestrian",
+          "keyframes": [
+            { "t": 0, "x": -2.2, "z": 22, "headingDeg": 90, "speedMps": 0.6, "indicator": "off" },
+            { "t": 2, "x": -1.1, "z": 22, "headingDeg": 90, "speedMps": 0.0, "indicator": "off" }
+          ]
+        }
+      ],
+      "expectedEvents": [
+        { "ruleId": "GB.HAZ.PEDESTRIAN_STEP_OUT", "outcome": "fault", "severity": "Serious", "timeS": 1.8 }
+      ]
+    }
+  ]
+}
