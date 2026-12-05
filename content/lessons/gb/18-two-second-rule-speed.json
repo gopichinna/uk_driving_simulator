@@ -79,5 +79,82 @@
   "difficulty": 2,
   "estimatedMinutes": 4,
   "summary": "At 40 mph and above, leave at least a two-second gap.",
-  "titleKey": "lesson.gb-s5-18-two-second-rule-speed.title"
+  "titleKey": "lesson.gb-s5-18-two-second-rule-speed.title",
+  "variants": [
+    {
+      "id": "s5_18_two_sec_cruise_b",
+      "course": "dual_carriageway",
+      "anchor": "start",
+      "label": "Rainy dusk",
+      "blurb": "Wet roads in fading dusk light.",
+      "goal": "Replay variant: Hold at least a two-second gap behind traffic at 40 mph.",
+      "rulesJudged": [
+        "GB.GAP.TWO_SECOND",
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.45,
+          0.65
+        ],
+        "cyclistShare": 0.0,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "dusk"
+      },
+      "passCriteria": {
+        "maxMinor": 1,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s5_18_two_sec_cruise_c",
+      "course": "dual_carriageway",
+      "anchor": "start",
+      "label": "Faster flow",
+      "blurb": "Higher traffic flow on the main road.",
+      "goal": "Replay variant: Hold at least a two-second gap behind traffic at 40 mph.",
+      "rulesJudged": [
+        "GB.GAP.TWO_SECOND",
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.55,
+          0.75
+        ],
+        "cyclistShare": 0.0,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 1,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s5_18_two_sec_cruise_d",
+      "course": "dual_carriageway",
+      "anchor": "start",
+      "label": "Dusk traffic",
+      "blurb": "Fading light with dipped headlights.",
+      "goal": "Replay variant: Hold at least a two-second gap behind traffic at 40 mph.",
+      "rulesJudged": [
+        "GB.GAP.TWO_SECOND",
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.45,
+          0.65
+        ],
+        "cyclistShare": 0.0,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "dusk"
+      },
+      "passCriteria": {
+        "maxMinor": 1,
+        "maxSerious": 0
+      }
+    }
+  ]
 }

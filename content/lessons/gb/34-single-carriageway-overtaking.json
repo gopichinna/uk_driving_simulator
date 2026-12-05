@@ -149,6 +149,32 @@
       },
       "label": "Busier road",
       "blurb": "Handle heavier traffic with tighter minor-fault limits."
+    },
+    {
+      "id": "s5_34_overtake_clear_d",
+      "course": "rural_practice",
+      "anchor": "start",
+      "label": "Rainy dusk",
+      "blurb": "Wet roads in fading dusk light.",
+      "goal": "Replay variant: Keep a 2-second gap behind slower traffic, then pass cleanly when clear.",
+      "rulesJudged": [
+        "GB.GAP.TWO_SECOND",
+        "GB.OBS.LANE_CHANGE",
+        "GB.SIG.TIMELY"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.45,
+          0.65
+        ],
+        "cyclistShare": 0.05,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "dusk"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
     }
   ],
   "recap": [

@@ -155,6 +155,32 @@
         "maxMinor": 2,
         "maxSerious": 0
       }
+    },
+    {
+      "id": "s4_49_bham_bus_cycle_d",
+      "course": "birmingham-centre",
+      "anchor": "start",
+      "label": "Rainy dusk",
+      "blurb": "Wet roads in fading dusk light.",
+      "goal": "Replay variant: Keep out of active bus lanes and solid cycle lanes in Birmingham.",
+      "rulesJudged": [
+        "GB.BUS.LANE_HOURS",
+        "GB.VRU.CYCLE_LANE_SOLID",
+        "GB.VRU.CYCLE_LANE_BROKEN"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.45,
+          0.65
+        ],
+        "cyclistShare": 0.2,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "dusk"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
     }
   ],
   "recap": [

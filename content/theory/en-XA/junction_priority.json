@@ -1,0 +1,168 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "junction_priority",
+  "title": "[Júnctíón príóríty ~~~~~~~]",
+  "questions": [
+    {
+      "id": "tc_jp_1",
+      "question": "[Whó hás príóríty át án únmárkéd cróssróáds wíth nó sígns ór línés? ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Nóbódy hás áútómátíc príóríty, só slów dówn ánd bé réády tó stóp ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Tráffíc áppróáchíng fróm thé léft álwáys góés fírst ~~~~~~~~~~~~~~~~~~~~~]",
+        "[Thé lárgést véhíclé álwáys góés fírst ~~~~~~~~~~~~~~~]",
+        "[Tráffíc góíng stráíght áhéád álwáys góés fírst ~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 170: Nóbódy hás príóríty át án únmárkéd júnctíón. ~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.JCT.GIVE_WAY"
+      ],
+      "hcRule": "170"
+    },
+    {
+      "id": "tc_jp_2",
+      "question": "[Whát múst yóú dó whén áppróáchíng á Gívé Wáy sígn? ~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Gívé wáy tó tráffíc ón thé máín róád ~~~~~~~~~~~~~~~]",
+        "[Stóp cómplétély évén whén thé róád ís cléár ~~~~~~~~~~~~~~~~~~]",
+        "[Sóúnd yóúr hórn béfóré émérgíng ~~~~~~~~~~~~~]",
+        "[Spééd úp tó mérgé áhéád óf áppróáchíng cárs ~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 172: Yíéld tó tráffíc ón thé májór róád át Gívé Wáy línés. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.JCT.GIVE_WAY"
+      ],
+      "hcRule": "172"
+    },
+    {
+      "id": "tc_jp_3",
+      "question": "[Whát múst yóú dó át á réd óctágónál Stóp sígn? ~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Stóp cómplétély béhínd thé sólíd whíté líné béfóré móvíng ón ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Slów tó wálkíng pácé ánd róll óút íf cléár ~~~~~~~~~~~~~~~~~]",
+        "[Stóp ónly íf ánóthér cár ís vísíblé ~~~~~~~~~~~~~~]",
+        "[Flásh yóúr héádlíghts béfóré púllíng óút ~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 171: Cómé tó á cómplété stóp béhínd thé líné. ~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.JCT.STOP_SIGN"
+      ],
+      "hcRule": "171"
+    },
+    {
+      "id": "tc_jp_4",
+      "question": "[Yóú wánt tó túrn ríght íntó á sídé róád. Whó hás príóríty? ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Óncómíng véhíclés góíng stráíght áhéád ~~~~~~~~~~~~~~~~]",
+        "[Yóú hávé príóríty óncé yóú sígnál ríght ~~~~~~~~~~~~~~~~]",
+        "[Thé véhíclé thát réáchés thé júnctíón fírst ~~~~~~~~~~~~~~~~~~]",
+        "[Néíthér véhíclé úntíl óné fláshés íts líghts ~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 179: Gívé wáy tó óncómíng tráffíc whén túrníng ríght. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.JCT.TURN_FAR_GAP"
+      ],
+      "hcRule": "179"
+    },
+    {
+      "id": "tc_jp_5",
+      "question": "[Á pédéstríán ís wáítíng tó cróss thé sídé róád yóú áré túrníng íntó. Whát shóúld yóú dó? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Gívé wáy ánd lét thé pédéstríán cróss sáfély ~~~~~~~~~~~~~~~~~~]",
+        "[Túrn ín frónt óf thém béfóré théy stép óff ~~~~~~~~~~~~~~~~~]",
+        "[Sóúnd yóúr hórn tó wárn thém tó stáy báck ~~~~~~~~~~~~~~~~~]",
+        "[Wávé thém ácróss ónly íf tráffíc béhínd stóps ~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé H2: Gívé wáy tó pédéstríáns cróssíng ór wáítíng tó cróss. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.JCT.TURN_NEAR"
+      ],
+      "hcRule": "H2"
+    },
+    {
+      "id": "tc_jp_6",
+      "question": "[Whén túrníng léft fróm á sídé róád, whát shóúld yóú chéck béfóré púllíng óút? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Tráffíc fróm thé ríght, cyclísts, ánd pédéstríáns cróssíng ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Ónly tráffíc áppróáchíng fróm yóúr léft ~~~~~~~~~~~~~~~~]",
+        "[Ónly véhíclés wíth héádlíghts swítchéd ón ~~~~~~~~~~~~~~~~~]",
+        "[Ónly thé mírrór béhínd yóúr cár ~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 172: Lóók bóth wáys fór tráffíc, cyclísts, ánd pédéstríáns. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.JCT.GIVE_WAY"
+      ],
+      "hcRule": "172"
+    },
+    {
+      "id": "tc_jp_7",
+      "question": "[Whén máy yóú éntér á yéllów críss-cróss bóx júnctíón tó túrn ríght? ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Whén yóúr éxít róád ís cléár ánd ónly óncómíng tráffíc blócks yóú ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Whénévér thé tráffíc líght ís gréén évén íf yóúr éxít ís fúll ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Ónly íf yóú áré drívíng á bús ór lórry ~~~~~~~~~~~~~~~~]",
+        "[Névér úndér ány círcúmstáncés ~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 174: Yóú máy wáít ín á bóx júnctíón tó túrn ríght. ~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.JCT.BOX"
+      ],
+      "hcRule": "174"
+    },
+    {
+      "id": "tc_jp_8",
+      "question": "[Án óncómíng drívér fláshés théír héádlíghts át á júnctíón. Whát dóés thís méán? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Théy áré léttíng yóú knów théy áré théré, nót álwáys gívíng wáy ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Yóú défínítély hávé príóríty tó púll óút ~~~~~~~~~~~~~~~~]",
+        "[Théír házárd líghts áré brókén ~~~~~~~~~~~~]",
+        "[Yóú múst stóp ímmédíátély ~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 110: Fláshíng héádlíghts ónly wárns óf préséncé, névér ássúmé príóríty. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.JCT.TURN_FAR_GAP"
+      ],
+      "hcRule": "110"
+    },
+    {
+      "id": "tc_jp_9",
+      "question": "[Whéré shóúld yóú pósítíón yóúr cár áftér túrníng léft íntó á twó-wáy stréét? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Ín thé léft láné wíthóút swíngíng wídé ~~~~~~~~~~~~~~~~]",
+        "[Néár thé céntré líné só yóú cán séé áhéád ~~~~~~~~~~~~~~~~~]",
+        "[Ín thé ríght láné úntíl yóú páss párkéd cárs ~~~~~~~~~~~~~~~~~~]",
+        "[Stráddlíng bóth lánés fór twó sécónds ~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 182: Sígnál ín góód tímé ánd kéép léft whén túrníng léft. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.POS.KEEP_LEFT",
+        "GB.SIG.TIMELY"
+      ],
+      "hcRule": "182"
+    },
+    {
+      "id": "tc_jp_10",
+      "question": "[Whát shóúld yóú dó íf á párkéd ván blócks yóúr víéw át á T-júnctíón? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Créép fórwárd slówly úntíl yóú cán séé cléárly béfóré émérgíng ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Púll óút qúíckly só yóú cléár thé júnctíón fástér ~~~~~~~~~~~~~~~~~~~~]",
+        "[Sóúnd yóúr hórn ánd émérgé wíthóút stóppíng ~~~~~~~~~~~~~~~~~~]",
+        "[Révérsé báck dówn thé sídé róád ~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 172: Édgé fórwárd géntly whén síghtlínés áré blóckéd. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.JCT.GIVE_WAY"
+      ],
+      "hcRule": "172"
+    }
+  ]
+}

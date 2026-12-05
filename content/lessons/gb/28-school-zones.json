@@ -148,6 +148,31 @@
       },
       "label": "Busier road",
       "blurb": "Handle heavier traffic with tighter minor-fault limits."
+    },
+    {
+      "id": "s4_28_school_pass_d",
+      "course": "wolverhampton-test-area",
+      "anchor": "start",
+      "label": "Rainy dusk",
+      "blurb": "Wet roads in fading dusk light.",
+      "goal": "Replay variant: Hold 20 mph or less past school signs. (Game assumption pending ADI review.)",
+      "rulesJudged": [
+        "GB.SCH.SLOW",
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.45,
+          0.65
+        ],
+        "cyclistShare": 0.1,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "dusk"
+      },
+      "passCriteria": {
+        "maxMinor": 1,
+        "maxSerious": 0
+      }
     }
   ],
   "difficulty": 2,

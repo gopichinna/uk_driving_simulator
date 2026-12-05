@@ -1,0 +1,147 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "vulnerable_road_users",
+  "title": "Vulnerable road users",
+  "questions": [
+    {
+      "id": "tc_vru_1",
+      "question": "How much room should you leave when overtaking a cyclist at up to 30 mph?",
+      "options": [
+        "At least 1.5 metres (5 feet)",
+        "At least 0.5 metres",
+        "Just enough to clear their handlebars",
+        "No extra room if they are in a cycle lane"
+      ],
+      "answer": 0,
+      "reason": "Rule 163: Leave at least 1.5 metres when passing cyclists at up to 30 mph.",
+      "ruleIds": ["GB.VRU.PASS_CYCLIST"],
+      "hcRule": "163"
+    },
+    {
+      "id": "tc_vru_2",
+      "question": "What should you do when passing a horse rider on a country road?",
+      "options": [
+        "Slow down to at most 10 mph and pass with at least 2 metres space",
+        "Rev your engine so they hear you coming",
+        "Pass quickly at 30 mph to spend less time beside them",
+        "Sound your horn to warn the horse"
+      ],
+      "answer": 0,
+      "reason": "Rule 215: Pass horses slowly (under 10 mph) and leave at least 2 metres.",
+      "ruleIds": ["GB.VRU.PASS_PEDESTRIAN"],
+      "hcRule": "215"
+    },
+    {
+      "id": "tc_vru_3",
+      "question": "A pedestrian is waiting on the kerb at a zebra crossing. What should you do?",
+      "options": [
+        "Slow down and be ready to stop to let them cross",
+        "Keep driving unless they step onto the stripes",
+        "Wave them across while still moving",
+        "Flash your headlights to tell them to wait"
+      ],
+      "answer": 0,
+      "reason": "Rule 195: Be ready to stop when someone waits at a zebra crossing.",
+      "ruleIds": ["GB.XNG.ZEBRA"],
+      "hcRule": "195"
+    },
+    {
+      "id": "tc_vru_4",
+      "question": "Why should you leave extra space behind a motorcyclist in wet weather?",
+      "options": [
+        "They can brake or slip suddenly on wet drains and road markings",
+        "Motorcycles cannot use their brake lights in rain",
+        "They are required to stop at every junction",
+        "They always ride in the middle of the lane"
+      ],
+      "answer": 0,
+      "reason": "Rule 211: Motorcyclists are vulnerable to slippery surfaces and sudden stops.",
+      "ruleIds": ["GB.GAP.TWO_SECOND"],
+      "hcRule": "211"
+    },
+    {
+      "id": "tc_vru_5",
+      "question": "How should you pass pedestrians walking in the road with no pavement?",
+      "options": [
+        "Slow down and leave at least 2 metres of space",
+        "Pass at normal speed as close to the centre line as needed",
+        "Sound your horn so they step into the hedge",
+        "Flash your lights to claim priority"
+      ],
+      "answer": 0,
+      "reason": "Rule 163: Give pedestrians walking in the road at least 2 metres space.",
+      "ruleIds": ["GB.VRU.PASS_PEDESTRIAN"],
+      "hcRule": "163"
+    },
+    {
+      "id": "tc_vru_6",
+      "question": "You see a school crossing patrol holding up a Stop sign. What must you do?",
+      "options": [
+        "Stop and wait until they lower the sign and step clear",
+        "Slow down and edge past once children reach the middle",
+        "Stop only if children are still on the crossing",
+        "Drive on if traffic lights nearby are green"
+      ],
+      "answer": 0,
+      "reason": "Rule 210: You must stop when a school crossing patrol shows a Stop sign.",
+      "ruleIds": ["GB.XNG.SCHOOL_PATROL"],
+      "hcRule": "210"
+    },
+    {
+      "id": "tc_vru_7",
+      "question": "How should you overtake a cyclist when driving faster than 30 mph?",
+      "options": [
+        "Leave even more space than 1.5 metres, or wait until safe",
+        "Pass at 0.5 metres if no oncoming car is near",
+        "Sound your horn before passing",
+        "Straddle the cycle lane line"
+      ],
+      "answer": 0,
+      "reason": "Rule 163: Give cyclists even more room at speeds over 30 mph.",
+      "ruleIds": ["GB.VRU.PASS_CYCLIST"],
+      "hcRule": "163"
+    },
+    {
+      "id": "tc_vru_8",
+      "question": "Why should you look carefully for children near parked cars outside a school?",
+      "options": [
+        "Parked cars hide small children who may step out suddenly",
+        "Children always use zebra crossings near schools",
+        "School zones have no speed limits",
+        "Parked cars have priority over moving traffic"
+      ],
+      "answer": 0,
+      "reason": "Rule 208: Drive slowly near schools and watch for children between parked cars.",
+      "ruleIds": ["GB.SCH.SLOW"],
+      "hcRule": "208"
+    },
+    {
+      "id": "tc_vru_9",
+      "question": "On a roundabout, a cyclist is ahead in the left lane signalling right. What should you do?",
+      "options": [
+        "Give them plenty of room and do not overtake on the roundabout",
+        "Overtake them quickly on the inside",
+        "Pull alongside them so they speed up",
+        "Sound your horn to tell them to move left"
+      ],
+      "answer": 0,
+      "reason": "Rule 186: Give cyclists extra space on roundabouts and stay behind.",
+      "ruleIds": ["GB.VRU.PASS_CYCLIST"],
+      "hcRule": "186"
+    },
+    {
+      "id": "tc_vru_10",
+      "question": "Under the road user hierarchy, who has the highest duty to reduce danger?",
+      "options": [
+        "Drivers of larger vehicles towards pedestrians, cyclists, and horse riders",
+        "Pedestrians towards cars and lorries",
+        "Cyclists towards buses and vans",
+        "All road users share identical responsibility regardless of vehicle size"
+      ],
+      "answer": 0,
+      "reason": "Rule H1: Drivers of vehicles that can cause the greatest harm carry the most responsibility.",
+      "ruleIds": ["GB.VRU.PASS_PEDESTRIAN"],
+      "hcRule": "H1"
+    }
+  ]
+}
