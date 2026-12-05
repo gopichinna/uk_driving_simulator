@@ -247,6 +247,10 @@ rules:
   verifiedOn: '2026-11-25'
   detection: '`speed > newLimit + 1 mph` at speed-limit sign line'
   teachingMoment: Highlights the upcoming lower speed sign and target speed early
+  implementation:
+    status: implemented
+    class: LToLocal.Rules.SpeedZoneChangeRule
+    file: core/Rules.Core/SpeedZoneChangeRule.cs
 - id: GB.SPD.NATIONAL_LIMIT
   group: B. Speed (SPD)
   plainEnglish: 'National speed limit sign for cars: 60 mph single carriageway, 70 mph dual carriageway and motorway'
@@ -989,6 +993,10 @@ rules:
   verifiedOn: '2026-11-25'
   detection: TL.RED detector on crossing signals
   teachingMoment: The Code says "equestrian"; "pegasus" is common usage
+  implementation:
+    status: implemented
+    class: LToLocal.Rules.LightCrossingRule
+    file: core/Rules.Core/LightCrossingRule.cs
 - id: GB.XNG.ZIGZAG_OVERTAKE
   group: G. Pedestrian crossings (XNG)
   plainEnglish: In zig-zag areas, don't overtake the moving vehicle nearest the crossing, or one stopped to give way
@@ -1118,6 +1126,10 @@ rules:
   verifiedOn: '2026-11-25'
   detection: '> 50% of the footprint inside the lane polygon in operating hours, other than a legal crossing'
   teachingMoment: The Code doesn't say "mandatory"; it describes the solid line
+  implementation:
+    status: implemented
+    class: LToLocal.Rules.CycleLaneRule
+    file: core/Rules.Core/CycleLaneRule.cs
 - id: GB.VRU.CYCLE_LANE_BROKEN
   group: H. Cyclists, horses, pedestrians in the road (VRU)
   plainEnglish: 'Broken-line ("advisory") cycle lane: don''t drive or park in it unless it''s unavoidable'
@@ -1132,6 +1144,10 @@ rules:
   phase: M
   verifiedOn: '2026-11-25'
   detection: Same, when no obstruction makes it necessary
+  implementation:
+    status: implemented
+    class: LToLocal.Rules.CycleLaneRule
+    file: core/Rules.Core/CycleLaneRule.cs
 - id: GB.VRU.CHILDREN
   group: H. Cyclists, horses, pedestrians in the road (VRU)
   plainEnglish: Watch for children, older and disabled people; at 20 mph a pedestrian has about a 1-in-20 chance of death
@@ -1178,6 +1194,10 @@ rules:
   verifiedOn: '2026-11-25'
   detection: Ego centre in a bus-lane polygon > 20 m during the schedule, excluding a permitted near-turn entry
   teachingMoment: 'Sign-reading drill: the time plate decides'
+  implementation:
+    status: implemented
+    class: LToLocal.Rules.BusLaneRule
+    file: core/Rules.Core/BusLaneRule.cs
 - id: GB.BUS.ONLY_ROADS
   group: I. Bus lanes and buses (BUS)
   plainEnglish: '"Buses and cycles only" signs (the "only" plate is no longer needed, Oct 2025)'
