@@ -7,7 +7,7 @@ namespace LToLocal.Rules
     /// <summary>
     /// GB.POS.DUAL_KEEP_LEFT (rule 137): on a dual carriageway, drive in the left-hand lane unless you are overtaking. Judged on roads with
     /// two or more lanes your way and a limit of at least <see cref="MinLimitMph"/>: staying in a lane that is not the nearside lane for
-    /// more than <see cref="AfterS"/> seconds, with no slower traffic ahead in the nearside lane to overtake, is a driving fault.
+    /// more than <see cref="AfterS"/> seconds, with no slower traffic ahead in the nearside lane to overtake, is a driving fault, and a serious one if faster traffic is held up close behind you for 3 s.
     /// Not judged while indicating, going slowly, or within <see cref="JunctionM"/> of a junction (you may be getting in lane).
     /// Thresholds are PROPOSED values pending ADI review.
     /// </summary>
@@ -20,12 +20,13 @@ namespace LToLocal.Rules
         private readonly int _nearsideSign; // +1: the nearside is on the car's left (UK), -1: on its right
         private readonly Dictionary<int, List<int>> _groups = new Dictionary<int, List<int>>();
         private double _since = double.NaN;
-        private bool _reported;
+        private bool _reported, _reportedSerious;
+        private double _holdSince = double.NaN;
 
         /// <summary>Links with a climbing or overtaking lane (from dual_carriageways.json): the lane layout there is not a plain keep-left road, so they are not judged.</summary>
         public HashSet<string> SkipLinks { get; } = new HashSet<string>();
 
-        public double MinLimitMph = 40, AfterS = 10, ClearAheadM = 40, JunctionM = 120, MinSpeedMps = 8;
+        public double MinLimitMph = 40, AfterS = 6, SeriousAfterS = 6, HoldUpM = 40, ClearAheadM = 40, JunctionM = 120, MinSpeedMps = 8;
 
         public DualKeepLeftRule(LaneGraph graph, DrivingSide side = DrivingSide.Left)
         {
@@ -36,7 +37,8 @@ namespace LToLocal.Rules
         public void Reset()
         {
             _since = double.NaN;
-            _reported = false;
+            _reported = _reportedSerious = false;
+            _holdSince = double.NaN;
         }
 
         private List<int> Members(int group)
@@ -90,7 +92,27 @@ namespace LToLocal.Rules
             }
 
             if (double.IsNaN(_since)) _since = f.Time;
-            if (_reported || f.Time - _since <= AfterS) return;
+            double inLane = f.Time - _since;
+
+            // Faster traffic close behind in your lane (within 40 m, going at least 0.5 m/s faster): you are holding it up.
+            bool holdingUp = false;
+            foreach (var u in users)
+            {
+                Vec2 rel = u.Position - pos;
+                double ahead = rel.Dot(fwd), side = Math.Abs(rel.Dot(left));
+                if (ahead < 0 && ahead > -HoldUpM && side < 1.8 && u.SpeedMps > f.Ego.SpeedMps + 0.5) holdingUp = true;
+            }
+            if (holdingUp) { if (double.IsNaN(_holdSince)) _holdSince = f.Time; } else _holdSince = double.NaN;
+            bool serious = inLane > SeriousAfterS && !double.IsNaN(_holdSince) && f.Time - _holdSince >= 3;
+
+            if (serious && !_reportedSerious)
+            {
+                _reportedSerious = _reported = true;
+                output.Add(new RuleEvent(RuleId, RuleOutcome.Violation, Severity.Serious, f.Time,
+                    "You stayed in the right-hand lane with faster traffic close behind you. Move left when it is safe: the right lane is for overtaking.", Source));
+                return;
+            }
+            if (_reported || inLane <= AfterS) return;
             _reported = true;
             output.Add(new RuleEvent(RuleId, RuleOutcome.Violation, Severity.Driving, f.Time,
                 "Move back into the left-hand lane. On a dual carriageway, stay in the left lane unless you are overtaking.", Source));

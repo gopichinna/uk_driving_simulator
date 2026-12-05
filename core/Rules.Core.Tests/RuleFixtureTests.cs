@@ -23,6 +23,7 @@ namespace LToLocal.Rules.Tests
             public double LimitMph = 30;
             public List<Vec2> Junctions = new List<Vec2>(), SchoolSigns = new List<Vec2>();
             public List<LaneLine> StopLines = new List<LaneLine>();
+            public string Pack = "";
             public double CycleWidth = 1.5;
             public List<Vec2> CrossingCentres = new List<Vec2>();
             public List<(double t, CrossingPhase phase)> Signals = new List<(double, CrossingPhase)>();
@@ -33,7 +34,7 @@ namespace LToLocal.Rules.Tests
 
         private static Env ReadEnv(Dictionary<string, object?> e)
         {
-            var env = new Env { LimitMph = e.Get("speedLimitMph") is double d ? d : 30 };
+            var env = new Env { LimitMph = e.Get("speedLimitMph") is double d ? d : 30, Pack = e.Get("pack") as string ?? "" };
             Vec2 P(object? o) { var q = MiniJson.Obj(o); return new Vec2(MiniJson.Num(q["x"]), MiniJson.Num(q["z"])); }
             if (e.Get("junctionCentres") != null) env.Junctions = MiniJson.Arr(e["junctionCentres"]).Select(P).ToList();
             if (e.Get("schoolSigns") != null) env.SchoolSigns = MiniJson.Arr(e["schoolSigns"]).Select(P).ToList();
@@ -123,6 +124,18 @@ namespace LToLocal.Rules.Tests
                     foreach (var person in p) person.State = person.SpeedMps > 0.3 ? PedState.Crossing : PedState.Waiting;
                     rule.OnFrame(f, u, p, o);
                 };
+            },
+            [DualKeepLeftRule.RuleId] = env =>
+            {
+                // Two lanes along +z, nearside at x = -1.75 and offside at +1.75, in one group; a junction (the lane ends at a node) 100 m on for the ring-road drive.
+                var g = new LaneGraph();
+                double end = env.Pack == "ring_road_practice" ? 100 : 900;
+                int node = g.AddNode("junction", new Vec2(0, end));
+                int near = g.AddLane("near", new[] { new Vec2(-1.75, -300), new Vec2(-1.75, end) }, env.LimitMph, env.Pack == "ring_road_practice" ? node : -1);
+                int off = g.AddLane("off", new[] { new Vec2(1.75, -300), new Vec2(1.75, end) }, env.LimitMph, env.Pack == "ring_road_practice" ? node : -1);
+                g.Segments[near].Group = 1; g.Segments[off].Group = 1;
+                var rule = new DualKeepLeftRule(g);
+                return (in DriverFrame f, IReadOnlyList<RoadUser> u, IReadOnlyList<Pedestrian> p, List<RuleEvent> o) => rule.OnFrame(f, u, o);
             },
             [SchoolSlowRule.RuleId] = env =>
             {

@@ -4,6 +4,7 @@ Kept by Claude. Newest group first. Tick them off (or delete them) once you have
 Everything below passes the automated tests; the phone is the only place these can be judged.
 
 ## Not yet in any build (needs a new build first)
+- [ ] **Keep left on dual carriageways (rule changed).** Staying in the right-hand lane with nothing to overtake now gives a minor fault after 6 s (was 10 s), and a serious one if faster traffic is close behind you for 3 s. Check on the ring road and M54 that this feels fair, not nagging.
 - [ ] **Stopping on zig-zags (new rule `GB.PARK.ZIGZAG`).** Zig-zag lines beside a crossing: stop on them for 2 s with nobody crossing: minor fault; over 3 s: serious. Stopping for someone waiting or crossing, or behind a stopped car, should be fine.
 - [ ] **Amber at crossing lights.** Drive towards lights at about 25 mph; when they turn amber with plenty of room you should stop; going through gives a serious fault. Very close when it turns amber: no fault.
 - [ ] **Stopping on the crossing.** Stop with your front on the crossing for 2 s: minor fault; 4 s: serious.
