@@ -123,5 +123,40 @@ namespace LToLocal.Rules.Tests
             Assert.That(Pass(CrossingPhase.Green, true, 8), Is.Empty);
             Assert.That(Pass(CrossingPhase.Red, false, 8)[0].Severity, Is.EqualTo(Severity.Serious));
         }
+
+        private static List<RuleEvent> Amber(double distanceAtOnset, double speed)
+        {
+            // Lights: green until t = 1, then amber for 3 s; the car starts distanceAtOnset metres (to the line) from the front at t = 1.
+            var line = LaneLine.Across(new Vec2(0, 100), 0);
+            var rule = new LightCrossingRule(new[] { line }, new[] { 0.0 }, (i, t) => t < 1 ? CrossingPhase.Green : t < 4 ? CrossingPhase.Amber : CrossingPhase.Red);
+            var events = new List<RuleEvent>();
+            double frontAtOnset = 100 - distanceAtOnset;
+            for (double t = 0; t < 3.9; t += 0.02)
+            {
+                double front = frontAtOnset + speed * (t - 1);
+                var centre = front - CarBody.HalfLength;
+                rule.OnFrame(new DriverFrame(t, new CarState { X = 0, Z = centre, Heading = 0, SpeedMps = speed }, 0), new List<Pedestrian>(), events);
+            }
+            return events;
+        }
+
+        [Test]
+        public void AvoidableAmberIsAFaultButAnUnstoppableOneIsNot()
+        {
+            Assert.That(Amber(25, 13), Has.Count.EqualTo(1));                       // 13 m/s needs 18.8 m to stop: you could have
+            Assert.That(Amber(25, 13)[0].Severity, Is.EqualTo(Severity.Serious));
+            Assert.That(Amber(10, 13), Is.Empty);                                    // too close to stop comfortably: carry on
+        }
+
+        [Test]
+        public void StoppingOnTheCrossingBlocksItAfterTwoSecondsAndMoreAfterFour()
+        {
+            var line = LaneLine.Across(new Vec2(0, 20), 0);
+            var rule = new LightCrossingRule(new[] { line }, new[] { 0.0 }, (i, t) => CrossingPhase.Green);
+            var events = new List<RuleEvent>();
+            for (double t = 0; t < 6; t += 0.02)
+                rule.OnFrame(new DriverFrame(t, new CarState { X = 0, Z = 21 - CarBody.HalfLength, Heading = 0, SpeedMps = 0 }, 0), new List<Pedestrian>(), events);
+            Assert.That(events.Select(e => e.Severity), Is.EqualTo(new[] { Severity.Driving, Severity.Serious }));
+        }
     }
 }

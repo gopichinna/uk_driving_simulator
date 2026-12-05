@@ -40,7 +40,7 @@ namespace LToLocal.Rules
     /// <summary>
     /// GB.XNG.LIGHT_CROSSINGS (rules 196 to 198): stop at the line when the crossing lights are red. Judged when the car's front crosses the stop line on a
     /// red light: creeping over it slowly (under 2 m/s) is a minor fault, going over it is serious, and going over it at 3 m/s or more with a person
-    /// on the crossing is dangerous. On a flashing amber light (pelican) you must give way to anyone on the crossing: driving over the line with someone there is serious, and dangerous if fast and within 1.5 m. Steady amber is not judged yet. ASSUMPTIONs pending ADI review (docs/specs/r60-rule-specs.md).
+    /// on the crossing is dangerous. On a flashing amber light (pelican) you must give way to anyone on the crossing: driving over the line with someone there is serious, and dangerous if fast and within 1.5 m. Steady amber: going through when you could have stopped comfortably (braking under 4.5 m/s² from where it turned amber) is serious. Stopping still on the crossing for 2 s is minor, 4 s serious. ASSUMPTIONs pending ADI review (docs/specs/r60-rule-specs.md).
     /// </summary>
     public sealed class LightCrossingRule
     {
@@ -53,6 +53,12 @@ namespace LToLocal.Rules
         private readonly Func<int, double, CrossingPhase> _phaseAt;
         private Vec2 _prevFront;
         private bool _hasPrev;
+        // For each stop line: the distance and speed when its light turned amber, and how long the car has sat still on its crossing.
+        private readonly Dictionary<int, (double distance, double speed)> _amberOnset = new Dictionary<int, (double, double)>();
+        private readonly Dictionary<int, CrossingPhase> _lastPhase = new Dictionary<int, CrossingPhase>();
+        private readonly Dictionary<int, double> _stillSince = new Dictionary<int, double>();
+        private readonly HashSet<int> _blockReported = new HashSet<int>();
+        public double AmberDecelMps2 = 4.5, DeckM = 4.0, BlockMinorS = 2.0, BlockSeriousS = 4.0;
         /// <summary>True from the first frame the car is in the lane until it leaves it (for the HUD hint).</summary>
 
         public LightCrossingRule(IReadOnlyList<LaneLine> stopLines, IReadOnlyList<double> headings, Func<int, double, CrossingPhase> phaseAt)
@@ -60,17 +66,54 @@ namespace LToLocal.Rules
             _lines = stopLines; _headings = headings; _phaseAt = phaseAt;
         }
 
-        public void Reset() => _hasPrev = false;
+        public void Reset()
+        {
+            _hasPrev = false; _amberOnset.Clear(); _lastPhase.Clear(); _stillSince.Clear(); _blockReported.Clear();
+        }
 
         public void OnFrame(in DriverFrame f, IReadOnlyList<Pedestrian> people, List<RuleEvent> output)
         {
             Vec2 front = CarBody.Front(f.Ego);
+            for (int i = 0; i < _lines.Count; i++)
+            {
+                var fwd = Vec2.FromHeading(_headings[i]);
+                double ahead = (_lines[i].Mid - front).Dot(fwd);       // metres to the line (negative once over it)
+                bool facing = Math.Abs(LaneGraph.Angle(f.Ego.Heading - _headings[i])) <= 0.8;
+                var now = _phaseAt(i, f.Time);
+                if (_lastPhase.TryGetValue(i, out var before) && before != CrossingPhase.Amber && now == CrossingPhase.Amber && facing && ahead > 0 && ahead < 60)
+                    _amberOnset[i] = (ahead, f.Ego.SpeedMps);
+                _lastPhase[i] = now;
+
+                // Sitting still on the crossing itself (between the line and 4 m beyond it) blocks it.
+                double lateral = Math.Abs((front - _lines[i].Mid).Dot(fwd.LeftNormal));
+                bool onDeck = facing && ahead <= 0 && ahead > -DeckM && lateral < 5;
+                if (onDeck && f.Ego.SpeedMps < 0.3)
+                {
+                    if (!_stillSince.ContainsKey(i)) _stillSince[i] = f.Time;
+                    double still = f.Time - _stillSince[i];
+                    if (still >= BlockSeriousS && _blockReported.Add(i + 100000))
+                        output.Add(new RuleEvent(RuleId, RuleOutcome.Violation, Severity.Serious, f.Time,
+                            "You stopped on the crossing for several seconds. Keep it clear: stop behind the line if you cannot get across.", Source));
+                    else if (still >= BlockMinorS && still < BlockSeriousS && _blockReported.Add(i))
+                        output.Add(new RuleEvent(RuleId, RuleOutcome.Violation, Severity.Driving, f.Time,
+                            "You stopped on the crossing. Keep it clear: stop behind the line if you cannot get across.", Source));
+                }
+                else { _stillSince.Remove(i); _blockReported.Remove(i); _blockReported.Remove(i + 100000); }
+            }
             if (_hasPrev)
                 for (int i = 0; i < _lines.Count; i++)
                 {
                     if (!_lines[i].CrossedBy(_prevFront, front)) continue;
                     if (Math.Abs(LaneGraph.Angle(f.Ego.Heading - _headings[i])) > 0.8) continue;   // not driving the way the line faces
                     var phase = _phaseAt(i, f.Time);
+                    if (phase == CrossingPhase.Amber)
+                    {
+                        // Steady amber means stop unless you are so close that stopping would be unsafe (more than 4.5 m/s² of braking).
+                        if (_amberOnset.TryGetValue(i, out var on) && on.distance >= on.speed * on.speed / (2 * AmberDecelMps2) && on.speed > 3)
+                            output.Add(new RuleEvent(RuleId, RuleOutcome.Violation, Severity.Serious, f.Time,
+                                "The crossing lights turned amber when you could have stopped, and you went through. Amber means stop if you safely can.", Source));
+                        continue;
+                    }
                     if (phase != CrossingPhase.Red && phase != CrossingPhase.FlashingAmber) continue;
                     double v = f.Ego.SpeedMps;
                     var centre = front + Vec2.FromHeading(_headings[i]) * CrossingCentreM;

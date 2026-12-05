@@ -4,6 +4,9 @@ Kept by Claude. Newest group first. Tick them off (or delete them) once you have
 Everything below passes the automated tests; the phone is the only place these can be judged.
 
 ## Not yet in any build (needs a new build first)
+- [ ] **Stopping on zig-zags (new rule `GB.PARK.ZIGZAG`).** Zig-zag lines beside a crossing: stop on them for 2 s with nobody crossing: minor fault; over 3 s: serious. Stopping for someone waiting or crossing, or behind a stopped car, should be fine.
+- [ ] **Amber at crossing lights.** Drive towards lights at about 25 mph; when they turn amber with plenty of room you should stop; going through gives a serious fault. Very close when it turns amber: no fault.
+- [ ] **Stopping on the crossing.** Stop with your front on the crossing for 2 s: minor fault; 4 s: serious.
 - [ ] **Settings layout.** The bottom buttons are now two rows of three: Copy bug report, How to play, What's new; then Credits, Show welcome. Check nothing overlaps the Close button or runs off the screen, on your phone.
 - [ ] **Credits page** (Settings > Credits): the OpenStreetMap, Highway Code, coach voice (CC BY 4.0) and sound credits read well and scroll. The voice credit is a licence requirement, so tell me if it is cut off.
 - [ ] **Hints at the top of the screen** for the new things: "Bus lane: keep out while it is in use", "Cycle lane: keep out", and at signalled crossings (within about 40 m) the light state, such as "Crossing lights red: stop at the line". Check they appear at the right time and do not hide the road.
