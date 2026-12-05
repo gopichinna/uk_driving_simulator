@@ -1,0 +1,143 @@
+{
+  "lessonFormatVersion": "0.1",
+  "id": "gb-s8-50-mock-test-c-birmingham",
+  "stage": 8,
+  "order": 50,
+  "title": "Mock test C: Birmingham",
+  "titleKey": "lesson.gb-s8-50-mock-test-c-birmingham.title",
+  "difficulty": 3,
+  "estimatedMinutes": 15,
+  "summary": "Take a full Birmingham city-centre mock test on connected lap routes.",
+  "freeTier": false,
+  "learnCard": {
+    "blocks": [
+      "Mock test C runs on Birmingham city-centre lap routes with real bus lanes.",
+      "Stay within 15 driving faults and zero serious or dangerous faults.",
+      "Follow crossings, speed limits, and roundabout lanes without coaching prompts."
+    ],
+    "blockKeys": [
+      "lesson.gb-s8-50-mock-test-c-birmingham.card.1",
+      "lesson.gb-s8-50-mock-test-c-birmingham.card.2",
+      "lesson.gb-s8-50-mock-test-c-birmingham.card.3"
+    ],
+    "ruleIds": [
+      "GB.POS.KEEP_LEFT",
+      "GB.BUS.LANE_HOURS",
+      "GB.XNG.LIGHT_CROSSINGS",
+      "GB.RBT.STAY_IN_LANE",
+      "GB.SPD.OVER_LIMIT"
+    ],
+    "govUkUrl": "https://www.gov.uk/driving-test/driving-test-faults-result",
+    "diagram": "content/lessons/gb/diagrams/gb-s8-50-mock-test-c-birmingham.png"
+  },
+  "scenarios": [
+    {
+      "id": "s8_50_mock_c_bham_city",
+      "course": "birmingham-centre",
+      "anchor": "start",
+      "goal": "Drive the Birmingham city lap with at most 15 driving faults and zero serious faults.",
+      "rulesJudged": [
+        "GB.POS.KEEP_LEFT",
+        "GB.BUS.LANE_HOURS",
+        "GB.XNG.LIGHT_CROSSINGS",
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.45,
+          0.65
+        ],
+        "cyclistShare": 0.15,
+        "pedestrianIntent": "random",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 15,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s8_50_mock_c_bham_rbt",
+      "course": "birmingham-centre",
+      "anchor": "join",
+      "goal": "Complete the Birmingham roundabout lap following independent route directions.",
+      "rulesJudged": [
+        "GB.RBT.STAY_IN_LANE",
+        "GB.RBT.GIVE_WAY_RIGHT",
+        "GB.XNG.ZEBRA",
+        "GB.GAP.TWO_SECOND"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.5,
+          0.7
+        ],
+        "cyclistShare": 0.15,
+        "pedestrianIntent": "random",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 15,
+        "maxSerious": 0
+      }
+    }
+  ],
+  "variants": [
+    {
+      "id": "s8_50_mock_c_bham_city_b",
+      "course": "birmingham-centre",
+      "anchor": "start",
+      "label": "Peak hour",
+      "blurb": "Pass Mock Test C in peak Birmingham traffic.",
+      "goal": "Replay variant: Pass Mock Test C in peak Birmingham city traffic.",
+      "rulesJudged": [
+        "GB.POS.KEEP_LEFT",
+        "GB.BUS.LANE_HOURS",
+        "GB.GAP.TWO_SECOND"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.65,
+          0.85
+        ],
+        "cyclistShare": 0.2,
+        "pedestrianIntent": "random",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 15,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s8_50_mock_c_bham_city_c",
+      "course": "birmingham-centre",
+      "anchor": "start",
+      "label": "Evening test",
+      "blurb": "Complete Mock Test C in dusk city lighting.",
+      "goal": "Replay variant: Pass Mock Test C in dusk Birmingham traffic.",
+      "rulesJudged": [
+        "GB.XNG.LIGHT_CROSSINGS",
+        "GB.XNG.ZEBRA",
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.45,
+          0.65
+        ],
+        "cyclistShare": 0.1,
+        "pedestrianIntent": "random",
+        "timeOfDay": "dusk"
+      },
+      "passCriteria": {
+        "maxMinor": 15,
+        "maxSerious": 0
+      }
+    }
+  ],
+  "recap": [
+    "Watch bus lane hours and crossing lights closely in busy city centres.",
+    "One serious or dangerous fault ends a mock test pass."
+  ]
+}

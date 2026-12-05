@@ -147,6 +147,31 @@
       },
       "label": "Busier road",
       "blurb": "Handle heavier traffic with tighter minor-fault limits."
+    },
+    {
+      "id": "s5_35_nsl_single_d",
+      "course": "rural_practice",
+      "anchor": "start",
+      "label": "Rainy dusk",
+      "blurb": "Wet roads in fading dusk light.",
+      "goal": "Replay variant: Drive safely within the 60 mph two-way road national limit.",
+      "rulesJudged": [
+        "GB.SPD.OVER_LIMIT",
+        "GB.POS.KEEP_LEFT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.45,
+          0.65
+        ],
+        "cyclistShare": 0.05,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "dusk"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
     }
   ],
   "recap": [

@@ -181,5 +181,85 @@
   "difficulty": 2,
   "estimatedMinutes": 12,
   "summary": "Coventry's ring road links fast multi-lane slip roads with busy town streets.",
-  "titleKey": "lesson.gb-s4-32-coventry-ring-road.title"
+  "titleKey": "lesson.gb-s4-32-coventry-ring-road.title",
+  "variants": [
+    {
+      "id": "s4_32_cov_ring_lanes_b",
+      "course": "coventry",
+      "anchor": "start",
+      "label": "Rainy dusk",
+      "blurb": "Wet roads in fading dusk light.",
+      "goal": "Replay variant: Keep left on the ring road and signal before changing lanes.",
+      "rulesJudged": [
+        "GB.POS.KEEP_LEFT",
+        "GB.SIG.TIMELY",
+        "GB.OBS.LANE_CHANGE"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.45,
+          0.65
+        ],
+        "cyclistShare": 0.05,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "dusk"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s4_32_cov_ring_lanes_c",
+      "course": "coventry",
+      "anchor": "start",
+      "label": "Faster flow",
+      "blurb": "Higher traffic flow on the main road.",
+      "goal": "Replay variant: Keep left on the ring road and signal before changing lanes.",
+      "rulesJudged": [
+        "GB.POS.KEEP_LEFT",
+        "GB.SIG.TIMELY",
+        "GB.OBS.LANE_CHANGE"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.55,
+          0.75
+        ],
+        "cyclistShare": 0.05,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s4_32_cov_ring_lanes_d",
+      "course": "coventry",
+      "anchor": "start",
+      "label": "Dusk traffic",
+      "blurb": "Fading light with dipped headlights.",
+      "goal": "Replay variant: Keep left on the ring road and signal before changing lanes.",
+      "rulesJudged": [
+        "GB.POS.KEEP_LEFT",
+        "GB.SIG.TIMELY",
+        "GB.OBS.LANE_CHANGE"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.45,
+          0.65
+        ],
+        "cyclistShare": 0.05,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "dusk"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    }
+  ]
 }

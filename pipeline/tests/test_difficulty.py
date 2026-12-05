@@ -12,7 +12,7 @@ SCENARIOS_DIR = REPO_ROOT / "content" / "scenarios" / "gb"
 
 def test_every_lesson_has_valid_difficulty_ladder() -> None:
     lesson_files = sorted(LESSONS_DIR.glob("[0-9][0-9]-*.json"))
-    assert len(lesson_files) == 48
+    assert len(lesson_files) == 51
 
     for lf in lesson_files:
         lesson = json.loads(lf.read_text(encoding="utf-8"))
@@ -36,7 +36,7 @@ def test_ten_central_scenarios_have_b_and_c_variants() -> None:
         lesson = json.loads(lf.read_text(encoding="utf-8"))
         for v in lesson.get("variants", []):
             vid = v["id"]
-            assert vid.endswith(("_b", "_c")), f"{lf.name}: unexpected variant id {vid}"
+            assert vid.endswith(("_b", "_c", "_d")), f"{lf.name}: unexpected variant id {vid}"
             sdata = validate_scenario_file(SCENARIOS_DIR / f"{vid}.json")
             assert sdata["scenarioId"] == vid
             variant_bases.add(vid[:-2])

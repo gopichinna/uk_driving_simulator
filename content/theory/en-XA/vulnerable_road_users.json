@@ -1,0 +1,167 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "vulnerable_road_users",
+  "title": "[Vúlnéráblé róád úsérs ~~~~~~~~~]",
+  "questions": [
+    {
+      "id": "tc_vru_1",
+      "question": "[Hów múch róóm shóúld yóú léávé whén óvértákíng á cyclíst át úp tó 30 mph? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Át léást 1.5 métrés (5 féét) ~~~~~~~~~~~~]",
+        "[Át léást 0.5 métrés ~~~~~~~~]",
+        "[Júst énóúgh tó cléár théír hándlébárs ~~~~~~~~~~~~~~~]",
+        "[Nó éxtrá róóm íf théy áré ín á cyclé láné ~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 163: Léávé át léást 1.5 métrés whén pássíng cyclísts át úp tó 30 mph. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.VRU.PASS_CYCLIST"
+      ],
+      "hcRule": "163"
+    },
+    {
+      "id": "tc_vru_2",
+      "question": "[Whát shóúld yóú dó whén pássíng á hórsé rídér ón á cóúntry róád? ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Slów dówn tó át móst 10 mph ánd páss wíth át léást 2 métrés spácé ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Rév yóúr éngíné só théy héár yóú cómíng ~~~~~~~~~~~~~~~~]",
+        "[Páss qúíckly át 30 mph tó spénd léss tímé bésídé thém ~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Sóúnd yóúr hórn tó wárn thé hórsé ~~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 215: Páss hórsés slówly (úndér 10 mph) ánd léávé át léást 2 métrés. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.VRU.PASS_PEDESTRIAN"
+      ],
+      "hcRule": "215"
+    },
+    {
+      "id": "tc_vru_3",
+      "question": "[Á pédéstríán ís wáítíng ón thé kérb át á zébrá cróssíng. Whát shóúld yóú dó? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Slów dówn ánd bé réády tó stóp tó lét thém cróss ~~~~~~~~~~~~~~~~~~~~]",
+        "[Kéép drívíng únléss théy stép óntó thé strípés ~~~~~~~~~~~~~~~~~~~]",
+        "[Wávé thém ácróss whílé stíll móvíng ~~~~~~~~~~~~~~]",
+        "[Flásh yóúr héádlíghts tó téll thém tó wáít ~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 195: Bé réády tó stóp whén sóméóné wáíts át á zébrá cróssíng. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.XNG.ZEBRA"
+      ],
+      "hcRule": "195"
+    },
+    {
+      "id": "tc_vru_4",
+      "question": "[Why shóúld yóú léávé éxtrá spácé béhínd á mótórcyclíst ín wét wéáthér? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Théy cán bráké ór slíp súddénly ón wét dráíns ánd róád márkíngs ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Mótórcyclés cánnót úsé théír bráké líghts ín ráín ~~~~~~~~~~~~~~~~~~~~]",
+        "[Théy áré réqúíréd tó stóp át évéry júnctíón ~~~~~~~~~~~~~~~~~~]",
+        "[Théy álwáys rídé ín thé míddlé óf thé láné ~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 211: Mótórcyclísts áré vúlnéráblé tó slíppéry súrfácés ánd súddén stóps. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.GAP.TWO_SECOND"
+      ],
+      "hcRule": "211"
+    },
+    {
+      "id": "tc_vru_5",
+      "question": "[Hów shóúld yóú páss pédéstríáns wálkíng ín thé róád wíth nó pávémént? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Slów dówn ánd léávé át léást 2 métrés óf spácé ~~~~~~~~~~~~~~~~~~~]",
+        "[Páss át nórmál spééd ás clósé tó thé céntré líné ás néédéd ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Sóúnd yóúr hórn só théy stép íntó thé hédgé ~~~~~~~~~~~~~~~~~~]",
+        "[Flásh yóúr líghts tó cláím príóríty ~~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 163: Gívé pédéstríáns wálkíng ín thé róád át léást 2 métrés spácé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.VRU.PASS_PEDESTRIAN"
+      ],
+      "hcRule": "163"
+    },
+    {
+      "id": "tc_vru_6",
+      "question": "[Yóú séé á schóól cróssíng pátról hóldíng úp á Stóp sígn. Whát múst yóú dó? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Stóp ánd wáít úntíl théy lówér thé sígn ánd stép cléár ~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Slów dówn ánd édgé pást óncé chíldrén réách thé míddlé ~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Stóp ónly íf chíldrén áré stíll ón thé cróssíng ~~~~~~~~~~~~~~~~~~~]",
+        "[Drívé ón íf tráffíc líghts néárby áré gréén ~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 210: Yóú múst stóp whén á schóól cróssíng pátról shóws á Stóp sígn. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.XNG.SCHOOL_PATROL"
+      ],
+      "hcRule": "210"
+    },
+    {
+      "id": "tc_vru_7",
+      "question": "[Hów shóúld yóú óvértáké á cyclíst whén drívíng fástér thán 30 mph? ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Léávé évén móré spácé thán 1.5 métrés, ór wáít úntíl sáfé ~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Páss át 0.5 métrés íf nó óncómíng cár ís néár ~~~~~~~~~~~~~~~~~~]",
+        "[Sóúnd yóúr hórn béfóré pássíng ~~~~~~~~~~~~]",
+        "[Stráddlé thé cyclé láné líné ~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 163: Gívé cyclísts évén móré róóm át spééds óvér 30 mph. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.VRU.PASS_CYCLIST"
+      ],
+      "hcRule": "163"
+    },
+    {
+      "id": "tc_vru_8",
+      "question": "[Why shóúld yóú lóók cáréfúlly fór chíldrén néár párkéd cárs óútsídé á schóól? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Párkéd cárs hídé smáll chíldrén whó máy stép óút súddénly ~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Chíldrén álwáys úsé zébrá cróssíngs néár schóóls ~~~~~~~~~~~~~~~~~~~~]",
+        "[Schóól zónés hávé nó spééd límíts ~~~~~~~~~~~~~~]",
+        "[Párkéd cárs hávé príóríty óvér móvíng tráffíc ~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 208: Drívé slówly néár schóóls ánd wátch fór chíldrén bétwéén párkéd cárs. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.SCH.SLOW"
+      ],
+      "hcRule": "208"
+    },
+    {
+      "id": "tc_vru_9",
+      "question": "[Ón á róúndábóút, á cyclíst ís áhéád ín thé léft láné sígnállíng ríght. Whát shóúld yóú dó? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Gívé thém plénty óf róóm ánd dó nót óvértáké ón thé róúndábóút ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Óvértáké thém qúíckly ón thé ínsídé ~~~~~~~~~~~~~~]",
+        "[Púll álóngsídé thém só théy spééd úp ~~~~~~~~~~~~~~~]",
+        "[Sóúnd yóúr hórn tó téll thém tó móvé léft ~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 186: Gívé cyclísts éxtrá spácé ón róúndábóúts ánd stáy béhínd. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.VRU.PASS_CYCLIST"
+      ],
+      "hcRule": "186"
+    },
+    {
+      "id": "tc_vru_10",
+      "question": "[Úndér thé róád úsér híérárchy, whó hás thé híghést dúty tó rédúcé dángér? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Drívérs óf lárgér véhíclés tówárds pédéstríáns, cyclísts, ánd hórsé rídérs ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Pédéstríáns tówárds cárs ánd lórríés ~~~~~~~~~~~~~~~]",
+        "[Cyclísts tówárds búsés ánd váns ~~~~~~~~~~~~~]",
+        "[Áll róád úsérs sháré ídéntícál réspónsíbílíty régárdléss óf véhíclé sízé ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé H1: Drívérs óf véhíclés thát cán cáúsé thé gréátést hárm cárry thé móst réspónsíbílíty. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.VRU.PASS_PEDESTRIAN"
+      ],
+      "hcRule": "H1"
+    }
+  ]
+}

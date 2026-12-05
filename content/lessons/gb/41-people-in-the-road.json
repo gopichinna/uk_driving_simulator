@@ -148,6 +148,31 @@
         "maxMinor": 1,
         "maxSerious": 0
       }
+    },
+    {
+      "id": "s4_41_ped_rural_clear_d",
+      "course": "rural_practice",
+      "anchor": "start",
+      "label": "Rainy dusk",
+      "blurb": "Wet roads in fading dusk light.",
+      "goal": "Replay variant: Slow down and leave two metres past pedestrians on an unpaved lane.",
+      "rulesJudged": [
+        "GB.VRU.PASS_PEDESTRIAN",
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.45,
+          0.65
+        ],
+        "cyclistShare": 0.05,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "dusk"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
     }
   ],
   "recap": [

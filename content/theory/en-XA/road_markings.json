@@ -1,0 +1,167 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "road_markings",
+  "title": "[Róád márkíngs ~~~~~~]",
+  "questions": [
+    {
+      "id": "tc_rm_1",
+      "question": "[Whát dóés á sólíd whíté céntré líné ón yóúr sídé méán? ~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Dó nót cróss ór stráddlé thé líné éxcépt fór állówéd túrns ór pássíng státíónáry óbstáclés ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Yóú máy cróss fréély tó óvértáké slówér móvíng cárs ~~~~~~~~~~~~~~~~~~~~~]",
+        "[Théy márk á 20 mph schóól zóné ~~~~~~~~~~~~]",
+        "[Théy méán nó wáítíng át níght ónly ~~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 129: Dó nót cróss á sólíd whíté céntré líné tó óvértáké móvíng tráffíc. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.POS.KEEP_LEFT"
+      ],
+      "hcRule": "129"
+    },
+    {
+      "id": "tc_rm_2",
+      "question": "[Whát dó whíté zíg-zág línés ón bóth sídés óf á zébrá cróssíng méán? ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Nó párkíng ánd nó óvértákíng ín thé cóntrólléd áréá ~~~~~~~~~~~~~~~~~~~~~]",
+        "[Slów dówn tó 20 mph ónly ~~~~~~~~~~]",
+        "[Wáítíng ís állówéd fór úp tó 5 mínútés ~~~~~~~~~~~~~~~~]",
+        "[Cyclísts múst dísmóúnt ~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 191: Névér párk ór óvértáké ón cróssíng zíg-zág línés. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.XNG.ZIGZAG_OVERTAKE"
+      ],
+      "hcRule": "191"
+    },
+    {
+      "id": "tc_rm_3",
+      "question": "[Whát dóés á sólíd whíté líné sépárátíng á cyclé láné fróm thé máín láné méán? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Dó nót drívé ór párk ín thé cyclé láné dúríng íts ópérátíng hóúrs ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Drívé ín ít whénévér thé máín láné ís fúll ~~~~~~~~~~~~~~~~~]",
+        "[Ít márks á bús-ónly láné ~~~~~~~~~~]",
+        "[Ít méáns cyclés múst gívé wáy tó cárs ~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 140: Kéép óút óf á mándátóry cyclé láné wíth á sólíd whíté líné. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.VRU.CYCLE_LANE_SOLID"
+      ],
+      "hcRule": "140"
+    },
+    {
+      "id": "tc_rm_4",
+      "question": "[Whát dóés á dáshéd whíté líné bésídé á cyclé láné méán? ~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Dó nót drívé ór párk ín ít únléss únávóídáblé ~~~~~~~~~~~~~~~~~~]",
+        "[Cárs hávé príóríty ínsídé thé cyclé láné ~~~~~~~~~~~~~~~~]",
+        "[Ít ís ónly fór mótórcyclés ~~~~~~~~~~~]",
+        "[Yóú múst stóp béfóré cróssíng ít ~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 140: Ávóíd drívíng ín á brókén-líné cyclé láné únléss únávóídáblé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.VRU.CYCLE_LANE_BROKEN"
+      ],
+      "hcRule": "140"
+    },
+    {
+      "id": "tc_rm_5",
+      "question": "[Whát dóés á thíck sólíd whíté líné ácróss thé róád bésídé á bús láné méán? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Kéép óút óf thé bús láné dúríng íts áctívé hóúrs ~~~~~~~~~~~~~~~~~~~~]",
+        "[Á Stóp sígn ís páíntéd áhéád ~~~~~~~~~~~~]",
+        "[Pédéstríáns cróss héré ~~~~~~~~~]",
+        "[Spééd límít ís 40 mph ~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 141: Á sólíd whíté líné márks á bús láné yóú múst stáy óút óf. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.BUS.LANE_HOURS"
+      ],
+      "hcRule": "141"
+    },
+    {
+      "id": "tc_rm_6",
+      "question": "[Whén máy yóú éntér á yéllów críss-cróss bóx júnctíón? ~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Ónly whén yóúr éxít ís cléár, únléss wáítíng tó túrn ríght ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Whénévér thé tráffíc líght ís gréén, évén íf yóúr éxít ís blóckéd ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Ónly whén fóllówíng á bús ~~~~~~~~~~]",
+        "[Névér úndér ány círcúmstáncés ~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 174: Dó nót éntér á bóx júnctíón únléss yóúr éxít ís cléár. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.JCT.BOX"
+      ],
+      "hcRule": "174"
+    },
+    {
+      "id": "tc_rm_7",
+      "question": "[Whát dó dóúblé brókén whíté línés ácróss yóúr láné át á júnctíón méán? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Gívé wáy tó tráffíc ón thé májór róád ~~~~~~~~~~~~~~~]",
+        "[Cómé tó á fúll stóp évén íf cléár ~~~~~~~~~~~~~~]",
+        "[Nó éntry áhéád ~~~~~~]",
+        "[Bóx júnctíón stárts héré ~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 172: Dóúblé brókén línés márk á Gívé Wáy líné. ~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.JCT.GIVE_WAY"
+      ],
+      "hcRule": "172"
+    },
+    {
+      "id": "tc_rm_8",
+      "question": "[Whát dóés á sínglé sólíd whíté líné ácróss yóúr láné át á Stóp sígn méán? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Stóp cómplétély béhínd thé líné béfóré móvíng ón ~~~~~~~~~~~~~~~~~~~~]",
+        "[Gívé wáy ónly íf tráffíc ís áppróáchíng ~~~~~~~~~~~~~~~~]",
+        "[Slów dówn tó 10 mph ánd róll thróúgh ~~~~~~~~~~~~~~~]",
+        "[Wáít ónly íf á pédéstríán ís néár ~~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 171: Cómé tó á cómplété stóp béhínd thé sólíd Stóp líné. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.JCT.STOP_SIGN"
+      ],
+      "hcRule": "171"
+    },
+    {
+      "id": "tc_rm_9",
+      "question": "[Whát ís thé páíntéd cyclé bóx áhéád óf tráffíc líghts cálléd? ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Án ádváncéd stóp líné whéré cárs múst stóp át thé fírst líné ón réd ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Á wáítíng bóx fór mótórcyclés ónly ~~~~~~~~~~~~~~]",
+        "[Á bús lóádíng báy ~~~~~~~]",
+        "[Á pédéstríán réfúgé ~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 178: Stóp át thé fírst whíté líné íf thé líghts túrn réd. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.TL.ASL"
+      ],
+      "hcRule": "178"
+    },
+    {
+      "id": "tc_rm_10",
+      "question": "[Whát dó dóúblé yéllów línés bésídé thé kérb méán? ~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Nó wáítíng ór párkíng át ány tímé ~~~~~~~~~~~~~~]",
+        "[Párkíng állówéd ón Súndáys ~~~~~~~~~~~]",
+        "[Lóádíng ónly fór cárs ~~~~~~~~~]",
+        "[Á 20 mph spééd zóné ~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 238: Dóúblé yéllów línés méán nó wáítíng át ány tímé. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.PARK.DOUBLE_YELLOW"
+      ],
+      "hcRule": "238"
+    }
+  ]
+}

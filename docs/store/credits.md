@@ -4,6 +4,7 @@ L to Local uses open map data, UK public sector information, open-source softwar
 
 ## Maps
 - **OpenStreetMap:** Map data © OpenStreetMap contributors, licensed under the **Open Database Licence (ODbL-1.0)** — https://opendatacommons.org/licenses/odbl/1-0/
+- **Derived Road Packs:** All city packs under `content/cities/` are Derivative Databases available under ODbL-1.0 (`docs/store/odbl-notice.md`).
 - **Copyright notice:** https://www.openstreetmap.org/copyright
 
 ## Road Rules & Traffic Signs
