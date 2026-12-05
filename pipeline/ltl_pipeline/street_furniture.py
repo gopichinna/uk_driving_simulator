@@ -218,7 +218,7 @@ def build_bus_stops_and_warnings(
     origin_lon = float(pack["origin"]["lon"])
     proj = LocalProjection(origin_lat, origin_lon)
 
-    fetch_res = fetch_extract(config["extract"]["pbf_url"])
+    fetch_res = fetch_extract(config["extract"]["pbf_url"], config["extract"].get("md5_url"))
     handler = _FurnitureHandler(config["bbox"])
     handler.apply_file(str(fetch_res.pbf_path), locations=True)
 

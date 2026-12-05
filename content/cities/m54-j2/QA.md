@@ -25,3 +25,4 @@
 - Tagged links: 18 / 411 (4.38%)
 - Restriction entries: 21
 - Coverage note: OSM rarely tags kerbside yellow lines; where untagged, the game can assume no stopping within 10 m of junctions (Rule 243), on crossing zig-zags (Rule 191), and on red/clearway primary arteries.
+- World props: street_lights=140, trees=1200, crossing_furniture=45, small_furniture=660
