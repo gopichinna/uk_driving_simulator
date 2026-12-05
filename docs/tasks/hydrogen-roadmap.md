@@ -619,6 +619,24 @@ Branch: `hydrogen/r69-difficulty-welsh-support`. Start after R68.
 - [ ] R69.4 **FAQ.** `docs/store/faq.md`: 20 questions a new player would ask (does this replace lessons, is it the real test, why is a fault a fault, can I use it offline, which UK countries, what is Easy/Medium/Hard, why 18+, how is my data used), each answered in under 60 words in B1 English with no claims that need evidence.
 - [ ] R69.5 **Wrap-up.** Regenerate reports, dated note in `docs/08` §6, `ruff`, `pytest`, readability linter green; one PR per round titled `Hydrogen R68:` and `Hydrogen R69:`.
 
+## Round 70: a Birmingham lesson and mock test, parking lesson, sign and marking theory, licence notice (content + docs)
+Branch: `hydrogen/r70-birmingham-parking-signs`. Start after R69. R64 and R65 are merged; Claude is building the `GB.PARK.*` rules and the extra crossing-light cases against your fixtures.
+
+- [ ] R70.1 **Birmingham lesson and mock test C.** Optional lesson "City centre driving" (3 scenarios on `birmingham-centre` using its bus lanes, cycle lanes, signalled and zebra crossings and a ring-road section, anchors validated by the existing checks) and a Mock Test C on a `lap.json` route there, with quiz, voice, diagram, badge, two variants with labels, difficulty, minutes, summary, `progression.json` and `rule_index.json`.
+- [ ] R70.2 **Parking and stopping lesson.** Optional lesson (after the `GB.PARK.*` rules, using `parking_restrictions.json`): 3 scenarios on packs where that data has entries, quiz, voice (`.v2`, `.v3`, `.tip`), diagram, badge, two variants, difficulty, minutes, summary, index entries. Where OSM has too little parking data for a scenario, say so in `docs/specs/lesson-route-check.md` and choose another pack.
+- [ ] R70.3 **Sign and marking theory sets.** Three original 10-question sets for `content/theory/`: "Warning signs", "Regulatory signs" (speed, no entry, give way, stop) and "Road markings" (lines, zig-zags, bus and cycle lanes, box markings), described in words (no DVSA images or wording), four options each, a one-line reason, `ruleIds`, Highway Code rule numbers checked, `en-XA`.
+- [ ] R70.4 **Licence notice.** `docs/store/odbl-notice.md`: what ODbL obliges for a game that ships road packs derived from OpenStreetMap (attribution text and where it is shown, share-alike for the derived database, what can stay proprietary), in plain English with the sources; update `content/ATTRIBUTIONS.md` and the credits text; a test that each pack's `SOURCE.md` carries the attribution line. Mark anything for a lawyer `OWNER:`.
+- [ ] R70.5 **Roadmap refresh.** Update `docs/06-roadmap-and-risks.md` and `docs/07-prototype-plan.md` to the real state (use `docs/08` §6, `docs/CONTENT_HEALTH.md`, `docs/CHANGELOG.md`): what is done, what is next, new risks (OSM data gaps, one tester, rules thresholds still `ASSUMPTION` pending an instructor), and a short "next 3 builds" plan.
+
+## Round 71: more theory, variants, health, accessibility keys (content)
+Branch: `hydrogen/r71-theory-variants-a11y`. Start after R70.
+
+- [ ] R71.1 **Two more theory sets.** "Junction priority" and "Vulnerable road users" (people walking, cyclists, horses, motorcyclists, children), original, 10 questions each, same checks.
+- [ ] R71.2 **Third variant for stage 4 and 5 lessons.** Every optional or required lesson in stages 4 and 5 with fewer than three variants gets a third (labelled, different traffic or conditions, using the entries in `content/conditions.json` from R66.3), with the same checks as before.
+- [ ] R71.3 **Content health pass.** Refresh `docs/CONTENT_HEALTH.md` and fix the five gaps that block the most lessons, as in R61.4.
+- [ ] R71.4 **Accessibility keys.** From the R63.1 audit (`docs/specs/accessibility-audit.md`), add every missing `a11y.*` key for the screens listed there (Rules, rule card, revision, What's new, How to play, theory test, Credits, first-run, Settings) with `en-XA`, and write each as a short description for a screen reader (what it is and what it does, at most 15 words); list the keys with the screen and control in `docs/specs/a11y-keys-to-wire.md` so Claude can attach them.
+- [ ] R71.5 **Wrap-up.** Regenerate reports, dated note in `docs/08` §6, `ruff`, `pytest`, readability linter green; one PR per round titled `Hydrogen R70:` and `Hydrogen R71:`.
+
 ---
 
 ## Requests from Claude
