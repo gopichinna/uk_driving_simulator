@@ -26,6 +26,7 @@ namespace LToLocal.Game
             if (m == Mode.TextPage) return ref _pageScroll;
             if (m == Mode.SignsHome) return ref _signsScroll;
             if (m == Mode.TestSheet) return ref _sheetScroll;
+            if (m == Mode.Today) return ref _todayScroll;
             if (m == Mode.HazardMenu || m == Mode.HazardResult || m == Mode.HazardTestResult) return ref _hazScroll;
             if (m == Mode.HcHome) return ref _hcScroll;
             if (m == Mode.PracticeNext) return ref _practiceScroll;
@@ -39,7 +40,7 @@ namespace LToLocal.Game
 
         private void UpdateTouchScroll()
         {
-            if (_mode != Mode.LessonMenu && _mode != Mode.TheoryMenu && _mode != Mode.RulesList && _mode != Mode.TextPage && _mode != Mode.SignsHome && _mode != Mode.SignList && _mode != Mode.TestSheet && _mode != Mode.HazardMenu && _mode != Mode.HazardResult && _mode != Mode.HazardTestResult && _mode != Mode.SignDriveList && _mode != Mode.SignDriveResult && _mode != Mode.PracticeNext && _mode != Mode.HcHome && _mode != Mode.HcList && _mode != Mode.HcRule && _mode != Mode.KnowledgeList)
+            if (_mode != Mode.LessonMenu && _mode != Mode.TheoryMenu && _mode != Mode.RulesList && _mode != Mode.TextPage && _mode != Mode.SignsHome && _mode != Mode.SignList && _mode != Mode.TestSheet && _mode != Mode.HazardMenu && _mode != Mode.HazardResult && _mode != Mode.Today && _mode != Mode.HazardTestResult && _mode != Mode.SignDriveList && _mode != Mode.SignDriveResult && _mode != Mode.PracticeNext && _mode != Mode.HcHome && _mode != Mode.HcList && _mode != Mode.HcRule && _mode != Mode.KnowledgeList)
             {
                 _scrollFinger = -1; _scrollDragging = _scrollBlock = false; _scrollVelocity = 0;
                 _touchScrollRect = Rect.zero;

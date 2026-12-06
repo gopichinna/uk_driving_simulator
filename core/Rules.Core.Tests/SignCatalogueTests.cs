@@ -193,3 +193,51 @@ namespace LToLocal.Rules.Tests
         }
     }
 }
+
+namespace LToLocal.Rules.Tests
+{
+    public class DailyPlanTests
+    {
+        private static PlanState State(int budget, int due = 0) => new PlanState
+        {
+            BudgetMinutes = budget, DueReviews = due, SignOrder = new List<string> { "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10" },
+            NextLessonId = "gb-s0-00", NextLessonTitle = "Try the controls",
+            Clips = { ("c1", "Clip 1", 4, 5), ("c2", "Clip 2", 1, 5), ("c3", "Clip 3", -1, 5) },
+        };
+
+        [Test]
+        public void ZeroStateFiveMinutePlanIsSignsAndFlashCards()
+        {
+            var p = DailyPlan.Build(State(5));
+            Assert.That(p.Select(i => i.Kind), Is.EqualTo(new[] { PlanKind.NewSigns, PlanKind.FlashCards }));
+            Assert.That(p[0].Count, Is.EqualTo(5));
+        }
+
+        [Test]
+        public void DueReviewsComeFirstAndAreCappedByTheBudget()
+        {
+            var five = DailyPlan.Build(State(5, 7)); var fifteen = DailyPlan.Build(State(15, 7));
+            Assert.That(five[0].Kind, Is.EqualTo(PlanKind.TheoryReview)); Assert.That(five[0].Count, Is.EqualTo(5));
+            Assert.That(fifteen[0].Kind, Is.EqualTo(PlanKind.TheoryReview)); Assert.That(fifteen[0].Count, Is.EqualTo(7));
+        }
+
+        [Test]
+        public void AFaultPicksItsLessonAndKnownSignsAreSkipped()
+        {
+            var s = State(15); s.FaultLessonId = "gb-s2-roundabouts"; s.FaultLessonTitle = "Roundabouts"; s.FaultWhy = "You did not give way on a roundabout."; s.SignState = id => id == "s1" || id == "s2" ? MasteryState.Known : MasteryState.NotSeen;
+            var p = DailyPlan.Build(s);
+            Assert.That(p.First(i => i.Kind == PlanKind.Lesson).RefId, Is.EqualTo("gb-s2-roundabouts"));
+            Assert.That(p.First(i => i.Kind == PlanKind.NewSigns).RefId.Split(',')[0], Is.EqualTo("s3"));
+            Assert.That(p.First(i => i.Kind == PlanKind.NewSigns).Count, Is.EqualTo(8));
+        }
+
+        [Test]
+        public void ThirtyMinutesAddsAHazardClipTheWeakestOneAndAMiniMock_AndTheSameStateGivesTheSamePlan()
+        {
+            var a = DailyPlan.Build(State(30)); var b = DailyPlan.Build(State(30));
+            Assert.That(a.First(i => i.Kind == PlanKind.HazardClip).RefId, Is.EqualTo("c3"), "never tried counts lowest");
+            Assert.That(a.Last().Kind, Is.EqualTo(PlanKind.MiniMock));
+            Assert.That(a.Select(i => i.Kind + i.RefId + i.Count), Is.EqualTo(b.Select(i => i.Kind + i.RefId + i.Count)));
+        }
+    }
+}
