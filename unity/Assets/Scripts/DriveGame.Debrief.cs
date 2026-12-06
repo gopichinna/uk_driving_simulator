@@ -390,7 +390,9 @@ namespace LToLocal.Game
             if (GUI.Button(new Rect(colX(2), row2, colW, bh * 0.9f), MirrorRig.MirrorsOn ? "Mirrors: on" : "Mirrors: off", _buttonStyle)) MirrorRig.MirrorsOn = !MirrorRig.MirrorsOn;
             if (_bugReportStatus.Length > 0) GUI.Label(new Rect(colX(0), row2 + bh * 0.95f, w, bh * 0.5f), _bugReportStatus, _smallStyle);
 
-            if (GUI.Button(new Rect(W * 0.5f - bw / 2, H - bh - H * 0.04f, bw, bh), Ui.Get("settings.close", "Close"), _buttonStyle))
+            // Close is a cross at the top right, clear of the rows of buttons.
+            var closeStyle = new GUIStyle(_buttonStyle) { fontSize = Mathf.RoundToInt(H * 0.06f) };
+            if (GUI.Button(new Rect(W - W * 0.02f - H * 0.12f, H * 0.03f, H * 0.12f, H * 0.12f), "X", closeStyle))
                 SetMode(Mode.Driving);
         }
 

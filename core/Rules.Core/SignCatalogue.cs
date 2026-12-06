@@ -72,7 +72,8 @@ namespace LToLocal.Rules
                     {
                         if (!(o is Dictionary<string, object?> d)) continue;
                         var grp = new SignGroup { Id = Str(d, "id"), Title = Str(d, "title"), Summary = Str(d, "summary"), Difficulty = d.Get("difficulty") is double dd ? (int)dd : 1 };
-                        if (d.Get("signIds") is List<object?> ids) foreach (var x in ids) if (x is string id) grp.SignIds.Add(id);
+                        // The groups file lists its signs under "signs" (older notes said "signIds"): accept both.
+                        if ((d.Get("signs") ?? d.Get("signIds")) is List<object?> ids) foreach (var x in ids) if (x is string id) grp.SignIds.Add(id);
                         cat.Groups.Add(grp);
                     }
             }

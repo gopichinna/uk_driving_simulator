@@ -389,11 +389,14 @@ namespace LToLocal.Game
             }
             GUI.EndScrollView();
 
-            float bw = W * 0.19f, bh = H * 0.09f;
-            if (GUI.Button(new Rect(W * 0.08f, H - bh - H * 0.03f, bw, bh), Ui.Get("menu.theory_test", "Theory test"), _buttonStyle)) OpenTheoryMenu();
-            if (GUI.Button(new Rect(W * 0.30f, H - bh - H * 0.03f, bw, bh), "Signs", _buttonStyle)) OpenSigns();
-            if (GUI.Button(new Rect(W * 0.52f, H - bh - H * 0.03f, bw, bh), Ui.Get("menu.rules", "Rules"), _buttonStyle)) OpenRulesList();
-            if (GUI.Button(new Rect(W * 0.74f, H - bh - H * 0.03f, bw, bh), Ui.Get("menu.free_drive", "Free drive"), _buttonStyle))
+            // Six buttons across the bottom: Theory test, Hazard practice, Signs, Rules, Mock test, Free drive.
+            float bw = W * 0.145f, bh = H * 0.09f, bgap = W * 0.0135f, bx0 = W * 0.03f, byy = H - bh - H * 0.03f;
+            if (GUI.Button(new Rect(bx0, byy, bw, bh), Ui.Get("menu.theory_test", "Theory test"), _buttonStyle)) OpenTheoryMenu();
+            if (GUI.Button(new Rect(bx0 + (bw + bgap), byy, bw, bh), "Hazard practice", _buttonStyle)) OpenHazardMenu();
+            if (GUI.Button(new Rect(bx0 + 2 * (bw + bgap), byy, bw, bh), "Signs", _buttonStyle)) OpenSigns();
+            if (GUI.Button(new Rect(bx0 + 3 * (bw + bgap), byy, bw, bh), Ui.Get("menu.rules", "Rules"), _buttonStyle)) OpenRulesList();
+            if (GUI.Button(new Rect(bx0 + 4 * (bw + bgap), byy, bw, bh), "Mock driving test", _buttonStyle)) LessonSession.BeginMockTest();
+            if (GUI.Button(new Rect(bx0 + 5 * (bw + bgap), byy, bw, bh), Ui.Get("menu.free_drive", "Free drive"), _buttonStyle))
             {
                 LessonSession.End();
                 _director = null;

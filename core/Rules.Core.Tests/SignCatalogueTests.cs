@@ -71,7 +71,17 @@ namespace LToLocal.Rules.Tests
                 Assert.That(s.Name, Is.Not.Empty, s.Id); Assert.That(s.Meaning, Is.Not.Empty, s.Id);
                 Assert.That(System.IO.File.Exists(System.IO.Path.Combine(gb, "signs", s.Image)), Is.True, $"{s.Id}: picture {s.Image}");
             }
-            foreach (var g in cat.Groups) Assert.That(cat.InGroup(g).Count, Is.EqualTo(g.SignIds.Count), $"group {g.Id} has unknown sign ids");
+            foreach (var g in cat.Groups)
+            {
+                Assert.That(g.SignIds.Count, Is.GreaterThanOrEqualTo(3), $"group {g.Id} has no signs (wrong key in the file?)");
+                Assert.That(cat.InGroup(g).Count, Is.EqualTo(g.SignIds.Count), $"group {g.Id} has unknown sign ids");
+            }
+            Assert.That(cat.Groups.Sum(g => g.SignIds.Count), Is.GreaterThan(250));
+            // Fields the screens show: a vacuous check here once hid a wrong key.
+            Assert.That(cat.Signs.Count(s => s.WhatToDo.Length > 0), Is.GreaterThan(cat.Signs.Count * 0.9), "what to do");
+            Assert.That(cat.Signs.Count(s => s.HighwayCode.Length > 0), Is.GreaterThan(cat.Signs.Count * 0.9), "Highway Code rule");
+            Assert.That(cat.Signs.Count(s => s.ConfusedWith.Count > 0), Is.GreaterThan(cat.Signs.Count * 0.5), "look-alikes");
+            Assert.That(cat.Signs.Count(s => s.Category.Length > 0 && s.Meaning.Length > 0), Is.EqualTo(cat.Signs.Count));
             var quiz = cat.MakeQuiz(cat.Signs, 10, 1);
             Assert.That(quiz.Questions.Count, Is.EqualTo(10));
         }
