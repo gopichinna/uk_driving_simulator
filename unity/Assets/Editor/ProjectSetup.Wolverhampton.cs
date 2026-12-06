@@ -615,32 +615,43 @@ namespace LToLocal.EditorTools
         {
             string file = cityDir + "warning_signs.json";
             if (!File.Exists(file)) return;
+            // The catalogue: which picture belongs to which sign id.
+            var imageOf = new Dictionary<string, string>();
+            string catalogue = "../content/countries/gb/signs.json";
+            if (File.Exists(catalogue))
+                foreach (var so in MiniJson.Arr(MiniJson.Obj(MiniJson.Parse(File.ReadAllText(catalogue)))["signs"]))
+                {
+                    var sd = MiniJson.Obj(so);
+                    if (sd.TryGetValue("id", out var sidv) && sd.TryGetValue("image", out var imgv)) imageOf[(string)sidv] = System.IO.Path.GetFileNameWithoutExtension((string)imgv);
+                }
+            // How close two signs of the same kind may be: many kinds are placed at every junction, which would be a forest of signs.
+            double Spacing(string kind) => kind == "one_way" ? 70 : kind == "no_entry" ? 20 : kind == "ahead_only" ? 35 : kind == "stop" || kind == "give_way" ? 12 : 25;
             var byKind = new Dictionary<string, List<(Vec2 at, double heading)>>();
-            var keptOneWay = new List<Vec2>();
+            var kept = new Dictionary<string, List<Vec2>>();
             foreach (var o in MiniJson.Arr(MiniJson.Obj(MiniJson.Parse(File.ReadAllText(file)))["warningSigns"]))
             {
                 var wo = MiniJson.Obj(o);
                 string kind = wo["kind"] as string ?? "";
-                if (!WarningPictures.ContainsKey(kind)) continue;
+                if (kind == "school") continue;                                   // drawn by the school sign code above
+                string signId = wo.TryGetValue("signId", out var sv) ? sv as string ?? "" : "";
+                if (signId.Length == 0 || !imageOf.ContainsKey(signId)) continue;
                 var at = new Vec2(MiniJson.Num(wo["x"]), MiniJson.Num(wo["z"]));
                 if (!PushOffRoad(g, laneWidth, 1.3, ref at)) { skipped++; continue; }
-                if (kind == "one_way")
-                {
-                    bool near = false;
-                    foreach (var k in keptOneWay) if ((k - at).Length < 70) { near = true; break; }
-                    if (near) continue;
-                    keptOneWay.Add(at);
-                }
-                if (!byKind.TryGetValue(kind, out var list)) byKind[kind] = list = new List<(Vec2, double)>();
+                if (!kept.TryGetValue(signId, out var keptList)) kept[signId] = keptList = new List<Vec2>();
+                bool near = false;
+                foreach (var k in keptList) if ((k - at).Length < Spacing(kind)) { near = true; break; }
+                if (near) continue;
+                keptList.Add(at);
+                if (!byKind.TryGetValue(signId, out var list)) byKind[signId] = list = new List<(Vec2, double)>();
                 list.Add((at, MiniJson.Num(wo["heading"]) * System.Math.PI / 180));
             }
             var poles = new MeshBuilder();
             int drawn = 0;
             foreach (var kv in byKind)
             {
-                var tex = AssetDatabase.LoadAssetAtPath<Texture2D>($"Assets/Resources/Content/signs/{WarningPictures[kv.Key]}.png");
+                var tex = AssetDatabase.LoadAssetAtPath<Texture2D>($"Assets/Resources/Content/signs/{imageOf[kv.Key]}.png");
                 if (tex == null) continue;
-                float h = 0.9f, w = kv.Key == "one_way" ? 1.1f : h * tex.width / Mathf.Max(1f, tex.height);
+                float h = 0.9f, w = h * tex.width / Mathf.Max(1f, tex.height);
                 var verts = new List<Vector3>(); var uvs = new List<Vector2>(); var norms = new List<Vector3>(); var tris = new List<int>();
                 foreach (var (at, heading) in kv.Value)
                 {
@@ -657,14 +668,14 @@ namespace LToLocal.EditorTools
                     poles.Box(at, 0, 0.04, 0.04, 0f, y1);
                     drawn++;
                 }
-                var mesh = new Mesh { name = $"{MeshPrefix}_Signs_{kv.Key}" };
+                var mesh = new Mesh { name = $"{MeshPrefix}_Signs_{kv.Key.Replace("GB.SIGN.", "")}" };
                 mesh.SetVertices(verts); mesh.SetUVs(0, uvs); mesh.SetNormals(norms); mesh.SetTriangles(tris, 0);
                 mesh.RecalculateBounds();
                 Directory.CreateDirectory(GeneratedDir);
                 string path = $"{GeneratedDir}/{mesh.name}.asset";
                 AssetDatabase.DeleteAsset(path);
                 AssetDatabase.CreateAsset(mesh, path);
-                var mat = Mat($"SignPicture_{kv.Key}", Color.white);
+                var mat = Mat($"SignPicture_{kv.Key.Replace("GB.SIGN.", "")}", Color.white);
                 mat.mainTexture = tex;
                 // Cut out the transparent corners so the sign is the shape of the sign, not a square.
                 mat.SetFloat("_AlphaClip", 1f); mat.SetFloat("_Cutoff", 0.5f);

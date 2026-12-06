@@ -98,9 +98,28 @@ namespace LToLocal.Rules
         }
 
         /// <summary>
-        /// When the clip should stop: a few seconds after the last hazard has played out, not at the end of the scripted path (which can run on for a long time).
+        /// When the clip should stop: <paramref name="afterS"/> seconds after the last hazard is over. A hazard is over when its window ends or when you have driven past the road user
+        /// who is the hazard, whichever comes first (the clip's scripted path can run on for a long time after that).
         /// </summary>
-        public double PlayUntilS(double afterLastHazardS = 3.5) => Hazards.Count == 0 ? DurationS : Math.Min(DurationS, Hazards.Max(h => h.WindowEndS) + afterLastHazardS);
+        public double PlayUntilS(double afterS = 3.0)
+        {
+            if (Hazards.Count == 0) return DurationS;
+            double lastOver = 0;
+            foreach (var h in Hazards)
+            {
+                double over = h.WindowEndS;
+                int pose = HazardPoseId(h);
+                if (pose > 0)
+                    for (double t = h.WindowStartS; t < h.WindowEndS; t += 0.1)
+                    {
+                        var p = At(Player, t); var a = At(Actors[pose - 1].Keys, t);
+                        double along = (a.X - p.X) * Math.Sin(p.HeadingRad) + (a.Z - p.Z) * Math.Cos(p.HeadingRad);   // metres ahead of the car (negative once passed)
+                        if (along <= -1.0) { over = t; break; }
+                    }
+                lastOver = Math.Max(lastOver, over);
+            }
+            return Math.Min(DurationS, lastOver + afterS);
+        }
 
         /// <summary>
         /// The pose id (as in <see cref="ActorsAt"/>) of the road user that is the hazard: the actor named in the hazard if there is one, otherwise the one that moves furthest

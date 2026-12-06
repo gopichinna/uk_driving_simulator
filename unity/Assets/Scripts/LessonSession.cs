@@ -309,6 +309,7 @@ namespace LToLocal.Game
             "wolverhampton" => "Wolverhampton",
             "wolverhampton-test-area" => "WolverhamptonTestArea",
             "motorway" => "Motorway",
+            "m54-j2" => "Motorway",
             "suburb_practice" => "SuburbPractice",
             "rural_practice" => "RuralPractice",
             "ring_road_practice" => "RingRoadPractice",

@@ -85,17 +85,17 @@
         "Yes, if traffic is moving slowly"
       ],
       "answer": 0,
-      "reason": "Rule 41: Mobility scooters must not be used on motorways.",
+      "reason": "Rule 46: Mobility scooters must not be used on motorways.",
       "ruleIds": [
-        "GB.HC.RULE_41"
+        "GB.HC.RULE_46"
       ],
-      "hcRule": "41",
+      "hcRule": "46",
       "difficulty": 1,
       "topic": "motorway_rules"
     },
     {
       "id": "hc_vulnerable_and_cyclists_q06",
-      "question": "Which vehicles are prohibited from using motorways under Rule 41?",
+      "question": "Which vehicles are prohibited from using motorways under Rule 46?",
       "options": [
         "Electric cars under 1,500 kg",
         "Powered wheelchairs and mobility scooters",
@@ -103,11 +103,11 @@
         "Motorcycles over 125 cc"
       ],
       "answer": 1,
-      "reason": "Rule 41: Powered wheelchairs and mobility scooters must not use motorways.",
+      "reason": "Rule 46: Powered wheelchairs and mobility scooters must not use motorways.",
       "ruleIds": [
-        "GB.HC.RULE_41"
+        "GB.HC.RULE_46"
       ],
-      "hcRule": "41",
+      "hcRule": "46",
       "difficulty": 2,
       "topic": "motorway_rules"
     },
@@ -121,11 +121,11 @@
         "With its head out of a rear window"
       ],
       "answer": 2,
-      "reason": "Rule 47: Keep animals safely restrained inside your vehicle.",
+      "reason": "Rule 57: Keep animals safely restrained inside your vehicle.",
       "ruleIds": [
-        "GB.HC.RULE_47"
+        "GB.HC.RULE_57"
       ],
-      "hcRule": "47",
+      "hcRule": "57",
       "difficulty": 1,
       "topic": "other_types_of_vehicle"
     },
@@ -139,13 +139,49 @@
         "An unrestrained pet can distract you or be thrown in a crash"
       ],
       "answer": 3,
-      "reason": "Rule 47: Unrestrained animals can distract drivers or cause injury.",
+      "reason": "Rule 57: Unrestrained animals can distract drivers or cause injury.",
       "ruleIds": [
-        "GB.HC.RULE_47"
+        "GB.HC.RULE_57"
       ],
-      "hcRule": "47",
+      "hcRule": "57",
       "difficulty": 2,
       "topic": "other_types_of_vehicle"
+    },
+    {
+      "id": "hc_vulnerable_and_cyclists_q23",
+      "question": "Why should Class 3 mobility scooter users take extra care when travelling on the road?",
+      "options": [
+        "They are restricted to 8 mph and may be less visible to other traffic",
+        "They must drive on the right-hand side",
+        "They are allowed to use motorways",
+        "They have automatic priority over buses"
+      ],
+      "answer": 0,
+      "reason": "Rule 41: Class 3 machines are restricted to 8 mph and may be less visible on roads.",
+      "ruleIds": [
+        "GB.HC.RULE_41"
+      ],
+      "hcRule": "41",
+      "difficulty": 1,
+      "topic": "vulnerable_road_users"
+    },
+    {
+      "id": "hc_vulnerable_and_cyclists_q24",
+      "question": "What is the maximum speed of a Class 3 mobility scooter when driven on the road?",
+      "options": [
+        "4 mph",
+        "8 mph",
+        "15 mph",
+        "20 mph"
+      ],
+      "answer": 1,
+      "reason": "Rule 41: Class 3 mobility scooters are restricted to 8 mph (12 km/h) on the road.",
+      "ruleIds": [
+        "GB.HC.RULE_41"
+      ],
+      "hcRule": "41",
+      "difficulty": 1,
+      "topic": "vulnerable_road_users"
     },
     {
       "id": "hc_vulnerable_and_cyclists_q09",

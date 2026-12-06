@@ -52,7 +52,8 @@ namespace LToLocal.Game
                 foreach (var o in MiniJson.Arr(wl))
                 {
                     var d = MiniJson.Obj(o);
-                    if (SignIdOfKind.TryGetValue(d["kind"] as string ?? "", out var id))
+                    string id = d.TryGetValue("signId", out var sidv) && sidv is string sidStr && sidStr.Length > 0 ? sidStr : (SignIdOfKind.TryGetValue(d["kind"] as string ?? "", out var byKind) ? byKind : null);
+                    if (id != null)
                         placed.Add(new SignSpotter.Placed { At = new Vec2(MiniJson.Num(d["x"]), MiniJson.Num(d["z"])), Heading = MiniJson.Num(d["heading"]) * System.Math.PI / 180, SignId = id });
                 }
             var spd = Resources.Load<TextAsset>($"Content/{resourcePrefix}_speed_signs");

@@ -92,7 +92,12 @@ namespace LToLocal.Game
             return Input.touchCount == 0 && (Input.GetMouseButtonDown(0) || Input.GetKeyDown(KeyCode.Space));
         }
 
-        private Rect HazardExitRect => new Rect(Screen.width * 0.02f, Screen.height * 0.03f, Screen.width * 0.12f, Screen.height * 0.09f);
+        // Large buttons: easy to hit with a thumb while watching the road.
+        private Rect HazardExitRect => new Rect(Screen.width * 0.02f, Screen.height * 0.03f, Screen.width * 0.17f, Screen.height * 0.14f);
+        private Rect HazardViewRect => new Rect(Screen.width - Screen.width * 0.02f - Screen.width * 0.2f, Screen.height * 0.03f, Screen.width * 0.2f, Screen.height * 0.14f);
+        private Rect HazardHintRect => new Rect(Screen.width - Screen.width * 0.02f - Screen.width * 0.2f, Screen.height * 0.19f, Screen.width * 0.2f, Screen.height * 0.14f);
+        private GUIStyle _hazButton;
+        private GUIStyle HazButton() { _hazButton ??= new GUIStyle(_buttonStyle); _hazButton.fontSize = Mathf.RoundToInt(Screen.height * 0.05f); return _hazButton; }
 
         private void UpdateHazardPlay()
         {
@@ -103,7 +108,8 @@ namespace LToLocal.Game
             {
                 Vector2 p = Input.touchCount > 0 ? Input.GetTouch(0).position : (Vector2)Input.mousePosition;
                 var gui = new Vector2(p.x, Screen.height - p.y);
-                if (!HazardExitRect.Contains(gui)) { _hazTaps.Add(_hazTime); _hazFlash = 0.35f; }
+                // A tap on one of the buttons is not a hazard tap.
+                if (!HazardExitRect.Contains(gui) && !HazardViewRect.Contains(gui) && !HazardHintRect.Contains(gui)) { _hazTaps.Add(_hazTime); _hazFlash = 0.35f; }
             }
             var f = _hazRec.SampleAt(System.Math.Max(0, System.Math.Min(_hazTime, _hazClip.DurationS)));
             _hazFrame = f;
@@ -258,23 +264,25 @@ namespace LToLocal.Game
         private void DrawHazardPlay(float W, float H)
         {
             if (_hazFlash > 0) { GUI.color = new Color(1f, 0.85f, 0.2f, _hazFlash * 1.2f); GUI.DrawTexture(new Rect(0, 0, W, H * 0.02f), Texture2D.whiteTexture); GUI.DrawTexture(new Rect(0, H * 0.98f, W, H * 0.02f), Texture2D.whiteTexture); GUI.DrawTexture(new Rect(0, 0, W * 0.01f, H), Texture2D.whiteTexture); GUI.DrawTexture(new Rect(W * 0.99f, 0, W * 0.01f, H), Texture2D.whiteTexture); GUI.color = Color.white; }
-            if (GUI.Button(HazardExitRect, _hazShowing != null ? "Results" : "Exit", _buttonStyle)) { if (_hazShowing != null) { _hazShowing = null; SetMode(Mode.HazardResult); } else OpenHazardMenu(); return; }
+            if (GUI.Button(HazardExitRect, _hazShowing != null ? "Results" : "Exit", HazButton())) { if (_hazShowing != null) { _hazShowing = null; SetMode(Mode.HazardResult); } else OpenHazardMenu(); return; }
             if (_hazShowing == null)
             {
-                if (GUI.Button(new Rect(W - W * 0.02f - W * 0.14f, H * 0.03f, W * 0.14f, H * 0.09f), _hazChaseView ? "View: chase" : "View: seat", _buttonStyle)) { _hazChaseView = !_hazChaseView; _chasePos = Vector3.zero; }
-                if (_hazTime >= 0 && GUI.Button(new Rect(W - W * 0.02f - W * 0.14f, H * 0.14f, W * 0.14f, H * 0.09f), "Hint", _buttonStyle)) ShowHazardHint();
+                if (GUI.Button(HazardViewRect, _hazChaseView ? "View: chase" : "View: seat", HazButton())) { _hazChaseView = !_hazChaseView; _chasePos = Vector3.zero; }
+                if (_hazTime >= 0 && GUI.Button(HazardHintRect, "Hint", HazButton())) ShowHazardHint();
             }
             DrawHazardHelp(W, H);
             if (_hazTime < 0)
             {
-                GUI.Box(new Rect(W * 0.25f, H * 0.4f, W * 0.5f, H * 0.14f), _hazClip.IntroText.Length > 0 ? _hazClip.IntroText : "Get ready. Tap when you see a hazard developing.", _hudStyle);
+                var intro = new GUIStyle(_smallBoxStyle()) { fontSize = Mathf.RoundToInt(H * 0.05f), alignment = TextAnchor.MiddleCenter };
+                GUI.Box(new Rect(W * 0.2f, H * 0.33f, W * 0.6f, H * 0.3f), (_hazClip.IntroText.Length > 0 ? _hazClip.IntroText : "Get ready.") + "\n\nTap anywhere when you see a hazard start to develop.", intro);
             }
             else
             {
-                GUI.color = new Color(1f, 1f, 1f, 0.8f);
-                GUI.Label(new Rect(W * 0.3f, H * 0.9f, W * 0.4f, H * 0.06f), "Tap anywhere when you see a hazard", _smallStyle);
+                var tip = new GUIStyle(_smallBoxStyle()) { alignment = TextAnchor.MiddleCenter, fontSize = Mathf.RoundToInt(H * 0.045f) };
+                GUI.Box(new Rect(W * 0.3f, H * 0.86f, W * 0.4f, H * 0.08f), "Tap anywhere when you see a hazard", tip);
                 float p = Mathf.Clamp01((float)(_hazTime / System.Math.Max(1, _hazEnd)));
-                GUI.DrawTexture(new Rect(W * 0.2f, H * 0.975f, W * 0.6f * p, H * 0.01f), Texture2D.whiteTexture);
+                GUI.color = new Color(1f, 1f, 1f, 0.9f);
+                GUI.DrawTexture(new Rect(W * 0.2f, H * 0.96f, W * 0.6f * p, H * 0.018f), Texture2D.whiteTexture);
                 GUI.color = Color.white;
             }
         }

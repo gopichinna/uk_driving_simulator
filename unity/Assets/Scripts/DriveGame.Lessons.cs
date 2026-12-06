@@ -134,6 +134,7 @@ namespace LToLocal.Game
 
         private void LessonStep(double dt)
         {
+            SignDriveStep();
             if (_director != null && !_director.Finished)
             {
                 _director.Step(dt, World, _curr);

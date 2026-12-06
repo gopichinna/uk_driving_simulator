@@ -14,6 +14,12 @@ namespace LToLocal.Game
         {
             var sign = Signs.Find(id);
             if (sign == null) return;
+            if (_signDrive != null)   // on a sign drive every sign gets its card, and is counted
+            {
+                if (!_signDriveSeen.Contains(id)) _signDriveSeen.Add(id);
+                _toastSign = sign; _toastUntil = Time.time + 6f;
+                return;
+            }
             string key = "sign_toast_" + id;
             int seen = PlayerPrefs.GetInt(key, 0);
             if (seen >= ToastsPerSign) return;

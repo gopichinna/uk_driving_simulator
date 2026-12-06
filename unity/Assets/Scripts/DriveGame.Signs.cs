@@ -64,6 +64,7 @@ namespace LToLocal.Game
                 y += H * 0.09f;
 
                 var rows = new List<(string title, string sub, System.Func<List<SignInfo>> list)>();
+                int drivesRow = SignDrives.Count > 0 ? 1 : 0;
                 foreach (var g in cat.Groups)
                 {
                     var grp = g;
@@ -79,9 +80,10 @@ namespace LToLocal.Game
                 float rowH = H * 0.1f;
                 var view = new Rect(x, y, w, H * 0.86f - y);
                 _touchScrollRect = view;
-                _signsScroll = GUI.BeginScrollView(view, _signsScroll, new Rect(0, 0, w - 30, rows.Count * (rowH + 6)));
+                _signsScroll = GUI.BeginScrollView(view, _signsScroll, new Rect(0, 0, w - 30, (rows.Count + drivesRow) * (rowH + 6)));
+                if (drivesRow == 1 && GUI.Button(new Rect(0, 0, w - 30, rowH), $"Sign drives     {SignDrives.Count} short drives: learn signs where you meet them", _rowStyle) && !_scrollBlock) OpenSignDrives();
                 for (int i = 0; i < rows.Count; i++)
-                    if (GUI.Button(new Rect(0, i * (rowH + 6), w - 30, rowH), $"{rows[i].title}\n{rows[i].sub}", _rowStyle) && !_scrollBlock) OpenSignList(rows[i].title, rows[i].list());
+                    if (GUI.Button(new Rect(0, (i + drivesRow) * (rowH + 6), w - 30, rowH), $"{rows[i].title}\n{rows[i].sub}", _rowStyle) && !_scrollBlock) OpenSignList(rows[i].title, rows[i].list());
                 GUI.EndScrollView();
             }
             float bw = W * 0.22f, bh = H * 0.09f;

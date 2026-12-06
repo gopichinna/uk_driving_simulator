@@ -86,6 +86,7 @@ namespace LToLocal.Game
             PrepareLessonStart();
             ResetDrive();
             if (LessonSession.MockTest && _nav != null && !HazardPlayPending()) OpenPreTest();
+            else if (SignDriveSession.Pending != null) { var sd = SignDriveSession.Pending; SignDriveSession.Pending = null; BeginSignDrive(sd); }
             else if (HazardSession.Pending != null) { var clip = HazardSession.Pending; HazardSession.Pending = null; BeginHazardClip(clip); }
             else if (LessonSession.OpenMenuOnLoad) { LessonSession.OpenMenuOnLoad = false; OpenLessonMenu(); }
             else if (NeedsFirstRun && !LessonSession.Active) StartFirstRun();
@@ -269,6 +270,7 @@ namespace LToLocal.Game
             }
 
             DrawSignToast(W, H);
+            DrawSignDriveHud(W, H);
 
             // Speed
             GUI.Box(new Rect(W * 0.5f - H * 0.16f, H * 0.84f, H * 0.32f, H * 0.13f), $"{_curr.SpeedMph:0} mph", _hudStyle);

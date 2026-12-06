@@ -49,11 +49,11 @@
         "60 mph"
       ],
       "answer": 3,
-      "reason": "Rule 255: Vehicles towing trailers are limited to 60 mph on motorways.",
+      "reason": "Rule 261: Vehicles towing trailers are limited to 60 mph on motorways.",
       "ruleIds": [
-        "GB.HC.RULE_255"
+        "GB.HC.RULE_261"
       ],
-      "hcRule": "255",
+      "hcRule": "261",
       "difficulty": 1,
       "topic": "motorway_rules"
     },
@@ -67,12 +67,48 @@
         "Ignore it unless it is raining"
       ],
       "answer": 0,
-      "reason": "Rule 255: Mandatory variable motorway speed limits must be obeyed.",
+      "reason": "Rule 261: Mandatory variable motorway speed limits must be obeyed.",
+      "ruleIds": [
+        "GB.HC.RULE_261"
+      ],
+      "hcRule": "261",
+      "difficulty": 2,
+      "topic": "motorway_rules"
+    },
+    {
+      "id": "hc_motorways_q21",
+      "question": "Why are motorway gantry signs and signals used ahead of incidents or road works?",
+      "options": [
+        "To warn drivers of hazards they may not immediately be able to see",
+        "To advertise nearby service stations",
+        "To indicate free parking zones",
+        "To replace all road markings"
+      ],
+      "answer": 0,
+      "reason": "Rule 255: Motorway signs and signals warn of hazards ahead such as incidents, fog, spills, or road workers.",
       "ruleIds": [
         "GB.HC.RULE_255"
       ],
       "hcRule": "255",
-      "difficulty": 2,
+      "difficulty": 1,
+      "topic": "motorway_rules"
+    },
+    {
+      "id": "hc_motorways_q22",
+      "question": "Which hazards can motorway overhead signals warn you about?",
+      "options": [
+        "An incident, fog, a spillage, or road workers ahead",
+        "Only toll booths",
+        "Local speed cameras only",
+        "Pedestrian zebra crossings"
+      ],
+      "answer": 0,
+      "reason": "Rule 255: Signals warn of incidents, fog, spillages, or road workers on the carriageway.",
+      "ruleIds": [
+        "GB.HC.RULE_255"
+      ],
+      "hcRule": "255",
+      "difficulty": 1,
       "topic": "motorway_rules"
     },
     {

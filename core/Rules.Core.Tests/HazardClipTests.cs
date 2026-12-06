@@ -72,7 +72,8 @@ namespace LToLocal.Rules.Tests
         public void ThePlayStopsShortlyAfterTheLastHazardAndThePointedAtActorIsTheOneThatMoves()
         {
             var clip = HazardClip.FromJson(Json);
-            Assert.That(clip.PlayUntilS(), Is.EqualTo(9.5).Within(1e-9), "hazard window ends at 6 s, plus 3.5 s, inside the 10 s clip");
+            // The child is level with the car at 6 s (z = 60 at 10 m/s) and the window ends at 6 s: the hazard is over at 6 s, so the clip stops at 9 s.
+            Assert.That(clip.PlayUntilS(), Is.EqualTo(9.0).Within(0.15));
             Assert.That(clip.PlayUntilS(10), Is.EqualTo(10).Within(1e-9), "never longer than the clip");
             int pose = clip.HazardPoseId(clip.Hazards[0]);
             Assert.That(clip.Actors[pose - 1].Id, Is.EqualTo("kid"), "the parked van does not move, the child does");

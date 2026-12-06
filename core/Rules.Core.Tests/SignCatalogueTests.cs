@@ -87,3 +87,27 @@ namespace LToLocal.Rules.Tests
         }
     }
 }
+
+namespace LToLocal.Rules.Tests
+{
+    public class SignDriveTests
+    {
+        [Test]
+        public void TheRealSignDrivesLoadAndTheirSignsAreInTheCatalogue()
+        {
+            var dir = new System.IO.DirectoryInfo(NUnit.Framework.TestContext.CurrentContext.TestDirectory);
+            while (dir != null && !System.IO.Directory.Exists(System.IO.Path.Combine(dir.FullName, "content"))) dir = dir.Parent;
+            string gb = System.IO.Path.Combine(dir!.FullName, "content", "countries", "gb");
+            if (!System.IO.File.Exists(System.IO.Path.Combine(gb, "sign_drives.json"))) Assert.Ignore("no sign drives in this branch");
+            var drives = SignDrive.ListFromJson(System.IO.File.ReadAllText(System.IO.Path.Combine(gb, "sign_drives.json")));
+            var cat = SignCatalogue.FromJson(System.IO.File.ReadAllText(System.IO.Path.Combine(gb, "signs.json")));
+            Assert.That(drives.Count, Is.GreaterThanOrEqualTo(12));
+            foreach (var d in drives)
+            {
+                Assert.That(d.Links.Count, Is.GreaterThanOrEqualTo(2), d.Id);   // a motorway drive is a few long links
+                Assert.That(d.SignsMet.Count, Is.GreaterThan(1), d.Id);
+                foreach (var id in d.DistinctSignIds()) Assert.That(cat.Find(id), Is.Not.Null, $"{d.Id}: {id}");
+            }
+        }
+    }
+}
