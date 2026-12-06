@@ -258,7 +258,7 @@ namespace LToLocal.Game
             _titleStyle ??= new GUIStyle(GUI.skin.box) { alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold };
             _hudStyle.fontSize = UiScale.Font(H, 0.06f);
             _signStyle.fontSize = UiScale.Font(H, 0.05f);
-            _buttonStyle.fontSize = UiScale.Font(H, 0.04f);
+            _buttonStyle.fontSize = UiScale.Font(H, 0.03f);
             _titleStyle.fontSize = UiScale.Font(H, 0.045f);
             if (_mode != Mode.Driving) { DrawOverlay(W, H); return; }
 

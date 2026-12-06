@@ -3,7 +3,7 @@ using UnityEngine;
 namespace LToLocal.Game
 {
     /// <summary>
-    /// One place for text size, following Android's guidance: text at least 16 sp and touch targets at least 48 dp (a dp is 1/160 inch, so pixels = dp * dpi / 160).
+    /// One place for text size, following Android's guidance: text sized as a fraction of the screen height (never below 11 sp) and touch targets at least 48 dp (a dp is 1/160 inch, so pixels = dp * dpi / 160).
     /// The player can choose Normal, Large or Extra large in Settings; every font goes through <see cref="Font"/>.
     /// </summary>
     public static class UiScale
@@ -25,8 +25,8 @@ namespace LToLocal.Game
         /// <summary>Pixels for a size in dp.</summary>
         public static float Dp(float dp) => dp * Dpi / 160f;
 
-        /// <summary>A font size: a fraction of the screen height, scaled by the player's choice, never below 16 sp.</summary>
-        public static int Font(float screenHeight, float fraction) => Mathf.RoundToInt(Mathf.Max(Dp(16f), screenHeight * fraction * Steps[Level]));
+        /// <summary>A font size: a fraction of the screen height, scaled by the player's choice, never below 11 sp (the layouts are built around the normal size; Large and Extra large are the player's choice).</summary>
+        public static int Font(float screenHeight, float fraction) => Mathf.RoundToInt(Mathf.Max(Dp(11f), screenHeight * fraction * Steps[Level]));
 
         /// <summary>A button height: at least 48 dp.</summary>
         public static float Touch(float wanted) => Mathf.Max(Dp(48f), wanted);

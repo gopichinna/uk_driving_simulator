@@ -135,9 +135,9 @@ namespace LToLocal.Game
             _bigStyle ??= new GUIStyle(GUI.skin.label) { fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleLeft };
             _rowStyle ??= new GUIStyle(GUI.skin.button) { alignment = TextAnchor.MiddleLeft, wordWrap = true };
             _textStyle.fontSize = UiScale.Font(H, 0.036f);
-            _smallStyle.fontSize = UiScale.Font(H, 0.032f);
+            _smallStyle.fontSize = UiScale.Font(H, 0.03f);
             _bigStyle.fontSize = UiScale.Font(H, 0.055f);
-            _rowStyle.fontSize = UiScale.Font(H, 0.036f);
+            _rowStyle.fontSize = UiScale.Font(H, 0.033f);
             _rowStyle.padding = new RectOffset(Mathf.RoundToInt(H * 0.02f), 8, 6, 6);
         }
 
@@ -331,11 +331,11 @@ namespace LToLocal.Game
             Fill(new Rect(0, 0, W, H), new Color(0.05f, 0.06f, 0.08f, 0.92f));
             float x = W * 0.15f, w = W * 0.7f, y = H * 0.06f;
             GUI.Label(new Rect(x, y, w, H * 0.08f), Ui.Get("settings.title", "Settings"), _bigStyle);
-            y += H * 0.13f;
+            y += H * 0.11f;
 
             float sens = TouchControls.SteeringSensitivity;
             GUI.Label(new Rect(x, y, w, H * 0.06f), $"{Ui.Get("settings.steering.label", "Steering sensitivity")}: {Mathf.RoundToInt(sens * 100)}%", _textStyle);
-            y += H * 0.07f;
+            y += H * 0.065f;
             var thumb = GUI.skin.horizontalSliderThumb;
             float oldW = thumb.fixedWidth, oldH = thumb.fixedHeight;
             thumb.fixedWidth = H * 0.07f;
@@ -347,11 +347,9 @@ namespace LToLocal.Game
             thumb.fixedWidth = oldW; thumb.fixedHeight = oldH; slider.fixedHeight = oldSH;
             v = Mathf.Round(v * 20f) / 20f; // 5% steps
             if (!Mathf.Approximately(v, sens)) TouchControls.SteeringSensitivity = v;
-            y += H * 0.09f;
-            GUI.Label(new Rect(x, y, w, H * 0.06f), Ui.Get("settings.steering.hint", "Higher values make steering react faster.") + " (60% is the default.)", _smallStyle);
-            y += H * 0.1f;
-            GUI.Label(new Rect(x, y, w, H * 0.06f), Ui.Get("settings.units.hint", "UK roads use mph (30 mph ≈ 48 km/h)."), _textStyle);
-            y += H * 0.12f;
+            y += H * 0.08f;
+            GUI.Label(new Rect(x, y, w, H * 0.075f), Ui.Get("settings.steering.hint", "Higher values make steering react faster.") + " (60% is the default.) " + Ui.Get("settings.units.hint", "UK roads use mph (30 mph ≈ 48 km/h)."), _smallStyle);
+            y += H * 0.075f;
 
             float tw = (w - 3 * W * 0.02f) / 4f, th = H * 0.08f;
             if (GUI.Button(new Rect(x, y, tw, th), SoundOn ? Ui.Get("debrief.sounds_on", "Sounds: on") : "Sounds: off", _buttonStyle)) { SoundOn = !SoundOn; ApplySoundSetting(); }
@@ -361,9 +359,9 @@ namespace LToLocal.Game
                 AssistSetting = AssistSetting == AssistLevel.Full ? AssistLevel.Light : AssistSetting == AssistLevel.Light ? AssistLevel.Off : AssistLevel.Full;
             if (GUI.Button(new Rect(x + 3 * (tw + W * 0.02f), y, tw, th), TouchControls.SteerWithButtons ? "Steering: buttons" : "Steering: wheel", _buttonStyle))
                 TouchControls.SteerWithButtons = !TouchControls.SteerWithButtons;
-            y += th + H * 0.04f;
+            y += th + H * 0.025f;
 
-            float bw = W * 0.26f, bh = H * 0.09f;
+            float bw = W * 0.26f, bh = H * 0.08f;
             // Testing switch for the lesson menu (on while the game is in beta).
             if (GUI.Button(new Rect(x + bw * 2f + W * 0.04f, y, tw * 1.5f, bh), LessonSession.UnlockAll ? Ui.Get("debrief.unlock_all_lessons_on", "Unlock all lessons: on") : "Unlock all lessons: off", _buttonStyle))
                 LessonSession.UnlockAll = !LessonSession.UnlockAll;
