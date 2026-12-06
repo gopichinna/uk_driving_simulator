@@ -111,6 +111,16 @@ def transform_strings_doc(data: dict[str, Any]) -> dict[str, Any]:
             item["back"] = pseudolocalise(card["back"])
             new_fc.append(item)
         result["cards"] = new_fc
+    elif kind == "knowledge_cards":
+        new_kc: list[dict[str, Any]] = []
+        for card in data["cards"]:
+            item = dict(card)
+            item["rule"] = pseudolocalise(card["rule"])
+            item["why"] = pseudolocalise(card["why"])
+            item["mistake"] = pseudolocalise(card["mistake"])
+            item["tip"] = pseudolocalise(card["tip"])
+            new_kc.append(item)
+        result["cards"] = new_kc
 
     return result
 

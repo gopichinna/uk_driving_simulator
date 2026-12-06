@@ -1,0 +1,403 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "hc_extra_care_and_weather",
+  "title": "[Híghwáy Códé: Róád úsérs néédíng cáré ánd wíntér wéáthér ~~~~~~~~~~~~~~~~~~~~~~~]",
+  "questions": [
+    {
+      "id": "hc_extra_care_and_weather_q01",
+      "question": "[Whéré áré pédéstríáns móst líkély tó stép únéxpéctédly íntó thé róád? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Ín thé míddlé óf á mótórwáy ~~~~~~~~~~~]",
+        "[Ínsídé á túnnél ~~~~~~]",
+        "[Ón á rúrál dúál cárríágéwáy ~~~~~~~~~~~]",
+        "[Néár párkéd véhíclés, bús stóps, ánd búsy shóppíng strééts ~~~~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 3,
+      "reason": "[Rúlé 205: Wátch fór pédéstríáns stéppíng óút fróm béhínd párkéd cárs. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.HAZ.PEDESTRIAN_STEP_OUT"
+      ],
+      "hcRule": "205",
+      "difficulty": 1,
+      "topic": "vulnerable_road_users"
+    },
+    {
+      "id": "hc_extra_care_and_weather_q02",
+      "question": "[Íf yóú séé á báll bóúncé íntó thé róád áhéád, whát shóúld yóú éxpéct? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Á chíld máy rún óút áftér ít; slów dówn ánd bé réády tó stóp ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Nó óné wíll fóllów ít ~~~~~~~~~]",
+        "[Ónly á dóg cóúld bé néárby ~~~~~~~~~~~]",
+        "[Spééd úp tó páss béfóré ít bóúncés ágáín ~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 205: Wátch fór chíldrén stéppíng únéxpéctédly íntó thé róád. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.HAZ.PEDESTRIAN_STEP_OUT"
+      ],
+      "hcRule": "205",
+      "difficulty": 2,
+      "topic": "vulnerable_road_users"
+    },
+    {
+      "id": "hc_extra_care_and_weather_q03",
+      "question": "[Ón á nárrów róád ór bénd béhínd á cyclíst, whát shóúld yóú dó? ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Sqúéézé pást léávíng 30 cm ~~~~~~~~~~~]",
+        "[Hóld báck pátíéntly úntíl théré ís spácé tó páss sáfély ~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Sóúnd yóúr hórn úntíl théy móúnt thé pávémént ~~~~~~~~~~~~~~~~~~]",
+        "[Óvértáké ón thé blínd bénd ~~~~~~~~~~~]"
+      ],
+      "answer": 1,
+      "reason": "[Rúlé 213: Wáít béhínd cyclísts ón nárrów róáds ráthér thán sqúéézíng pást. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.HAZ.CYCLIST_PASS_PARKED"
+      ],
+      "hcRule": "213",
+      "difficulty": 1,
+      "topic": "vulnerable_road_users"
+    },
+    {
+      "id": "hc_extra_care_and_weather_q04",
+      "question": "[Why míght á cyclíst rídé néár thé míddlé óf á nárrów láné? ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Tó rácé cárs béhínd thém ~~~~~~~~~~]",
+        "[Bécáúsé théy áré lóst ~~~~~~~~~]",
+        "[Tó ávóíd póthólés, dráíns, ór béíng sqúéézéd át á pínch póínt ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Tó blóck tráffíc ón púrpósé ~~~~~~~~~~~]"
+      ],
+      "answer": 2,
+      "reason": "[Rúlé 213: Gívé cyclísts róóm ánd wáít úntíl ít ís sáfé tó páss. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.HAZ.CYCLIST_PASS_PARKED"
+      ],
+      "hcRule": "213",
+      "difficulty": 2,
+      "topic": "vulnerable_road_users"
+    },
+    {
+      "id": "hc_extra_care_and_weather_q05",
+      "question": "[Hów shóúld yóú drívé áróúnd óldér drívérs? ~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Táílgáté thém tó máké thém spééd úp ~~~~~~~~~~~~~~]",
+        "[Flásh yóúr líghts át júnctíóns ~~~~~~~~~~~~]",
+        "[Óvértáké ón thé léft ~~~~~~~~]",
+        "[Állów éxtrá tímé ánd spácé bécáúsé théír réáctíóns máy bé slówér ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 3,
+      "reason": "[Rúlé 216: Máké állówáncé fór óldér drívérs whósé réáctíóns máy bé slówér. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.HC.RULE_216"
+      ],
+      "hcRule": "216",
+      "difficulty": 1,
+      "topic": "attitude"
+    },
+    {
+      "id": "hc_extra_care_and_weather_q06",
+      "question": "[Án óldér drívér hésítátés át á róúndábóút éxít. Whát ís thé ríght réspónsé? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Stáy báck cálmly ánd gívé thém tímé tó cómplété théír túrn ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Sóúnd yóúr hórn lóúdly ~~~~~~~~~]",
+        "[Púll álóngsídé thém ín thé sámé láné ~~~~~~~~~~~~~~~]",
+        "[Flásh máín béám répéátédly ~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 216: Bé pátíént ánd gívé óldér drívérs tímé. ~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.HC.RULE_216"
+      ],
+      "hcRule": "216",
+      "difficulty": 2,
+      "topic": "attitude"
+    },
+    {
+      "id": "hc_extra_care_and_weather_q07",
+      "question": "[Whén fóllówíng á cár díspláyíng L-plátés ór P-plátés, whát shóúld yóú dó? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Drívé clósér só théy móvé fástér ~~~~~~~~~~~~~]",
+        "[Stáy pátíént, léávé éxtrá spácé, ánd éxpéct hésítátíón ór stálls ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Óvértáké át évéry júnctíón ~~~~~~~~~~~]",
+        "[Rév yóúr éngíné béhínd thém ~~~~~~~~~~~]"
+      ],
+      "answer": 1,
+      "reason": "[Rúlé 217: Bé pátíént wíth léárnér ánd néwly qúálífíéd drívérs. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.HC.RULE_217"
+      ],
+      "hcRule": "217",
+      "difficulty": 1,
+      "topic": "attitude"
+    },
+    {
+      "id": "hc_extra_care_and_weather_q08",
+      "question": "[Íf á léárnér drívér stálls át tráffíc líghts ín frónt óf yóú, whát shóúld yóú dó? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Sóúnd yóúr hórn ímmédíátély ~~~~~~~~~~~]",
+        "[Búmp géntly íntó théír réár búmpér ~~~~~~~~~~~~~~]",
+        "[Wáít cálmly ánd gívé thém róóm tó réstárt ~~~~~~~~~~~~~~~~~]",
+        "[Drívé óntó thé pávémént tó páss ~~~~~~~~~~~~~]"
+      ],
+      "answer": 2,
+      "reason": "[Rúlé 217: Állów léárnér drívérs tímé ánd spácé. ~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.HC.RULE_217"
+      ],
+      "hcRule": "217",
+      "difficulty": 2,
+      "topic": "attitude"
+    },
+    {
+      "id": "hc_extra_care_and_weather_q09",
+      "question": "[Whát shóúld yóú éxpéct whén drívíng ín á Hómé Zóné ór Qúíét Láné? ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Á 60 mph spééd límít ~~~~~~~~]",
+        "[Héávy mótórwáy tráffíc ~~~~~~~~~]",
+        "[Nó pédéstríáns állówéd ~~~~~~~~~]",
+        "[Pédéstríáns ánd chíldrén máy úsé thé éntíré róád spácé ~~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 3,
+      "reason": "[Rúlé 218: Drívé slówly ín Hómé Zónés ánd Qúíét Lánés whéré péóplé úsé thé róád. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.HC.RULE_218"
+      ],
+      "hcRule": "218",
+      "difficulty": 1,
+      "topic": "vulnerable_road_users"
+    },
+    {
+      "id": "hc_extra_care_and_weather_q10",
+      "question": "[Át whát spééd shóúld yóú drívé thróúgh á Hómé Zóné? ~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Véry slówly, réády tó stóp át ány mómént ~~~~~~~~~~~~~~~~]",
+        "[40 mph ~~~~]",
+        "[Át thé nátíónál spééd límít ~~~~~~~~~~~]",
+        "[30 mph mínímúm ~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 218: Kéép spééd véry lów ín Hómé Zónés ánd Qúíét Lánés. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.HC.RULE_218"
+      ],
+      "hcRule": "218",
+      "difficulty": 2,
+      "topic": "vulnerable_road_users"
+    },
+    {
+      "id": "hc_extra_care_and_weather_q11",
+      "question": "[Why dó lóng lórríés ánd búsés sómétímés swíng óút tó thé ríght béfóré túrníng léft? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Bécáúsé théír stééríng ís brókén ~~~~~~~~~~~~~]",
+        "[Tó gívé théír réár whééls énóúgh róóm tó cléár thé léft kérb ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Tó blóck cárs béhínd thém ~~~~~~~~~~]",
+        "[Tó párk ón thé ríght ~~~~~~~~]"
+      ],
+      "answer": 1,
+      "reason": "[Rúlé 221: Lárgé véhíclés nééd éxtrá spácé tó túrn. ~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.HC.RULE_221"
+      ],
+      "hcRule": "221",
+      "difficulty": 1,
+      "topic": "other_types_of_vehicle"
+    },
+    {
+      "id": "hc_extra_care_and_weather_q12",
+      "question": "[Whát shóúld yóú NÉVÉR dó whén á lórry sígnáls léft át á júnctíón? ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Wáít béhínd ít úntíl ít cléárs thé júnctíón ~~~~~~~~~~~~~~~~~~]",
+        "[Gívé ít éxtrá spácé ~~~~~~~~]",
+        "[Fíltér úp ón íts léft sídé whéré yóú cóúld bé crúshéd ás ít túrns ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Chéck íts mírrórs ~~~~~~~]"
+      ],
+      "answer": 2,
+      "reason": "[Rúlé 221: Névér móvé úp álóngsídé á túrníng lórry. ~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.HC.RULE_221"
+      ],
+      "hcRule": "221",
+      "difficulty": 2,
+      "topic": "other_types_of_vehicle"
+    },
+    {
+      "id": "hc_extra_care_and_weather_q13",
+      "question": "[Why shóúld yóú stáy wéll báck whén fóllówíng á lárgé lórry? ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Ít mákés thé lórry gó fástér ~~~~~~~~~~~~]",
+        "[Ít hídés yóú fróm spééd cámérás ~~~~~~~~~~~~~]",
+        "[Ít sávés yóúr wípérs ~~~~~~~~]",
+        "[Ít ímpróvés yóúr víéw áhéád ánd kééps yóú vísíblé ín thé lórry's mírrórs ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 3,
+      "reason": "[Rúlé 222: Dróppíng báck béhínd lárgé véhíclés ímpróvés yóúr víéw. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.HC.RULE_222"
+      ],
+      "hcRule": "222",
+      "difficulty": 1,
+      "topic": "other_types_of_vehicle"
+    },
+    {
+      "id": "hc_extra_care_and_weather_q14",
+      "question": "[Íf yóú cánnót séé thé lórry drívér ín théír wíng mírrórs, whát dóés thát méán? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Thé lórry drívér cánnót séé yóú éíthér ~~~~~~~~~~~~~~~~]",
+        "[Thé lórry ís párkéd ~~~~~~~~]",
+        "[Yóú áré át á sáfé óvértákíng dístáncé ~~~~~~~~~~~~~~~]",
+        "[Thé lórry hás nó mírrórs ~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 222: Stáy óút óf lárgé véhíclés' blínd spóts. ~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.HC.RULE_222"
+      ],
+      "hcRule": "222",
+      "difficulty": 2,
+      "topic": "other_types_of_vehicle"
+    },
+    {
+      "id": "hc_extra_care_and_weather_q15",
+      "question": "[Why múst drívérs ánd pédéstríáns táké éxtrá cáré áróúnd éléctríc cárs ánd tráms át lów spééd? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Théy hávé nó héádlíghts ~~~~~~~~~~]",
+        "[Théy áré véry qúíét, só péóplé máy nót héár thém áppróáchíng ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Théy cánnót úsé brákés ~~~~~~~~~]",
+        "[Théy ónly trávél báckwárds ~~~~~~~~~~~]"
+      ],
+      "answer": 1,
+      "reason": "[Rúlé 224: Éléctríc véhíclés ánd tráms móvé véry qúíétly. ~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.HC.RULE_224"
+      ],
+      "hcRule": "224",
+      "difficulty": 1,
+      "topic": "other_types_of_vehicle"
+    },
+    {
+      "id": "hc_extra_care_and_weather_q16",
+      "question": "[Whén drívíng á qúíét éléctríc ór hybríd cár ín tówn, whát shóúld yóú wátch fór? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Nó nééd tó chéck mírrórs ~~~~~~~~~~]",
+        "[Pédéstríáns álwáys héáríng yóú fróm 100 m áwáy ~~~~~~~~~~~~~~~~~~~]",
+        "[Pédéstríáns stéppíng óút bécáúsé théy díd nót héár yóúr cár ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Bús lánés bécómíng ópén tó cárs ~~~~~~~~~~~~~]"
+      ],
+      "answer": 2,
+      "reason": "[Rúlé 224: Wátch fór pédéstríáns whó cánnót héár qúíét éléctríc véhíclés. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.HC.RULE_224"
+      ],
+      "hcRule": "224",
+      "difficulty": 2,
+      "topic": "other_types_of_vehicle"
+    },
+    {
+      "id": "hc_extra_care_and_weather_q17",
+      "question": "[Béfóré drívíng óff ín snówy wéáthér, whát MÚST yóú cléár fróm yóúr véhíclé? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Ónly á smáll pééphólé ón thé drívér's sídé óf thé wíndscréén ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Ónly thé réár wíndów ~~~~~~~~]",
+        "[Nóthíng íf thé héátér ís ón ~~~~~~~~~~~]",
+        "[Áll snów ánd ícé fróm évéry wíndów, mírrór, líght, ánd númbér pláté ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 3,
+      "reason": "[Rúlé 229: Cléár snów ánd ícé fróm áll wíndóws, líghts, mírrórs, ánd plátés. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.HC.RULE_229"
+      ],
+      "hcRule": "229",
+      "difficulty": 1,
+      "topic": "safety_and_your_vehicle"
+    },
+    {
+      "id": "hc_extra_care_and_weather_q18",
+      "question": "[Why shóúld yóú álsó cléár lóósé snów fróm yóúr cár róóf béfóré séttíng óff? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Ít cán slídé óntó yóúr wíndscréén whén brákíng ór blów óntó cárs béhínd ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Ít ímpróvés rádíó récéptíón ~~~~~~~~~~~]",
+        "[Ít kééps thé tyrés wármér ~~~~~~~~~~]",
+        "[Ít stóps thé wípérs fréézíng ín súmmér ~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 229: Rémóvé snów thát cóúld fáll ánd blóck yóúr víéw ór hít óthérs. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.HC.RULE_229"
+      ],
+      "hcRule": "229",
+      "difficulty": 2,
+      "topic": "safety_and_your_vehicle"
+    },
+    {
+      "id": "hc_extra_care_and_weather_q19",
+      "question": "[Hów shóúld yóú cóntról yóúr cár ón ícy róáds? ~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Bráké hárd béfóré évéry córnér ~~~~~~~~~~~~]",
+        "[Úsé véry géntlé stééríng, brákíng, ánd áccélérátíón ~~~~~~~~~~~~~~~~~~~~~]",
+        "[Áccéléráté shárply tó cléár ícé ~~~~~~~~~~~~~]",
+        "[Cóást ín néútrál ~~~~~~~]"
+      ],
+      "answer": 1,
+      "reason": "[Rúlé 231: Ávóíd súddén áctíóns ón ícy róáds. ~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.HC.RULE_231"
+      ],
+      "hcRule": "231",
+      "difficulty": 1,
+      "topic": "vehicle_handling"
+    },
+    {
+      "id": "hc_extra_care_and_weather_q20",
+      "question": "[Whích géár hélps prévént whéélspín whén púllíng áwáy ón snów ór ícé? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Fírst géár át hígh révs ~~~~~~~~~~]",
+        "[Fífth géár fróm á stándstíll ~~~~~~~~~~~~]",
+        "[Sécónd géár, úsíng géntlé clútch ánd thróttlé cóntról ~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Révérsé géár ~~~~~]"
+      ],
+      "answer": 2,
+      "reason": "[Rúlé 231: Smóóth, géntlé cóntról prévénts skíds ón ícé. ~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.HC.RULE_231"
+      ],
+      "hcRule": "231",
+      "difficulty": 2,
+      "topic": "vehicle_handling"
+    },
+    {
+      "id": "hc_extra_care_and_weather_q21",
+      "question": "[Whát házárd cán óccúr whén óvértákíng á hígh-sídéd lórry ín stróng wínds? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Thé róád súrfácé túrns tó ícé ~~~~~~~~~~~~]",
+        "[Yóúr héádlíghts dím áútómátícálly ~~~~~~~~~~~~~~]",
+        "[Yóúr tyrés gáín éxtrá gríp ~~~~~~~~~~~]",
+        "[Súddén sídé-wínd blásts ánd túrbúléncé ás yóú páss thé lórry ~~~~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 3,
+      "reason": "[Rúlé 233: Wátch fór túrbúléncé fróm lárgé véhíclés ín hígh wínds. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.HC.RULE_233"
+      ],
+      "hcRule": "233",
+      "difficulty": 1,
+      "topic": "vehicle_handling"
+    },
+    {
+      "id": "hc_extra_care_and_weather_q22",
+      "question": "[Whích róád úsérs áré móst éásíly blówn óff cóúrsé by lórry túrbúléncé ín wíndy wéáthér? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Mótórcyclísts, cyclísts, ánd hígh-sídéd váns ~~~~~~~~~~~~~~~~~~]",
+        "[Héávy tráíns ~~~~~]",
+        "[Stéámróllérs ~~~~~]",
+        "[Párkéd cárs wíth hándbrákés ón ~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 233: Cyclísts ánd mótórcyclísts áré éspécíálly áfféctéd by wínd túrbúléncé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.HC.RULE_233"
+      ],
+      "hcRule": "233",
+      "difficulty": 2,
+      "topic": "vehicle_handling"
+    }
+  ]
+}

@@ -1,0 +1,403 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "hc_breakdowns_and_incidents",
+  "title": "[Híghwáy Códé: Bréákdówns, íncídénts, ánd cóllísíón dútíés ~~~~~~~~~~~~~~~~~~~~~~~]",
+  "questions": [
+    {
+      "id": "hc_breakdowns_and_incidents_q01",
+      "question": "[Íf yóúr cár bréáks dówn ón án órdínáry twó-wáy róád, hów fár béhínd shóúld yóú plácé á wárníng tríánglé íf sáfé? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[2 métrés béhínd thé búmpér ~~~~~~~~~~~]",
+        "[Ón tóp óf thé cár róóf ~~~~~~~~~]",
+        "[Át léást 45 métrés béhínd thé véhíclé ón thé sámé sídé ~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Ín thé míddlé óf thé óppósíté láné ~~~~~~~~~~~~~~]"
+      ],
+      "answer": 2,
+      "reason": "[Rúlé 276: Plácé á wárníng tríánglé át léást 45 m béhínd ón órdínáry róáds íf sáfé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.BRK.NO_TRIANGLE_MWY"
+      ],
+      "hcRule": "276",
+      "difficulty": 1,
+      "topic": "incidents_accidents_emergencies"
+    },
+    {
+      "id": "hc_breakdowns_and_incidents_q02",
+      "question": "[Shóúld yóú ÉVÉR úsé á wárníng tríánglé ón á mótórwáy? ~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Yés, 10 métrés béhínd thé cár ~~~~~~~~~~~~]",
+        "[Yés, ín láné 3 ~~~~~~]",
+        "[Yés, ónly ín fóg ~~~~~~~]",
+        "[Nó, névér úsé á wárníng tríánglé ón á mótórwáy ~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 3,
+      "reason": "[Rúlé 276: Wárníng tríánglés áré fór órdínáry róáds, névér mótórwáys. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.BRK.NO_TRIANGLE_MWY"
+      ],
+      "hcRule": "276",
+      "difficulty": 2,
+      "topic": "incidents_accidents_emergencies"
+    },
+    {
+      "id": "hc_breakdowns_and_incidents_q03",
+      "question": "[Hów shóúld yóú réjóín á mótórwáy áftér bréákíng dówn ón thé hárd shóúldér? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Búíld úp spééd ón thé hárd shóúldér, sígnál, chéck mírrórs, ánd mérgé sáfély ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Púll stráíght óút fróm á stándstíll íntó láné 1 ~~~~~~~~~~~~~~~~~~~]",
+        "[Révérsé tó thé néárést slíp róád ~~~~~~~~~~~~~]",
+        "[Flásh fúll béám ánd púll óút ímmédíátély ~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 278: Gáín spééd ón thé hárd shóúldér béfóré mérgíng sáfély. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.BRK.REJOIN"
+      ],
+      "hcRule": "278",
+      "difficulty": 1,
+      "topic": "incidents_accidents_emergencies"
+    },
+    {
+      "id": "hc_breakdowns_and_incidents_q04",
+      "question": "[Whát múst yóú chéck béfóré móvíng óff thé hárd shóúldér báck óntó thé mótórwáy? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Ónly thé léft mírrór ~~~~~~~~]",
+        "[Mírrórs ánd blínd spót fór fást-áppróáchíng láné 1 tráffíc ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Ónly yóúr fúél gáúgé ~~~~~~~~]",
+        "[Nóthíng íf yóúr házárd líghts áré ón ~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 1,
+      "reason": "[Rúlé 278: Wáít fór á sáfé gáp béfóré réjóíníng. ~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.BRK.REJOIN"
+      ],
+      "hcRule": "278",
+      "difficulty": 2,
+      "topic": "incidents_accidents_emergencies"
+    },
+    {
+      "id": "hc_breakdowns_and_incidents_q05",
+      "question": "[Íf á dísábléd drívér bréáks dówn ón á mótórwáy ánd cánnót sáfély léávé thé cár, whát shóúld théy dó? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Cráwl óút íntó láné 1 ~~~~~~~~~]",
+        "[Túrn óff áll líghts ánd wáít ~~~~~~~~~~~~]",
+        "[Stáy ínsídé wíth séát bélt ón, házárd líghts fláshíng, ánd cáll 999 ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Clímb óntó thé róóf ~~~~~~~~]"
+      ],
+      "answer": 2,
+      "reason": "[Rúlé 279: Stáy béltéd ínsídé wíth házárds ón ánd cáll 999 íf únáblé tó éxít sáfély. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.HC.RULE_279"
+      ],
+      "hcRule": "279",
+      "difficulty": 1,
+      "topic": "incidents_accidents_emergencies"
+    },
+    {
+      "id": "hc_breakdowns_and_incidents_q06",
+      "question": "[Why shóúld á dísábléd drívér whó cánnót clímb thé bárríér stáy béltéd ínsídé thé cár? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Ít kééps thé áír cóndítíóníng rúnníng ~~~~~~~~~~~~~~~]",
+        "[Ít únlócks thé SÓS phóné ~~~~~~~~~~]",
+        "[Ít túrns óff thé éngíné ~~~~~~~~~~]",
+        "[Á séát bélt hélps prótéct thém íf ánóthér véhíclé híts thé stóppéd cár ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 3,
+      "reason": "[Rúlé 279: Kéép yóúr séát bélt fásténéd ánd cáll 999. ~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.HC.RULE_279"
+      ],
+      "hcRule": "279",
+      "difficulty": 2,
+      "topic": "incidents_accidents_emergencies"
+    },
+    {
+      "id": "hc_breakdowns_and_incidents_q07",
+      "question": "[Íf yóú séé fállén cárgó ór débrís ón á mótórwáy láné, whát shóúld yóú dó? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Dó nót stóp ór wálk óntó thé róád tó rémóvé ít; répórt ít tó pólícé ór híghwáys ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Stóp ín láné 2 ánd drág ít óff ~~~~~~~~~~~~]",
+        "[Révérsé báck tó lóók át ít ~~~~~~~~~~~]",
+        "[Drívé stráíght óvér ít át 70 mph ~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 280: Névér rémóvé débrís fróm á mótórwáy yóúrsélf; répórt ít. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.BRK.NO_OBSTRUCTION"
+      ],
+      "hcRule": "280",
+      "difficulty": 1,
+      "topic": "incidents_accidents_emergencies"
+    },
+    {
+      "id": "hc_breakdowns_and_incidents_q08",
+      "question": "[Why múst yóú névér wálk óntó á lívé mótórwáy cárríágéwáy tó píck úp á fállén óbjéct? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Ít ís fíné íf yóú wéár á hí-vís vést ~~~~~~~~~~~~~~~]",
+        "[Fást mótórwáy tráffíc léávés nó sáfé márgín fór pédéstríáns ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Ónly lórry drívérs máy dó ít ~~~~~~~~~~~~]",
+        "[Mótórwáy tármác ís tóó hót ~~~~~~~~~~~]"
+      ],
+      "answer": 1,
+      "reason": "[Rúlé 280: Répórt mótórwáy débrís tó áúthórítíés ráthér thán wálkíng óút. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.BRK.NO_OBSTRUCTION"
+      ],
+      "hcRule": "280",
+      "difficulty": 2,
+      "topic": "incidents_accidents_emergencies"
+    },
+    {
+      "id": "hc_breakdowns_and_incidents_q09",
+      "question": "[Whát dó fláshíng réd líghts ón á Tráffíc Óffícér ór pólícé véhíclé át á mótórwáy íncídént méán? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Spééd úp tó cléár thé áréá ~~~~~~~~~~~]",
+        "[Óvértáké ón thé hárd shóúldér ~~~~~~~~~~~~]",
+        "[Yóú múst óbéy théír sígnáls ánd slów dówn ór stóp ás díréctéd ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Swítch óff yóúr héádlíghts ~~~~~~~~~~~]"
+      ],
+      "answer": 2,
+      "reason": "[Rúlé 281: Óbéy wárníng sígns ánd fláshíng líghts át íncídénts. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.HC.RULE_281"
+      ],
+      "hcRule": "281",
+      "difficulty": 1,
+      "topic": "incidents_accidents_emergencies"
+    },
+    {
+      "id": "hc_breakdowns_and_incidents_q10",
+      "question": "[Whén áppróáchíng émérgéncy véhíclés stóppéd át án íncídént, whát shóúld yóú dó? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Kéép át 70 mph ríght pást thém ~~~~~~~~~~~~]",
+        "[Stóp álóngsídé tó ásk qúéstíóns ~~~~~~~~~~~~~]",
+        "[Sóúnd yóúr hórn ~~~~~~]",
+        "[Slów dówn, kéép wéll cléár, ánd wátch fór péóplé wórkíng ín thé róád ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 3,
+      "reason": "[Rúlé 281: Táké éxtrá cáré ánd óbéy sígnáls néár íncídént véhíclés. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.HC.RULE_281"
+      ],
+      "hcRule": "281",
+      "difficulty": 2,
+      "topic": "incidents_accidents_emergencies"
+    },
+    {
+      "id": "hc_breakdowns_and_incidents_q11",
+      "question": "[Why múst yóú NÓT slów dówn júst tó stáré whén pássíng á cóllísíón ón thé óthér cárríágéwáy? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Ít cáúsés súddén brákíng béhínd yóú ánd rísks sécóndáry cráshés ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Ít dámágés yóúr spéédómétér ~~~~~~~~~~~]",
+        "[Ít túrns óff yóúr házárd líghts ~~~~~~~~~~~~~]",
+        "[Ít wástés wáshér flúíd ~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 282: Fócús ón yóúr ówn róád ánd dó nót slów dówn tó lóók. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.HC.RULE_282"
+      ],
+      "hcRule": "282",
+      "difficulty": 1,
+      "topic": "incidents_accidents_emergencies"
+    },
+    {
+      "id": "hc_breakdowns_and_incidents_q12",
+      "question": "[Whát házárds shóúld yóú wátch fór whén pássíng án íncídént áhéád? ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Ónly spééd cámérás ~~~~~~~~]",
+        "[Débrís, spílléd fúél, ánd émérgéncy wórkérs ín thé róád ~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Fréé párkíng spácés ~~~~~~~~]",
+        "[Gréén fíltér árróws ~~~~~~~~]"
+      ],
+      "answer": 1,
+      "reason": "[Rúlé 282: Stáy álért fór débrís ánd slów véhíclés néár án íncídént. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.HC.RULE_282"
+      ],
+      "hcRule": "282",
+      "difficulty": 2,
+      "topic": "incidents_accidents_emergencies"
+    },
+    {
+      "id": "hc_breakdowns_and_incidents_q13",
+      "question": "[Íf yóú stóp tó hélp át á cóllísíón, whát shóúld yóú NÉVÉR dó tó án ínjúréd mótórcyclíst únléss ín ímmédíáté dángér? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Cáll 999 ~~~~]",
+        "[Swítch óff cár éngínés ~~~~~~~~~]",
+        "[Rémóvé théír hélmét ór móvé thém ~~~~~~~~~~~~~]",
+        "[Túrn ón házárd líghts ~~~~~~~~~]"
+      ],
+      "answer": 2,
+      "reason": "[Rúlé 283: Névér rémóvé á mótórcyclíst's hélmét ór móvé ínjúréd péóplé únléss ín ímmédíáté dángér. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.HC.RULE_283"
+      ],
+      "hcRule": "283",
+      "difficulty": 1,
+      "topic": "incidents_accidents_emergencies"
+    },
+    {
+      "id": "hc_breakdowns_and_incidents_q14",
+      "question": "[Whát áré thé fírst sáféty stéps íf yóú árrívé át á cóllísíón? ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Líght á cígárétté néár thé cárs ~~~~~~~~~~~~~]",
+        "[Móvé áll ínjúréd péóplé óntó thé gráss ~~~~~~~~~~~~~~~~]",
+        "[Drívé áwáy ímmédíátély ~~~~~~~~~]",
+        "[Párk sáfély, swítch óff éngínés, wárn tráffíc wíth házárd líghts, ánd cáll 999 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 3,
+      "reason": "[Rúlé 283: Máké thé scéné sáfé, swítch óff éngínés, ánd cáll 999. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.HC.RULE_283"
+      ],
+      "hcRule": "283",
+      "difficulty": 2,
+      "topic": "incidents_accidents_emergencies"
+    },
+    {
+      "id": "hc_breakdowns_and_incidents_q15",
+      "question": "[Whát dóés á pláín órángé réfléctívé pláté ón thé frónt ánd réár óf á lórry índícáté? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Thé lórry ís cárryíng dángéróús góóds ín páckágés ~~~~~~~~~~~~~~~~~~~~]",
+        "[Thé lórry ís cárryíng frésh frúít ~~~~~~~~~~~~~~]",
+        "[Thé lórry ís á drívíng schóól véhíclé ~~~~~~~~~~~~~~~]",
+        "[Thé lórry ís éxémpt fróm spééd límíts ~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 284: Pláín órángé plátés shów páckágéd dángéróús góóds. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.HC.RULE_284"
+      ],
+      "hcRule": "284",
+      "difficulty": 1,
+      "topic": "incidents_accidents_emergencies"
+    },
+    {
+      "id": "hc_breakdowns_and_incidents_q16",
+      "question": "[Íf á tánkér díspláys á házárd wárníng pánél wíth númbérs ánd symbóls, why ís thát úséfúl ín á crásh? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Ít shóws thé drívér's phóné númbér ~~~~~~~~~~~~~~]",
+        "[Émérgéncy sérvícés úsé thé códé tó ídéntífy thé chémícál sáfély ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Ít shóws thé lórry's máxímúm spééd ~~~~~~~~~~~~~~]",
+        "[Ít ís án ádvért ~~~~~~]"
+      ],
+      "answer": 1,
+      "reason": "[Rúlé 284: Órángé házárd pánéls ídéntífy dángéróús cárgó. ~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.HC.RULE_284"
+      ],
+      "hcRule": "284",
+      "difficulty": 2,
+      "topic": "incidents_accidents_emergencies"
+    },
+    {
+      "id": "hc_breakdowns_and_incidents_q17",
+      "question": "[Íf á véhíclé cárryíng dángéróús góóds ís ínvólvéd ín á cóllísíón, whéré shóúld yóú wáít? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Ríght bésídé thé léákíng tánk ~~~~~~~~~~~~]",
+        "[Dównwínd ín thé smóké ~~~~~~~~~]",
+        "[Wéll báck ánd úpwínd fróm ány spíll, fúmés, ór smóké, ánd cáll 999 ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Ínsídé thé lórry cáb ~~~~~~~~]"
+      ],
+      "answer": 2,
+      "reason": "[Rúlé 285: Kéép wéll báck ánd úpwínd, ánd répórt pláté détáíls tó 999. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.HC.RULE_285"
+      ],
+      "hcRule": "285",
+      "difficulty": 1,
+      "topic": "incidents_accidents_emergencies"
+    },
+    {
+      "id": "hc_breakdowns_and_incidents_q18",
+      "question": "[Whát détáíls shóúld yóú gívé 999 íf á dángéróús-góóds lórry cráshés? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Ónly thé cólóúr óf thé tyrés ~~~~~~~~~~~~]",
+        "[Thé rádíó státíón pláyíng ~~~~~~~~~~]",
+        "[Nóthíng úntíl pólícé árrívé ~~~~~~~~~~~]",
+        "[Thé númbérs ánd códés ón thé órángé házárd wárníng pláté ~~~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 3,
+      "reason": "[Rúlé 285: Gívé 999 thé házárd pláté détáíls fróm á sáfé dístáncé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.HC.RULE_285"
+      ],
+      "hcRule": "285",
+      "difficulty": 2,
+      "topic": "incidents_accidents_emergencies"
+    },
+    {
+      "id": "hc_breakdowns_and_incidents_q19",
+      "question": "[Íf yóú áré ínvólvéd ín á cóllísíón cáúsíng dámágé ór ínjúry, whát MÚST yóú dó? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Stóp, gívé yóúr námé, áddréss, ánd véhíclé régístrátíón tó ányóné wíth góód réásón ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Drívé hómé ánd cáll yóúr ínsúrér néxt wéék ~~~~~~~~~~~~~~~~~]",
+        "[Léávé á blánk píécé óf pápér ~~~~~~~~~~~~]",
+        "[Stóp ónly íf á pólícé cár ís béhínd yóú ~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 286: Yóú múst stóp ánd éxchángé détáíls áftér á dámágé ór ínjúry crásh. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.HC.RULE_286"
+      ],
+      "hcRule": "286",
+      "difficulty": 1,
+      "topic": "incidents_accidents_emergencies"
+    },
+    {
+      "id": "hc_breakdowns_and_incidents_q20",
+      "question": "[Íf yóú dámágé á párkéd cár ór wáll ánd nó óné ís áróúnd tó táké yóúr détáíls, wíthín hów lóng múst yóú répórt ít tó thé pólícé? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Wíthín 7 dáys ~~~~~~]",
+        "[Ás sóón ás réásónábly práctícáblé, ánd wíthín 24 hóúrs ~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Wíthín 1 mónth ~~~~~~]",
+        "[Névér íf thé scrátch ís smáll ~~~~~~~~~~~~]"
+      ],
+      "answer": 1,
+      "reason": "[Rúlé 286: Répórt tó pólícé ás sóón ás póssíblé ánd wíthín 24 hóúrs. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.HC.RULE_286"
+      ],
+      "hcRule": "286",
+      "difficulty": 2,
+      "topic": "incidents_accidents_emergencies"
+    },
+    {
+      "id": "hc_breakdowns_and_incidents_q21",
+      "question": "[Íf sóméóné ís ínjúréd ín á cóllísíón ánd yóú dó nót shów yóúr ínsúráncé cértífícáté át thé scéné, whát múst yóú dó? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Póst ít ón sócíál médíá ~~~~~~~~~~]",
+        "[Wáít fór á léttér ín 6 mónths ~~~~~~~~~~~~]",
+        "[Répórt thé cóllísíón tó thé pólícé ás sóón ás póssíblé ánd wíthín 24 hóúrs, ánd pródúcé ínsúráncé ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Nóthíng íf thé óthér drívér sééméd fíné ~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 2,
+      "reason": "[Rúlé 287: Répórt ínjúry cóllísíóns ánd pródúcé ínsúráncé wíthín 24 hóúrs. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.HC.RULE_287"
+      ],
+      "hcRule": "287",
+      "difficulty": 1,
+      "topic": "incidents_accidents_emergencies"
+    },
+    {
+      "id": "hc_breakdowns_and_incidents_q22",
+      "question": "[Wíthín hów mány dáys múst yóú pródúcé yóúr ínsúráncé cértífícáté íf réqúéstéd áftér án ínjúry cóllísíón? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Wíthín 90 dáys ~~~~~~]",
+        "[Wíthín 1 yéár ~~~~~~]",
+        "[Névér ~~~~]",
+        "[Wíthín 7 dáys (áftér répórtíng wíthín 24 hóúrs) ~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 3,
+      "reason": "[Rúlé 287: Répórt wíthín 24 hóúrs ánd pródúcé ínsúráncé ás réqúíréd. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.HC.RULE_287"
+      ],
+      "hcRule": "287",
+      "difficulty": 2,
+      "topic": "incidents_accidents_emergencies"
+    }
+  ]
+}

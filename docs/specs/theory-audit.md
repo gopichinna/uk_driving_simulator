@@ -1,6 +1,6 @@
 # Theory Set Audit Report (R76.5)
 
-- **Total questions audited:** 1264 (`content/quizzes/gb/tests` + `content/theory`)
+- **Total questions audited:** 1521 (`content/quizzes/gb/tests` + `content/theory`)
 - **Files tidied:** 0 (balanced answer positions <= 40% per slot; added `difficulty` 1–3 and `topic`)
 - **Duplicate question stems across theory sets:** 0
 
@@ -18,6 +18,18 @@
 | `tests/set-10.json` | 50 | 26% | 0 | 0 |
 | `theory/bus_and_cycle_lanes.json` | 10 | 30% | 0 | 0 |
 | `theory/dual_carriageways.json` | 10 | 30% | 0 | 0 |
+| `theory/hc_braking_and_lanes.json` | 24 | 25% | 0 | 0 |
+| `theory/hc_breakdowns_and_incidents.json` | 22 | 27% | 0 | 0 |
+| `theory/hc_carriageways_and_conduct.json` | 22 | 27% | 0 | 0 |
+| `theory/hc_crossings_and_trams.json` | 24 | 25% | 0 | 0 |
+| `theory/hc_extra_care_and_weather.json` | 22 | 27% | 0 | 0 |
+| `theory/hc_fitness_and_docs.json` | 18 | 28% | 0 | 0 |
+| `theory/hc_junctions_and_reversing.json` | 18 | 28% | 0 | 0 |
+| `theory/hc_motorways.json` | 20 | 25% | 0 | 0 |
+| `theory/hc_roads_and_overtaking.json` | 20 | 25% | 0 | 0 |
+| `theory/hc_seatbelts_and_lights.json` | 23 | 26% | 0 | 0 |
+| `theory/hc_vulnerable_and_cyclists.json` | 22 | 27% | 0 | 0 |
+| `theory/hc_waiting_and_parking.json` | 22 | 27% | 0 | 0 |
 | `theory/junction_priority.json` | 10 | 30% | 0 | 0 |
 | `theory/mini_roundabouts.json` | 10 | 30% | 0 | 0 |
 | `theory/motorways.json` | 10 | 30% | 0 | 0 |
