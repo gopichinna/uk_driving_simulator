@@ -11,6 +11,8 @@ namespace LToLocal.Rules
     {
         public int Number;
         public string Section = "", Title = "", Force = "", Summary = "", Topic = "", Url = "", Status = "";
+        /// <summary>File name (no folder, no extension) of the rule's picture in content/diagrams/rules, or empty.</summary>
+        public string Diagram = "";
         public List<string> AppRuleIds = new List<string>(), SignIds = new List<string>();
 
         /// <summary>"MUST", "MUST NOT", "SHOULD", "SHOULD NOT" or "Advice", as the Highway Code uses them.</summary>
@@ -44,7 +46,7 @@ namespace LToLocal.Rules
                 {
                     if (!(o is Dictionary<string, object?> d)) continue;
                     string S(string k) => d.Get(k) as string ?? "";
-                    var r = new HcRule { Number = d.Get("number") is double n ? (int)n : 0, Section = S("section"), Title = S("title"), Force = S("force"), Summary = S("summary"), Topic = S("topic"), Url = S("url"), Status = S("status") };
+                    var r = new HcRule { Number = d.Get("number") is double n ? (int)n : 0, Section = S("section"), Title = S("title"), Force = S("force"), Summary = S("summary"), Topic = S("topic"), Url = S("url"), Status = S("status"), Diagram = System.IO.Path.GetFileNameWithoutExtension(S("diagram")) };
                     if (d.Get("appRuleIds") is List<object?> a) foreach (var x in a) if (x is string s) r.AppRuleIds.Add(s);
                     if (d.Get("signIds") is List<object?> g) foreach (var x in g) if (x is string s) r.SignIds.Add(s);
                     if (r.Number > 0) c.Rules.Add(r);

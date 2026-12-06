@@ -3,7 +3,41 @@
 Kept by Claude. Newest group first. Tick them off (or delete them) once you have tried them; paste the bug report (Settings > Copy bug report) for anything odd.
 Everything below passes the automated tests; the phone is the only place these can be judged.
 
-## Not yet in any build (needs a new build first)
+## START HERE: test pass for the next build (written 2026-12-06 night)
+Tick as you go and send me screenshots of anything that looks wrong. The older items below are still valid; this list is the fast route through everything new.
+
+**A. Layout and controls (10 min)**
+- [ ] Driving screen at Normal text: the six buttons under the middle mirror ("Driver seat", "Reset", "Course", "Lessons", "Finish drive", "Settings") each on one line, nothing overlapping.
+- [ ] Drive past a sign (for example traffic signals ahead): the sign card shows the picture, the name and what to do, clear of the steering buttons, speed limit and score box. No red error text at the bottom left.
+- [ ] Settings: everything fits without scrolling. "Text size" cycles Normal, Large, Extra large. Look at Settings, Lessons, Signs, Theory and Hazard at Large: tell me which screens overflow.
+- [ ] Settings > "Controls: left-handed": steering moves to the right, pedals and indicators to the left, and the left indicator "<<" is still on the left of the pair. Free look still works. Switch back.
+- [ ] Steering buttons: wide enough to hit with a thumb, with a small gap between them. Tell me if they are too big or still too small.
+
+**B. Hazard practice (10 min)**
+- [ ] Open a clip: the start text fits in its box. Exit, View and Hint are big and easy to tap. Tapping View or Hint does not count as a hazard tap.
+- [ ] The clip ends about 3 seconds after the hazard is over (they used to run 30+ seconds). Try 3 clips, including a school child crossing.
+- [ ] Hint button, chase and seat views, "Show me" replay with the ring around the hazard (as before).
+- [ ] New clips from Hydrogen (15 to 24 are in the list now): each opens on its own map and plays.
+
+**C. Signs and Highway Code (15 min)**
+- [ ] Signs > "Sign drives": 13 drives. Start one (for example "Signs that tell you to stop or give way"): it loads the map, the sat-nav takes you along the route, a card shows at each sign, and at the end you see which signs you met (missed ones greyed) with "Quiz these signs" and "Drive it again".
+- [ ] On the maps: signs for stop, give way, no entry, ahead only, one way, junction ahead, and bends (left bends point left, right bends right) appear and face the right way, without looking like a forest of signs.
+- [ ] Rules > Highway Code > open rule 19 (zebra crossing), 22 (pelican) and a few others: a diagram appears under the summary with a caption. About 50 rules have one.
+- [ ] Highway Code home > "Stopping distances" (last row): slide the speed from 20 to 70 mph; the yellow bar (thinking) and red bar (braking) grow; tap Wet and Ice and the braking part doubles then grows a lot. The total in metres and car lengths matches the Highway Code (30 mph = 23 m).
+- [ ] Signs groups are no longer empty inside (stop and give way group shows 5 or more signs).
+
+**D. Lessons and tests (20 min)**
+- [ ] Lessons list: stage headings are in order Stage 0, 1, 2 and so on without repeats; lessons are numbered one after another.
+- [ ] Six buttons at the bottom of the lesson list all fit: Theory test, Hazard practice, Signs, Rules, Mock driving test, Free drive.
+- [ ] Stage tests (new from Hydrogen): at the end of each stage there is a short test of 4 questions. Tell me if stage 0 asks about bus lanes (it should not; I have told Hydrogen).
+- [ ] Theory test: mock tests now go up to 15. Open one from 11 to 15 and check the question count (50), timer (57 min) and the pass mark (43).
+- [ ] Mock driving test on Wolverhampton (route and examiner), then on Coventry, the ring road and the M54: they now follow a fixed route with the examiner's directions, and in about one test in three an emergency stop. Tell me if the route drives end to end or the car ends up off the route.
+- [ ] Loading screens show a tip (20 new tips) and the first-run tutorial has a fifth card "Learn as you go".
+
+**E. Install and general**
+- [ ] The app starts without a red console. Open the Settings > Copy bug report and tell me if the frame rate and worst frame time look OK (no long stutter on the city maps).
+
+## Details for each item (needs a new build first)
 - [ ] **Controls layout (rules in docs/specs/touch-controls.md).** Settings > "Controls: right-handed / left-handed" mirrors steering, pedals and indicators (the left indicator stays on the left of the pair). Steering buttons are now at least 56 dp wide (about 8.5% of the screen) with a small gap. While the STOP banner shows, the lesson line hides. Check both layouts: can you reach everything, does free look still work, do the buttons overlap anything?
 - [ ] **Text size and touch sizes (from Android guidance: text at least 16 sp, buttons at least 48 dp).** Settings now has "Text size: Normal / Large / Extra large" (tap to cycle). All main button and text sizes go through one place now, with a 16 sp floor, and button text is a little bigger. Check Settings, the lessons list, theory, signs and hazard screens at Normal and at Extra large: nothing should be cut off or overlapping. Tell me which screens overflow at Large.
 - [ ] **Hazard screen fixes (your screenshots).** (1) Each clip now ends 3 s after the hazard is over (when its window ends or you have driven past the person or vehicle who is the hazard): clips went from 32 to 42 s down to 17 to 30 s. (2) The start text is wrapped in a large box (it was cut off on both sides). (3) Exit, View and Hint buttons are bigger (about 20% of the screen wide, 14% tall) with larger text; a tap on a button no longer counts as a hazard tap (View and Hint used to). (4) "Tap anywhere when you see a hazard" is larger with a backing, and the progress line is thicker. Check all of it, and tell me if the buttons are now the right size or still too small.

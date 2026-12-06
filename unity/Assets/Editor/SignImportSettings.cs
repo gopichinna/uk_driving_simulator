@@ -8,11 +8,12 @@ namespace LToLocal.EditorTools
         private void OnPreprocessTexture()
         {
             string path = assetPath.Replace('\\', '/');
-            if (!path.Contains("Resources/Content/signs/") && !path.Contains("Resources/Content/smtm/")) return;
+            bool rule = path.Contains("Resources/Content/diagrams/");
+            if (!rule && !path.Contains("Resources/Content/signs/") && !path.Contains("Resources/Content/smtm/")) return;
             var t = (TextureImporter)assetImporter;
             t.textureType = TextureImporterType.Default;
             t.mipmapEnabled = false;
-            t.maxTextureSize = 256;
+            t.maxTextureSize = rule ? 512 : 256;
             t.textureCompression = TextureImporterCompression.CompressedLQ;
             t.alphaIsTransparency = true;
             t.npotScale = TextureImporterNPOTScale.None;

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using LToLocal.Rules;
+using LToLocal.Sim;
 using UnityEngine;
 
 namespace LToLocal.Game
@@ -64,7 +65,7 @@ namespace LToLocal.Game
                 y += H * 0.09f;
 
                 var sections = cat.Sections.ToList();
-                int extra = KnowledgeCards.Count > 0 ? 1 : 0;
+                int extra = (KnowledgeCards.Count > 0 ? 1 : 0) + 1;   // knowledge cards, and the stopping distances
                 float rowH = H * 0.085f;
                 var view = new Rect(x, y, w, H * 0.86f - y);
                 _touchScrollRect = view;
@@ -76,6 +77,8 @@ namespace LToLocal.Game
                 }
                 if (extra == 1 && GUI.Button(new Rect(0, sections.Count * (rowH + 6), w - 30, rowH), $"Knowledge cards     {KnowledgeCards.Count} short cards for rules you cannot drive", _rowStyle) && !_scrollBlock)
                 { _kcScroll = Vector2.zero; SetMode(Mode.KnowledgeList); }
+                int stopRow = sections.Count + (KnowledgeCards.Count > 0 ? 1 : 0);
+                if (GUI.Button(new Rect(0, stopRow * (rowH + 6), w - 30, rowH), "Stopping distances     drag the speed and see how far you need", _rowStyle) && !_scrollBlock) OpenStopping();
                 GUI.EndScrollView();
             }
             float bw = W * 0.22f, bh = H * 0.09f;
@@ -103,6 +106,25 @@ namespace LToLocal.Game
             if (GUI.Button(new Rect(W * 0.5f - bw / 2, H - bh - H * 0.03f, bw, bh), Ui.Get("nav.back", "Back"), _buttonStyle)) SetMode(Mode.HcHome);
         }
 
+        private readonly Dictionary<string, Texture2D> _ruleDiagrams = new Dictionary<string, Texture2D>();
+        private Dictionary<string, string> _diagramCaptions;
+        private Texture2D RuleDiagram(string name)
+        {
+            if (!_ruleDiagrams.TryGetValue(name, out var t)) _ruleDiagrams[name] = t = Resources.Load<Texture2D>("Content/diagrams/" + name);
+            return t;
+        }
+        private string RuleDiagramCaption(string name)
+        {
+            if (_diagramCaptions == null)
+            {
+                _diagramCaptions = new Dictionary<string, string>();
+                var a = Resources.Load<TextAsset>("Content/diagrams_manifest");
+                if (a != null && MiniJson.Obj(MiniJson.Parse(a.text)).Get("diagrams") is List<object> list)
+                    foreach (var o in list) if (o is Dictionary<string, object> d && d.Get("id") is string id) _diagramCaptions[id] = d.Get("caption") as string ?? "";
+            }
+            return _diagramCaptions.TryGetValue(name, out var c) ? c : "";
+        }
+
         private void DrawHcRule(float W, float H)
         {
             Fill(new Rect(0, 0, W, H), new Color(0.05f, 0.06f, 0.08f, 0.97f));
@@ -117,7 +139,8 @@ namespace LToLocal.Game
             // Measure the content first so the scroll area fits it.
             float Need(string text, GUIStyle st) => st.CalcHeight(new GUIContent(text), cw) + 8;
             var cards = KnowledgeCards.Where(c => c.Numbers().Contains(r.Number)).ToList();
-            float total = Need(r.Summary, _textStyle) + H * 0.12f + (r.AppRuleIds.Count + r.SignIds.Count > 0 ? H * 0.34f : 0) + cards.Sum(c => Need(c.Rule + " " + c.Why + " " + c.Tip, _smallStyle) + H * 0.04f) + H * 0.12f;
+            float diagH = r.Diagram.Length > 0 && RuleDiagram(r.Diagram) != null ? H * 0.5f : 0;
+            float total = Need(r.Summary, _textStyle) + diagH + H * 0.12f + (r.AppRuleIds.Count + r.SignIds.Count > 0 ? H * 0.34f : 0) + cards.Sum(c => Need(c.Rule + " " + c.Why + " " + c.Tip, _smallStyle) + H * 0.04f) + H * 0.12f;
             _hcRuleScroll = GUI.BeginScrollView(view, _hcRuleScroll, new Rect(0, 0, cw, total));
             GUI.color = r.Force == "must" || r.Force == "must_not" ? new Color(1f, 0.55f, 0.45f) : r.Force == "info" ? new Color(0.7f, 0.85f, 1f) : new Color(1f, 0.85f, 0.4f);
             GUI.Label(new Rect(0, cy, cw, H * 0.05f), $"{r.ForceLabel}   ·   {ShortSection(r.Section)}", _smallStyle);
@@ -126,6 +149,16 @@ namespace LToLocal.Game
             float sh = Need(r.Summary, _textStyle);
             GUI.Label(new Rect(0, cy, cw, sh), r.Summary, _textStyle);
             cy += sh + H * 0.02f;
+            if (diagH > 0)
+            {
+                var pic = RuleDiagram(r.Diagram);
+                float side = H * 0.4f;
+                Fill(new Rect((cw - side) / 2 - 4, cy - 4, side + 8, side + 8), Color.white);
+                GUI.DrawTexture(new Rect((cw - side) / 2, cy, side, side), pic, ScaleMode.ScaleToFit);
+                cy += side + H * 0.01f;
+                GUI.Label(new Rect(0, cy, cw, H * 0.08f), RuleDiagramCaption(r.Diagram), _smallStyle);
+                cy += H * 0.09f;
+            }
 
             string how = r.Status == "driven" ? "You are judged on this rule when you drive." : r.Status == "taught" ? "Taught in lessons, signs and questions." : r.Status == "theory_only" ? "Practised in theory questions and cards." : "Not taught by driving in this app yet.";
             GUI.Label(new Rect(0, cy, cw, H * 0.05f), how, _smallStyle);

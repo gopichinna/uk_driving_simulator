@@ -44,3 +44,56 @@ namespace LToLocal.Rules.Tests
         }
     }
 }
+
+namespace LToLocal.Rules.Tests
+{
+    public class RuleDiagramTests
+    {
+        [Test]
+        public void EveryRuleDiagramNamedInTheRealCatalogueExists()
+        {
+            var dir = new System.IO.DirectoryInfo(NUnit.Framework.TestContext.CurrentContext.TestDirectory);
+            while (dir != null && !System.IO.Directory.Exists(System.IO.Path.Combine(dir.FullName, "content"))) dir = dir.Parent;
+            string rules = System.IO.Path.Combine(dir!.FullName, "content", "countries", "gb", "hc_rules.json");
+            if (!System.IO.File.Exists(rules)) Assert.Ignore("no catalogue in this branch");
+            var cat = HighwayCodeCatalogue.FromJson(System.IO.File.ReadAllText(rules));
+            int withPicture = 0;
+            foreach (var r in cat.Rules)
+                if (r.Diagram.Length > 0)
+                {
+                    withPicture++;
+                    Assert.That(System.IO.File.Exists(System.IO.Path.Combine(dir.FullName, "content", "diagrams", "rules", r.Diagram + ".png")), Is.True, $"rule {r.Number}: {r.Diagram}");
+                }
+            Assert.That(withPicture, Is.GreaterThan(30));
+        }
+    }
+}
+
+namespace LToLocal.Rules.Tests
+{
+    public class StoppingDistancesTests
+    {
+        [Test]
+        public void ThinkingDoesNotChangeButBrakingDoublesOnAWetRoad()
+        {
+            var s = StoppingDistances.FromJson("{\"carLengthM\":4,\"weatherMultipliers\":{\"wet\":2,\"iceAndSnowMax\":10},\"speeds\":[{\"mph\":30,\"thinkingM\":9,\"brakingM\":14,\"totalM\":23,\"carLengths\":6}]}");
+            var dry = s.At(0, 1); var wet = s.At(0, s.WetFactor);
+            Assert.That(dry.totalM, Is.EqualTo(23)); Assert.That(dry.carLengths, Is.EqualTo(6));
+            Assert.That(wet.thinkingM, Is.EqualTo(9)); Assert.That(wet.brakingM, Is.EqualTo(28)); Assert.That(wet.totalM, Is.EqualTo(37));
+        }
+
+        [Test]
+        public void TheRealFileMatchesTheHighwayCodeFigures()
+        {
+            var dir = new System.IO.DirectoryInfo(NUnit.Framework.TestContext.CurrentContext.TestDirectory);
+            while (dir != null && !System.IO.Directory.Exists(System.IO.Path.Combine(dir.FullName, "content"))) dir = dir.Parent;
+            string f = System.IO.Path.Combine(dir!.FullName, "content", "countries", "gb", "stopping_distances.json");
+            if (!System.IO.File.Exists(f)) Assert.Ignore("no file in this branch");
+            var s = StoppingDistances.FromJson(System.IO.File.ReadAllText(f));
+            Assert.That(s.Speeds.Count, Is.EqualTo(6));
+            Assert.That(s.Speeds[1].Mph, Is.EqualTo(30)); Assert.That(s.Speeds[1].TotalM, Is.EqualTo(23));   // rule 126: 9 m thinking + 14 m braking
+            Assert.That(s.Speeds[5].TotalM, Is.EqualTo(96));
+            foreach (var r in s.Speeds) Assert.That(r.ThinkingM + r.BrakingM, Is.EqualTo(r.TotalM), r.Mph + " mph");
+        }
+    }
+}

@@ -99,6 +99,8 @@ namespace LToLocal.EditorTools
                 ("../content/countries/gb/strings/en/help.json", "help.json"),
                 ("../content/countries/gb/strings/en/flashcards.json", "flashcards.json"),
                 ("../content/countries/gb/sign_drives.json", "sign_drives.json"),
+                ("../content/diagrams/rules/manifest.json", "diagrams_manifest.json"),
+                ("../content/countries/gb/stopping_distances.json", "stopping_distances.json"),
                 ("../content/virtual_test/feedback_templates.json", "feedback_templates.json"),
                 ("../content/countries/gb/fault_to_study.json", "fault_to_study.json"),
                 ("../content/countries/gb/hc_rules.json", "hc_rules.json"),
@@ -226,6 +228,7 @@ namespace LToLocal.EditorTools
             CopyDir("../content/theory", $"{dest}/theory_topics", "*.json", _ => true);        // short tests by topic
             CopyDir("../content/hazard", $"{dest}/hazard", "*.json", _ => true);
             CopyDir("../content/virtual_test/routes", $"{dest}/routes", "*.json", _ => true);       // mock driving test routes
+            CopyDir("../content/diagrams/rules", $"{dest}/diagrams", "*.png", _ => true);               // rule pictures for the Highway Code screens
             CopyDir("../content/virtual_test/diagrams", $"{dest}/smtm", "*.png", _ => true);         // pictures for the show me, tell me answers                // hazard awareness clips
             Directory.CreateDirectory(dest);
             foreach (var (src, name) in new[] { ("../content/virtual_test/show_me_tell_me.json", "show_me_tell_me.json"), ("../content/virtual_test/examiner.json", "examiner.json"), ("../content/coach/prompts.json", "coach_prompts.json") })
