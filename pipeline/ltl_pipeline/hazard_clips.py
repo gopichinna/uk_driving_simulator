@@ -281,6 +281,202 @@ CLIP_SPECS: list[dict[str, Any]] = [
             },
         ],
     },
+    {
+        "id": "hz_15_leeds_zebra_ped",
+        "title": "Pedestrian approaches zebra crossing in wet weather",
+        "course": "leeds-centre",
+        "introText": "Wet weather in Leeds city centre. Tap when you see a hazard start to develop.",
+        "durationS": 32,
+        "speedMps": 9.5,
+        "actorKind": "pedestrian",
+        "actorType": "cross_from_left",
+        "parkedKind": "car",
+        "hazards": [
+            {
+                "id": "h_leeds_zebra",
+                "windowStartS": 11.0,
+                "windowEndS": 18.0,
+                "explanation": "Rule 195: a pedestrian walks up to the crossing in rain; allow double stopping distance.",
+            }
+        ],
+    },
+    {
+        "id": "hz_16_birmingham_bus_pullout",
+        "title": "City bus pulls out in busy town traffic",
+        "course": "birmingham-centre",
+        "introText": "Busy town street in Birmingham. Tap when you see a developing hazard.",
+        "durationS": 34,
+        "speedMps": 9.5,
+        "actorKind": "bus",
+        "actorType": "bus_pullout",
+        "hazards": [
+            {
+                "id": "h_bham_bus",
+                "windowStartS": 13.0,
+                "windowEndS": 20.5,
+                "explanation": "Rule 223: the bus signals right to leave the stop; hold back safely.",
+            }
+        ],
+    },
+    {
+        "id": "hz_17_queslett_entry_merge",
+        "title": "Car noses out on roundabout approach at dusk",
+        "course": "queslett_roundabout",
+        "introText": "Dusk traffic approaching Queslett roundabout. Tap when a vehicle becomes a hazard.",
+        "durationS": 32,
+        "speedMps": 11.0,
+        "actorKind": "car",
+        "actorType": "side_pullout",
+        "hazards": [
+            {
+                "id": "h_queslett_pull",
+                "windowStartS": 12.0,
+                "windowEndS": 19.0,
+                "explanation": "A car creeps out past the give-way line in dusk light; ease off early.",
+            }
+        ],
+    },
+    {
+        "id": "hz_18_coventry_door_rain",
+        "title": "Car door opens beside parked row in rain",
+        "course": "coventry",
+        "introText": "Wet weather along a parked Coventry street. Tap when you see a hazard start to develop.",
+        "durationS": 34,
+        "speedMps": 10.0,
+        "actorKind": "car",
+        "actorType": "door_open",
+        "hazards": [
+            {
+                "id": "h_cov_door_rain",
+                "windowStartS": 12.0,
+                "windowEndS": 19.5,
+                "explanation": "Rule 239: watch for drivers opening doors on wet streets and leave extra clearance.",
+            }
+        ],
+    },
+    {
+        "id": "hz_19_rural_dusk_cyclist",
+        "title": "Cyclist swerves round a puddle in rainy dusk",
+        "course": "rural_practice",
+        "introText": "Rainy dusk on a narrow country road. Tap when you spot the developing hazard.",
+        "durationS": 36,
+        "speedMps": 12.5,
+        "actorKind": "cyclist",
+        "actorType": "cyclist_swerve",
+        "hazards": [
+            {
+                "id": "h_rural_dusk_cyc",
+                "windowStartS": 13.5,
+                "windowEndS": 20.5,
+                "explanation": "Rule 212: the cyclist swings right round surface water in poor light; hold back.",
+            }
+        ],
+    },
+    {
+        "id": "hz_20_ring_dusk_lane_cut",
+        "title": "Car cuts into your lane on dusk dual carriageway",
+        "course": "ring_road_practice",
+        "introText": "Dusk dual traffic on the ring road. Tap when you see a hazard developing.",
+        "durationS": 34,
+        "speedMps": 14.0,
+        "actorKind": "car",
+        "actorType": "lane_cut",
+        "hazards": [
+            {
+                "id": "h_ring_dusk_cut",
+                "windowStartS": 13.0,
+                "windowEndS": 20.0,
+                "explanation": "A car drifts into your lane at dusk; ease off to restore a safe gap.",
+            }
+        ],
+    },
+    {
+        "id": "hz_21_suburb_dusk_pickup",
+        "title": "Pedestrian steps out near parked van at dusk",
+        "course": "suburb_practice",
+        "introText": "Dusk pickup outside homes and parked vans. Tap when you see a developing hazard.",
+        "durationS": 32,
+        "speedMps": 9.0,
+        "actorKind": "pedestrian",
+        "actorType": "cross_from_left",
+        "parkedKind": "van",
+        "hazards": [
+            {
+                "id": "h_suburb_dusk_ped",
+                "windowStartS": 11.5,
+                "windowEndS": 18.0,
+                "explanation": "Rule 205: a pedestrian steps from behind a parked van in dim dusk light.",
+            }
+        ],
+    },
+    {
+        "id": "hz_22_m54_rain_slow_lorry",
+        "title": "Slow van ahead in motorway spray",
+        "course": "m54-j2",
+        "introText": "Wet weather and spray on the motorway approach. Tap early when you see the slow vehicle.",
+        "durationS": 40,
+        "speedMps": 22.0,
+        "actorKind": "van",
+        "actorType": "slow_ahead",
+        "hazards": [
+            {
+                "id": "h_m54_spray_slow",
+                "windowStartS": 14.0,
+                "windowEndS": 23.0,
+                "explanation": "Rule 227: closing distance grows fast in spray; spot the slow van early and plan ahead.",
+            }
+        ],
+    },
+    {
+        "id": "hz_23_leeds_double_rain",
+        "title": "Double hazard in rainy dusk: bus pulls out then pedestrian crosses",
+        "course": "leeds-centre",
+        "introText": "Rainy dusk in Leeds with two developing hazards. Tap once as each hazard starts.",
+        "durationS": 42,
+        "speedMps": 9.5,
+        "actorKind": "bus",
+        "actorType": "double_hazard",
+        "parkedKind": "van",
+        "hazards": [
+            {
+                "id": "h_leeds_d_bus",
+                "windowStartS": 10.0,
+                "windowEndS": 16.5,
+                "explanation": "Rule 223: the bus signals right to pull out in rainy dusk.",
+            },
+            {
+                "id": "h_leeds_d_ped",
+                "windowStartS": 24.0,
+                "windowEndS": 31.0,
+                "explanation": "Rule 205: a pedestrian steps into the road past a parked van.",
+            },
+        ],
+    },
+    {
+        "id": "hz_24_birmingham_double_peak",
+        "title": "Double hazard in peak hour: bus pulls out then pedestrian crosses",
+        "course": "birmingham-centre",
+        "introText": "Peak hour traffic in Birmingham with two developing hazards. Tap once as each starts.",
+        "durationS": 42,
+        "speedMps": 9.5,
+        "actorKind": "bus",
+        "actorType": "double_hazard",
+        "parkedKind": "van",
+        "hazards": [
+            {
+                "id": "h_bham_d_bus",
+                "windowStartS": 10.0,
+                "windowEndS": 16.5,
+                "explanation": "Rule 223: the bus pulls out into peak-hour traffic.",
+            },
+            {
+                "id": "h_bham_d_ped",
+                "windowStartS": 24.0,
+                "windowEndS": 31.0,
+                "explanation": "Rule 206: a pedestrian steps out from behind a parked van.",
+            },
+        ],
+    },
 ]
 
 

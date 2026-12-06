@@ -33,7 +33,25 @@
         "answerIndex": { "type": "integer", "minimum": 0, "maximum": 3 },
         "explanation": { "type": "string", "minLength": 1 },
         "ruleId": { "type": "string", "pattern": "^GB\\.[A-Z]+\\.[A-Z0-9_]+$" },
-        "diagram": { "type": "string", "minLength": 1 }
+        "diagram": { "type": "string", "minLength": 1 },
+        "topic": {
+          "enum": [
+            "alertness",
+            "attitude",
+            "safety_and_your_vehicle",
+            "safety_margins",
+            "hazard_awareness",
+            "vulnerable_road_users",
+            "other_types_of_vehicle",
+            "vehicle_handling",
+            "motorway_rules",
+            "rules_of_the_road",
+            "road_and_traffic_signs",
+            "documents",
+            "incidents_accidents_emergencies",
+            "vehicle_loading"
+          ]
+        }
       }
     }
   }
