@@ -56,6 +56,14 @@ namespace LToLocal.Game
                         _nav = new SatNav(w.Graph);
                         _plan = new MockTestPlan(w.Graph, (ulong)System.DateTime.Now.Ticks);
                         _nav.SetDestination(_plan.NextDestination(new Vec2(_curr.X, _curr.Z)), _curr);
+                        // A scenario can name a fixed route of this map (event "route"): then the examiner gives the directions as in the Wolverhampton mock test.
+                        string routeId = null;
+                        foreach (var ev in def.Events) if (ev.Type == "route") routeId = ev.Str("routeId");
+                        if (routeId != null)
+                        {
+                            _routeGuide = StartMockRoute(w, routeId);
+                            if (_routeGuide != null) { _routeEstopWanted = new System.Random((int)(System.DateTime.Now.Ticks & 0x7fffffff)).NextDouble() < 0.34; _mockStart = _clock.SimTime; _mockSay.Clear(); _mockSay.Add((0.5, "examiner.welcome")); _mockSay.Add((9, "examiner.brief.route")); }
+                        }
                     }
                 }
                 LessonSession.ScenarioPending = false;
@@ -151,6 +159,7 @@ namespace LToLocal.Game
                 _nav.Update(_curr, _clock.SimTime);
                 if (_nav.Arrived && _routeGuide == null) _nav.SetDestination(_plan.NextDestination(new Vec2(_curr.X, _curr.Z)), _curr);
                 if (_director == null) MockExaminer();
+                else if (_routeGuide != null) RouteExaminer();   // a lesson mock test with a fixed route
                 if (_director == null && _clock.SimTime - _mockStart >= _plan.DurationS) EndMockTest();
             }
         }
@@ -175,7 +184,7 @@ namespace LToLocal.Game
         private bool _routeEstopWanted, _routeEstopBriefed, _routeSatNavSet;
 
         /// <summary>Picks a test route for this map (one whose roads are all in the game), puts the car at its start and returns a guide; null if there is none.</summary>
-        private ExaminerRouteGuide StartMockRoute(WolverhamptonCourse wolv)
+        private ExaminerRouteGuide StartMockRoute(WolverhamptonCourse wolv, string routeId = null)
         {
             var candidates = new List<VirtualRoute>();
             foreach (var a in Resources.LoadAll<TextAsset>("Content/routes"))
@@ -183,7 +192,7 @@ namespace LToLocal.Game
                 try
                 {
                     var r = VirtualRoute.FromJson(a.text);
-                    if (r.PackId == "wolverhampton" && r.Steps.Count > 5 && r.Steps.TrueForAll(st => wolv.Built.LinkLanes.ContainsKey(st.LinkId))) candidates.Add(r);
+                    if ((routeId != null ? r.Id == routeId : r.PackId == "wolverhampton") && r.Steps.Count > 5 && r.Steps.TrueForAll(st => wolv.Built.LinkLanes.ContainsKey(st.LinkId))) candidates.Add(r);
                 }
                 catch (System.Exception e) { Debug.LogWarning($"[LToLocal] Route {a.name}: {e.Message}"); }
             }
@@ -222,7 +231,7 @@ namespace LToLocal.Game
                 _routeGuide = null;
                 _nav.SetDestination(_plan.NextDestination(new Vec2(_curr.X, _curr.Z)), _curr);
             }
-            else if (_routeGuide.Finished) { _routeGuide = null; EndMockTest(); }
+            else if (_routeGuide.Finished) { _routeGuide = null; if (_director != null) EndScenario(true, ""); else EndMockTest(); }
         }
 
         private readonly List<(double at, string key)> _mockSay = new List<(double, string)>();

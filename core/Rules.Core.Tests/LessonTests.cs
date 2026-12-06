@@ -35,7 +35,7 @@ namespace LToLocal.Rules.Tests
                 {
                     var def = ScenarioDef.FromJson(File.ReadAllText(Path.Combine(Root(), "scenarios/gb", s.Id + ".json")));
                     Assert.That(def.Course, Is.EqualTo(s.Course), s.Id);
-                    Assert.That(def.Events.Select(e => e.Type), Is.SubsetOf(new[] { "pedestrian_waits", "pedestrian_steps_out", "car_emerges", "parked_car", "cyclist_ahead", "lights_turn_amber", "traffic_density", "finish_at", "take_exit", "finish_after_s", "independent_driving", "conditions", "red_x", "variable_limit", "slow_vehicle_ahead", "breakdown" }));
+                    Assert.That(def.Events.Select(e => e.Type), Is.SubsetOf(new[] { "pedestrian_waits", "pedestrian_steps_out", "car_emerges", "parked_car", "cyclist_ahead", "lights_turn_amber", "traffic_density", "finish_at", "take_exit", "finish_after_s", "independent_driving", "conditions", "red_x", "variable_limit", "slow_vehicle_ahead", "breakdown", "route", "examiner", "emergency_stop" }));
                 }
                 var quiz = QuizDef.FromJson(File.ReadAllText(Path.Combine(Root(), "lessons/gb/quiz", l.Id + ".json")));
                 Assert.That(quiz.Questions.All(q => q.AnswerIndex >= 0 && q.AnswerIndex < q.Options.Count), l.Id);

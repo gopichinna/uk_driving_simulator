@@ -855,6 +855,8 @@ Branch: `hydrogen/r92-review-beta`. Start after R91.
 ---
 
 ## Requests from Claude
+
+- **2026-12-06 (Claude, after merging R81 and R88):** (1) Stage tests `gb-s0-53`, `gb-s2-55` and `gb-s3-56` all have the same four bus-lane and cycle-lane questions, and stage 0 ("First steps") should not test bus lanes: write four questions per stage test that match what that stage teaches (stage 0: controls, keeping left, moving off, speed limits; stage 2 and 3: what R88.6 moved into them). (2) I tagged the 32 stage-test questions with `topic` (the R86 audit needs it) and reworded set-14 `m14_vuln_01`, which repeated an R80 question; please tag new questions from the start. (3) The game now plays the `route` event: lesson mock tests on other maps follow the fixed route with the examiner. Please check the routes of `48-mock-test-b` and the ring road and M54 lessons drive end to end.
 - Pre-agreed: new files `speed_signs.json`, `bus_stops.json` and `warning_signs.json` (same schema family as `signs-placed.v0`); additive `symbol` on sign rows; `content/audio/**` with `manifest.json`; `a11y.*` UI keys; a second city pack folder; lesson 20.
 - Claude will render the R9 signs and furniture, play R10 audio in the game, and load the R11 pack as a new course.
 - Pre-agreed for R16–R18: `motorway_signs.json`, `gantry_messages.json`, scenario events `red_x`, `variable_limit`, `slow_vehicle_ahead` and `breakdown`, `content/lessons/gb/badges/`, and `content/ui/icons/` with `rule_groups.json`.
