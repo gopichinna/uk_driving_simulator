@@ -72,7 +72,7 @@ namespace LToLocal.Game
         /// <summary>Rain on the roof and wipers in rain lessons, only while driving with sound on.</summary>
         private void WeatherAudio()
         {
-            bool on = SoundOn && _mode == Mode.Driving && _raining;
+            bool on = SoundOn && _mode == Mode.Driving && (_raining || Time.time < _wipeUntil);
             foreach (var (src, vol) in new[] { (_rain, 0.35f), (_wipers, 0.25f) })
             {
                 if (src == null) continue;

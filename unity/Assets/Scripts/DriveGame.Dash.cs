@@ -25,9 +25,70 @@ namespace LToLocal.Game
             return t;
         }
 
+        private float _wipeUntil;
+        private Light _headlight;
+        private AudioClip _hornClip;
+
+        private AudioClip HornClip()
+        {
+            if (_hornClip != null) return _hornClip;
+            const int rate = 22050; int n = (int)(rate * 0.45f);
+            var data = new float[n];
+            for (int i = 0; i < n; i++)
+            {
+                float t = i / (float)rate, env = Mathf.Min(1f, t / 0.02f) * Mathf.Min(1f, (0.45f - t) / 0.06f);   // quick attack, short release
+                data[i] = 0.35f * env * (Mathf.Sin(2f * Mathf.PI * 420f * t) + 0.8f * Mathf.Sin(2f * Mathf.PI * 523f * t) + 0.2f * Mathf.Sign(Mathf.Sin(2f * Mathf.PI * 420f * t)));   // two notes, a little buzz
+            }
+            _hornClip = AudioClip.Create("horn", n, 1, rate, false);
+            _hornClip.SetData(data, 0);
+            return _hornClip;
+        }
+
+        /// <summary>The effect of a control in the game: a horn sound, a wiper sweep, a headlight beam. (Hazards flash the indicators in the main update.)</summary>
+        private void DashEffects(DashControl c)
+        {
+            if (c == DashControl.Horn && SoundOn && _sfx != null) _sfx.PlayOneShot(HornClip(), 0.8f);
+            if (c == DashControl.WashWipe) _wipeUntil = Time.time + 3f;
+        }
+
+        private void UpdateHeadlight()
+        {
+            if (car == null) return;
+            if (_headlight == null)
+            {
+                var go = new GameObject("Headlight");
+                go.transform.SetParent(car, false);
+                go.transform.localPosition = new Vector3(0f, 0.8f, 1.6f);
+                go.transform.localRotation = Quaternion.Euler(4f, 0f, 0f);
+                _headlight = go.AddComponent<Light>();
+                _headlight.type = LightType.Spot; _headlight.spotAngle = 60f; _headlight.color = new Color(1f, 0.96f, 0.85f); _headlight.shadows = LightShadows.None;
+            }
+            bool main = _dash.IsOn(DashControl.MainBeam), dipped = _dash.IsOn(DashControl.DippedHeadlights);
+            _headlight.enabled = main || dipped;
+            _headlight.range = main ? 70f : 38f; _headlight.intensity = main ? 5f : 3f;
+        }
+
+        /// <summary>Windscreen wipers sweeping while a wash/wipe lasts, with a light spray of water at the start.</summary>
+        private void DrawWipers(float W, float H)
+        {
+            float left = _wipeUntil - Time.time;
+            if (left <= 0) return;
+            float t = 3f - left;
+            if (t < 0.9f) { var old = GUI.color; GUI.color = new Color(0.85f, 0.93f, 1f, 0.16f * (1f - t / 0.9f)); GUI.DrawTexture(new Rect(0, 0, W, H * 0.8f), Texture2D.whiteTexture); GUI.color = old; }
+            float angle = -75f + 150f * Mathf.Abs(Mathf.Sin(t * Mathf.PI));   // three sweeps in three seconds
+            var pivot = new Vector2(W * 0.5f, H * 0.82f);
+            var oldMatrix = GUI.matrix;
+            GUIUtility.RotateAroundPivot(angle, pivot);
+            var oldc = GUI.color; GUI.color = new Color(0.05f, 0.05f, 0.06f, 0.9f);
+            GUI.DrawTexture(new Rect(pivot.x - 5, pivot.y - H * 0.5f, 10, H * 0.5f), Texture2D.whiteTexture);
+            GUI.color = oldc;
+            GUI.matrix = oldMatrix;
+        }
+
         private void PressDash(DashControl c)
         {
             _dash.Press(c);
+            DashEffects(c);
             _showMe?.Press(c, _clock.SimTime);
         }
 
@@ -63,6 +124,8 @@ namespace LToLocal.Game
         /// <summary>The Controls chip, the nine-control panel and the examiner's prompt. Drawn next to the top button bar; <paramref name="lastSlot"/> is the rightmost bar button.</summary>
         private void DrawDashPanel(float W, float H, Rect lastSlot, float by, float bh)
         {
+            UpdateHeadlight();
+            DrawWipers(W, H);
             var chip = new Rect(lastSlot.xMax + W * 0.01f, by, W * 0.078f, bh);
             GUI.color = _dashOpen ? new Color(0.5f, 0.85f, 1f) : Color.white;
             if (GUI.Button(chip, "Controls", _buttonStyle)) _dashOpen = !_dashOpen;

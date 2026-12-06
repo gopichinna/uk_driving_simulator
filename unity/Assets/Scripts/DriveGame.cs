@@ -168,8 +168,9 @@ namespace LToLocal.Game
             bool blink = Mathf.Repeat(Time.time, 0.8f) < 0.4f;
             IndicatorAudio(blink);
             EngineAudio((float)_curr.SpeedMph, (float)input.Throttle);
-            foreach (var l in playerIndicatorLeft) l.SetActive(_indicator < 0 && blink);
-            foreach (var l in playerIndicatorRight) l.SetActive(_indicator > 0 && blink);
+            bool hazards = _dash.IsOn(DashControl.HazardLights);   // hazard lights flash both sides
+            foreach (var l in playerIndicatorLeft) l.SetActive((_indicator < 0 || hazards) && blink);
+            foreach (var l in playerIndicatorRight) l.SetActive((_indicator > 0 || hazards) && blink);
             _course.Render(a, blink);
         }
 
