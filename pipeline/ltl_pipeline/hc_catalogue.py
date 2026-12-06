@@ -12,6 +12,7 @@ import yaml
 
 from ltl_pipeline.hc_catalogue_data_part1 import HC_RULES_PART1
 from ltl_pipeline.hc_catalogue_data_part2 import HC_ANNEXES, HC_RULES_PART2
+from ltl_pipeline.rule_diagrams import RULE_DIAGRAM_BY_NUMBER
 from ltl_pipeline.rule_status import scan_implemented_rules
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -170,20 +171,21 @@ def build_hc_catalogue() -> dict[str, Any]:
         else:
             status = "none"
 
-        rules_out.append(
-            {
-                "number": number,
-                "section": sec_title,
-                "title": title,
-                "force": force,
-                "summary": summary,
-                "topic": topic,
-                "url": f"https://www.gov.uk/guidance/the-highway-code/{slug}#rule{number}",
-                "appRuleIds": app_ids,
-                "signIds": sign_ids,
-                "status": status,
-            }
-        )
+        entry: dict[str, Any] = {
+            "number": number,
+            "section": sec_title,
+            "title": title,
+            "force": force,
+            "summary": summary,
+            "topic": topic,
+            "url": f"https://www.gov.uk/guidance/the-highway-code/{slug}#rule{number}",
+            "appRuleIds": app_ids,
+            "signIds": sign_ids,
+            "status": status,
+        }
+        if number in RULE_DIAGRAM_BY_NUMBER:
+            entry["diagram"] = RULE_DIAGRAM_BY_NUMBER[number]
+        rules_out.append(entry)
 
     annexes_out: list[dict[str, Any]] = []
     for aid, section, topic, url, title, summary in HC_ANNEXES:

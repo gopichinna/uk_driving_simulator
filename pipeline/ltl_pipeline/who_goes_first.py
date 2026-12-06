@@ -1,0 +1,358 @@
+# ruff: noqa: E501
+"""Generate and lint 20 'Who goes first?' junction puzzles + en-XA mirror (R90.3)."""
+
+from __future__ import annotations
+
+import json
+from typing import Any
+
+from ltl_pipeline.pseudolocale import pseudolocalise
+from ltl_pipeline.schema import REPO_ROOT
+
+OUT_EN = REPO_ROOT / "content" / "puzzles" / "who_goes_first.json"
+OUT_XA = REPO_ROOT / "content" / "puzzles" / "en-XA" / "who_goes_first.json"
+
+LAYOUTS = {
+    "crossroads",
+    "t_junction",
+    "roundabout",
+    "mini_roundabout",
+    "narrow_road_parked_cars",
+    "zebra",
+    "side_road",
+    "lights_out_of_order",
+}
+
+PUZZLES: list[dict[str, Any]] = [
+    {
+        "id": "wgf_01",
+        "layout": "t_junction",
+        "prompt": "A blue car waits at a Give Way line on the side road while a grey car approaches on the main road.",
+        "actors": [
+            {"id": "blue_car", "type": "car", "arm": "south", "lane": "left", "travel": "left", "signal": "left"},
+            {"id": "grey_car", "type": "car", "arm": "west", "lane": "left", "travel": "ahead", "signal": "none"},
+        ],
+        "question": "Who goes first?",
+        "options": ["The grey car on the main road", "The blue car turning left", "Both at the same time"],
+        "answerIndex": 0,
+        "hcRule": "172",
+        "reason": "Traffic on the main road has priority over vehicles emerging at Give Way lines.",
+    },
+    {
+        "id": "wgf_02",
+        "layout": "side_road",
+        "prompt": "A blue car on the main road signals left into a side road where a pedestrian is waiting to cross.",
+        "actors": [
+            {"id": "blue_car", "type": "car", "arm": "south", "lane": "left", "travel": "left", "signal": "left"},
+            {"id": "pedestrian", "type": "pedestrian", "arm": "west", "lane": "pavement", "travel": "cross", "signal": "none"},
+        ],
+        "question": "Who goes first?",
+        "options": ["The pedestrian crossing the side road", "The blue car turning left", "Whoever reaches the kerb first"],
+        "answerIndex": 0,
+        "hcRule": "H2",
+        "reason": "Give way to pedestrians crossing or waiting to cross a road you are turning into.",
+    },
+    {
+        "id": "wgf_03",
+        "layout": "crossroads",
+        "prompt": "A blue car wants to turn right across an oncoming grey car going straight ahead.",
+        "actors": [
+            {"id": "blue_car", "type": "car", "arm": "south", "lane": "right", "travel": "right", "signal": "right"},
+            {"id": "grey_car", "type": "car", "arm": "north", "lane": "left", "travel": "ahead", "signal": "none"},
+        ],
+        "question": "Who goes first?",
+        "options": ["The oncoming grey car going straight ahead", "The blue car turning right", "Both must reverse"],
+        "answerIndex": 0,
+        "hcRule": "179",
+        "reason": "Give way to oncoming traffic going straight ahead before turning right.",
+    },
+    {
+        "id": "wgf_04",
+        "layout": "roundabout",
+        "prompt": "A blue car approaches a roundabout while a bus is already circulating from the right.",
+        "actors": [
+            {"id": "blue_car", "type": "car", "arm": "south", "lane": "left", "travel": "ahead", "signal": "none"},
+            {"id": "bus", "type": "bus", "arm": "east", "lane": "left", "travel": "right", "signal": "none"},
+        ],
+        "question": "Who goes first?",
+        "options": ["The bus already on the roundabout", "The blue car entering from the south", "Both enter together"],
+        "answerIndex": 0,
+        "hcRule": "185",
+        "reason": "Give priority to traffic approaching from your right on a roundabout.",
+    },
+    {
+        "id": "wgf_05",
+        "layout": "mini_roundabout",
+        "prompt": "A blue car reaches a mini-roundabout as a cyclist enters from the right arm.",
+        "actors": [
+            {"id": "blue_car", "type": "car", "arm": "south", "lane": "left", "travel": "ahead", "signal": "none"},
+            {"id": "cyclist", "type": "cyclist", "arm": "east", "lane": "left", "travel": "right", "signal": "none"},
+        ],
+        "question": "Who goes first?",
+        "options": ["The cyclist approaching from the right", "The blue car because it is larger", "Whoever sounds the horn"],
+        "answerIndex": 0,
+        "hcRule": "188",
+        "reason": "Give way to traffic from the right at a mini-roundabout, including cyclists.",
+    },
+    {
+        "id": "wgf_06",
+        "layout": "narrow_road_parked_cars",
+        "prompt": "Parked cars block the blue car's left lane while an oncoming grey car has a clear lane.",
+        "actors": [
+            {"id": "blue_car", "type": "car", "arm": "south", "lane": "left", "travel": "ahead", "signal": "none"},
+            {"id": "grey_car", "type": "car", "arm": "north", "lane": "left", "travel": "ahead", "signal": "none"},
+        ],
+        "question": "Who goes first?",
+        "options": ["The oncoming grey car with the clear lane", "The blue car moving out around parked cars", "Both squeeze past together"],
+        "answerIndex": 0,
+        "hcRule": "163",
+        "reason": "Hold back and give way to oncoming traffic when your side of the road is blocked.",
+    },
+    {
+        "id": "wgf_07",
+        "layout": "zebra",
+        "prompt": "A pedestrian steps onto a zebra crossing as a blue car approaches.",
+        "actors": [
+            {"id": "blue_car", "type": "car", "arm": "south", "lane": "left", "travel": "ahead", "signal": "none"},
+            {"id": "pedestrian", "type": "pedestrian", "arm": "west", "lane": "pavement", "travel": "cross", "signal": "none"},
+        ],
+        "question": "Who goes first?",
+        "options": ["The pedestrian on the zebra crossing", "The blue car if travelling under 20 mph", "Only if a traffic warden is there"],
+        "answerIndex": 0,
+        "hcRule": "195",
+        "reason": "You must give way when someone has stepped onto a zebra crossing.",
+    },
+    {
+        "id": "wgf_08",
+        "layout": "lights_out_of_order",
+        "prompt": "Traffic lights at a crossroads have failed completely as a blue car and a grey car arrive.",
+        "actors": [
+            {"id": "blue_car", "type": "car", "arm": "south", "lane": "left", "travel": "ahead", "signal": "none"},
+            {"id": "grey_car", "type": "car", "arm": "east", "lane": "left", "travel": "ahead", "signal": "none"},
+        ],
+        "question": "Who goes first?",
+        "options": ["Neither has automatic priority; treat it as an unmarked junction", "The faster vehicle", "The vehicle on the north-south arm"],
+        "answerIndex": 0,
+        "hcRule": "176",
+        "reason": "When traffic lights fail, approach carefully and treat the junction as unmarked.",
+    },
+    {
+        "id": "wgf_09",
+        "layout": "crossroads",
+        "prompt": "An ambulance with blue lights and sirens approaches a junction where a blue car is waiting.",
+        "actors": [
+            {"id": "blue_car", "type": "car", "arm": "south", "lane": "left", "travel": "ahead", "signal": "none"},
+            {"id": "ambulance", "type": "ambulance", "arm": "west", "lane": "left", "travel": "ahead", "signal": "blue_lights"},
+        ],
+        "question": "Who goes first?",
+        "options": ["The ambulance using blue lights and sirens", "The blue car first", "Only if the road is a motorway"],
+        "answerIndex": 0,
+        "hcRule": "219",
+        "reason": "Look and listen for emergency vehicles and give way safely without breaking laws.",
+    },
+    {
+        "id": "wgf_10",
+        "layout": "side_road",
+        "prompt": "A blue car turns left off a main road while a cyclist rides straight ahead on the left.",
+        "actors": [
+            {"id": "blue_car", "type": "car", "arm": "south", "lane": "left", "travel": "left", "signal": "left"},
+            {"id": "cyclist", "type": "cyclist", "arm": "south", "lane": "left", "travel": "ahead", "signal": "none"},
+        ],
+        "question": "Who goes first?",
+        "options": ["The cyclist going straight ahead", "The blue car turning left", "Whoever is faster"],
+        "answerIndex": 0,
+        "hcRule": "H3",
+        "reason": "Do not cut across cyclists going straight ahead when turning into a side road.",
+    },
+    {
+        "id": "wgf_11",
+        "layout": "t_junction",
+        "prompt": "A blue car on a side road waits to turn right while a grey car turns left from the main road.",
+        "actors": [
+            {"id": "blue_car", "type": "car", "arm": "south", "lane": "right", "travel": "right", "signal": "right"},
+            {"id": "grey_car", "type": "car", "arm": "west", "lane": "left", "travel": "right", "signal": "left"},
+        ],
+        "question": "Who goes first?",
+        "options": ["The grey car on the main road", "The blue car from the side road", "Both turn together"],
+        "answerIndex": 0,
+        "hcRule": "172",
+        "reason": "Wait at the Give Way line until main-road traffic has passed.",
+    },
+    {
+        "id": "wgf_12",
+        "layout": "roundabout",
+        "prompt": "A blue car is at the Give Way line while a lorry on the roundabout is exiting before reaching it.",
+        "actors": [
+            {"id": "blue_car", "type": "car", "arm": "south", "lane": "left", "travel": "ahead", "signal": "none"},
+            {"id": "lorry", "type": "lorry", "arm": "north", "lane": "left", "travel": "left", "signal": "left"},
+        ],
+        "question": "Who goes first?",
+        "options": ["Wait until the lorry has clearly left, then the blue car enters", "Race ahead before the lorry", "Reverse away from the roundabout"],
+        "answerIndex": 0,
+        "hcRule": "185",
+        "reason": "Watch the lorry's position and speed, and enter only when it is clearly turning off.",
+    },
+    {
+        "id": "wgf_13",
+        "layout": "narrow_road_parked_cars",
+        "prompt": "A lorry approaches on a narrow road with parked cars on the blue car's side and a wide gap behind.",
+        "actors": [
+            {"id": "blue_car", "type": "car", "arm": "south", "lane": "left", "travel": "ahead", "signal": "none"},
+            {"id": "lorry", "type": "lorry", "arm": "north", "lane": "left", "travel": "ahead", "signal": "none"},
+        ],
+        "question": "Who goes first?",
+        "options": ["The oncoming lorry", "The blue car", "Both stop and leave the cars"],
+        "answerIndex": 0,
+        "hcRule": "163",
+        "reason": "Wait behind the parked cars so the oncoming lorry can pass safely.",
+    },
+    {
+        "id": "wgf_14",
+        "layout": "zebra",
+        "prompt": "A pedestrian with a white stick stands at a zebra crossing waiting to cross.",
+        "actors": [
+            {"id": "blue_car", "type": "car", "arm": "south", "lane": "left", "travel": "ahead", "signal": "none"},
+            {"id": "pedestrian", "type": "pedestrian", "arm": "east", "lane": "pavement", "travel": "cross", "signal": "none"},
+        ],
+        "question": "Who goes first?",
+        "options": ["Stop and let the pedestrian cross", "Drive past quickly before they step out", "Sound the horn to warn them"],
+        "answerIndex": 0,
+        "hcRule": "195",
+        "reason": "Look out for people waiting to cross, especially disabled pedestrians, and be ready to stop.",
+    },
+    {
+        "id": "wgf_15",
+        "layout": "crossroads",
+        "prompt": "Both the blue car and oncoming grey car are turning right across the crossroads.",
+        "actors": [
+            {"id": "blue_car", "type": "car", "arm": "south", "lane": "right", "travel": "right", "signal": "right"},
+            {"id": "grey_car", "type": "car", "arm": "north", "lane": "right", "travel": "right", "signal": "right"},
+        ],
+        "question": "Who goes first?",
+        "options": ["Pass offside-to-offside slowly when clear, checking for hidden vehicles", "Always turn nearside-to-nearside at speed", "Sound the horn and go first"],
+        "answerIndex": 0,
+        "hcRule": "181",
+        "reason": "Normally pass right-side to right-side when both vehicles turn right, checking for traffic behind.",
+    },
+    {
+        "id": "wgf_16",
+        "layout": "mini_roundabout",
+        "prompt": "Three cars arrive at a mini-roundabout from south, east, and north at the same moment.",
+        "actors": [
+            {"id": "blue_car", "type": "car", "arm": "south", "lane": "left", "travel": "ahead", "signal": "none"},
+            {"id": "grey_car", "type": "car", "arm": "east", "lane": "left", "travel": "ahead", "signal": "none"},
+            {"id": "bus", "type": "bus", "arm": "north", "lane": "left", "travel": "ahead", "signal": "none"},
+        ],
+        "question": "Who goes first?",
+        "options": ["The bus (no one on its right), then grey car, then blue car", "The blue car first", "All three enter together"],
+        "answerIndex": 0,
+        "hcRule": "188",
+        "reason": "Traffic with a clear right side moves first, then each driver gives way to the right.",
+    },
+    {
+        "id": "wgf_17",
+        "layout": "side_road",
+        "prompt": "A blue car wants to turn right from a main road into a side road where a pedestrian is crossing.",
+        "actors": [
+            {"id": "blue_car", "type": "car", "arm": "south", "lane": "right", "travel": "right", "signal": "right"},
+            {"id": "pedestrian", "type": "pedestrian", "arm": "east", "lane": "pavement", "travel": "cross", "signal": "none"},
+        ],
+        "question": "Who goes first?",
+        "options": ["The pedestrian crossing the side road", "The blue car turning right", "The blue car if it signals early"],
+        "answerIndex": 0,
+        "hcRule": "H2",
+        "reason": "Give way to pedestrians crossing a side road you are turning into.",
+    },
+    {
+        "id": "wgf_18",
+        "layout": "t_junction",
+        "prompt": "A bus signals to pull out from a bus stop just ahead of a blue car in town traffic.",
+        "actors": [
+            {"id": "blue_car", "type": "car", "arm": "south", "lane": "left", "travel": "ahead", "signal": "none"},
+            {"id": "bus", "type": "bus", "arm": "south", "lane": "left", "travel": "ahead", "signal": "right"},
+        ],
+        "question": "Who goes first?",
+        "options": ["Give priority to the bus signalling to pull out if safe", "Accelerate past the bus quickly", "Move into the oncoming lane without looking"],
+        "answerIndex": 0,
+        "hcRule": "223",
+        "reason": "Give priority to buses signalling to pull out from bus stops when safe to do so.",
+    },
+    {
+        "id": "wgf_19",
+        "layout": "lights_out_of_order",
+        "prompt": "At failed traffic lights, a pedestrian is already halfway across the junction as a blue car arrives.",
+        "actors": [
+            {"id": "blue_car", "type": "car", "arm": "south", "lane": "left", "travel": "ahead", "signal": "none"},
+            {"id": "pedestrian", "type": "pedestrian", "arm": "west", "lane": "pavement", "travel": "cross", "signal": "none"},
+        ],
+        "question": "Who goes first?",
+        "options": ["The pedestrian already crossing", "The blue car because the lights are off", "Whoever waves first"],
+        "answerIndex": 0,
+        "hcRule": "176",
+        "reason": "Wait for pedestrians already crossing and proceed only when the junction is clear.",
+    },
+    {
+        "id": "wgf_20",
+        "layout": "roundabout",
+        "prompt": "A blue car in the right lane of a roundabout wants to exit left across a cyclist in the left lane.",
+        "actors": [
+            {"id": "blue_car", "type": "car", "arm": "south", "lane": "right", "travel": "left", "signal": "left"},
+            {"id": "cyclist", "type": "cyclist", "arm": "south", "lane": "left", "travel": "ahead", "signal": "none"},
+        ],
+        "question": "Who goes first?",
+        "options": ["The cyclist continuing around the outer lane", "The blue car cutting across to exit", "Both accelerate together"],
+        "answerIndex": 0,
+        "hcRule": "187",
+        "reason": "Watch for cyclists continuing round the outside lane and never cut across their path.",
+    },
+]
+
+
+def lint_puzzles(puzzles: list[dict[str, Any]]) -> list[str]:
+    errs: list[str] = []
+    seen: set[str] = set()
+    for p in puzzles:
+        pid = p["id"]
+        if pid in seen:
+            errs.append(f"duplicate id {pid}")
+        seen.add(pid)
+        if p["layout"] not in LAYOUTS:
+            errs.append(f"{pid}: invalid layout {p['layout']}")
+        if not (3 <= len(p["options"]) <= 4):
+            errs.append(f"{pid}: options must be 3 or 4")
+        if not (0 <= p["answerIndex"] < len(p["options"])):
+            errs.append(f"{pid}: bad answerIndex")
+        if not p.get("actors"):
+            errs.append(f"{pid}: empty actors")
+    return errs
+
+
+def main() -> int:
+    errs = lint_puzzles(PUZZLES)
+    if errs:
+        print("Puzzle lint errors:", errs)
+        return 1
+    OUT_EN.parent.mkdir(parents=True, exist_ok=True)
+    OUT_XA.parent.mkdir(parents=True, exist_ok=True)
+    OUT_EN.write_text(
+        json.dumps({"puzzleFormatVersion": "0.1", "country": "GB", "puzzles": PUZZLES}, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    xa_puzzles = []
+    for p in PUZZLES:
+        np = dict(p)
+        np["prompt"] = pseudolocalise(p["prompt"])
+        np["question"] = pseudolocalise(p["question"])
+        np["options"] = [pseudolocalise(o) for o in p["options"]]
+        np["reason"] = pseudolocalise(p["reason"])
+        xa_puzzles.append(np)
+    OUT_XA.write_text(
+        json.dumps({"puzzleFormatVersion": "0.1", "country": "GB", "language": "en-XA", "puzzles": xa_puzzles}, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    print(f"Wrote {len(PUZZLES)} puzzles to {OUT_EN} and en-XA mirror.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

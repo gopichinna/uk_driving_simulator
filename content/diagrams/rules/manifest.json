@@ -1,0 +1,544 @@
+{
+  "schemaVersion": "0.1",
+  "diagrams": [
+    {
+      "id": "crossroads_priority",
+      "svg": "content/diagrams/rules/crossroads_priority.svg",
+      "png": "content/diagrams/rules/crossroads_priority.png",
+      "hcRules": [
+        146,
+        170
+      ],
+      "appRuleIds": [
+        "GB.JCT.PRIORITY"
+      ],
+      "caption": "Check all arms at a crossroads before moving out.",
+      "altText": "Top-down crossroads with blue player car waiting behind dashed line."
+    },
+    {
+      "id": "tjunction_give_way",
+      "svg": "content/diagrams/rules/tjunction_give_way.svg",
+      "png": "content/diagrams/rules/tjunction_give_way.png",
+      "hcRules": [
+        172
+      ],
+      "appRuleIds": [
+        "GB.JCT.GIVE_WAY"
+      ],
+      "caption": "Stop or slow at Give Way lines and check both ways.",
+      "altText": "Top-down T-junction showing blue car yielding to main-road car."
+    },
+    {
+      "id": "right_turn_across_oncoming",
+      "svg": "content/diagrams/rules/right_turn_across_oncoming.svg",
+      "png": "content/diagrams/rules/right_turn_across_oncoming.png",
+      "hcRules": [
+        179,
+        180
+      ],
+      "appRuleIds": [
+        "GB.JCT.TURN_FAR_GAP"
+      ],
+      "caption": "Wait in the centre until oncoming traffic clears before turning right.",
+      "altText": "Blue car waiting in centre before turning right across grey car."
+    },
+    {
+      "id": "roundabout_left_exit",
+      "svg": "content/diagrams/rules/roundabout_left_exit.svg",
+      "png": "content/diagrams/rules/roundabout_left_exit.png",
+      "hcRules": [
+        184,
+        186
+      ],
+      "appRuleIds": [
+        "GB.RBT.LANE_CHOICE"
+      ],
+      "caption": "Use the left lane and signal left for the first exit.",
+      "altText": "Top-down roundabout with blue car in outer lane taking left exit."
+    },
+    {
+      "id": "roundabout_straight_ahead",
+      "svg": "content/diagrams/rules/roundabout_straight_ahead.svg",
+      "png": "content/diagrams/rules/roundabout_straight_ahead.png",
+      "hcRules": [
+        185,
+        186
+      ],
+      "appRuleIds": [
+        "GB.RBT.STAY_IN_LANE"
+      ],
+      "caption": "Approach in the left lane and signal left after the previous exit.",
+      "altText": "Top-down roundabout showing blue car going straight ahead."
+    },
+    {
+      "id": "roundabout_right_exit",
+      "svg": "content/diagrams/rules/roundabout_right_exit.svg",
+      "png": "content/diagrams/rules/roundabout_right_exit.png",
+      "hcRules": [
+        186
+      ],
+      "appRuleIds": [
+        "GB.RBT.SIGNAL_EXIT"
+      ],
+      "caption": "Use the right lane, signal right, then signal left before exiting.",
+      "altText": "Top-down roundabout with blue car using inner lane to turn right."
+    },
+    {
+      "id": "mini_roundabout",
+      "svg": "content/diagrams/rules/mini_roundabout.svg",
+      "png": "content/diagrams/rules/mini_roundabout.png",
+      "hcRules": [
+        188
+      ],
+      "appRuleIds": [
+        "GB.RBT.MINI"
+      ],
+      "caption": "Give way to the right and drive round the painted centre circle.",
+      "altText": "Top-down mini-roundabout with white circle and blue car curving left."
+    },
+    {
+      "id": "box_junction",
+      "svg": "content/diagrams/rules/box_junction.svg",
+      "png": "content/diagrams/rules/box_junction.png",
+      "hcRules": [
+        174
+      ],
+      "appRuleIds": [
+        "GB.TL.CLEAR_JUNCTION"
+      ],
+      "caption": "Do not enter the yellow box unless your exit is clear.",
+      "altText": "Top-down yellow hatched box junction with blue car waiting outside."
+    },
+    {
+      "id": "zebra_crossing",
+      "svg": "content/diagrams/rules/zebra_crossing.svg",
+      "png": "content/diagrams/rules/zebra_crossing.png",
+      "hcRules": [
+        195,
+        19
+      ],
+      "appRuleIds": [
+        "GB.XNG.ZEBRA"
+      ],
+      "caption": "Slow early and stop for anyone waiting on a zebra crossing.",
+      "altText": "Top-down zebra crossing stripes with blue car stopped behind line."
+    },
+    {
+      "id": "pelican_crossing",
+      "svg": "content/diagrams/rules/pelican_crossing.svg",
+      "png": "content/diagrams/rules/pelican_crossing.png",
+      "hcRules": [
+        196,
+        22
+      ],
+      "appRuleIds": [
+        "GB.XNG.PELICAN_FLASHING"
+      ],
+      "caption": "Stop on red and give way during flashing amber.",
+      "altText": "Top-down crossing with amber signal and stopped blue car."
+    },
+    {
+      "id": "puffin_crossing",
+      "svg": "content/diagrams/rules/puffin_crossing.svg",
+      "png": "content/diagrams/rules/puffin_crossing.png",
+      "hcRules": [
+        197,
+        23
+      ],
+      "appRuleIds": [
+        "GB.XNG.PUFFIN"
+      ],
+      "caption": "Wait until the red signal clears and pedestrians finish crossing.",
+      "altText": "Top-down signal crossing with red light and stopped blue car."
+    },
+    {
+      "id": "bus_lane_hours",
+      "svg": "content/diagrams/rules/bus_lane_hours.svg",
+      "png": "content/diagrams/rules/bus_lane_hours.png",
+      "hcRules": [
+        141
+      ],
+      "appRuleIds": [
+        "GB.BUS.LANE_HOURS"
+      ],
+      "caption": "Stay out of active bus lanes marked by a solid white line.",
+      "altText": "Red-surfaced bus lane on left with blue car in adjacent lane."
+    },
+    {
+      "id": "cycle_lane_mandatory",
+      "svg": "content/diagrams/rules/cycle_lane_mandatory.svg",
+      "png": "content/diagrams/rules/cycle_lane_mandatory.png",
+      "hcRules": [
+        140
+      ],
+      "appRuleIds": [
+        "GB.CYC.MANDATORY_LANE"
+      ],
+      "caption": "Keep out of mandatory cycle lanes bordered by a solid line.",
+      "altText": "Green cycle lane on left with blue car keeping clear."
+    },
+    {
+      "id": "overtaking_cyclist_1_5m",
+      "svg": "content/diagrams/rules/overtaking_cyclist_1_5m.svg",
+      "png": "content/diagrams/rules/overtaking_cyclist_1_5m.png",
+      "hcRules": [
+        163
+      ],
+      "appRuleIds": [
+        "GB.VRU.PASS_CYCLIST"
+      ],
+      "caption": "Give cyclists at least 1.5 metres of room when passing.",
+      "altText": "Blue car passing wide around cyclist in green lane."
+    },
+    {
+      "id": "overtaking_single_carriageway",
+      "svg": "content/diagrams/rules/overtaking_single_carriageway.svg",
+      "png": "content/diagrams/rules/overtaking_single_carriageway.png",
+      "hcRules": [
+        162,
+        167
+      ],
+      "appRuleIds": [
+        "GB.OVT.CLEAR_AHEAD"
+      ],
+      "caption": "Overtake only when the road ahead is clear and safe.",
+      "altText": "Blue car passing grey vehicle on two-lane road."
+    },
+    {
+      "id": "narrow_road_parked_cars",
+      "svg": "content/diagrams/rules/narrow_road_parked_cars.svg",
+      "png": "content/diagrams/rules/narrow_road_parked_cars.png",
+      "hcRules": [
+        163,
+        213
+      ],
+      "appRuleIds": [
+        "GB.OVT.PARKED_GIVE_WAY"
+      ],
+      "caption": "Give way to oncoming traffic when parked cars block your side.",
+      "altText": "Blue car waiting behind parked grey car for oncoming vehicle."
+    },
+    {
+      "id": "dual_carriageway_keep_left",
+      "svg": "content/diagrams/rules/dual_carriageway_keep_left.svg",
+      "png": "content/diagrams/rules/dual_carriageway_keep_left.png",
+      "hcRules": [
+        137,
+        138
+      ],
+      "appRuleIds": [
+        "GB.POS.DUAL_KEEP_LEFT"
+      ],
+      "caption": "Keep to the left lane on dual carriageways unless overtaking.",
+      "altText": "Dual carriageway with central island and blue car in left lane."
+    },
+    {
+      "id": "motorway_join_slip",
+      "svg": "content/diagrams/rules/motorway_join_slip.svg",
+      "png": "content/diagrams/rules/motorway_join_slip.png",
+      "hcRules": [
+        259
+      ],
+      "appRuleIds": [
+        "GB.MWY.JOIN_SLIP"
+      ],
+      "caption": "Match traffic speed on the slip road and merge into a gap.",
+      "altText": "Slip road merging into motorway left lane with blue car."
+    },
+    {
+      "id": "motorway_leave_slip",
+      "svg": "content/diagrams/rules/motorway_leave_slip.svg",
+      "png": "content/diagrams/rules/motorway_leave_slip.png",
+      "hcRules": [
+        273
+      ],
+      "appRuleIds": [
+        "GB.MWY.LEAVE_SLIP"
+      ],
+      "caption": "Move left early, signal, and slow down on the exit slip.",
+      "altText": "Blue car moving left onto motorway exit slip road."
+    },
+    {
+      "id": "stopping_distances_dry",
+      "svg": "content/diagrams/rules/stopping_distances_dry.svg",
+      "png": "content/diagrams/rules/stopping_distances_dry.png",
+      "hcRules": [
+        126
+      ],
+      "appRuleIds": [
+        "GB.GAP.STOPPING_DISTANCE"
+      ],
+      "caption": "Higher speeds sharply increase thinking and braking distances.",
+      "altText": "Straight road showing blue car and long stopping zone."
+    },
+    {
+      "id": "following_gap_dry_2s",
+      "svg": "content/diagrams/rules/following_gap_dry_2s.svg",
+      "png": "content/diagrams/rules/following_gap_dry_2s.png",
+      "hcRules": [
+        126
+      ],
+      "appRuleIds": [
+        "GB.GAP.TWO_SECOND"
+      ],
+      "caption": "Leave at least a two-second gap in dry weather.",
+      "altText": "Two cars in left lane separated by a two-second buffer."
+    },
+    {
+      "id": "following_gap_wet_4s",
+      "svg": "content/diagrams/rules/following_gap_wet_4s.svg",
+      "png": "content/diagrams/rules/following_gap_wet_4s.png",
+      "hcRules": [
+        227
+      ],
+      "appRuleIds": [
+        "GB.WX.WET_GAP"
+      ],
+      "caption": "Double your following gap to four seconds in wet weather.",
+      "altText": "Two cars in left lane separated by a four-second wet buffer."
+    },
+    {
+      "id": "school_zone_zigzags",
+      "svg": "content/diagrams/rules/school_zone_zigzags.svg",
+      "png": "content/diagrams/rules/school_zone_zigzags.png",
+      "hcRules": [
+        208,
+        243
+      ],
+      "appRuleIds": [
+        "GB.PARK.ZIGZAG"
+      ],
+      "caption": "Never stop or park on yellow school zig-zag markings.",
+      "altText": "Road outside school with yellow zig-zags and moving blue car."
+    },
+    {
+      "id": "level_crossing_barriers",
+      "svg": "content/diagrams/rules/level_crossing_barriers.svg",
+      "png": "content/diagrams/rules/level_crossing_barriers.png",
+      "hcRules": [
+        291,
+        293
+      ],
+      "appRuleIds": [
+        "GB.XNG.LEVEL_CROSSING"
+      ],
+      "caption": "Stop behind the white line when red lights flash or barriers close.",
+      "altText": "Railway tracks crossing road with blue car stopped behind line."
+    },
+    {
+      "id": "tram_stop_priority",
+      "svg": "content/diagrams/rules/tram_stop_priority.svg",
+      "png": "content/diagrams/rules/tram_stop_priority.png",
+      "hcRules": [
+        303,
+        305
+      ],
+      "appRuleIds": [
+        "GB.TRAM.PRIORITY"
+      ],
+      "caption": "Do not overtake a tram on the passenger boarding side.",
+      "altText": "Tram tracks in road with blue car holding back."
+    },
+    {
+      "id": "filtering_motorcyclists",
+      "svg": "content/diagrams/rules/filtering_motorcyclists.svg",
+      "png": "content/diagrams/rules/filtering_motorcyclists.png",
+      "hcRules": [
+        160,
+        211
+      ],
+      "appRuleIds": [
+        "GB.JCT.H3_CYCLISTS"
+      ],
+      "caption": "Check mirrors and blind spots for motorcycles filtering between lanes.",
+      "altText": "Queued traffic with motorcycle lane gap and blue car."
+    },
+    {
+      "id": "emergency_vehicle_pull_left",
+      "svg": "content/diagrams/rules/emergency_vehicle_pull_left.svg",
+      "png": "content/diagrams/rules/emergency_vehicle_pull_left.png",
+      "hcRules": [
+        219
+      ],
+      "appRuleIds": [
+        "GB.EMG.LET_PASS"
+      ],
+      "caption": "Pull left safely to let emergency vehicles with blue lights pass.",
+      "altText": "Blue car pulling left while emergency vehicle passes on right."
+    },
+    {
+      "id": "reversing_check_all_round",
+      "svg": "content/diagrams/rules/reversing_check_all_round.svg",
+      "png": "content/diagrams/rules/reversing_check_all_round.png",
+      "hcRules": [
+        200,
+        202
+      ],
+      "appRuleIds": [
+        "GB.MAN.REVERSE"
+      ],
+      "caption": "Look all around and check blind spots before and while reversing.",
+      "altText": "Blue car positioned near side road checking around."
+    },
+    {
+      "id": "parallel_parking_with_traffic",
+      "svg": "content/diagrams/rules/parallel_parking_with_traffic.svg",
+      "png": "content/diagrams/rules/parallel_parking_with_traffic.png",
+      "hcRules": [
+        239,
+        248
+      ],
+      "appRuleIds": [
+        "GB.PARK.WITH_TRAFFIC"
+      ],
+      "caption": "Park facing the flow of traffic in marked bays.",
+      "altText": "Blue car parked on left facing forward with traffic flow."
+    },
+    {
+      "id": "hill_parking_wheels",
+      "svg": "content/diagrams/rules/hill_parking_wheels.svg",
+      "png": "content/diagrams/rules/hill_parking_wheels.png",
+      "hcRules": [
+        252
+      ],
+      "appRuleIds": [
+        "GB.PARK.HILL"
+      ],
+      "caption": "Apply the handbrake and turn front wheels to the kerb on hills.",
+      "altText": "Blue car parked close to left kerb."
+    },
+    {
+      "id": "advanced_stop_line_cycle_box",
+      "svg": "content/diagrams/rules/advanced_stop_line_cycle_box.svg",
+      "png": "content/diagrams/rules/advanced_stop_line_cycle_box.png",
+      "hcRules": [
+        178
+      ],
+      "appRuleIds": [
+        "GB.TL.ASL_STOP_LINE"
+      ],
+      "caption": "Stop behind the first white line so cyclists can wait ahead.",
+      "altText": "Green cycle box ahead of stopped blue car at traffic lights."
+    },
+    {
+      "id": "double_white_solid_lines",
+      "svg": "content/diagrams/rules/double_white_solid_lines.svg",
+      "png": "content/diagrams/rules/double_white_solid_lines.png",
+      "hcRules": [
+        129
+      ],
+      "appRuleIds": [
+        "GB.OVT.DOUBLE_WHITE"
+      ],
+      "caption": "Do not cross or straddle a solid white line nearer your side.",
+      "altText": "Two-lane road with double solid white centre lines."
+    },
+    {
+      "id": "hatched_markings_solid",
+      "svg": "content/diagrams/rules/hatched_markings_solid.svg",
+      "png": "content/diagrams/rules/hatched_markings_solid.png",
+      "hcRules": [
+        130
+      ],
+      "appRuleIds": [
+        "GB.POS.HATCHED_SOLID"
+      ],
+      "caption": "Do not enter hatched areas bordered by a solid white line.",
+      "altText": "Road with amber/white hatched central strip and blue car."
+    },
+    {
+      "id": "merge_in_turn",
+      "svg": "content/diagrams/rules/merge_in_turn.svg",
+      "png": "content/diagrams/rules/merge_in_turn.png",
+      "hcRules": [
+        134
+      ],
+      "appRuleIds": [
+        "GB.POS.MERGE_IN_TURN"
+      ],
+      "caption": "Use both lanes up to the merge point and take turns.",
+      "altText": "Two lanes merging smoothly into one lane."
+    },
+    {
+      "id": "passing_horse_rider_10mph_2m",
+      "svg": "content/diagrams/rules/passing_horse_rider_10mph_2m.svg",
+      "png": "content/diagrams/rules/passing_horse_rider_10mph_2m.png",
+      "hcRules": [
+        215
+      ],
+      "appRuleIds": [
+        "GB.VRU.PASS_HORSE"
+      ],
+      "caption": "Pass horses at 10 mph or less with at least two metres space.",
+      "altText": "Blue car giving wide clearance past rider on left."
+    },
+    {
+      "id": "smart_motorway_red_x",
+      "svg": "content/diagrams/rules/smart_motorway_red_x.svg",
+      "png": "content/diagrams/rules/smart_motorway_red_x.png",
+      "hcRules": [
+        258,
+        262
+      ],
+      "appRuleIds": [
+        "GB.MWY.RED_X"
+      ],
+      "caption": "Never drive in a motorway lane closed by a red X signal.",
+      "altText": "Three-lane motorway with red X lane closed and blue car left."
+    },
+    {
+      "id": "hard_shoulder_emergency_area",
+      "svg": "content/diagrams/rules/hard_shoulder_emergency_area.svg",
+      "png": "content/diagrams/rules/hard_shoulder_emergency_area.png",
+      "hcRules": [
+        269,
+        270
+      ],
+      "appRuleIds": [
+        "GB.MWY.HARD_SHOULDER"
+      ],
+      "caption": "Use the hard shoulder or emergency area only in a breakdown.",
+      "altText": "Motorway with amber emergency area on far left."
+    },
+    {
+      "id": "pedestrians_turning_h2",
+      "svg": "content/diagrams/rules/pedestrians_turning_h2.svg",
+      "png": "content/diagrams/rules/pedestrians_turning_h2.png",
+      "hcRules": [
+        170
+      ],
+      "appRuleIds": [
+        "GB.JCT.H2_PEDESTRIANS"
+      ],
+      "caption": "Give way to pedestrians crossing the road you are turning into.",
+      "altText": "Blue car yielding before turning into side road with crossing."
+    },
+    {
+      "id": "door_dutch_reach",
+      "svg": "content/diagrams/rules/door_dutch_reach.svg",
+      "png": "content/diagrams/rules/door_dutch_reach.png",
+      "hcRules": [
+        239
+      ],
+      "appRuleIds": [
+        "GB.HAZ.CAR_DOOR_OPENS"
+      ],
+      "caption": "Open your door with your far hand and check for cyclists.",
+      "altText": "Parked car beside green cycle lane with clearance margin."
+    },
+    {
+      "id": "country_road_passing_place",
+      "svg": "content/diagrams/rules/country_road_passing_place.svg",
+      "png": "content/diagrams/rules/country_road_passing_place.png",
+      "hcRules": [
+        155,
+        156
+      ],
+      "appRuleIds": [
+        "GB.POS.PASSING_PLACE"
+      ],
+      "caption": "Pull into a left passing place to let oncoming traffic pass.",
+      "altText": "Single-track road with left passing bay and blue car."
+    }
+  ]
+}
