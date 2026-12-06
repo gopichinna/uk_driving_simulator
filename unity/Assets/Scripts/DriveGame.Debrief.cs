@@ -134,10 +134,10 @@ namespace LToLocal.Game
             _smallStyle ??= new GUIStyle(GUI.skin.label) { wordWrap = true, fontStyle = FontStyle.Italic };
             _bigStyle ??= new GUIStyle(GUI.skin.label) { fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleLeft };
             _rowStyle ??= new GUIStyle(GUI.skin.button) { alignment = TextAnchor.MiddleLeft, wordWrap = true };
-            _textStyle.fontSize = Mathf.RoundToInt(H * 0.036f);
-            _smallStyle.fontSize = Mathf.RoundToInt(H * 0.03f);
-            _bigStyle.fontSize = Mathf.RoundToInt(H * 0.055f);
-            _rowStyle.fontSize = Mathf.RoundToInt(H * 0.033f);
+            _textStyle.fontSize = UiScale.Font(H, 0.036f);
+            _smallStyle.fontSize = UiScale.Font(H, 0.032f);
+            _bigStyle.fontSize = UiScale.Font(H, 0.055f);
+            _rowStyle.fontSize = UiScale.Font(H, 0.036f);
             _rowStyle.padding = new RectOffset(Mathf.RoundToInt(H * 0.02f), 8, 6, 6);
         }
 
@@ -390,7 +390,8 @@ namespace LToLocal.Game
                 PlayerPrefs.Save();
             }
             if (GUI.Button(new Rect(colX(2), row2, colW, bh * 0.9f), MirrorRig.MirrorsOn ? "Mirrors: on" : "Mirrors: off", _buttonStyle)) MirrorRig.MirrorsOn = !MirrorRig.MirrorsOn;
-            if (_bugReportStatus.Length > 0) GUI.Label(new Rect(colX(0), row2 + bh * 0.95f, w, bh * 0.5f), _bugReportStatus, _smallStyle);
+            if (GUI.Button(new Rect(colX(0), row2 + bh * 0.9f + H * 0.015f, colW, bh * 0.9f), "Text size: " + UiScale.LevelName, _buttonStyle)) UiScale.Cycle();
+            if (_bugReportStatus.Length > 0) GUI.Label(new Rect(colX(1), row2 + bh * 0.9f + H * 0.015f, w * 0.6f, bh * 0.9f), _bugReportStatus, _smallStyle);
 
             // Close is a cross at the top right, clear of the rows of buttons.
             var closeStyle = new GUIStyle(_buttonStyle) { fontSize = Mathf.RoundToInt(H * 0.06f) };

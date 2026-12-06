@@ -97,7 +97,7 @@ namespace LToLocal.Game
         private Rect HazardViewRect => new Rect(Screen.width - Screen.width * 0.02f - Screen.width * 0.2f, Screen.height * 0.03f, Screen.width * 0.2f, Screen.height * 0.14f);
         private Rect HazardHintRect => new Rect(Screen.width - Screen.width * 0.02f - Screen.width * 0.2f, Screen.height * 0.19f, Screen.width * 0.2f, Screen.height * 0.14f);
         private GUIStyle _hazButton;
-        private GUIStyle HazButton() { _hazButton ??= new GUIStyle(_buttonStyle); _hazButton.fontSize = Mathf.RoundToInt(Screen.height * 0.05f); return _hazButton; }
+        private GUIStyle HazButton() { _hazButton ??= new GUIStyle(_buttonStyle); _hazButton.fontSize = UiScale.Font(Screen.height, 0.05f); return _hazButton; }
 
         private void UpdateHazardPlay()
         {
