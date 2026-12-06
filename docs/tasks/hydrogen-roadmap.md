@@ -875,11 +875,11 @@ Branch: `hydrogen/r94-stage-routes`.
 ## Round 95: polish content and release prep
 Branch: `hydrogen/r95-polish`.
 
-- [ ] R95.1 **Loading tips and hints tied to the screens.** Review the 20 loading tips and the screen hints for correctness against the Highway Code and the app's rules (for example the two-second rule, 1.5 m for cyclists, 10 mph for horses), at most 15 words each, and add 20 more tips about signs, hazards and the mock test; add `en-XA`.
-- [ ] R95.2 **Achievements wording and counts.** Check the 30 achievements against what the game can actually count (read `core/Rules.Core` and `unity/Assets/Scripts`, read only): mark each as `ready` (a counter the game has now), `needs_data` (list exactly what the game must record) or `cut`, in `docs/specs/achievements-feasibility.md`; I will wire the `ready` ones.
-- [ ] R95.3 **Daily plan content.** For the "Today" plan (R85.2) write 14 days of 5, 15 and 30 minute plans from the real content (lessons, signs groups, hazard clips, theory sets, puzzles), with ids that exist, as `content/progress/daily_plan_days.json`, and a test that every id exists.
-- [ ] R95.4 **Store text refresh.** Update `docs/store/listing.md` and `release-notes.md` for what the app really has now: sign drives, rule diagrams, stopping distances, who goes first, the hazard test, left-handed controls, text size. Keep every claim checkable against the app; remove any claim that is not in the build.
-- [ ] R95.5 **Wrap-up.** Regenerate reports, content freeze updated, dated note in `docs/08` section 6, `ruff`, `pytest`, readability linter green; `dotnet test core/LToLocal.Core.slnx` green; one PR per round titled `Hydrogen R93:` to `Hydrogen R95:`.
+- [x] R95.1 **Loading tips and hints tied to the screens.** Review the 20 loading tips and the screen hints for correctness against the Highway Code and the app's rules (for example the two-second rule, 1.5 m for cyclists, 10 mph for horses), at most 15 words each, and add 20 more tips about signs, hazards and the mock test; add `en-XA`.
+- [x] R95.2 **Achievements wording and counts.** Check the 30 achievements against what the game can actually count (read `core/Rules.Core` and `unity/Assets/Scripts`, read only): mark each as `ready` (a counter the game has now), `needs_data` (list exactly what the game must record) or `cut`, in `docs/specs/achievements-feasibility.md`; I will wire the `ready` ones.
+- [x] R95.3 **Daily plan content.** For the "Today" plan (R85.2) write 14 days of 5, 15 and 30 minute plans from the real content (lessons, signs groups, hazard clips, theory sets, puzzles), with ids that exist, as `content/progress/daily_plan_days.json`, and a test that every id exists.
+- [x] R95.4 **Store text refresh.** Update `docs/store/listing.md` and `release-notes.md` for what the app really has now: sign drives, rule diagrams, stopping distances, who goes first, the hazard test, left-handed controls, text size. Keep every claim checkable against the app; remove any claim that is not in the build.
+- [x] R95.5 **Wrap-up.** Regenerate reports, content freeze updated, dated note in `docs/08` section 6, `ruff`, `pytest`, readability linter green; `dotnet test core/LToLocal.Core.slnx` green; one PR per round titled `Hydrogen R93:` to `Hydrogen R95:`.
 
 ---
 

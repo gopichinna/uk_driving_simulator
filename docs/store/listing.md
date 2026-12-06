@@ -13,9 +13,9 @@ Try the first 3 lessons free. Unlock the full course for a single £14.99 one-of
 
 ### What you get
 - **Signs and markings (307 signs):** Browse 307 Highway Code and TSRGD signs, road markings, and light signals grouped into 30 themed quizzes. <!-- claim: signs_library_307 -->
-- **Theory tests and hazard awareness:** Practise 50-question mock theory tests (43/50 pass mark, 57 minutes, picture questions, spaced-repetition review) plus 24 original 3D hazard clips scored 5-to-1. <!-- claim: theory_mock_tests --> <!-- claim: hazard_awareness_clips -->
-- **Virtual driving test with a coach:** Drive with calm voice coach hints, emergency stops, pre-test "tell me" checks, and a DL25-style result sheet across 32+ lessons. <!-- claim: virtual_test_coach --> <!-- claim: lessons_32 --> <!-- claim: live_rules -->
-- **Right-hand-drive cockpit and mirrors:** Drive from the right-hand seat view or chase view with live rear-view and door mirrors, plus free look over your shoulder. <!-- claim: cameras_mirrors -->
+- **Theory tests, hazard test, and puzzles:** Practise 50-question mock theory tests (43/50 pass mark, 57 minutes, picture questions, spaced-repetition review), a 14-clip 3D hazard test scored 5-to-1, stopping-distance slider, and "Who goes first?" junction puzzles. <!-- claim: theory_mock_tests --> <!-- claim: hazard_awareness_clips -->
+- **Virtual driving test, sign drives, and coach:** Drive with calm voice coach hints, sign drives, rule diagrams, emergency stops, pre-test "tell me" checks, and a DL25-style result sheet across 50+ lessons and 8 stage tests. <!-- claim: virtual_test_coach --> <!-- claim: lessons_32 --> <!-- claim: live_rules -->
+- **Right-hand-drive cockpit, left-handed controls, and text size:** Drive from the right-hand seat view or chase view with live mirrors, plus left-handed steering controls and adjustable text size. <!-- claim: cameras_mirrors -->
 - **End-of-drive debrief and offline play:** Review faults with bird's-eye replays, with no account required and settings saved on your device. <!-- claim: debrief_replays --> <!-- claim: offline_device -->
 
 ### Important notice
@@ -39,7 +39,7 @@ L to Local is an independent learning aid for adults aged 18+. It is not a subst
 UK driving, Highway Code, keep left, roundabouts, road rules, theory practice, learner driver, Great Britain, 3D driving, traffic signs
 
 ## What's new (first release, <= 500 characters)
-First release of L to Local (Keep Left). Includes 32 structured driving lessons across Great Britain (first 3 free, £14.99 one-off unlock), 10 50-question mock theory tests, right-hand-drive cockpit with live mirrors, and instant Highway Code debriefs.
+First release of L to Local (Keep Left). Includes 50+ driving lessons (first 3 free, £14.99 one-off unlock), sign drives, rule diagrams, stopping distances, Who Goes First puzzles, 14-clip hazard test, 20 mock theory tests, left-handed controls, and text size options.
 
 ## Content rating answers
 - **Target age group:** 18+ (adults only; intended for learners and newcomers to Great Britain aged 18 or over).
