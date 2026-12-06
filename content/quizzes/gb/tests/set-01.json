@@ -583,6 +583,22 @@
       "topic": "roundabouts"
     },
     {
+      "id": "qb_test_estop_4",
+      "rule": "GB.TEST.EMERGENCY_STOP",
+      "question": "In a modern car with ABS, what should you do during an emergency stop?",
+      "options": [
+        "Press the brake pedal firmly and hold it down until you stop",
+        "Pump the brake pedal up and down rapidly",
+        "Pull the handbrake while moving at 30 mph",
+        "Switch off the ignition"
+      ],
+      "answer": 0,
+      "explain": "Rule 119: with ABS, apply the footbrake firmly and keep it pressed until stopped.",
+      "hc_rule": "119",
+      "difficulty": 2,
+      "topic": "speed_and_space"
+    },
+    {
       "id": "qb_xlc_9",
       "rule": "GB.XNG.LIGHT_CROSSINGS",
       "question": "What does a steady amber light mean at a toucan crossing?",
@@ -628,22 +644,6 @@
       "answer": 0,
       "explain": "Rule 195: If there is a central island, treat each half as a separate crossing.",
       "hc_rule": "195",
-      "difficulty": 2
-    },
-    {
-      "id": "qb_stop_13",
-      "rule": "GB.JCT.STOP_SIGN",
-      "topic": "junctions",
-      "question": "Two cars wait at a Stop sign. The first car moves off. What must the second car do?",
-      "options": [
-        "Pull up to the solid white line and come to a full stop too",
-        "Follow straight behind the first car",
-        "Sound its horn",
-        "Turn without stopping"
-      ],
-      "answer": 0,
-      "explain": "Rule 171: Every vehicle must stop behind the solid white line before entering.",
-      "hc_rule": "171",
       "difficulty": 2
     },
     {

@@ -375,34 +375,34 @@
       "difficulty": 2
     },
     {
-      "id": "qb_zeb_17",
+      "id": "qb_zeb_15",
       "rule": "GB.XNG.ZEBRA",
       "topic": "crossings",
-      "question": "At night or in rain, why are zebra crossings harder to spot?",
+      "question": "Why should you never stop on top of the black-and-white stripes in a traffic queue?",
       "options": [
-        "Wet glare hides road markings and dark clothes hide waiting people",
-        "Belisha beacons turn off",
-        "Pedestrians walk faster",
-        "Speed limits rise"
+        "It blocks pedestrians from crossing safely",
+        "It damages your tyres",
+        "It wears the paint",
+        "Only lorries must stay off"
       ],
       "answer": 0,
-      "explain": "Rule 195: Scan both kerbs carefully near flashing amber beacons in poor visibility.",
+      "explain": "Rule 195: Keep the zebra crossing stripes clear if traffic ahead is queued.",
       "hc_rule": "195",
       "difficulty": 2
     },
     {
-      "id": "qb_stop_18",
+      "id": "qb_stop_14",
       "rule": "GB.JCT.STOP_SIGN",
       "topic": "junctions",
-      "question": "What should you check before moving off after stopping at a Stop sign?",
+      "question": "You stop at the solid white line, but a wall still blocks your view. What should you do?",
       "options": [
-        "Both directions for cars, motorcycles, cyclists, and pedestrians",
-        "Only the right side",
-        "Only the left side",
-        "Only your fuel gauge"
+        "Stop first at the line, then creep forward slowly to see",
+        "Skip stopping at the line",
+        "Reverse away",
+        "Accelerate quickly out"
       ],
       "answer": 0,
-      "explain": "Rule 171: Check left and right carefully for all road users before emerging.",
+      "explain": "Rule 171: Always make your full stop at the line first, then edge out carefully to look.",
       "hc_rule": "171",
       "difficulty": 2
     },
@@ -583,6 +583,22 @@
       "topic": "roundabouts"
     },
     {
+      "id": "qb_test_estop_9",
+      "rule": "GB.TEST.EMERGENCY_STOP",
+      "question": "What happens to your braking distance if you double your speed from 20 mph to 40 mph?",
+      "options": [
+        "It becomes four times longer",
+        "It stays the same",
+        "It doubles",
+        "It increases by 10%"
+      ],
+      "answer": 0,
+      "explain": "Rule 126: braking distance rises from 6 m at 20 mph to 24 m at 40 mph (four times).",
+      "hc_rule": "126",
+      "difficulty": 2,
+      "topic": "speed_and_space"
+    },
+    {
       "id": "qb_gw_17",
       "rule": "GB.JCT.GIVE_WAY",
       "topic": "junctions",
@@ -628,22 +644,6 @@
       "answer": 0,
       "explain": "Rule 163: Pass horses and pedestrians slowly and leave at least 2 metres.",
       "hc_rule": "163",
-      "difficulty": 2
-    },
-    {
-      "id": "qb_zeb_19",
-      "rule": "GB.XNG.ZEBRA",
-      "topic": "crossings",
-      "question": "A car in the next lane stops at a zebra crossing. You cannot see the kerb. What should you do?",
-      "options": [
-        "Stop alongside it; a pedestrian may be crossing out of sight",
-        "Overtake it quickly",
-        "Sound your horn",
-        "Change lanes"
-      ],
-      "answer": 0,
-      "explain": "Rule 195: Never overtake a stopped vehicle near a crossing; it may be stopping for a walker.",
-      "hc_rule": "195",
       "difficulty": 2
     },
     {
@@ -775,36 +775,36 @@
       "difficulty": 3
     },
     {
-      "id": "qb_rbt_sa_9",
-      "rule": "GB.RBT.SIGNAL_APPROACH",
-      "question": "What if the first exit is straight ahead and there is no left turn?",
+      "id": "qb_zeb_20",
+      "rule": "GB.XNG.ZEBRA",
+      "topic": "crossings",
+      "question": "Who has priority at a parallel zebra crossing (with a cycle lane beside the stripes)?",
       "options": [
-        "Treat it as straight ahead and do not signal on approach unless signs show left",
-        "Signal right",
-        "Use hazard lights",
-        "Sound your horn"
+        "Pedestrians and cyclists crossing have priority over turning or approaching drivers",
+        "Cars only",
+        "Lorries only",
+        "Buses only"
       ],
       "answer": 0,
-      "explain": "Highway Code Rule 186 matches your signal to the road layout and signs.",
-      "hc_rule": "186",
-      "difficulty": 3,
-      "topic": "roundabouts"
+      "explain": "Rule 195: Give way to both pedestrians and cyclists using a parallel crossing.",
+      "hc_rule": "195",
+      "difficulty": 3
     },
     {
-      "id": "qb_rbt_se_9",
-      "rule": "GB.RBT.SIGNAL_EXIT",
-      "question": "After you have entered the exit road from a roundabout, what should you do?",
+      "id": "qb_obs_lc_4",
+      "rule": "GB.OBS.LANE_CHANGE",
+      "question": "In slow queuing traffic, when should you change lanes?",
       "options": [
-        "Check your left signal has cancelled",
-        "Leave the left signal on for 300 metres",
-        "Signal right immediately",
-        "Stop in the exit lane"
+        "Whenever a tiny gap opens for a moment",
+        "Only when it is safe and you will not block others",
+        "As fast as possible before the queue stops",
+        "Without signalling so others do not speed up"
       ],
-      "answer": 0,
-      "explain": "Highway Code Rule 186 and Rule 103 require cancelling your signal once clear.",
-      "hc_rule": "186",
+      "answer": 1,
+      "explain": "Rule 133: Not weaving between lanes or cutting across other drivers.",
+      "hc_rule": "133",
       "difficulty": 3,
-      "topic": "roundabouts"
+      "topic": "lane_position"
     }
   ]
 }

@@ -28,3 +28,4 @@ def test_sign_groups_cover_every_sign_once() -> None:
 
     assert len(seen) == len(set(seen)), "Duplicate sign id across sign groups"
     assert set(seen) == all_sign_ids, "Sign groups do not match signs.yaml 1-to-1"
+

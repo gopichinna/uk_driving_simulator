@@ -40,5 +40,6 @@ Generated from `content/countries/gb/rules.yaml` (implemented rules only).
 | `GB.SCH.SLOW` | 20 | Rule 208, 210, 238 |
 | `GB.PARK.ZIGZAG` | 20 | Rule 191 |
 | `GB.WX.WET_GAP` | 20 | Rule 126, 212, 226, 227, 237 |
+| `GB.TEST.EMERGENCY_STOP` | 20 | Rule 119, 126, 159, 231 |
 
-**Total:** 36 implemented rules, 720 questions.
+**Total:** 37 implemented rules, 740 questions.

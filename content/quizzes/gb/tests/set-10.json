@@ -471,17 +471,17 @@
       "topic": "vulnerable_users"
     },
     {
-      "id": "qb_cls_11",
+      "id": "qb_cls_10",
       "rule": "GB.VRU.CYCLE_LANE_SOLID",
-      "question": "What should you do if roadworks block the main lane beside a solid cycle lane?",
+      "question": "Can you straddle a solid white cycle line?",
       "options": [
-        "Slow down and pass only if signs direct you",
-        "Speed through the cycle lane",
-        "Push cyclists onto the kerb",
-        "Sound your horn"
+        "No, keep all wheels outside the solid line",
+        "Yes, by half a metre",
+        "Yes, in rain",
+        "Yes, under 20 mph"
       ],
       "answer": 0,
-      "explain": "Rule 140: Follow temporary signs and never force cyclists off the road.",
+      "explain": "Rule 140: Keep every wheel clear of the solid white line.",
       "hc_rule": "140",
       "difficulty": 2,
       "topic": "vulnerable_users"
@@ -551,33 +551,33 @@
       "topic": "vulnerable_users"
     },
     {
-      "id": "qb_tl_amber_6",
+      "id": "qb_tl_amber_4",
       "rule": "GB.TL.AMBER",
-      "question": "You are 40 metres away at 30 mph when the light turns amber. What should you do?",
+      "question": "Before braking for an amber light, what should you check?",
       "options": [
-        "Accelerate to beat red",
-        "Brake smoothly and stop behind the line",
-        "Swerve left",
-        "Sound your horn"
+        "Your rear-view mirror",
+        "Your glovebox",
+        "Your fog lights",
+        "Your boot"
       ],
-      "answer": 1,
-      "explain": "Rule 175: At 30 mph. 40 metres is plenty of room to stop safely behind the line.",
+      "answer": 0,
+      "explain": "Rule 175: Check your mirror to judge whether. A vehicle close behind makes hard braking unsafe.",
       "hc_rule": "175",
       "difficulty": 2,
       "topic": "traffic_lights"
     },
     {
-      "id": "qb_xng_zebra_8",
+      "id": "qb_xng_zebra_6",
       "rule": "GB.XNG.ZEBRA",
-      "question": "If there is a central refuge island on a zebra crossing, how is it treated?",
+      "question": "Why should you not wave a pedestrian across at a zebra crossing?",
       "options": [
-        "As two separate crossings",
-        "As one crossing always",
-        "As a roundabout",
-        "As a bus lane"
+        "Another vehicle could be approaching from the other way",
+        "It is illegal to raise a hand",
+        "It slows the traffic lights",
+        "It wears the brakes"
       ],
       "answer": 0,
-      "explain": "Rule 195: A central island splits it into two separate crossings. Though you should still watch carefully.",
+      "explain": "Rule 195 warns against waving pedestrians across because other drivers may not stop.",
       "hc_rule": "195",
       "difficulty": 2,
       "topic": "crossings"
@@ -647,6 +647,22 @@
       "topic": "signals"
     },
     {
+      "id": "qb_cyc_4",
+      "rule": "GB.VRU.PASS_CYCLIST",
+      "question": "May you cross a solid white centre line to pass a cyclist?",
+      "options": [
+        "Never under any circumstances",
+        "Only if the cyclist is travelling at 10 mph or less and the way ahead is clear",
+        "Yes, at any speed on blind bends",
+        "Only at night"
+      ],
+      "answer": 1,
+      "explain": "Rule 129: and Rule 163 allow crossing a solid line. To pass a cyclist at 10 mph or less when clear.",
+      "hc_rule": "163",
+      "difficulty": 3,
+      "topic": "vulnerable_users"
+    },
+    {
       "id": "qb_tn_20",
       "rule": "GB.JCT.TURN_NEAR",
       "topic": "junctions",
@@ -677,22 +693,6 @@
       "hc_rule": "174",
       "difficulty": 3,
       "topic": "junctions"
-    },
-    {
-      "id": "qb_cyc_12",
-      "rule": "GB.VRU.PASS_CYCLIST",
-      "question": "Approaching a blind hill crest behind a slow cyclist, what should you do?",
-      "options": [
-        "Wait behind until you can see the oncoming road is clear",
-        "Overtake on the blind crest anyway",
-        "Sound your horn",
-        "Pass on the left kerb"
-      ],
-      "answer": 0,
-      "explain": "Rule 163: and Rule 166 forbid overtaking where you cannot see far enough ahead.",
-      "hc_rule": "163",
-      "difficulty": 3,
-      "topic": "vulnerable_users"
     },
     {
       "id": "qb_gap_12",
@@ -727,18 +727,18 @@
       "topic": "speed_and_space"
     },
     {
-      "id": "qb_tfg_20",
+      "id": "qb_tfg_16",
       "rule": "GB.JCT.TURN_FAR_GAP",
       "topic": "junctions",
-      "question": "How can you tell an oncoming vehicle is too close to turn in front of?",
+      "question": "An oncoming driver flashes headlights at you while you wait to turn right. What does it mean?",
       "options": [
-        "If turning would make it slow down, brake, or swerve",
-        "Only if it sounds its horn",
-        "Only if it is a lorry",
-        "If its lights are off"
+        "Only that they are letting you know they are there; check it is safe yourself",
+        "You must turn immediately",
+        "You have legal priority",
+        "Their lights are broken"
       ],
       "answer": 0,
-      "explain": "Rule 180: A gap is only safe if oncoming traffic does not need to alter speed or course.",
+      "explain": "Rule 180: Do not assume a flash means it is safe; judge the gap yourself.",
       "hc_rule": "180",
       "difficulty": 3
     },

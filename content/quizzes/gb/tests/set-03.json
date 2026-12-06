@@ -583,6 +583,22 @@
       "topic": "roundabouts"
     },
     {
+      "id": "qb_test_estop_8",
+      "rule": "GB.TEST.EMERGENCY_STOP",
+      "question": "Why must you react promptly when the examiner gives the stop signal?",
+      "options": [
+        "Every tenth of a second delay adds metres of travel before braking starts",
+        "The examiner times you to beat a race lap",
+        "Brakes only work for two seconds",
+        "Your speed limit increases after the signal"
+      ],
+      "answer": 0,
+      "explain": "Rule 126: thinking distance grows directly with reaction time and speed.",
+      "hc_rule": "126",
+      "difficulty": 2,
+      "topic": "speed_and_space"
+    },
+    {
       "id": "qb_tfg_13",
       "rule": "GB.JCT.TURN_FAR_GAP",
       "topic": "junctions",
@@ -628,22 +644,6 @@
       "answer": 0,
       "explain": "Rule 175: A red X means the lane is closed; move out safely and do not pass beneath it.",
       "hc_rule": "175",
-      "difficulty": 2
-    },
-    {
-      "id": "qb_zeb_15",
-      "rule": "GB.XNG.ZEBRA",
-      "topic": "crossings",
-      "question": "Why should you never stop on top of the black-and-white stripes in a traffic queue?",
-      "options": [
-        "It blocks pedestrians from crossing safely",
-        "It damages your tyres",
-        "It wears the paint",
-        "Only lorries must stay off"
-      ],
-      "answer": 0,
-      "explain": "Rule 195: Keep the zebra crossing stripes clear if traffic ahead is queued.",
-      "hc_rule": "195",
       "difficulty": 2
     },
     {
@@ -759,6 +759,22 @@
       "topic": "speed_and_space"
     },
     {
+      "id": "qb_zeb_16",
+      "rule": "GB.XNG.ZEBRA",
+      "topic": "crossings",
+      "question": "What if a cyclist rides across a zebra crossing?",
+      "options": [
+        "Slow down and be ready to stop to avoid a collision",
+        "Speed up because cyclists should dismount",
+        "Sound your horn",
+        "Force them off"
+      ],
+      "answer": 0,
+      "explain": "Rule 195: Stay alert and yield safely to avoid hitting anyone crossing.",
+      "hc_rule": "195",
+      "difficulty": 3
+    },
+    {
       "id": "qb_stop_20",
       "rule": "GB.JCT.STOP_SIGN",
       "topic": "junctions",
@@ -789,22 +805,6 @@
       "hc_rule": "172",
       "difficulty": 3,
       "topic": "junctions"
-    },
-    {
-      "id": "qb_obs_lc_4",
-      "rule": "GB.OBS.LANE_CHANGE",
-      "question": "In slow queuing traffic, when should you change lanes?",
-      "options": [
-        "Whenever a tiny gap opens for a moment",
-        "Only when it is safe and you will not block others",
-        "As fast as possible before the queue stops",
-        "Without signalling so others do not speed up"
-      ],
-      "answer": 1,
-      "explain": "Rule 133: Not weaving between lanes or cutting across other drivers.",
-      "hc_rule": "133",
-      "difficulty": 3,
-      "topic": "lane_position"
     }
   ]
 }

@@ -343,6 +343,22 @@
       "topic": "junctions"
     },
     {
+      "id": "qb_cls_9",
+      "rule": "GB.VRU.CYCLE_LANE_SOLID",
+      "question": "What if a solid cycle lane ends with a dashed section before a junction?",
+      "options": [
+        "Give way to cyclists before moving across to turn",
+        "Cut in front of cyclists",
+        "Stop inside the junction",
+        "Ignore cyclists behind"
+      ],
+      "answer": 0,
+      "explain": "Rule 140: Check and yield to cyclists even where the line turns dashed.",
+      "hc_rule": "140",
+      "difficulty": 2,
+      "topic": "vulnerable_users"
+    },
+    {
       "id": "qb_cyc_8",
       "rule": "GB.VRU.PASS_CYCLIST",
       "question": "What should you do if a cyclist is riding. In the middle of the lane in slow town traffic?",
@@ -455,22 +471,6 @@
       "topic": "vulnerable_users"
     },
     {
-      "id": "qb_cls_10",
-      "rule": "GB.VRU.CYCLE_LANE_SOLID",
-      "question": "Can you straddle a solid white cycle line?",
-      "options": [
-        "No, keep all wheels outside the solid line",
-        "Yes, by half a metre",
-        "Yes, in rain",
-        "Yes, under 20 mph"
-      ],
-      "answer": 0,
-      "explain": "Rule 140: Keep every wheel clear of the solid white line.",
-      "hc_rule": "140",
-      "difficulty": 2,
-      "topic": "vulnerable_users"
-    },
-    {
       "id": "qb_sch_19",
       "rule": "GB.SCH.SLOW",
       "topic": "vulnerable_users",
@@ -503,18 +503,34 @@
       "topic": "crossings"
     },
     {
-      "id": "qb_stop_19",
-      "rule": "GB.JCT.STOP_SIGN",
-      "topic": "junctions",
-      "question": "How does a 'STOP' road marking look on the tarmac?",
+      "id": "qb_zeb_19",
+      "rule": "GB.XNG.ZEBRA",
+      "topic": "crossings",
+      "question": "A car in the next lane stops at a zebra crossing. You cannot see the kerb. What should you do?",
       "options": [
-        "White letters 'STOP' painted before a solid white line",
-        "Yellow letters",
-        "Red zig-zags",
-        "A blue arrow"
+        "Stop alongside it; a pedestrian may be crossing out of sight",
+        "Overtake it quickly",
+        "Sound your horn",
+        "Change lanes"
       ],
       "answer": 0,
-      "explain": "Rule 171: The word 'STOP' is often painted on the road before the solid white line.",
+      "explain": "Rule 195: Never overtake a stopped vehicle near a crossing; it may be stopping for a walker.",
+      "hc_rule": "195",
+      "difficulty": 2
+    },
+    {
+      "id": "qb_stop_17",
+      "rule": "GB.JCT.STOP_SIGN",
+      "topic": "junctions",
+      "question": "At a Stop sign with no traffic visible, how long must your wheels stop?",
+      "options": [
+        "Long enough to come to a clear, complete standstill and check both ways",
+        "Exactly ten seconds",
+        "You do not need to stop",
+        "Half a minute"
+      ],
+      "answer": 0,
+      "explain": "Rule 171: Come to a full halt and look both ways before moving off.",
       "hc_rule": "171",
       "difficulty": 2
     },
@@ -535,17 +551,17 @@
       "topic": "roundabouts"
     },
     {
-      "id": "qb_tl_amber_4",
+      "id": "qb_tl_amber_3",
       "rule": "GB.TL.AMBER",
-      "question": "Before braking for an amber light, what should you check?",
+      "question": "As you approach a green light that has been green for a long time. What should you expect?",
       "options": [
-        "Your rear-view mirror",
-        "Your glovebox",
-        "Your fog lights",
-        "Your boot"
+        "It will stay green forever",
+        "It may change to amber soon, so be ready to brake",
+        "It will turn blue",
+        "It will turn off"
       ],
-      "answer": 0,
-      "explain": "Rule 175: Check your mirror to judge whether. A vehicle close behind makes hard braking unsafe.",
+      "answer": 1,
+      "explain": "Rule 175: Expect stale green lights to change so you can stop smoothly on amber.",
       "hc_rule": "175",
       "difficulty": 2,
       "topic": "traffic_lights"
@@ -565,22 +581,6 @@
       "explain": "Rule 188: Watch for pedestrians on all arms because mini-roundabouts sit on busy streets.",
       "hc_rule": "188",
       "difficulty": 2
-    },
-    {
-      "id": "qb_xng_zebra_7",
-      "rule": "GB.XNG.ZEBRA",
-      "question": "When may you move off after stopping at a zebra crossing?",
-      "options": [
-        "As soon as they reach the middle",
-        "Once they have crossed safely clear of your path",
-        "Before they step off the stripes",
-        "While they are still in front of your lane"
-      ],
-      "answer": 1,
-      "explain": "Rule 195: Wait until pedestrians have safely cleared the crossing before moving off.",
-      "hc_rule": "195",
-      "difficulty": 2,
-      "topic": "crossings"
     },
     {
       "id": "qb_box_9",
@@ -645,6 +645,22 @@
       "hc_rule": "103",
       "difficulty": 2,
       "topic": "signals"
+    },
+    {
+      "id": "qb_test_estop_17",
+      "rule": "GB.TEST.EMERGENCY_STOP",
+      "question": "What happens if your car has no ABS and the wheels lock during an emergency stop?",
+      "options": [
+        "Release the brake briefly to regain steering, then brake firmly again",
+        "Press the accelerator to unlock the wheels",
+        "Turn off the headlights",
+        "Keep the steering turned full lock"
+      ],
+      "answer": 0,
+      "explain": "Rule 119: without ABS, ease off briefly if wheels lock so you can steer safely.",
+      "hc_rule": "119",
+      "difficulty": 3,
+      "topic": "speed_and_space"
     },
     {
       "id": "qb_gw_19",
@@ -789,22 +805,6 @@
       "hc_rule": "124",
       "difficulty": 3,
       "topic": "speed_and_space"
-    },
-    {
-      "id": "qb_tfg_16",
-      "rule": "GB.JCT.TURN_FAR_GAP",
-      "topic": "junctions",
-      "question": "An oncoming driver flashes headlights at you while you wait to turn right. What does it mean?",
-      "options": [
-        "Only that they are letting you know they are there; check it is safe yourself",
-        "You must turn immediately",
-        "You have legal priority",
-        "Their lights are broken"
-      ],
-      "answer": 0,
-      "explain": "Rule 180: Do not assume a flash means it is safe; judge the gap yourself.",
-      "hc_rule": "180",
-      "difficulty": 3
     }
   ]
 }

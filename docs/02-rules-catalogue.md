@@ -287,6 +287,11 @@ Each tick, the rules engine receives a `DriverFrame` (doc 04, section 6). These 
 | GB.HAZ.CAR_DOOR_OPENS | Leave at least 1 m door-width room when passing parked vehicles | PARK 239, USE 163 · should · ✅ | Passing parked car `< 1.0 m` from open door edge | D → S | `docs/specs/hazards.md` | V1 |
 | GB.HAZ.CYCLIST_PASS_PARKED | Hold back or leave 1.5 m room when a cyclist pulls out past a parked car | USE 163, ROAD 213 · should · ✅ | Overtaking cyclist alongside parked car `< 1.5 m` | D → S | `docs/specs/hazards.md` | V1 |
 
+### V. Practical test (TEST)
+| rule_id | Rule | Source · Force · V | Detection | Severity | Teaching moment | Ph |
+|---|---|---|---|---|---|---|
+| GB.TEST.EMERGENCY_STOP | Stop as quickly and safely as you can in your lane when asked | GEN 126 · should · ✅ | Reaction time, stopping distance, and lane control after examiner stop signal | D → S | `docs/specs/virtual-driving-test.md` | V1 |
+
 **Totals:** 130 entries. 113 are detected in the simulation; 17 are information only (`i` severity plus the 4 rows in table T). Prototype: 22 entries. MVP (prototype + M): 91 entries, of which 85 are detected in the simulation.
 
 ## 3. Rule-pack representation (preview; full detail in doc 04, section 6)

@@ -583,6 +583,22 @@
       "difficulty": 2
     },
     {
+      "id": "qb_test_estop_11",
+      "rule": "GB.TEST.EMERGENCY_STOP",
+      "question": "In a manual car during an emergency stop, when should you press the clutch?",
+      "options": [
+        "Just before stopping so the engine does not stall",
+        "Before touching the footbrake",
+        "Only after pulling the handbrake",
+        "Never press the clutch in an emergency"
+      ],
+      "answer": 0,
+      "explain": "Rule 126: brake firmly first; press the clutch just before the car comes to rest.",
+      "hc_rule": "126",
+      "difficulty": 2,
+      "topic": "speed_and_space"
+    },
+    {
       "id": "qb_h2_16",
       "rule": "GB.JCT.H2_PEDESTRIANS",
       "topic": "vulnerable_users",
@@ -629,22 +645,6 @@
       "explain": "Rule 178: Keep the cycle box empty on red even when no cyclists are there yet, as they may filter up.",
       "hc_rule": "178",
       "difficulty": 2
-    },
-    {
-      "id": "qb_jct_gw_3",
-      "rule": "GB.JCT.GIVE_WAY",
-      "question": "When must you stop completely behind a solid. White line with a red octagonal stop sign?",
-      "options": [
-        "Only when cars are coming",
-        "Every time, even if the road looks clear",
-        "Only during rush hour",
-        "Only when turning right"
-      ],
-      "answer": 1,
-      "explain": "Rule 171: and Rule 172 require a full stop at a stop sign and line.",
-      "hc_rule": "172",
-      "difficulty": 2,
-      "topic": "junctions"
     },
     {
       "id": "qb_tfg_20",
@@ -695,20 +695,36 @@
       "difficulty": 3
     },
     {
-      "id": "qb_zeb_16",
-      "rule": "GB.XNG.ZEBRA",
-      "topic": "crossings",
-      "question": "What if a cyclist rides across a zebra crossing?",
+      "id": "qb_rbt_sa_9",
+      "rule": "GB.RBT.SIGNAL_APPROACH",
+      "question": "What if the first exit is straight ahead and there is no left turn?",
       "options": [
-        "Slow down and be ready to stop to avoid a collision",
-        "Speed up because cyclists should dismount",
-        "Sound your horn",
-        "Force them off"
+        "Treat it as straight ahead and do not signal on approach unless signs show left",
+        "Signal right",
+        "Use hazard lights",
+        "Sound your horn"
       ],
       "answer": 0,
-      "explain": "Rule 195: Stay alert and yield safely to avoid hitting anyone crossing.",
-      "hc_rule": "195",
-      "difficulty": 3
+      "explain": "Highway Code Rule 186 matches your signal to the road layout and signs.",
+      "hc_rule": "186",
+      "difficulty": 3,
+      "topic": "roundabouts"
+    },
+    {
+      "id": "qb_rbt_se_9",
+      "rule": "GB.RBT.SIGNAL_EXIT",
+      "question": "After you have entered the exit road from a roundabout, what should you do?",
+      "options": [
+        "Check your left signal has cancelled",
+        "Leave the left signal on for 300 metres",
+        "Signal right immediately",
+        "Stop in the exit lane"
+      ],
+      "answer": 0,
+      "explain": "Highway Code Rule 186 and Rule 103 require cancelling your signal once clear.",
+      "hc_rule": "186",
+      "difficulty": 3,
+      "topic": "roundabouts"
     },
     {
       "id": "qb_wx_wet_9",
@@ -725,6 +741,22 @@
       "hc_rule": "227",
       "difficulty": 3,
       "topic": "weather"
+    },
+    {
+      "id": "qb_jct_gw_12",
+      "rule": "GB.JCT.GIVE_WAY",
+      "question": "You see a car approaching from the right with its left indicator on. What should you do?",
+      "options": [
+        "Wait until you are sure it is actually turning before pulling out",
+        "Pull out immediately",
+        "Flash your lights",
+        "Turn left beside it"
+      ],
+      "answer": 0,
+      "explain": "Rule 172: Never to assume a flashing indicator means the driver will turn.",
+      "hc_rule": "172",
+      "difficulty": 3,
+      "topic": "junctions"
     },
     {
       "id": "qb_obs_lc_12",
@@ -773,38 +805,6 @@
       "explain": "Rule 186: Never swerve across lanes at the last second; follow your lane safely.",
       "hc_rule": "186",
       "difficulty": 3
-    },
-    {
-      "id": "qb_rbt_gw_12",
-      "rule": "GB.RBT.GIVE_WAY_RIGHT",
-      "question": "At a mini-roundabout, three cars arrive at once and nobody has clear priority. What should you do?",
-      "options": [
-        "Make eye contact, proceed slowly, and give way if unsure",
-        "Speed across first",
-        "Sound your horn",
-        "Reverse back"
-      ],
-      "answer": 0,
-      "explain": "Highway Code Rule 185 and courtesy advice help resolve deadlocks safely.",
-      "hc_rule": "185",
-      "difficulty": 3,
-      "topic": "roundabouts"
-    },
-    {
-      "id": "qb_rbt_sa_10",
-      "rule": "GB.RBT.SIGNAL_APPROACH",
-      "question": "At a tiny mini-roundabout with little space, should you still signal your turn?",
-      "options": [
-        "Yes, signal clearly in good time before entering",
-        "No, never signal at mini-roundabouts",
-        "Only signal after leaving",
-        "Only flash headlights"
-      ],
-      "answer": 0,
-      "explain": "Highway Code Rule 186 and 188 still require clear approach signals at mini-roundabouts.",
-      "hc_rule": "186",
-      "difficulty": 3,
-      "topic": "roundabouts"
     }
   ]
 }

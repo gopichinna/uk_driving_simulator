@@ -359,18 +359,18 @@
       "difficulty": 2
     },
     {
-      "id": "qb_tfg_19",
+      "id": "qb_tfg_17",
       "rule": "GB.JCT.TURN_FAR_GAP",
       "topic": "junctions",
-      "question": "When waiting in a marked right-turn pocket lane, what should you do?",
+      "question": "Another car ahead of you turns right. Should you follow it straight across?",
       "options": [
-        "Keep inside the marked pocket until oncoming traffic is clear",
-        "Straddle the main lane",
-        "Stop before the pocket",
-        "Drive through without checking"
+        "No, check oncoming traffic separately for your own safe gap",
+        "Yes, stay bumper to bumper",
+        "Always follow the car ahead",
+        "Only on dual carriageways"
       ],
       "answer": 0,
-      "explain": "Rule 180: Use the marked right-turn lane to wait safely clear of straight-ahead traffic.",
+      "explain": "Rule 180: Check for a new safe gap for your own car before turning.",
       "hc_rule": "180",
       "difficulty": 2
     },
@@ -583,6 +583,22 @@
       "difficulty": 2
     },
     {
+      "id": "qb_test_estop_16",
+      "rule": "GB.TEST.EMERGENCY_STOP",
+      "question": "Why should you NOT signal left during an emergency stop?",
+      "options": [
+        "You need full focus on braking safely and staying straight",
+        "Indicators disable the ABS system",
+        "It is illegal to use indicators in town",
+        "Signal lights turn off your brake lights"
+      ],
+      "answer": 0,
+      "explain": "Rule 126: focus on braking promptly and keeping the car under control; signal only when moving off.",
+      "hc_rule": "126",
+      "difficulty": 2,
+      "topic": "speed_and_space"
+    },
+    {
       "id": "qb_asl_19",
       "rule": "GB.TL.ASL",
       "topic": "traffic_lights",
@@ -615,52 +631,20 @@
       "difficulty": 2
     },
     {
-      "id": "qb_tla_19",
-      "rule": "GB.TL.AMBER",
-      "topic": "traffic_lights",
-      "question": "At a junction with an advance cycle box, where do you stop on amber?",
+      "id": "qb_tfg_19",
+      "rule": "GB.JCT.TURN_FAR_GAP",
+      "topic": "junctions",
+      "question": "When waiting in a marked right-turn pocket lane, what should you do?",
       "options": [
-        "Behind the first white line before the cycle box",
-        "Inside the painted cycle box",
-        "Past the second line",
-        "On the pavement"
+        "Keep inside the marked pocket until oncoming traffic is clear",
+        "Straddle the main lane",
+        "Stop before the pocket",
+        "Drive through without checking"
       ],
       "answer": 0,
-      "explain": "Rule 175: Stop behind the first white line when an advance stop line is marked.",
-      "hc_rule": "175",
+      "explain": "Rule 180: Use the marked right-turn lane to wait safely clear of straight-ahead traffic.",
+      "hc_rule": "180",
       "difficulty": 2
-    },
-    {
-      "id": "qb_vru_pp_9",
-      "rule": "GB.VRU.PASS_PEDESTRIAN",
-      "question": "You see a family walking towards you on the right edge of a narrow lane. What should you do?",
-      "options": [
-        "Slow right down and give them at least 2 metres",
-        "Keep at 50 mph because they can see you",
-        "Drive close to the grass on their side",
-        "Stop in the middle and wave"
-      ],
-      "answer": 0,
-      "explain": "Rule 163 requires low speed and at least 2 metres of space.",
-      "hc_rule": "163",
-      "difficulty": 2,
-      "topic": "vulnerable_users"
-    },
-    {
-      "id": "qb_jct_gw_13",
-      "rule": "GB.JCT.GIVE_WAY",
-      "question": "If a main road has two lanes in one direction. You turn left onto it, which lane should you join?",
-      "options": [
-        "The left-hand lane unless road signs say otherwise",
-        "The right-hand lane",
-        "Straddle both lanes",
-        "The bus lane always"
-      ],
-      "answer": 0,
-      "explain": "Rule 172: and lane rules keep turning traffic in the left lane when clear.",
-      "hc_rule": "172",
-      "difficulty": 3,
-      "topic": "junctions"
     },
     {
       "id": "qb_obs_lc_18",
@@ -679,36 +663,36 @@
       "difficulty": 3
     },
     {
-      "id": "qb_rbt_gw_14",
+      "id": "qb_rbt_gw_13",
       "rule": "GB.RBT.GIVE_WAY_RIGHT",
-      "question": "Why must you watch the outer lane carefully when joining a two-lane roundabout?",
+      "question": "A lorry on the roundabout is taking the next exit. Blocking your view of the lane behind it. What should you do?",
       "options": [
-        "A driver in the inner lane might switch outward or a cyclist might be riding there",
-        "The outer lane is always closed",
-        "Speed limits are 70 mph",
-        "Traffic travels anti-clockwise there"
+        "Wait until the lorry clears so you can see any hidden vehicles behind it",
+        "Pull out beside the lorry",
+        "Follow the lorry closely",
+        "Flash your lights"
       ],
       "answer": 0,
-      "explain": "Rule 185: Watching all circulating lanes and cyclists before entering.",
+      "explain": "Rule 185: Not to enter when a large vehicle hides traffic to your right.",
       "hc_rule": "185",
       "difficulty": 3,
       "topic": "roundabouts"
     },
     {
-      "id": "qb_rbt_sa_19",
+      "id": "qb_rbt_sa_11",
       "rule": "GB.RBT.SIGNAL_APPROACH",
-      "topic": "roundabouts",
-      "question": "Your exit is at 2 o'clock on a three-exit roundabout (the second exit). What approach signal is best?",
+      "question": "Why is a right signal on approach helpful to drivers waiting at the left-hand entrance?",
       "options": [
-        "Signal right if it is clearly past 12 o'clock to the right",
-        "Signal left before entering",
-        "Hazard lights",
-        "Sound your horn"
+        "It warns them you are staying on the roundabout past their exit",
+        "It tells them to pull out in front of you",
+        "It turns off traffic lights",
+        "It means you are parking"
       ],
       "answer": 0,
-      "explain": "Rule 186: Signal right on approach for exits to the right.",
+      "explain": "Highway Code Rule 186 helps waiting drivers judge whether you will cross their path.",
       "hc_rule": "186",
-      "difficulty": 3
+      "difficulty": 3,
+      "topic": "roundabouts"
     },
     {
       "id": "qb_rbt_se_11",
@@ -775,22 +759,6 @@
       "topic": "weather"
     },
     {
-      "id": "qb_pos_dkl_19",
-      "rule": "GB.POS.DUAL_KEEP_LEFT",
-      "topic": "lane_position",
-      "question": "When may you overtake on the left on a dual carriageway?",
-      "options": [
-        "Only in slow-moving queues where your lane moves faster than the right lane",
-        "Whenever you are in a hurry",
-        "At any speed on an empty road",
-        "Never under any circumstances"
-      ],
-      "answer": 0,
-      "explain": "Rule 137: Do not overtake on the left unless traffic is moving in queues.",
-      "hc_rule": "137",
-      "difficulty": 3
-    },
-    {
       "id": "qb_rbt_lane_12",
       "rule": "GB.RBT.APPROACH_LANE",
       "question": "On a dual-lane exit roundabout where both lanes lead straight ahead. How should you pick your approach lane?",
@@ -805,6 +773,38 @@
       "hc_rule": "186",
       "difficulty": 3,
       "topic": "roundabouts"
+    },
+    {
+      "id": "qb_rbt_mini_15",
+      "rule": "GB.RBT.MINI",
+      "topic": "roundabouts",
+      "question": "What is a double mini-roundabout?",
+      "options": [
+        "Two mini-roundabouts placed close together, each treated separately",
+        "One roundabout where you go anti-clockwise",
+        "A roundabout with no give-way rules",
+        "A parking bay"
+      ],
+      "answer": 0,
+      "explain": "Rule 188: At a double mini-roundabout, treat each junction separately and give way right at each.",
+      "hc_rule": "188",
+      "difficulty": 3
+    },
+    {
+      "id": "qb_test_estop_17",
+      "rule": "GB.TEST.EMERGENCY_STOP",
+      "question": "What happens if your car has no ABS and the wheels lock during an emergency stop?",
+      "options": [
+        "Release the brake briefly to regain steering, then brake firmly again",
+        "Press the accelerator to unlock the wheels",
+        "Turn off the headlights",
+        "Keep the steering turned full lock"
+      ],
+      "answer": 0,
+      "explain": "Rule 119: without ABS, ease off briefly if wheels lock so you can steer safely.",
+      "hc_rule": "119",
+      "difficulty": 3,
+      "topic": "speed_and_space"
     }
   ]
 }

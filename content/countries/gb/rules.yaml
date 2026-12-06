@@ -2295,3 +2295,22 @@ rules:
   verifiedOn: '2026-11-25'
   detection: Overtaking cyclist alongside parked car `< 1.5 m`
   teachingMoment: '`docs/specs/hazards.md`'
+- id: GB.TEST.EMERGENCY_STOP
+  group: V. Practical test (TEST)
+  plainEnglish: Stop as quickly and safely as you can in your lane when asked
+  source:
+    text: GEN 126
+    rules:
+    - '126'
+    url: https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158
+  force: should
+  verified: verified
+  severity: D → S
+  phase: V1
+  verifiedOn: '2026-11-25'
+  detection: Reaction time, stopping distance, and lane control after examiner stop signal
+  teachingMoment: '`docs/specs/virtual-driving-test.md`'
+  implementation:
+    status: implemented
+    class: LToLocal.Rules.EmergencyStopRule
+    file: core/Rules.Core/EmergencyStopRule.cs

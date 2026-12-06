@@ -455,6 +455,38 @@
       "difficulty": 2
     },
     {
+      "id": "qb_tla_19",
+      "rule": "GB.TL.AMBER",
+      "topic": "traffic_lights",
+      "question": "At a junction with an advance cycle box, where do you stop on amber?",
+      "options": [
+        "Behind the first white line before the cycle box",
+        "Inside the painted cycle box",
+        "Past the second line",
+        "On the pavement"
+      ],
+      "answer": 0,
+      "explain": "Rule 175: Stop behind the first white line when an advance stop line is marked.",
+      "hc_rule": "175",
+      "difficulty": 2
+    },
+    {
+      "id": "qb_zeb_17",
+      "rule": "GB.XNG.ZEBRA",
+      "topic": "crossings",
+      "question": "At night or in rain, why are zebra crossings harder to spot?",
+      "options": [
+        "Wet glare hides road markings and dark clothes hide waiting people",
+        "Belisha beacons turn off",
+        "Pedestrians walk faster",
+        "Speed limits rise"
+      ],
+      "answer": 0,
+      "explain": "Rule 195: Scan both kerbs carefully near flashing amber beacons in poor visibility.",
+      "hc_rule": "195",
+      "difficulty": 2
+    },
+    {
       "id": "qb_jct_tfg_4",
       "rule": "GB.JCT.TURN_FAR_GAP",
       "question": "An oncoming car flashes its headlights as you wait to turn right. What does it mean?",
@@ -519,22 +551,6 @@
       "difficulty": 2
     },
     {
-      "id": "qb_tl_amber_3",
-      "rule": "GB.TL.AMBER",
-      "question": "As you approach a green light that has been green for a long time. What should you expect?",
-      "options": [
-        "It will stay green forever",
-        "It may change to amber soon, so be ready to brake",
-        "It will turn blue",
-        "It will turn off"
-      ],
-      "answer": 1,
-      "explain": "Rule 175: Expect stale green lights to change so you can stop smoothly on amber.",
-      "hc_rule": "175",
-      "difficulty": 2,
-      "topic": "traffic_lights"
-    },
-    {
       "id": "qb_rbt_lane_11",
       "rule": "GB.RBT.APPROACH_LANE",
       "question": "When can the right-hand approach lane also be used for going straight ahead?",
@@ -567,20 +583,20 @@
       "difficulty": 2
     },
     {
-      "id": "qb_xng_zebra_6",
-      "rule": "GB.XNG.ZEBRA",
-      "question": "Why should you not wave a pedestrian across at a zebra crossing?",
+      "id": "qb_test_estop_18",
+      "rule": "GB.TEST.EMERGENCY_STOP",
+      "question": "On icy roads, how much longer can your stopping distance be compared with dry roads?",
       "options": [
-        "Another vehicle could be approaching from the other way",
-        "It is illegal to raise a hand",
-        "It slows the traffic lights",
-        "It wears the brakes"
+        "Up to ten times longer",
+        "Half as long",
+        "The same distance",
+        "Only one car length longer"
       ],
       "answer": 0,
-      "explain": "Rule 195 warns against waving pedestrians across because other drivers may not stop.",
-      "hc_rule": "195",
+      "explain": "Rule 231: in icy conditions, stopping distances can be up to ten times greater.",
+      "hc_rule": "231",
       "difficulty": 2,
-      "topic": "crossings"
+      "topic": "weather"
     },
     {
       "id": "qb_blh_9",
@@ -631,35 +647,35 @@
       "topic": "vulnerable_users"
     },
     {
-      "id": "qb_cls_9",
-      "rule": "GB.VRU.CYCLE_LANE_SOLID",
-      "question": "What if a solid cycle lane ends with a dashed section before a junction?",
+      "id": "qb_rbt_gw_14",
+      "rule": "GB.RBT.GIVE_WAY_RIGHT",
+      "question": "Why must you watch the outer lane carefully when joining a two-lane roundabout?",
       "options": [
-        "Give way to cyclists before moving across to turn",
-        "Cut in front of cyclists",
-        "Stop inside the junction",
-        "Ignore cyclists behind"
+        "A driver in the inner lane might switch outward or a cyclist might be riding there",
+        "The outer lane is always closed",
+        "Speed limits are 70 mph",
+        "Traffic travels anti-clockwise there"
       ],
       "answer": 0,
-      "explain": "Rule 140: Check and yield to cyclists even where the line turns dashed.",
-      "hc_rule": "140",
-      "difficulty": 2,
-      "topic": "vulnerable_users"
+      "explain": "Rule 185: Watching all circulating lanes and cyclists before entering.",
+      "hc_rule": "185",
+      "difficulty": 3,
+      "topic": "roundabouts"
     },
     {
-      "id": "qb_rbt_gw_20",
-      "rule": "GB.RBT.GIVE_WAY_RIGHT",
+      "id": "qb_rbt_sa_19",
+      "rule": "GB.RBT.SIGNAL_APPROACH",
       "topic": "roundabouts",
-      "question": "Why might you wait even when the outer lane from the right looks empty?",
+      "question": "Your exit is at 2 o'clock on a three-exit roundabout (the second exit). What approach signal is best?",
       "options": [
-        "A vehicle in the inner lane may spiral out or change lanes",
-        "The road paint is slippery",
-        "It is required to count to five",
-        "To save fuel"
+        "Signal right if it is clearly past 12 o'clock to the right",
+        "Signal left before entering",
+        "Hazard lights",
+        "Sound your horn"
       ],
       "answer": 0,
-      "explain": "Rule 185: Watch all lanes coming from your right, as vehicles may move outward.",
-      "hc_rule": "185",
+      "explain": "Rule 186: Signal right on approach for exits to the right.",
+      "hc_rule": "186",
       "difficulty": 3
     },
     {
@@ -727,19 +743,35 @@
       "topic": "roundabouts"
     },
     {
-      "id": "qb_rbt_mini_15",
+      "id": "qb_rbt_mini_16",
       "rule": "GB.RBT.MINI",
       "topic": "roundabouts",
-      "question": "What is a double mini-roundabout?",
+      "question": "At a mini-roundabout, a car from your left tries to rush in before you. What should you do?",
       "options": [
-        "Two mini-roundabouts placed close together, each treated separately",
-        "One roundabout where you go anti-clockwise",
-        "A roundabout with no give-way rules",
-        "A parking bay"
+        "Hold back safely to avoid a collision even though you had priority",
+        "Accelerate into its side",
+        "Sound your horn and close your eyes",
+        "Drive straight over the disc"
       ],
       "answer": 0,
-      "explain": "Rule 188: At a double mini-roundabout, treat each junction separately and give way right at each.",
+      "explain": "Rule 188: Priority never justifies forcing a crash; stay ready to brake.",
       "hc_rule": "188",
+      "difficulty": 3
+    },
+    {
+      "id": "qb_rbt_gw_20",
+      "rule": "GB.RBT.GIVE_WAY_RIGHT",
+      "topic": "roundabouts",
+      "question": "Why might you wait even when the outer lane from the right looks empty?",
+      "options": [
+        "A vehicle in the inner lane may spiral out or change lanes",
+        "The road paint is slippery",
+        "It is required to count to five",
+        "To save fuel"
+      ],
+      "answer": 0,
+      "explain": "Rule 185: Watch all lanes coming from your right, as vehicles may move outward.",
+      "hc_rule": "185",
       "difficulty": 3
     },
     {
@@ -773,38 +805,6 @@
       "hc_rule": "186",
       "difficulty": 3,
       "topic": "roundabouts"
-    },
-    {
-      "id": "qb_rbt_mini_16",
-      "rule": "GB.RBT.MINI",
-      "topic": "roundabouts",
-      "question": "At a mini-roundabout, a car from your left tries to rush in before you. What should you do?",
-      "options": [
-        "Hold back safely to avoid a collision even though you had priority",
-        "Accelerate into its side",
-        "Sound your horn and close your eyes",
-        "Drive straight over the disc"
-      ],
-      "answer": 0,
-      "explain": "Rule 188: Priority never justifies forcing a crash; stay ready to brake.",
-      "hc_rule": "188",
-      "difficulty": 3
-    },
-    {
-      "id": "qb_cyc_4",
-      "rule": "GB.VRU.PASS_CYCLIST",
-      "question": "May you cross a solid white centre line to pass a cyclist?",
-      "options": [
-        "Never under any circumstances",
-        "Only if the cyclist is travelling at 10 mph or less and the way ahead is clear",
-        "Yes, at any speed on blind bends",
-        "Only at night"
-      ],
-      "answer": 1,
-      "explain": "Rule 129: and Rule 163 allow crossing a solid line. To pass a cyclist at 10 mph or less when clear.",
-      "hc_rule": "163",
-      "difficulty": 3,
-      "topic": "vulnerable_users"
     }
   ]
 }

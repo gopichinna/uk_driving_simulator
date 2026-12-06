@@ -375,18 +375,18 @@
       "difficulty": 2
     },
     {
-      "id": "qb_stop_14",
+      "id": "qb_stop_13",
       "rule": "GB.JCT.STOP_SIGN",
       "topic": "junctions",
-      "question": "You stop at the solid white line, but a wall still blocks your view. What should you do?",
+      "question": "Two cars wait at a Stop sign. The first car moves off. What must the second car do?",
       "options": [
-        "Stop first at the line, then creep forward slowly to see",
-        "Skip stopping at the line",
-        "Reverse away",
-        "Accelerate quickly out"
+        "Pull up to the solid white line and come to a full stop too",
+        "Follow straight behind the first car",
+        "Sound its horn",
+        "Turn without stopping"
       ],
       "answer": 0,
-      "explain": "Rule 171: Always make your full stop at the line first, then edge out carefully to look.",
+      "explain": "Rule 171: Every vehicle must stop behind the solid white line before entering.",
       "hc_rule": "171",
       "difficulty": 2
     },
@@ -583,6 +583,22 @@
       "topic": "roundabouts"
     },
     {
+      "id": "qb_test_estop_6",
+      "rule": "GB.TEST.EMERGENCY_STOP",
+      "question": "At 20 mph on a dry road, what is the Highway Code thinking distance?",
+      "options": [
+        "6 metres (20 feet)",
+        "12 metres (40 feet)",
+        "23 metres (75 feet)",
+        "15 metres (50 feet)"
+      ],
+      "answer": 0,
+      "explain": "Rule 126: at 20 mph, thinking distance is 6 metres and braking distance is 6 metres.",
+      "hc_rule": "126",
+      "difficulty": 2,
+      "topic": "speed_and_space"
+    },
+    {
       "id": "qb_tfg_11",
       "rule": "GB.JCT.TURN_FAR_GAP",
       "topic": "junctions",
@@ -628,22 +644,6 @@
       "answer": 0,
       "explain": "Rule 175: Twin flashing red lights mean you MUST stop.",
       "hc_rule": "175",
-      "difficulty": 2
-    },
-    {
-      "id": "qb_stop_17",
-      "rule": "GB.JCT.STOP_SIGN",
-      "topic": "junctions",
-      "question": "At a Stop sign with no traffic visible, how long must your wheels stop?",
-      "options": [
-        "Long enough to come to a clear, complete standstill and check both ways",
-        "Exactly ten seconds",
-        "You do not need to stop",
-        "Half a minute"
-      ],
-      "answer": 0,
-      "explain": "Rule 171: Come to a full halt and look both ways before moving off.",
-      "hc_rule": "171",
       "difficulty": 2
     },
     {
