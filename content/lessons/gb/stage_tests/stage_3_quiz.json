@@ -1,187 +1,153 @@
 {
   "stage": 3,
   "lessonId": "gb-s3-56-stage-test",
-  "questionCount": 10,
+  "questionCount": 8,
   "questions": [
     {
-      "id": "tc_rl_1",
-      "question": "In Great Britain, which way do you travel around a roundabout?",
+      "id": "q_st3_1",
+      "question": "Which way does traffic travel around a roundabout in Great Britain?",
       "options": [
         "Clockwise",
-        "Anticlockwise",
-        "Either way on quiet roads",
-        "Straight over the centre"
+        "Anti-clockwise",
+        "Either way on mini-roundabouts"
       ],
       "answer": 0,
-      "reason": "Rule 185: Always go clockwise around roundabouts in the UK.",
-      "ruleIds": [
-        "GB.RBT.WRONG_WAY"
-      ],
+      "reason": "Keep left on approach and travel clockwise around every GB roundabout.",
+      "ruleId": "GB.RBT.GIVE_WAY_RIGHT",
       "hcRule": "185",
       "difficulty": 1,
-      "topic": "rules_of_the_road"
+      "topic": "rules_of_the_road",
+      "diagram": "content/lessons/gb/diagrams/gb-s3-11-roundabout-give-way.png",
+      "ruleIds": [
+        "GB.RBT.GIVE_WAY_RIGHT"
+      ]
     },
     {
-      "id": "tc_rl_2",
-      "question": "Who must you give way to when entering a roundabout?",
+      "id": "q_st3_2",
+      "question": "Which lane and signal should you use for the first exit left?",
       "options": [
-        "Vehicles behind you",
-        "Traffic approaching from your right",
-        "Traffic approaching from your left",
+        "Left lane and signal left",
+        "Right lane and signal left",
+        "Left lane with no signal"
+      ],
+      "answer": 0,
+      "reason": "Approach in the left lane and signal left for the first exit.",
+      "ruleId": "GB.RBT.APPROACH_LANE",
+      "hcRule": "186",
+      "difficulty": 1,
+      "topic": "rules_of_the_road",
+      "diagram": "content/lessons/gb/diagrams/gb-s3-12-roundabout-lanes-signals.png",
+      "ruleIds": [
+        "GB.RBT.APPROACH_LANE"
+      ]
+    },
+    {
+      "id": "q_st3_3",
+      "question": "When going straight ahead at a standard two-lane roundabout, when do you signal left?",
+      "options": [
+        "Just after passing the exit before yours",
+        "Before you reach the give-way line",
+        "Only after you leave the roundabout"
+      ],
+      "answer": 0,
+      "reason": "Signal left as you pass the exit before the one you want.",
+      "ruleId": "GB.RBT.SIGNAL_EXIT",
+      "hcRule": "186",
+      "difficulty": 2,
+      "topic": "rules_of_the_road",
+      "ruleIds": [
+        "GB.RBT.SIGNAL_EXIT"
+      ]
+    },
+    {
+      "id": "q_st3_4",
+      "question": "Who must you give way to when waiting at a roundabout give-way line?",
+      "options": [
+        "Traffic coming from your right",
+        "Traffic waiting on your left",
         "Only buses and lorries"
       ],
-      "answer": 1,
-      "reason": "Rule 185: Give priority to traffic approaching from your right.",
-      "ruleIds": [
-        "GB.RBT.GIVE_WAY"
-      ],
+      "answer": 0,
+      "reason": "Give way to traffic approaching from your right on the roundabout.",
+      "ruleId": "GB.RBT.GIVE_WAY_RIGHT",
       "hcRule": "185",
-      "difficulty": 2,
-      "topic": "rules_of_the_road"
-    },
-    {
-      "id": "tc_rl_3",
-      "question": "Which lane and signal should you use to take the first exit left?",
-      "options": [
-        "Left lane with no signal at all",
-        "Middle lane with hazard lights",
-        "Left lane with a left signal on approach",
-        "Right lane with a right signal"
-      ],
-      "answer": 2,
-      "reason": "Rule 186: Approach in the left lane and signal left.",
-      "ruleIds": [
-        "GB.RBT.LANE_CHOICE"
-      ],
-      "hcRule": "186",
-      "difficulty": 3,
-      "topic": "rules_of_the_road"
-    },
-    {
-      "id": "tc_rl_4",
-      "question": "When going straight ahead at a two-lane roundabout, when do you signal left?",
-      "options": [
-        "Before entering the roundabout",
-        "Never when going straight ahead",
-        "Only after leaving the roundabout",
-        "Just after passing the exit before yours"
-      ],
-      "answer": 3,
-      "reason": "Rule 186: Signal left after passing the exit before the one you want.",
-      "ruleIds": [
-        "GB.RBT.EXIT_SIGNAL"
-      ],
-      "hcRule": "186",
       "difficulty": 1,
-      "topic": "rules_of_the_road"
+      "topic": "rules_of_the_road",
+      "ruleIds": [
+        "GB.RBT.GIVE_WAY_RIGHT"
+      ]
     },
     {
-      "id": "tc_rl_5",
-      "question": "Which lane should you normally choose to turn right at a roundabout?",
+      "id": "q_st3_5",
+      "question": "How should you drive around a painted mini-roundabout?",
       "options": [
-        "The right-hand lane, unless signs or markings say otherwise",
-        "Always the left-hand lane",
-        "Any lane you reach first",
-        "The cycle lane"
+        "Drive around the painted circle, not over it",
+        "Drive straight across the paint",
+        "Turn anti-clockwise if turning right"
       ],
       "answer": 0,
-      "reason": "Rule 186: Use the right-hand lane when turning right.",
-      "ruleIds": [
-        "GB.RBT.LANE_CHOICE"
-      ],
-      "hcRule": "186",
+      "reason": "Treat a mini-roundabout like a normal roundabout and avoid driving over the circle.",
+      "ruleId": "GB.RBT.MINI",
+      "hcRule": "188",
       "difficulty": 2,
-      "topic": "rules_of_the_road"
-    },
-    {
-      "id": "tc_rl_6",
-      "question": "On a multi-lane roundabout, what should you do between lanes?",
-      "options": [
-        "Stop in the middle to read signs",
-        "Keep within your marked lane",
-        "Straddle two lanes for comfort",
-        "Cut across lanes without checking"
-      ],
-      "answer": 1,
-      "reason": "Rule 186: Stay in your lane unless moving left safely to exit.",
-      "ruleIds": [
-        "GB.RBT.STAY_IN_LANE"
-      ],
-      "hcRule": "186",
-      "difficulty": 3,
-      "topic": "rules_of_the_road"
-    },
-    {
-      "id": "tc_rl_7",
-      "question": "How should you treat a painted mini-roundabout?",
-      "options": [
-        "Make a U-turn before the circle",
-        "Ignore give-way lines",
-        "Drive around the white centre circle clockwise",
-        "Drive straight over the painted circle"
-      ],
-      "answer": 2,
-      "reason": "Rule 188: Pass around the central markings of a mini-roundabout.",
+      "topic": "rules_of_the_road",
       "ruleIds": [
         "GB.RBT.MINI"
-      ],
-      "hcRule": "188",
-      "difficulty": 1,
-      "topic": "rules_of_the_road"
+      ]
     },
     {
-      "id": "tc_rl_8",
-      "question": "Why should you avoid signalling right before going straight ahead at a roundabout?",
+      "id": "q_st3_6",
+      "question": "A cyclist is in the left lane on a roundabout. What should you do?",
       "options": [
-        "It uses too much battery",
-        "Right signals are banned on roundabouts",
-        "It blocks your mirrors",
-        "It misleads waiting drivers into thinking you are turning right"
-      ],
-      "answer": 3,
-      "reason": "Rule 186: Do not signal right when going straight ahead.",
-      "ruleIds": [
-        "GB.SIG.MISLEADING"
-      ],
-      "hcRule": "186",
-      "difficulty": 2,
-      "topic": "rules_of_the_road"
-    },
-    {
-      "id": "tc_rl_9",
-      "question": "When turning right at a mini-roundabout, where is it safe to make a U-turn?",
-      "options": [
-        "Avoid U-turns at mini-roundabouts because space is tight",
-        "Always make U-turns at full speed",
-        "U-turns have priority over all traffic",
-        "Reverse around the circle"
+        "Hold back and never cut across them",
+        "Speed up to exit in front of them",
+        "Sound your horn to move them left"
       ],
       "answer": 0,
-      "reason": "Rule 188: Avoid U-turns at mini-roundabouts.",
+      "reason": "Give cyclists plenty of room on roundabouts and never cut across their path.",
+      "ruleId": "GB.RBT.CYCLISTS",
+      "hcRule": "187",
+      "difficulty": 2,
+      "topic": "vulnerable_road_users",
       "ruleIds": [
-        "GB.RBT.MINI"
-      ],
-      "hcRule": "188",
-      "difficulty": 3,
-      "topic": "rules_of_the_road"
+        "GB.RBT.CYCLISTS"
+      ]
     },
     {
-      "id": "tc_rl_10",
-      "question": "Before moving from an inner roundabout lane towards your exit, what must you check?",
+      "id": "q_st3_7",
+      "question": "On a two-lane roundabout, you want the third exit to the right. Which lane should you pick?",
       "options": [
-        "Only the right door mirror",
-        "Mirrors and your left blind spot",
-        "Only the windscreen ahead",
-        "Nothing if you signalled"
+        "The right-hand lane with a right signal",
+        "The left-hand lane with no signal",
+        "Either lane if moving slowly"
       ],
-      "answer": 1,
-      "reason": "Rule 186: Watch out for traffic on your left before moving over.",
+      "answer": 0,
+      "reason": "Use the right-hand lane and signal right when turning right.",
+      "ruleId": "GB.RBT.STAY_IN_LANE",
+      "hcRule": "186",
+      "difficulty": 2,
+      "topic": "rules_of_the_road",
       "ruleIds": [
         "GB.RBT.STAY_IN_LANE"
+      ]
+    },
+    {
+      "id": "q_st3_8",
+      "question": "Why should you stay in your marked lane while circling a multi-lane roundabout?",
+      "options": [
+        "Drifting across lanes risks hitting traffic beside you",
+        "Because steering is locked on roundabouts",
+        "To save tyre wear"
       ],
+      "answer": 0,
+      "reason": "Follow your lane markings and check mirrors before moving out to exit.",
+      "ruleId": "GB.RBT.STAY_IN_LANE",
       "hcRule": "186",
-      "difficulty": 1,
-      "topic": "rules_of_the_road"
+      "difficulty": 2,
+      "topic": "alertness",
+      "ruleIds": [
+        "GB.RBT.STAY_IN_LANE"
+      ]
     }
   ]
 }

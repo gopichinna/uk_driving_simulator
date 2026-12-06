@@ -650,6 +650,646 @@
       "answerIndex": 0,
       "hcRule": "187",
       "reason": "[Wátch fór cyclísts cóntínúíng róúnd thé óútsídé láné ánd névér cút ácróss théír páth. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+    },
+    {
+      "id": "wgf_21",
+      "layout": "side_road",
+      "prompt": "[Á blúé cár túrns ríght íntó á sídé róád whílé á pédéstríán wáíts ón thé kérb tó cróss thát sídé róád. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "actors": [
+        {
+          "id": "blue_car",
+          "type": "car",
+          "arm": "south",
+          "lane": "right",
+          "travel": "right",
+          "signal": "right"
+        },
+        {
+          "id": "pedestrian",
+          "type": "pedestrian",
+          "arm": "east",
+          "lane": "pavement",
+          "travel": "cross",
+          "signal": "none"
+        }
+      ],
+      "question": "[Whó góés fírst? ~~~~~~]",
+      "options": [
+        "[Thé pédéstríán cróssíng thé sídé róád ~~~~~~~~~~~~~~~]",
+        "[Thé blúé cár túrníng ríght ~~~~~~~~~~~]",
+        "[Whóévér áccélérátés fírst ~~~~~~~~~~]"
+      ],
+      "answerIndex": 0,
+      "hcRule": "H2",
+      "reason": "[Gívé wáy tó pédéstríáns cróssíng ór wáítíng tó cróss á róád yóú áré túrníng íntó. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+    },
+    {
+      "id": "wgf_22",
+      "layout": "t_junction",
+      "prompt": "[Á réd bús sígnáls ríght tó púll óút fróm á márkéd bús stóp whílé á gréy cár áppróáchés fróm béhínd. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "actors": [
+        {
+          "id": "red_bus",
+          "type": "bus",
+          "arm": "south",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "right"
+        },
+        {
+          "id": "grey_car",
+          "type": "car",
+          "arm": "south",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "none"
+        }
+      ],
+      "question": "[Whó shóúld bé gívén príóríty íf sáfé? ~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Thé réd bús púllíng óút fróm thé stóp ~~~~~~~~~~~~~~~]",
+        "[Thé gréy cár spéédíng pást ~~~~~~~~~~~]",
+        "[Néíthér véhíclé slóws dówn ~~~~~~~~~~~]"
+      ],
+      "answerIndex": 0,
+      "hcRule": "223",
+      "reason": "[Rúlé 223 sáys gívé wáy tó búsés sígnállíng tó púll áwáy fróm stóps whén sáfé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+    },
+    {
+      "id": "wgf_23",
+      "layout": "crossroads",
+      "prompt": "[Án ámbúláncé wíth fláshíng blúé líghts áppróáchés á cróssróáds fróm thé éást whílé á blúé cár hás á gréén líght fróm thé sóúth. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "actors": [
+        {
+          "id": "ambulance",
+          "type": "van",
+          "arm": "east",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "flashing"
+        },
+        {
+          "id": "blue_car",
+          "type": "car",
+          "arm": "south",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "none"
+        }
+      ],
+      "question": "[Whó góés fírst? ~~~~~~]",
+      "options": [
+        "[Thé ámbúláncé wíth fláshíng líghts ~~~~~~~~~~~~~~]",
+        "[Thé blúé cár ón gréén ~~~~~~~~~]",
+        "[Bóth éntér thé céntré tógéthér ~~~~~~~~~~~~]"
+      ],
+      "answerIndex": 0,
+      "hcRule": "219",
+      "reason": "[Rúlé 219 sáys lóók, lístén, ánd gívé wáy sáfély tó émérgéncy véhíclés wíth fláshíng líghts. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+    },
+    {
+      "id": "wgf_24",
+      "layout": "crossroads",
+      "prompt": "[Á blúé cár fróm thé sóúth ánd á gréy cár fróm thé nórth bóth sígnál ríght át á wídé cróssróáds. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "actors": [
+        {
+          "id": "blue_car",
+          "type": "car",
+          "arm": "south",
+          "lane": "right",
+          "travel": "right",
+          "signal": "right"
+        },
+        {
+          "id": "grey_car",
+          "type": "car",
+          "arm": "north",
+          "lane": "right",
+          "travel": "right",
+          "signal": "right"
+        }
+      ],
+      "question": "[Hów shóúld théy páss éách óthér? ~~~~~~~~~~~~~]",
+      "options": [
+        "[Túrn ríght ín frónt óf éách óthér (óffsídé tó óffsídé) ~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Wáít fór óné tó révérsé ~~~~~~~~~~]",
+        "[Drívé róúnd béhínd éách óthér fírst ~~~~~~~~~~~~~~]"
+      ],
+      "answerIndex": 0,
+      "hcRule": "181",
+      "reason": "[Át wídé júnctíóns, túrníng ríght óffsídé-tó-óffsídé kééps bóth drívérs' víéws cléár. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+    },
+    {
+      "id": "wgf_25",
+      "layout": "roundabout",
+      "prompt": "[Á cyclíst ís álréády círclíng á róúndábóút ín thé léft láné ás á blúé cár árrívés át thé sóúth Gívé Wáy líné. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "actors": [
+        {
+          "id": "cyclist",
+          "type": "cyclist",
+          "arm": "west",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "none"
+        },
+        {
+          "id": "blue_car",
+          "type": "car",
+          "arm": "south",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "none"
+        }
+      ],
+      "question": "[Whó góés fírst? ~~~~~~]",
+      "options": [
+        "[Thé cyclíst áppróáchíng fróm thé ríght ~~~~~~~~~~~~~~~~]",
+        "[Thé blúé cár éntéríng qúíckly ~~~~~~~~~~~~]",
+        "[Bóth sháré thé sámé spácé ~~~~~~~~~~]"
+      ],
+      "answerIndex": 0,
+      "hcRule": "185",
+      "reason": "[Gívé wáy tó áll tráffíc, ínclúdíng cyclísts, áppróáchíng fróm yóúr ríght ón á róúndábóút. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+    },
+    {
+      "id": "wgf_26",
+      "layout": "narrow_road_parked_cars",
+      "prompt": "[Párkéd cárs líné bóth sídés óf á nárrów stréét. Á blúé cár fróm thé sóúth hás álréády éntéréd thé gáp béfóré á gréy cár fróm thé nórth árrívés. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "actors": [
+        {
+          "id": "blue_car",
+          "type": "car",
+          "arm": "south",
+          "lane": "middle",
+          "travel": "ahead",
+          "signal": "none"
+        },
+        {
+          "id": "grey_car",
+          "type": "car",
+          "arm": "north",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "none"
+        }
+      ],
+      "question": "[Whó góés fírst? ~~~~~~]",
+      "options": [
+        "[Thé blúé cár álréády ín thé nárrów gáp ~~~~~~~~~~~~~~~~]",
+        "[Thé gréy cár fórcíng íts wáy ín ~~~~~~~~~~~~~]",
+        "[Bóth drívé óntó thé pávémént ~~~~~~~~~~~~]"
+      ],
+      "answerIndex": 0,
+      "hcRule": "163",
+      "reason": "[Lét thé véhíclé álréády cómmíttéd tó á sínglé-láné gáp cléár ít béfóré éntéríng. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+    },
+    {
+      "id": "wgf_27",
+      "layout": "crossroads",
+      "prompt": "[Á blúé cár fróm thé sóúth hás á gréén ríght-túrn fíltér árrów whílé óncómíng tráffíc fróm thé nórth ís héld ón réd. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "actors": [
+        {
+          "id": "blue_car",
+          "type": "car",
+          "arm": "south",
+          "lane": "right",
+          "travel": "right",
+          "signal": "right"
+        },
+        {
+          "id": "grey_car",
+          "type": "car",
+          "arm": "north",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "none"
+        }
+      ],
+      "question": "[Whó góés fírst? ~~~~~~]",
+      "options": [
+        "[Thé blúé cár wíth thé gréén fíltér árrów ~~~~~~~~~~~~~~~~]",
+        "[Thé gréy cár wáítíng ón réd ~~~~~~~~~~~]",
+        "[Néíthér úntíl áll líghts flásh ~~~~~~~~~~~~]"
+      ],
+      "answerIndex": 0,
+      "hcRule": "177",
+      "reason": "[Á gréén fíltér árrów léts yóú túrn ín thát díréctíón whílé cónflíctíng tráffíc stóps. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+    },
+    {
+      "id": "wgf_28",
+      "layout": "t_junction",
+      "prompt": "[Á blúé cár wáíts béhínd á sólíd whíté Stóp líné ón thé sóúth sídé róád whílé á gréy cár áppróáchés fróm thé wést. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "actors": [
+        {
+          "id": "blue_car",
+          "type": "car",
+          "arm": "south",
+          "lane": "left",
+          "travel": "left",
+          "signal": "left"
+        },
+        {
+          "id": "grey_car",
+          "type": "car",
+          "arm": "west",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "none"
+        }
+      ],
+      "question": "[Whó góés fírst? ~~~~~~]",
+      "options": [
+        "[Thé gréy cár ón thé máín róád ~~~~~~~~~~~~]",
+        "[Thé blúé cár róllíng pást thé Stóp líné ~~~~~~~~~~~~~~~~]",
+        "[Whóévér sóúnds théír hórn fírst ~~~~~~~~~~~~~]"
+      ],
+      "answerIndex": 0,
+      "hcRule": "171",
+      "reason": "[Át á Stóp sígn yóú múst stóp cómplétély ánd gívé wáy tó máín-róád tráffíc. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+    },
+    {
+      "id": "wgf_29",
+      "layout": "zebra",
+      "prompt": "[Á pédéstríán stéps óntó á zébrá cróssíng fróm thé wést kérb whílé á blúé cár áppróáchés fróm thé sóúth. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "actors": [
+        {
+          "id": "pedestrian",
+          "type": "pedestrian",
+          "arm": "west",
+          "lane": "pavement",
+          "travel": "cross",
+          "signal": "none"
+        },
+        {
+          "id": "blue_car",
+          "type": "car",
+          "arm": "south",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "none"
+        }
+      ],
+      "question": "[Whó góés fírst? ~~~~~~]",
+      "options": [
+        "[Thé pédéstríán ón thé zébrá cróssíng ~~~~~~~~~~~~~~~]",
+        "[Thé blúé cár béfóré théy réách thé míddlé ~~~~~~~~~~~~~~~~~]",
+        "[Bóth cróss tógéthér ~~~~~~~~]"
+      ],
+      "answerIndex": 0,
+      "hcRule": "195",
+      "reason": "[Yóú múst gívé wáy whén ányóné hás stéppéd óntó á zébrá cróssíng. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+    },
+    {
+      "id": "wgf_30",
+      "layout": "mini_roundabout",
+      "prompt": "[Á blúé cár fróm thé sóúth ánd á gréy cár fróm thé wést bóth árrívé át á míní-róúndábóút át thé sámé tímé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "actors": [
+        {
+          "id": "blue_car",
+          "type": "car",
+          "arm": "south",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "none"
+        },
+        {
+          "id": "grey_car",
+          "type": "car",
+          "arm": "west",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "none"
+        }
+      ],
+      "question": "[Whó góés fírst? ~~~~~~]",
+      "options": [
+        "[Thé blúé cár (ít ís tó thé gréy cár's ríght) ~~~~~~~~~~~~~~~~~~]",
+        "[Thé gréy cár fróm thé wést ~~~~~~~~~~~]",
+        "[Bóth éntér át thé sámé tímé ~~~~~~~~~~~]"
+      ],
+      "answerIndex": 0,
+      "hcRule": "185",
+      "reason": "[Gívé wáy tó tráffíc fróm yóúr ríght; thé sóúth cár ís tó thé wést cár's ríght. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+    },
+    {
+      "id": "wgf_31",
+      "layout": "t_junction",
+      "prompt": "[Á blúé cár fróm thé sóúth túrns ríght óff thé máín róád íntó á sídé róád whílé á gréy cár cómés stráíght fróm thé nórth. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "actors": [
+        {
+          "id": "blue_car",
+          "type": "car",
+          "arm": "south",
+          "lane": "right",
+          "travel": "right",
+          "signal": "right"
+        },
+        {
+          "id": "grey_car",
+          "type": "car",
+          "arm": "north",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "none"
+        }
+      ],
+      "question": "[Whó góés fírst? ~~~~~~]",
+      "options": [
+        "[Thé gréy cár góíng stráíght áhéád ~~~~~~~~~~~~~~]",
+        "[Thé blúé cár cúttíng ácróss ~~~~~~~~~~~]",
+        "[Bóth túrn tógéthér ~~~~~~~~]"
+      ],
+      "answerIndex": 0,
+      "hcRule": "179",
+      "reason": "[Wáít ánd gívé wáy tó óncómíng tráffíc béfóré túrníng ríght ácróss íts páth. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+    },
+    {
+      "id": "wgf_32",
+      "layout": "side_road",
+      "prompt": "[Á blúé cár ón thé máín róád wáíts tó túrn léft íntó á sídé róád whéré á cyclíst ís rídíng áhéád ón thé léft. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "actors": [
+        {
+          "id": "blue_car",
+          "type": "car",
+          "arm": "south",
+          "lane": "left",
+          "travel": "left",
+          "signal": "left"
+        },
+        {
+          "id": "cyclist",
+          "type": "cyclist",
+          "arm": "south",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "none"
+        }
+      ],
+      "question": "[Whó góés fírst? ~~~~~~]",
+      "options": [
+        "[Thé cyclíst góíng stráíght áhéád ~~~~~~~~~~~~~]",
+        "[Thé blúé cár túrníng léft ácróss thém ~~~~~~~~~~~~~~~]",
+        "[Whóévér ís fástér ~~~~~~~]"
+      ],
+      "answerIndex": 0,
+      "hcRule": "H3",
+      "reason": "[Rúlé H3 sáys dó nót cút ácróss cyclísts góíng stráíght áhéád whén túrníng. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+    },
+    {
+      "id": "wgf_33",
+      "layout": "lights_out_of_order",
+      "prompt": "[Tráffíc líghts át á cróssróáds áré swítchéd óff. Á blúé cár fróm thé sóúth ánd á gréy cár fróm thé éást méét. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "actors": [
+        {
+          "id": "blue_car",
+          "type": "car",
+          "arm": "south",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "none"
+        },
+        {
+          "id": "grey_car",
+          "type": "car",
+          "arm": "east",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "none"
+        }
+      ],
+      "question": "[Whát shóúld bóth drívérs dó? ~~~~~~~~~~~~]",
+      "options": [
+        "[Tréát ít ás án únmárkéd júnctíón ánd prócééd wíth éxtrémé cáré ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Drívé stráíght thróúgh át 30 mph ~~~~~~~~~~~~~]",
+        "[Ónly tráffíc fróm thé nórth stóps ~~~~~~~~~~~~~~]"
+      ],
+      "answerIndex": 0,
+      "hcRule": "176",
+      "reason": "[Whén líghts áré óút, nóbódy hás príóríty; áppróách slówly ánd bé réády tó stóp. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+    },
+    {
+      "id": "wgf_34",
+      "layout": "narrow_road_parked_cars",
+      "prompt": "[Párkéd váns blóck thé léft sídé óf thé róád áhéád óf á blúé cár góíng nórth whílé á gréy cár áppróáchés fróm thé nórth. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "actors": [
+        {
+          "id": "blue_car",
+          "type": "car",
+          "arm": "south",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "none"
+        },
+        {
+          "id": "grey_car",
+          "type": "car",
+          "arm": "north",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "none"
+        }
+      ],
+      "question": "[Whó góés fírst? ~~~~~~]",
+      "options": [
+        "[Thé gréy cár wíth á cléár láné ~~~~~~~~~~~~]",
+        "[Thé blúé cár móvíng íntó thé óncómíng láné ~~~~~~~~~~~~~~~~~]",
+        "[Bóth stóp fórévér ~~~~~~~]"
+      ],
+      "answerIndex": 0,
+      "hcRule": "163",
+      "reason": "[Gívé wáy tó óncómíng tráffíc whén párkéd véhíclés óbstrúct yóúr sídé óf thé róád. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+    },
+    {
+      "id": "wgf_35",
+      "layout": "roundabout",
+      "prompt": "[Á blúé cár fróm thé sóúth wánts tó gó stráíght áhéád (sécónd éxít) át á twó-láné róúndábóút whílé á gréy cár éntérs fróm thé nórth góíng stráíght. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "actors": [
+        {
+          "id": "blue_car",
+          "type": "car",
+          "arm": "south",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "none"
+        },
+        {
+          "id": "grey_car",
+          "type": "car",
+          "arm": "north",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "none"
+        }
+      ],
+      "question": "[Cán bóth cárs éntér sáfély? ~~~~~~~~~~~]",
+      "options": [
+        "[Yés, néíthér cróssés thé óthér's páth ón éntry ~~~~~~~~~~~~~~~~~~~]",
+        "[Nó, thé nórth cár múst révérsé ~~~~~~~~~~~~]",
+        "[Ónly óné cár máy bé ón á róúndábóút ~~~~~~~~~~~~~~]"
+      ],
+      "answerIndex": 0,
+      "hcRule": "185",
+      "reason": "[Tráffíc ón óppósíté árms góíng stráíght áhéád stáys ón óppósíté sídés óf thé íslánd. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+    },
+    {
+      "id": "wgf_36",
+      "layout": "crossroads",
+      "prompt": "[Á blúé cár fróm thé sóúth wáíts ón gréén tó túrn ríght whílé á pédéstríán cróssés thé éást éxít róád ón á gréén mán. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "actors": [
+        {
+          "id": "blue_car",
+          "type": "car",
+          "arm": "south",
+          "lane": "right",
+          "travel": "right",
+          "signal": "right"
+        },
+        {
+          "id": "pedestrian",
+          "type": "pedestrian",
+          "arm": "east",
+          "lane": "pavement",
+          "travel": "cross",
+          "signal": "none"
+        }
+      ],
+      "question": "[Whó góés fírst? ~~~~~~]",
+      "options": [
+        "[Thé pédéstríán cróssíng ón thé gréén sígnál ~~~~~~~~~~~~~~~~~~]",
+        "[Thé blúé cár túrníng ríght ~~~~~~~~~~~]",
+        "[Bóth móvé át thé sámé tímé ~~~~~~~~~~~]"
+      ],
+      "answerIndex": 0,
+      "hcRule": "H2",
+      "reason": "[Gívé wáy tó pédéstríáns cróssíng thé róád yóú áré túrníng íntó. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+    },
+    {
+      "id": "wgf_37",
+      "layout": "t_junction",
+      "prompt": "[Á blúé cár émérgés fróm á mínór róád ón thé sóúth túrníng ríght whílé á cyclíst áppróáchés ón thé máín róád fróm thé éást. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "actors": [
+        {
+          "id": "blue_car",
+          "type": "car",
+          "arm": "south",
+          "lane": "right",
+          "travel": "right",
+          "signal": "right"
+        },
+        {
+          "id": "cyclist",
+          "type": "cyclist",
+          "arm": "east",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "none"
+        }
+      ],
+      "question": "[Whó góés fírst? ~~~~~~]",
+      "options": [
+        "[Thé cyclíst ón thé máín róád ~~~~~~~~~~~~]",
+        "[Thé blúé cár túrníng ríght ~~~~~~~~~~~]",
+        "[Whóévér ís héávíér ~~~~~~~~]"
+      ],
+      "answerIndex": 0,
+      "hcRule": "172",
+      "reason": "[Gívé wáy tó áll máín-róád úsérs, ínclúdíng cyclísts, béfóré émérgíng fróm á sídé róád. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+    },
+    {
+      "id": "wgf_38",
+      "layout": "crossroads",
+      "prompt": "[Á fíré éngíné wíth fláshíng blúé líghts áppróáchés fróm thé wést whílé á blúé cár wáíts ín thé ríght-túrn póckét fróm thé sóúth. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "actors": [
+        {
+          "id": "fire_engine",
+          "type": "bus",
+          "arm": "west",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "flashing"
+        },
+        {
+          "id": "blue_car",
+          "type": "car",
+          "arm": "south",
+          "lane": "right",
+          "travel": "right",
+          "signal": "right"
+        }
+      ],
+      "question": "[Whó góés fírst? ~~~~~~]",
+      "options": [
+        "[Thé fíré éngíné wíth fláshíng líghts ~~~~~~~~~~~~~~~]",
+        "[Thé blúé cár túrníng ríght ~~~~~~~~~~~]",
+        "[Bóth cróss tógéthér ~~~~~~~~]"
+      ],
+      "answerIndex": 0,
+      "hcRule": "219",
+      "reason": "[Hóld pósítíón sáfély ánd lét thé émérgéncy véhíclé páss. ~~~~~~~~~~~~~~~~~~~~~~~]"
+    },
+    {
+      "id": "wgf_39",
+      "layout": "mini_roundabout",
+      "prompt": "[Á blúé cár sígnáls ríght át á míní-róúndábóút fróm thé sóúth whílé á gréy cár áppróáchés fróm thé éást góíng stráíght. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "actors": [
+        {
+          "id": "blue_car",
+          "type": "car",
+          "arm": "south",
+          "lane": "right",
+          "travel": "right",
+          "signal": "right"
+        },
+        {
+          "id": "grey_car",
+          "type": "car",
+          "arm": "east",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "none"
+        }
+      ],
+      "question": "[Whó góés fírst? ~~~~~~]",
+      "options": [
+        "[Thé gréy cár áppróáchíng fróm thé ríght (éást) ~~~~~~~~~~~~~~~~~~~]",
+        "[Thé blúé cár fróm thé sóúth ~~~~~~~~~~~]",
+        "[Bóth áccéléráté tógéthér ~~~~~~~~~~]"
+      ],
+      "answerIndex": 0,
+      "hcRule": "188",
+      "reason": "[Át á míní-róúndábóút, gívé wáy tó tráffíc áppróáchíng fróm yóúr ríght. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+    },
+    {
+      "id": "wgf_40",
+      "layout": "zebra",
+      "prompt": "[Á gréy cár stóps át á zébrá cróssíng fór á pédéstríán whílé á blúé cár áppróáchés béhínd thé gréy cár. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "actors": [
+        {
+          "id": "grey_car",
+          "type": "car",
+          "arm": "south",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "none"
+        },
+        {
+          "id": "blue_car",
+          "type": "car",
+          "arm": "south",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "none"
+        }
+      ],
+      "question": "[Whát múst thé blúé cár dó? ~~~~~~~~~~~]",
+      "options": [
+        "[Stóp béhínd thé gréy cár ánd névér óvértáké át thé cróssíng ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Óvértáké thé gréy cár ón thé ríght ~~~~~~~~~~~~~~]",
+        "[Sóúnd thé hórn tó húrry thé pédéstríán ~~~~~~~~~~~~~~~~]"
+      ],
+      "answerIndex": 0,
+      "hcRule": "191",
+      "reason": "[Rúlé 191 fórbíds óvértákíng thé léádíng véhíclé áppróáchíng ór stóppéd át á cróssíng. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
     }
   ]
 }

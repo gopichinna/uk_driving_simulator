@@ -1,187 +1,153 @@
 {
   "stage": 5,
   "lessonId": "gb-s5-58-stage-test",
-  "questionCount": 10,
+  "questionCount": 8,
   "questions": [
     {
-      "id": "tc_dc_1",
-      "question": "Which lane should you normally drive in on a dual carriageway?",
+      "id": "q_st5_1",
+      "question": "What is the national speed limit for cars on a dual road with a barrier?",
       "options": [
-        "The left-hand lane",
-        "The right-hand lane",
-        "The middle lane",
-        "Any empty lane"
+        "70 mph",
+        "60 mph",
+        "50 mph"
       ],
       "answer": 0,
-      "reason": "Rule 137: Keep to the left-hand lane unless overtaking or turning right.",
-      "ruleIds": [
-        "GB.POS.DUAL_KEEP_LEFT"
-      ],
-      "hcRule": "137",
+      "reason": "A dual road with a central reservation has a 70 mph limit for cars.",
+      "ruleId": "GB.SPD.OVER_LIMIT",
+      "hcRule": "124",
       "difficulty": 1,
-      "topic": "rules_of_the_road"
-    },
-    {
-      "id": "tc_dc_2",
-      "question": "When may you move into the right-hand lane of a dual carriageway?",
-      "options": [
-        "Whenever the left lane is empty",
-        "To overtake slower traffic or prepare for a right turn",
-        "Whenever you drive at 70 mph",
-        "Only at night"
-      ],
-      "answer": 1,
-      "reason": "Rule 137: Use outer lanes only to overtake or turn right.",
+      "topic": "rules_of_the_road",
+      "diagram": "content/lessons/gb/diagrams/gb-s5-35-national-speed-limit.png",
       "ruleIds": [
-        "GB.POS.DUAL_KEEP_LEFT"
-      ],
-      "hcRule": "137",
-      "difficulty": 2,
-      "topic": "rules_of_the_road"
+        "GB.SPD.OVER_LIMIT"
+      ]
     },
     {
-      "id": "tc_dc_3",
-      "question": "What should you do once you finish overtaking on a dual carriageway?",
+      "id": "q_st5_2",
+      "question": "What is the minimum gap behind the car ahead in dry weather?",
       "options": [
-        "Slow down in the right lane",
-        "Sound your horn",
-        "Move back to the left lane when safely clear",
-        "Stay in the right lane"
-      ],
-      "answer": 2,
-      "reason": "Rule 137: Return left smoothly once safely past.",
-      "ruleIds": [
-        "GB.POS.DUAL_KEEP_LEFT"
-      ],
-      "hcRule": "137",
-      "difficulty": 3,
-      "topic": "rules_of_the_road"
-    },
-    {
-      "id": "tc_dc_4",
-      "question": "What is a dual carriageway?",
-      "options": [
-        "Any road with two lanes",
-        "Only a motorway",
-        "A one-way street",
-        "A road with a central reservation separating opposing traffic"
-      ],
-      "answer": 3,
-      "reason": "Rule 137: A central reservation separates the two carriageways.",
-      "ruleIds": [
-        "GB.POS.DUAL_KEEP_LEFT"
-      ],
-      "hcRule": "137",
-      "difficulty": 1,
-      "topic": "rules_of_the_road"
-    },
-    {
-      "id": "tc_dc_5",
-      "question": "Before changing lanes on a dual carriageway, what must you check?",
-      "options": [
-        "Mirrors and your blind spot over your shoulder",
-        "Only the rear-view mirror",
-        "Only straight ahead",
-        "Your fuel gauge"
-      ],
-      "answer": 0,
-      "reason": "Rule 133: Check mirrors and blind spot before changing lanes.",
-      "ruleIds": [
-        "GB.OBS.LANE_CHANGE"
-      ],
-      "hcRule": "133",
-      "difficulty": 2,
-      "topic": "rules_of_the_road"
-    },
-    {
-      "id": "tc_dc_6",
-      "question": "What minimum gap should you leave on a dry dual carriageway?",
-      "options": [
-        "Ten metres",
-        "Two seconds",
+        "At least two seconds",
         "Half a second",
-        "One car length"
+        "One car length at any speed"
       ],
-      "answer": 1,
-      "reason": "Rule 126: Keep at least a two-second gap in dry conditions.",
+      "answer": 0,
+      "reason": "Rule 126 requires at least a two-second gap on dry roads.",
+      "ruleId": "GB.GAP.TWO_SECOND",
+      "hcRule": "126",
+      "difficulty": 1,
+      "topic": "safety_margins",
+      "diagram": "content/lessons/gb/diagrams/gb-s5-18-two-second-rule-speed.png",
       "ruleIds": [
         "GB.GAP.TWO_SECOND"
-      ],
-      "hcRule": "126",
-      "difficulty": 3,
-      "topic": "rules_of_the_road"
+      ]
     },
     {
-      "id": "tc_dc_7",
-      "question": "What is a crawler or climbing lane on a steep dual carriageway?",
+      "id": "q_st5_3",
+      "question": "On a two-lane dual road, what should you do after overtaking a lorry?",
       "options": [
-        "A cycle lane",
-        "A lane for U-turns",
-        "A left-hand lane for slow heavy vehicles going uphill",
-        "A lane for emergency vehicles only"
-      ],
-      "answer": 2,
-      "reason": "Rule 137: Slow vehicles use climbing lanes so faster traffic can pass.",
-      "ruleIds": [
-        "GB.POS.DUAL_KEEP_LEFT"
-      ],
-      "hcRule": "137",
-      "difficulty": 1,
-      "topic": "rules_of_the_road"
-    },
-    {
-      "id": "tc_dc_8",
-      "question": "When may you overtake on the left on a dual carriageway?",
-      "options": [
-        "Whenever you are in a hurry",
-        "At 70 mph on an open road",
-        "Never under any rule",
-        "When traffic is moving in slow queues and your lane moves faster"
-      ],
-      "answer": 3,
-      "reason": "Rule 137: Only pass on the left in slow-moving queues.",
-      "ruleIds": [
-        "GB.POS.DUAL_KEEP_LEFT"
-      ],
-      "hcRule": "137",
-      "difficulty": 2,
-      "topic": "rules_of_the_road"
-    },
-    {
-      "id": "tc_dc_9",
-      "question": "You want to turn right ahead on a dual carriageway. When should you move right?",
-      "options": [
-        "In good time after checking mirrors and signalling",
-        "At the very last metre",
-        "Five miles early",
-        "Never"
+        "Move back into the left-hand lane",
+        "Stay in the right lane for a mile",
+        "Slow down in the right lane"
       ],
       "answer": 0,
-      "reason": "Rule 137: Move right in good time before a right turn.",
+      "reason": "Always return to the left lane as soon as it is safe after overtaking.",
+      "ruleId": "GB.POS.DUAL_KEEP_LEFT",
+      "hcRule": "264",
+      "difficulty": 1,
+      "topic": "rules_of_the_road",
       "ruleIds": [
         "GB.POS.DUAL_KEEP_LEFT"
-      ],
-      "hcRule": "137",
-      "difficulty": 3,
-      "topic": "rules_of_the_road"
+      ]
     },
     {
-      "id": "tc_dc_10",
-      "question": "Why is staying in an outer lane when the left lane is clear unsafe?",
+      "id": "q_st5_4",
+      "question": "What is the national speed limit for a car on an open single-lane country road?",
       "options": [
-        "It widens the road",
-        "It holds up faster traffic and causes lane weaving",
-        "It saves fuel",
-        "It improves grip"
+        "60 mph",
+        "70 mph",
+        "50 mph"
       ],
-      "answer": 1,
-      "reason": "Rule 137: Lane hogging blocks traffic and increases risk.",
-      "ruleIds": [
-        "GB.POS.DUAL_KEEP_LEFT"
-      ],
-      "hcRule": "137",
+      "answer": 0,
+      "reason": "Single two-way roads have a 60 mph national limit for cars unless signed lower.",
+      "ruleId": "GB.SPD.OVER_LIMIT",
+      "hcRule": "124",
       "difficulty": 1,
-      "topic": "rules_of_the_road"
+      "topic": "rules_of_the_road",
+      "ruleIds": [
+        "GB.SPD.OVER_LIMIT"
+      ]
+    },
+    {
+      "id": "q_st5_5",
+      "question": "At what speed should you pass a horse rider on a narrow country road?",
+      "options": [
+        "Under 10 mph with at least 2 metres space",
+        "At 30 mph with 1 metre space",
+        "Sound your horn first then pass fast"
+      ],
+      "answer": 0,
+      "reason": "Rule 215 says pass horses at under 10 mph and leave at least 2 metres.",
+      "ruleId": "GB.VRU.PASS_HORSE",
+      "hcRule": "215",
+      "difficulty": 2,
+      "topic": "vulnerable_road_users",
+      "ruleIds": [
+        "GB.VRU.PASS_HORSE"
+      ]
+    },
+    {
+      "id": "q_st5_6",
+      "question": "When must you not overtake a slow tractor on a country road?",
+      "options": [
+        "Approaching a blind bend or brow of a hill",
+        "On a long straight with clear view",
+        "When the road ahead is empty"
+      ],
+      "answer": 0,
+      "reason": "Never overtake where you cannot see far enough ahead to finish safely.",
+      "ruleId": "GB.OVT.UNSAFE_PLACE",
+      "hcRule": "166",
+      "difficulty": 2,
+      "topic": "safety_margins",
+      "ruleIds": [
+        "GB.OVT.UNSAFE_PLACE"
+      ]
+    },
+    {
+      "id": "q_st5_7",
+      "question": "What do double solid white lines down the centre of a fast road mean?",
+      "options": [
+        "Do not cross or straddle them to overtake",
+        "Overtake only cars, not vans",
+        "Parking is allowed on the verge"
+      ],
+      "answer": 0,
+      "reason": "Never cross a solid white line near you except to turn or pass stationary hazards.",
+      "ruleId": "GB.OVT.DOUBLE_WHITE",
+      "hcRule": "129",
+      "difficulty": 2,
+      "topic": "rules_of_the_road",
+      "ruleIds": [
+        "GB.OVT.DOUBLE_WHITE"
+      ]
+    },
+    {
+      "id": "q_st5_8",
+      "question": "The central gap is narrower than your car on a dual road. What should you do?",
+      "options": [
+        "Wait until both sides are clear before crossing",
+        "Cross the first half and let your tail stick out",
+        "Drive along the central grass"
+      ],
+      "answer": 0,
+      "reason": "Wait until both streams are clear if the central gap cannot shelter your whole car.",
+      "ruleId": "GB.JCT.DUAL_CROSS",
+      "hcRule": "173",
+      "difficulty": 3,
+      "topic": "safety_margins",
+      "ruleIds": [
+        "GB.JCT.DUAL_CROSS"
+      ]
     }
   ]
 }

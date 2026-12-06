@@ -1,187 +1,153 @@
 {
   "stage": 0,
   "lessonId": "gb-s0-53-stage-test",
-  "questionCount": 10,
+  "questionCount": 8,
   "questions": [
     {
-      "id": "tc_sz_1",
-      "question": "When entering a lower speed limit, where must you reach the new speed?",
+      "id": "q_st0_1",
+      "question": "Which lane should you normally use on a two-way street in Great Britain?",
       "options": [
-        "Before passing the lower speed sign",
-        "50 metres after the sign",
-        "At the next junction",
-        "Within one minute"
+        "The left-hand lane",
+        "The right-hand lane",
+        "Either lane if clear"
       ],
       "answer": 0,
-      "reason": "Rule 124: Slow down before you pass the lower speed sign.",
-      "ruleIds": [
-        "GB.SPD.ZONE_CHANGE"
-      ],
-      "hcRule": "124",
+      "reason": "Rule 160 says to keep left unless overtaking or turning right.",
+      "ruleId": "GB.POS.KEEP_LEFT",
+      "hcRule": "160",
       "difficulty": 1,
-      "topic": "rules_of_the_road"
-    },
-    {
-      "id": "tc_sz_3",
-      "question": "What is the national speed limit for cars on a dual carriageway?",
-      "options": [
-        "50 mph",
-        "80 mph",
-        "70 mph",
-        "60 mph"
-      ],
-      "answer": 2,
-      "reason": "Rule 124: Cars have a 70 mph national limit on dual carriageways.",
+      "topic": "rules_of_the_road",
+      "diagram": "content/lessons/gb/diagrams/gb-s0-01-keep-left-controls.png",
       "ruleIds": [
-        "GB.SPD.OVER_LIMIT"
-      ],
-      "hcRule": "124",
-      "difficulty": 3,
-      "topic": "rules_of_the_road"
+        "GB.POS.KEEP_LEFT"
+      ]
     },
     {
-      "id": "tc_sz_4",
-      "question": "What limit normally applies on a street with street lights and no speed signs?",
+      "id": "q_st0_2",
+      "question": "Before signalling to pull away from the kerb, what should you check?",
       "options": [
+        "Interior and right mirrors plus blind spot",
+        "Only the left door mirror",
+        "Only the speedometer"
+      ],
+      "answer": 0,
+      "reason": "Check your mirrors and blind spot before you signal to pull away.",
+      "ruleId": "GB.OBS.MOVE_OFF_CHECKS",
+      "hcRule": "159",
+      "difficulty": 1,
+      "topic": "alertness",
+      "diagram": "content/lessons/gb/diagrams/gb-s0-02-moving-off-msm.png",
+      "ruleIds": [
+        "GB.OBS.MOVE_OFF_CHECKS"
+      ]
+    },
+    {
+      "id": "q_st0_3",
+      "question": "What is the normal speed limit in a street-lit town road with no signs?",
+      "options": [
+        "30 mph",
         "40 mph",
-        "50 mph",
-        "60 mph",
-        "30 mph (or 20 mph in Wales)"
-      ],
-      "answer": 3,
-      "reason": "Rule 124: Street lights indicate 30 mph unless signed otherwise (20 mph in Wales).",
-      "ruleIds": [
-        "GB.SPD.OVER_LIMIT"
-      ],
-      "hcRule": "124",
-      "difficulty": 1,
-      "topic": "rules_of_the_road"
-    },
-    {
-      "id": "tc_sz_5",
-      "question": "What speed should you drop to past flashing school warning lights?",
-      "options": [
-        "20 mph or slower",
-        "35 mph",
-        "40 mph",
-        "50 mph"
+        "20 mph"
       ],
       "answer": 0,
-      "reason": "Rule 208: Slow down to 20 mph or less past school warning signs.",
+      "reason": "Street lights usually mean a 30 mph limit unless signs show otherwise.",
+      "ruleId": "GB.SPD.STREET_LIGHTING",
+      "hcRule": "124",
+      "difficulty": 1,
+      "topic": "rules_of_the_road",
       "ruleIds": [
-        "GB.SCH.SLOW"
+        "GB.SPD.STREET_LIGHTING"
+      ]
+    },
+    {
+      "id": "q_st0_4",
+      "question": "When should you press the brake smoothly before steering into a gentle bend?",
+      "options": [
+        "Before you start steering into the bend",
+        "Halfway round the sharpest part",
+        "After you finish turning"
       ],
-      "hcRule": "208",
+      "answer": 0,
+      "reason": "Slow down in a straight line before steering so the car stays balanced.",
+      "ruleId": "GB.SPD.APPROPRIATE",
+      "hcRule": "125",
+      "difficulty": 1,
+      "topic": "vehicle_handling",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE"
+      ]
+    },
+    {
+      "id": "q_st0_5",
+      "question": "When pulling away from the kerb, what must you do if traffic is close behind?",
+      "options": [
+        "Wait until the road is clear",
+        "Signal and pull out quickly",
+        "Flash your headlights to warn them"
+      ],
+      "answer": 0,
+      "reason": "Wait for a safe gap so other road users do not need to brake.",
+      "ruleId": "GB.OBS.MOVE_OFF_CHECKS",
+      "hcRule": "159",
       "difficulty": 2,
-      "topic": "rules_of_the_road"
+      "topic": "alertness",
+      "ruleIds": [
+        "GB.OBS.MOVE_OFF_CHECKS"
+      ]
     },
     {
-      "id": "tc_sz_6",
-      "question": "What does a white circle with a black diagonal stripe mean?",
+      "id": "q_st0_6",
+      "question": "When entering a 20 mph zone, where must your speed be down to 20 mph?",
       "options": [
-        "End of dual carriageway",
-        "National speed limit applies",
-        "No entry",
-        "20 mph zone"
+        "Before you pass the 20 mph sign",
+        "Halfway down the street",
+        "Only near schools"
       ],
-      "answer": 1,
-      "reason": "Rule 124: The white circle with black stripe means national speed limit.",
-      "ruleIds": [
-        "GB.SPD.OVER_LIMIT"
-      ],
-      "hcRule": "124",
-      "difficulty": 3,
-      "topic": "rules_of_the_road"
-    },
-    {
-      "id": "tc_sz_7",
-      "question": "Why must you treat speed limits as a maximum, not a target?",
-      "options": [
-        "Signs only apply in town",
-        "Limits change every mile",
-        "Wet roads, bends, or pedestrians often need slower speeds",
-        "Cars run better faster"
-      ],
-      "answer": 2,
-      "reason": "Rule 124: Always match your speed to road and weather conditions.",
-      "ruleIds": [
-        "GB.SPD.OVER_LIMIT"
-      ],
+      "answer": 0,
+      "reason": "Reach the lower speed limit before passing the sign.",
+      "ruleId": "GB.SPD.OVER_LIMIT",
       "hcRule": "124",
       "difficulty": 1,
-      "topic": "rules_of_the_road"
+      "topic": "rules_of_the_road",
+      "ruleIds": [
+        "GB.SPD.OVER_LIMIT"
+      ]
     },
     {
-      "id": "tc_sz_8",
-      "question": "How far ahead should you start easing off when you spot a lower speed sign?",
+      "id": "q_st0_7",
+      "question": "Why should you cancel your signal promptly after pulling away?",
       "options": [
-        "Right under the sign",
-        "After passing the sign",
-        "Only if a camera is visible",
-        "Early enough to coast smoothly to the new speed before the sign"
+        "So other drivers are not misled",
+        "To save battery power",
+        "Because signals stop working above 20 mph"
       ],
-      "answer": 3,
-      "reason": "Rule 124: Brake or ease off early before the terminal sign.",
-      "ruleIds": [
-        "GB.SPD.ZONE_CHANGE"
-      ],
-      "hcRule": "124",
+      "answer": 0,
+      "reason": "Cancel your signal promptly so others do not think you are turning.",
+      "ruleId": "GB.SIG.TIMELY",
+      "hcRule": "103",
       "difficulty": 2,
-      "topic": "rules_of_the_road"
+      "topic": "alertness",
+      "ruleIds": [
+        "GB.SIG.TIMELY"
+      ]
     },
     {
-      "id": "tc_sz_9",
-      "question": "What happens to stopping distance when speed rises from 20 mph to 30 mph?",
+      "id": "q_st0_8",
+      "question": "Which foot operates both the accelerator and the brake pedal in a standard car?",
       "options": [
-        "Overall stopping distance nearly doubles from 12 m to 23 m",
-        "It stays the same",
-        "It drops slightly",
-        "It rises by 1 metre"
+        "Your right foot",
+        "Your left foot",
+        "Either foot depending on speed"
       ],
       "answer": 0,
-      "reason": "Rule 126: Stopping distance jumps from 12 m to 23 m.",
-      "ruleIds": [
-        "GB.SPD.OVER_LIMIT"
-      ],
-      "hcRule": "126",
-      "difficulty": 3,
-      "topic": "rules_of_the_road"
-    },
-    {
-      "id": "tc_sz_10",
-      "question": "Where can small repeater speed signs be placed?",
-      "options": [
-        "Never inside towns",
-        "Along roads with limits other than the default street-lit limit",
-        "Only at motorway exits",
-        "Only on roundabouts"
-      ],
-      "answer": 1,
-      "reason": "Rule 124: Repeaters remind drivers of limits like 20, 40, or 50 mph.",
-      "ruleIds": [
-        "GB.SPD.ZONE_CHANGE"
-      ],
-      "hcRule": "124",
+      "reason": "Use your right foot for brake and accelerator for smooth pedal control.",
+      "ruleId": "GB.POS.KEEP_LEFT",
+      "hcRule": "97",
       "difficulty": 1,
-      "topic": "rules_of_the_road"
-    },
-    {
-      "id": "tc_bc_1",
-      "question": "When may you drive in a bus lane marked with operating hours?",
-      "options": [
-        "Outside the hours shown on the blue sign",
-        "Whenever traffic is slow",
-        "At any time if under 20 mph",
-        "Never under any rule"
-      ],
-      "answer": 0,
-      "reason": "Rule 141: Bus lanes are open to other traffic outside their signed hours.",
+      "topic": "vehicle_handling",
       "ruleIds": [
-        "GB.BUS.LANE_HOURS"
-      ],
-      "hcRule": "141",
-      "difficulty": 1,
-      "topic": "other_types_of_vehicle"
+        "GB.POS.KEEP_LEFT"
+      ]
     }
   ]
 }

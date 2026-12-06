@@ -4,55 +4,124 @@
   "questions": [
     {
       "id": "q_st6_1",
-      "question": "Which lane should you normally use on a three-lane motorway?",
+      "question": "When joining a motorway from a slip road, who has priority?",
       "options": [
-        "The left-hand lane",
-        "The middle lane",
-        "The right-hand lane"
+        "Traffic already on the motorway",
+        "Traffic joining from the slip road",
+        "Whichever vehicle is larger"
       ],
       "answerIndex": 0,
-      "explanation": "Rule 264: Keep to the left lane unless overtaking.",
+      "explanation": "Match motorway speed on the slip road and give way to traffic already on it.",
       "ruleId": "GB.MWY.JOIN",
-      "topic": "motorway_rules"
+      "difficulty": 1,
+      "hcRule": "259",
+      "topic": "motorway_rules",
+      "diagram": "content/lessons/gb/diagrams/gb-s6-24-motorway-joining-leaving.png"
     },
     {
       "id": "q_st6_2",
-      "question": "When joining a motorway from a slip road, who has priority?",
+      "question": "What do flashing red X lights above a motorway lane mean?",
       "options": [
-        "Larger goods vehicles",
-        "Traffic already on the motorway",
-        "Traffic on the slip road"
+        "The lane is closed; do not drive in it",
+        "Slow to 40 mph in that lane",
+        "Use that lane for overtaking only"
       ],
-      "answerIndex": 1,
-      "explanation": "Rule 259: Give way to traffic already on the motorway.",
-      "ruleId": "GB.MWY.JOIN",
-      "topic": "motorway_rules"
+      "answerIndex": 0,
+      "explanation": "A red X means the lane ahead is closed; move out safely right away.",
+      "ruleId": "GB.MWY.RED_X",
+      "difficulty": 1,
+      "hcRule": "258",
+      "topic": "motorway_rules",
+      "diagram": "content/lessons/gb/diagrams/gb-s6-26-motorway-red-x-limits.png"
     },
     {
       "id": "q_st6_3",
-      "question": "What is the national speed limit for a car on a motorway?",
+      "question": "Which lane should you normally drive in on an empty three-lane motorway?",
       "options": [
-        "80 mph",
-        "50 mph",
-        "70 mph"
+        "Lane 1, the left-hand lane",
+        "Lane 2, the middle lane",
+        "Lane 3, the right-hand lane"
       ],
-      "answerIndex": 2,
-      "explanation": "Rule 261: The motorway national limit for cars is 70 mph.",
-      "ruleId": "GB.MWY.JOIN",
+      "answerIndex": 0,
+      "explanation": "Always drive in the left lane unless overtaking slower traffic.",
+      "ruleId": "GB.MWY.KEEP_LEFT",
+      "difficulty": 1,
+      "hcRule": "264",
       "topic": "motorway_rules"
     },
     {
       "id": "q_st6_4",
-      "question": "What do flashing red X lights above a motorway lane mean?",
+      "question": "At what distance before your motorway exit should you start signalling left?",
       "options": [
-        "Slow down to 40 mph in that lane",
-        "Heavy goods vehicles only",
-        "Exit at the next junction",
-        "The lane is closed; you must not drive in it"
+        "At the 300-yard countdown marker",
+        "Only once on the slip road",
+        "Two miles before the junction"
       ],
-      "answerIndex": 3,
-      "explanation": "Rule 258: A red X closes that lane to all traffic.",
-      "ruleId": "GB.MWY.JOIN",
+      "answerIndex": 0,
+      "explanation": "Move into the left lane early and signal at the 300-yard marker.",
+      "ruleId": "GB.MWY.LEAVE",
+      "difficulty": 2,
+      "hcRule": "273",
+      "topic": "motorway_rules"
+    },
+    {
+      "id": "q_st6_5",
+      "question": "Why must you never put a warning triangle on a motorway?",
+      "options": [
+        "Walking on a fast motorway is too dangerous",
+        "Triangles are banned in Great Britain",
+        "Police use them instead"
+      ],
+      "answerIndex": 0,
+      "explanation": "Rule 275 says never place a warning triangle on a motorway.",
+      "ruleId": "GB.BRK.NO_TRIANGLE_MWY",
+      "difficulty": 2,
+      "hcRule": "275",
+      "topic": "incidents_accidents_emergencies"
+    },
+    {
+      "id": "q_st6_6",
+      "question": "If you break down on a motorway, where should you wait?",
+      "options": [
+        "Well away behind the safety barrier",
+        "Inside the car with seatbelts on",
+        "Beside the driver's door"
+      ],
+      "answerIndex": 0,
+      "explanation": "Leave the car by the left doors and wait behind the barrier.",
+      "ruleId": "GB.BRK.NO_TRIANGLE_MWY",
+      "difficulty": 2,
+      "hcRule": "275",
+      "topic": "incidents_accidents_emergencies"
+    },
+    {
+      "id": "q_st6_7",
+      "question": "When an overhead gantry displays a speed number inside a red ring, is it compulsory?",
+      "options": [
+        "Yes, it is the legal limit",
+        "No, it is only advice",
+        "Only when it is raining"
+      ],
+      "answerIndex": 0,
+      "explanation": "Variable limits inside a red circle are legally enforced limits.",
+      "ruleId": "GB.SPD.VARIABLE",
+      "difficulty": 2,
+      "hcRule": "258",
+      "topic": "motorway_rules"
+    },
+    {
+      "id": "q_st6_8",
+      "question": "What should you do if you miss your motorway exit junction?",
+      "options": [
+        "Carry on to the next exit",
+        "Reverse slowly on the hard shoulder",
+        "Turn round through the central gate"
+      ],
+      "answerIndex": 0,
+      "explanation": "Never reverse or turn on a motorway; continue to the next junction.",
+      "ruleId": "GB.MWY.LEAVE",
+      "difficulty": 1,
+      "hcRule": "273",
       "topic": "motorway_rules"
     }
   ]

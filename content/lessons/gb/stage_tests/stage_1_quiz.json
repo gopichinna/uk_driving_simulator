@@ -1,188 +1,153 @@
 {
   "stage": 1,
   "lessonId": "gb-s1-54-stage-test",
-  "questionCount": 10,
+  "questionCount": 8,
   "questions": [
     {
-      "id": "tc_jp_1",
-      "question": "Who has priority at an unmarked crossroads with no signs or lines?",
+      "id": "q_st1_1",
+      "question": "At a T-junction with broken white lines across your road, what must you do?",
       "options": [
-        "Nobody has automatic priority, so slow down and be ready to stop",
-        "Traffic approaching from the left always goes first",
-        "The largest vehicle always goes first",
-        "Traffic going straight ahead always goes first"
+        "Give way to traffic on the road ahead",
+        "Sound your horn and turn",
+        "Only stop if turning right"
       ],
       "answer": 0,
-      "reason": "Rule 170: Nobody has priority at an unmarked junction.",
+      "reason": "Broken white give-way lines mean yield to traffic on the crossing road.",
+      "ruleId": "GB.JCT.GIVE_WAY",
+      "hcRule": "172",
+      "difficulty": 1,
+      "topic": "rules_of_the_road",
+      "diagram": "content/lessons/gb/diagrams/gb-s1-04-give-way-tjunctions.png",
       "ruleIds": [
         "GB.JCT.GIVE_WAY"
-      ],
-      "hcRule": "170",
-      "difficulty": 1,
-      "topic": "rules_of_the_road"
+      ]
     },
     {
-      "id": "tc_jp_3",
-      "question": "What must you do at a red octagonal Stop sign?",
+      "id": "q_st1_2",
+      "question": "A pedestrian is waiting to cross the side road you want to turn into. What should you do?",
       "options": [
-        "Stop only if another car is visible",
-        "Flash your headlights before pulling out",
-        "Stop completely behind the solid white line before moving on",
-        "Slow to walking pace and roll out if clear"
-      ],
-      "answer": 2,
-      "reason": "Rule 171: Come to a complete stop behind the line.",
-      "ruleIds": [
-        "GB.JCT.STOP_SIGN"
-      ],
-      "hcRule": "171",
-      "difficulty": 3,
-      "topic": "rules_of_the_road"
-    },
-    {
-      "id": "tc_jp_4",
-      "question": "You want to turn right into a side road. Who has priority?",
-      "options": [
-        "You have priority once you signal right",
-        "The vehicle that reaches the junction first",
-        "Neither vehicle until one flashes its lights",
-        "Oncoming vehicles going straight ahead"
-      ],
-      "answer": 3,
-      "reason": "Rule 179: Give way to oncoming traffic when turning right.",
-      "ruleIds": [
-        "GB.JCT.TURN_FAR_GAP"
-      ],
-      "hcRule": "179",
-      "difficulty": 1,
-      "topic": "rules_of_the_road"
-    },
-    {
-      "id": "tc_jp_5",
-      "question": "A pedestrian is waiting to cross the side road you are turning into. What should you do?",
-      "options": [
-        "Give way and let the pedestrian cross safely",
-        "Turn in front of them before they step off",
-        "Sound your horn to warn them to stay back",
-        "Wave them across only if traffic behind stops"
+        "Give way and let them cross",
+        "Drive past before they step off",
+        "Wave them back onto the pavement"
       ],
       "answer": 0,
-      "reason": "Rule H2: Give way to pedestrians crossing or waiting to cross.",
+      "reason": "Rule H2 says to give way to pedestrians crossing or waiting at side roads.",
+      "ruleId": "GB.JCT.H2_PEDESTRIANS",
+      "hcRule": "H2",
+      "difficulty": 1,
+      "topic": "vulnerable_road_users",
+      "diagram": "content/lessons/gb/diagrams/gb-s1-05-pedestrians-h2.png",
+      "ruleIds": [
+        "GB.JCT.H2_PEDESTRIANS"
+      ]
+    },
+    {
+      "id": "q_st1_3",
+      "question": "Where should you position your car when waiting to turn right into a side road?",
+      "options": [
+        "Just left of the centre line",
+        "Close to the left kerb",
+        "Over the centre line"
+      ],
+      "answer": 0,
+      "reason": "Keep just left of the centre line so cars behind can pass on your left.",
+      "ruleId": "GB.JCT.TURN_FAR_POSITION",
+      "hcRule": "179",
+      "difficulty": 2,
+      "topic": "rules_of_the_road",
+      "ruleIds": [
+        "GB.JCT.TURN_FAR_POSITION"
+      ]
+    },
+    {
+      "id": "q_st1_4",
+      "question": "When turning left into a side road, what should you keep close to?",
+      "options": [
+        "The left kerb",
+        "The centre line",
+        "The middle of the new lane"
+      ],
+      "answer": 0,
+      "reason": "Stay close to the left kerb so you do not swing wide.",
+      "ruleId": "GB.JCT.TURN_NEAR",
+      "hcRule": "182",
+      "difficulty": 1,
+      "topic": "rules_of_the_road",
       "ruleIds": [
         "GB.JCT.TURN_NEAR"
-      ],
-      "hcRule": "H2",
-      "difficulty": 2,
-      "topic": "rules_of_the_road"
+      ]
     },
     {
-      "id": "tc_jp_6",
-      "question": "When turning left from a side road, what should you check before pulling out?",
+      "id": "q_st1_5",
+      "question": "After turning into a new street, which lane should you finish in?",
       "options": [
-        "Only the mirror behind your car",
-        "Traffic from the right, cyclists, and pedestrians crossing",
-        "Only traffic approaching from your left",
-        "Only vehicles with headlights switched on"
+        "The left-hand lane",
+        "The middle of the road",
+        "The right-hand lane"
       ],
-      "answer": 1,
-      "reason": "Rule 172: Look both ways for traffic, cyclists, and pedestrians.",
-      "ruleIds": [
-        "GB.JCT.GIVE_WAY"
-      ],
-      "hcRule": "172",
-      "difficulty": 3,
-      "topic": "rules_of_the_road"
-    },
-    {
-      "id": "tc_jp_7",
-      "question": "When may you enter a yellow criss-cross box junction to turn right?",
-      "options": [
-        "Only if you are driving a bus or lorry",
-        "Never under any circumstances",
-        "When your exit road is clear and only oncoming traffic blocks you",
-        "Whenever the traffic light is green even if your exit is full"
-      ],
-      "answer": 2,
-      "reason": "Rule 174: You may wait in a box junction to turn right.",
-      "ruleIds": [
-        "GB.JCT.BOX"
-      ],
-      "hcRule": "174",
+      "answer": 0,
+      "reason": "Finish your turn cleanly in the left-hand lane.",
+      "ruleId": "GB.POS.KEEP_LEFT",
+      "hcRule": "160",
       "difficulty": 1,
-      "topic": "rules_of_the_road"
+      "topic": "rules_of_the_road",
+      "ruleIds": [
+        "GB.POS.KEEP_LEFT"
+      ]
     },
     {
-      "id": "tc_jp_8",
-      "question": "An oncoming driver flashes their headlights at a junction. What does this mean?",
+      "id": "q_st1_6",
+      "question": "You plan to turn right at a junction with oncoming traffic. When may you cross their path?",
       "options": [
-        "You definitely have priority to pull out",
-        "Their hazard lights are broken",
-        "You must stop immediately",
-        "They are letting you know they are there, not always giving way"
+        "Only when there is a safe gap",
+        "As soon as your indicator starts",
+        "Whenever the car behind flashes"
       ],
-      "answer": 3,
-      "reason": "Rule 110: Flashing headlights only warns of presence, never assume priority.",
+      "answer": 0,
+      "reason": "Wait until oncoming traffic is far enough away for a safe turn.",
+      "ruleId": "GB.JCT.TURN_FAR_GAP",
+      "hcRule": "179",
+      "difficulty": 2,
+      "topic": "safety_margins",
       "ruleIds": [
         "GB.JCT.TURN_FAR_GAP"
+      ]
+    },
+    {
+      "id": "q_st1_7",
+      "question": "Why should you check your left mirror before turning left into a side street?",
+      "options": [
+        "A cyclist may be riding up on your left",
+        "To check your rear brake lights",
+        "To see oncoming cars"
       ],
-      "hcRule": "110",
+      "answer": 0,
+      "reason": "Always check for cyclists on your left before turning left.",
+      "ruleId": "GB.JCT.H3_CYCLISTS",
+      "hcRule": "H3",
       "difficulty": 2,
-      "topic": "rules_of_the_road"
+      "topic": "vulnerable_road_users",
+      "ruleIds": [
+        "GB.JCT.H3_CYCLISTS"
+      ]
     },
     {
-      "id": "tc_jp_9",
-      "question": "Where should you position your car after turning left into a two-way street?",
+      "id": "q_st1_8",
+      "question": "At a red Stop sign, what must you do even if the road looks empty?",
       "options": [
-        "In the left lane without swinging wide",
-        "Near the centre line so you can see ahead",
-        "In the right lane until you pass parked cars",
-        "Straddling both lanes for two seconds"
+        "Come to a complete stop behind the line",
+        "Slow to 5 mph and roll out",
+        "Stop only if a car is near"
       ],
       "answer": 0,
-      "reason": "Rule 182: Signal in good time and keep left when turning left.",
-      "ruleIds": [
-        "GB.POS.KEEP_LEFT",
-        "GB.SIG.TIMELY"
-      ],
-      "hcRule": "182",
-      "difficulty": 3,
-      "topic": "rules_of_the_road"
-    },
-    {
-      "id": "tc_bc_1",
-      "question": "When may you drive in a bus lane marked with operating hours?",
-      "options": [
-        "Outside the hours shown on the blue sign",
-        "Whenever traffic is slow",
-        "At any time if under 20 mph",
-        "Never under any rule"
-      ],
-      "answer": 0,
-      "reason": "Rule 141: Bus lanes are open to other traffic outside their signed hours.",
-      "ruleIds": [
-        "GB.BUS.LANE_HOURS"
-      ],
-      "hcRule": "141",
+      "reason": "A Stop sign requires a full stop behind the solid white line.",
+      "ruleId": "GB.JCT.STOP_SIGN",
+      "hcRule": "171",
       "difficulty": 1,
-      "topic": "other_types_of_vehicle"
-    },
-    {
-      "id": "tc_bc_2",
-      "question": "A bus lane sign shows no times on it. When does it apply?",
-      "options": [
-        "Only in winter",
-        "At all times, 24 hours a day",
-        "Only at rush hour",
-        "Only on weekdays"
-      ],
-      "answer": 1,
-      "reason": "Rule 141: A bus lane sign with no times applies 24 hours a day.",
+      "topic": "road_and_traffic_signs",
       "ruleIds": [
-        "GB.BUS.LANE_HOURS"
-      ],
-      "hcRule": "141",
-      "difficulty": 2,
-      "topic": "other_types_of_vehicle"
+        "GB.JCT.STOP_SIGN"
+      ]
     }
   ]
 }

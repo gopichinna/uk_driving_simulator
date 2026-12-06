@@ -4,56 +4,125 @@
   "questions": [
     {
       "id": "q_st5_1",
-      "question": "Which lane should you normally drive in on a dual carriageway?",
+      "question": "What is the national speed limit for cars on a dual road with a barrier?",
       "options": [
-        "The left-hand lane",
-        "The right-hand lane",
-        "The middle lane"
+        "70 mph",
+        "60 mph",
+        "50 mph"
       ],
       "answerIndex": 0,
-      "explanation": "Rule 137: Keep to the left-hand lane unless overtaking or turning right.",
-      "ruleId": "GB.SPD.ZONE_CHANGE",
-      "topic": "rules_of_the_road"
+      "explanation": "A dual road with a central reservation has a 70 mph limit for cars.",
+      "ruleId": "GB.SPD.OVER_LIMIT",
+      "difficulty": 1,
+      "hcRule": "124",
+      "topic": "rules_of_the_road",
+      "diagram": "content/lessons/gb/diagrams/gb-s5-35-national-speed-limit.png"
     },
     {
       "id": "q_st5_2",
-      "question": "When may you move into the right-hand lane of a dual carriageway?",
+      "question": "What is the minimum gap behind the car ahead in dry weather?",
       "options": [
-        "Whenever the left lane is empty",
-        "To overtake slower traffic or prepare for a right turn",
-        "Whenever you drive at 70 mph"
+        "At least two seconds",
+        "Half a second",
+        "One car length at any speed"
       ],
-      "answerIndex": 1,
-      "explanation": "Rule 137: Use outer lanes only to overtake or turn right.",
-      "ruleId": "GB.SPD.ZONE_CHANGE",
-      "topic": "rules_of_the_road"
+      "answerIndex": 0,
+      "explanation": "Rule 126 requires at least a two-second gap on dry roads.",
+      "ruleId": "GB.GAP.TWO_SECOND",
+      "difficulty": 1,
+      "hcRule": "126",
+      "topic": "safety_margins",
+      "diagram": "content/lessons/gb/diagrams/gb-s5-18-two-second-rule-speed.png"
     },
     {
       "id": "q_st5_3",
-      "question": "What should you do once you finish overtaking on a dual carriageway?",
+      "question": "On a two-lane dual road, what should you do after overtaking a lorry?",
       "options": [
-        "Slow down in the right lane",
-        "Sound your horn",
-        "Move back to the left lane when safely clear"
+        "Move back into the left-hand lane",
+        "Stay in the right lane for a mile",
+        "Slow down in the right lane"
       ],
-      "answerIndex": 2,
-      "explanation": "Rule 137: Return left smoothly once safely past.",
-      "ruleId": "GB.SPD.ZONE_CHANGE",
+      "answerIndex": 0,
+      "explanation": "Always return to the left lane as soon as it is safe after overtaking.",
+      "ruleId": "GB.POS.DUAL_KEEP_LEFT",
+      "difficulty": 1,
+      "hcRule": "264",
       "topic": "rules_of_the_road"
     },
     {
       "id": "q_st5_4",
-      "question": "What is a dual carriageway?",
+      "question": "What is the national speed limit for a car on an open single-lane country road?",
       "options": [
-        "Any road with two lanes",
-        "Only a motorway",
-        "A one-way street",
-        "A road with a central reservation separating opposing traffic"
+        "60 mph",
+        "70 mph",
+        "50 mph"
       ],
-      "answerIndex": 3,
-      "explanation": "Rule 137: A central reservation separates the two carriageways.",
-      "ruleId": "GB.SPD.ZONE_CHANGE",
+      "answerIndex": 0,
+      "explanation": "Single two-way roads have a 60 mph national limit for cars unless signed lower.",
+      "ruleId": "GB.SPD.OVER_LIMIT",
+      "difficulty": 1,
+      "hcRule": "124",
       "topic": "rules_of_the_road"
+    },
+    {
+      "id": "q_st5_5",
+      "question": "At what speed should you pass a horse rider on a narrow country road?",
+      "options": [
+        "Under 10 mph with at least 2 metres space",
+        "At 30 mph with 1 metre space",
+        "Sound your horn first then pass fast"
+      ],
+      "answerIndex": 0,
+      "explanation": "Rule 215 says pass horses at under 10 mph and leave at least 2 metres.",
+      "ruleId": "GB.VRU.PASS_HORSE",
+      "difficulty": 2,
+      "hcRule": "215",
+      "topic": "vulnerable_road_users"
+    },
+    {
+      "id": "q_st5_6",
+      "question": "When must you not overtake a slow tractor on a country road?",
+      "options": [
+        "Approaching a blind bend or brow of a hill",
+        "On a long straight with clear view",
+        "When the road ahead is empty"
+      ],
+      "answerIndex": 0,
+      "explanation": "Never overtake where you cannot see far enough ahead to finish safely.",
+      "ruleId": "GB.OVT.UNSAFE_PLACE",
+      "difficulty": 2,
+      "hcRule": "166",
+      "topic": "safety_margins"
+    },
+    {
+      "id": "q_st5_7",
+      "question": "What do double solid white lines down the centre of a fast road mean?",
+      "options": [
+        "Do not cross or straddle them to overtake",
+        "Overtake only cars, not vans",
+        "Parking is allowed on the verge"
+      ],
+      "answerIndex": 0,
+      "explanation": "Never cross a solid white line near you except to turn or pass stationary hazards.",
+      "ruleId": "GB.OVT.DOUBLE_WHITE",
+      "difficulty": 2,
+      "hcRule": "129",
+      "topic": "rules_of_the_road"
+    },
+    {
+      "id": "q_st5_8",
+      "question": "The central gap is narrower than your car on a dual road. What should you do?",
+      "options": [
+        "Wait until both sides are clear before crossing",
+        "Cross the first half and let your tail stick out",
+        "Drive along the central grass"
+      ],
+      "answerIndex": 0,
+      "explanation": "Wait until both streams are clear if the central gap cannot shelter your whole car.",
+      "ruleId": "GB.JCT.DUAL_CROSS",
+      "difficulty": 3,
+      "hcRule": "173",
+      "topic": "safety_margins"
     }
   ]
 }

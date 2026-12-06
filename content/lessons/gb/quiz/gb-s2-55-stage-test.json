@@ -4,56 +4,125 @@
   "questions": [
     {
       "id": "q_st2_1",
-      "question": "What must you do when traffic lights at a puffin crossing turn red?",
+      "question": "What does a steady amber traffic light mean if you can stop safely?",
       "options": [
-        "Stop behind the white stop line",
-        "Slow down and drive through",
-        "Wave pedestrians to wait"
+        "Stop before the white stop line",
+        "Speed up to clear the junction",
+        "Sound your horn and drive on"
       ],
       "answerIndex": 0,
-      "explanation": "Rule 196: Stop behind the white line on red.",
-      "ruleId": "GB.TL.RED",
-      "topic": "road_and_traffic_signs"
+      "explanation": "Steady amber means stop unless you are too close to stop safely.",
+      "ruleId": "GB.TL.AMBER",
+      "difficulty": 1,
+      "hcRule": "175",
+      "topic": "road_and_traffic_signs",
+      "diagram": "content/lessons/gb/diagrams/gb-s2-07-traffic-lights-amber.png"
     },
     {
       "id": "q_st2_2",
-      "question": "What does a flashing amber light mean at a pelican crossing?",
+      "question": "Where must you wait at a red light with a cycle box?",
       "options": [
-        "Never move until green shows",
-        "Give way to anyone on the crossing, then go if clear",
-        "Stop for one full minute"
+        "Behind the first white stop line",
+        "Inside the cycle box",
+        "On the pedestrian crossing"
       ],
-      "answerIndex": 1,
-      "explanation": "Rule 196: On flashing amber, give way to pedestrians on the crossing.",
-      "ruleId": "GB.TL.RED",
-      "topic": "road_and_traffic_signs"
+      "answerIndex": 0,
+      "explanation": "Stop behind the first white line to keep the cycle box clear.",
+      "ruleId": "GB.TL.ASL",
+      "difficulty": 2,
+      "hcRule": "178",
+      "topic": "vulnerable_road_users",
+      "diagram": "content/lessons/gb/diagrams/gb-s2-08-advanced-stop-lines.png"
     },
     {
       "id": "q_st2_3",
-      "question": "Who may use a toucan crossing?",
+      "question": "What do the white zig-zag lines on each side of a zebra crossing forbid?",
       "options": [
-        "Only pedestrians",
-        "Only motorcycles",
-        "Both pedestrians and cyclists"
+        "Parking and overtaking",
+        "Driving over 20 mph",
+        "Signalling left"
       ],
-      "answerIndex": 2,
-      "explanation": "Rule 198: Toucan crossings are shared by pedestrians and cyclists.",
-      "ruleId": "GB.TL.RED",
-      "topic": "road_and_traffic_signs"
+      "answerIndex": 0,
+      "explanation": "Never park or overtake inside the zig-zag zone of a crossing.",
+      "ruleId": "GB.XNG.ZIGZAG_OVERTAKE",
+      "difficulty": 1,
+      "hcRule": "191",
+      "topic": "rules_of_the_road"
     },
     {
       "id": "q_st2_4",
-      "question": "Why should you never stop on a signalled crossing in queued traffic?",
+      "question": "When must you give way at a zebra crossing?",
       "options": [
-        "It wastes fuel only",
-        "It dims the beacons",
-        "It triggers speed cameras",
-        "It blocks pedestrians and cyclists from crossing safely"
+        "When anyone is waiting on the kerb or crossing",
+        "Only when they wave at you",
+        "Only at night"
       ],
-      "answerIndex": 3,
-      "explanation": "Rule 196: Keep the crossing clear so people can cross.",
-      "ruleId": "GB.TL.RED",
+      "answerIndex": 0,
+      "explanation": "Slow down and stop for pedestrians waiting at or on a zebra crossing.",
+      "ruleId": "GB.XNG.ZEBRA",
+      "difficulty": 1,
+      "hcRule": "195",
+      "topic": "vulnerable_road_users"
+    },
+    {
+      "id": "q_st2_5",
+      "question": "When may you enter a yellow box junction with painted criss-cross lines?",
+      "options": [
+        "Only when your exit road is clear",
+        "Whenever the traffic light is green",
+        "Whenever you are turning left"
+      ],
+      "answerIndex": 0,
+      "explanation": "Do not enter a box junction unless your exit is clear.",
+      "ruleId": "GB.JCT.BOX",
+      "difficulty": 2,
+      "hcRule": "174",
+      "topic": "rules_of_the_road"
+    },
+    {
+      "id": "q_st2_6",
+      "question": "Oncoming cars block your right turn in a box junction. May you wait inside?",
+      "options": [
+        "Yes, if your exit road itself is clear",
+        "No, never stop inside a box junction",
+        "Only if a bus is behind you"
+      ],
+      "answerIndex": 0,
+      "explanation": "You may wait in a box junction to turn right if oncoming traffic blocks you.",
+      "ruleId": "GB.JCT.BOX",
+      "difficulty": 3,
+      "hcRule": "174",
+      "topic": "rules_of_the_road"
+    },
+    {
+      "id": "q_st2_7",
+      "question": "At traffic lights showing red and amber together, what should you do?",
+      "options": [
+        "Wait until the green light shows",
+        "Pull away immediately",
+        "Rev the engine to warn others"
+      ],
+      "answerIndex": 0,
+      "explanation": "Red and amber together still mean stop and wait for green.",
+      "ruleId": "GB.TL.RED_AMBER",
+      "difficulty": 1,
+      "hcRule": "175",
       "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "q_st2_8",
+      "question": "Even when traffic lights turn green, why must you check the junction before moving?",
+      "options": [
+        "Someone may still be crossing or clearing",
+        "Green lights only apply to cars",
+        "You must always stop at green first"
+      ],
+      "answerIndex": 0,
+      "explanation": "Green means go if the way is clear; always check for late traffic.",
+      "ruleId": "GB.TL.CLEAR_JUNCTION",
+      "difficulty": 2,
+      "hcRule": "176",
+      "topic": "alertness"
     }
   ]
 }
