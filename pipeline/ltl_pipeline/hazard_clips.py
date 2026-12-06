@@ -753,8 +753,15 @@ def _build_actors(spec: dict[str, Any], player: list[dict[str, Any]]) -> list[di
         ]
     elif atype in ("side_pullout", "bus_pullout", "lane_cut", "cyclist_swerve"):
         dur_idx = len(player) - 1
-        mid_ref = player[min(dur_idx, int(round(t_end)) + 4)]
-        end_ref = player[min(dur_idx, int(round(t_end)) + 8)]
+        mid_ref = player[min(dur_idx, int(round(t_end)) + 5)]
+        end_idx = int(round(t_end)) + 9
+        if end_idx <= dur_idx:
+            end_ref = player[end_idx]
+        else:
+            last = player[dur_idx]
+            hr = math.radians(last["headingDeg"])
+            extra = (end_idx - dur_idx) * 8.0
+            end_ref = {"x": last["x"] + math.sin(hr) * extra, "z": last["z"] + math.cos(hr) * extra, "headingDeg": last["headingDeg"]}
         kfs = [
             {"t": t_start, "x": round(anchor["x"] + lx * 3.2, 3), "z": round(anchor["z"] + lz * 3.2, 3), "headingDeg": anchor["headingDeg"], "speedMps": 2.0},
             {"t": round(t_mid, 1), "x": round(anchor["x"] + lx * 1.2, 3), "z": round(anchor["z"] + lz * 1.2, 3), "headingDeg": anchor["headingDeg"], "speedMps": 6.5},
@@ -763,11 +770,14 @@ def _build_actors(spec: dict[str, Any], player: list[dict[str, Any]]) -> list[di
         ]
     elif atype == "oncoming_squeeze":
         s_ref = player[min(len(player) - 1, int(round(t_start)))]
+        m_ref = player[min(len(player) - 1, int(round(t_mid)))]
         e_ref = player[min(len(player) - 1, int(round(t_end)))]
+        m_rad = math.radians(m_ref["headingDeg"])
+        mlx, mlz = -math.cos(m_rad), math.sin(m_rad)
         kfs = [
-            {"t": t_start, "x": round(e_ref["x"] - lx * 3.3, 3), "z": round(e_ref["z"] - lz * 3.3, 3), "headingDeg": round(anchor["headingDeg"] + 180, 2), "speedMps": 9.0},
-            {"t": round(t_mid, 1), "x": round(anchor["x"] - lx * 3.3, 3), "z": round(anchor["z"] - lz * 3.3, 3), "headingDeg": round(anchor["headingDeg"] + 180, 2), "speedMps": 8.5},
-            {"t": t_end, "x": round(s_ref["x"] - lx * 3.3, 3), "z": round(s_ref["z"] - lz * 3.3, 3), "headingDeg": round(anchor["headingDeg"] + 180, 2), "speedMps": 9.0},
+            {"t": t_start, "x": round(e_ref["x"] - mlx * 3.3, 3), "z": round(e_ref["z"] - mlz * 3.3, 3), "headingDeg": round(m_ref["headingDeg"] + 180, 2), "speedMps": 9.0},
+            {"t": round(t_mid, 1), "x": round(m_ref["x"] - mlx * 3.3, 3), "z": round(m_ref["z"] - mlz * 3.3, 3), "headingDeg": round(m_ref["headingDeg"] + 180, 2), "speedMps": 8.5},
+            {"t": t_end, "x": round(s_ref["x"] - mlx * 3.3, 3), "z": round(s_ref["z"] - mlz * 3.3, 3), "headingDeg": round(m_ref["headingDeg"] + 180, 2), "speedMps": 9.0},
         ]
     else:  # slow_ahead or double_hazard
         ti0 = int(round(t_start))
@@ -979,16 +989,24 @@ def _short_voice_line(text: str) -> str:
 
 def sync_hazard_voice() -> None:
     """Sync voice.hazard.<clipId>.<hazardId> entries into en and en-XA voice.json."""
+    all_clips = sorted(HAZARD_DIR.glob("hz_*.json"))
     for vp, is_xa in ((VOICE_EN_PATH, False), (VOICE_XA_PATH, True)):
         if not vp.is_file():
             continue
         data = json.loads(vp.read_text(encoding="utf-8"))
         entries = data.get("entries", {})
-        for k in [k for k in entries if k.startswith("voice.hazard.")]:
+        for k in [
+            k for k in entries
+            if k.startswith("voice.hazard.")
+            and not k.startswith("voice.hazard.tut_")
+            and "leeds" not in k
+            and "birmingham" not in k
+        ]:
             del entries[k]
-        for raw_spec in CLIP_SPECS:
-            cid = raw_spec["id"]
-            for h in raw_spec["hazards"]:
+        for cp in all_clips:
+            cdoc = json.loads(cp.read_text(encoding="utf-8"))
+            cid = cdoc["id"]
+            for h in cdoc.get("hazards", []):
                 key = f"voice.hazard.{cid}.{h['id']}"
                 text = _short_voice_line(h["explanation"])
                 entries[key] = pseudolocalise(text) if is_xa else text
