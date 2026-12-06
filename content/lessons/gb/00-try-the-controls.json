@@ -1,0 +1,80 @@
+{
+  "lessonFormatVersion": "0.1",
+  "id": "gb-s0-00-try-the-controls",
+  "stage": 0,
+  "order": 0,
+  "title": "Try the controls",
+  "titleKey": "lesson.gb-s0-00-try-the-controls.title",
+  "difficulty": 1,
+  "estimatedMinutes": 2,
+  "summary": "Get used to steering, pedals, and indicators on an empty quiet road.",
+  "freeTier": true,
+  "quizFree": true,
+  "learnCard": {
+    "blocks": [
+      "Hold < or > to steer and press the right pedal to pull away gently.",
+      "Press the left pedal to slow down and stop smoothly.",
+      "Tap the left indicator before pulling up at the kerb."
+    ],
+    "blockKeys": [
+      "lesson.gb-s0-00-try-the-controls.card.1",
+      "lesson.gb-s0-00-try-the-controls.card.2",
+      "lesson.gb-s0-00-try-the-controls.card.3"
+    ],
+    "ruleIds": [
+      "GB.SPD.OVER_LIMIT"
+    ],
+    "govUkUrl": "https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158#rule124",
+    "diagram": "content/lessons/gb/diagrams/gb-s0-00-try-the-controls.png"
+  },
+  "scenarios": [
+    {
+      "id": "s0_00_suburb_drive_point",
+      "course": "suburb_practice",
+      "anchor": "start",
+      "goal": "Drive steadily along the quiet street to the marked finish point.",
+      "rulesJudged": [
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.0,
+          0.0
+        ],
+        "cyclistShare": 0.0,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 3,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s0_00_suburb_stop_signal",
+      "course": "suburb_practice",
+      "anchor": "start",
+      "goal": "Signal left and bring the car to a smooth stop on the quiet road.",
+      "rulesJudged": [
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.0,
+          0.0
+        ],
+        "cyclistShare": 0.0,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 3,
+        "maxSerious": 0
+      }
+    }
+  ],
+  "recap": [
+    "Only speed limits count in this warm-up so you can focus on the controls.",
+    "You are ready for Lesson 1: Keep left and controls."
+  ]
+}

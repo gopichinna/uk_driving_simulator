@@ -27,10 +27,12 @@ def test_every_lesson_has_valid_original_quiz() -> None:
     banned = load_banned_phrases()
 
     lesson_files = sorted(LESSONS_DIR.glob("[0-9][0-9]-*.json"))
-    assert len(lesson_files) == 52
+    assert len(lesson_files) == 53
 
     for lf in lesson_files:
         lesson = json.loads(lf.read_text(encoding="utf-8"))
+        if lesson.get("quizFree"):
+            continue
         lid = lesson["id"]
         qpath = QUIZ_DIR / f"{lid}.json"
         assert qpath.is_file(), f"Missing quiz file: {qpath}"

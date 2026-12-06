@@ -59,7 +59,7 @@ If something goes wrong:
 Please reply with quick answers after your first session:
 
 1. Could you install and start the app without help?
-2. Were the controls (steering, gas, brake, look left/right) comfortable on your phone?
+2. Were the controls (steer buttons, gas, brake, swipe to look) comfortable on your phone?
 3. Did the learn card before each lesson make sense?
 4. Did you understand why you got each fault in the debrief?
 5. Was anything unfair in how your driving was marked?

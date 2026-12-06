@@ -30,6 +30,7 @@ CHARCOAL = (24, 28, 34, 255)
 ROAD_GREY = (68, 74, 82, 255)
 
 LESSON_SIGN_MAP: dict[str, tuple[str, str]] = {
+    "gb-s0-00-try-the-controls": ("ahead_only", "arrow_up"),
     "gb-s0-01-keep-left-controls": ("ahead_only", "arrow_up"),
     "gb-s0-02-moving-off-msm": ("turn_right_only", "arrow_right"),
     "gb-s0-03-speed-limits": ("speed_30", "speed_30"),
