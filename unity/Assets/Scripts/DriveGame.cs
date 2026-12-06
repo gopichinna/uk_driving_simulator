@@ -253,8 +253,12 @@ namespace LToLocal.Game
 
         // ---------------- HUD ----------------
 
+        /// <summary>How many times OnGUI has run: the play-mode smoke test checks it moves, so it cannot pass without the UI really being drawn.</summary>
+        public static int GuiCalls;
+
         private void OnGUI()
         {
+            GuiCalls++;
             float W = Screen.width, H = Screen.height;
             _hudStyle ??= new GUIStyle(GUI.skin.box) { alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold };
             _signStyle ??= new GUIStyle(GUI.skin.box) { alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold };

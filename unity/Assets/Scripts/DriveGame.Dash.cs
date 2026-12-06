@@ -85,6 +85,9 @@ namespace LToLocal.Game
             GUI.matrix = oldMatrix;
         }
 
+        /// <summary>For the automatic smoke test: operate every control once, so the wipers, headlight, horn and hazard lights all run.</summary>
+        public void PressAllDashControlsForTest() { foreach (var c in DashControls.All) PressDash(c); }
+
         private void PressDash(DashControl c)
         {
             _dash.Press(c);
