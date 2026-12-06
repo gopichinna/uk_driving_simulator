@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ltolocal.app/schemas/hazardclip.v0.schema.json",
+  "title": "L to Local Hazard Clip v0",
+  "description": "Scripted 30-60 s hazard awareness drive replayable by core/Rules.Core/HazardClip.cs.",
+  "type": "object",
+  "required": [
+    "hazardClipFormatVersion",
+    "id",
+    "title",
+    "course",
+    "introText",
+    "durationS",
+    "player",
+    "actors",
+    "hazards"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "hazardClipFormatVersion": { "const": "0.1" },
+    "id": { "type": "string", "pattern": "^hz_[a-z0-9_]+$" },
+    "title": { "type": "string", "minLength": 1 },
+    "course": { "type": "string", "minLength": 1 },
+    "introText": { "type": "string", "minLength": 1 },
+    "durationS": { "type": "number", "minimum": 30, "maximum": 60 },
+    "player": {
+      "type": "array",
+      "minItems": 10,
+      "items": { "$ref": "#/$defs/keyframe" }
+    },
+    "actors": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "keyframes"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "kind": { "enum": ["car", "van", "bus", "cyclist", "pedestrian"] },
+          "keyframes": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "#/$defs/keyframe" }
+          }
+        }
+      }
+    },
+    "hazards": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["id", "windowStartS", "windowEndS", "explanation"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "windowStartS": { "type": "number", "minimum": 1 },
+          "windowEndS": { "type": "number", "minimum": 2 },
+          "explanation": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "keyframe": {
+      "type": "object",
+      "required": ["t", "x", "z", "headingDeg", "speedMps"],
+      "additionalProperties": false,
+      "properties": {
+        "t": { "type": "number", "minimum": 0 },
+        "x": { "type": "number" },
+        "z": { "type": "number" },
+        "headingDeg": { "type": "number" },
+        "speedMps": { "type": "number", "minimum": 0 },
+        "indicator": { "enum": ["none", "left", "right"] }
+      }
+    }
+  }
+}

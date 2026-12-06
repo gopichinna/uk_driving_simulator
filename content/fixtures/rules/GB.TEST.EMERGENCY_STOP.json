@@ -1,0 +1,87 @@
+{
+  "fixtureFormatVersion": "0.1",
+  "ruleId": "GB.TEST.EMERGENCY_STOP",
+  "hcRule": "Rule 126",
+  "drives": [
+    {
+      "id": "pass_20mph_quick_stop",
+      "kind": "pass",
+      "description": "Cruise at 20 mph (8.9 m/s), react in 0.7 s after Stop signal at t=1, stop straight in 12 m.",
+      "environment": {
+        "pack": "suburb_practice",
+        "junctionKind": "straight",
+        "speedLimitMph": 20
+      },
+      "playerKeyframes": [
+        { "t": 0, "x": 0, "z": 0, "headingDeg": 0, "speedMps": 8.9, "indicator": "off" },
+        { "t": 1, "x": 0, "z": 8.9, "headingDeg": 0, "speedMps": 8.9, "indicator": "off" },
+        { "t": 1.7, "x": 0, "z": 15.1, "headingDeg": 0, "speedMps": 8.9, "indicator": "off" },
+        { "t": 3.1, "x": 0, "z": 21.1, "headingDeg": 0, "speedMps": 0.0, "indicator": "off" }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        { "ruleId": "GB.TEST.EMERGENCY_STOP", "outcome": "pass", "severity": "none", "timeS": 3.1 }
+      ]
+    },
+    {
+      "id": "pass_30mph_quick_stop",
+      "kind": "pass",
+      "description": "Cruise at 30 mph (13.4 m/s), react in 0.7 s after Stop signal at t=1, stop straight in 23 m.",
+      "environment": {
+        "pack": "suburb_practice",
+        "junctionKind": "straight",
+        "speedLimitMph": 30
+      },
+      "playerKeyframes": [
+        { "t": 0, "x": 0, "z": 0, "headingDeg": 0, "speedMps": 13.4, "indicator": "off" },
+        { "t": 1, "x": 0, "z": 13.4, "headingDeg": 0, "speedMps": 13.4, "indicator": "off" },
+        { "t": 1.7, "x": 0, "z": 22.8, "headingDeg": 0, "speedMps": 13.4, "indicator": "off" },
+        { "t": 3.8, "x": 0, "z": 36.8, "headingDeg": 0, "speedMps": 0.0, "indicator": "off" }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        { "ruleId": "GB.TEST.EMERGENCY_STOP", "outcome": "pass", "severity": "none", "timeS": 3.1 }
+      ]
+    },
+    {
+      "id": "minor_slow_reaction_18s",
+      "kind": "minor",
+      "description": "Cruise at 30 mph (13.4 m/s), slow 1.8 s reaction after Stop signal before firm braking.",
+      "environment": {
+        "pack": "suburb_practice",
+        "junctionKind": "straight",
+        "speedLimitMph": 30
+      },
+      "playerKeyframes": [
+        { "t": 0, "x": 0, "z": 0, "headingDeg": 0, "speedMps": 13.4, "indicator": "off" },
+        { "t": 1, "x": 0, "z": 13.4, "headingDeg": 0, "speedMps": 13.4, "indicator": "off" },
+        { "t": 2.8, "x": 0, "z": 37.5, "headingDeg": 0, "speedMps": 13.4, "indicator": "off" },
+        { "t": 4.9, "x": 0, "z": 51.5, "headingDeg": 0, "speedMps": 0.0, "indicator": "off" }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        { "ruleId": "GB.TEST.EMERGENCY_STOP", "outcome": "fault", "severity": "Driving", "timeS": 4.9 }
+      ]
+    },
+    {
+      "id": "serious_swerve_and_slow_30s",
+      "kind": "serious",
+      "description": "Cruise at 30 mph (13.4 m/s), 3.0 s delayed reaction and 2.2 m sideways swerve.",
+      "environment": {
+        "pack": "rural_practice",
+        "junctionKind": "straight",
+        "speedLimitMph": 30
+      },
+      "playerKeyframes": [
+        { "t": 0, "x": 0, "z": 0, "headingDeg": 0, "speedMps": 13.4, "indicator": "off" },
+        { "t": 1, "x": 0, "z": 13.4, "headingDeg": 0, "speedMps": 13.4, "indicator": "off" },
+        { "t": 4.0, "x": 1.1, "z": 53.6, "headingDeg": 4, "speedMps": 13.4, "indicator": "off" },
+        { "t": 6.2, "x": 2.2, "z": 68.0, "headingDeg": 8, "speedMps": 0.0, "indicator": "off" }
+      ],
+      "otherUsers": [],
+      "expectedEvents": [
+        { "ruleId": "GB.TEST.EMERGENCY_STOP", "outcome": "fault", "severity": "Serious", "timeS": 6.2 }
+      ]
+    }
+  ]
+}
