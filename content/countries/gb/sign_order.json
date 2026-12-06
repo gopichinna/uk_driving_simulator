@@ -1,0 +1,2031 @@
+{
+  "signOrderFormatVersion": "0.1",
+  "country": "GB",
+  "totalSigns": 307,
+  "groups": [
+    {
+      "groupId": "stop_and_give_way",
+      "title": "Signs that tell you to stop or give way",
+      "priorityRank": 1,
+      "justification": "Critical priority rules tested on almost every theory and practical drive."
+    },
+    {
+      "groupId": "speed_limits",
+      "title": "Speed limit signs",
+      "priorityRank": 2,
+      "justification": "Mandatory speed limits and zones checked constantly in-game and on tests."
+    },
+    {
+      "groupId": "traffic_light_signals",
+      "title": "Traffic lights and crossing signals",
+      "priorityRank": 3,
+      "justification": "Essential light sequences (red, amber, green arrows, level crossings)."
+    },
+    {
+      "groupId": "no_entry_and_bans",
+      "title": "No entry, no overtaking, and turn bans",
+      "priorityRank": 4,
+      "justification": "High-stakes prohibition signs (no entry, no motor vehicles, no U-turn)."
+    },
+    {
+      "groupId": "turns_and_direction_orders",
+      "title": "Mandatory direction signs",
+      "priorityRank": 5,
+      "justification": "Compulsory turn arrows and roundabout keep-left blue circles."
+    },
+    {
+      "groupId": "roundabout_and_junction_signs",
+      "title": "Roundabout and junction direction signs",
+      "priorityRank": 6,
+      "justification": "Warning triangles for roundabouts, side roads, and crossroads."
+    },
+    {
+      "groupId": "warning_pedestrians_and_schools",
+      "title": "Warning triangles: people and crossings",
+      "priorityRank": 7,
+      "justification": "Vulnerable road users: zebra crossings, schools, and pedestrians."
+    },
+    {
+      "groupId": "warning_cyclists_animals_hazards",
+      "title": "Warning triangles: cyclists, animals, and weather",
+      "priorityRank": 8,
+      "justification": "Cyclists, horses, cattle, and everyday hazard warnings."
+    },
+    {
+      "groupId": "road_markings_across",
+      "title": "Road markings across the road",
+      "priorityRank": 9,
+      "justification": "Stop lines, give-way triangles, and box junctions."
+    },
+    {
+      "groupId": "road_markings_along",
+      "title": "Lines along the road",
+      "priorityRank": 10,
+      "justification": "Centre lines, double white lines, and hatched markings."
+    },
+    {
+      "groupId": "road_markings_lanes_and_arrows",
+      "title": "Lane arrows and painted road text",
+      "priorityRank": 11,
+      "justification": "Lane arrows, bus lanes, and cycle-box road markings."
+    },
+    {
+      "groupId": "motorway_and_lane_signals",
+      "title": "Motorway and lane control signals",
+      "priorityRank": 12,
+      "justification": "Red X, variable limits, and motorway gantry signals."
+    },
+    {
+      "groupId": "pedestrian_and_cycle_zones",
+      "title": "Pedestrian zones, school streets, and crossings",
+      "priorityRank": 13,
+      "justification": "Shared zones, pedestrianised streets, and contra-flow cycle lanes."
+    },
+    {
+      "groupId": "priority_and_narrow_roads",
+      "title": "Narrow roads, weight limits, and single tracks",
+      "priorityRank": 14,
+      "justification": "Priority over oncoming vehicles and narrow bridge signs."
+    },
+    {
+      "groupId": "warning_bends_and_junctions",
+      "title": "Warning triangles: bends and junctions",
+      "priorityRank": 15,
+      "justification": "Sharp bends, double bends, and staggered junctions."
+    },
+    {
+      "groupId": "warning_road_layout",
+      "title": "Warning triangles: road layout and hills",
+      "priorityRank": 16,
+      "justification": "Dual carriageway ends, two-way traffic, and road narrows."
+    },
+    {
+      "groupId": "warning_bridges_tunnels_water",
+      "title": "Warning triangles: bridges, tunnels, and queues",
+      "priorityRank": 17,
+      "justification": "Low bridges, hump bridges, level crossings, and quaysides."
+    },
+    {
+      "groupId": "level_crossings",
+      "title": "Level crossing signs and countdown markers",
+      "priorityRank": 18,
+      "justification": "Controlled, open, and barrier railway crossing warnings."
+    },
+    {
+      "groupId": "road_works_and_temporary",
+      "title": "Road works and temporary signs",
+      "priorityRank": 19,
+      "justification": "Temporary road works, lane closures, and loose chippings."
+    },
+    {
+      "groupId": "parking_waiting_prohibitions",
+      "title": "Waiting, stopping, and parking signs",
+      "priorityRank": 20,
+      "justification": "Yellow lines, clearways, and no-waiting / no-loading signs."
+    },
+    {
+      "groupId": "parking_lines_and_bays",
+      "title": "Kerbside parking and loading lines",
+      "priorityRank": 21,
+      "justification": "Controlled parking zones, permit bays, and Blue Badge bays."
+    },
+    {
+      "groupId": "compulsory_lanes_and_routes",
+      "title": "Bus, cycle, and tram lanes",
+      "priorityRank": 22,
+      "justification": "Bus-only, cycle-only, and tram-only route signs."
+    },
+    {
+      "groupId": "vehicle_and_size_bans",
+      "title": "Vehicle type and size limits",
+      "priorityRank": 23,
+      "justification": "Height, width, weight, and HGV restrictions."
+    },
+    {
+      "groupId": "direction_motorway_signs",
+      "title": "Motorway signs and countdown markers",
+      "priorityRank": 24,
+      "justification": "Blue motorway exit and route confirmation signs."
+    },
+    {
+      "groupId": "direction_primary_and_local",
+      "title": "Direction signs: primary, local, and tourist",
+      "priorityRank": 25,
+      "justification": "Green primary-route and white local direction signs."
+    },
+    {
+      "groupId": "information_urban_and_zones",
+      "title": "Information signs: urban roads and zones",
+      "priorityRank": 26,
+      "justification": "One-way, no-through-road, and Home Zone information."
+    },
+    {
+      "groupId": "information_facilities_and_routes",
+      "title": "Information signs: facilities and cycle routes",
+      "priorityRank": 27,
+      "justification": "Hospital, services, passing places, and tourist signs."
+    },
+    {
+      "groupId": "officer_and_patrol_signals",
+      "title": "Police, traffic officer, and patrol signals",
+      "priorityRank": 28,
+      "justification": "Police, traffic officer, and school crossing patrol signals."
+    },
+    {
+      "groupId": "supplementary_plates",
+      "title": "Supplementary plates under signs",
+      "priorityRank": 29,
+      "justification": "Distance, time, and vehicle-class plates under main signs."
+    },
+    {
+      "groupId": "vehicle_markings",
+      "title": "Vehicle plates, beacons, and hazard markings",
+      "priorityRank": 30,
+      "justification": "L-plates, hazardous goods orange plates, and long-vehicle markers."
+    }
+  ],
+  "order": [
+    {
+      "rank": 1,
+      "signId": "GB.SIGN.GIVE_WAY",
+      "groupId": "stop_and_give_way",
+      "difficulty": 1
+    },
+    {
+      "rank": 2,
+      "signId": "GB.SIGN.GIVE_WAY_LINE_BROKEN",
+      "groupId": "stop_and_give_way",
+      "difficulty": 1
+    },
+    {
+      "rank": 3,
+      "signId": "GB.SIGN.GIVE_WAY_TRIANGLE_MARKING",
+      "groupId": "stop_and_give_way",
+      "difficulty": 1
+    },
+    {
+      "rank": 4,
+      "signId": "GB.SIGN.SCHOOL_PATROL_STOP",
+      "groupId": "stop_and_give_way",
+      "difficulty": 1
+    },
+    {
+      "rank": 5,
+      "signId": "GB.SIGN.STOP",
+      "groupId": "stop_and_give_way",
+      "difficulty": 1
+    },
+    {
+      "rank": 6,
+      "signId": "GB.SIGN.STOP_LINE_SOLID",
+      "groupId": "stop_and_give_way",
+      "difficulty": 1
+    },
+    {
+      "rank": 7,
+      "signId": "GB.SIGN.GIVE_WAY_ONCOMING",
+      "groupId": "stop_and_give_way",
+      "difficulty": 2
+    },
+    {
+      "rank": 8,
+      "signId": "GB.SIGN.PRIORITY_ONCOMING",
+      "groupId": "stop_and_give_way",
+      "difficulty": 2
+    },
+    {
+      "rank": 9,
+      "signId": "GB.SIGN.NATIONAL_SPEED_LIMIT",
+      "groupId": "speed_limits",
+      "difficulty": 1
+    },
+    {
+      "rank": 10,
+      "signId": "GB.SIGN.SPEED_20",
+      "groupId": "speed_limits",
+      "difficulty": 1
+    },
+    {
+      "rank": 11,
+      "signId": "GB.SIGN.SPEED_30",
+      "groupId": "speed_limits",
+      "difficulty": 1
+    },
+    {
+      "rank": 12,
+      "signId": "GB.SIGN.SPEED_40",
+      "groupId": "speed_limits",
+      "difficulty": 1
+    },
+    {
+      "rank": 13,
+      "signId": "GB.SIGN.SPEED_50",
+      "groupId": "speed_limits",
+      "difficulty": 1
+    },
+    {
+      "rank": 14,
+      "signId": "GB.SIGN.SPEED_60",
+      "groupId": "speed_limits",
+      "difficulty": 1
+    },
+    {
+      "rank": 15,
+      "signId": "GB.SIGN.SPEED_70",
+      "groupId": "speed_limits",
+      "difficulty": 1
+    },
+    {
+      "rank": 16,
+      "signId": "GB.SIGN.ZONE_20",
+      "groupId": "speed_limits",
+      "difficulty": 1
+    },
+    {
+      "rank": 17,
+      "signId": "GB.SIGN.MIN_SPEED_30",
+      "groupId": "speed_limits",
+      "difficulty": 2
+    },
+    {
+      "rank": 18,
+      "signId": "GB.SIGN.ZONE_20_END",
+      "groupId": "speed_limits",
+      "difficulty": 2
+    },
+    {
+      "rank": 19,
+      "signId": "GB.SIGN.LIGHT_AMBER",
+      "groupId": "traffic_light_signals",
+      "difficulty": 1
+    },
+    {
+      "rank": 20,
+      "signId": "GB.SIGN.LIGHT_GREEN",
+      "groupId": "traffic_light_signals",
+      "difficulty": 1
+    },
+    {
+      "rank": 21,
+      "signId": "GB.SIGN.LIGHT_GREEN_ARROW",
+      "groupId": "traffic_light_signals",
+      "difficulty": 1
+    },
+    {
+      "rank": 22,
+      "signId": "GB.SIGN.LIGHT_RED",
+      "groupId": "traffic_light_signals",
+      "difficulty": 1
+    },
+    {
+      "rank": 23,
+      "signId": "GB.SIGN.LIGHT_RED_AMBER",
+      "groupId": "traffic_light_signals",
+      "difficulty": 1
+    },
+    {
+      "rank": 24,
+      "signId": "GB.SIGN.PED_GREEN_MAN",
+      "groupId": "traffic_light_signals",
+      "difficulty": 1
+    },
+    {
+      "rank": 25,
+      "signId": "GB.SIGN.PED_RED_MAN",
+      "groupId": "traffic_light_signals",
+      "difficulty": 1
+    },
+    {
+      "rank": 26,
+      "signId": "GB.SIGN.CYCLE_TRAFFIC_LIGHT",
+      "groupId": "traffic_light_signals",
+      "difficulty": 2
+    },
+    {
+      "rank": 27,
+      "signId": "GB.SIGN.PUFFIN_WAIT_BOX",
+      "groupId": "traffic_light_signals",
+      "difficulty": 2
+    },
+    {
+      "rank": 28,
+      "signId": "GB.SIGN.BUS_SIGNAL_BAR",
+      "groupId": "traffic_light_signals",
+      "difficulty": 3
+    },
+    {
+      "rank": 29,
+      "signId": "GB.SIGN.NO_ENTRY",
+      "groupId": "no_entry_and_bans",
+      "difficulty": 1
+    },
+    {
+      "rank": 30,
+      "signId": "GB.SIGN.NO_LEFT_TURN",
+      "groupId": "no_entry_and_bans",
+      "difficulty": 1
+    },
+    {
+      "rank": 31,
+      "signId": "GB.SIGN.NO_MOTOR_VEHICLES",
+      "groupId": "no_entry_and_bans",
+      "difficulty": 1
+    },
+    {
+      "rank": 32,
+      "signId": "GB.SIGN.NO_OVERTAKING",
+      "groupId": "no_entry_and_bans",
+      "difficulty": 1
+    },
+    {
+      "rank": 33,
+      "signId": "GB.SIGN.NO_RIGHT_TURN",
+      "groupId": "no_entry_and_bans",
+      "difficulty": 1
+    },
+    {
+      "rank": 34,
+      "signId": "GB.SIGN.NO_U_TURNS",
+      "groupId": "no_entry_and_bans",
+      "difficulty": 1
+    },
+    {
+      "rank": 35,
+      "signId": "GB.SIGN.NO_VEHICLES",
+      "groupId": "no_entry_and_bans",
+      "difficulty": 1
+    },
+    {
+      "rank": 36,
+      "signId": "GB.SIGN.END_NO_OVERTAKING",
+      "groupId": "no_entry_and_bans",
+      "difficulty": 2
+    },
+    {
+      "rank": 37,
+      "signId": "GB.SIGN.NO_CARS_MOTORCYCLES",
+      "groupId": "no_entry_and_bans",
+      "difficulty": 2
+    },
+    {
+      "rank": 38,
+      "signId": "GB.SIGN.NO_MOTORCYCLES",
+      "groupId": "no_entry_and_bans",
+      "difficulty": 2
+    },
+    {
+      "rank": 39,
+      "signId": "GB.SIGN.AHEAD_ONLY",
+      "groupId": "turns_and_direction_orders",
+      "difficulty": 1
+    },
+    {
+      "rank": 40,
+      "signId": "GB.SIGN.KEEP_LEFT",
+      "groupId": "turns_and_direction_orders",
+      "difficulty": 1
+    },
+    {
+      "rank": 41,
+      "signId": "GB.SIGN.KEEP_RIGHT",
+      "groupId": "turns_and_direction_orders",
+      "difficulty": 1
+    },
+    {
+      "rank": 42,
+      "signId": "GB.SIGN.MINI_ROUNDABOUT_ORDER",
+      "groupId": "turns_and_direction_orders",
+      "difficulty": 1
+    },
+    {
+      "rank": 43,
+      "signId": "GB.SIGN.ONE_WAY",
+      "groupId": "turns_and_direction_orders",
+      "difficulty": 1
+    },
+    {
+      "rank": 44,
+      "signId": "GB.SIGN.TURN_LEFT_ONLY",
+      "groupId": "turns_and_direction_orders",
+      "difficulty": 1
+    },
+    {
+      "rank": 45,
+      "signId": "GB.SIGN.TURN_RIGHT_ONLY",
+      "groupId": "turns_and_direction_orders",
+      "difficulty": 1
+    },
+    {
+      "rank": 46,
+      "signId": "GB.SIGN.PASS_EITHER_SIDE",
+      "groupId": "turns_and_direction_orders",
+      "difficulty": 2
+    },
+    {
+      "rank": 47,
+      "signId": "GB.SIGN.TURN_LEFT_AHEAD",
+      "groupId": "turns_and_direction_orders",
+      "difficulty": 2
+    },
+    {
+      "rank": 48,
+      "signId": "GB.SIGN.TURN_RIGHT_AHEAD",
+      "groupId": "turns_and_direction_orders",
+      "difficulty": 2
+    },
+    {
+      "rank": 49,
+      "signId": "GB.SIGN.ROUNDABOUT_MAP_GREEN",
+      "groupId": "roundabout_and_junction_signs",
+      "difficulty": 1
+    },
+    {
+      "rank": 50,
+      "signId": "GB.SIGN.ROUNDABOUT_MAP_WHITE",
+      "groupId": "roundabout_and_junction_signs",
+      "difficulty": 1
+    },
+    {
+      "rank": 51,
+      "signId": "GB.SIGN.SHARP_DEVIATION_CHEVRON",
+      "groupId": "roundabout_and_junction_signs",
+      "difficulty": 1
+    },
+    {
+      "rank": 52,
+      "signId": "GB.SIGN.JUNCTION_ON_BEND",
+      "groupId": "roundabout_and_junction_signs",
+      "difficulty": 2
+    },
+    {
+      "rank": 53,
+      "signId": "GB.SIGN.LANE_CLOSED_T_BAR",
+      "groupId": "roundabout_and_junction_signs",
+      "difficulty": 2
+    },
+    {
+      "rank": 54,
+      "signId": "GB.SIGN.MINI_ROUNDABOUT_WARNING",
+      "groupId": "roundabout_and_junction_signs",
+      "difficulty": 2
+    },
+    {
+      "rank": 55,
+      "signId": "GB.SIGN.MWY_QUEUES_MATRIX",
+      "groupId": "roundabout_and_junction_signs",
+      "difficulty": 2
+    },
+    {
+      "rank": 56,
+      "signId": "GB.SIGN.NO_VEHICLES_EXCEPT_ACCESS",
+      "groupId": "roundabout_and_junction_signs",
+      "difficulty": 2
+    },
+    {
+      "rank": 57,
+      "signId": "GB.SIGN.SLIP_ROAD_MERGE_SIGN",
+      "groupId": "roundabout_and_junction_signs",
+      "difficulty": 2
+    },
+    {
+      "rank": 58,
+      "signId": "GB.SIGN.STAGGERED_LEFT_RIGHT",
+      "groupId": "roundabout_and_junction_signs",
+      "difficulty": 2
+    },
+    {
+      "rank": 59,
+      "signId": "GB.SIGN.PEDESTRIANS_IN_ROAD",
+      "groupId": "warning_pedestrians_and_schools",
+      "difficulty": 1
+    },
+    {
+      "rank": 60,
+      "signId": "GB.SIGN.PEDESTRIAN_CROSSING_AHEAD",
+      "groupId": "warning_pedestrians_and_schools",
+      "difficulty": 1
+    },
+    {
+      "rank": 61,
+      "signId": "GB.SIGN.SCHOOL_CHILDREN",
+      "groupId": "warning_pedestrians_and_schools",
+      "difficulty": 1
+    },
+    {
+      "rank": 62,
+      "signId": "GB.SIGN.TRAFFIC_SIGNALS_AHEAD",
+      "groupId": "warning_pedestrians_and_schools",
+      "difficulty": 1
+    },
+    {
+      "rank": 63,
+      "signId": "GB.SIGN.DISABLED_PEDESTRIANS",
+      "groupId": "warning_pedestrians_and_schools",
+      "difficulty": 2
+    },
+    {
+      "rank": 64,
+      "signId": "GB.SIGN.ELDERLY_PEDESTRIANS",
+      "groupId": "warning_pedestrians_and_schools",
+      "difficulty": 2
+    },
+    {
+      "rank": 65,
+      "signId": "GB.SIGN.PLAYGROUND_AHEAD",
+      "groupId": "warning_pedestrians_and_schools",
+      "difficulty": 2
+    },
+    {
+      "rank": 66,
+      "signId": "GB.SIGN.SCHOOL_PATROL_AHEAD",
+      "groupId": "warning_pedestrians_and_schools",
+      "difficulty": 2
+    },
+    {
+      "rank": 67,
+      "signId": "GB.SIGN.SIGNALS_NOT_IN_USE",
+      "groupId": "warning_pedestrians_and_schools",
+      "difficulty": 2
+    },
+    {
+      "rank": 68,
+      "signId": "GB.SIGN.WORDED_SLOW_AHEAD",
+      "groupId": "warning_pedestrians_and_schools",
+      "difficulty": 2
+    },
+    {
+      "rank": 69,
+      "signId": "GB.SIGN.CYCLE_ROUTE_AHEAD",
+      "groupId": "warning_cyclists_animals_hazards",
+      "difficulty": 1
+    },
+    {
+      "rank": 70,
+      "signId": "GB.SIGN.SLIPPERY_ROAD",
+      "groupId": "warning_cyclists_animals_hazards",
+      "difficulty": 1
+    },
+    {
+      "rank": 71,
+      "signId": "GB.SIGN.ACCOMPANIED_HORSES",
+      "groupId": "warning_cyclists_animals_hazards",
+      "difficulty": 2
+    },
+    {
+      "rank": 72,
+      "signId": "GB.SIGN.CATTLE_CROSSING",
+      "groupId": "warning_cyclists_animals_hazards",
+      "difficulty": 2
+    },
+    {
+      "rank": 73,
+      "signId": "GB.SIGN.FALLING_ROCKS",
+      "groupId": "warning_cyclists_animals_hazards",
+      "difficulty": 2
+    },
+    {
+      "rank": 74,
+      "signId": "GB.SIGN.HORSES_PONIES",
+      "groupId": "warning_cyclists_animals_hazards",
+      "difficulty": 2
+    },
+    {
+      "rank": 75,
+      "signId": "GB.SIGN.QUAYSIDE_RIVER_BANK",
+      "groupId": "warning_cyclists_animals_hazards",
+      "difficulty": 2
+    },
+    {
+      "rank": 76,
+      "signId": "GB.SIGN.SHEEP_CROSSING",
+      "groupId": "warning_cyclists_animals_hazards",
+      "difficulty": 2
+    },
+    {
+      "rank": 77,
+      "signId": "GB.SIGN.SIDE_WINDS",
+      "groupId": "warning_cyclists_animals_hazards",
+      "difficulty": 2
+    },
+    {
+      "rank": 78,
+      "signId": "GB.SIGN.WILD_ANIMALS",
+      "groupId": "warning_cyclists_animals_hazards",
+      "difficulty": 2
+    },
+    {
+      "rank": 79,
+      "signId": "GB.SIGN.LOW_FLYING_AIRCRAFT",
+      "groupId": "warning_cyclists_animals_hazards",
+      "difficulty": 3
+    },
+    {
+      "rank": 80,
+      "signId": "GB.SIGN.WILD_FOWL",
+      "groupId": "warning_cyclists_animals_hazards",
+      "difficulty": 3
+    },
+    {
+      "rank": 81,
+      "signId": "GB.SIGN.ASL_CYCLE_BOX",
+      "groupId": "road_markings_across",
+      "difficulty": 1
+    },
+    {
+      "rank": 82,
+      "signId": "GB.SIGN.BOX_JUNCTION_YELLOW",
+      "groupId": "road_markings_across",
+      "difficulty": 1
+    },
+    {
+      "rank": 83,
+      "signId": "GB.SIGN.KEEP_CLEAR_WHITE",
+      "groupId": "road_markings_across",
+      "difficulty": 1
+    },
+    {
+      "rank": 84,
+      "signId": "GB.SIGN.PED_CROSSING_ZIGZAG",
+      "groupId": "road_markings_across",
+      "difficulty": 1
+    },
+    {
+      "rank": 85,
+      "signId": "GB.SIGN.SCHOOL_KEEP_CLEAR_ZIGZAG",
+      "groupId": "road_markings_across",
+      "difficulty": 1
+    },
+    {
+      "rank": 86,
+      "signId": "GB.SIGN.STOP_LINE_LIGHTS",
+      "groupId": "road_markings_across",
+      "difficulty": 1
+    },
+    {
+      "rank": 87,
+      "signId": "GB.SIGN.STOP_WORD_MARKING",
+      "groupId": "road_markings_across",
+      "difficulty": 1
+    },
+    {
+      "rank": 88,
+      "signId": "GB.SIGN.ZEBRA_STRIPES",
+      "groupId": "road_markings_across",
+      "difficulty": 1
+    },
+    {
+      "rank": 89,
+      "signId": "GB.SIGN.GIVE_WAY_CYCLE_TRACK",
+      "groupId": "road_markings_across",
+      "difficulty": 2
+    },
+    {
+      "rank": 90,
+      "signId": "GB.SIGN.SPEED_CAMERA_MARKING",
+      "groupId": "road_markings_across",
+      "difficulty": 2
+    },
+    {
+      "rank": 91,
+      "signId": "GB.SIGN.CENTRE_LINE_BROKEN",
+      "groupId": "road_markings_along",
+      "difficulty": 1
+    },
+    {
+      "rank": 92,
+      "signId": "GB.SIGN.DOUBLE_WHITE_BOTH_SOLID",
+      "groupId": "road_markings_along",
+      "difficulty": 1
+    },
+    {
+      "rank": 93,
+      "signId": "GB.SIGN.DOUBLE_WHITE_BROKEN_NEAR",
+      "groupId": "road_markings_along",
+      "difficulty": 1
+    },
+    {
+      "rank": 94,
+      "signId": "GB.SIGN.DOUBLE_WHITE_SOLID_NEAR",
+      "groupId": "road_markings_along",
+      "difficulty": 1
+    },
+    {
+      "rank": 95,
+      "signId": "GB.SIGN.EDGE_LINE_SOLID",
+      "groupId": "road_markings_along",
+      "difficulty": 1
+    },
+    {
+      "rank": 96,
+      "signId": "GB.SIGN.HAZARD_WARNING_LINE",
+      "groupId": "road_markings_along",
+      "difficulty": 1
+    },
+    {
+      "rank": 97,
+      "signId": "GB.SIGN.LANE_LINE_BROKEN",
+      "groupId": "road_markings_along",
+      "difficulty": 1
+    },
+    {
+      "rank": 98,
+      "signId": "GB.SIGN.CHEVRON_MARKINGS",
+      "groupId": "road_markings_along",
+      "difficulty": 2
+    },
+    {
+      "rank": 99,
+      "signId": "GB.SIGN.HATCHED_BROKEN_BORDER",
+      "groupId": "road_markings_along",
+      "difficulty": 2
+    },
+    {
+      "rank": 100,
+      "signId": "GB.SIGN.HATCHED_SOLID_BORDER",
+      "groupId": "road_markings_along",
+      "difficulty": 2
+    },
+    {
+      "rank": 101,
+      "signId": "GB.SIGN.RAISED_RIB_EDGE",
+      "groupId": "road_markings_along",
+      "difficulty": 2
+    },
+    {
+      "rank": 102,
+      "signId": "GB.SIGN.RUMBLE_STRIPS",
+      "groupId": "road_markings_along",
+      "difficulty": 2
+    },
+    {
+      "rank": 103,
+      "signId": "GB.SIGN.BUS_LANE_SOLID_LINE",
+      "groupId": "road_markings_lanes_and_arrows",
+      "difficulty": 1
+    },
+    {
+      "rank": 104,
+      "signId": "GB.SIGN.CYCLE_LANE_BROKEN_LINE",
+      "groupId": "road_markings_lanes_and_arrows",
+      "difficulty": 1
+    },
+    {
+      "rank": 105,
+      "signId": "GB.SIGN.CYCLE_LANE_SOLID_LINE",
+      "groupId": "road_markings_lanes_and_arrows",
+      "difficulty": 1
+    },
+    {
+      "rank": 106,
+      "signId": "GB.SIGN.LANE_ARROW_AHEAD",
+      "groupId": "road_markings_lanes_and_arrows",
+      "difficulty": 1
+    },
+    {
+      "rank": 107,
+      "signId": "GB.SIGN.LANE_ARROW_TURN",
+      "groupId": "road_markings_lanes_and_arrows",
+      "difficulty": 1
+    },
+    {
+      "rank": 108,
+      "signId": "GB.SIGN.MINI_ROUNDABOUT_MARKING",
+      "groupId": "road_markings_lanes_and_arrows",
+      "difficulty": 1
+    },
+    {
+      "rank": 109,
+      "signId": "GB.SIGN.ROAD_BUS_TAXI_TEXT",
+      "groupId": "road_markings_lanes_and_arrows",
+      "difficulty": 1
+    },
+    {
+      "rank": 110,
+      "signId": "GB.SIGN.ROAD_SLOW_TEXT",
+      "groupId": "road_markings_lanes_and_arrows",
+      "difficulty": 1
+    },
+    {
+      "rank": 111,
+      "signId": "GB.SIGN.ROAD_SPEED_ROUNDEL",
+      "groupId": "road_markings_lanes_and_arrows",
+      "difficulty": 1
+    },
+    {
+      "rank": 112,
+      "signId": "GB.SIGN.LANE_DROP_ARROW",
+      "groupId": "road_markings_lanes_and_arrows",
+      "difficulty": 2
+    },
+    {
+      "rank": 113,
+      "signId": "GB.SIGN.MWY_AMBER_FLASH",
+      "groupId": "motorway_and_lane_signals",
+      "difficulty": 1
+    },
+    {
+      "rank": 114,
+      "signId": "GB.SIGN.MWY_RED_X",
+      "groupId": "motorway_and_lane_signals",
+      "difficulty": 1
+    },
+    {
+      "rank": 115,
+      "signId": "GB.SIGN.SMART_MWY_VARIABLE",
+      "groupId": "motorway_and_lane_signals",
+      "difficulty": 1
+    },
+    {
+      "rank": 116,
+      "signId": "GB.SIGN.WIG_WAG_RED",
+      "groupId": "motorway_and_lane_signals",
+      "difficulty": 1
+    },
+    {
+      "rank": 117,
+      "signId": "GB.SIGN.LANE_MOVE_WHITE_DIAGONAL",
+      "groupId": "motorway_and_lane_signals",
+      "difficulty": 2
+    },
+    {
+      "rank": 118,
+      "signId": "GB.SIGN.LANE_OPEN_GREEN_ARROW",
+      "groupId": "motorway_and_lane_signals",
+      "difficulty": 2
+    },
+    {
+      "rank": 119,
+      "signId": "GB.SIGN.MWY_FOG_ICE_MATRIX",
+      "groupId": "motorway_and_lane_signals",
+      "difficulty": 2
+    },
+    {
+      "rank": 120,
+      "signId": "GB.SIGN.MWY_MATRIX_CHANGE_LANE",
+      "groupId": "motorway_and_lane_signals",
+      "difficulty": 2
+    },
+    {
+      "rank": 121,
+      "signId": "GB.SIGN.MWY_MATRIX_END",
+      "groupId": "motorway_and_lane_signals",
+      "difficulty": 2
+    },
+    {
+      "rank": 122,
+      "signId": "GB.SIGN.MWY_MATRIX_SPEED",
+      "groupId": "motorway_and_lane_signals",
+      "difficulty": 2
+    },
+    {
+      "rank": 123,
+      "signId": "GB.SIGN.PEDESTRIAN_ZONE_ENTRY",
+      "groupId": "pedestrian_and_cycle_zones",
+      "difficulty": 1
+    },
+    {
+      "rank": 124,
+      "signId": "GB.SIGN.SCHOOL_STREET_SIGN",
+      "groupId": "pedestrian_and_cycle_zones",
+      "difficulty": 1
+    },
+    {
+      "rank": 125,
+      "signId": "GB.SIGN.CYCLE_CONTRAFLOW",
+      "groupId": "pedestrian_and_cycle_zones",
+      "difficulty": 2
+    },
+    {
+      "rank": 126,
+      "signId": "GB.SIGN.PEDESTRIAN_ZONE_END",
+      "groupId": "pedestrian_and_cycle_zones",
+      "difficulty": 2
+    },
+    {
+      "rank": 127,
+      "signId": "GB.SIGN.PLAY_STREET_SIGN",
+      "groupId": "pedestrian_and_cycle_zones",
+      "difficulty": 2
+    },
+    {
+      "rank": 128,
+      "signId": "GB.SIGN.PUFFIN_CROSSING_SIGN",
+      "groupId": "pedestrian_and_cycle_zones",
+      "difficulty": 2
+    },
+    {
+      "rank": 129,
+      "signId": "GB.SIGN.QUIET_LANE_SIGN",
+      "groupId": "pedestrian_and_cycle_zones",
+      "difficulty": 2
+    },
+    {
+      "rank": 130,
+      "signId": "GB.SIGN.TOUCAN_CROSSING_SIGN",
+      "groupId": "pedestrian_and_cycle_zones",
+      "difficulty": 2
+    },
+    {
+      "rank": 131,
+      "signId": "GB.SIGN.NO_MOTORCYCLES_BUS_LANE",
+      "groupId": "pedestrian_and_cycle_zones",
+      "difficulty": 3
+    },
+    {
+      "rank": 132,
+      "signId": "GB.SIGN.PEGASUS_CROSSING_SIGN",
+      "groupId": "pedestrian_and_cycle_zones",
+      "difficulty": 3
+    },
+    {
+      "rank": 133,
+      "signId": "GB.SIGN.END_DUAL_CARRIAGEWAY_ORDER",
+      "groupId": "priority_and_narrow_roads",
+      "difficulty": 2
+    },
+    {
+      "rank": 134,
+      "signId": "GB.SIGN.LENGTH_LIMIT",
+      "groupId": "priority_and_narrow_roads",
+      "difficulty": 2
+    },
+    {
+      "rank": 135,
+      "signId": "GB.SIGN.NO_TRAILERS",
+      "groupId": "priority_and_narrow_roads",
+      "difficulty": 2
+    },
+    {
+      "rank": 136,
+      "signId": "GB.SIGN.PASSING_PLACE_AHEAD",
+      "groupId": "priority_and_narrow_roads",
+      "difficulty": 2
+    },
+    {
+      "rank": 137,
+      "signId": "GB.SIGN.SINGLE_TRACK_ROAD",
+      "groupId": "priority_and_narrow_roads",
+      "difficulty": 2
+    },
+    {
+      "rank": 138,
+      "signId": "GB.SIGN.SPEED_10",
+      "groupId": "priority_and_narrow_roads",
+      "difficulty": 2
+    },
+    {
+      "rank": 139,
+      "signId": "GB.SIGN.UNSUITABLE_FOR_HGV",
+      "groupId": "priority_and_narrow_roads",
+      "difficulty": 2
+    },
+    {
+      "rank": 140,
+      "signId": "GB.SIGN.WEAK_BRIDGE_WEIGHT",
+      "groupId": "priority_and_narrow_roads",
+      "difficulty": 2
+    },
+    {
+      "rank": 141,
+      "signId": "GB.SIGN.AXLE_WEIGHT_LIMIT",
+      "groupId": "priority_and_narrow_roads",
+      "difficulty": 3
+    },
+    {
+      "rank": 142,
+      "signId": "GB.SIGN.NO_THROUGH_FOR_HGV",
+      "groupId": "priority_and_narrow_roads",
+      "difficulty": 3
+    },
+    {
+      "rank": 143,
+      "signId": "GB.SIGN.BEND_LEFT",
+      "groupId": "warning_bends_and_junctions",
+      "difficulty": 1
+    },
+    {
+      "rank": 144,
+      "signId": "GB.SIGN.BEND_RIGHT",
+      "groupId": "warning_bends_and_junctions",
+      "difficulty": 1
+    },
+    {
+      "rank": 145,
+      "signId": "GB.SIGN.CROSSROADS_AHEAD",
+      "groupId": "warning_bends_and_junctions",
+      "difficulty": 1
+    },
+    {
+      "rank": 146,
+      "signId": "GB.SIGN.DOUBLE_BEND_LEFT",
+      "groupId": "warning_bends_and_junctions",
+      "difficulty": 1
+    },
+    {
+      "rank": 147,
+      "signId": "GB.SIGN.DOUBLE_BEND_RIGHT",
+      "groupId": "warning_bends_and_junctions",
+      "difficulty": 1
+    },
+    {
+      "rank": 148,
+      "signId": "GB.SIGN.ROUNDABOUT_AHEAD",
+      "groupId": "warning_bends_and_junctions",
+      "difficulty": 1
+    },
+    {
+      "rank": 149,
+      "signId": "GB.SIGN.SIDE_ROAD_LEFT",
+      "groupId": "warning_bends_and_junctions",
+      "difficulty": 1
+    },
+    {
+      "rank": 150,
+      "signId": "GB.SIGN.SIDE_ROAD_RIGHT",
+      "groupId": "warning_bends_and_junctions",
+      "difficulty": 1
+    },
+    {
+      "rank": 151,
+      "signId": "GB.SIGN.MERGE_FROM_LEFT",
+      "groupId": "warning_bends_and_junctions",
+      "difficulty": 2
+    },
+    {
+      "rank": 152,
+      "signId": "GB.SIGN.MERGE_INTO_MAIN",
+      "groupId": "warning_bends_and_junctions",
+      "difficulty": 2
+    },
+    {
+      "rank": 153,
+      "signId": "GB.SIGN.STAGGERED_JUNCTION",
+      "groupId": "warning_bends_and_junctions",
+      "difficulty": 2
+    },
+    {
+      "rank": 154,
+      "signId": "GB.SIGN.T_JUNCTION_PRIORITY",
+      "groupId": "warning_bends_and_junctions",
+      "difficulty": 2
+    },
+    {
+      "rank": 155,
+      "signId": "GB.SIGN.DUAL_CARRIAGEWAY_ENDS",
+      "groupId": "warning_road_layout",
+      "difficulty": 1
+    },
+    {
+      "rank": 156,
+      "signId": "GB.SIGN.ROAD_HUMP",
+      "groupId": "warning_road_layout",
+      "difficulty": 1
+    },
+    {
+      "rank": 157,
+      "signId": "GB.SIGN.ROAD_NARROWS_BOTH",
+      "groupId": "warning_road_layout",
+      "difficulty": 1
+    },
+    {
+      "rank": 158,
+      "signId": "GB.SIGN.ROAD_NARROWS_LEFT",
+      "groupId": "warning_road_layout",
+      "difficulty": 1
+    },
+    {
+      "rank": 159,
+      "signId": "GB.SIGN.ROAD_NARROWS_RIGHT",
+      "groupId": "warning_road_layout",
+      "difficulty": 1
+    },
+    {
+      "rank": 160,
+      "signId": "GB.SIGN.STEEP_HILL_DOWN",
+      "groupId": "warning_road_layout",
+      "difficulty": 1
+    },
+    {
+      "rank": 161,
+      "signId": "GB.SIGN.STEEP_HILL_UP",
+      "groupId": "warning_road_layout",
+      "difficulty": 1
+    },
+    {
+      "rank": 162,
+      "signId": "GB.SIGN.TWO_WAY_TRAFFIC_AHEAD",
+      "groupId": "warning_road_layout",
+      "difficulty": 1
+    },
+    {
+      "rank": 163,
+      "signId": "GB.SIGN.UNEVEN_ROAD",
+      "groupId": "warning_road_layout",
+      "difficulty": 1
+    },
+    {
+      "rank": 164,
+      "signId": "GB.SIGN.TWO_WAY_CROSSES_ONE_WAY",
+      "groupId": "warning_road_layout",
+      "difficulty": 2
+    },
+    {
+      "rank": 165,
+      "signId": "GB.SIGN.HUMP_BRIDGE",
+      "groupId": "warning_bridges_tunnels_water",
+      "difficulty": 1
+    },
+    {
+      "rank": 166,
+      "signId": "GB.SIGN.OTHER_DANGER",
+      "groupId": "warning_bridges_tunnels_water",
+      "difficulty": 1
+    },
+    {
+      "rank": 167,
+      "signId": "GB.SIGN.QUEUES_LIKELY",
+      "groupId": "warning_bridges_tunnels_water",
+      "difficulty": 1
+    },
+    {
+      "rank": 168,
+      "signId": "GB.SIGN.FORD_AHEAD",
+      "groupId": "warning_bridges_tunnels_water",
+      "difficulty": 2
+    },
+    {
+      "rank": 169,
+      "signId": "GB.SIGN.ICE_SNOWDRIFT",
+      "groupId": "warning_bridges_tunnels_water",
+      "difficulty": 2
+    },
+    {
+      "rank": 170,
+      "signId": "GB.SIGN.LOW_BRIDGE_ARCH",
+      "groupId": "warning_bridges_tunnels_water",
+      "difficulty": 2
+    },
+    {
+      "rank": 171,
+      "signId": "GB.SIGN.OPENING_BRIDGE",
+      "groupId": "warning_bridges_tunnels_water",
+      "difficulty": 2
+    },
+    {
+      "rank": 172,
+      "signId": "GB.SIGN.OVERHEAD_CABLE",
+      "groupId": "warning_bridges_tunnels_water",
+      "difficulty": 2
+    },
+    {
+      "rank": 173,
+      "signId": "GB.SIGN.TUNNEL_AHEAD",
+      "groupId": "warning_bridges_tunnels_water",
+      "difficulty": 2
+    },
+    {
+      "rank": 174,
+      "signId": "GB.SIGN.LOW_BRIDGE_WIDTH",
+      "groupId": "warning_bridges_tunnels_water",
+      "difficulty": 3
+    },
+    {
+      "rank": 175,
+      "signId": "GB.SIGN.LC_TWIN_RED_LIGHTS",
+      "groupId": "level_crossings",
+      "difficulty": 1
+    },
+    {
+      "rank": 176,
+      "signId": "GB.SIGN.LC_WITHOUT_BARRIER",
+      "groupId": "level_crossings",
+      "difficulty": 1
+    },
+    {
+      "rank": 177,
+      "signId": "GB.SIGN.LC_WITH_BARRIER",
+      "groupId": "level_crossings",
+      "difficulty": 1
+    },
+    {
+      "rank": 178,
+      "signId": "GB.SIGN.LC_COUNTDOWN_100",
+      "groupId": "level_crossings",
+      "difficulty": 2
+    },
+    {
+      "rank": 179,
+      "signId": "GB.SIGN.LC_COUNTDOWN_200",
+      "groupId": "level_crossings",
+      "difficulty": 2
+    },
+    {
+      "rank": 180,
+      "signId": "GB.SIGN.LC_COUNTDOWN_300",
+      "groupId": "level_crossings",
+      "difficulty": 2
+    },
+    {
+      "rank": 181,
+      "signId": "GB.SIGN.LC_KEEP_CLEAR_BOX",
+      "groupId": "level_crossings",
+      "difficulty": 2
+    },
+    {
+      "rank": 182,
+      "signId": "GB.SIGN.LC_OPEN_CROSS",
+      "groupId": "level_crossings",
+      "difficulty": 2
+    },
+    {
+      "rank": 183,
+      "signId": "GB.SIGN.OVERHEAD_CABLE_PLATE",
+      "groupId": "level_crossings",
+      "difficulty": 2
+    },
+    {
+      "rank": 184,
+      "signId": "GB.SIGN.TRAMWAY_CROSSING",
+      "groupId": "level_crossings",
+      "difficulty": 2
+    },
+    {
+      "rank": 185,
+      "signId": "GB.SIGN.DIVERSION_ARROW",
+      "groupId": "road_works_and_temporary",
+      "difficulty": 1
+    },
+    {
+      "rank": 186,
+      "signId": "GB.SIGN.LOOSE_CHIPPINGS",
+      "groupId": "road_works_and_temporary",
+      "difficulty": 1
+    },
+    {
+      "rank": 187,
+      "signId": "GB.SIGN.ROAD_CLOSED_AHEAD",
+      "groupId": "road_works_and_temporary",
+      "difficulty": 1
+    },
+    {
+      "rank": 188,
+      "signId": "GB.SIGN.ROAD_WORKS_AHEAD",
+      "groupId": "road_works_and_temporary",
+      "difficulty": 1
+    },
+    {
+      "rank": 189,
+      "signId": "GB.SIGN.CONTRAFLOW_AHEAD",
+      "groupId": "road_works_and_temporary",
+      "difficulty": 2
+    },
+    {
+      "rank": 190,
+      "signId": "GB.SIGN.CONVOY_NO_OVERTAKING",
+      "groupId": "road_works_and_temporary",
+      "difficulty": 2
+    },
+    {
+      "rank": 191,
+      "signId": "GB.SIGN.TEMP_KEEP_RIGHT_CHEVRON",
+      "groupId": "road_works_and_temporary",
+      "difficulty": 2
+    },
+    {
+      "rank": 192,
+      "signId": "GB.SIGN.TEMP_LANE_CLOSURE",
+      "groupId": "road_works_and_temporary",
+      "difficulty": 2
+    },
+    {
+      "rank": 193,
+      "signId": "GB.SIGN.TEMP_MAX_SPEED",
+      "groupId": "road_works_and_temporary",
+      "difficulty": 2
+    },
+    {
+      "rank": 194,
+      "signId": "GB.SIGN.TEMP_RAMP_AHEAD",
+      "groupId": "road_works_and_temporary",
+      "difficulty": 2
+    },
+    {
+      "rank": 195,
+      "signId": "GB.SIGN.TEMP_UNEVEN_SURFACE",
+      "groupId": "road_works_and_temporary",
+      "difficulty": 2
+    },
+    {
+      "rank": 196,
+      "signId": "GB.SIGN.WORKS_TRAFFIC_EXIT",
+      "groupId": "road_works_and_temporary",
+      "difficulty": 2
+    },
+    {
+      "rank": 197,
+      "signId": "GB.SIGN.DISABLED_BAY_SIGN",
+      "groupId": "parking_waiting_prohibitions",
+      "difficulty": 1
+    },
+    {
+      "rank": 198,
+      "signId": "GB.SIGN.NO_STOPPING_CLEARWAY",
+      "groupId": "parking_waiting_prohibitions",
+      "difficulty": 1
+    },
+    {
+      "rank": 199,
+      "signId": "GB.SIGN.NO_WAITING",
+      "groupId": "parking_waiting_prohibitions",
+      "difficulty": 1
+    },
+    {
+      "rank": 200,
+      "signId": "GB.SIGN.CPZ_END",
+      "groupId": "parking_waiting_prohibitions",
+      "difficulty": 2
+    },
+    {
+      "rank": 201,
+      "signId": "GB.SIGN.CPZ_ENTRY",
+      "groupId": "parking_waiting_prohibitions",
+      "difficulty": 2
+    },
+    {
+      "rank": 202,
+      "signId": "GB.SIGN.NO_LOADING",
+      "groupId": "parking_waiting_prohibitions",
+      "difficulty": 2
+    },
+    {
+      "rank": 203,
+      "signId": "GB.SIGN.PERMIT_HOLDERS_SIGN",
+      "groupId": "parking_waiting_prohibitions",
+      "difficulty": 2
+    },
+    {
+      "rank": 204,
+      "signId": "GB.SIGN.RED_ROUTE_NO_STOPPING",
+      "groupId": "parking_waiting_prohibitions",
+      "difficulty": 2
+    },
+    {
+      "rank": 205,
+      "signId": "GB.SIGN.URBAN_CLEARWAY",
+      "groupId": "parking_waiting_prohibitions",
+      "difficulty": 2
+    },
+    {
+      "rank": 206,
+      "signId": "GB.SIGN.RESTRICTED_PARKING_ZONE",
+      "groupId": "parking_waiting_prohibitions",
+      "difficulty": 3
+    },
+    {
+      "rank": 207,
+      "signId": "GB.SIGN.DISABLED_BAY_MARKING",
+      "groupId": "parking_lines_and_bays",
+      "difficulty": 1
+    },
+    {
+      "rank": 208,
+      "signId": "GB.SIGN.DOUBLE_YELLOW_LINES",
+      "groupId": "parking_lines_and_bays",
+      "difficulty": 1
+    },
+    {
+      "rank": 209,
+      "signId": "GB.SIGN.SINGLE_YELLOW_LINE",
+      "groupId": "parking_lines_and_bays",
+      "difficulty": 1
+    },
+    {
+      "rank": 210,
+      "signId": "GB.SIGN.WHITE_PARKING_BAY",
+      "groupId": "parking_lines_and_bays",
+      "difficulty": 1
+    },
+    {
+      "rank": 211,
+      "signId": "GB.SIGN.DOUBLE_KERB_BLIPS",
+      "groupId": "parking_lines_and_bays",
+      "difficulty": 2
+    },
+    {
+      "rank": 212,
+      "signId": "GB.SIGN.DOUBLE_RED_LINES",
+      "groupId": "parking_lines_and_bays",
+      "difficulty": 2
+    },
+    {
+      "rank": 213,
+      "signId": "GB.SIGN.EV_CHARGING_BAY",
+      "groupId": "parking_lines_and_bays",
+      "difficulty": 2
+    },
+    {
+      "rank": 214,
+      "signId": "GB.SIGN.LOADING_BAY_MARKING",
+      "groupId": "parking_lines_and_bays",
+      "difficulty": 2
+    },
+    {
+      "rank": 215,
+      "signId": "GB.SIGN.SINGLE_KERB_BLIP",
+      "groupId": "parking_lines_and_bays",
+      "difficulty": 2
+    },
+    {
+      "rank": 216,
+      "signId": "GB.SIGN.SINGLE_RED_LINE",
+      "groupId": "parking_lines_and_bays",
+      "difficulty": 2
+    },
+    {
+      "rank": 217,
+      "signId": "GB.SIGN.BUS_LANE",
+      "groupId": "compulsory_lanes_and_routes",
+      "difficulty": 1
+    },
+    {
+      "rank": 218,
+      "signId": "GB.SIGN.CYCLES_ONLY",
+      "groupId": "compulsory_lanes_and_routes",
+      "difficulty": 1
+    },
+    {
+      "rank": 219,
+      "signId": "GB.SIGN.CYCLE_LANE",
+      "groupId": "compulsory_lanes_and_routes",
+      "difficulty": 1
+    },
+    {
+      "rank": 220,
+      "signId": "GB.SIGN.BUSES_CYCLES_ONLY",
+      "groupId": "compulsory_lanes_and_routes",
+      "difficulty": 2
+    },
+    {
+      "rank": 221,
+      "signId": "GB.SIGN.CONTRAFLOW_BUS_LANE",
+      "groupId": "compulsory_lanes_and_routes",
+      "difficulty": 2
+    },
+    {
+      "rank": 222,
+      "signId": "GB.SIGN.END_BUS_LANE",
+      "groupId": "compulsory_lanes_and_routes",
+      "difficulty": 2
+    },
+    {
+      "rank": 223,
+      "signId": "GB.SIGN.END_CYCLE_ROUTE",
+      "groupId": "compulsory_lanes_and_routes",
+      "difficulty": 2
+    },
+    {
+      "rank": 224,
+      "signId": "GB.SIGN.SEGREGATED_CYCLE_PED",
+      "groupId": "compulsory_lanes_and_routes",
+      "difficulty": 2
+    },
+    {
+      "rank": 225,
+      "signId": "GB.SIGN.SHARED_CYCLE_PED",
+      "groupId": "compulsory_lanes_and_routes",
+      "difficulty": 2
+    },
+    {
+      "rank": 226,
+      "signId": "GB.SIGN.TRAMS_ONLY",
+      "groupId": "compulsory_lanes_and_routes",
+      "difficulty": 2
+    },
+    {
+      "rank": 227,
+      "signId": "GB.SIGN.NO_CYCLING",
+      "groupId": "vehicle_and_size_bans",
+      "difficulty": 1
+    },
+    {
+      "rank": 228,
+      "signId": "GB.SIGN.NO_PEDESTRIANS",
+      "groupId": "vehicle_and_size_bans",
+      "difficulty": 1
+    },
+    {
+      "rank": 229,
+      "signId": "GB.SIGN.HEIGHT_LIMIT",
+      "groupId": "vehicle_and_size_bans",
+      "difficulty": 2
+    },
+    {
+      "rank": 230,
+      "signId": "GB.SIGN.NO_BUSES",
+      "groupId": "vehicle_and_size_bans",
+      "difficulty": 2
+    },
+    {
+      "rank": 231,
+      "signId": "GB.SIGN.NO_CARAVANS",
+      "groupId": "vehicle_and_size_bans",
+      "difficulty": 2
+    },
+    {
+      "rank": 232,
+      "signId": "GB.SIGN.NO_HGV_OVER_WEIGHT",
+      "groupId": "vehicle_and_size_bans",
+      "difficulty": 2
+    },
+    {
+      "rank": 233,
+      "signId": "GB.SIGN.WEIGHT_LIMIT",
+      "groupId": "vehicle_and_size_bans",
+      "difficulty": 2
+    },
+    {
+      "rank": 234,
+      "signId": "GB.SIGN.WIDTH_LIMIT",
+      "groupId": "vehicle_and_size_bans",
+      "difficulty": 2
+    },
+    {
+      "rank": 235,
+      "signId": "GB.SIGN.NO_EXPLOSIVES",
+      "groupId": "vehicle_and_size_bans",
+      "difficulty": 3
+    },
+    {
+      "rank": 236,
+      "signId": "GB.SIGN.NO_HORSE_DRAWN",
+      "groupId": "vehicle_and_size_bans",
+      "difficulty": 3
+    },
+    {
+      "rank": 237,
+      "signId": "GB.SIGN.EMERGENCY_REFUGE_AREA",
+      "groupId": "direction_motorway_signs",
+      "difficulty": 1
+    },
+    {
+      "rank": 238,
+      "signId": "GB.SIGN.HARD_SHOULDER_NO_STOP",
+      "groupId": "direction_motorway_signs",
+      "difficulty": 1
+    },
+    {
+      "rank": 239,
+      "signId": "GB.SIGN.MOTORWAY_ADVANCE_BLUE",
+      "groupId": "direction_motorway_signs",
+      "difficulty": 1
+    },
+    {
+      "rank": 240,
+      "signId": "GB.SIGN.MOTORWAY_END",
+      "groupId": "direction_motorway_signs",
+      "difficulty": 1
+    },
+    {
+      "rank": 241,
+      "signId": "GB.SIGN.MOTORWAY_EXIT_BLUE",
+      "groupId": "direction_motorway_signs",
+      "difficulty": 1
+    },
+    {
+      "rank": 242,
+      "signId": "GB.SIGN.MOTORWAY_START",
+      "groupId": "direction_motorway_signs",
+      "difficulty": 1
+    },
+    {
+      "rank": 243,
+      "signId": "GB.SIGN.MWY_COUNTDOWN_100",
+      "groupId": "direction_motorway_signs",
+      "difficulty": 1
+    },
+    {
+      "rank": 244,
+      "signId": "GB.SIGN.MWY_COUNTDOWN_200",
+      "groupId": "direction_motorway_signs",
+      "difficulty": 1
+    },
+    {
+      "rank": 245,
+      "signId": "GB.SIGN.MWY_COUNTDOWN_300",
+      "groupId": "direction_motorway_signs",
+      "difficulty": 1
+    },
+    {
+      "rank": 246,
+      "signId": "GB.SIGN.MWY_SERVICES_AHEAD",
+      "groupId": "direction_motorway_signs",
+      "difficulty": 1
+    },
+    {
+      "rank": 247,
+      "signId": "GB.SIGN.MWY_LANE_DROP",
+      "groupId": "direction_motorway_signs",
+      "difficulty": 2
+    },
+    {
+      "rank": 248,
+      "signId": "GB.SIGN.MWY_LANE_GAIN",
+      "groupId": "direction_motorway_signs",
+      "difficulty": 2
+    },
+    {
+      "rank": 249,
+      "signId": "GB.SIGN.CITY_CENTRE_SIGN",
+      "groupId": "direction_primary_and_local",
+      "difficulty": 1
+    },
+    {
+      "rank": 250,
+      "signId": "GB.SIGN.NON_PRIMARY_WHITE",
+      "groupId": "direction_primary_and_local",
+      "difficulty": 1
+    },
+    {
+      "rank": 251,
+      "signId": "GB.SIGN.PRIMARY_ROUTE_GREEN",
+      "groupId": "direction_primary_and_local",
+      "difficulty": 1
+    },
+    {
+      "rank": 252,
+      "signId": "GB.SIGN.TOURIST_DIRECTION_BROWN",
+      "groupId": "direction_primary_and_local",
+      "difficulty": 1
+    },
+    {
+      "rank": 253,
+      "signId": "GB.SIGN.AIRPORT_SIGN",
+      "groupId": "direction_primary_and_local",
+      "difficulty": 2
+    },
+    {
+      "rank": 254,
+      "signId": "GB.SIGN.DIVERSION_SYMBOL",
+      "groupId": "direction_primary_and_local",
+      "difficulty": 2
+    },
+    {
+      "rank": 255,
+      "signId": "GB.SIGN.LOCAL_DIRECTION_BLUE_BORDER",
+      "groupId": "direction_primary_and_local",
+      "difficulty": 2
+    },
+    {
+      "rank": 256,
+      "signId": "GB.SIGN.PRIMARY_ADVANCE_MAP",
+      "groupId": "direction_primary_and_local",
+      "difficulty": 2
+    },
+    {
+      "rank": 257,
+      "signId": "GB.SIGN.RING_ROAD_SIGN",
+      "groupId": "direction_primary_and_local",
+      "difficulty": 2
+    },
+    {
+      "rank": 258,
+      "signId": "GB.SIGN.ROUTE_CONFIRMATORY",
+      "groupId": "direction_primary_and_local",
+      "difficulty": 2
+    },
+    {
+      "rank": 259,
+      "signId": "GB.SIGN.BUS_STOP_FLAG",
+      "groupId": "information_urban_and_zones",
+      "difficulty": 1
+    },
+    {
+      "rank": 260,
+      "signId": "GB.SIGN.HOSPITAL_AHEAD",
+      "groupId": "information_urban_and_zones",
+      "difficulty": 1
+    },
+    {
+      "rank": 261,
+      "signId": "GB.SIGN.NO_THROUGH_ROAD",
+      "groupId": "information_urban_and_zones",
+      "difficulty": 1
+    },
+    {
+      "rank": 262,
+      "signId": "GB.SIGN.PARKING_BLUE_P",
+      "groupId": "information_urban_and_zones",
+      "difficulty": 1
+    },
+    {
+      "rank": 263,
+      "signId": "GB.SIGN.PASSING_PLACE_WHITE",
+      "groupId": "information_urban_and_zones",
+      "difficulty": 1
+    },
+    {
+      "rank": 264,
+      "signId": "GB.SIGN.SPEED_CAMERA_SIGN",
+      "groupId": "information_urban_and_zones",
+      "difficulty": 1
+    },
+    {
+      "rank": 265,
+      "signId": "GB.SIGN.CLEAN_AIR_ZONE",
+      "groupId": "information_urban_and_zones",
+      "difficulty": 2
+    },
+    {
+      "rank": 266,
+      "signId": "GB.SIGN.HOME_ZONE_END",
+      "groupId": "information_urban_and_zones",
+      "difficulty": 2
+    },
+    {
+      "rank": 267,
+      "signId": "GB.SIGN.HOME_ZONE_ENTRY",
+      "groupId": "information_urban_and_zones",
+      "difficulty": 2
+    },
+    {
+      "rank": 268,
+      "signId": "GB.SIGN.NO_THROUGH_SIDE",
+      "groupId": "information_urban_and_zones",
+      "difficulty": 2
+    },
+    {
+      "rank": 269,
+      "signId": "GB.SIGN.PARK_AND_RIDE",
+      "groupId": "information_urban_and_zones",
+      "difficulty": 2
+    },
+    {
+      "rank": 270,
+      "signId": "GB.SIGN.TAXI_RANK_SIGN",
+      "groupId": "information_urban_and_zones",
+      "difficulty": 2
+    },
+    {
+      "rank": 271,
+      "signId": "GB.SIGN.FUEL_STATION_SIGN",
+      "groupId": "information_facilities_and_routes",
+      "difficulty": 1
+    },
+    {
+      "rank": 272,
+      "signId": "GB.SIGN.TOURIST_ATTRACTION_BROWN",
+      "groupId": "information_facilities_and_routes",
+      "difficulty": 1
+    },
+    {
+      "rank": 273,
+      "signId": "GB.SIGN.CYCLE_ROUTE_NUMBER",
+      "groupId": "information_facilities_and_routes",
+      "difficulty": 2
+    },
+    {
+      "rank": 274,
+      "signId": "GB.SIGN.EMERGENCY_PHONE_SIGN",
+      "groupId": "information_facilities_and_routes",
+      "difficulty": 2
+    },
+    {
+      "rank": 275,
+      "signId": "GB.SIGN.EV_CHARGING_SIGN",
+      "groupId": "information_facilities_and_routes",
+      "difficulty": 2
+    },
+    {
+      "rank": 276,
+      "signId": "GB.SIGN.LAYBY_AHEAD",
+      "groupId": "information_facilities_and_routes",
+      "difficulty": 2
+    },
+    {
+      "rank": 277,
+      "signId": "GB.SIGN.NATIONAL_CYCLE_NET",
+      "groupId": "information_facilities_and_routes",
+      "difficulty": 2
+    },
+    {
+      "rank": 278,
+      "signId": "GB.SIGN.PICNIC_AREA",
+      "groupId": "information_facilities_and_routes",
+      "difficulty": 2
+    },
+    {
+      "rank": 279,
+      "signId": "GB.SIGN.PUBLIC_FOOTPATH",
+      "groupId": "information_facilities_and_routes",
+      "difficulty": 2
+    },
+    {
+      "rank": 280,
+      "signId": "GB.SIGN.RECOMMENDED_CYCLE_ROUTE",
+      "groupId": "information_facilities_and_routes",
+      "difficulty": 2
+    },
+    {
+      "rank": 281,
+      "signId": "GB.SIGN.PATROL_STOP_LOLLIPOP",
+      "groupId": "officer_and_patrol_signals",
+      "difficulty": 1
+    },
+    {
+      "rank": 282,
+      "signId": "GB.SIGN.POLICE_STOP_FRONT",
+      "groupId": "officer_and_patrol_signals",
+      "difficulty": 1
+    },
+    {
+      "rank": 283,
+      "signId": "GB.SIGN.POLICE_BECKON_FRONT",
+      "groupId": "officer_and_patrol_signals",
+      "difficulty": 2
+    },
+    {
+      "rank": 284,
+      "signId": "GB.SIGN.POLICE_BECKON_SIDE",
+      "groupId": "officer_and_patrol_signals",
+      "difficulty": 2
+    },
+    {
+      "rank": 285,
+      "signId": "GB.SIGN.POLICE_STOP_BOTH",
+      "groupId": "officer_and_patrol_signals",
+      "difficulty": 2
+    },
+    {
+      "rank": 286,
+      "signId": "GB.SIGN.POLICE_STOP_REAR",
+      "groupId": "officer_and_patrol_signals",
+      "difficulty": 2
+    },
+    {
+      "rank": 287,
+      "signId": "GB.SIGN.TRAFFIC_OFFICER_STOP",
+      "groupId": "officer_and_patrol_signals",
+      "difficulty": 2
+    },
+    {
+      "rank": 288,
+      "signId": "GB.SIGN.PLATE_AT_ANY_TIME",
+      "groupId": "supplementary_plates",
+      "difficulty": 2
+    },
+    {
+      "rank": 289,
+      "signId": "GB.SIGN.PLATE_DISTANCE_200YDS",
+      "groupId": "supplementary_plates",
+      "difficulty": 2
+    },
+    {
+      "rank": 290,
+      "signId": "GB.SIGN.PLATE_EXCEPT_BUSES",
+      "groupId": "supplementary_plates",
+      "difficulty": 2
+    },
+    {
+      "rank": 291,
+      "signId": "GB.SIGN.PLATE_EXCEPT_CYCLES",
+      "groupId": "supplementary_plates",
+      "difficulty": 2
+    },
+    {
+      "rank": 292,
+      "signId": "GB.SIGN.PLATE_FOR_2_MILES",
+      "groupId": "supplementary_plates",
+      "difficulty": 2
+    },
+    {
+      "rank": 293,
+      "signId": "GB.SIGN.PLATE_GIVE_WAY_100YDS",
+      "groupId": "supplementary_plates",
+      "difficulty": 2
+    },
+    {
+      "rank": 294,
+      "signId": "GB.SIGN.PLATE_HUMPS_1_MILE",
+      "groupId": "supplementary_plates",
+      "difficulty": 2
+    },
+    {
+      "rank": 295,
+      "signId": "GB.SIGN.PLATE_ICE_SNOWFLAKE",
+      "groupId": "supplementary_plates",
+      "difficulty": 2
+    },
+    {
+      "rank": 296,
+      "signId": "GB.SIGN.PLATE_STOP_100YDS",
+      "groupId": "supplementary_plates",
+      "difficulty": 2
+    },
+    {
+      "rank": 297,
+      "signId": "GB.SIGN.PLATE_TIME_WINDOW",
+      "groupId": "supplementary_plates",
+      "difficulty": 2
+    },
+    {
+      "rank": 298,
+      "signId": "GB.SIGN.BEACON_AMBER",
+      "groupId": "vehicle_markings",
+      "difficulty": 1
+    },
+    {
+      "rank": 299,
+      "signId": "GB.SIGN.BEACON_BLUE",
+      "groupId": "vehicle_markings",
+      "difficulty": 1
+    },
+    {
+      "rank": 300,
+      "signId": "GB.SIGN.L_PLATE",
+      "groupId": "vehicle_markings",
+      "difficulty": 1
+    },
+    {
+      "rank": 301,
+      "signId": "GB.SIGN.P_PLATE",
+      "groupId": "vehicle_markings",
+      "difficulty": 1
+    },
+    {
+      "rank": 302,
+      "signId": "GB.SIGN.SCHOOL_BUS_PLATE",
+      "groupId": "vehicle_markings",
+      "difficulty": 1
+    },
+    {
+      "rank": 303,
+      "signId": "GB.SIGN.BEACON_GREEN",
+      "groupId": "vehicle_markings",
+      "difficulty": 2
+    },
+    {
+      "rank": 304,
+      "signId": "GB.SIGN.D_PLATE",
+      "groupId": "vehicle_markings",
+      "difficulty": 2
+    },
+    {
+      "rank": 305,
+      "signId": "GB.SIGN.REAR_CHEVRON_HEAVY",
+      "groupId": "vehicle_markings",
+      "difficulty": 2
+    },
+    {
+      "rank": 306,
+      "signId": "GB.SIGN.SLOW_VEHICLE_TRIANGLE",
+      "groupId": "vehicle_markings",
+      "difficulty": 2
+    },
+    {
+      "rank": 307,
+      "signId": "GB.SIGN.ABNORMAL_LOAD_MARKER",
+      "groupId": "vehicle_markings",
+      "difficulty": 3
+    }
+  ]
+}
