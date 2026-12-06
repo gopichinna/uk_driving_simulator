@@ -1,10 +1,31 @@
-# Theory Set Audit Report (R76.5)
+# Theory Set Audit Report (R76.5 / R81.2)
 
-- **Total questions audited:** 1521 (`content/quizzes/gb/tests` + `content/theory`)
-- **Files tidied:** 0 (balanced answer positions <= 40% per slot; added `difficulty` 1–3 and `topic`)
+- **Total questions audited:** 1905 (`content/quizzes/gb/tests` + `content/theory` + `content/lessons/gb/quiz`)
+- **Files tidied:** 0 (normalised `topic` to the 14 DVSA topics, balanced answer positions <= 40%, added `difficulty` 1–3)
 - **Duplicate question stems across theory sets:** 0
 
-| Set | Questions | Max Answer Slot % | Missing Difficulty | Missing Topic |
+## Counts per DVSA topic (14 real topics)
+
+| Topic | Questions |
+|---|---:|
+| `alertness` | 49 |
+| `attitude` | 36 |
+| `safety_and_your_vehicle` | 48 |
+| `safety_margins` | 111 |
+| `hazard_awareness` | 41 |
+| `vulnerable_road_users` | 215 |
+| `other_types_of_vehicle` | 41 |
+| `vehicle_handling` | 35 |
+| `motorway_rules` | 62 |
+| `rules_of_the_road` | 454 |
+| `road_and_traffic_signs` | 760 |
+| `documents` | 12 |
+| `incidents_accidents_emergencies` | 34 |
+| `vehicle_loading` | 7 |
+
+## Per-file summary
+
+| Set | Questions | Max Answer Slot % | Missing Difficulty | Invalid/Missing Topic |
 |---|---:|---:|---:|---:|
 | `tests/set-01.json` | 50 | 26% | 0 | 0 |
 | `tests/set-02.json` | 50 | 26% | 0 | 0 |
@@ -16,6 +37,11 @@
 | `tests/set-08.json` | 50 | 26% | 0 | 0 |
 | `tests/set-09.json` | 50 | 26% | 0 | 0 |
 | `tests/set-10.json` | 50 | 26% | 0 | 0 |
+| `tests/set-11.json` | 50 | 26% | 0 | 0 |
+| `tests/set-12.json` | 50 | 26% | 0 | 0 |
+| `tests/set-13.json` | 50 | 26% | 0 | 0 |
+| `tests/set-14.json` | 50 | 26% | 0 | 0 |
+| `tests/set-15.json` | 50 | 26% | 0 | 0 |
 | `theory/bus_and_cycle_lanes.json` | 10 | 30% | 0 | 0 |
 | `theory/dual_carriageways.json` | 10 | 30% | 0 | 0 |
 | `theory/hc_braking_and_lanes.json` | 24 | 25% | 0 | 0 |
@@ -73,3 +99,56 @@
 | `theory/vulnerable_road_users.json` | 10 | 30% | 0 | 0 |
 | `theory/warning_signs.json` | 10 | 30% | 0 | 0 |
 | `theory/weather_and_night_driving.json` | 10 | 30% | 0 | 0 |
+| `quiz/gb-s0-00-try-the-controls.json` | 2 | 100% | 0 | 0 |
+| `quiz/gb-s0-01-keep-left-controls.json` | 2 | 100% | 0 | 0 |
+| `quiz/gb-s0-02-moving-off-msm.json` | 2 | 100% | 0 | 0 |
+| `quiz/gb-s0-03-speed-limits.json` | 2 | 100% | 0 | 0 |
+| `quiz/gb-s1-04-give-way-tjunctions.json` | 2 | 100% | 0 | 0 |
+| `quiz/gb-s1-05-pedestrians-h2.json` | 2 | 100% | 0 | 0 |
+| `quiz/gb-s1-06-position-after-turning.json` | 2 | 100% | 0 | 0 |
+| `quiz/gb-s1-29-turning-left-right.json` | 3 | 100% | 0 | 0 |
+| `quiz/gb-s2-07-traffic-lights-amber.json` | 2 | 100% | 0 | 0 |
+| `quiz/gb-s2-08-advanced-stop-lines.json` | 2 | 100% | 0 | 0 |
+| `quiz/gb-s2-09-zebra-zigzags.json` | 2 | 100% | 0 | 0 |
+| `quiz/gb-s2-10-box-junctions.json` | 2 | 100% | 0 | 0 |
+| `quiz/gb-s2-45-zebra-crossings.json` | 3 | 100% | 0 | 0 |
+| `quiz/gb-s3-11-roundabout-give-way.json` | 2 | 100% | 0 | 0 |
+| `quiz/gb-s3-12-roundabout-lanes-signals.json` | 2 | 100% | 0 | 0 |
+| `quiz/gb-s3-13-roundabout-stay-in-lane.json` | 2 | 100% | 0 | 0 |
+| `quiz/gb-s3-14-roundabout-cyclists.json` | 2 | 100% | 0 | 0 |
+| `quiz/gb-s3-42-lights-and-crossings.json` | 3 | 100% | 0 | 0 |
+| `quiz/gb-s4-15-overtaking-cyclists.json` | 2 | 100% | 0 | 0 |
+| `quiz/gb-s4-16-following-distance-town.json` | 2 | 100% | 0 | 0 |
+| `quiz/gb-s4-28-school-zones.json` | 3 | 100% | 0 | 0 |
+| `quiz/gb-s4-32-coventry-ring-road.json` | 3 | 100% | 0 | 0 |
+| `quiz/gb-s4-33-queslett-roundabout.json` | 3 | 100% | 0 | 0 |
+| `quiz/gb-s4-39-mini-roundabouts.json` | 4 | 100% | 0 | 0 |
+| `quiz/gb-s4-41-people-in-the-road.json` | 3 | 100% | 0 | 0 |
+| `quiz/gb-s4-43-bus-and-cycle-lanes.json` | 3 | 100% | 0 | 0 |
+| `quiz/gb-s4-46-school-streets.json` | 3 | 100% | 0 | 0 |
+| `quiz/gb-s4-49-birmingham-city-centre.json` | 3 | 100% | 0 | 0 |
+| `quiz/gb-s4-51-parking-and-stopping.json` | 3 | 100% | 0 | 0 |
+| `quiz/gb-s5-17-dual-carriageway-lanes.json` | 2 | 100% | 0 | 0 |
+| `quiz/gb-s5-18-two-second-rule-speed.json` | 2 | 100% | 0 | 0 |
+| `quiz/gb-s5-34-single-carriageway-overtaking.json` | 3 | 100% | 0 | 0 |
+| `quiz/gb-s5-35-national-speed-limit.json` | 3 | 100% | 0 | 0 |
+| `quiz/gb-s5-36-rural-roads-conditions.json` | 3 | 100% | 0 | 0 |
+| `quiz/gb-s5-40-dual-carriageways.json` | 3 | 100% | 0 | 0 |
+| `quiz/gb-s5-44-speed-limit-changes.json` | 3 | 100% | 0 | 0 |
+| `quiz/gb-s5-47-dual-carriageway-driving.json` | 3 | 100% | 0 | 0 |
+| `quiz/gb-s6-24-motorway-joining-leaving.json` | 2 | 100% | 0 | 0 |
+| `quiz/gb-s6-25-motorway-lane-discipline.json` | 2 | 100% | 0 | 0 |
+| `quiz/gb-s6-26-motorway-red-x-limits.json` | 2 | 100% | 0 | 0 |
+| `quiz/gb-s6-27-motorway-breakdowns.json` | 2 | 100% | 0 | 0 |
+| `quiz/gb-s6-37-motorway-leaving-slip-roads.json` | 3 | 100% | 0 | 0 |
+| `quiz/gb-s6-38-motorway-safe-distance.json` | 3 | 100% | 0 | 0 |
+| `quiz/gb-s7-21-night-dipped-headlights.json` | 2 | 100% | 0 | 0 |
+| `quiz/gb-s7-22-rain-stopping-distances.json` | 2 | 100% | 0 | 0 |
+| `quiz/gb-s7-23-fog-low-visibility.json` | 2 | 100% | 0 | 0 |
+| `quiz/gb-s7-52-driving-in-rain-and-dark.json` | 3 | 100% | 0 | 0 |
+| `quiz/gb-s8-19-mock-driving-test.json` | 3 | 100% | 0 | 0 |
+| `quiz/gb-s8-20-roads-near-test-centre.json` | 3 | 100% | 0 | 0 |
+| `quiz/gb-s8-30-mock-test-suburb-rural.json` | 3 | 100% | 0 | 0 |
+| `quiz/gb-s8-31-mock-test-coventry.json` | 3 | 100% | 0 | 0 |
+| `quiz/gb-s8-48-mock-test-b.json` | 3 | 100% | 0 | 0 |
+| `quiz/gb-s8-50-mock-test-c-birmingham.json` | 3 | 100% | 0 | 0 |
