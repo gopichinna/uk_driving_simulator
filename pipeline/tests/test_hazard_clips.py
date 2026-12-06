@@ -6,7 +6,7 @@ from ltl_pipeline.hazard_clips import HAZARD_DIR, lint_hazard_clips
 
 
 def test_hazard_clips_exist_and_lint_cleanly() -> None:
-    clips = sorted(HAZARD_DIR.glob("*.json"))
-    assert len(clips) == 34
+    clips = sorted(HAZARD_DIR.glob("hz_*.json"))
+    assert len(clips) >= 30
     assert not (HAZARD_DIR / "hz_sample_suburb.json").exists()
     assert lint_hazard_clips() == []

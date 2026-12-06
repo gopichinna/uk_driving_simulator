@@ -26,3 +26,5 @@ An Approved Driving Instructor (ADI) should sign off on the four files in `docs/
 2. **`docs/adi-review/thresholds.md`** — Confirm minor vs serious/dangerous escalation boundaries match real DL25 examiner expectations.
 3. **`docs/adi-review/scenarios-to-watch.md`** — Drive-check the priority junction, roundabout, zebra, and motorway scenarios in Unity.
 4. **`docs/adi-review/questions.md`** — Review the open ADI judgement questions and sign off any borderline tolerances.
+
+- **2026-12-06 (R95.5):** Content freeze refreshed after Rounds 93–95 (30 hazard clips, 8x8 stage tests, 40 puzzles, 40 loading tips, 14-day daily plans, refreshed store copy).

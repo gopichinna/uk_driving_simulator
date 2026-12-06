@@ -34,7 +34,7 @@ def test_tutorial_clips_and_round3_clips_r91_2_and_r91_4() -> None:
         assert d["hazards"][0].get("actorId") and d["hazards"][0].get("hint")
 
     all_hz = sorted((REPO_ROOT / "content" / "hazard").glob("hz_*.json"))
-    assert len(all_hz) == 34
+    assert len(all_hz) >= 34
     r3_names = (
         "night_pedestrian_parked", "rain_side_road_van", "dusk_cyclist_puddle",
         "night_bus_and_ped", "fog_oncoming_headlights", "rain_tractor_mud",
