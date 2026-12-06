@@ -11,7 +11,7 @@ namespace LToLocal.Game
     /// </summary>
     public sealed partial class DriveGame
     {
-        private enum Mode { Driving, Debrief, Replay, Settings, LessonMenu, LearnCard, ScenarioDone, Quiz, LessonDone, TheoryMenu, Theory, TheoryReview, TheoryResult, TheoryWrong, RulesList, RuleCard, Help, TextPage, FirstRun, SignsHome, SignList, SignCard }
+        private enum Mode { Driving, Debrief, Replay, Settings, LessonMenu, LearnCard, ScenarioDone, Quiz, LessonDone, TheoryMenu, Theory, TheoryReview, TheoryResult, TheoryWrong, RulesList, RuleCard, Help, TextPage, FirstRun, SignsHome, SignList, SignCard, TestSheet }
         private Mode _mode = Mode.Driving;
 
         private readonly DriveRecorder _recorder = new DriveRecorder();
@@ -166,6 +166,7 @@ namespace LToLocal.Game
                 case Mode.SignsHome: DrawSignsHome(W, H); break;
                 case Mode.SignList: DrawSignList(W, H); break;
                 case Mode.SignCard: DrawSignCard(W, H); break;
+                case Mode.TestSheet: DrawTestSheet(W, H); break;
             }
         }
 
@@ -272,6 +273,7 @@ namespace LToLocal.Game
             }
             if (_mockDebrief)
             {
+                if (GUI.Button(new Rect(W * 0.5f - bw * 1.6f, by, bw, bh), "Result sheet", _buttonStyle)) OpenTestSheet();
                 if (GUI.Button(new Rect(W * 0.5f - bw / 2, by, bw, bh), Ui.Get("nav.back_to_lessons", "Back to lessons"), _buttonStyle)) { _mockDebrief = false; LessonSession.End(); SetMode(Mode.Driving); ResetDrive(); OpenLessonMenu(); }
                 return;
             }

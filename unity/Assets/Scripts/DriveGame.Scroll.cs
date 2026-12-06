@@ -25,13 +25,14 @@ namespace LToLocal.Game
             if (m == Mode.RulesList) return ref _rulesScroll;
             if (m == Mode.TextPage) return ref _pageScroll;
             if (m == Mode.SignsHome) return ref _signsScroll;
+            if (m == Mode.TestSheet) return ref _sheetScroll;
             if (m == Mode.SignList) return ref _signListScroll;
             return ref _noScroll;
         }
 
         private void UpdateTouchScroll()
         {
-            if (_mode != Mode.LessonMenu && _mode != Mode.TheoryMenu && _mode != Mode.RulesList && _mode != Mode.TextPage && _mode != Mode.SignsHome && _mode != Mode.SignList)
+            if (_mode != Mode.LessonMenu && _mode != Mode.TheoryMenu && _mode != Mode.RulesList && _mode != Mode.TextPage && _mode != Mode.SignsHome && _mode != Mode.SignList && _mode != Mode.TestSheet)
             {
                 _scrollFinger = -1; _scrollDragging = _scrollBlock = false; _scrollVelocity = 0;
                 _touchScrollRect = Rect.zero;

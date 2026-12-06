@@ -70,3 +70,45 @@ namespace LToLocal.Rules.Tests
         }
     }
 }
+
+namespace LToLocal.Rules.Tests
+{
+    public class ResultSheetTests
+    {
+        private static string Yaml()
+        {
+            var dir = new System.IO.DirectoryInfo(NUnit.Framework.TestContext.CurrentContext.TestDirectory);
+            while (dir != null && !System.IO.Directory.Exists(System.IO.Path.Combine(dir.FullName, "content"))) dir = dir.Parent;
+            return System.IO.File.ReadAllText(System.IO.Path.Combine(dir!.FullName, "content", "countries", "gb", "test_marking.yaml"));
+        }
+
+        [Test]
+        public void TheMarkingFileGivesEveryRuleACategoryAndTheLabelsReadWell()
+        {
+            var m = TestMarking.FromYaml(Yaml());
+            Assert.That(m.Categories.Count, Is.GreaterThan(30));
+            Assert.That(m.CategoryOf("GB.SPD.OVER_LIMIT"), Is.EqualTo("use_of_speed"));
+            Assert.That(m.CategoryOf("GB.NO.SUCH"), Is.EqualTo("other"));
+            Assert.That(TestMarking.CategoryLabel("junctions_observation"), Is.EqualTo("Junctions: observation"));
+            Assert.That(TestMarking.CategoryLabel("use_of_speed"), Is.EqualTo("Use of speed"));
+        }
+
+        [Test]
+        public void TheSheetCountsMarksPerCategoryWorstFirstAndGivesTheVerdict()
+        {
+            var m = TestMarking.FromYaml(Yaml());
+            var events = new List<RuleEvent>
+            {
+                new RuleEvent("GB.SPD.OVER_LIMIT", RuleOutcome.Violation, Severity.Driving, 1, "x", "s"),
+                new RuleEvent("GB.GAP.TWO_SECOND", RuleOutcome.Violation, Severity.Driving, 2, "x", "s"),
+                new RuleEvent("GB.JCT.GIVE_WAY", RuleOutcome.Violation, Severity.Serious, 3, "x", "s"),
+            };
+            var sheet = ResultSheet.From(DriveSummary.From(events, m), m);
+            Assert.That(sheet.Rows[0].CategoryId, Is.EqualTo("junctions_observation"), "the serious one is first");
+            Assert.That(sheet.Rows[0].Serious, Is.EqualTo(1));
+            Assert.That(sheet.Rows.Sum(r => r.Driving), Is.EqualTo(2));
+            Assert.That(sheet.Passed, Is.False);
+            Assert.That(sheet.Verdict, Is.EqualTo(m.FailSummary));
+        }
+    }
+}

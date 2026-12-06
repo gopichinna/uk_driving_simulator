@@ -141,6 +141,22 @@ namespace LToLocal.Rules
         public string PassSummary = "Practice pass: 15 or fewer driving faults and no serious or dangerous faults.";
         public string FailSummary = "Practice fail: over 15 driving faults, or at least one serious or dangerous fault.";
 
+        /// <summary>The test's fault category for each rule (from the rules: section of test_marking.yaml), for the result sheet.</summary>
+        public readonly Dictionary<string, string> Categories = new Dictionary<string, string>();
+
+        public string CategoryOf(string ruleId) => Categories.TryGetValue(ruleId, out var c) ? c : "other";
+
+        /// <summary>A readable name for a category id: "junctions_observation" becomes "Junctions: observation".</summary>
+        public static string CategoryLabel(string id)
+        {
+            if (id.Length == 0) return "Other";
+            var parts = id.Split('_');
+            string Cap(string s) => s.Length == 0 ? s : char.ToUpperInvariant(s[0]) + s.Substring(1);
+            string rest = string.Join(" ", parts, 1, parts.Length - 1);
+            bool grouped = parts.Length > 1 && (parts[0] == "junctions" || parts[0] == "positioning" || parts[0] == "signals" || parts[0] == "response" || parts[0] == "mirrors");
+            return grouped ? Cap(parts[0]) + ": " + rest : Cap(string.Join(" ", parts));
+        }
+
         /// <summary>Reads the flat keys of test_marking.yaml (no YAML library needed).</summary>
         public static TestMarking FromYaml(string yaml)
         {
@@ -160,6 +176,16 @@ namespace LToLocal.Rules
                 if (!indented && key == "failOnDangerous") m.FailOnDangerous = value == "true";
                 if (indented && section == "summary" && key == "pass") m.PassSummary = value;
                 if (indented && section == "summary" && key == "fail") m.FailSummary = value;
+                if (indented && section == "rules" && key.StartsWith("GB."))
+                {
+                    int at = value.IndexOf("category:", StringComparison.Ordinal);
+                    if (at >= 0)
+                    {
+                        string cat = value.Substring(at + 9).TrimStart();
+                        int end = cat.IndexOfAny(new[] { ',', '}' });
+                        m.Categories[key] = (end >= 0 ? cat.Substring(0, end) : cat).Trim();
+                    }
+                }
             }
             return m;
         }
