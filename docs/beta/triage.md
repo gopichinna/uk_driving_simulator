@@ -17,7 +17,11 @@ How to sort incoming beta feedback into four clear buckets and route each one to
 
 ## 2. Triage Steps
 
-1. **Read the pasted bug report:** Check app version, scene/course name, active lesson/scenario ID, and last faults list.
+1. **Read the pasted bug report (`docs/specs/bug-report-v2.md`):**
+   - Check `Scene` + `Course` + `Pos (x, z)` to locate the exact road link or crossing.
+   - Check `Controls` (`Assist`, `FreeLook`) to tell steering/camera issues from rule faults.
+   - Check `FPS` (`worst frame > 33 ms`) and `RAM` for performance/memory spikes.
+   - Check `Last 10 Errors` for exceptions (route straight to **Claude** if non-empty).
 2. **Check if it is a known item:** Compare against `docs/specs/fixture-status.md`, `docs/specs/lesson-route-check.md`, and `docs/TESTING.md`.
 3. **Assign severity:**
    - **P0 (Blocker):** App crash, stuck screen, cannot finish a free lesson, or purchase/unlock broken.

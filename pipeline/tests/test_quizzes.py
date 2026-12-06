@@ -38,6 +38,11 @@ def test_every_lesson_has_valid_original_quiz() -> None:
         assert qpath.is_file(), f"Missing quiz file: {qpath}"
         quiz = validate_quiz_file(qpath)
         assert quiz["lessonId"] == lid
+        min_q = 5 if lesson["stage"] in (4, 5) else 4
+        assert len(quiz["questions"]) >= min_q, (
+            f"{lid}: expected >= {min_q} questions, got {len(quiz['questions'])}"
+        )
+        assert (QUIZ_DIR / "en-XA" / f"{lid}.json").is_file()
 
         for q in quiz["questions"]:
             assert 0 <= q["answerIndex"] < len(q["options"])

@@ -246,3 +246,35 @@ def test_every_city_pack_source_md_has_osm_attribution() -> None:
         assert "© OpenStreetMap contributors" in text, (
             f"{pack_dir.name}/SOURCE.md missing '© OpenStreetMap contributors'"
         )
+
+
+def test_ios_listing_lengths_and_age_rating() -> None:
+    ios_path = REPO_ROOT / "docs" / "store" / "listing-ios.md"
+    assert ios_path.is_file()
+    text = ios_path.read_text(encoding="utf-8")
+
+    name_m = re.search(r"## App Name[^\n]*\n+([^\n#]+)", text)
+    sub_m = re.search(r"## Subtitle[^\n]*\n+([^\n#]+)", text)
+    promo_m = re.search(r"## Promotional Text[^\n]*\n+([^\n#]+)", text)
+    kw_m = re.search(r"## Keywords[^\n]*\n+([^\n#]+)", text)
+    desc_m = re.search(
+        r"## Description[^\n]*\n+(.*?)\n## Screenshot Captions",
+        text,
+        flags=re.DOTALL,
+    )
+    assert name_m and sub_m and promo_m and kw_m and desc_m
+    assert 1 <= len(name_m.group(1).strip()) <= 30
+    assert 1 <= len(sub_m.group(1).strip()) <= 30
+    assert 1 <= len(promo_m.group(1).strip()) <= 170
+    assert 1 <= len(kw_m.group(1).strip()) <= 100
+    assert 100 <= len(desc_m.group(1).strip()) <= 4000
+    assert "17+" in text and "18+" in text
+
+    cap_sec = re.search(
+        r"## Screenshot Captions[^\n]*\n+(.*?)\n## App Store Age Rating",
+        text,
+        flags=re.DOTALL,
+    )
+    assert cap_sec is not None
+    cap_lines = [ln for ln in cap_sec.group(1).strip().splitlines() if ln.strip()]
+    assert len(cap_lines) == 9
