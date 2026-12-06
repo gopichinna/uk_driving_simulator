@@ -34,6 +34,25 @@ claims:
     text: "Offline by design: no account required, and settings stay on your device."
     evidence:
       - content/store/en/privacy-draft.md
+  - id: signs_library_307
+    status: shipped
+    text: "307 Highway Code and TSRGD traffic signs, markings, and signals with 30 themed sign quizzes."
+    evidence:
+      - content/countries/gb/signs.json
+      - content/countries/gb/sign_groups.json
+  - id: hazard_awareness_clips
+    status: shipped
+    text: "24 original 3D hazard awareness clips scored 5-to-1 with a 44/75 pass mark."
+    evidence:
+      - content/hazard/hz_01_parked_pedestrian.json
+      - docs/specs/hazard-awareness.md
+  - id: virtual_test_coach
+    status: shipped
+    text: "Virtual driving test with calm voice coach, emergency stop, pre-test safety checks, and DL25 result sheet."
+    evidence:
+      - content/virtual_test/examiner.json
+      - content/coach/prompts.json
+      - content/countries/gb/test_marking.yaml
   - id: practise_this_lesson
     status: planned
     text: "Debrief links straight into the lesson that trains each rule."

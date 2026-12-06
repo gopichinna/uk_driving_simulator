@@ -33,11 +33,11 @@ Learn UK road rules by driving short, focused 3D lessons with instant feedback l
 | ID | Short Caption (<= 40 chars) | Long Caption (<= 90 chars) |
 |---|---|---|
 | `free_lessons` | Try the first three lessons free | Start learning UK road rules with 3 free lessons and no account needed. |
-| `roundabout` | Master multi-lane roundabouts | Practise lane choice, signalling, and giving way on real UK roundabouts. |
-| `ring_road` | Keep left on busy ring roads | Stay in the nearside lane and handle exits smoothly on multi-lane ring roads. |
-| `school_zone` | Slow down through school zones | Spot 20 mph school signs early and adjust your speed in good time. |
+| `signs_library` | Browse 307 UK signs & markings | Search 307 Highway Code signs, road markings, and signals across 30 groups. |
+| `sign_quiz` | Test yourself with 30 sign quizzes | Match signs and meanings across 614 original picture and meaning questions. |
+| `theory_picture` | 50-question theory tests + pictures | Sit timed 57-minute mock theory tests with picture questions and review. |
+| `hazard_awareness` | Spot developing hazards in 3D clips | Tap as hazards start to develop in 24 original 3D drives scored 5 to 1. |
+| `result_sheet` | DL25-style driving test result sheet | Review driving, serious, and dangerous faults by official test category. |
+| `coach_strip` | Calm voice hints from your coach | Hear proactive tips before junctions and crossings that fade as you improve. |
+| `car_on_map` | Drive your car on real UK maps | Practise Wolverhampton, Coventry, Birmingham, Leeds, Queslett, and M54 J2. |
 | `debrief` | Clear debriefs with Highway Code | Review every fault with plain-English tips and official Highway Code links. |
-| `theory_test` | Practise 5 UK theory test sets | Check your knowledge of signs, crossings, roundabouts, and speed limits. |
-| `coventry` | Drive Coventry's real ring road | Practise weaving, lane discipline, and exits on Coventry Ring Road. |
-| `m54_junction` | Tackle M54 motorway slip roads | Join, lane-change, and leave high-speed motorway junctions safely. |
-| `mini_roundabouts` | Handle tricky mini-roundabouts | Give way to the right and pick the right path on tight mini-roundabouts. |

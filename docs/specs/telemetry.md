@@ -19,7 +19,7 @@ Minimal, privacy-safe event schema for understanding where learners get stuck, w
 
 | Event Name | When Fired | Fields (All Non-Personal) |
 |---|---|---|
-| `session_start` | App opens (after 18+ gate passed) | `app_version`, `platform` (`android`/`ios`), `country` (`GB`), `assist_level` (`full`/`light`/`off`) |
+| `session_start` | App opens (after 18+ gate passed) | `app_version`, `platform` (`android`/`ios`), `country` (`GB`), `assist_level` (`full`/`light`/`off`), `coach_level` (`full`/`light`/`off`), `steer_mode` (`buttons`/`wheel`) |
 | `lesson_started` | Player starts a lesson or mock test | `lesson_id`, `stage`, `course`, `variant_id`, `is_free_tier` (`bool`) |
 | `lesson_finished` | Player finishes or exits a lesson | `lesson_id`, `completed` (`bool`), `stars` (`0..3`), `duration_s` (`int`), `minor_count`, `serious_count`, `dangerous_count` |
 | `rule_fault_summary` | Once per debrief (aggregated, not per-frame) | `lesson_id`, `rule_id`, `severity` (`minor`/`serious`/`dangerous`), `count` (`int`) |

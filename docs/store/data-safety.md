@@ -35,12 +35,15 @@ All state stays on the user's device and is never transmitted:
 | Key / Storage | Purpose | Source File |
 |---|---|---|
 | `first_run_done` | Records that the player completed the welcome screen, **18+ age confirmation**, and free-lessons offer. Under-18s are shown a notice and told to close the app; `first_run_done` is **not** set and nothing is stored about them. | `DriveGame.FirstRun.cs`, `DriveGame.Debrief.cs` |
-| `steering_sensitivity` | Touch steering sensitivity slider value. | `TouchControls.cs` |
+| `steering_sensitivity`, `steer_buttons` | Touch steering sensitivity slider and steering mode (buttons vs wheel). | `TouchControls.cs` |
 | `setting_sound`, `setting_voice` | Sound effects and coach voice on/off toggles. | `DriveGame.Audio.cs` |
-| `setting_assist` | Steering assist level (`Full`, `Light`, `Off`). | `DriveGame.Debrief.cs` |
+| `setting_assist`, `coach_level` | Steering assist level and guided coach level (`Full`, `Light`, `Off`). | `DriveGame.Debrief.cs`, `WolverhamptonCourse.cs` |
 | `lesson_progress`, `review_schedule`, `reviews_done_today`, `practice_licence`, `setting_unlock_all` | Lesson completion stars, spaced-review schedule, and practice licence status. | `LessonSession.cs` |
-| `theory_best_<set>` | Best score per theory question set. | `DriveGame.Theory.cs` |
-| Clipboard + local text file | When the player taps "Copy bug report" in Settings, a plain-text report is copied to the clipboard and saved locally; nothing is sent automatically. | `DriveGame.BugReport.cs` |
+| `theory_best_<set>`, `theory_review` | Best score per theory set and spaced-repetition theory review-due list. | `DriveGame.Theory.cs` |
+| `flash_review`, `flash_known` | Flash-card spaced-repetition review list and known cards. | `DriveGame.Flash.cs` |
+| `hazard_best_<clipId>` | Best score (out of 5/10) per hazard awareness clip. | `DriveGame.Hazard.cs` |
+| `sign_seen_<id>` | Count of times a roadside sign toast was shown. | `DriveGame.SignToast.cs` |
+| Clipboard + local text file | When the player taps "Copy bug report" in Settings, a plain-text report (time, app/Unity version, device model/OS/screen size, current map/lesson/car state, settings, diagnostics, and last 25 drive events) is copied to the clipboard and saved locally; nothing is sent automatically. | `DriveGame.BugReport.cs` |
 
 **External links:** Tapping a Highway Code rule link in `DriveGame.Lessons.cs` (`Application.OpenURL`) opens `gov.uk` in the device's web browser. No app data is appended to the URL.
 
@@ -57,4 +60,5 @@ The answers above assume the first build ships offline-only. Before enabling any
 - **User accounts or cloud progress sync (e.g., Firebase Auth / Firestore):** Declare **Email Address / User ID** and **Gameplay Progress / App Activity** (account management & app functionality).
 
 ## Needs the owner
-- Confirm whether the **first public release** ships offline-only (matching the "No data collected" answers above) or will bundle RevenueCat / Firebase before launch.
+- `OWNER:` Confirm whether the **first public release** ships offline-only (matching the "No data collected" answers above) or will bundle RevenueCat / Firebase before launch.
+- `OWNER:` Confirm retention/handling expectations for user-emailed `Copy bug report` text files (`gopi.parthiban.uk@gmail.com`).
