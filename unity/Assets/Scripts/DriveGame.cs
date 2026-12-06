@@ -85,7 +85,8 @@ namespace LToLocal.Game
         {
             PrepareLessonStart();
             ResetDrive();
-            if (LessonSession.OpenMenuOnLoad) { LessonSession.OpenMenuOnLoad = false; OpenLessonMenu(); }
+            if (HazardSession.Pending != null) { var clip = HazardSession.Pending; HazardSession.Pending = null; BeginHazardClip(clip); }
+            else if (LessonSession.OpenMenuOnLoad) { LessonSession.OpenMenuOnLoad = false; OpenLessonMenu(); }
             else if (NeedsFirstRun && !LessonSession.Active) StartFirstRun();
         }
 
@@ -191,6 +192,7 @@ namespace LToLocal.Game
         {
             if (chaseCamera == null) return;
             if (_mode == Mode.Replay) { ReplayCamera(); return; }
+            if (_mode == Mode.HazardPlay) { HazardCamera(); return; }
 
             bool inside = s_view == View.Cockpit && Mathf.Abs(_lookBlend) < 0.05f;
             foreach (var h in _mirrorHousings) if (h.activeSelf == (s_view == View.Cockpit)) h.SetActive(s_view != View.Cockpit);

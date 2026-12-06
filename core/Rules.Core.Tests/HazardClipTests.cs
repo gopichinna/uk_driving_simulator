@@ -1,0 +1,71 @@
+using System.Linq;
+using LToLocal.Rules;
+using LToLocal.Sim;
+using NUnit.Framework;
+
+namespace LToLocal.Rules.Tests
+{
+    public class HazardClipTests
+    {
+        private const string Json = @"{
+          ""id"":""hz_t"",""title"":""Child steps out"",""course"":""suburb_practice"",""durationS"":10,
+          ""player"":[{""t"":0,""x"":0,""z"":0,""headingDeg"":0,""speedMps"":10},{""t"":10,""x"":0,""z"":100,""headingDeg"":0,""speedMps"":10}],
+          ""actors"":[{""id"":""kid"",""kind"":""pedestrian"",""keyframes"":[{""t"":0,""x"":-4,""z"":60},{""t"":10,""x"":4,""z"":60}]},
+                      {""id"":""van"",""kind"":""van"",""keyframes"":[{""t"":0,""x"":3,""z"":40,""headingDeg"":0,""speedMps"":0}]}],
+          ""hazards"":[{""id"":""h1"",""windowStartS"":4,""windowEndS"":6,""explanation"":""A child steps out from behind the van.""}]}";
+
+        [Test]
+        public void ParsesAndInterpolatesThePlayerAndTheActors()
+        {
+            var clip = HazardClip.FromJson(Json);
+            Assert.That(clip.Course, Is.EqualTo("suburb_practice"));
+            Assert.That(clip.Hazards.Single().WindowEndS, Is.EqualTo(6));
+            Assert.That(clip.PlayerAt(5).Z, Is.EqualTo(50).Within(1e-6));
+            var actors = clip.ActorsAt(5);
+            Assert.That(actors, Has.Count.EqualTo(2));
+            Assert.That(actors[0].Kind, Is.EqualTo(ActorKind.Pedestrian));
+            Assert.That(actors[0].X, Is.EqualTo(0).Within(1e-4));
+            Assert.That(actors[1].Kind, Is.EqualTo(ActorKind.Car), "a van is drawn as a car");
+        }
+
+        [Test]
+        public void BuildsRecordedFramesTheReplayCanSample()
+        {
+            var rec = HazardClip.FromJson(Json).BuildRecorder();
+            Assert.That(rec.Frames.Count, Is.InRange(100, 102));
+            var f = rec.SampleAt(7.25)!;
+            Assert.That(f.Player.Z, Is.EqualTo(72.5).Within(0.01));
+            Assert.That(f.Actors.Single(a => a.Kind == ActorKind.Pedestrian).X, Is.EqualTo(1.8).Within(0.05));
+        }
+
+        [Test]
+        public void ADurationIsTakenFromThePlayerPathWhenMissingAndBadJsonGivesAnEmptyClip()
+        {
+            var clip = HazardClip.FromJson("{\"player\":[{\"t\":0,\"x\":0,\"z\":0},{\"t\":12,\"x\":0,\"z\":5}]}");
+            Assert.That(clip.DurationS, Is.EqualTo(12));
+            Assert.That(HazardClip.FromJson("{}").Player, Is.Empty);
+        }
+
+        [Test]
+        public void EveryClipInTheContentFolderParsesAndHasWindowsInsideItsDuration()
+        {
+            var dir = new System.IO.DirectoryInfo(NUnit.Framework.TestContext.CurrentContext.TestDirectory);
+            while (dir != null && !System.IO.Directory.Exists(System.IO.Path.Combine(dir.FullName, "content"))) dir = dir.Parent;
+            var files = System.IO.Directory.GetFiles(System.IO.Path.Combine(dir!.FullName, "content", "hazard"), "*.json");
+            Assert.That(files, Is.Not.Empty);
+            foreach (var f in files)
+            {
+                var clip = HazardClip.FromJson(System.IO.File.ReadAllText(f));
+                Assert.That(clip.Id, Is.Not.Empty, f); Assert.That(clip.Course, Is.Not.Empty, f);
+                Assert.That(clip.Player.Count, Is.GreaterThan(1), f);
+                Assert.That(clip.Hazards, Is.Not.Empty, f);
+                foreach (var h in clip.Hazards)
+                {
+                    Assert.That(h.WindowStartS, Is.LessThan(h.WindowEndS), $"{clip.Id}/{h.Id}");
+                    Assert.That(h.WindowEndS, Is.LessThanOrEqualTo(clip.DurationS), $"{clip.Id}/{h.Id}");
+                    Assert.That(h.Explanation, Is.Not.Empty, $"{clip.Id}/{h.Id}");
+                }
+            }
+        }
+    }
+}

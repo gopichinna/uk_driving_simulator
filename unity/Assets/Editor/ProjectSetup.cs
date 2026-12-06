@@ -218,6 +218,7 @@ namespace LToLocal.EditorTools
             CopyDir("../content/lessons/gb/quiz", $"{dest}/quiz", "*.json", _ => true);
             CopyDir("../content/quizzes/gb/tests", $"{dest}/theory", "set-*.json", _ => true); // mock theory test sets
             CopyDir("../content/theory", $"{dest}/theory_topics", "*.json", _ => true);        // short tests by topic
+            CopyDir("../content/hazard", $"{dest}/hazard", "*.json", _ => true);                // hazard awareness clips
             CopySigns($"{dest}/signs");                                                         // sign pictures for the signs screens and picture questions
             CopyDir("../content/lessons/gb/diagrams", $"{dest}/diagrams", "*.png", f => !Path.GetFileName(f).StartsWith("_"));
             // Audio arrives as Ogg Opus, which Unity can't import (it only reads Ogg Vorbis), so convert to WAV;

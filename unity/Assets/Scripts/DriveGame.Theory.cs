@@ -224,7 +224,7 @@ namespace LToLocal.Game
             float rowH = H * 0.08f;
             var view = new Rect(x, y, w, H * 0.86f - y);
             _touchScrollRect = view;
-            _theoryScroll = GUI.BeginScrollView(view, _theoryScroll, new Rect(0, 0, w - 30, (TheorySetCount + TopicSets.Count + 1) * (rowH + 6)));
+            _theoryScroll = GUI.BeginScrollView(view, _theoryScroll, new Rect(0, 0, w - 30, (TheorySetCount + TopicSets.Count + 2) * (rowH + 6)));
             for (int n = 1; n <= TheorySetCount; n++)
             {
                 int best = TheoryBest(n);
@@ -235,6 +235,11 @@ namespace LToLocal.Game
             }
             float ty = TheorySetCount * (rowH + 6);
             if (TopicSets.Count > 0) { GUI.color = new Color(1f, 0.85f, 0.4f); GUI.Label(new Rect(0, ty, w - 30, rowH), Ui.Get("theory.short_tests_by_topic", "Short tests by topic"), _textStyle); GUI.color = Color.white; ty += rowH + 6; }
+            if (HazardClips.Count > 0)
+            {
+                if (GUI.Button(new Rect(0, ty, w - 30, rowH), $"Hazard awareness practice     {HazardClips.Count} clips", _rowStyle) && !_scrollBlock) OpenHazardMenu();
+                ty += rowH + 6;
+            }
             foreach (var topic in TopicSets)
             {
                 if (GUI.Button(new Rect(0, ty, w - 30, rowH), $"{topic.Title}     {topic.Questions.Count} questions", _rowStyle) && !_scrollBlock) StartTopic(topic);
