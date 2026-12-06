@@ -69,6 +69,7 @@ namespace LToLocal.Game
 
         private void OpenHazardMenu()
         {
+            ApplyConditions("day", "dry", 1000);   // back to normal light after a night or fog clip
             _hazScroll = Vector2.zero;
             SetMode(Mode.HazardMenu);
         }
@@ -89,6 +90,7 @@ namespace LToLocal.Game
         private void BeginHazardClip(HazardClip clip)
         {
             _hazClip = clip;
+            ApplyConditions(clip.TimeOfDay, clip.Weather, clip.VisibilityM);   // night, dusk, rain or fog if the clip says so
             _hazRec = clip.BuildRecorder();
             _hazEnd = clip.PlayUntilS();
             _chasePos = Vector3.zero;
@@ -103,7 +105,11 @@ namespace LToLocal.Game
         private void StartHazardTest()
         {
             var rng = new System.Random();
-            var pool = HazardClips.OrderBy(_ => rng.Next()).Take(10).ToList();
+            // Like the real test: 14 clips with 15 hazards in all (one clip has two), so 75 points and a pass mark of 44. With fewer clips available the test is shorter.
+            var shuffled = HazardClips.OrderBy(_ => rng.Next()).ToList();
+            var singles = shuffled.Where(c => c.Hazards.Count == 1).Take(13).ToList();
+            var doubles = shuffled.Where(c => c.Hazards.Count == 2).Take(1).ToList();
+            var pool = doubles.Concat(singles).OrderBy(_ => rng.Next()).ToList();
             if (pool.Count < 3) return;
             HazardSession.EndTest();
             HazardSession.TestQueue = pool;
@@ -305,7 +311,7 @@ namespace LToLocal.Game
             GUI.EndScrollView();
             float bw = W * 0.22f, bh = H * 0.09f;
             if (Guide.Types.Count > 0 && GUI.Button(new Rect(W * 0.05f, H - bh - H * 0.03f, W * 0.26f, bh), "Hazard guide", _buttonStyle)) OpenHazardGuide();
-            if (clips.Count >= 3 && GUI.Button(new Rect(W * 0.33f, H - bh - H * 0.03f, W * 0.34f, bh), $"Hazard test ({System.Math.Min(10, clips.Count)} clips)", _buttonStyle)) StartHazardTest();
+            if (clips.Count >= 3 && GUI.Button(new Rect(W * 0.33f, H - bh - H * 0.03f, W * 0.34f, bh), $"Hazard test ({System.Math.Min(14, clips.Count)} clips)", _buttonStyle)) StartHazardTest();
             if (GUI.Button(new Rect(W * 0.7f, H - bh - H * 0.03f, W * 0.22f, bh), Ui.Get("nav.back", "Back"), _buttonStyle)) OpenTheoryMenu();
         }
 

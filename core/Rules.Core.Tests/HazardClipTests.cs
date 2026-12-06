@@ -85,6 +85,18 @@ namespace LToLocal.Rules.Tests
 
 namespace LToLocal.Rules.Tests
 {
+    public class HazardConditionsTests
+    {
+        [Test]
+        public void ConditionsAreReadAndDefaultToDayAndDry()
+        {
+            var night = HazardClip.FromJson("{\"player\":[{\"t\":0,\"x\":0,\"z\":0},{\"t\":12,\"x\":0,\"z\":50}],\"conditions\":{\"timeOfDay\":\"night\",\"weather\":\"fog\"}}");
+            Assert.That(night.TimeOfDay, Is.EqualTo("night")); Assert.That(night.Weather, Is.EqualTo("fog")); Assert.That(night.VisibilityM, Is.LessThan(100));
+            var plain = HazardClip.FromJson("{\"player\":[{\"t\":0,\"x\":0,\"z\":0},{\"t\":12,\"x\":0,\"z\":50}]}");
+            Assert.That(plain.TimeOfDay, Is.EqualTo("day")); Assert.That(plain.Weather, Is.EqualTo("dry"));
+        }
+    }
+
     public class HazardGuideTests
     {
         [Test]

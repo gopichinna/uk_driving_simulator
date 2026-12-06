@@ -27,6 +27,10 @@ namespace LToLocal.Rules
         /// <summary>"tutorial" for the guide's short example clips (played with the hazard circled, no scoring), otherwise empty.</summary>
         public string Kind = "";
         public bool IsTutorial => Kind == "tutorial";
+        /// <summary>Light and weather for the clip ("day", "dusk" or "night"; "dry", "rain" or "fog"), from the optional "conditions" field.</summary>
+        public string TimeOfDay = "day", Weather = "dry";
+        /// <summary>How far you can see: short in fog, a bit short in rain.</summary>
+        public double VisibilityM => Weather == "fog" ? 70 : Weather == "rain" ? 200 : 1000;
         public double DurationS;
         /// <summary>False if the scripted player path loops back on itself (a generator fault): such a clip cannot be played sensibly.</summary>
         public bool PathIsUsable = true;
@@ -39,6 +43,11 @@ namespace LToLocal.Rules
             var o = MiniJson.Obj(MiniJson.Parse(json));
             var c = new HazardClip { Id = S(o, "id"), Title = S(o, "title"), Course = S(o, "course"), IntroText = S(o, "introText"), DurationS = N(o, "durationS"), Kind = S(o, "kind") };
             c.Player = Keys(o.Get("player"));
+            if (o.Get("conditions") is Dictionary<string, object?> cond)
+            {
+                if (cond.Get("timeOfDay") is string tod && tod.Length > 0) c.TimeOfDay = tod;
+                if (cond.Get("weather") is string wx && wx.Length > 0) c.Weather = wx;
+            }
             if (o.Get("actors") is List<object?> al)
                 foreach (var a in al)
                     if (a is Dictionary<string, object?> ad) c.Actors.Add(new Actor { Id = S(ad, "id"), Kind = S(ad, "kind").Length > 0 ? S(ad, "kind") : "car", Keys = Keys(ad.Get("keyframes")) });
