@@ -16,3 +16,8 @@
 
 ## Parked Vehicles (R74.5)
 - Vehicles placed: **3134**
+## Virtual Test Routes (R82.1)
+
+- `suburb_practice_1` (mixed): **8.73 min** (5868 m, 58 links, E-stop `l_23389071_1`)
+- `suburb_practice_2` (mixed): **9.36 min** (6028 m, 51 links, E-stop `l_23389069_4`)
+- `suburb_practice_3` (signs): **9.14 min** (5886 m, 55 links, E-stop `l_87055374_4`)

@@ -21,3 +21,8 @@
 
 ## Parked Vehicles (R74.5)
 - Vehicles placed: **2794**
+## Virtual Test Routes (R82.1)
+
+- `ring_road_practice_1` (mixed): **9.09 min** (4725 m, 104 links, E-stop `l_15520106_2`)
+- `ring_road_practice_2` (mixed): **9.09 min** (4725 m, 104 links, E-stop `l_15520106_2`)
+- `ring_road_practice_3` (signs): **9.09 min** (4725 m, 104 links, E-stop `l_15520106_2`)

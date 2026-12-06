@@ -1,0 +1,561 @@
+{
+  "routeFormatVersion": "0.1",
+  "id": "suburb_practice_2",
+  "packId": "suburb_practice",
+  "routeNumber": 2,
+  "estimatedMinutes": 9.36,
+  "distanceM": 6028.0,
+  "mode": "mixed",
+  "emergencyStop": {
+    "linkId": "l_23389069_4",
+    "stepIndex": 13,
+    "offsetM": 17.3
+  },
+  "sections": [
+    {
+      "kind": "examiner",
+      "fromStep": 0,
+      "toStep": 11
+    },
+    {
+      "kind": "satnav",
+      "fromStep": 12,
+      "toStep": 37
+    },
+    {
+      "kind": "examiner",
+      "fromStep": 38,
+      "toStep": 50
+    }
+  ],
+  "links": [
+    {
+      "linkId": "l_643936649_2",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_643936649_3",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_643936649_4",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_643936649_5",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_643936649_6",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_643936649_7",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_643936649_8",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_31959651_1",
+      "direction": "backward"
+    },
+    {
+      "linkId": "l_31959651_0",
+      "direction": "backward"
+    },
+    {
+      "linkId": "l_31953757_0",
+      "direction": "backward"
+    },
+    {
+      "linkId": "l_23389069_7",
+      "direction": "backward"
+    },
+    {
+      "linkId": "l_23389069_6",
+      "direction": "backward"
+    },
+    {
+      "linkId": "l_23389069_5",
+      "direction": "backward"
+    },
+    {
+      "linkId": "l_23389069_4",
+      "direction": "backward"
+    },
+    {
+      "linkId": "l_23389069_3",
+      "direction": "backward"
+    },
+    {
+      "linkId": "l_23389069_2",
+      "direction": "backward"
+    },
+    {
+      "linkId": "l_23389069_1",
+      "direction": "backward"
+    },
+    {
+      "linkId": "l_23389069_0",
+      "direction": "backward"
+    },
+    {
+      "linkId": "l_852018217_3",
+      "direction": "backward"
+    },
+    {
+      "linkId": "l_852018217_2",
+      "direction": "backward"
+    },
+    {
+      "linkId": "l_852018217_1",
+      "direction": "backward"
+    },
+    {
+      "linkId": "l_550433432_0",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_550433433_0",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_550433433_1",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_550433432_0",
+      "direction": "backward"
+    },
+    {
+      "linkId": "l_852018217_1",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_852018217_2",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_852018217_3",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_23389070_0",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_23389070_1",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_23389070_2",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_23389070_3",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_23389070_4",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_23389070_5",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_23389070_6",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_87055366_0",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_87055366_1",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_466337523_0",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_87055361_0",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_87055361_1",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_643936649_0",
+      "direction": "backward"
+    },
+    {
+      "linkId": "l_101008255_1",
+      "direction": "backward"
+    },
+    {
+      "linkId": "l_101008255_0",
+      "direction": "backward"
+    },
+    {
+      "linkId": "l_86128112_5",
+      "direction": "backward"
+    },
+    {
+      "linkId": "l_86128112_4",
+      "direction": "backward"
+    },
+    {
+      "linkId": "l_86128112_3",
+      "direction": "backward"
+    },
+    {
+      "linkId": "l_86128112_2",
+      "direction": "backward"
+    },
+    {
+      "linkId": "l_86128112_1",
+      "direction": "backward"
+    },
+    {
+      "linkId": "l_86128112_0",
+      "direction": "backward"
+    },
+    {
+      "linkId": "l_23486317_11",
+      "direction": "backward"
+    },
+    {
+      "linkId": "l_23486317_10",
+      "direction": "backward"
+    }
+  ],
+  "instructions": [
+    {
+      "stepIndex": 0,
+      "nodeId": "n_277929561",
+      "source": "examiner",
+      "lineId": "examiner.inst.follow_ahead",
+      "sectionKind": "examiner"
+    },
+    {
+      "stepIndex": 1,
+      "nodeId": "n_277929557",
+      "source": "examiner",
+      "lineId": "examiner.inst.follow_ahead",
+      "sectionKind": "examiner"
+    },
+    {
+      "stepIndex": 2,
+      "nodeId": "n_2711032172",
+      "source": "examiner",
+      "lineId": "examiner.inst.follow_ahead",
+      "sectionKind": "examiner"
+    },
+    {
+      "stepIndex": 3,
+      "nodeId": "n_539581912",
+      "source": "examiner",
+      "lineId": "examiner.inst.follow_ahead",
+      "sectionKind": "examiner"
+    },
+    {
+      "stepIndex": 4,
+      "nodeId": "n_247062607",
+      "source": "examiner",
+      "lineId": "examiner.inst.follow_ahead",
+      "sectionKind": "examiner"
+    },
+    {
+      "stepIndex": 5,
+      "nodeId": "n_11909808848",
+      "source": "examiner",
+      "lineId": "examiner.inst.follow_ahead",
+      "sectionKind": "examiner"
+    },
+    {
+      "stepIndex": 6,
+      "nodeId": "n_358002101",
+      "source": "examiner",
+      "lineId": "examiner.inst.turn_left_dist",
+      "sectionKind": "examiner"
+    },
+    {
+      "stepIndex": 7,
+      "nodeId": "n_540480426",
+      "source": "examiner",
+      "lineId": "examiner.inst.follow_ahead",
+      "sectionKind": "examiner"
+    },
+    {
+      "stepIndex": 8,
+      "nodeId": "n_277929561",
+      "source": "examiner",
+      "lineId": "examiner.inst.follow_ahead",
+      "sectionKind": "examiner"
+    },
+    {
+      "stepIndex": 9,
+      "nodeId": "n_253242130",
+      "source": "examiner",
+      "lineId": "examiner.inst.follow_ahead",
+      "sectionKind": "examiner"
+    },
+    {
+      "stepIndex": 10,
+      "nodeId": "n_6752767912",
+      "source": "examiner",
+      "lineId": "examiner.inst.follow_ahead",
+      "sectionKind": "examiner"
+    },
+    {
+      "stepIndex": 11,
+      "nodeId": "n_3204447135",
+      "source": "examiner",
+      "lineId": "examiner.inst.follow_ahead",
+      "sectionKind": "examiner"
+    },
+    {
+      "stepIndex": 12,
+      "nodeId": "n_8547302715",
+      "source": "satnav",
+      "lineId": "satnav.straight_on.100",
+      "sectionKind": "satnav"
+    },
+    {
+      "stepIndex": 13,
+      "nodeId": "n_4579632390",
+      "source": "satnav",
+      "lineId": "satnav.straight_on.100",
+      "sectionKind": "satnav"
+    },
+    {
+      "stepIndex": 14,
+      "nodeId": "n_540480528",
+      "source": "satnav",
+      "lineId": "satnav.straight_on.100",
+      "sectionKind": "satnav"
+    },
+    {
+      "stepIndex": 15,
+      "nodeId": "n_6905209449",
+      "source": "satnav",
+      "lineId": "satnav.straight_on.100",
+      "sectionKind": "satnav"
+    },
+    {
+      "stepIndex": 16,
+      "nodeId": "n_539570022",
+      "source": "satnav",
+      "lineId": "satnav.straight_on.100",
+      "sectionKind": "satnav"
+    },
+    {
+      "stepIndex": 17,
+      "nodeId": "n_253242126",
+      "source": "satnav",
+      "lineId": "satnav.straight_on.100",
+      "sectionKind": "satnav"
+    },
+    {
+      "stepIndex": 18,
+      "nodeId": "n_539570046",
+      "source": "satnav",
+      "lineId": "satnav.straight_on.100",
+      "sectionKind": "satnav"
+    },
+    {
+      "stepIndex": 19,
+      "nodeId": "n_5316451626",
+      "source": "satnav",
+      "lineId": "satnav.straight_on.100",
+      "sectionKind": "satnav"
+    },
+    {
+      "stepIndex": 20,
+      "nodeId": "n_540480614",
+      "source": "satnav",
+      "lineId": "satnav.turn_right.100",
+      "sectionKind": "satnav"
+    },
+    {
+      "stepIndex": 21,
+      "nodeId": "n_5316451639",
+      "source": "satnav",
+      "lineId": "satnav.turn_left.100",
+      "sectionKind": "satnav"
+    },
+    {
+      "stepIndex": 22,
+      "nodeId": "n_5316451635",
+      "source": "satnav",
+      "lineId": "satnav.turn_right.100",
+      "sectionKind": "satnav"
+    },
+    {
+      "stepIndex": 24,
+      "nodeId": "n_540480614",
+      "source": "satnav",
+      "lineId": "satnav.turn_left.100",
+      "sectionKind": "satnav"
+    },
+    {
+      "stepIndex": 25,
+      "nodeId": "n_5316451626",
+      "source": "satnav",
+      "lineId": "satnav.straight_on.100",
+      "sectionKind": "satnav"
+    },
+    {
+      "stepIndex": 26,
+      "nodeId": "n_539570046",
+      "source": "satnav",
+      "lineId": "satnav.straight_on.100",
+      "sectionKind": "satnav"
+    },
+    {
+      "stepIndex": 27,
+      "nodeId": "n_253242126",
+      "source": "satnav",
+      "lineId": "satnav.turn_left.100",
+      "sectionKind": "satnav"
+    },
+    {
+      "stepIndex": 28,
+      "nodeId": "n_1650425221",
+      "source": "satnav",
+      "lineId": "satnav.straight_on.100",
+      "sectionKind": "satnav"
+    },
+    {
+      "stepIndex": 29,
+      "nodeId": "n_539570015",
+      "source": "satnav",
+      "lineId": "satnav.straight_on.100",
+      "sectionKind": "satnav"
+    },
+    {
+      "stepIndex": 30,
+      "nodeId": "n_539570014",
+      "source": "satnav",
+      "lineId": "satnav.straight_on.100",
+      "sectionKind": "satnav"
+    },
+    {
+      "stepIndex": 31,
+      "nodeId": "n_4619148177",
+      "source": "satnav",
+      "lineId": "satnav.straight_on.100",
+      "sectionKind": "satnav"
+    },
+    {
+      "stepIndex": 32,
+      "nodeId": "n_539581888",
+      "source": "satnav",
+      "lineId": "satnav.straight_on.100",
+      "sectionKind": "satnav"
+    },
+    {
+      "stepIndex": 33,
+      "nodeId": "n_539581889",
+      "source": "satnav",
+      "lineId": "satnav.straight_on.100",
+      "sectionKind": "satnav"
+    },
+    {
+      "stepIndex": 34,
+      "nodeId": "n_253242124",
+      "source": "satnav",
+      "lineId": "satnav.straight_on.100",
+      "sectionKind": "satnav"
+    },
+    {
+      "stepIndex": 35,
+      "nodeId": "n_539581893",
+      "source": "satnav",
+      "lineId": "satnav.straight_on.100",
+      "sectionKind": "satnav"
+    },
+    {
+      "stepIndex": 37,
+      "nodeId": "n_253242135",
+      "source": "satnav",
+      "lineId": "satnav.turn_left.100",
+      "sectionKind": "satnav"
+    },
+    {
+      "stepIndex": 38,
+      "nodeId": "n_4618999943",
+      "source": "examiner",
+      "lineId": "examiner.inst.follow_ahead",
+      "sectionKind": "examiner"
+    },
+    {
+      "stepIndex": 39,
+      "nodeId": "n_247062587",
+      "source": "examiner",
+      "lineId": "examiner.inst.turn_left_dist",
+      "sectionKind": "examiner"
+    },
+    {
+      "stepIndex": 40,
+      "nodeId": "n_247062585",
+      "source": "examiner",
+      "lineId": "examiner.inst.follow_ahead",
+      "sectionKind": "examiner"
+    },
+    {
+      "stepIndex": 41,
+      "nodeId": "n_4579686143",
+      "source": "examiner",
+      "lineId": "examiner.inst.follow_ahead",
+      "sectionKind": "examiner"
+    },
+    {
+      "stepIndex": 42,
+      "nodeId": "n_247062577",
+      "source": "examiner",
+      "lineId": "examiner.inst.follow_ahead",
+      "sectionKind": "examiner"
+    },
+    {
+      "stepIndex": 43,
+      "nodeId": "n_540480419",
+      "source": "examiner",
+      "lineId": "examiner.inst.follow_ahead",
+      "sectionKind": "examiner"
+    },
+    {
+      "stepIndex": 44,
+      "nodeId": "n_540480352",
+      "source": "examiner",
+      "lineId": "examiner.inst.follow_ahead",
+      "sectionKind": "examiner"
+    },
+    {
+      "stepIndex": 45,
+      "nodeId": "n_247062563",
+      "source": "examiner",
+      "lineId": "examiner.inst.follow_ahead",
+      "sectionKind": "examiner"
+    },
+    {
+      "stepIndex": 46,
+      "nodeId": "n_8317800444",
+      "source": "examiner",
+      "lineId": "examiner.inst.follow_ahead",
+      "sectionKind": "examiner"
+    },
+    {
+      "stepIndex": 48,
+      "nodeId": "n_277929567",
+      "source": "examiner",
+      "lineId": "examiner.inst.turn_left_dist",
+      "sectionKind": "examiner"
+    }
+  ]
+}

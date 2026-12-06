@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ltolocal.app/schemas/virtual_test_route.v0.schema.json",
+  "title": "Virtual Driving Test Route v0",
+  "description": "8-15 minute independent driving test route with examiner/satnav cues, sign sections, and emergency stop link.",
+  "type": "object",
+  "required": [
+    "routeFormatVersion",
+    "id",
+    "packId",
+    "routeNumber",
+    "estimatedMinutes",
+    "distanceM",
+    "mode",
+    "emergencyStop",
+    "sections",
+    "links",
+    "instructions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "routeFormatVersion": { "const": "0.1" },
+    "id": { "type": "string", "minLength": 1 },
+    "packId": { "type": "string", "minLength": 1 },
+    "routeNumber": { "type": "integer", "minimum": 1, "maximum": 3 },
+    "estimatedMinutes": { "type": "number", "minimum": 8.0, "maximum": 15.0 },
+    "distanceM": { "type": "number", "minimum": 500 },
+    "mode": { "enum": ["satnav", "signs", "mixed"] },
+    "emergencyStop": {
+      "type": "object",
+      "required": ["linkId", "stepIndex", "offsetM"],
+      "additionalProperties": false,
+      "properties": {
+        "linkId": { "type": "string", "minLength": 1 },
+        "stepIndex": { "type": "integer", "minimum": 0 },
+        "offsetM": { "type": "number", "minimum": 5 }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["kind", "fromStep", "toStep"],
+        "additionalProperties": false,
+        "properties": {
+          "kind": { "enum": ["examiner", "satnav", "signs"] },
+          "fromStep": { "type": "integer", "minimum": 0 },
+          "toStep": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "links": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["linkId", "direction"],
+        "additionalProperties": false,
+        "properties": {
+          "linkId": { "type": "string", "minLength": 1 },
+          "direction": { "enum": ["forward", "backward"] }
+        }
+      }
+    },
+    "instructions": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["stepIndex", "nodeId", "source", "lineId", "sectionKind"],
+        "additionalProperties": false,
+        "properties": {
+          "stepIndex": { "type": "integer", "minimum": 0 },
+          "nodeId": { "type": "string", "minLength": 1 },
+          "source": { "enum": ["examiner", "satnav"] },
+          "lineId": { "type": "string", "minLength": 1 },
+          "sectionKind": { "enum": ["examiner", "satnav", "signs"] }
+        }
+      }
+    }
+  }
+}

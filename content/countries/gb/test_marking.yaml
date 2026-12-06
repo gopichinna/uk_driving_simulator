@@ -7,46 +7,46 @@ summary:
   pass: "Practice pass: 15 or fewer driving faults and no serious or dangerous faults."
   fail: "Practice fail: over 15 driving faults, or at least one serious or dangerous fault."
 source:
-  url: "https://www.gov.uk/driving-test/driving-test-faults-result"
-  checkedOn: "2026-12-05"
+  url: "https://www.gov.uk/guidance/understanding-your-driving-test-result/car-driving-test"
+  checkedOn: "2026-12-06"
   verified: true
 rules:
-  GB.OBS.MOVE_OFF_CHECKS: { category: move_off_safely, canBeSerious: true, canBeDangerous: true }
-  GB.OBS.LANE_CHANGE: { category: mirrors_change_direction, canBeSerious: true, canBeDangerous: true }
-  GB.SIG.TIMELY: { category: signals_timed, canBeSerious: true, canBeDangerous: false }
-  GB.SIG.MISLEADING: { category: signals_necessary, canBeSerious: true, canBeDangerous: true }
-  GB.POS.KEEP_LEFT: { category: positioning_normal_driving, canBeSerious: true, canBeDangerous: false }
-  GB.POS.DUAL_KEEP_LEFT: { category: positioning_normal_driving, canBeSerious: true, canBeDangerous: false }
-  GB.SPD.OVER_LIMIT: { category: use_of_speed, canBeSerious: true, canBeDangerous: true }
-  GB.SPD.ZONE_CHANGE: { category: response_to_signs, canBeSerious: true, canBeDangerous: false }
-  GB.GAP.TWO_SECOND: { category: following_distance, canBeSerious: true, canBeDangerous: true }
-  GB.JCT.GIVE_WAY: { category: junctions_observation, canBeSerious: true, canBeDangerous: true }
-  GB.JCT.STOP_SIGN: { category: response_to_signs, canBeSerious: true, canBeDangerous: true }
-  GB.JCT.TURN_NEAR: { category: junctions_turning_left, canBeSerious: true, canBeDangerous: false }
-  GB.JCT.TURN_FAR_GAP: { category: junctions_observation, canBeSerious: true, canBeDangerous: true }
-  GB.JCT.BOX: { category: response_to_road_markings, canBeSerious: true, canBeDangerous: false }
-  GB.JCT.H2_PEDESTRIANS: { category: pedestrian_crossings, canBeSerious: true, canBeDangerous: true }
-  GB.TL.RED: { category: response_to_traffic_lights, canBeSerious: true, canBeDangerous: true }
-  GB.TL.AMBER: { category: response_to_traffic_lights, canBeSerious: true, canBeDangerous: false }
-  GB.TL.RED_AMBER: { category: response_to_traffic_lights, canBeSerious: true, canBeDangerous: false }
-  GB.TL.ASL: { category: response_to_road_markings, canBeSerious: true, canBeDangerous: false }
-  GB.RBT.GIVE_WAY_RIGHT: { category: junctions_observation, canBeSerious: true, canBeDangerous: true }
-  GB.RBT.APPROACH_LANE: { category: positioning_lane_discipline, canBeSerious: true, canBeDangerous: false }
-  GB.RBT.SIGNAL_APPROACH: { category: signals_necessary, canBeSerious: true, canBeDangerous: false }
-  GB.RBT.SIGNAL_EXIT: { category: signals_timed, canBeSerious: false, canBeDangerous: false }
-  GB.RBT.STAY_IN_LANE: { category: positioning_lane_discipline, canBeSerious: true, canBeDangerous: true }
-  GB.RBT.WRONG_WAY: { category: response_to_road_markings, canBeSerious: true, canBeDangerous: true }
-  GB.RBT.MINI: { category: positioning_normal_driving, canBeSerious: true, canBeDangerous: true }
-  GB.XNG.ZEBRA: { category: pedestrian_crossings, canBeSerious: true, canBeDangerous: true }
-  GB.XNG.ZIGZAG_OVERTAKE: { category: pedestrian_crossings, canBeSerious: true, canBeDangerous: true }
-  GB.XNG.LIGHT_CROSSINGS: { category: pedestrian_crossings, canBeSerious: true, canBeDangerous: true }
-  GB.PARK.ZIGZAG: { category: pedestrian_crossings, canBeSerious: true, canBeDangerous: false }
-  GB.VRU.PASS_CYCLIST: { category: clearance, canBeSerious: true, canBeDangerous: true }
-  GB.VRU.PASS_PEDESTRIAN: { category: clearance, canBeSerious: true, canBeDangerous: true }
-  GB.VRU.CYCLE_LANE_SOLID: { category: response_to_road_markings, canBeSerious: true, canBeDangerous: true }
-  GB.VRU.CYCLE_LANE_BROKEN: { category: positioning_normal_driving, canBeSerious: true, canBeDangerous: false }
-  GB.BUS.LANE_HOURS: { category: response_to_signs, canBeSerious: true, canBeDangerous: true }
-  GB.SCH.SLOW: { category: awareness_planning, canBeSerious: true, canBeDangerous: true }
-  GB.WX.WET_GAP: { category: following_distance, canBeSerious: true, canBeDangerous: true }
-  GB.TEST.EMERGENCY_STOP: { category: control_footbrake, canBeSerious: true, canBeDangerous: true }
-  GB.TEST.SHOW_ME_TELL_ME: { category: vehicle_safety_questions, canBeSerious: false, canBeDangerous: false }
+  GB.OBS.MOVE_OFF_CHECKS: { category: move_off_safely, label: "Move off (safety)", canBeSerious: true, canBeDangerous: true }
+  GB.OBS.LANE_CHANGE: { category: mirrors_change_direction, label: "Use of mirrors (change direction)", canBeSerious: true, canBeDangerous: true }
+  GB.SIG.TIMELY: { category: signals_timed, label: "Signals (timed)", canBeSerious: true, canBeDangerous: false }
+  GB.SIG.MISLEADING: { category: signals_necessary, label: "Signals (necessary)", canBeSerious: true, canBeDangerous: true }
+  GB.POS.KEEP_LEFT: { category: positioning_normal_driving, label: "Positioning (normal driving)", canBeSerious: true, canBeDangerous: false }
+  GB.POS.DUAL_KEEP_LEFT: { category: positioning_normal_driving, label: "Positioning (normal driving)", canBeSerious: true, canBeDangerous: false }
+  GB.SPD.OVER_LIMIT: { category: use_of_speed, label: "Use of speed", canBeSerious: true, canBeDangerous: true }
+  GB.SPD.ZONE_CHANGE: { category: response_to_signs, label: "Response to signs and signals (traffic signs)", canBeSerious: true, canBeDangerous: false }
+  GB.GAP.TWO_SECOND: { category: following_distance, label: "Following at a safe distance", canBeSerious: true, canBeDangerous: true }
+  GB.JCT.GIVE_WAY: { category: junctions_observation, label: "Junctions (observation)", canBeSerious: true, canBeDangerous: true }
+  GB.JCT.STOP_SIGN: { category: response_to_signs, label: "Response to signs and signals (traffic signs)", canBeSerious: true, canBeDangerous: true }
+  GB.JCT.TURN_NEAR: { category: junctions_turning_left, label: "Junctions (turning left)", canBeSerious: true, canBeDangerous: false }
+  GB.JCT.TURN_FAR_GAP: { category: junctions_observation, label: "Junctions (observation)", canBeSerious: true, canBeDangerous: true }
+  GB.JCT.BOX: { category: response_to_road_markings, label: "Response to signs and signals (road markings)", canBeSerious: true, canBeDangerous: false }
+  GB.JCT.H2_PEDESTRIANS: { category: pedestrian_crossings, label: "Pedestrian crossing", canBeSerious: true, canBeDangerous: true }
+  GB.TL.RED: { category: response_to_traffic_lights, label: "Response to signs and signals (traffic lights)", canBeSerious: true, canBeDangerous: true }
+  GB.TL.AMBER: { category: response_to_traffic_lights, label: "Response to signs and signals (traffic lights)", canBeSerious: true, canBeDangerous: false }
+  GB.TL.RED_AMBER: { category: response_to_traffic_lights, label: "Response to signs and signals (traffic lights)", canBeSerious: true, canBeDangerous: false }
+  GB.TL.ASL: { category: response_to_road_markings, label: "Response to signs and signals (road markings)", canBeSerious: true, canBeDangerous: false }
+  GB.RBT.GIVE_WAY_RIGHT: { category: junctions_observation, label: "Junctions (observation)", canBeSerious: true, canBeDangerous: true }
+  GB.RBT.APPROACH_LANE: { category: positioning_lane_discipline, label: "Positioning (lane discipline)", canBeSerious: true, canBeDangerous: false }
+  GB.RBT.SIGNAL_APPROACH: { category: signals_necessary, label: "Signals (necessary)", canBeSerious: true, canBeDangerous: false }
+  GB.RBT.SIGNAL_EXIT: { category: signals_timed, label: "Signals (timed)", canBeSerious: false, canBeDangerous: false }
+  GB.RBT.STAY_IN_LANE: { category: positioning_lane_discipline, label: "Positioning (lane discipline)", canBeSerious: true, canBeDangerous: true }
+  GB.RBT.WRONG_WAY: { category: response_to_road_markings, label: "Response to signs and signals (road markings)", canBeSerious: true, canBeDangerous: true }
+  GB.RBT.MINI: { category: positioning_normal_driving, label: "Positioning (normal driving)", canBeSerious: true, canBeDangerous: true }
+  GB.XNG.ZEBRA: { category: pedestrian_crossings, label: "Pedestrian crossing", canBeSerious: true, canBeDangerous: true }
+  GB.XNG.ZIGZAG_OVERTAKE: { category: pedestrian_crossings, label: "Pedestrian crossing", canBeSerious: true, canBeDangerous: true }
+  GB.XNG.LIGHT_CROSSINGS: { category: pedestrian_crossings, label: "Pedestrian crossing", canBeSerious: true, canBeDangerous: true }
+  GB.PARK.ZIGZAG: { category: pedestrian_crossings, label: "Pedestrian crossing", canBeSerious: true, canBeDangerous: false }
+  GB.VRU.PASS_CYCLIST: { category: clearance, label: "Clearance to obstructions", canBeSerious: true, canBeDangerous: true }
+  GB.VRU.PASS_PEDESTRIAN: { category: clearance, label: "Clearance to obstructions", canBeSerious: true, canBeDangerous: true }
+  GB.VRU.CYCLE_LANE_SOLID: { category: response_to_road_markings, label: "Response to signs and signals (road markings)", canBeSerious: true, canBeDangerous: true }
+  GB.VRU.CYCLE_LANE_BROKEN: { category: positioning_normal_driving, label: "Positioning (normal driving)", canBeSerious: true, canBeDangerous: false }
+  GB.BUS.LANE_HOURS: { category: response_to_signs, label: "Response to signs and signals (traffic signs)", canBeSerious: true, canBeDangerous: true }
+  GB.SCH.SLOW: { category: awareness_planning, label: "Awareness and planning", canBeSerious: true, canBeDangerous: true }
+  GB.WX.WET_GAP: { category: following_distance, label: "Following at a safe distance", canBeSerious: true, canBeDangerous: true }
+  GB.TEST.EMERGENCY_STOP: { category: control_footbrake, label: "Controlled stop (emergency stop)", canBeSerious: true, canBeDangerous: true }
+  GB.TEST.SHOW_ME_TELL_ME: { category: vehicle_safety_questions, label: "Vehicle checks ('show me, tell me' questions)", canBeSerious: false, canBeDangerous: false }
