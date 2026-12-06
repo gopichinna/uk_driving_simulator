@@ -24,13 +24,15 @@
             "minItems": 1,
             "items": { "type": "string", "pattern": "^[a-z0-9-]+$" }
           },
+          "stageTestId": { "type": "string", "pattern": "^[a-z0-9-]+$" },
           "unlockAfter": {
             "type": ["object", "null"],
             "additionalProperties": false,
             "required": ["stage", "minStars"],
             "properties": {
               "stage": { "type": "integer", "minimum": 0 },
-              "minStars": { "type": "integer", "minimum": 1 }
+              "minStars": { "type": "integer", "minimum": 1 },
+              "stageTestId": { "type": "string", "pattern": "^[a-z0-9-]+$" }
             }
           }
         }

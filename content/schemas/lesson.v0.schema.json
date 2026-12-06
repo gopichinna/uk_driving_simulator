@@ -18,6 +18,8 @@
     "summary": { "type": "string", "minLength": 1 },
     "quizFree": { "type": "boolean" },
     "freeTier": { "type": "boolean" },
+    "showMeTellMe": { "type": "boolean" },
+    "emergencyStop": { "type": "boolean" },
     "learnCard": {
       "type": "object",
       "required": ["blocks", "ruleIds", "govUkUrl"],

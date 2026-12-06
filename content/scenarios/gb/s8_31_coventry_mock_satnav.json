@@ -3,8 +3,12 @@
   "scenarioId": "s8_31_coventry_mock_satnav",
   "course": "coventry",
   "anchor": "start",
-  "durationS": 540,
+  "durationS": 545,
   "events": [
+    {
+      "type": "route",
+      "routeId": "coventry_1"
+    },
     {
       "type": "independent_driving",
       "minutes": 8,
@@ -14,6 +18,15 @@
     {
       "type": "traffic_density",
       "value": 0.5
+    },
+    {
+      "type": "examiner",
+      "atS": 5,
+      "key": "voice.examiner.follow_signs"
+    },
+    {
+      "type": "emergency_stop",
+      "atS": 240
     }
   ],
   "difficulty": 1

@@ -1,0 +1,108 @@
+{
+  "lessonFormatVersion": "0.1",
+  "id": "gb-s4-57-stage-test",
+  "stage": 4,
+  "order": 57,
+  "title": "Stage 4 test: Busy town",
+  "titleKey": "lesson.gb-s4-57-stage-test.title",
+  "difficulty": 2,
+  "estimatedMinutes": 5,
+  "summary": "Drive five minutes in busy town traffic plus ten stage questions.",
+  "freeTier": false,
+  "learnCard": {
+    "blocks": [
+      "Drive a five-minute check covering only Stage 4 rules.",
+      "Answer ten theory questions from this stage after your drive.",
+      "Pass with at most three minor faults and zero serious faults."
+    ],
+    "blockKeys": [
+      "lesson.gb-s4-57-stage-test.card.1",
+      "lesson.gb-s4-57-stage-test.card.2",
+      "lesson.gb-s4-57-stage-test.card.3"
+    ],
+    "ruleIds": [
+      "GB.VRU.PASS_CYCLIST",
+      "GB.OBS.LANE_CHANGE",
+      "GB.GAP.TWO_SECOND",
+      "GB.GAP.CUT_IN",
+      "GB.SCH.SLOW",
+      "GB.SPD.APPROPRIATE"
+    ],
+    "govUkUrl": "https://www.gov.uk/guidance/the-highway-code",
+    "diagram": "content/lessons/gb/diagrams/gb-s4-57-stage-test.png"
+  },
+  "scenarios": [
+    {
+      "id": "s4_57_stage_test_a",
+      "course": "coventry",
+      "anchor": "start",
+      "goal": "Complete the five-minute Stage 4 check drive smoothly.",
+      "rulesJudged": [
+        "GB.VRU.PASS_CYCLIST",
+        "GB.OBS.LANE_CHANGE",
+        "GB.GAP.TWO_SECOND",
+        "GB.GAP.CUT_IN",
+        "GB.SCH.SLOW",
+        "GB.SPD.APPROPRIATE"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.25,
+          0.45
+        ],
+        "cyclistShare": 0.1,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 3,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s4_57_stage_test_b",
+      "course": "coventry",
+      "anchor": "start",
+      "goal": "Repeat the Stage 4 check drive in busier traffic.",
+      "rulesJudged": [
+        "GB.VRU.PASS_CYCLIST",
+        "GB.OBS.LANE_CHANGE",
+        "GB.GAP.TWO_SECOND",
+        "GB.GAP.CUT_IN",
+        "GB.SCH.SLOW",
+        "GB.SPD.APPROPRIATE"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.45,
+          0.65
+        ],
+        "cyclistShare": 0.15,
+        "pedestrianIntent": "random",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 3,
+        "maxSerious": 0
+      }
+    }
+  ],
+  "recap": [
+    "You completed the Stage 4 driving check and ten-question quiz.",
+    "Review any faults before moving to the next stage."
+  ],
+  "signsYouWillMeet": [
+    "GB.SIGN.SCHOOL_CHILDREN",
+    "GB.SIGN.TRAFFIC_SIGNALS_AHEAD",
+    "GB.SIGN.ONE_WAY",
+    "GB.SIGN.ROAD_NARROWS_BOTH",
+    "GB.SIGN.NO_ENTRY",
+    "GB.SIGN.T_JUNCTION_PRIORITY",
+    "GB.SIGN.AHEAD_ONLY",
+    "GB.SIGN.SIDE_ROAD_LEFT",
+    "GB.SIGN.DUAL_CARRIAGEWAY_ENDS",
+    "GB.SIGN.STOP",
+    "GB.SIGN.ROUNDABOUT_AHEAD",
+    "GB.SIGN.PEDESTRIAN_CROSSING_AHEAD"
+  ]
+}
