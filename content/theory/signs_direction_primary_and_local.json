@@ -1,0 +1,427 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "signs_direction_primary_and_local",
+  "title": "Signs: Direction signs: primary, local, and tourist",
+  "questions": [
+    {
+      "id": "sign_primary_route_green_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Primary route direction sign (green)) mean?",
+      "image": "content/countries/gb/signs/primary_route_green.png",
+      "options": [
+        "Green background with white lettering marks a primary A-road route.",
+        "White background with black border marks a non-primary local road.",
+        "Blue board showing the next motorway exit and destinations.",
+        "Brown direction board pointing to a tourist venue or heritage site."
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: Follow green signs for main trunk routes between towns.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_primary_route_green_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Green background with white lettering marks a primary A-road route.",
+      "image": "content/countries/gb/signs/primary_route_green.png",
+      "options": [
+        "GB.SIGN.NON_PRIMARY_WHITE",
+        "GB.SIGN.MOTORWAY_ADVANCE_BLUE",
+        "GB.SIGN.PRIMARY_ROUTE_GREEN",
+        "GB.SIGN.TOURIST_DIRECTION_BROWN"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/non_primary_white.png",
+        "content/countries/gb/signs/motorway_advance_blue.png",
+        "content/countries/gb/signs/primary_route_green.png",
+        "content/countries/gb/signs/tourist_direction_brown.png"
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: Primary route direction sign (green). Follow green signs for main trunk routes between towns.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_primary_advance_map_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Primary route map-type advance sign) mean?",
+      "image": "content/countries/gb/signs/primary_advance_map.png",
+      "options": [
+        "Green advance sign showing all exits around a primary-route roundabout.",
+        "Green background with white lettering marks a primary A-road route.",
+        "Green map-style board showing the junction layout ahead.",
+        "Blue board showing the next motorway exit and destinations."
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: Read your destination early and pick the right approach lane.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_primary_advance_map_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Green map-style board showing the junction layout ahead.",
+      "image": "content/countries/gb/signs/primary_advance_map.png",
+      "options": [
+        "GB.SIGN.PRIMARY_ADVANCE_MAP",
+        "GB.SIGN.ROUNDABOUT_MAP_GREEN",
+        "GB.SIGN.PRIMARY_ROUTE_GREEN",
+        "GB.SIGN.MOTORWAY_ADVANCE_BLUE"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/primary_advance_map.png",
+        "content/countries/gb/signs/roundabout_map_green.png",
+        "content/countries/gb/signs/primary_route_green.png",
+        "content/countries/gb/signs/motorway_advance_blue.png"
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: Primary route map-type advance sign. Read your destination early and pick the right approach lane.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_non_primary_white_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Non-primary route direction (white)) mean?",
+      "image": "content/countries/gb/signs/non_primary_white.png",
+      "options": [
+        "White background with black border marks a non-primary local road.",
+        "Green background with white lettering marks a primary A-road route.",
+        "White sign with a blue border pointing to local facilities.",
+        "White advance sign showing exits around a local roundabout."
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: Follow white signs for local towns and B-roads.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_non_primary_white_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? White background with black border marks a non-primary local road.",
+      "image": "content/countries/gb/signs/non_primary_white.png",
+      "options": [
+        "GB.SIGN.PRIMARY_ROUTE_GREEN",
+        "GB.SIGN.LOCAL_DIRECTION_BLUE_BORDER",
+        "GB.SIGN.NON_PRIMARY_WHITE",
+        "GB.SIGN.ROUNDABOUT_MAP_WHITE"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/primary_route_green.png",
+        "content/countries/gb/signs/local_direction_blue_border.png",
+        "content/countries/gb/signs/non_primary_white.png",
+        "content/countries/gb/signs/roundabout_map_white.png"
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: Non-primary route direction (white). Follow white signs for local towns and B-roads.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_local_direction_blue_border_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Local direction sign (blue border)) mean?",
+      "image": "content/countries/gb/signs/local_direction_blue_border.png",
+      "options": [
+        "White sign with a blue border pointing to local facilities.",
+        "White background with black border marks a non-primary local road.",
+        "Brown direction board pointing to a tourist venue or heritage site.",
+        "Points towards the main town or city centre."
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: Use local blue-bordered signs for stations, shops, and suburbs.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_local_direction_blue_border_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? White sign with a blue border pointing to local facilities.",
+      "image": "content/countries/gb/signs/local_direction_blue_border.png",
+      "options": [
+        "GB.SIGN.NON_PRIMARY_WHITE",
+        "GB.SIGN.TOURIST_DIRECTION_BROWN",
+        "GB.SIGN.LOCAL_DIRECTION_BLUE_BORDER",
+        "GB.SIGN.CITY_CENTRE_SIGN"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/non_primary_white.png",
+        "content/countries/gb/signs/tourist_direction_brown.png",
+        "content/countries/gb/signs/local_direction_blue_border.png",
+        "content/countries/gb/signs/city_centre_sign.png"
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: Local direction sign (blue border). Use local blue-bordered signs for stations, shops, and suburbs.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_tourist_direction_brown_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Tourist route direction sign (brown)) mean?",
+      "image": "content/countries/gb/signs/tourist_direction_brown.png",
+      "options": [
+        "Brown direction board pointing to a tourist venue or heritage site.",
+        "Brown sign directing visitors to a museum, castle, or attraction.",
+        "Green background with white lettering marks a primary A-road route.",
+        "White background with black border marks a non-primary local road."
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: Watch for brown signs near the end of your route.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_tourist_direction_brown_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Brown direction board pointing to a tourist venue or heritage site.",
+      "image": "content/countries/gb/signs/tourist_direction_brown.png",
+      "options": [
+        "GB.SIGN.TOURIST_ATTRACTION_BROWN",
+        "GB.SIGN.PRIMARY_ROUTE_GREEN",
+        "GB.SIGN.TOURIST_DIRECTION_BROWN",
+        "GB.SIGN.NON_PRIMARY_WHITE"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/tourist_attraction_brown.png",
+        "content/countries/gb/signs/primary_route_green.png",
+        "content/countries/gb/signs/tourist_direction_brown.png",
+        "content/countries/gb/signs/non_primary_white.png"
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: Tourist route direction sign (brown). Watch for brown signs near the end of your route.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_route_confirmatory_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Route confirmatory distance sign) mean?",
+      "image": "content/countries/gb/signs/route_confirmatory.png",
+      "options": [
+        "Green background with white lettering marks a primary A-road route.",
+        "White background with black border marks a non-primary local road.",
+        "Placed after a junction to confirm the road number and miles.",
+        "Blue board showing the next motorway exit and destinations."
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: Check you joined the right route and note distances ahead.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_route_confirmatory_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Placed after a junction to confirm the road number and miles.",
+      "image": "content/countries/gb/signs/route_confirmatory.png",
+      "options": [
+        "GB.SIGN.ROUTE_CONFIRMATORY",
+        "GB.SIGN.PRIMARY_ROUTE_GREEN",
+        "GB.SIGN.NON_PRIMARY_WHITE",
+        "GB.SIGN.MOTORWAY_ADVANCE_BLUE"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/route_confirmatory.png",
+        "content/countries/gb/signs/primary_route_green.png",
+        "content/countries/gb/signs/non_primary_white.png",
+        "content/countries/gb/signs/motorway_advance_blue.png"
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: Route confirmatory distance sign. Check you joined the right route and note distances ahead.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_diversion_symbol_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Emergency diversion route symbol) mean?",
+      "image": "content/countries/gb/signs/diversion_symbol.png",
+      "options": [
+        "Shows the temporary diversion route around closed roads.",
+        "The road ahead is closed to traffic.",
+        "Green background with white lettering marks a primary A-road route.",
+        "Black geometric symbol on yellow patch marking an emergency diversion."
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Follow the matching symbol if directed off a closed motorway.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_diversion_symbol_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Black geometric symbol on yellow patch marking an emergency diversion.",
+      "image": "content/countries/gb/signs/diversion_symbol.png",
+      "options": [
+        "GB.SIGN.DIVERSION_ARROW",
+        "GB.SIGN.DIVERSION_SYMBOL",
+        "GB.SIGN.ROAD_CLOSED_AHEAD",
+        "GB.SIGN.PRIMARY_ROUTE_GREEN"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/diversion_arrow.png",
+        "content/countries/gb/signs/diversion_symbol.png",
+        "content/countries/gb/signs/road_closed_ahead.png",
+        "content/countries/gb/signs/primary_route_green.png"
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Emergency diversion route symbol. Follow the matching symbol if directed off a closed motorway.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_ring_road_sign_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Ring road direction sign) mean?",
+      "image": "content/countries/gb/signs/ring_road_sign.png",
+      "options": [
+        "Points towards the main town or city centre.",
+        "White background with black border marks a non-primary local road.",
+        "White advance sign showing exits around a local roundabout.",
+        "Directs traffic onto a town or city ring road."
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Use the ring road to bypass the busy city centre.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_ring_road_sign_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Directs traffic onto a town or city ring road.",
+      "image": "content/countries/gb/signs/ring_road_sign.png",
+      "options": [
+        "GB.SIGN.CITY_CENTRE_SIGN",
+        "GB.SIGN.RING_ROAD_SIGN",
+        "GB.SIGN.NON_PRIMARY_WHITE",
+        "GB.SIGN.ROUNDABOUT_MAP_WHITE"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/city_centre_sign.png",
+        "content/countries/gb/signs/ring_road_sign.png",
+        "content/countries/gb/signs/non_primary_white.png",
+        "content/countries/gb/signs/roundabout_map_white.png"
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Ring road direction sign. Use the ring road to bypass the busy city centre.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_city_centre_sign_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Town or city centre direction) mean?",
+      "image": "content/countries/gb/signs/city_centre_sign.png",
+      "options": [
+        "Directs traffic onto a town or city ring road.",
+        "Car park outside the town centre with bus or tram links.",
+        "You are entering a Clean Air, ULEZ, or Congestion Charge zone.",
+        "Points towards the main town or city centre."
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Expect lower speed limits, bus lanes, and crossings ahead.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_city_centre_sign_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Points towards the main town or city centre.",
+      "image": "content/countries/gb/signs/city_centre_sign.png",
+      "options": [
+        "GB.SIGN.RING_ROAD_SIGN",
+        "GB.SIGN.CITY_CENTRE_SIGN",
+        "GB.SIGN.PARK_AND_RIDE",
+        "GB.SIGN.CLEAN_AIR_ZONE"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/ring_road_sign.png",
+        "content/countries/gb/signs/city_centre_sign.png",
+        "content/countries/gb/signs/park_and_ride.png",
+        "content/countries/gb/signs/clean_air_zone.png"
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Town or city centre direction. Expect lower speed limits, bus lanes, and crossings ahead.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_airport_sign_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Airport direction sign) mean?",
+      "image": "content/countries/gb/signs/airport_sign.png",
+      "options": [
+        "Aircraft fly low near an airfield and may startle drivers.",
+        "Aircraft symbol directing traffic to the airport.",
+        "Green background with white lettering marks a primary A-road route.",
+        "Blue board showing the next motorway exit and destinations."
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Follow the aircraft symbol and choose the terminal lane early.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_airport_sign_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Aircraft symbol directing traffic to the airport.",
+      "image": "content/countries/gb/signs/airport_sign.png",
+      "options": [
+        "GB.SIGN.LOW_FLYING_AIRCRAFT",
+        "GB.SIGN.PRIMARY_ROUTE_GREEN",
+        "GB.SIGN.MOTORWAY_ADVANCE_BLUE",
+        "GB.SIGN.AIRPORT_SIGN"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/low_flying_aircraft.png",
+        "content/countries/gb/signs/primary_route_green.png",
+        "content/countries/gb/signs/motorway_advance_blue.png",
+        "content/countries/gb/signs/airport_sign.png"
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Airport direction sign. Follow the aircraft symbol and choose the terminal lane early.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    }
+  ]
+}

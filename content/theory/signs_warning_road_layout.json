@@ -1,0 +1,435 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "signs_warning_road_layout",
+  "title": "Signs: Warning triangles: road layout and hills",
+  "questions": [
+    {
+      "id": "sign_road_narrows_both_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Road narrows on both sides) mean?",
+      "image": "content/countries/gb/signs/road_narrows_both.png",
+      "options": [
+        "The road narrows on the right-hand side ahead.",
+        "The road narrows on the left-hand side ahead.",
+        "The road becomes narrower on both sides ahead.",
+        "The central reservation ends and two-way single-road traffic starts."
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: Slow down and check width before passing oncoming traffic.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE",
+        "GB.RUR.SINGLE_TRACK"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_road_narrows_both_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? The road becomes narrower on both sides ahead.",
+      "image": "content/countries/gb/signs/road_narrows_both.png",
+      "options": [
+        "GB.SIGN.ROAD_NARROWS_BOTH",
+        "GB.SIGN.ROAD_NARROWS_RIGHT",
+        "GB.SIGN.ROAD_NARROWS_LEFT",
+        "GB.SIGN.DUAL_CARRIAGEWAY_ENDS"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/road_narrows_both.png",
+        "content/countries/gb/signs/road_narrows_right.png",
+        "content/countries/gb/signs/road_narrows_left.png",
+        "content/countries/gb/signs/dual_road_ends.png"
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: Road narrows on both sides. Slow down and check width before passing oncoming traffic.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE",
+        "GB.RUR.SINGLE_TRACK"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_road_narrows_right_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Road narrows on the right) mean?",
+      "image": "content/countries/gb/signs/road_narrows_right.png",
+      "options": [
+        "The road becomes narrower on both sides ahead.",
+        "The road narrows on the left-hand side ahead.",
+        "The road narrows on the right-hand side ahead.",
+        "One or more lanes close ahead due to road works."
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: Keep left and expect traffic in the right lane to merge.",
+      "ruleIds": [
+        "GB.POS.KEEP_LEFT",
+        "GB.OVT.INTO_LANE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_road_narrows_right_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? The road narrows on the right-hand side ahead.",
+      "image": "content/countries/gb/signs/road_narrows_right.png",
+      "options": [
+        "GB.SIGN.ROAD_NARROWS_RIGHT",
+        "GB.SIGN.ROAD_NARROWS_BOTH",
+        "GB.SIGN.ROAD_NARROWS_LEFT",
+        "GB.SIGN.TEMP_LANE_CLOSURE"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/road_narrows_right.png",
+        "content/countries/gb/signs/road_narrows_both.png",
+        "content/countries/gb/signs/road_narrows_left.png",
+        "content/countries/gb/signs/temp_lane_closure.png"
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: Road narrows on the right. Keep left and expect traffic in the right lane to merge.",
+      "ruleIds": [
+        "GB.POS.KEEP_LEFT",
+        "GB.OVT.INTO_LANE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_road_narrows_left_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Road narrows on the left) mean?",
+      "image": "content/countries/gb/signs/road_narrows_left.png",
+      "options": [
+        "The road becomes narrower on both sides ahead.",
+        "The road narrows on the left-hand side ahead.",
+        "The road narrows on the right-hand side ahead.",
+        "One or more lanes close ahead due to road works."
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Check mirrors and move right smoothly if your lane ends.",
+      "ruleIds": [
+        "GB.OBS.LANE_CHANGE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_road_narrows_left_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? The road narrows on the left-hand side ahead.",
+      "image": "content/countries/gb/signs/road_narrows_left.png",
+      "options": [
+        "GB.SIGN.ROAD_NARROWS_BOTH",
+        "GB.SIGN.ROAD_NARROWS_RIGHT",
+        "GB.SIGN.TEMP_LANE_CLOSURE",
+        "GB.SIGN.ROAD_NARROWS_LEFT"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/road_narrows_both.png",
+        "content/countries/gb/signs/road_narrows_right.png",
+        "content/countries/gb/signs/temp_lane_closure.png",
+        "content/countries/gb/signs/road_narrows_left.png"
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Road narrows on the left. Check mirrors and move right smoothly if your lane ends.",
+      "ruleIds": [
+        "GB.OBS.LANE_CHANGE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_dual_road_ends_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Divided highway ends ahead) mean?",
+      "image": "content/countries/gb/signs/dual_road_ends.png",
+      "options": [
+        "The central reservation ends and two-way single-road traffic starts.",
+        "A one-way street ends and two-way traffic begins ahead.",
+        "The road becomes narrower on both sides ahead.",
+        "Divided highway merges back into single two-way road ahead."
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: Slow down and keep left as oncoming traffic will share the road.",
+      "ruleIds": [
+        "GB.POS.KEEP_LEFT",
+        "GB.SPD.NATIONAL_LIMIT"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_dual_road_ends_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? The central reservation ends and two-way single-road traffic starts.",
+      "image": "content/countries/gb/signs/dual_road_ends.png",
+      "options": [
+        "GB.SIGN.TWO_WAY_TRAFFIC_AHEAD",
+        "GB.SIGN.ROAD_NARROWS_BOTH",
+        "GB.SIGN.DUAL_CARRIAGEWAY_ENDS",
+        "GB.SIGN.END_DUAL_CARRIAGEWAY_ORDER"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/two_way_traffic_ahead.png",
+        "content/countries/gb/signs/road_narrows_both.png",
+        "content/countries/gb/signs/dual_road_ends.png",
+        "content/countries/gb/signs/end_dual_road_order.png"
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: Divided highway ends ahead. Slow down and keep left as oncoming traffic will share the road.",
+      "ruleIds": [
+        "GB.POS.KEEP_LEFT",
+        "GB.SPD.NATIONAL_LIMIT"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_two_way_traffic_ahead_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Two-way traffic straight ahead) mean?",
+      "image": "content/countries/gb/signs/two_way_traffic_ahead.png",
+      "options": [
+        "The road crossing ahead carries traffic in both directions.",
+        "The central reservation ends and two-way single-road traffic starts.",
+        "You must give way to vehicles coming towards you on a narrow road.",
+        "A one-way street ends and two-way traffic begins ahead."
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Keep left and expect oncoming vehicles in the opposite lane.",
+      "ruleIds": [
+        "GB.POS.KEEP_LEFT"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_two_way_traffic_ahead_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? A one-way street ends and two-way traffic begins ahead.",
+      "image": "content/countries/gb/signs/two_way_traffic_ahead.png",
+      "options": [
+        "GB.SIGN.TWO_WAY_CROSSES_ONE_WAY",
+        "GB.SIGN.TWO_WAY_TRAFFIC_AHEAD",
+        "GB.SIGN.DUAL_CARRIAGEWAY_ENDS",
+        "GB.SIGN.GIVE_WAY_ONCOMING"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/two_way_crosses_one_way.png",
+        "content/countries/gb/signs/two_way_traffic_ahead.png",
+        "content/countries/gb/signs/dual_road_ends.png",
+        "content/countries/gb/signs/give_way_oncoming.png"
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Two-way traffic straight ahead. Keep left and expect oncoming vehicles in the opposite lane.",
+      "ruleIds": [
+        "GB.POS.KEEP_LEFT"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_two_way_crosses_one_way_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Two-way traffic crosses one-way road) mean?",
+      "image": "content/countries/gb/signs/two_way_crosses_one_way.png",
+      "options": [
+        "A one-way street ends and two-way traffic begins ahead.",
+        "The road crossing ahead carries traffic in both directions.",
+        "A crossroads junction lies ahead.",
+        "Traffic on this street travels only in the direction of the arrow."
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Look both ways before emerging from a one-way street.",
+      "ruleIds": [
+        "GB.JCT.EMERGE_LOOK"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_two_way_crosses_one_way_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? The road crossing ahead carries traffic in both directions.",
+      "image": "content/countries/gb/signs/two_way_crosses_one_way.png",
+      "options": [
+        "GB.SIGN.TWO_WAY_TRAFFIC_AHEAD",
+        "GB.SIGN.CROSSROADS_AHEAD",
+        "GB.SIGN.ONE_WAY",
+        "GB.SIGN.TWO_WAY_CROSSES_ONE_WAY"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/two_way_traffic_ahead.png",
+        "content/countries/gb/signs/crossroads_ahead.png",
+        "content/countries/gb/signs/one_way.png",
+        "content/countries/gb/signs/two_way_crosses_one_way.png"
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Two-way traffic crosses one-way road. Look both ways before emerging from a one-way street.",
+      "ruleIds": [
+        "GB.JCT.EMERGE_LOOK"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_steep_hill_down_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Steep hill downwards) mean?",
+      "image": "content/countries/gb/signs/steep_hill_down.png",
+      "options": [
+        "A steep uphill climb lies ahead (percentage gradient shown).",
+        "A steep downhill slope lies ahead (percentage gradient shown).",
+        "The road surface may be slippery, especially when wet or icy.",
+        "The road surface ahead is bumpy or dips sharply."
+      ],
+      "answer": 1,
+      "reason": "Rule 155: Use a lower gear to help control your speed downhill.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Rule 155"
+    },
+    {
+      "id": "sign_steep_hill_down_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? A steep downhill slope lies ahead (percentage gradient shown).",
+      "image": "content/countries/gb/signs/steep_hill_down.png",
+      "options": [
+        "GB.SIGN.STEEP_HILL_UP",
+        "GB.SIGN.SLIPPERY_ROAD",
+        "GB.SIGN.UNEVEN_ROAD",
+        "GB.SIGN.STEEP_HILL_DOWN"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/steep_hill_up.png",
+        "content/countries/gb/signs/slippery_road.png",
+        "content/countries/gb/signs/uneven_road.png",
+        "content/countries/gb/signs/steep_hill_down.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 155: Steep hill downwards. Use a lower gear to help control your speed downhill.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Rule 155"
+    },
+    {
+      "id": "sign_steep_hill_up_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Steep hill upwards) mean?",
+      "image": "content/countries/gb/signs/steep_hill_up.png",
+      "options": [
+        "A steep downhill slope lies ahead (percentage gradient shown).",
+        "A steep hump-backed bridge hides oncoming traffic ahead.",
+        "A steep uphill climb lies ahead (percentage gradient shown).",
+        "Fluorescent triangle on the back of slow farm or works vehicles."
+      ],
+      "answer": 2,
+      "reason": "Rule 155: Select a lower gear early so the engine pulls smoothly.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Rule 155"
+    },
+    {
+      "id": "sign_steep_hill_up_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? A steep uphill climb lies ahead (percentage gradient shown).",
+      "image": "content/countries/gb/signs/steep_hill_up.png",
+      "options": [
+        "GB.SIGN.STEEP_HILL_UP",
+        "GB.SIGN.STEEP_HILL_DOWN",
+        "GB.SIGN.HUMP_BRIDGE",
+        "GB.SIGN.SLOW_VEHICLE_TRIANGLE"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/steep_hill_up.png",
+        "content/countries/gb/signs/steep_hill_down.png",
+        "content/countries/gb/signs/hump_bridge.png",
+        "content/countries/gb/signs/slow_vehicle_triangle.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 155: Steep hill upwards. Select a lower gear early so the engine pulls smoothly.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Rule 155"
+    },
+    {
+      "id": "sign_uneven_road_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Uneven road ahead) mean?",
+      "image": "content/countries/gb/signs/uneven_road.png",
+      "options": [
+        "Speed humps or raised tables lie across the road ahead.",
+        "The road surface ahead is bumpy or dips sharply.",
+        "A steep hump-backed bridge hides oncoming traffic ahead.",
+        "Road surface has been planed off and is rough ahead."
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Slow down to keep control and protect your car.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_uneven_road_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? The road surface ahead is bumpy or dips sharply.",
+      "image": "content/countries/gb/signs/uneven_road.png",
+      "options": [
+        "GB.SIGN.ROAD_HUMP",
+        "GB.SIGN.HUMP_BRIDGE",
+        "GB.SIGN.TEMP_UNEVEN_SURFACE",
+        "GB.SIGN.UNEVEN_ROAD"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/road_hump.png",
+        "content/countries/gb/signs/hump_bridge.png",
+        "content/countries/gb/signs/temp_uneven_surface.png",
+        "content/countries/gb/signs/uneven_road.png"
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Uneven road ahead. Slow down to keep control and protect your car.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_road_hump_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Road hump or humps ahead) mean?",
+      "image": "content/countries/gb/signs/road_hump.png",
+      "options": [
+        "The road surface ahead is bumpy or dips sharply.",
+        "Speed humps or raised tables lie across the road ahead.",
+        "A steep hump-backed bridge hides oncoming traffic ahead.",
+        "Warns that road humps continue along the road for one mile."
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Slow down before reaching each hump.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE",
+        "GB.SCH.SLOW"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_road_hump_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Speed humps or raised tables lie across the road ahead.",
+      "image": "content/countries/gb/signs/road_hump.png",
+      "options": [
+        "GB.SIGN.UNEVEN_ROAD",
+        "GB.SIGN.HUMP_BRIDGE",
+        "GB.SIGN.PLATE_HUMPS_1_MILE",
+        "GB.SIGN.ROAD_HUMP"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/uneven_road.png",
+        "content/countries/gb/signs/hump_bridge.png",
+        "content/countries/gb/signs/plate_humps_1_mile.png",
+        "content/countries/gb/signs/road_hump.png"
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Road hump or humps ahead. Slow down before reaching each hump.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE",
+        "GB.SCH.SLOW"
+      ],
+      "hcRule": "Traffic signs"
+    }
+  ]
+}

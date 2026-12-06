@@ -1,0 +1,429 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "signs_parking_lines_and_bays",
+  "title": "Signs: Kerbside parking and loading lines",
+  "questions": [
+    {
+      "id": "sign_double_yellow_lines_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Double yellow lines) mean?",
+      "image": "content/countries/gb/signs/double_yellow_lines.png",
+      "options": [
+        "No waiting or parking at any time, day or night.",
+        "No waiting or parking during the times shown on nearby signs.",
+        "Red route: no stopping, waiting, or loading at any time.",
+        "No loading or unloading at any time."
+      ],
+      "answer": 0,
+      "reason": "Rule 238: Never park on double yellow lines.",
+      "ruleIds": [
+        "GB.PRK.YELLOW_LINES",
+        "GB.PARK.DOUBLE_YELLOW"
+      ],
+      "hcRule": "Rule 238"
+    },
+    {
+      "id": "sign_double_yellow_lines_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? No waiting or parking at any time, day or night.",
+      "image": "content/countries/gb/signs/double_yellow_lines.png",
+      "options": [
+        "GB.SIGN.SINGLE_YELLOW_LINE",
+        "GB.SIGN.DOUBLE_RED_LINES",
+        "GB.SIGN.DOUBLE_YELLOW_LINES",
+        "GB.SIGN.DOUBLE_KERB_BLIPS"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/single_yellow_line.png",
+        "content/countries/gb/signs/double_red_lines.png",
+        "content/countries/gb/signs/double_yellow_lines.png",
+        "content/countries/gb/signs/double_kerb_blips.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 238: Double yellow lines. Never park on double yellow lines.",
+      "ruleIds": [
+        "GB.PRK.YELLOW_LINES",
+        "GB.PARK.DOUBLE_YELLOW"
+      ],
+      "hcRule": "Rule 238"
+    },
+    {
+      "id": "sign_single_yellow_line_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Single yellow line) mean?",
+      "image": "content/countries/gb/signs/single_yellow_line.png",
+      "options": [
+        "No waiting or parking at any time, day or night.",
+        "No waiting or parking during the times shown on nearby signs.",
+        "Red route: no stopping during the hours shown on nearby signs.",
+        "You are entering an area where all kerbside waiting is controlled."
+      ],
+      "answer": 1,
+      "reason": "Rule 238: Check the upright plate before stopping or parking here.",
+      "ruleIds": [
+        "GB.PRK.YELLOW_LINES"
+      ],
+      "hcRule": "Rule 238"
+    },
+    {
+      "id": "sign_single_yellow_line_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? No waiting or parking during the times shown on nearby signs.",
+      "image": "content/countries/gb/signs/single_yellow_line.png",
+      "options": [
+        "GB.SIGN.DOUBLE_YELLOW_LINES",
+        "GB.SIGN.SINGLE_RED_LINE",
+        "GB.SIGN.CPZ_ENTRY",
+        "GB.SIGN.SINGLE_YELLOW_LINE"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/double_yellow_lines.png",
+        "content/countries/gb/signs/single_red_line.png",
+        "content/countries/gb/signs/cpz_entry.png",
+        "content/countries/gb/signs/single_yellow_line.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 238: Single yellow line. Check the upright plate before stopping or parking here.",
+      "ruleIds": [
+        "GB.PRK.YELLOW_LINES"
+      ],
+      "hcRule": "Rule 238"
+    },
+    {
+      "id": "sign_double_red_lines_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Double red lines) mean?",
+      "image": "content/countries/gb/signs/double_red_lines.png",
+      "options": [
+        "Red route: no stopping during the hours shown on nearby signs.",
+        "No waiting or parking at any time, day or night.",
+        "Stopping, parking, or loading is banned on this red route.",
+        "Red route: no stopping, waiting, or loading at any time."
+      ],
+      "answer": 3,
+      "reason": "Rule 240: Keep moving; never stop on double red lines.",
+      "ruleIds": [
+        "GB.PRK.RED_ROUTE"
+      ],
+      "hcRule": "Rule 240"
+    },
+    {
+      "id": "sign_double_red_lines_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Red route: no stopping, waiting, or loading at any time.",
+      "image": "content/countries/gb/signs/double_red_lines.png",
+      "options": [
+        "GB.SIGN.SINGLE_RED_LINE",
+        "GB.SIGN.DOUBLE_RED_LINES",
+        "GB.SIGN.DOUBLE_YELLOW_LINES",
+        "GB.SIGN.RED_ROUTE_NO_STOPPING"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/single_red_line.png",
+        "content/countries/gb/signs/double_red_lines.png",
+        "content/countries/gb/signs/double_yellow_lines.png",
+        "content/countries/gb/signs/red_route_no_stopping.png"
+      ],
+      "answer": 1,
+      "reason": "Rule 240: Double red lines. Keep moving; never stop on double red lines.",
+      "ruleIds": [
+        "GB.PRK.RED_ROUTE"
+      ],
+      "hcRule": "Rule 240"
+    },
+    {
+      "id": "sign_single_red_line_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Single red line) mean?",
+      "image": "content/countries/gb/signs/single_red_line.png",
+      "options": [
+        "Red route: no stopping, waiting, or loading at any time.",
+        "No waiting or parking during the times shown on nearby signs.",
+        "Red route: no stopping during the hours shown on nearby signs.",
+        "Stopping, parking, or loading is banned on this red route."
+      ],
+      "answer": 2,
+      "reason": "Rule 240: Check the red route sign; do not stop during active hours.",
+      "ruleIds": [
+        "GB.PRK.RED_ROUTE"
+      ],
+      "hcRule": "Rule 240"
+    },
+    {
+      "id": "sign_single_red_line_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Red route: no stopping during the hours shown on nearby signs.",
+      "image": "content/countries/gb/signs/single_red_line.png",
+      "options": [
+        "GB.SIGN.SINGLE_RED_LINE",
+        "GB.SIGN.DOUBLE_RED_LINES",
+        "GB.SIGN.SINGLE_YELLOW_LINE",
+        "GB.SIGN.RED_ROUTE_NO_STOPPING"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/single_red_line.png",
+        "content/countries/gb/signs/double_red_lines.png",
+        "content/countries/gb/signs/single_yellow_line.png",
+        "content/countries/gb/signs/red_route_no_stopping.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 240: Single red line. Check the red route sign; do not stop during active hours.",
+      "ruleIds": [
+        "GB.PRK.RED_ROUTE"
+      ],
+      "hcRule": "Rule 240"
+    },
+    {
+      "id": "sign_double_kerb_blips_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Double yellow kerb blips) mean?",
+      "image": "content/countries/gb/signs/double_kerb_blips.png",
+      "options": [
+        "No loading or unloading during the times shown on the plate.",
+        "No loading or unloading at any time.",
+        "No waiting or parking at any time, day or night.",
+        "Loading or unloading goods is not allowed during the times shown."
+      ],
+      "answer": 1,
+      "reason": "Rule 238: Do not stop even briefly to load or unload goods.",
+      "ruleIds": [
+        "GB.PRK.YELLOW_LINES"
+      ],
+      "hcRule": "Rule 238"
+    },
+    {
+      "id": "sign_double_kerb_blips_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? No loading or unloading at any time.",
+      "image": "content/countries/gb/signs/double_kerb_blips.png",
+      "options": [
+        "GB.SIGN.SINGLE_KERB_BLIP",
+        "GB.SIGN.DOUBLE_YELLOW_LINES",
+        "GB.SIGN.NO_LOADING",
+        "GB.SIGN.DOUBLE_KERB_BLIPS"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/single_kerb_blip.png",
+        "content/countries/gb/signs/double_yellow_lines.png",
+        "content/countries/gb/signs/no_loading.png",
+        "content/countries/gb/signs/double_kerb_blips.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 238: Double yellow kerb blips. Do not stop even briefly to load or unload goods.",
+      "ruleIds": [
+        "GB.PRK.YELLOW_LINES"
+      ],
+      "hcRule": "Rule 238"
+    },
+    {
+      "id": "sign_single_kerb_blip_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Single yellow kerb blip) mean?",
+      "image": "content/countries/gb/signs/single_kerb_blip.png",
+      "options": [
+        "No loading or unloading during the times shown on the plate.",
+        "No loading or unloading at any time.",
+        "No waiting or parking during the times shown on nearby signs.",
+        "Loading or unloading goods is not allowed during the times shown."
+      ],
+      "answer": 0,
+      "reason": "Rule 238: Check the upright sign before loading or unloading.",
+      "ruleIds": [
+        "GB.PRK.YELLOW_LINES"
+      ],
+      "hcRule": "Rule 238"
+    },
+    {
+      "id": "sign_single_kerb_blip_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? No loading or unloading during the times shown on the plate.",
+      "image": "content/countries/gb/signs/single_kerb_blip.png",
+      "options": [
+        "GB.SIGN.DOUBLE_KERB_BLIPS",
+        "GB.SIGN.SINGLE_YELLOW_LINE",
+        "GB.SIGN.SINGLE_KERB_BLIP",
+        "GB.SIGN.NO_LOADING"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/double_kerb_blips.png",
+        "content/countries/gb/signs/single_yellow_line.png",
+        "content/countries/gb/signs/single_kerb_blip.png",
+        "content/countries/gb/signs/no_loading.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 238: Single yellow kerb blip. Check the upright sign before loading or unloading.",
+      "ruleIds": [
+        "GB.PRK.YELLOW_LINES"
+      ],
+      "hcRule": "Rule 238"
+    },
+    {
+      "id": "sign_white_parking_bay_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (White parking bay marking) mean?",
+      "image": "content/countries/gb/signs/white_parking_bay.png",
+      "options": [
+        "Bay marked 'Loading Only' for loading and unloading goods.",
+        "Bay marked 'Disabled' for Blue Badge holders only.",
+        "Parking bay reserved for residents or valid permit holders.",
+        "Marked bay where parking is allowed under local rules."
+      ],
+      "answer": 3,
+      "reason": "Rule 239: Park wholly inside the white lines and check the sign.",
+      "ruleIds": [
+        "GB.PRK.BAYS"
+      ],
+      "hcRule": "Rule 239"
+    },
+    {
+      "id": "sign_white_parking_bay_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Marked bay where parking is allowed under local rules.",
+      "image": "content/countries/gb/signs/white_parking_bay.png",
+      "options": [
+        "GB.SIGN.LOADING_BAY_MARKING",
+        "GB.SIGN.WHITE_PARKING_BAY",
+        "GB.SIGN.DISABLED_BAY_MARKING",
+        "GB.SIGN.PERMIT_HOLDERS_SIGN"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/loading_bay_marking.png",
+        "content/countries/gb/signs/white_parking_bay.png",
+        "content/countries/gb/signs/disabled_bay_marking.png",
+        "content/countries/gb/signs/permit_holders_sign.png"
+      ],
+      "answer": 1,
+      "reason": "Rule 239: White parking bay marking. Park wholly inside the white lines and check the sign.",
+      "ruleIds": [
+        "GB.PRK.BAYS"
+      ],
+      "hcRule": "Rule 239"
+    },
+    {
+      "id": "sign_loading_bay_marking_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Loading bay road marking) mean?",
+      "image": "content/countries/gb/signs/loading_bay_marking.png",
+      "options": [
+        "Bay marked 'Loading Only' for loading and unloading goods.",
+        "Marked bay where parking is allowed under local rules.",
+        "Loading or unloading goods is not allowed during the times shown.",
+        "Bay marked 'Disabled' for Blue Badge holders only."
+      ],
+      "answer": 0,
+      "reason": "Rule 239: Do not park here if you are not actively loading.",
+      "ruleIds": [
+        "GB.PRK.BAYS"
+      ],
+      "hcRule": "Rule 239"
+    },
+    {
+      "id": "sign_loading_bay_marking_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Bay marked 'Loading Only' for loading and unloading goods.",
+      "image": "content/countries/gb/signs/loading_bay_marking.png",
+      "options": [
+        "GB.SIGN.WHITE_PARKING_BAY",
+        "GB.SIGN.NO_LOADING",
+        "GB.SIGN.LOADING_BAY_MARKING",
+        "GB.SIGN.DISABLED_BAY_MARKING"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/white_parking_bay.png",
+        "content/countries/gb/signs/no_loading.png",
+        "content/countries/gb/signs/loading_bay_marking.png",
+        "content/countries/gb/signs/disabled_bay_marking.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 239: Loading bay road marking. Do not park here if you are not actively loading.",
+      "ruleIds": [
+        "GB.PRK.BAYS"
+      ],
+      "hcRule": "Rule 239"
+    },
+    {
+      "id": "sign_disabled_bay_marking_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Disabled bay road marking) mean?",
+      "image": "content/countries/gb/signs/disabled_bay_marking.png",
+      "options": [
+        "Bay marked 'Disabled' for Blue Badge holders only.",
+        "Parking bay reserved for vehicles displaying a valid Blue Badge.",
+        "Marked bay where parking is allowed under local rules.",
+        "Bay reserved for electric vehicles while charging."
+      ],
+      "answer": 0,
+      "reason": "Rule 239: Leave this bay free for Blue Badge holders.",
+      "ruleIds": [
+        "GB.PRK.BAYS"
+      ],
+      "hcRule": "Rule 239"
+    },
+    {
+      "id": "sign_disabled_bay_marking_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Bay marked 'Disabled' for Blue Badge holders only.",
+      "image": "content/countries/gb/signs/disabled_bay_marking.png",
+      "options": [
+        "GB.SIGN.DISABLED_BAY_SIGN",
+        "GB.SIGN.WHITE_PARKING_BAY",
+        "GB.SIGN.DISABLED_BAY_MARKING",
+        "GB.SIGN.EV_CHARGING_BAY"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/disabled_bay_sign.png",
+        "content/countries/gb/signs/white_parking_bay.png",
+        "content/countries/gb/signs/disabled_bay_marking.png",
+        "content/countries/gb/signs/ev_charging_bay.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 239: Disabled bay road marking. Leave this bay free for Blue Badge holders.",
+      "ruleIds": [
+        "GB.PRK.BAYS"
+      ],
+      "hcRule": "Rule 239"
+    },
+    {
+      "id": "sign_ev_charging_bay_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Electric vehicle charging bay) mean?",
+      "image": "content/countries/gb/signs/ev_charging_bay.png",
+      "options": [
+        "Parking area with electric vehicle charging bays ahead.",
+        "Marked bay where parking is allowed under local rules.",
+        "Bay reserved for electric vehicles while charging.",
+        "Bay marked 'Loading Only' for loading and unloading goods."
+      ],
+      "answer": 2,
+      "reason": "Rule 239: Do not park here unless charging an electric vehicle.",
+      "ruleIds": [
+        "GB.PRK.BAYS"
+      ],
+      "hcRule": "Rule 239"
+    },
+    {
+      "id": "sign_ev_charging_bay_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Bay reserved for electric vehicles while charging.",
+      "image": "content/countries/gb/signs/ev_charging_bay.png",
+      "options": [
+        "GB.SIGN.EV_CHARGING_BAY",
+        "GB.SIGN.EV_CHARGING_SIGN",
+        "GB.SIGN.WHITE_PARKING_BAY",
+        "GB.SIGN.LOADING_BAY_MARKING"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/ev_charging_bay.png",
+        "content/countries/gb/signs/ev_charging_sign.png",
+        "content/countries/gb/signs/white_parking_bay.png",
+        "content/countries/gb/signs/loading_bay_marking.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 239: Electric vehicle charging bay. Do not park here unless charging an electric vehicle.",
+      "ruleIds": [
+        "GB.PRK.BAYS"
+      ],
+      "hcRule": "Rule 239"
+    }
+  ]
+}

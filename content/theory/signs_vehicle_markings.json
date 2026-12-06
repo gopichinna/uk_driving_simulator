@@ -1,0 +1,437 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "signs_vehicle_markings",
+  "title": "Signs: Vehicle plates, beacons, and hazard markings",
+  "questions": [
+    {
+      "id": "sign_l_plate_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Learner driver L-plate) mean?",
+      "image": "content/countries/gb/signs/l_plate.png",
+      "options": [
+        "Green P shows a newly qualified driver building road experience.",
+        "Red D (Dysgwr) is used in Wales for learner drivers instead of L.",
+        "Yellow sign showing a bus carrying school children.",
+        "Red L on white square shows the driver is a learner under supervision."
+      ],
+      "answer": 3,
+      "reason": "Vehicle markings: Give learner drivers extra space and patience.",
+      "ruleIds": [
+        "GB.MWY.LEARNERS",
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Vehicle markings"
+    },
+    {
+      "id": "sign_l_plate_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Red L on white square shows the driver is a learner under supervision.",
+      "image": "content/countries/gb/signs/l_plate.png",
+      "options": [
+        "GB.SIGN.P_PLATE",
+        "GB.SIGN.L_PLATE",
+        "GB.SIGN.D_PLATE",
+        "GB.SIGN.SCHOOL_BUS_PLATE"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/p_plate.png",
+        "content/countries/gb/signs/l_plate.png",
+        "content/countries/gb/signs/d_plate.png",
+        "content/countries/gb/signs/school_bus_plate.png"
+      ],
+      "answer": 1,
+      "reason": "Vehicle markings: Learner driver L-plate. Give learner drivers extra space and patience.",
+      "ruleIds": [
+        "GB.MWY.LEARNERS",
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Vehicle markings"
+    },
+    {
+      "id": "sign_p_plate_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Newly qualified P-plate) mean?",
+      "image": "content/countries/gb/signs/p_plate.png",
+      "options": [
+        "Red L on white square shows the driver is a learner under supervision.",
+        "Red D (Dysgwr) is used in Wales for learner drivers instead of L.",
+        "Fluorescent triangle on the back of slow farm or works vehicles.",
+        "Green P shows a newly qualified driver building road experience."
+      ],
+      "answer": 3,
+      "reason": "Vehicle markings: Be patient and leave a safe following gap.",
+      "ruleIds": [
+        "GB.GAP.TWO_SECOND"
+      ],
+      "hcRule": "Vehicle markings"
+    },
+    {
+      "id": "sign_p_plate_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Green P shows a newly qualified driver building road experience.",
+      "image": "content/countries/gb/signs/p_plate.png",
+      "options": [
+        "GB.SIGN.L_PLATE",
+        "GB.SIGN.P_PLATE",
+        "GB.SIGN.D_PLATE",
+        "GB.SIGN.SLOW_VEHICLE_TRIANGLE"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/l_plate.png",
+        "content/countries/gb/signs/p_plate.png",
+        "content/countries/gb/signs/d_plate.png",
+        "content/countries/gb/signs/slow_vehicle_triangle.png"
+      ],
+      "answer": 1,
+      "reason": "Vehicle markings: Newly qualified P-plate. Be patient and leave a safe following gap.",
+      "ruleIds": [
+        "GB.GAP.TWO_SECOND"
+      ],
+      "hcRule": "Vehicle markings"
+    },
+    {
+      "id": "sign_d_plate_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Learner driver D-plate (Wales)) mean?",
+      "image": "content/countries/gb/signs/d_plate.png",
+      "options": [
+        "Red L on white square shows the driver is a learner under supervision.",
+        "Red D (Dysgwr) is used in Wales for learner drivers instead of L.",
+        "Green P shows a newly qualified driver building road experience.",
+        "Yellow sign showing a bus carrying school children."
+      ],
+      "answer": 1,
+      "reason": "Vehicle markings: Treat a D-plate vehicle with the same patience as an L-plate.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Vehicle markings"
+    },
+    {
+      "id": "sign_d_plate_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Red D (Dysgwr) is used in Wales for learner drivers instead of L.",
+      "image": "content/countries/gb/signs/d_plate.png",
+      "options": [
+        "GB.SIGN.L_PLATE",
+        "GB.SIGN.P_PLATE",
+        "GB.SIGN.SCHOOL_BUS_PLATE",
+        "GB.SIGN.D_PLATE"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/l_plate.png",
+        "content/countries/gb/signs/p_plate.png",
+        "content/countries/gb/signs/school_bus_plate.png",
+        "content/countries/gb/signs/d_plate.png"
+      ],
+      "answer": 3,
+      "reason": "Vehicle markings: Learner driver D-plate (Wales). Treat a D-plate vehicle with the same patience as an L-plate.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Vehicle markings"
+    },
+    {
+      "id": "sign_beacon_amber_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Flashing amber vehicle beacon) mean?",
+      "image": "content/countries/gb/signs/beacon_amber.png",
+      "options": [
+        "Blue flashing lights on police, fire, ambulance, or coastguard vehicles.",
+        "Green flashing beacon used by a doctor on an emergency call.",
+        "Amber flashing beacon on slow-moving, recovery, or road-works vehicles.",
+        "Fluorescent triangle on the back of slow farm or works vehicles."
+      ],
+      "answer": 2,
+      "reason": "Rule 220: Slow down and pass carefully only when safe.",
+      "ruleIds": [
+        "GB.EMG.AMBER_BEACON",
+        "GB.WRK.WORKS_VEHICLE"
+      ],
+      "hcRule": "Rule 220"
+    },
+    {
+      "id": "sign_beacon_amber_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Amber flashing beacon on slow-moving, recovery, or road-works vehicles.",
+      "image": "content/countries/gb/signs/beacon_amber.png",
+      "options": [
+        "GB.SIGN.BEACON_AMBER",
+        "GB.SIGN.BEACON_BLUE",
+        "GB.SIGN.BEACON_GREEN",
+        "GB.SIGN.SLOW_VEHICLE_TRIANGLE"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/beacon_amber.png",
+        "content/countries/gb/signs/beacon_blue.png",
+        "content/countries/gb/signs/beacon_green.png",
+        "content/countries/gb/signs/slow_vehicle_triangle.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 220: Flashing amber vehicle beacon. Slow down and pass carefully only when safe.",
+      "ruleIds": [
+        "GB.EMG.AMBER_BEACON",
+        "GB.WRK.WORKS_VEHICLE"
+      ],
+      "hcRule": "Rule 220"
+    },
+    {
+      "id": "sign_beacon_blue_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Flashing blue emergency beacon) mean?",
+      "image": "content/countries/gb/signs/beacon_blue.png",
+      "options": [
+        "Amber flashing beacon on slow-moving, recovery, or road-works vehicles.",
+        "Blue flashing lights on police, fire, ambulance, or coastguard vehicles.",
+        "Green flashing beacon used by a doctor on an emergency call.",
+        "Directs drivers to a hospital with an Accident and Emergency unit."
+      ],
+      "answer": 1,
+      "reason": "Rule 219: Pull over safely when legal and let emergency vehicles pass.",
+      "ruleIds": [
+        "GB.EMG.LET_PASS"
+      ],
+      "hcRule": "Rule 219"
+    },
+    {
+      "id": "sign_beacon_blue_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Blue flashing lights on police, fire, ambulance, or coastguard vehicles.",
+      "image": "content/countries/gb/signs/beacon_blue.png",
+      "options": [
+        "GB.SIGN.BEACON_AMBER",
+        "GB.SIGN.BEACON_GREEN",
+        "GB.SIGN.HOSPITAL_AHEAD",
+        "GB.SIGN.BEACON_BLUE"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/beacon_amber.png",
+        "content/countries/gb/signs/beacon_green.png",
+        "content/countries/gb/signs/hospital_ahead.png",
+        "content/countries/gb/signs/beacon_blue.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 219: Flashing blue emergency beacon. Pull over safely when legal and let emergency vehicles pass.",
+      "ruleIds": [
+        "GB.EMG.LET_PASS"
+      ],
+      "hcRule": "Rule 219"
+    },
+    {
+      "id": "sign_beacon_green_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Flashing green doctor beacon) mean?",
+      "image": "content/countries/gb/signs/beacon_green.png",
+      "options": [
+        "Green flashing beacon used by a doctor on an emergency call.",
+        "Blue flashing lights on police, fire, ambulance, or coastguard vehicles.",
+        "Amber flashing beacon on slow-moving, recovery, or road-works vehicles.",
+        "Directs drivers to a hospital with an Accident and Emergency unit."
+      ],
+      "answer": 0,
+      "reason": "Rule 219: Give way safely so the doctor can pass without delay.",
+      "ruleIds": [
+        "GB.EMG.LET_PASS"
+      ],
+      "hcRule": "Rule 219"
+    },
+    {
+      "id": "sign_beacon_green_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Green flashing beacon used by a doctor on an emergency call.",
+      "image": "content/countries/gb/signs/beacon_green.png",
+      "options": [
+        "GB.SIGN.BEACON_BLUE",
+        "GB.SIGN.BEACON_AMBER",
+        "GB.SIGN.BEACON_GREEN",
+        "GB.SIGN.HOSPITAL_AHEAD"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/beacon_blue.png",
+        "content/countries/gb/signs/beacon_amber.png",
+        "content/countries/gb/signs/beacon_green.png",
+        "content/countries/gb/signs/hospital_ahead.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 219: Flashing green doctor beacon. Give way safely so the doctor can pass without delay.",
+      "ruleIds": [
+        "GB.EMG.LET_PASS"
+      ],
+      "hcRule": "Rule 219"
+    },
+    {
+      "id": "sign_rear_chevron_heavy_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Rear marker plates on heavy vehicles) mean?",
+      "image": "content/countries/gb/signs/rear_chevron_heavy.png",
+      "options": [
+        "Red-and-white projection marker or 'Wide Load' plate on large loads.",
+        "Red and yellow reflective markers on the back of long lorries or trailers.",
+        "Fluorescent triangle on the back of slow farm or works vehicles.",
+        "Yellow sign showing a bus carrying school children."
+      ],
+      "answer": 1,
+      "reason": "Vehicle markings: Allow extra room and time when overtaking long vehicles.",
+      "ruleIds": [
+        "GB.OVT.UNSAFE_PLACE",
+        "GB.RBT.LONG_VEHICLES"
+      ],
+      "hcRule": "Vehicle markings"
+    },
+    {
+      "id": "sign_rear_chevron_heavy_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Red and yellow reflective markers on the back of long lorries or trailers.",
+      "image": "content/countries/gb/signs/rear_chevron_heavy.png",
+      "options": [
+        "GB.SIGN.ABNORMAL_LOAD_MARKER",
+        "GB.SIGN.SLOW_VEHICLE_TRIANGLE",
+        "GB.SIGN.SCHOOL_BUS_PLATE",
+        "GB.SIGN.REAR_CHEVRON_HEAVY"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/abnormal_load_marker.png",
+        "content/countries/gb/signs/slow_vehicle_triangle.png",
+        "content/countries/gb/signs/school_bus_plate.png",
+        "content/countries/gb/signs/rear_chevron_heavy.png"
+      ],
+      "answer": 3,
+      "reason": "Vehicle markings: Rear marker plates on heavy vehicles. Allow extra room and time when overtaking long vehicles.",
+      "ruleIds": [
+        "GB.OVT.UNSAFE_PLACE",
+        "GB.RBT.LONG_VEHICLES"
+      ],
+      "hcRule": "Vehicle markings"
+    },
+    {
+      "id": "sign_slow_vehicle_triangle_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Slow-moving vehicle red triangle) mean?",
+      "image": "content/countries/gb/signs/slow_vehicle_triangle.png",
+      "options": [
+        "Red and yellow reflective markers on the back of long lorries or trailers.",
+        "Amber flashing beacon on slow-moving, recovery, or road-works vehicles.",
+        "Fluorescent triangle on the back of slow farm or works vehicles.",
+        "Red-and-white projection marker or 'Wide Load' plate on large loads."
+      ],
+      "answer": 2,
+      "reason": "Vehicle markings: Slow down quickly and wait for a safe, clear place to pass.",
+      "ruleIds": [
+        "GB.OVT.UNSAFE_PLACE"
+      ],
+      "hcRule": "Vehicle markings"
+    },
+    {
+      "id": "sign_slow_vehicle_triangle_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Fluorescent triangle on the back of slow farm or works vehicles.",
+      "image": "content/countries/gb/signs/slow_vehicle_triangle.png",
+      "options": [
+        "GB.SIGN.SLOW_VEHICLE_TRIANGLE",
+        "GB.SIGN.REAR_CHEVRON_HEAVY",
+        "GB.SIGN.BEACON_AMBER",
+        "GB.SIGN.ABNORMAL_LOAD_MARKER"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/slow_vehicle_triangle.png",
+        "content/countries/gb/signs/rear_chevron_heavy.png",
+        "content/countries/gb/signs/beacon_amber.png",
+        "content/countries/gb/signs/abnormal_load_marker.png"
+      ],
+      "answer": 0,
+      "reason": "Vehicle markings: Slow-moving vehicle red triangle. Slow down quickly and wait for a safe, clear place to pass.",
+      "ruleIds": [
+        "GB.OVT.UNSAFE_PLACE"
+      ],
+      "hcRule": "Vehicle markings"
+    },
+    {
+      "id": "sign_school_bus_plate_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (School bus yellow sign) mean?",
+      "image": "content/countries/gb/signs/school_bus_plate.png",
+      "options": [
+        "Marks where buses stop to pick up and set down passengers.",
+        "Yellow sign showing a bus carrying school children.",
+        "School children may be crossing or walking near the road ahead.",
+        "Red L on white square shows the driver is a learner under supervision."
+      ],
+      "answer": 1,
+      "reason": "Rule 209: Slow down when passing a stationary school bus; children may cross.",
+      "ruleIds": [
+        "GB.SCH.SCHOOL_BUS",
+        "GB.SCH.CHILD_STEPS_OUT"
+      ],
+      "hcRule": "Rule 209"
+    },
+    {
+      "id": "sign_school_bus_plate_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Yellow sign showing a bus carrying school children.",
+      "image": "content/countries/gb/signs/school_bus_plate.png",
+      "options": [
+        "GB.SIGN.BUS_STOP_FLAG",
+        "GB.SIGN.SCHOOL_CHILDREN",
+        "GB.SIGN.L_PLATE",
+        "GB.SIGN.SCHOOL_BUS_PLATE"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/bus_stop_flag.png",
+        "content/countries/gb/signs/school_children.png",
+        "content/countries/gb/signs/l_plate.png",
+        "content/countries/gb/signs/school_bus_plate.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 209: School bus yellow sign. Slow down when passing a stationary school bus; children may cross.",
+      "ruleIds": [
+        "GB.SCH.SCHOOL_BUS",
+        "GB.SCH.CHILD_STEPS_OUT"
+      ],
+      "hcRule": "Rule 209"
+    },
+    {
+      "id": "sign_abnormal_load_marker_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Wide or long abnormal load marker) mean?",
+      "image": "content/countries/gb/signs/abnormal_load_marker.png",
+      "options": [
+        "Red and yellow reflective markers on the back of long lorries or trailers.",
+        "Red-and-white projection marker or 'Wide Load' plate on large loads.",
+        "Vehicles wider than 6 feet 6 inches (including mirrors) must not enter.",
+        "Amber flashing beacon on slow-moving, recovery, or road-works vehicles."
+      ],
+      "answer": 1,
+      "reason": "Vehicle markings: Follow escort instructions and hold back at narrow bends or bridges.",
+      "ruleIds": [
+        "GB.OVT.UNSAFE_PLACE",
+        "GB.RBT.LONG_VEHICLES"
+      ],
+      "hcRule": "Vehicle markings"
+    },
+    {
+      "id": "sign_abnormal_load_marker_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Red-and-white projection marker or 'Wide Load' plate on large loads.",
+      "image": "content/countries/gb/signs/abnormal_load_marker.png",
+      "options": [
+        "GB.SIGN.REAR_CHEVRON_HEAVY",
+        "GB.SIGN.WIDTH_LIMIT",
+        "GB.SIGN.BEACON_AMBER",
+        "GB.SIGN.ABNORMAL_LOAD_MARKER"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/rear_chevron_heavy.png",
+        "content/countries/gb/signs/width_limit.png",
+        "content/countries/gb/signs/beacon_amber.png",
+        "content/countries/gb/signs/abnormal_load_marker.png"
+      ],
+      "answer": 3,
+      "reason": "Vehicle markings: Wide or long abnormal load marker. Follow escort instructions and hold back at narrow bends or bridges.",
+      "ruleIds": [
+        "GB.OVT.UNSAFE_PLACE",
+        "GB.RBT.LONG_VEHICLES"
+      ],
+      "hcRule": "Vehicle markings"
+    }
+  ]
+}

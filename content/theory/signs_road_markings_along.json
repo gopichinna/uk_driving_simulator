@@ -1,0 +1,515 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "signs_road_markings_along",
+  "title": "Signs: Lines along the road",
+  "questions": [
+    {
+      "id": "sign_centre_line_broken_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Broken white centre line) mean?",
+      "image": "content/countries/gb/signs/centre_line_broken.png",
+      "options": [
+        "Short white dashes with long gaps separating opposite lanes.",
+        "Longer white dashes with short gaps warning of a hazard ahead.",
+        "White dashes separating lanes moving in the same direction.",
+        "Broken white line on your side, solid line on the opposite side."
+      ],
+      "answer": 0,
+      "reason": "Rule 127: Keep to the left; cross only when overtaking or turning safely.",
+      "ruleIds": [
+        "GB.POS.KEEP_LEFT"
+      ],
+      "hcRule": "Rule 127"
+    },
+    {
+      "id": "sign_centre_line_broken_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Short white dashes with long gaps separating opposite lanes.",
+      "image": "content/countries/gb/signs/centre_line_broken.png",
+      "options": [
+        "GB.SIGN.HAZARD_WARNING_LINE",
+        "GB.SIGN.LANE_LINE_BROKEN",
+        "GB.SIGN.CENTRE_LINE_BROKEN",
+        "GB.SIGN.DOUBLE_WHITE_BROKEN_NEAR"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/hazard_warning_line.png",
+        "content/countries/gb/signs/lane_line_broken.png",
+        "content/countries/gb/signs/centre_line_broken.png",
+        "content/countries/gb/signs/double_white_broken_near.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 127: Broken white centre line. Keep to the left; cross only when overtaking or turning safely.",
+      "ruleIds": [
+        "GB.POS.KEEP_LEFT"
+      ],
+      "hcRule": "Rule 127"
+    },
+    {
+      "id": "sign_hazard_warning_line_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Hazard warning centre line) mean?",
+      "image": "content/countries/gb/signs/hazard_warning_line.png",
+      "options": [
+        "Short white dashes with long gaps separating opposite lanes.",
+        "Longer white dashes with short gaps warning of a hazard ahead.",
+        "Solid white line on your side, broken line on the other side.",
+        "White dashes separating lanes moving in the same direction."
+      ],
+      "answer": 1,
+      "reason": "Rule 127: Do not cross or overtake unless you can see well ahead.",
+      "ruleIds": [
+        "GB.OVT.UNSAFE_PLACE"
+      ],
+      "hcRule": "Rule 127"
+    },
+    {
+      "id": "sign_hazard_warning_line_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Longer white dashes with short gaps warning of a hazard ahead.",
+      "image": "content/countries/gb/signs/hazard_warning_line.png",
+      "options": [
+        "GB.SIGN.CENTRE_LINE_BROKEN",
+        "GB.SIGN.DOUBLE_WHITE_SOLID_NEAR",
+        "GB.SIGN.LANE_LINE_BROKEN",
+        "GB.SIGN.HAZARD_WARNING_LINE"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/centre_line_broken.png",
+        "content/countries/gb/signs/double_white_solid_near.png",
+        "content/countries/gb/signs/lane_line_broken.png",
+        "content/countries/gb/signs/hazard_warning_line.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 127: Hazard warning centre line. Do not cross or overtake unless you can see well ahead.",
+      "ruleIds": [
+        "GB.OVT.UNSAFE_PLACE"
+      ],
+      "hcRule": "Rule 127"
+    },
+    {
+      "id": "sign_double_white_both_solid_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Double solid white lines) mean?",
+      "image": "content/countries/gb/signs/double_white_both_solid.png",
+      "options": [
+        "Solid white line on your side, broken line on the other side.",
+        "Broken white line on your side, solid line on the opposite side.",
+        "Longer white dashes with short gaps warning of a hazard ahead.",
+        "Two solid white lines in the centre of the road."
+      ],
+      "answer": 3,
+      "reason": "Rule 129: Never cross or straddle except to turn in or pass stationary vehicles.",
+      "ruleIds": [
+        "GB.OVT.DOUBLE_WHITE"
+      ],
+      "hcRule": "Rule 129"
+    },
+    {
+      "id": "sign_double_white_both_solid_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Two solid white lines in the centre of the road.",
+      "image": "content/countries/gb/signs/double_white_both_solid.png",
+      "options": [
+        "GB.SIGN.DOUBLE_WHITE_SOLID_NEAR",
+        "GB.SIGN.DOUBLE_WHITE_BOTH_SOLID",
+        "GB.SIGN.DOUBLE_WHITE_BROKEN_NEAR",
+        "GB.SIGN.HAZARD_WARNING_LINE"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/double_white_solid_near.png",
+        "content/countries/gb/signs/double_white_both_solid.png",
+        "content/countries/gb/signs/double_white_broken_near.png",
+        "content/countries/gb/signs/hazard_warning_line.png"
+      ],
+      "answer": 1,
+      "reason": "Rule 129: Double solid white lines. Never cross or straddle except to turn in or pass stationary vehicles.",
+      "ruleIds": [
+        "GB.OVT.DOUBLE_WHITE"
+      ],
+      "hcRule": "Rule 129"
+    },
+    {
+      "id": "sign_double_white_solid_near_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Double white lines: solid nearest you) mean?",
+      "image": "content/countries/gb/signs/double_white_solid_near.png",
+      "options": [
+        "Solid white line on your side, broken line on the other side.",
+        "Two solid white lines in the centre of the road.",
+        "Broken white line on your side, solid line on the opposite side.",
+        "Longer white dashes with short gaps warning of a hazard ahead."
+      ],
+      "answer": 0,
+      "reason": "Rule 129: You must not cross or straddle the line to overtake.",
+      "ruleIds": [
+        "GB.OVT.DOUBLE_WHITE"
+      ],
+      "hcRule": "Rule 129"
+    },
+    {
+      "id": "sign_double_white_solid_near_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Solid white line on your side, broken line on the other side.",
+      "image": "content/countries/gb/signs/double_white_solid_near.png",
+      "options": [
+        "GB.SIGN.DOUBLE_WHITE_BOTH_SOLID",
+        "GB.SIGN.DOUBLE_WHITE_BROKEN_NEAR",
+        "GB.SIGN.DOUBLE_WHITE_SOLID_NEAR",
+        "GB.SIGN.HAZARD_WARNING_LINE"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/double_white_both_solid.png",
+        "content/countries/gb/signs/double_white_broken_near.png",
+        "content/countries/gb/signs/double_white_solid_near.png",
+        "content/countries/gb/signs/hazard_warning_line.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 129: Double white lines: solid nearest you. You must not cross or straddle the line to overtake.",
+      "ruleIds": [
+        "GB.OVT.DOUBLE_WHITE"
+      ],
+      "hcRule": "Rule 129"
+    },
+    {
+      "id": "sign_double_white_broken_near_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Double white lines: broken nearest you) mean?",
+      "image": "content/countries/gb/signs/double_white_broken_near.png",
+      "options": [
+        "Solid white line on your side, broken line on the other side.",
+        "Broken white line on your side, solid line on the opposite side.",
+        "Two solid white lines in the centre of the road.",
+        "Short white dashes with long gaps separating opposite lanes."
+      ],
+      "answer": 1,
+      "reason": "Rule 129: You may cross to overtake only if the road ahead is clear.",
+      "ruleIds": [
+        "GB.OVT.DOUBLE_WHITE"
+      ],
+      "hcRule": "Rule 129"
+    },
+    {
+      "id": "sign_double_white_broken_near_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Broken white line on your side, solid line on the opposite side.",
+      "image": "content/countries/gb/signs/double_white_broken_near.png",
+      "options": [
+        "GB.SIGN.DOUBLE_WHITE_SOLID_NEAR",
+        "GB.SIGN.DOUBLE_WHITE_BOTH_SOLID",
+        "GB.SIGN.CENTRE_LINE_BROKEN",
+        "GB.SIGN.DOUBLE_WHITE_BROKEN_NEAR"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/double_white_solid_near.png",
+        "content/countries/gb/signs/double_white_both_solid.png",
+        "content/countries/gb/signs/centre_line_broken.png",
+        "content/countries/gb/signs/double_white_broken_near.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 129: Double white lines: broken nearest you. You may cross to overtake only if the road ahead is clear.",
+      "ruleIds": [
+        "GB.OVT.DOUBLE_WHITE"
+      ],
+      "hcRule": "Rule 129"
+    },
+    {
+      "id": "sign_lane_line_broken_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Broken white lane line) mean?",
+      "image": "content/countries/gb/signs/lane_line_broken.png",
+      "options": [
+        "Short white dashes with long gaps separating opposite lanes.",
+        "White dashes separating lanes moving in the same direction.",
+        "Longer white dashes with short gaps warning of a hazard ahead.",
+        "Continuous white line marking the left or right edge of the road."
+      ],
+      "answer": 1,
+      "reason": "Rule 133: Stay within your lane; check mirrors and signal before changing.",
+      "ruleIds": [
+        "GB.OBS.LANE_CHANGE",
+        "GB.POS.DUAL_KEEP_LEFT"
+      ],
+      "hcRule": "Rule 133"
+    },
+    {
+      "id": "sign_lane_line_broken_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? White dashes separating lanes moving in the same direction.",
+      "image": "content/countries/gb/signs/lane_line_broken.png",
+      "options": [
+        "GB.SIGN.CENTRE_LINE_BROKEN",
+        "GB.SIGN.HAZARD_WARNING_LINE",
+        "GB.SIGN.EDGE_LINE_SOLID",
+        "GB.SIGN.LANE_LINE_BROKEN"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/centre_line_broken.png",
+        "content/countries/gb/signs/hazard_warning_line.png",
+        "content/countries/gb/signs/edge_line_solid.png",
+        "content/countries/gb/signs/lane_line_broken.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 133: Broken white lane line. Stay within your lane; check mirrors and signal before changing.",
+      "ruleIds": [
+        "GB.OBS.LANE_CHANGE",
+        "GB.POS.DUAL_KEEP_LEFT"
+      ],
+      "hcRule": "Rule 133"
+    },
+    {
+      "id": "sign_edge_line_solid_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Solid white edge line) mean?",
+      "image": "content/countries/gb/signs/edge_line_solid.png",
+      "options": [
+        "Raised white ribs on motorway edges that vibrate if you drift onto them.",
+        "Thick solid white line separating a bus lane from normal traffic.",
+        "Continuous white line marking the left or right edge of the road.",
+        "White dashes separating lanes moving in the same direction."
+      ],
+      "answer": 2,
+      "reason": "Rule 130: Keep inside the edge line; on motorways it marks the hard shoulder.",
+      "ruleIds": [
+        "GB.MWY.HARD_SHOULDER"
+      ],
+      "hcRule": "Rule 130"
+    },
+    {
+      "id": "sign_edge_line_solid_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Continuous white line marking the left or right edge of the road.",
+      "image": "content/countries/gb/signs/edge_line_solid.png",
+      "options": [
+        "GB.SIGN.EDGE_LINE_SOLID",
+        "GB.SIGN.RAISED_RIB_EDGE",
+        "GB.SIGN.BUS_LANE_SOLID_LINE",
+        "GB.SIGN.LANE_LINE_BROKEN"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/edge_line_solid.png",
+        "content/countries/gb/signs/raised_rib_edge.png",
+        "content/countries/gb/signs/bus_lane_solid_line.png",
+        "content/countries/gb/signs/lane_line_broken.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 130: Solid white edge line. Keep inside the edge line; on motorways it marks the hard shoulder.",
+      "ruleIds": [
+        "GB.MWY.HARD_SHOULDER"
+      ],
+      "hcRule": "Rule 130"
+    },
+    {
+      "id": "sign_hatched_broken_border_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Diagonal hatched area (broken border)) mean?",
+      "image": "content/countries/gb/signs/hatched_broken_border.png",
+      "options": [
+        "White diagonal stripes inside a broken white border.",
+        "White diagonal stripes inside a solid white border.",
+        "V-shaped white chevrons separating lanes going in the same direction.",
+        "Solid white line on your side, broken line on the other side."
+      ],
+      "answer": 0,
+      "reason": "Rule 130: Do not enter unless necessary and only when it is safe.",
+      "ruleIds": [
+        "GB.OVT.UNSAFE_PLACE"
+      ],
+      "hcRule": "Rule 130"
+    },
+    {
+      "id": "sign_hatched_broken_border_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? White diagonal stripes inside a broken white border.",
+      "image": "content/countries/gb/signs/hatched_broken_border.png",
+      "options": [
+        "GB.SIGN.HATCHED_SOLID_BORDER",
+        "GB.SIGN.CHEVRON_MARKINGS",
+        "GB.SIGN.HATCHED_BROKEN_BORDER",
+        "GB.SIGN.DOUBLE_WHITE_SOLID_NEAR"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/hatched_solid_border.png",
+        "content/countries/gb/signs/chevron_markings.png",
+        "content/countries/gb/signs/hatched_broken_border.png",
+        "content/countries/gb/signs/double_white_solid_near.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 130: Diagonal hatched area (broken border). Do not enter unless necessary and only when it is safe.",
+      "ruleIds": [
+        "GB.OVT.UNSAFE_PLACE"
+      ],
+      "hcRule": "Rule 130"
+    },
+    {
+      "id": "sign_hatched_solid_border_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Diagonal hatched area (solid border)) mean?",
+      "image": "content/countries/gb/signs/hatched_solid_border.png",
+      "options": [
+        "White diagonal stripes inside a broken white border.",
+        "V-shaped white chevrons separating lanes going in the same direction.",
+        "White diagonal stripes inside a solid white border.",
+        "Two solid white lines in the centre of the road."
+      ],
+      "answer": 2,
+      "reason": "Rule 130: You must not enter this area except in an emergency.",
+      "ruleIds": [
+        "GB.OVT.DOUBLE_WHITE"
+      ],
+      "hcRule": "Rule 130"
+    },
+    {
+      "id": "sign_hatched_solid_border_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? White diagonal stripes inside a solid white border.",
+      "image": "content/countries/gb/signs/hatched_solid_border.png",
+      "options": [
+        "GB.SIGN.HATCHED_SOLID_BORDER",
+        "GB.SIGN.HATCHED_BROKEN_BORDER",
+        "GB.SIGN.CHEVRON_MARKINGS",
+        "GB.SIGN.DOUBLE_WHITE_BOTH_SOLID"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/hatched_solid_border.png",
+        "content/countries/gb/signs/hatched_broken_border.png",
+        "content/countries/gb/signs/chevron_markings.png",
+        "content/countries/gb/signs/double_white_both_solid.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 130: Diagonal hatched area (solid border). You must not enter this area except in an emergency.",
+      "ruleIds": [
+        "GB.OVT.DOUBLE_WHITE"
+      ],
+      "hcRule": "Rule 130"
+    },
+    {
+      "id": "sign_chevron_markings_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Chevron markings between traffic streams) mean?",
+      "image": "content/countries/gb/signs/chevron_markings.png",
+      "options": [
+        "V-shaped white chevrons separating lanes going in the same direction.",
+        "White diagonal stripes inside a solid white border.",
+        "White diagonal stripes inside a broken white border.",
+        "Continuous white line marking the left or right edge of the road."
+      ],
+      "answer": 0,
+      "reason": "Rule 130: Do not enter if bordered by a solid line, except in an emergency.",
+      "ruleIds": [
+        "GB.MWY.JOIN",
+        "GB.MWY.LEAVE"
+      ],
+      "hcRule": "Rule 130"
+    },
+    {
+      "id": "sign_chevron_markings_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? V-shaped white chevrons separating lanes going in the same direction.",
+      "image": "content/countries/gb/signs/chevron_markings.png",
+      "options": [
+        "GB.SIGN.HATCHED_SOLID_BORDER",
+        "GB.SIGN.HATCHED_BROKEN_BORDER",
+        "GB.SIGN.CHEVRON_MARKINGS",
+        "GB.SIGN.EDGE_LINE_SOLID"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/hatched_solid_border.png",
+        "content/countries/gb/signs/hatched_broken_border.png",
+        "content/countries/gb/signs/chevron_markings.png",
+        "content/countries/gb/signs/edge_line_solid.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 130: Chevron markings between traffic streams. Do not enter if bordered by a solid line, except in an emergency.",
+      "ruleIds": [
+        "GB.MWY.JOIN",
+        "GB.MWY.LEAVE"
+      ],
+      "hcRule": "Rule 130"
+    },
+    {
+      "id": "sign_raised_rib_edge_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Raised rib edge line (rumble strip)) mean?",
+      "image": "content/countries/gb/signs/raised_rib_edge.png",
+      "options": [
+        "Continuous white line marking the left or right edge of the road.",
+        "Raised white ribs on motorway edges that vibrate if you drift onto them.",
+        "Raised strips across the road that create noise to alert drivers.",
+        "Do not drive or stop on the hard shoulder except in an emergency."
+      ],
+      "answer": 1,
+      "reason": "Rule 130: Stay left of the right rib and off the hard shoulder.",
+      "ruleIds": [
+        "GB.MWY.HARD_SHOULDER"
+      ],
+      "hcRule": "Rule 130"
+    },
+    {
+      "id": "sign_raised_rib_edge_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Raised white ribs on motorway edges that vibrate if you drift onto them.",
+      "image": "content/countries/gb/signs/raised_rib_edge.png",
+      "options": [
+        "GB.SIGN.EDGE_LINE_SOLID",
+        "GB.SIGN.RUMBLE_STRIPS",
+        "GB.SIGN.HARD_SHOULDER_NO_STOP",
+        "GB.SIGN.RAISED_RIB_EDGE"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/edge_line_solid.png",
+        "content/countries/gb/signs/rumble_strips.png",
+        "content/countries/gb/signs/hard_shoulder_no_stop.png",
+        "content/countries/gb/signs/raised_rib_edge.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 130: Raised rib edge line (rumble strip). Stay left of the right rib and off the hard shoulder.",
+      "ruleIds": [
+        "GB.MWY.HARD_SHOULDER"
+      ],
+      "hcRule": "Rule 130"
+    },
+    {
+      "id": "sign_rumble_strips_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Yellow or white rumble strips) mean?",
+      "image": "content/countries/gb/signs/rumble_strips.png",
+      "options": [
+        "Raised white ribs on motorway edges that vibrate if you drift onto them.",
+        "White spaced ticks across a lane used to verify speed camera readings.",
+        "Large white 'SLOW' painted ahead of sharp bends, schools, or junctions.",
+        "Raised strips across the road that create noise to alert drivers."
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Slow down as you are approaching a roundabout, bend, or village.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_rumble_strips_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Raised strips across the road that create noise to alert drivers.",
+      "image": "content/countries/gb/signs/rumble_strips.png",
+      "options": [
+        "GB.SIGN.RAISED_RIB_EDGE",
+        "GB.SIGN.RUMBLE_STRIPS",
+        "GB.SIGN.SPEED_CAMERA_MARKING",
+        "GB.SIGN.ROAD_SLOW_TEXT"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/raised_rib_edge.png",
+        "content/countries/gb/signs/rumble_strips.png",
+        "content/countries/gb/signs/speed_camera_marking.png",
+        "content/countries/gb/signs/road_slow_text.png"
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Yellow or white rumble strips. Slow down as you are approaching a roundabout, bend, or village.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Traffic signs"
+    }
+  ]
+}

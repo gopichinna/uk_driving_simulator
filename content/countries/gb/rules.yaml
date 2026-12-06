@@ -2024,6 +2024,10 @@ rules:
   verifiedOn: '2026-11-25'
   detection: '`env.weather == rain` and `timeGapS < 4.0 s`'
   teachingMoment: '`docs/specs/next-rules-7.md`'
+  implementation:
+    status: implemented
+    class: LToLocal.Rules.FollowingDistanceRule
+    file: core/Rules.Core/FollowingDistanceRule.cs
 - id: GB.WX.FOG_LIGHTS_MISUSE
   group: Q. Lights and weather (WX)
   plainEnglish: Switch off front and rear fog lights once visibility improves above 100 m

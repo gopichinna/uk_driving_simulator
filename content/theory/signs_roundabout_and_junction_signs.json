@@ -1,0 +1,441 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "signs_roundabout_and_junction_signs",
+  "title": "Signs: Roundabout and junction direction signs",
+  "questions": [
+    {
+      "id": "sign_roundabout_map_green_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Roundabout map sign (primary route)) mean?",
+      "image": "content/countries/gb/signs/roundabout_map_green.png",
+      "options": [
+        "White advance sign showing exits around a local roundabout.",
+        "Green map-style board showing the junction layout ahead.",
+        "Green advance sign showing all exits around a primary-route roundabout.",
+        "You are approaching a roundabout."
+      ],
+      "answer": 2,
+      "reason": "Rule 186: Pick your lane on approach based on your exit position.",
+      "ruleIds": [
+        "GB.RBT.APPROACH_LANE",
+        "GB.RBT.SIGNAL_APPROACH"
+      ],
+      "hcRule": "Rule 186"
+    },
+    {
+      "id": "sign_roundabout_map_green_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Green advance sign showing all exits around a primary-route roundabout.",
+      "image": "content/countries/gb/signs/roundabout_map_green.png",
+      "options": [
+        "GB.SIGN.ROUNDABOUT_MAP_GREEN",
+        "GB.SIGN.ROUNDABOUT_MAP_WHITE",
+        "GB.SIGN.PRIMARY_ADVANCE_MAP",
+        "GB.SIGN.ROUNDABOUT_AHEAD"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/roundabout_map_green.png",
+        "content/countries/gb/signs/roundabout_map_white.png",
+        "content/countries/gb/signs/primary_advance_map.png",
+        "content/countries/gb/signs/roundabout_ahead.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 186: Roundabout map sign (primary route). Pick your lane on approach based on your exit position.",
+      "ruleIds": [
+        "GB.RBT.APPROACH_LANE",
+        "GB.RBT.SIGNAL_APPROACH"
+      ],
+      "hcRule": "Rule 186"
+    },
+    {
+      "id": "sign_roundabout_map_white_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Roundabout map sign (local route)) mean?",
+      "image": "content/countries/gb/signs/roundabout_map_white.png",
+      "options": [
+        "Green advance sign showing all exits around a primary-route roundabout.",
+        "White background with black border marks a non-primary local road.",
+        "White advance sign showing exits around a local roundabout.",
+        "You are approaching a roundabout."
+      ],
+      "answer": 2,
+      "reason": "Rule 186: Check the diagram early and signal appropriately for your exit.",
+      "ruleIds": [
+        "GB.RBT.APPROACH_LANE",
+        "GB.RBT.SIGNAL_APPROACH"
+      ],
+      "hcRule": "Rule 186"
+    },
+    {
+      "id": "sign_roundabout_map_white_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? White advance sign showing exits around a local roundabout.",
+      "image": "content/countries/gb/signs/roundabout_map_white.png",
+      "options": [
+        "GB.SIGN.ROUNDABOUT_MAP_WHITE",
+        "GB.SIGN.ROUNDABOUT_MAP_GREEN",
+        "GB.SIGN.NON_PRIMARY_WHITE",
+        "GB.SIGN.ROUNDABOUT_AHEAD"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/roundabout_map_white.png",
+        "content/countries/gb/signs/roundabout_map_green.png",
+        "content/countries/gb/signs/non_primary_white.png",
+        "content/countries/gb/signs/roundabout_ahead.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 186: Roundabout map sign (local route). Check the diagram early and signal appropriately for your exit.",
+      "ruleIds": [
+        "GB.RBT.APPROACH_LANE",
+        "GB.RBT.SIGNAL_APPROACH"
+      ],
+      "hcRule": "Rule 186"
+    },
+    {
+      "id": "sign_mini_roundabout_warning_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Mini-roundabout ahead (warning)) mean?",
+      "image": "content/countries/gb/signs/mini_roundabout_warning.png",
+      "options": [
+        "You must pass clockwise around the central marking and give way right.",
+        "Warns of a mini-roundabout ahead where space to turn is tight.",
+        "You are approaching a roundabout.",
+        "Painted white disc in the centre of a mini-roundabout."
+      ],
+      "answer": 1,
+      "reason": "Rule 188: Slow down early and be ready to give way to the right.",
+      "ruleIds": [
+        "GB.RBT.MINI",
+        "GB.RBT.GIVE_WAY_RIGHT"
+      ],
+      "hcRule": "Rule 188"
+    },
+    {
+      "id": "sign_mini_roundabout_warning_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Warns of a mini-roundabout ahead where space to turn is tight.",
+      "image": "content/countries/gb/signs/mini_roundabout_warning.png",
+      "options": [
+        "GB.SIGN.MINI_ROUNDABOUT_ORDER",
+        "GB.SIGN.ROUNDABOUT_AHEAD",
+        "GB.SIGN.MINI_ROUNDABOUT_MARKING",
+        "GB.SIGN.MINI_ROUNDABOUT_WARNING"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/mini_roundabout_order.png",
+        "content/countries/gb/signs/roundabout_ahead.png",
+        "content/countries/gb/signs/mini_roundabout_marking.png",
+        "content/countries/gb/signs/mini_roundabout_warning.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 188: Mini-roundabout ahead (warning). Slow down early and be ready to give way to the right.",
+      "ruleIds": [
+        "GB.RBT.MINI",
+        "GB.RBT.GIVE_WAY_RIGHT"
+      ],
+      "hcRule": "Rule 188"
+    },
+    {
+      "id": "sign_sharp_deviation_chevron_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Sharp deviation of route chevron) mean?",
+      "image": "content/countries/gb/signs/sharp_deviation_chevron.png",
+      "options": [
+        "Reflective red-and-white chevron barrier guiding traffic around works.",
+        "Black-and-white chevrons on the outside of a sharp bend or roundabout.",
+        "The road bends sharply to the right ahead.",
+        "The road bends sharply to the left ahead."
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Slow down; the road turns sharply in the chevron direction.",
+      "ruleIds": [
+        "GB.RUR.COUNTRY_BENDS",
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_sharp_deviation_chevron_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Black-and-white chevrons on the outside of a sharp bend or roundabout.",
+      "image": "content/countries/gb/signs/sharp_deviation_chevron.png",
+      "options": [
+        "GB.SIGN.TEMP_KEEP_RIGHT_CHEVRON",
+        "GB.SIGN.BEND_RIGHT",
+        "GB.SIGN.BEND_LEFT",
+        "GB.SIGN.SHARP_DEVIATION_CHEVRON"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/temp_keep_right_chevron.png",
+        "content/countries/gb/signs/bend_right.png",
+        "content/countries/gb/signs/bend_left.png",
+        "content/countries/gb/signs/sharp_deviation_chevron.png"
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Sharp deviation of route chevron. Slow down; the road turns sharply in the chevron direction.",
+      "ruleIds": [
+        "GB.RUR.COUNTRY_BENDS",
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_staggered_left_right_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Staggered junction (left then right)) mean?",
+      "image": "content/countries/gb/signs/staggered_left_right.png",
+      "options": [
+        "Two offset side roads join from opposite sides ahead.",
+        "A side road joins from the left ahead.",
+        "Side road joins from the left, then another from the right ahead.",
+        "A crossroads junction lies ahead."
+      ],
+      "answer": 2,
+      "reason": "Rule 170: Watch for vehicles pulling out or turning across your path.",
+      "ruleIds": [
+        "GB.HAZ.SIDE_ROAD_PULL_OUT",
+        "GB.JCT.GIVE_WAY"
+      ],
+      "hcRule": "Rule 170"
+    },
+    {
+      "id": "sign_staggered_left_right_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Side road joins from the left, then another from the right ahead.",
+      "image": "content/countries/gb/signs/staggered_left_right.png",
+      "options": [
+        "GB.SIGN.STAGGERED_LEFT_RIGHT",
+        "GB.SIGN.STAGGERED_JUNCTION",
+        "GB.SIGN.SIDE_ROAD_LEFT",
+        "GB.SIGN.CROSSROADS_AHEAD"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/staggered_left_right.png",
+        "content/countries/gb/signs/staggered_junction.png",
+        "content/countries/gb/signs/side_road_left.png",
+        "content/countries/gb/signs/crossroads_ahead.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 170: Staggered junction (left then right). Watch for vehicles pulling out or turning across your path.",
+      "ruleIds": [
+        "GB.HAZ.SIDE_ROAD_PULL_OUT",
+        "GB.JCT.GIVE_WAY"
+      ],
+      "hcRule": "Rule 170"
+    },
+    {
+      "id": "sign_junction_on_bend_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Side road on a bend ahead) mean?",
+      "image": "content/countries/gb/signs/junction_on_bend.png",
+      "options": [
+        "The road bends sharply to the right ahead.",
+        "A side road joins from the right ahead.",
+        "Two offset side roads join from opposite sides ahead.",
+        "A side road joins on a sharp bend with limited sightlines."
+      ],
+      "answer": 3,
+      "reason": "Rule 170: Slow down early and expect emerging vehicles around the bend.",
+      "ruleIds": [
+        "GB.RUR.COUNTRY_BENDS",
+        "GB.HAZ.SIDE_ROAD_PULL_OUT"
+      ],
+      "hcRule": "Rule 170"
+    },
+    {
+      "id": "sign_junction_on_bend_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? A side road joins on a sharp bend with limited sightlines.",
+      "image": "content/countries/gb/signs/junction_on_bend.png",
+      "options": [
+        "GB.SIGN.BEND_RIGHT",
+        "GB.SIGN.JUNCTION_ON_BEND",
+        "GB.SIGN.SIDE_ROAD_RIGHT",
+        "GB.SIGN.STAGGERED_JUNCTION"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/bend_right.png",
+        "content/countries/gb/signs/junction_on_bend.png",
+        "content/countries/gb/signs/side_road_right.png",
+        "content/countries/gb/signs/staggered_junction.png"
+      ],
+      "answer": 1,
+      "reason": "Rule 170: Side road on a bend ahead. Slow down early and expect emerging vehicles around the bend.",
+      "ruleIds": [
+        "GB.RUR.COUNTRY_BENDS",
+        "GB.HAZ.SIDE_ROAD_PULL_OUT"
+      ],
+      "hcRule": "Rule 170"
+    },
+    {
+      "id": "sign_mwy_queues_matrix_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Motorway matrix: Queues Ahead) mean?",
+      "image": "content/countries/gb/signs/mwy_queues_matrix.png",
+      "options": [
+        "Overhead matrix warning of stationary queues ahead on the motorway.",
+        "Stationary or slow-moving traffic queues often form ahead.",
+        "Warns of a hazard or slow traffic ahead on the motorway.",
+        "Warns of fog, ice, or spray ahead on the motorway."
+      ],
+      "answer": 0,
+      "reason": "Rule 257: Ease off early and check mirrors before braking.",
+      "ruleIds": [
+        "GB.MWY.AMBER_FLASH",
+        "GB.GAP.TWO_SECOND"
+      ],
+      "hcRule": "Rule 257"
+    },
+    {
+      "id": "sign_mwy_queues_matrix_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Overhead matrix warning of stationary queues ahead on the motorway.",
+      "image": "content/countries/gb/signs/mwy_queues_matrix.png",
+      "options": [
+        "GB.SIGN.QUEUES_LIKELY",
+        "GB.SIGN.MWY_AMBER_FLASH",
+        "GB.SIGN.MWY_QUEUES_MATRIX",
+        "GB.SIGN.MWY_FOG_ICE_MATRIX"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/queues_likely.png",
+        "content/countries/gb/signs/mwy_amber_flash.png",
+        "content/countries/gb/signs/mwy_queues_matrix.png",
+        "content/countries/gb/signs/mwy_fog_ice_matrix.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 257: Motorway matrix: Queues Ahead. Ease off early and check mirrors before braking.",
+      "ruleIds": [
+        "GB.MWY.AMBER_FLASH",
+        "GB.GAP.TWO_SECOND"
+      ],
+      "hcRule": "Rule 257"
+    },
+    {
+      "id": "sign_slip_road_merge_sign_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Slip road merge ahead) mean?",
+      "image": "content/countries/gb/signs/slip_road_merge_sign.png",
+      "options": [
+        "Traffic from a slip road joins your road from the left.",
+        "Slip road traffic joins the main road from the left ahead.",
+        "You are on a slip road merging onto a busy main road.",
+        "Joining slip road becomes a new left-hand lane on the motorway."
+      ],
+      "answer": 1,
+      "reason": "Rule 259: Adjust speed smoothly or move right if safe to help traffic merge.",
+      "ruleIds": [
+        "GB.MWY.JOIN"
+      ],
+      "hcRule": "Rule 259"
+    },
+    {
+      "id": "sign_slip_road_merge_sign_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Slip road traffic joins the main road from the left ahead.",
+      "image": "content/countries/gb/signs/slip_road_merge_sign.png",
+      "options": [
+        "GB.SIGN.MERGE_FROM_LEFT",
+        "GB.SIGN.MERGE_INTO_MAIN",
+        "GB.SIGN.MWY_LANE_GAIN",
+        "GB.SIGN.SLIP_ROAD_MERGE_SIGN"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/merge_from_left.png",
+        "content/countries/gb/signs/merge_into_main.png",
+        "content/countries/gb/signs/mwy_lane_gain.png",
+        "content/countries/gb/signs/slip_road_merge_sign.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 259: Slip road merge ahead. Adjust speed smoothly or move right if safe to help traffic merge.",
+      "ruleIds": [
+        "GB.MWY.JOIN"
+      ],
+      "hcRule": "Rule 259"
+    },
+    {
+      "id": "sign_lane_closed_t_bar_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Lane closed ahead (red T-bar)) mean?",
+      "image": "content/countries/gb/signs/lane_closed_t_bar.png",
+      "options": [
+        "One or more lanes close ahead due to road works.",
+        "The left-hand lane leaves the motorway at the next junction.",
+        "White-on-red or black-on-white T-bar shows one lane ends ahead.",
+        "The road narrows on the right-hand side ahead."
+      ],
+      "answer": 2,
+      "reason": "Rule 288: Follow the arrows to merge smoothly into the open lane.",
+      "ruleIds": [
+        "GB.WRK.MERGE_IN_TURN"
+      ],
+      "hcRule": "Rule 288"
+    },
+    {
+      "id": "sign_lane_closed_t_bar_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? White-on-red or black-on-white T-bar shows one lane ends ahead.",
+      "image": "content/countries/gb/signs/lane_closed_t_bar.png",
+      "options": [
+        "GB.SIGN.LANE_CLOSED_T_BAR",
+        "GB.SIGN.TEMP_LANE_CLOSURE",
+        "GB.SIGN.MWY_LANE_DROP",
+        "GB.SIGN.ROAD_NARROWS_RIGHT"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/lane_closed_t_bar.png",
+        "content/countries/gb/signs/temp_lane_closure.png",
+        "content/countries/gb/signs/mwy_lane_drop.png",
+        "content/countries/gb/signs/road_narrows_right.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 288: Lane closed ahead (red T-bar). Follow the arrows to merge smoothly into the open lane.",
+      "ruleIds": [
+        "GB.WRK.MERGE_IN_TURN"
+      ],
+      "hcRule": "Rule 288"
+    },
+    {
+      "id": "sign_no_vehicles_except_access_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (No vehicles except for access) mean?",
+      "image": "content/countries/gb/signs/no_vehicles_except_access.png",
+      "options": [
+        "Vehicles are banned except when visiting properties on that street.",
+        "No vehicles are allowed except pedal cycles being pushed.",
+        "The road ahead is a dead end with no way through for vehicles.",
+        "Vehicles banned during play times except for local access."
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: Do not use this street as a through route.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_no_vehicles_except_access_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Vehicles are banned except when visiting properties on that street.",
+      "image": "content/countries/gb/signs/no_vehicles_except_access.png",
+      "options": [
+        "GB.SIGN.NO_VEHICLES",
+        "GB.SIGN.NO_THROUGH_ROAD",
+        "GB.SIGN.NO_VEHICLES_EXCEPT_ACCESS",
+        "GB.SIGN.PLAY_STREET_SIGN"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/no_vehicles.png",
+        "content/countries/gb/signs/no_through_road.png",
+        "content/countries/gb/signs/no_vehicles_except_access.png",
+        "content/countries/gb/signs/play_street_sign.png"
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: No vehicles except for access. Do not use this street as a through route.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    }
+  ]
+}

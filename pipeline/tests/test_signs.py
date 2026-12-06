@@ -1,6 +1,8 @@
-"""Tests for GB traffic-sign catalogue validation."""
+"""Tests for GB traffic-sign catalogue validation (R78.1)."""
 
 from __future__ import annotations
+
+import struct
 
 import yaml
 
@@ -14,17 +16,27 @@ def test_signs_yaml_validates_against_schema() -> None:
     data = validate_signs_file(SIGNS_YAML)
     assert data["country"] == "GB"
     assert data["licence"]["status"] == "verified"
-    assert len(data["signs"]) >= 17
+    assert len(data["signs"]) >= 300
 
 
-def test_signs_related_rules_and_images_exist() -> None:
+def test_signs_related_rules_confused_with_and_512px_pngs() -> None:
     signs_data = yaml.safe_load(SIGNS_YAML.read_text(encoding="utf-8"))
     rules_data = yaml.safe_load(RULES_YAML.read_text(encoding="utf-8"))
     rule_ids = {r["id"] for r in rules_data["rules"]}
+    sign_ids = {s["id"] for s in signs_data["signs"]}
 
     for sign in signs_data["signs"]:
+        assert len(sign["meaning"].split()) <= 25
+        assert len(sign["whatToDo"].split()) <= 20
         for rid in sign["relatedRules"]:
             assert rid in rule_ids, f"{sign['id']} references unknown rule {rid}"
-        if sign["image"] is not None:
-            img_path = REPO_ROOT / sign["image"]
-            assert img_path.is_file(), f"Missing sign image: {img_path}"
+        for cid in sign["confusedWith"]:
+            assert cid in sign_ids and cid != sign["id"]
+        png_path = REPO_ROOT / sign["image"]
+        svg_path = REPO_ROOT / sign["svg"]
+        assert png_path.is_file(), f"Missing sign PNG: {png_path}"
+        assert svg_path.is_file(), f"Missing sign SVG: {svg_path}"
+        hdr = png_path.read_bytes()[:29]
+        assert hdr[:8] == b"\x89PNG\r\n\x1a\n"
+        w, h, _bd, color_type = struct.unpack(">IIBB", hdr[16:26])
+        assert w == 512 and h == 512 and color_type == 6, f"{png_path} not 512x512 RGBA"

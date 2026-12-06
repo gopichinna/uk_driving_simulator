@@ -1,0 +1,525 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "signs_warning_bends_and_junctions",
+  "title": "Signs: Warning triangles: bends and junctions",
+  "questions": [
+    {
+      "id": "sign_bend_right_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Sharp bend to the right ahead) mean?",
+      "image": "content/countries/gb/signs/bend_right.png",
+      "options": [
+        "The road bends sharply to the left ahead.",
+        "Series of bends ahead, starting with a bend to the right.",
+        "Black-and-white chevrons on the outside of a sharp bend or roundabout.",
+        "The road bends sharply to the right ahead."
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Slow down before the bend and keep left.",
+      "ruleIds": [
+        "GB.RUR.COUNTRY_BENDS",
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_bend_right_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? The road bends sharply to the right ahead.",
+      "image": "content/countries/gb/signs/bend_right.png",
+      "options": [
+        "GB.SIGN.BEND_LEFT",
+        "GB.SIGN.BEND_RIGHT",
+        "GB.SIGN.DOUBLE_BEND_RIGHT",
+        "GB.SIGN.SHARP_DEVIATION_CHEVRON"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/bend_left.png",
+        "content/countries/gb/signs/bend_right.png",
+        "content/countries/gb/signs/double_bend_right.png",
+        "content/countries/gb/signs/sharp_deviation_chevron.png"
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Sharp bend to the right ahead. Slow down before the bend and keep left.",
+      "ruleIds": [
+        "GB.RUR.COUNTRY_BENDS",
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_bend_left_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Sharp bend to the left ahead) mean?",
+      "image": "content/countries/gb/signs/bend_left.png",
+      "options": [
+        "The road bends sharply to the left ahead.",
+        "The road bends sharply to the right ahead.",
+        "Series of bends ahead, starting with a bend to the left.",
+        "You must turn left in the direction of the arrow."
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: Slow down before the bend and watch for oncoming traffic.",
+      "ruleIds": [
+        "GB.RUR.COUNTRY_BENDS",
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_bend_left_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? The road bends sharply to the left ahead.",
+      "image": "content/countries/gb/signs/bend_left.png",
+      "options": [
+        "GB.SIGN.BEND_RIGHT",
+        "GB.SIGN.DOUBLE_BEND_LEFT",
+        "GB.SIGN.BEND_LEFT",
+        "GB.SIGN.TURN_LEFT_ONLY"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/bend_right.png",
+        "content/countries/gb/signs/double_bend_left.png",
+        "content/countries/gb/signs/bend_left.png",
+        "content/countries/gb/signs/turn_left_only.png"
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: Sharp bend to the left ahead. Slow down before the bend and watch for oncoming traffic.",
+      "ruleIds": [
+        "GB.RUR.COUNTRY_BENDS",
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_double_bend_left_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Double bend first to the left) mean?",
+      "image": "content/countries/gb/signs/double_bend_left.png",
+      "options": [
+        "Series of bends ahead, starting with a bend to the right.",
+        "The road bends sharply to the left ahead.",
+        "The road surface may be slippery, especially when wet or icy.",
+        "Series of bends ahead, starting with a bend to the left."
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Ease off speed early and stay in your lane.",
+      "ruleIds": [
+        "GB.RUR.COUNTRY_BENDS",
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_double_bend_left_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Series of bends ahead, starting with a bend to the left.",
+      "image": "content/countries/gb/signs/double_bend_left.png",
+      "options": [
+        "GB.SIGN.DOUBLE_BEND_RIGHT",
+        "GB.SIGN.DOUBLE_BEND_LEFT",
+        "GB.SIGN.BEND_LEFT",
+        "GB.SIGN.SLIPPERY_ROAD"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/double_bend_right.png",
+        "content/countries/gb/signs/double_bend_left.png",
+        "content/countries/gb/signs/bend_left.png",
+        "content/countries/gb/signs/slippery_road.png"
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Double bend first to the left. Ease off speed early and stay in your lane.",
+      "ruleIds": [
+        "GB.RUR.COUNTRY_BENDS",
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_double_bend_right_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Double bend first to the right) mean?",
+      "image": "content/countries/gb/signs/double_bend_right.png",
+      "options": [
+        "Series of bends ahead, starting with a bend to the left.",
+        "The road bends sharply to the right ahead.",
+        "Series of bends ahead, starting with a bend to the right.",
+        "The road surface may be slippery, especially when wet or icy."
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: Slow down early and do not overtake on the bends.",
+      "ruleIds": [
+        "GB.RUR.COUNTRY_BENDS",
+        "GB.OVT.UNSAFE_PLACE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_double_bend_right_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Series of bends ahead, starting with a bend to the right.",
+      "image": "content/countries/gb/signs/double_bend_right.png",
+      "options": [
+        "GB.SIGN.DOUBLE_BEND_RIGHT",
+        "GB.SIGN.DOUBLE_BEND_LEFT",
+        "GB.SIGN.BEND_RIGHT",
+        "GB.SIGN.SLIPPERY_ROAD"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/double_bend_right.png",
+        "content/countries/gb/signs/double_bend_left.png",
+        "content/countries/gb/signs/bend_right.png",
+        "content/countries/gb/signs/slippery_road.png"
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: Double bend first to the right. Slow down early and do not overtake on the bends.",
+      "ruleIds": [
+        "GB.RUR.COUNTRY_BENDS",
+        "GB.OVT.UNSAFE_PLACE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_crossroads_ahead_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Crossroads ahead) mean?",
+      "image": "content/countries/gb/signs/crossroads_ahead.png",
+      "options": [
+        "Two offset side roads join from opposite sides ahead.",
+        "You are on the main road passing a T-junction.",
+        "A side road joins from the right ahead.",
+        "A crossroads junction lies ahead."
+      ],
+      "answer": 3,
+      "reason": "Rule 170: Check both side roads and be ready to give way.",
+      "ruleIds": [
+        "GB.JCT.UNMARKED",
+        "GB.JCT.GIVE_WAY"
+      ],
+      "hcRule": "Rule 170"
+    },
+    {
+      "id": "sign_crossroads_ahead_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? A crossroads junction lies ahead.",
+      "image": "content/countries/gb/signs/crossroads_ahead.png",
+      "options": [
+        "GB.SIGN.STAGGERED_JUNCTION",
+        "GB.SIGN.CROSSROADS_AHEAD",
+        "GB.SIGN.T_JUNCTION_PRIORITY",
+        "GB.SIGN.SIDE_ROAD_RIGHT"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/staggered_junction.png",
+        "content/countries/gb/signs/crossroads_ahead.png",
+        "content/countries/gb/signs/t_junction_priority.png",
+        "content/countries/gb/signs/side_road_right.png"
+      ],
+      "answer": 1,
+      "reason": "Rule 170: Crossroads ahead. Check both side roads and be ready to give way.",
+      "ruleIds": [
+        "GB.JCT.UNMARKED",
+        "GB.JCT.GIVE_WAY"
+      ],
+      "hcRule": "Rule 170"
+    },
+    {
+      "id": "sign_side_road_right_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Side road on the right ahead) mean?",
+      "image": "content/countries/gb/signs/side_road_right.png",
+      "options": [
+        "A side road joins from the right ahead.",
+        "A side road joins from the left ahead.",
+        "Two offset side roads join from opposite sides ahead.",
+        "You are on the main road passing a T-junction."
+      ],
+      "answer": 0,
+      "reason": "Rule 170: Watch for vehicles emerging or turning right ahead.",
+      "ruleIds": [
+        "GB.HAZ.SIDE_ROAD_PULL_OUT"
+      ],
+      "hcRule": "Rule 170"
+    },
+    {
+      "id": "sign_side_road_right_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? A side road joins from the right ahead.",
+      "image": "content/countries/gb/signs/side_road_right.png",
+      "options": [
+        "GB.SIGN.SIDE_ROAD_LEFT",
+        "GB.SIGN.STAGGERED_JUNCTION",
+        "GB.SIGN.SIDE_ROAD_RIGHT",
+        "GB.SIGN.T_JUNCTION_PRIORITY"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/side_road_left.png",
+        "content/countries/gb/signs/staggered_junction.png",
+        "content/countries/gb/signs/side_road_right.png",
+        "content/countries/gb/signs/t_junction_priority.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 170: Side road on the right ahead. Watch for vehicles emerging or turning right ahead.",
+      "ruleIds": [
+        "GB.HAZ.SIDE_ROAD_PULL_OUT"
+      ],
+      "hcRule": "Rule 170"
+    },
+    {
+      "id": "sign_side_road_left_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Side road on the left ahead) mean?",
+      "image": "content/countries/gb/signs/side_road_left.png",
+      "options": [
+        "A side road joins from the right ahead.",
+        "Traffic from a slip road joins your road from the left.",
+        "A side road joins from the left ahead.",
+        "Two offset side roads join from opposite sides ahead."
+      ],
+      "answer": 2,
+      "reason": "Rule 170: Watch for vehicles pulling out from the left.",
+      "ruleIds": [
+        "GB.HAZ.SIDE_ROAD_PULL_OUT"
+      ],
+      "hcRule": "Rule 170"
+    },
+    {
+      "id": "sign_side_road_left_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? A side road joins from the left ahead.",
+      "image": "content/countries/gb/signs/side_road_left.png",
+      "options": [
+        "GB.SIGN.SIDE_ROAD_LEFT",
+        "GB.SIGN.SIDE_ROAD_RIGHT",
+        "GB.SIGN.MERGE_FROM_LEFT",
+        "GB.SIGN.STAGGERED_JUNCTION"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/side_road_left.png",
+        "content/countries/gb/signs/side_road_right.png",
+        "content/countries/gb/signs/merge_from_left.png",
+        "content/countries/gb/signs/staggered_junction.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 170: Side road on the left ahead. Watch for vehicles pulling out from the left.",
+      "ruleIds": [
+        "GB.HAZ.SIDE_ROAD_PULL_OUT"
+      ],
+      "hcRule": "Rule 170"
+    },
+    {
+      "id": "sign_staggered_junction_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Staggered junction ahead) mean?",
+      "image": "content/countries/gb/signs/staggered_junction.png",
+      "options": [
+        "A crossroads junction lies ahead.",
+        "Side road joins from the left, then another from the right ahead.",
+        "A side road joins from the right ahead.",
+        "Two offset side roads join from opposite sides ahead."
+      ],
+      "answer": 3,
+      "reason": "Rule 170: Watch for traffic crossing between the two side roads.",
+      "ruleIds": [
+        "GB.JCT.GIVE_WAY",
+        "GB.HAZ.SIDE_ROAD_PULL_OUT"
+      ],
+      "hcRule": "Rule 170"
+    },
+    {
+      "id": "sign_staggered_junction_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Two offset side roads join from opposite sides ahead.",
+      "image": "content/countries/gb/signs/staggered_junction.png",
+      "options": [
+        "GB.SIGN.CROSSROADS_AHEAD",
+        "GB.SIGN.STAGGERED_JUNCTION",
+        "GB.SIGN.STAGGERED_LEFT_RIGHT",
+        "GB.SIGN.SIDE_ROAD_RIGHT"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/crossroads_ahead.png",
+        "content/countries/gb/signs/staggered_junction.png",
+        "content/countries/gb/signs/staggered_left_right.png",
+        "content/countries/gb/signs/side_road_right.png"
+      ],
+      "answer": 1,
+      "reason": "Rule 170: Staggered junction ahead. Watch for traffic crossing between the two side roads.",
+      "ruleIds": [
+        "GB.JCT.GIVE_WAY",
+        "GB.HAZ.SIDE_ROAD_PULL_OUT"
+      ],
+      "hcRule": "Rule 170"
+    },
+    {
+      "id": "sign_t_junction_priority_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (T-junction with priority over right) mean?",
+      "image": "content/countries/gb/signs/t_junction_priority.png",
+      "options": [
+        "A crossroads junction lies ahead.",
+        "A side road joins from the right ahead.",
+        "You are on the main road passing a T-junction.",
+        "You must give way to traffic on the main road ahead."
+      ],
+      "answer": 2,
+      "reason": "Rule 170: Expect vehicles turning in or out of the side road.",
+      "ruleIds": [
+        "GB.HAZ.SIDE_ROAD_PULL_OUT"
+      ],
+      "hcRule": "Rule 170"
+    },
+    {
+      "id": "sign_t_junction_priority_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? You are on the main road passing a T-junction.",
+      "image": "content/countries/gb/signs/t_junction_priority.png",
+      "options": [
+        "GB.SIGN.T_JUNCTION_PRIORITY",
+        "GB.SIGN.CROSSROADS_AHEAD",
+        "GB.SIGN.SIDE_ROAD_RIGHT",
+        "GB.SIGN.GIVE_WAY"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/t_junction_priority.png",
+        "content/countries/gb/signs/crossroads_ahead.png",
+        "content/countries/gb/signs/side_road_right.png",
+        "content/countries/gb/signs/give_way.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 170: T-junction with priority over right. Expect vehicles turning in or out of the side road.",
+      "ruleIds": [
+        "GB.HAZ.SIDE_ROAD_PULL_OUT"
+      ],
+      "hcRule": "Rule 170"
+    },
+    {
+      "id": "sign_merge_from_left_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Traffic merges from the left) mean?",
+      "image": "content/countries/gb/signs/merge_from_left.png",
+      "options": [
+        "You are on a slip road merging onto a busy main road.",
+        "Traffic from a slip road joins your road from the left.",
+        "A side road joins from the left ahead.",
+        "Slip road traffic joins the main road from the left ahead."
+      ],
+      "answer": 1,
+      "reason": "Rule 259: Match speed or move right if safe to let vehicles merge.",
+      "ruleIds": [
+        "GB.MWY.JOIN"
+      ],
+      "hcRule": "Rule 259"
+    },
+    {
+      "id": "sign_merge_from_left_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Traffic from a slip road joins your road from the left.",
+      "image": "content/countries/gb/signs/merge_from_left.png",
+      "options": [
+        "GB.SIGN.MERGE_INTO_MAIN",
+        "GB.SIGN.SIDE_ROAD_LEFT",
+        "GB.SIGN.SLIP_ROAD_MERGE_SIGN",
+        "GB.SIGN.MERGE_FROM_LEFT"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/merge_into_main.png",
+        "content/countries/gb/signs/side_road_left.png",
+        "content/countries/gb/signs/slip_road_merge_sign.png",
+        "content/countries/gb/signs/merge_from_left.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 259: Traffic merges from the left. Match speed or move right if safe to let vehicles merge.",
+      "ruleIds": [
+        "GB.MWY.JOIN"
+      ],
+      "hcRule": "Rule 259"
+    },
+    {
+      "id": "sign_merge_into_main_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Your lane merges into main road) mean?",
+      "image": "content/countries/gb/signs/merge_into_main.png",
+      "options": [
+        "Traffic from a slip road joins your road from the left.",
+        "You are on a slip road merging onto a busy main road.",
+        "You must give way to traffic on the main road ahead.",
+        "Slip road traffic joins the main road from the left ahead."
+      ],
+      "answer": 1,
+      "reason": "Rule 259: Look early for a safe gap and match main-road speed.",
+      "ruleIds": [
+        "GB.MWY.JOIN"
+      ],
+      "hcRule": "Rule 259"
+    },
+    {
+      "id": "sign_merge_into_main_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? You are on a slip road merging onto a busy main road.",
+      "image": "content/countries/gb/signs/merge_into_main.png",
+      "options": [
+        "GB.SIGN.MERGE_FROM_LEFT",
+        "GB.SIGN.GIVE_WAY",
+        "GB.SIGN.SLIP_ROAD_MERGE_SIGN",
+        "GB.SIGN.MERGE_INTO_MAIN"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/merge_from_left.png",
+        "content/countries/gb/signs/give_way.png",
+        "content/countries/gb/signs/slip_road_merge_sign.png",
+        "content/countries/gb/signs/merge_into_main.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 259: Your lane merges into main road. Look early for a safe gap and match main-road speed.",
+      "ruleIds": [
+        "GB.MWY.JOIN"
+      ],
+      "hcRule": "Rule 259"
+    },
+    {
+      "id": "sign_roundabout_ahead_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Roundabout ahead) mean?",
+      "image": "content/countries/gb/signs/roundabout_ahead.png",
+      "options": [
+        "You are approaching a roundabout.",
+        "You must pass clockwise around the central marking and give way right.",
+        "Warns of a mini-roundabout ahead where space to turn is tight.",
+        "Green advance sign showing all exits around a primary-route roundabout."
+      ],
+      "answer": 0,
+      "reason": "Rule 184: Slow down, choose your lane early, and give way right.",
+      "ruleIds": [
+        "GB.RBT.GIVE_WAY_RIGHT",
+        "GB.RBT.APPROACH_LANE"
+      ],
+      "hcRule": "Rule 184"
+    },
+    {
+      "id": "sign_roundabout_ahead_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? You are approaching a roundabout.",
+      "image": "content/countries/gb/signs/roundabout_ahead.png",
+      "options": [
+        "GB.SIGN.MINI_ROUNDABOUT_ORDER",
+        "GB.SIGN.MINI_ROUNDABOUT_WARNING",
+        "GB.SIGN.ROUNDABOUT_AHEAD",
+        "GB.SIGN.ROUNDABOUT_MAP_GREEN"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/mini_roundabout_order.png",
+        "content/countries/gb/signs/mini_roundabout_warning.png",
+        "content/countries/gb/signs/roundabout_ahead.png",
+        "content/countries/gb/signs/roundabout_map_green.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 184: Roundabout ahead. Slow down, choose your lane early, and give way right.",
+      "ruleIds": [
+        "GB.RBT.GIVE_WAY_RIGHT",
+        "GB.RBT.APPROACH_LANE"
+      ],
+      "hcRule": "Rule 184"
+    }
+  ]
+}

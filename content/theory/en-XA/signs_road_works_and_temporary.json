@@ -1,0 +1,521 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "signs_road_works_and_temporary",
+  "title": "[S\u00edgns: R\u00f3\u00e1d w\u00f3rks \u00e1nd t\u00e9mp\u00f3r\u00e1ry s\u00edgns ~~~~~~~~~~~~~~~]",
+  "questions": [
+    {
+      "id": "sign_road_works_ahead_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (R\u00f3\u00e1d w\u00f3rks \u00e1h\u00e9\u00e1d) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/road_works_ahead.png",
+      "options": [
+        "[Fr\u00e9shly l\u00e1\u00edd l\u00f3\u00f3s\u00e9 st\u00f3n\u00e9s c\u00e1n c\u00e1\u00fas\u00e9 sk\u00edds \u00f3r ch\u00edp w\u00edndscr\u00e9\u00e9ns. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[P\u00e9\u00f3pl\u00e9 \u00e1r\u00e9 w\u00f3rk\u00edng \u00f3n \u00f3r b\u00e9s\u00edd\u00e9 th\u00e9 r\u00f3\u00e1d \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~]",
+        "[\u00d3n\u00e9 \u00f3r m\u00f3r\u00e9 l\u00e1n\u00e9s cl\u00f3s\u00e9 \u00e1h\u00e9\u00e1d d\u00fa\u00e9 t\u00f3 r\u00f3\u00e1d w\u00f3rks. ~~~~~~~~~~~~~~~~~~~~]",
+        "[P\u00e9\u00f3pl\u00e9 m\u00e1y b\u00e9 w\u00e1lk\u00edng \u00edn th\u00e9 r\u00f3\u00e1d b\u00e9c\u00e1\u00fas\u00e9 th\u00e9r\u00e9 \u00eds n\u00f3 p\u00e1v\u00e9m\u00e9nt. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 1,
+      "reason": "[R\u00fal\u00e9 288: Sl\u00f3w d\u00f3wn, \u00f3b\u00e9y t\u00e9mp\u00f3r\u00e1ry s\u00edgns, \u00e1nd w\u00e1tch f\u00f3r w\u00f3rk\u00e9rs. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.SPD.WORKS_TEMP",
+        "GB.WRK.WORKS_VEHICLE"
+      ],
+      "hcRule": "Rule 288"
+    },
+    {
+      "id": "sign_road_works_ahead_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? P\u00e9\u00f3pl\u00e9 \u00e1r\u00e9 w\u00f3rk\u00edng \u00f3n \u00f3r b\u00e9s\u00edd\u00e9 th\u00e9 r\u00f3\u00e1d \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/road_works_ahead.png",
+      "options": [
+        "GB.SIGN.LOOSE_CHIPPINGS",
+        "GB.SIGN.TEMP_LANE_CLOSURE",
+        "GB.SIGN.PEDESTRIANS_IN_ROAD",
+        "GB.SIGN.ROAD_WORKS_AHEAD"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/loose_chippings.png",
+        "content/countries/gb/signs/temp_lane_closure.png",
+        "content/countries/gb/signs/pedestrians_in_road.png",
+        "content/countries/gb/signs/road_works_ahead.png"
+      ],
+      "answer": 3,
+      "reason": "[R\u00fal\u00e9 288: R\u00f3\u00e1d w\u00f3rks \u00e1h\u00e9\u00e1d. Sl\u00f3w d\u00f3wn, \u00f3b\u00e9y t\u00e9mp\u00f3r\u00e1ry s\u00edgns, \u00e1nd w\u00e1tch f\u00f3r w\u00f3rk\u00e9rs. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.SPD.WORKS_TEMP",
+        "GB.WRK.WORKS_VEHICLE"
+      ],
+      "hcRule": "Rule 288"
+    },
+    {
+      "id": "sign_loose_chippings_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (L\u00f3\u00f3s\u00e9 ch\u00edpp\u00edngs \u00f3n r\u00f3\u00e1d) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/loose_chippings.png",
+      "options": [
+        "[Th\u00e9 r\u00f3\u00e1d s\u00farf\u00e1c\u00e9 m\u00e1y b\u00e9 sl\u00edpp\u00e9ry, \u00e9sp\u00e9c\u00ed\u00e1lly wh\u00e9n w\u00e9t \u00f3r \u00edcy. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[P\u00e9\u00f3pl\u00e9 \u00e1r\u00e9 w\u00f3rk\u00edng \u00f3n \u00f3r b\u00e9s\u00edd\u00e9 th\u00e9 r\u00f3\u00e1d \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~]",
+        "[Fr\u00e9shly l\u00e1\u00edd l\u00f3\u00f3s\u00e9 st\u00f3n\u00e9s c\u00e1n c\u00e1\u00fas\u00e9 sk\u00edds \u00f3r ch\u00edp w\u00edndscr\u00e9\u00e9ns. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[R\u00f3\u00e1d s\u00farf\u00e1c\u00e9 h\u00e1s b\u00e9\u00e9n pl\u00e1n\u00e9d \u00f3ff \u00e1nd \u00eds r\u00f3\u00fagh \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 2,
+      "reason": "[R\u00fal\u00e9 288: Sl\u00f3w d\u00f3wn \u00e1nd l\u00e9\u00e1v\u00e9 \u00e9xtr\u00e1 sp\u00e1c\u00e9 b\u00e9h\u00ednd th\u00e9 v\u00e9h\u00edcl\u00e9 \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.SPD.WORKS_TEMP",
+        "GB.GAP.TWO_SECOND"
+      ],
+      "hcRule": "Rule 288"
+    },
+    {
+      "id": "sign_loose_chippings_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? Fr\u00e9shly l\u00e1\u00edd l\u00f3\u00f3s\u00e9 st\u00f3n\u00e9s c\u00e1n c\u00e1\u00fas\u00e9 sk\u00edds \u00f3r ch\u00edp w\u00edndscr\u00e9\u00e9ns. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/loose_chippings.png",
+      "options": [
+        "GB.SIGN.LOOSE_CHIPPINGS",
+        "GB.SIGN.SLIPPERY_ROAD",
+        "GB.SIGN.ROAD_WORKS_AHEAD",
+        "GB.SIGN.TEMP_UNEVEN_SURFACE"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/loose_chippings.png",
+        "content/countries/gb/signs/slippery_road.png",
+        "content/countries/gb/signs/road_works_ahead.png",
+        "content/countries/gb/signs/temp_uneven_surface.png"
+      ],
+      "answer": 0,
+      "reason": "[R\u00fal\u00e9 288: L\u00f3\u00f3s\u00e9 ch\u00edpp\u00edngs \u00f3n r\u00f3\u00e1d. Sl\u00f3w d\u00f3wn \u00e1nd l\u00e9\u00e1v\u00e9 \u00e9xtr\u00e1 sp\u00e1c\u00e9 b\u00e9h\u00ednd th\u00e9 v\u00e9h\u00edcl\u00e9 \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.SPD.WORKS_TEMP",
+        "GB.GAP.TWO_SECOND"
+      ],
+      "hcRule": "Rule 288"
+    },
+    {
+      "id": "sign_temp_lane_closure_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (T\u00e9mp\u00f3r\u00e1ry l\u00e1n\u00e9 cl\u00f3s\u00far\u00e9 \u00e1h\u00e9\u00e1d) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/temp_lane_closure.png",
+      "options": [
+        "[Wh\u00edt\u00e9-\u00f3n-r\u00e9d \u00f3r bl\u00e1ck-\u00f3n-wh\u00edt\u00e9 T-b\u00e1r sh\u00f3ws \u00f3n\u00e9 l\u00e1n\u00e9 \u00e9nds \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Th\u00e9 r\u00f3\u00e1d n\u00e1rr\u00f3ws \u00f3n th\u00e9 r\u00edght-h\u00e1nd s\u00edd\u00e9 \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~]",
+        "[\u00d3n\u00e9 \u00f3r m\u00f3r\u00e9 l\u00e1n\u00e9s cl\u00f3s\u00e9 \u00e1h\u00e9\u00e1d d\u00fa\u00e9 t\u00f3 r\u00f3\u00e1d w\u00f3rks. ~~~~~~~~~~~~~~~~~~~~]",
+        "[Tr\u00e1ff\u00edc cr\u00f3ss\u00e9s \u00f3v\u00e9r t\u00f3 sh\u00e1r\u00e9 th\u00e9 \u00f3pp\u00f3s\u00edt\u00e9 r\u00f3\u00e1d \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 2,
+      "reason": "[R\u00fal\u00e9 134: \u00das\u00e9 \u00e1ll l\u00e1n\u00e9s \u00fap t\u00f3 th\u00e9 m\u00e9rg\u00e9 p\u00f3\u00ednt, th\u00e9n m\u00e9rg\u00e9 \u00edn t\u00farn. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.WRK.MERGE_IN_TURN",
+        "GB.WRK.NO_LANE_JUMP"
+      ],
+      "hcRule": "Rule 134"
+    },
+    {
+      "id": "sign_temp_lane_closure_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? \u00d3n\u00e9 \u00f3r m\u00f3r\u00e9 l\u00e1n\u00e9s cl\u00f3s\u00e9 \u00e1h\u00e9\u00e1d d\u00fa\u00e9 t\u00f3 r\u00f3\u00e1d w\u00f3rks. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/temp_lane_closure.png",
+      "options": [
+        "GB.SIGN.TEMP_LANE_CLOSURE",
+        "GB.SIGN.LANE_CLOSED_T_BAR",
+        "GB.SIGN.ROAD_NARROWS_RIGHT",
+        "GB.SIGN.CONTRAFLOW_AHEAD"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/temp_lane_closure.png",
+        "content/countries/gb/signs/lane_closed_t_bar.png",
+        "content/countries/gb/signs/road_narrows_right.png",
+        "content/countries/gb/signs/contraflow_ahead.png"
+      ],
+      "answer": 0,
+      "reason": "[R\u00fal\u00e9 134: T\u00e9mp\u00f3r\u00e1ry l\u00e1n\u00e9 cl\u00f3s\u00far\u00e9 \u00e1h\u00e9\u00e1d. \u00das\u00e9 \u00e1ll l\u00e1n\u00e9s \u00fap t\u00f3 th\u00e9 m\u00e9rg\u00e9 p\u00f3\u00ednt, th\u00e9n m\u00e9rg\u00e9 \u00edn t\u00farn. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.WRK.MERGE_IN_TURN",
+        "GB.WRK.NO_LANE_JUMP"
+      ],
+      "hcRule": "Rule 134"
+    },
+    {
+      "id": "sign_contraflow_ahead_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (C\u00f3ntr\u00e1fl\u00f3w \u00e1h\u00e9\u00e1d) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/contraflow_ahead.png",
+      "options": [
+        "[\u00c1 \u00f3n\u00e9-w\u00e1y str\u00e9\u00e9t \u00e9nds \u00e1nd tw\u00f3-w\u00e1y tr\u00e1ff\u00edc b\u00e9g\u00edns \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Tr\u00e1ff\u00edc cr\u00f3ss\u00e9s \u00f3v\u00e9r t\u00f3 sh\u00e1r\u00e9 th\u00e9 \u00f3pp\u00f3s\u00edt\u00e9 r\u00f3\u00e1d \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~~~~]",
+        "[\u00d3n\u00e9 \u00f3r m\u00f3r\u00e9 l\u00e1n\u00e9s cl\u00f3s\u00e9 \u00e1h\u00e9\u00e1d d\u00fa\u00e9 t\u00f3 r\u00f3\u00e1d w\u00f3rks. ~~~~~~~~~~~~~~~~~~~~]",
+        "[P\u00e9\u00f3pl\u00e9 \u00e1r\u00e9 w\u00f3rk\u00edng \u00f3n \u00f3r b\u00e9s\u00edd\u00e9 th\u00e9 r\u00f3\u00e1d \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 1,
+      "reason": "[R\u00fal\u00e9 288: St\u00e1y \u00edn y\u00f3\u00far l\u00e1n\u00e9 \u00e1nd k\u00e9\u00e9p t\u00f3 th\u00e9 t\u00e9mp\u00f3r\u00e1ry sp\u00e9\u00e9d l\u00edm\u00edt. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.WRK.CONTRAFLOW",
+        "GB.SPD.WORKS_TEMP"
+      ],
+      "hcRule": "Rule 288"
+    },
+    {
+      "id": "sign_contraflow_ahead_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? Tr\u00e1ff\u00edc cr\u00f3ss\u00e9s \u00f3v\u00e9r t\u00f3 sh\u00e1r\u00e9 th\u00e9 \u00f3pp\u00f3s\u00edt\u00e9 r\u00f3\u00e1d \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/contraflow_ahead.png",
+      "options": [
+        "GB.SIGN.TWO_WAY_TRAFFIC_AHEAD",
+        "GB.SIGN.TEMP_LANE_CLOSURE",
+        "GB.SIGN.ROAD_WORKS_AHEAD",
+        "GB.SIGN.CONTRAFLOW_AHEAD"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/two_way_traffic_ahead.png",
+        "content/countries/gb/signs/temp_lane_closure.png",
+        "content/countries/gb/signs/road_works_ahead.png",
+        "content/countries/gb/signs/contraflow_ahead.png"
+      ],
+      "answer": 3,
+      "reason": "[R\u00fal\u00e9 288: C\u00f3ntr\u00e1fl\u00f3w \u00e1h\u00e9\u00e1d. St\u00e1y \u00edn y\u00f3\u00far l\u00e1n\u00e9 \u00e1nd k\u00e9\u00e9p t\u00f3 th\u00e9 t\u00e9mp\u00f3r\u00e1ry sp\u00e9\u00e9d l\u00edm\u00edt. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.WRK.CONTRAFLOW",
+        "GB.SPD.WORKS_TEMP"
+      ],
+      "hcRule": "Rule 288"
+    },
+    {
+      "id": "sign_road_closed_ahead_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (R\u00f3\u00e1d \u00e1h\u00e9\u00e1d cl\u00f3s\u00e9d) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/road_closed_ahead.png",
+      "options": [
+        "[Th\u00e9 r\u00f3\u00e1d \u00e1h\u00e9\u00e1d \u00eds cl\u00f3s\u00e9d t\u00f3 tr\u00e1ff\u00edc. ~~~~~~~~~~~~~~~]",
+        "[Y\u00f3\u00fa m\u00fast n\u00f3t \u00e9nt\u00e9r th\u00eds r\u00f3\u00e1d \u00f3r l\u00e1n\u00e9. ~~~~~~~~~~~~~~~]",
+        "[Sh\u00f3ws th\u00e9 t\u00e9mp\u00f3r\u00e1ry d\u00edv\u00e9rs\u00ed\u00f3n r\u00f3\u00fat\u00e9 \u00e1r\u00f3\u00fand cl\u00f3s\u00e9d r\u00f3\u00e1ds. ~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[\u00d3n\u00e9 \u00f3r m\u00f3r\u00e9 l\u00e1n\u00e9s cl\u00f3s\u00e9 \u00e1h\u00e9\u00e1d d\u00fa\u00e9 t\u00f3 r\u00f3\u00e1d w\u00f3rks. ~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[R\u00fal\u00e9 288: F\u00f3ll\u00f3w th\u00e9 d\u00edv\u00e9rs\u00ed\u00f3n s\u00edgns \u00e1nd d\u00f3 n\u00f3t dr\u00edv\u00e9 p\u00e1st b\u00e1rr\u00ed\u00e9rs. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.SPD.WORKS_TEMP"
+      ],
+      "hcRule": "Rule 288"
+    },
+    {
+      "id": "sign_road_closed_ahead_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? Th\u00e9 r\u00f3\u00e1d \u00e1h\u00e9\u00e1d \u00eds cl\u00f3s\u00e9d t\u00f3 tr\u00e1ff\u00edc. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/road_closed_ahead.png",
+      "options": [
+        "GB.SIGN.NO_ENTRY",
+        "GB.SIGN.DIVERSION_ARROW",
+        "GB.SIGN.ROAD_CLOSED_AHEAD",
+        "GB.SIGN.TEMP_LANE_CLOSURE"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/no_entry.png",
+        "content/countries/gb/signs/diversion_arrow.png",
+        "content/countries/gb/signs/road_closed_ahead.png",
+        "content/countries/gb/signs/temp_lane_closure.png"
+      ],
+      "answer": 2,
+      "reason": "[R\u00fal\u00e9 288: R\u00f3\u00e1d \u00e1h\u00e9\u00e1d cl\u00f3s\u00e9d. F\u00f3ll\u00f3w th\u00e9 d\u00edv\u00e9rs\u00ed\u00f3n s\u00edgns \u00e1nd d\u00f3 n\u00f3t dr\u00edv\u00e9 p\u00e1st b\u00e1rr\u00ed\u00e9rs. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.SPD.WORKS_TEMP"
+      ],
+      "hcRule": "Rule 288"
+    },
+    {
+      "id": "sign_temp_max_speed_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (T\u00e9mp\u00f3r\u00e1ry m\u00e1x\u00edm\u00fam sp\u00e9\u00e9d \u00e1dv\u00eds\u00f3ry) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/temp_max_speed.png",
+      "options": [
+        "[T\u00e9mp\u00f3r\u00e1ry sp\u00e9\u00e9d l\u00edm\u00edt \u00f3r \u00e1dv\u00eds\u00f3ry sp\u00e9\u00e9d thr\u00f3\u00fagh r\u00f3\u00e1d w\u00f3rks. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Y\u00f3\u00fa m\u00fast n\u00f3t dr\u00edv\u00e9 f\u00e1st\u00e9r th\u00e1n 50 mph. ~~~~~~~~~~~~~~~~]",
+        "[\u00c1dv\u00eds\u00e9s th\u00e9 m\u00e1x\u00edm\u00fam s\u00e1f\u00e9 sp\u00e9\u00e9d (w\u00edth\u00f3\u00fat \u00e1 r\u00e9d r\u00edng) d\u00fa\u00e9 t\u00f3 \u00e1 h\u00e1z\u00e1rd. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[P\u00e9\u00f3pl\u00e9 \u00e1r\u00e9 w\u00f3rk\u00edng \u00f3n \u00f3r b\u00e9s\u00edd\u00e9 th\u00e9 r\u00f3\u00e1d \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[R\u00fal\u00e9 288: K\u00e9\u00e9p y\u00f3\u00far sp\u00e9\u00e9d d\u00f3wn thr\u00f3\u00fagh th\u00e9 w\u00f3rks \u00e1r\u00e9\u00e1. ~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.SPD.WORKS_TEMP"
+      ],
+      "hcRule": "Rule 288"
+    },
+    {
+      "id": "sign_temp_max_speed_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? T\u00e9mp\u00f3r\u00e1ry sp\u00e9\u00e9d l\u00edm\u00edt \u00f3r \u00e1dv\u00eds\u00f3ry sp\u00e9\u00e9d thr\u00f3\u00fagh r\u00f3\u00e1d w\u00f3rks. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/temp_max_speed.png",
+      "options": [
+        "GB.SIGN.SPEED_50",
+        "GB.SIGN.MWY_MATRIX_SPEED",
+        "GB.SIGN.TEMP_MAX_SPEED",
+        "GB.SIGN.ROAD_WORKS_AHEAD"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/speed_50.png",
+        "content/countries/gb/signs/mwy_matrix_speed.png",
+        "content/countries/gb/signs/temp_max_speed.png",
+        "content/countries/gb/signs/road_works_ahead.png"
+      ],
+      "answer": 2,
+      "reason": "[R\u00fal\u00e9 288: T\u00e9mp\u00f3r\u00e1ry m\u00e1x\u00edm\u00fam sp\u00e9\u00e9d \u00e1dv\u00eds\u00f3ry. K\u00e9\u00e9p y\u00f3\u00far sp\u00e9\u00e9d d\u00f3wn thr\u00f3\u00fagh th\u00e9 w\u00f3rks \u00e1r\u00e9\u00e1. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.SPD.WORKS_TEMP"
+      ],
+      "hcRule": "Rule 288"
+    },
+    {
+      "id": "sign_temp_uneven_surface_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (T\u00e9mp\u00f3r\u00e1ry \u00fan\u00e9v\u00e9n r\u00f3\u00e1d s\u00farf\u00e1c\u00e9) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/temp_uneven_surface.png",
+      "options": [
+        "[Th\u00e9 r\u00f3\u00e1d s\u00farf\u00e1c\u00e9 \u00e1h\u00e9\u00e1d \u00eds b\u00fampy \u00f3r d\u00edps sh\u00e1rply. ~~~~~~~~~~~~~~~~~~~~]",
+        "[\u00c1 s\u00fadd\u00e9n st\u00e9p \u00f3r r\u00e1mp \u00edn th\u00e9 r\u00f3\u00e1d s\u00farf\u00e1c\u00e9 l\u00ed\u00e9s \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~~~~]",
+        "[R\u00f3\u00e1d s\u00farf\u00e1c\u00e9 h\u00e1s b\u00e9\u00e9n pl\u00e1n\u00e9d \u00f3ff \u00e1nd \u00eds r\u00f3\u00fagh \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~~~]",
+        "[Fr\u00e9shly l\u00e1\u00edd l\u00f3\u00f3s\u00e9 st\u00f3n\u00e9s c\u00e1n c\u00e1\u00fas\u00e9 sk\u00edds \u00f3r ch\u00edp w\u00edndscr\u00e9\u00e9ns. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 2,
+      "reason": "[R\u00fal\u00e9 288: Sl\u00f3w d\u00f3wn, \u00e9sp\u00e9c\u00ed\u00e1lly \u00f3n m\u00f3t\u00f3rcycl\u00e9s \u00f3r n\u00e9\u00e1r r\u00e1\u00eds\u00e9d \u00edr\u00f3nw\u00f3rk. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.SPD.WORKS_TEMP"
+      ],
+      "hcRule": "Rule 288"
+    },
+    {
+      "id": "sign_temp_uneven_surface_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? R\u00f3\u00e1d s\u00farf\u00e1c\u00e9 h\u00e1s b\u00e9\u00e9n pl\u00e1n\u00e9d \u00f3ff \u00e1nd \u00eds r\u00f3\u00fagh \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/temp_uneven_surface.png",
+      "options": [
+        "GB.SIGN.TEMP_UNEVEN_SURFACE",
+        "GB.SIGN.UNEVEN_ROAD",
+        "GB.SIGN.TEMP_RAMP_AHEAD",
+        "GB.SIGN.LOOSE_CHIPPINGS"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/temp_uneven_surface.png",
+        "content/countries/gb/signs/uneven_road.png",
+        "content/countries/gb/signs/temp_ramp_ahead.png",
+        "content/countries/gb/signs/loose_chippings.png"
+      ],
+      "answer": 0,
+      "reason": "[R\u00fal\u00e9 288: T\u00e9mp\u00f3r\u00e1ry \u00fan\u00e9v\u00e9n r\u00f3\u00e1d s\u00farf\u00e1c\u00e9. Sl\u00f3w d\u00f3wn, \u00e9sp\u00e9c\u00ed\u00e1lly \u00f3n m\u00f3t\u00f3rcycl\u00e9s \u00f3r n\u00e9\u00e1r r\u00e1\u00eds\u00e9d \u00edr\u00f3nw\u00f3rk. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.SPD.WORKS_TEMP"
+      ],
+      "hcRule": "Rule 288"
+    },
+    {
+      "id": "sign_temp_ramp_ahead_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (T\u00e9mp\u00f3r\u00e1ry r\u00e1mp \u00e1h\u00e9\u00e1d) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/temp_ramp_ahead.png",
+      "options": [
+        "[Sp\u00e9\u00e9d h\u00famps \u00f3r r\u00e1\u00eds\u00e9d t\u00e1bl\u00e9s l\u00ed\u00e9 \u00e1cr\u00f3ss th\u00e9 r\u00f3\u00e1d \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~~~~]",
+        "[R\u00f3\u00e1d s\u00farf\u00e1c\u00e9 h\u00e1s b\u00e9\u00e9n pl\u00e1n\u00e9d \u00f3ff \u00e1nd \u00eds r\u00f3\u00fagh \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~~~]",
+        "[\u00c1 s\u00fadd\u00e9n st\u00e9p \u00f3r r\u00e1mp \u00edn th\u00e9 r\u00f3\u00e1d s\u00farf\u00e1c\u00e9 l\u00ed\u00e9s \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Th\u00e9 r\u00f3\u00e1d s\u00farf\u00e1c\u00e9 \u00e1h\u00e9\u00e1d \u00eds b\u00fampy \u00f3r d\u00edps sh\u00e1rply. ~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 2,
+      "reason": "[R\u00fal\u00e9 288: Sl\u00f3w r\u00edght d\u00f3wn b\u00e9f\u00f3r\u00e9 dr\u00edv\u00edng \u00f3v\u00e9r th\u00e9 r\u00e1mp. ~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.SPD.WORKS_TEMP"
+      ],
+      "hcRule": "Rule 288"
+    },
+    {
+      "id": "sign_temp_ramp_ahead_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? \u00c1 s\u00fadd\u00e9n st\u00e9p \u00f3r r\u00e1mp \u00edn th\u00e9 r\u00f3\u00e1d s\u00farf\u00e1c\u00e9 l\u00ed\u00e9s \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/temp_ramp_ahead.png",
+      "options": [
+        "GB.SIGN.TEMP_RAMP_AHEAD",
+        "GB.SIGN.ROAD_HUMP",
+        "GB.SIGN.TEMP_UNEVEN_SURFACE",
+        "GB.SIGN.UNEVEN_ROAD"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/temp_ramp_ahead.png",
+        "content/countries/gb/signs/road_hump.png",
+        "content/countries/gb/signs/temp_uneven_surface.png",
+        "content/countries/gb/signs/uneven_road.png"
+      ],
+      "answer": 0,
+      "reason": "[R\u00fal\u00e9 288: T\u00e9mp\u00f3r\u00e1ry r\u00e1mp \u00e1h\u00e9\u00e1d. Sl\u00f3w r\u00edght d\u00f3wn b\u00e9f\u00f3r\u00e9 dr\u00edv\u00edng \u00f3v\u00e9r th\u00e9 r\u00e1mp. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.SPD.WORKS_TEMP"
+      ],
+      "hcRule": "Rule 288"
+    },
+    {
+      "id": "sign_works_traffic_exit_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (W\u00f3rks tr\u00e1ff\u00edc cr\u00f3ss\u00edng \u00f3r \u00e9x\u00edt\u00edng) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/works_traffic_exit.png",
+      "options": [
+        "[P\u00e9\u00f3pl\u00e9 \u00e1r\u00e9 w\u00f3rk\u00edng \u00f3n \u00f3r b\u00e9s\u00edd\u00e9 th\u00e9 r\u00f3\u00e1d \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~]",
+        "[\u00c1 c\u00f3nv\u00f3y \u00e9sc\u00f3rt v\u00e9h\u00edcl\u00e9 l\u00e9\u00e1ds tr\u00e1ff\u00edc thr\u00f3\u00fagh th\u00e9 r\u00f3\u00e1d w\u00f3rks. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Sl\u00f3w-m\u00f3v\u00edng w\u00f3rks l\u00f3rr\u00ed\u00e9s m\u00e1y j\u00f3\u00edn \u00f3r l\u00e9\u00e1v\u00e9 th\u00e9 r\u00f3\u00e1d \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[\u00c1 s\u00edd\u00e9 r\u00f3\u00e1d j\u00f3\u00edns fr\u00f3m th\u00e9 l\u00e9ft \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 2,
+      "reason": "[R\u00fal\u00e9 288: \u00c9xp\u00e9ct h\u00e9\u00e1vy v\u00e9h\u00edcl\u00e9s p\u00fall\u00edng \u00f3\u00fat sl\u00f3wly. ~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.WRK.WORKS_VEHICLE"
+      ],
+      "hcRule": "Rule 288"
+    },
+    {
+      "id": "sign_works_traffic_exit_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? Sl\u00f3w-m\u00f3v\u00edng w\u00f3rks l\u00f3rr\u00ed\u00e9s m\u00e1y j\u00f3\u00edn \u00f3r l\u00e9\u00e1v\u00e9 th\u00e9 r\u00f3\u00e1d \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/works_traffic_exit.png",
+      "options": [
+        "GB.SIGN.WORKS_TRAFFIC_EXIT",
+        "GB.SIGN.ROAD_WORKS_AHEAD",
+        "GB.SIGN.CONVOY_NO_OVERTAKING",
+        "GB.SIGN.SIDE_ROAD_LEFT"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/works_traffic_exit.png",
+        "content/countries/gb/signs/road_works_ahead.png",
+        "content/countries/gb/signs/convoy_no_overtaking.png",
+        "content/countries/gb/signs/side_road_left.png"
+      ],
+      "answer": 0,
+      "reason": "[R\u00fal\u00e9 288: W\u00f3rks tr\u00e1ff\u00edc cr\u00f3ss\u00edng \u00f3r \u00e9x\u00edt\u00edng. \u00c9xp\u00e9ct h\u00e9\u00e1vy v\u00e9h\u00edcl\u00e9s p\u00fall\u00edng \u00f3\u00fat sl\u00f3wly. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.WRK.WORKS_VEHICLE"
+      ],
+      "hcRule": "Rule 288"
+    },
+    {
+      "id": "sign_convoy_no_overtaking_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (C\u00f3nv\u00f3y v\u00e9h\u00edcl\u00e9: d\u00f3 n\u00f3t \u00f3v\u00e9rt\u00e1k\u00e9) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/convoy_no_overtaking.png",
+      "options": [
+        "[Y\u00f3\u00fa m\u00fast n\u00f3t \u00f3v\u00e9rt\u00e1k\u00e9 m\u00f3v\u00edng m\u00f3t\u00f3r v\u00e9h\u00edcl\u00e9s p\u00e1st th\u00eds s\u00edgn. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[\u00c1 c\u00f3nv\u00f3y \u00e9sc\u00f3rt v\u00e9h\u00edcl\u00e9 l\u00e9\u00e1ds tr\u00e1ff\u00edc thr\u00f3\u00fagh th\u00e9 r\u00f3\u00e1d w\u00f3rks. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Sl\u00f3w-m\u00f3v\u00edng w\u00f3rks l\u00f3rr\u00ed\u00e9s m\u00e1y j\u00f3\u00edn \u00f3r l\u00e9\u00e1v\u00e9 th\u00e9 r\u00f3\u00e1d \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[P\u00e9\u00f3pl\u00e9 \u00e1r\u00e9 w\u00f3rk\u00edng \u00f3n \u00f3r b\u00e9s\u00edd\u00e9 th\u00e9 r\u00f3\u00e1d \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 1,
+      "reason": "[R\u00fal\u00e9 288: F\u00f3ll\u00f3w b\u00e9h\u00ednd th\u00e9 c\u00f3nv\u00f3y v\u00e9h\u00edcl\u00e9 \u00e1nd n\u00e9v\u00e9r \u00f3v\u00e9rt\u00e1k\u00e9 \u00edt. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.OVT.NO_OVERTAKING",
+        "GB.SPD.WORKS_TEMP"
+      ],
+      "hcRule": "Rule 288"
+    },
+    {
+      "id": "sign_convoy_no_overtaking_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? \u00c1 c\u00f3nv\u00f3y \u00e9sc\u00f3rt v\u00e9h\u00edcl\u00e9 l\u00e9\u00e1ds tr\u00e1ff\u00edc thr\u00f3\u00fagh th\u00e9 r\u00f3\u00e1d w\u00f3rks. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/convoy_no_overtaking.png",
+      "options": [
+        "GB.SIGN.NO_OVERTAKING",
+        "GB.SIGN.WORKS_TRAFFIC_EXIT",
+        "GB.SIGN.ROAD_WORKS_AHEAD",
+        "GB.SIGN.CONVOY_NO_OVERTAKING"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/no_overtaking.png",
+        "content/countries/gb/signs/works_traffic_exit.png",
+        "content/countries/gb/signs/road_works_ahead.png",
+        "content/countries/gb/signs/convoy_no_overtaking.png"
+      ],
+      "answer": 3,
+      "reason": "[R\u00fal\u00e9 288: C\u00f3nv\u00f3y v\u00e9h\u00edcl\u00e9: d\u00f3 n\u00f3t \u00f3v\u00e9rt\u00e1k\u00e9. F\u00f3ll\u00f3w b\u00e9h\u00ednd th\u00e9 c\u00f3nv\u00f3y v\u00e9h\u00edcl\u00e9 \u00e1nd n\u00e9v\u00e9r \u00f3v\u00e9rt\u00e1k\u00e9 \u00edt. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.OVT.NO_OVERTAKING",
+        "GB.SPD.WORKS_TEMP"
+      ],
+      "hcRule": "Rule 288"
+    },
+    {
+      "id": "sign_diversion_arrow_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (D\u00edv\u00e9rs\u00ed\u00f3n r\u00f3\u00fat\u00e9 d\u00edr\u00e9ct\u00ed\u00f3n \u00e1rr\u00f3w) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/diversion_arrow.png",
+      "options": [
+        "[Sh\u00f3ws th\u00e9 t\u00e9mp\u00f3r\u00e1ry d\u00edv\u00e9rs\u00ed\u00f3n r\u00f3\u00fat\u00e9 \u00e1r\u00f3\u00fand cl\u00f3s\u00e9d r\u00f3\u00e1ds. ~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Bl\u00e1ck g\u00e9\u00f3m\u00e9tr\u00edc symb\u00f3l \u00f3n y\u00e9ll\u00f3w p\u00e1tch m\u00e1rk\u00edng \u00e1n \u00e9m\u00e9rg\u00e9ncy d\u00edv\u00e9rs\u00ed\u00f3n. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Th\u00e9 r\u00f3\u00e1d \u00e1h\u00e9\u00e1d \u00eds cl\u00f3s\u00e9d t\u00f3 tr\u00e1ff\u00edc. ~~~~~~~~~~~~~~~]",
+        "[Gr\u00e9\u00e9n b\u00e1ckgr\u00f3\u00fand w\u00edth wh\u00edt\u00e9 l\u00e9tt\u00e9r\u00edng m\u00e1rks \u00e1 pr\u00edm\u00e1ry \u00c1-r\u00f3\u00e1d r\u00f3\u00fat\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: F\u00f3ll\u00f3w th\u00e9 y\u00e9ll\u00f3w d\u00edv\u00e9rs\u00ed\u00f3n s\u00edgns \u00fant\u00edl th\u00e9 m\u00e1\u00edn r\u00f3\u00fat\u00e9 r\u00e9s\u00fam\u00e9s. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_diversion_arrow_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? Sh\u00f3ws th\u00e9 t\u00e9mp\u00f3r\u00e1ry d\u00edv\u00e9rs\u00ed\u00f3n r\u00f3\u00fat\u00e9 \u00e1r\u00f3\u00fand cl\u00f3s\u00e9d r\u00f3\u00e1ds. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/diversion_arrow.png",
+      "options": [
+        "GB.SIGN.DIVERSION_SYMBOL",
+        "GB.SIGN.ROAD_CLOSED_AHEAD",
+        "GB.SIGN.DIVERSION_ARROW",
+        "GB.SIGN.PRIMARY_ROUTE_GREEN"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/diversion_symbol.png",
+        "content/countries/gb/signs/road_closed_ahead.png",
+        "content/countries/gb/signs/diversion_arrow.png",
+        "content/countries/gb/signs/primary_route_green.png"
+      ],
+      "answer": 2,
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: D\u00edv\u00e9rs\u00ed\u00f3n r\u00f3\u00fat\u00e9 d\u00edr\u00e9ct\u00ed\u00f3n \u00e1rr\u00f3w. F\u00f3ll\u00f3w th\u00e9 y\u00e9ll\u00f3w d\u00edv\u00e9rs\u00ed\u00f3n s\u00edgns \u00fant\u00edl th\u00e9 m\u00e1\u00edn r\u00f3\u00fat\u00e9 r\u00e9s\u00fam\u00e9s. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_temp_keep_right_chevron_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (T\u00e9mp\u00f3r\u00e1ry k\u00e9\u00e9p r\u00edght / l\u00e9ft ch\u00e9vr\u00f3n) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/temp_keep_right_chevron.png",
+      "options": [
+        "[Y\u00f3\u00fa m\u00fast p\u00e1ss t\u00f3 th\u00e9 r\u00edght \u00f3f th\u00eds b\u00f3ll\u00e1rd \u00f3r r\u00f3\u00e1dw\u00f3rks. ~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[R\u00e9fl\u00e9ct\u00edv\u00e9 r\u00e9d-\u00e1nd-wh\u00edt\u00e9 ch\u00e9vr\u00f3n b\u00e1rr\u00ed\u00e9r g\u00fa\u00edd\u00edng tr\u00e1ff\u00edc \u00e1r\u00f3\u00fand w\u00f3rks. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Bl\u00e1ck-\u00e1nd-wh\u00edt\u00e9 ch\u00e9vr\u00f3ns \u00f3n th\u00e9 \u00f3\u00fats\u00edd\u00e9 \u00f3f \u00e1 sh\u00e1rp b\u00e9nd \u00f3r r\u00f3\u00fand\u00e1b\u00f3\u00fat. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[P\u00e9\u00f3pl\u00e9 \u00e1r\u00e9 w\u00f3rk\u00edng \u00f3n \u00f3r b\u00e9s\u00edd\u00e9 th\u00e9 r\u00f3\u00e1d \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 1,
+      "reason": "[R\u00fal\u00e9 288: St\u00e9\u00e9r sm\u00f3\u00f3thly \u00edn th\u00e9 d\u00edr\u00e9ct\u00ed\u00f3n th\u00e9 ch\u00e9vr\u00f3ns p\u00f3\u00ednt. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.SPD.WORKS_TEMP"
+      ],
+      "hcRule": "Rule 288"
+    },
+    {
+      "id": "sign_temp_keep_right_chevron_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? R\u00e9fl\u00e9ct\u00edv\u00e9 r\u00e9d-\u00e1nd-wh\u00edt\u00e9 ch\u00e9vr\u00f3n b\u00e1rr\u00ed\u00e9r g\u00fa\u00edd\u00edng tr\u00e1ff\u00edc \u00e1r\u00f3\u00fand w\u00f3rks. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/temp_keep_right_chevron.png",
+      "options": [
+        "GB.SIGN.KEEP_RIGHT",
+        "GB.SIGN.SHARP_DEVIATION_CHEVRON",
+        "GB.SIGN.ROAD_WORKS_AHEAD",
+        "GB.SIGN.TEMP_KEEP_RIGHT_CHEVRON"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/keep_right.png",
+        "content/countries/gb/signs/sharp_deviation_chevron.png",
+        "content/countries/gb/signs/road_works_ahead.png",
+        "content/countries/gb/signs/temp_keep_right_chevron.png"
+      ],
+      "answer": 3,
+      "reason": "[R\u00fal\u00e9 288: T\u00e9mp\u00f3r\u00e1ry k\u00e9\u00e9p r\u00edght / l\u00e9ft ch\u00e9vr\u00f3n. St\u00e9\u00e9r sm\u00f3\u00f3thly \u00edn th\u00e9 d\u00edr\u00e9ct\u00ed\u00f3n th\u00e9 ch\u00e9vr\u00f3ns p\u00f3\u00ednt. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.SPD.WORKS_TEMP"
+      ],
+      "hcRule": "Rule 288"
+    }
+  ]
+}

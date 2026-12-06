@@ -1,0 +1,429 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "signs_parking_waiting_prohibitions",
+  "title": "Signs: Waiting, stopping, and parking signs",
+  "questions": [
+    {
+      "id": "sign_no_waiting_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (No waiting) mean?",
+      "image": "content/countries/gb/signs/no_waiting.png",
+      "options": [
+        "You must not stop on the main road at any time.",
+        "You are entering an area where all kerbside waiting is controlled.",
+        "Loading or unloading goods is not allowed during the times shown.",
+        "Waiting or parking is banned at the times shown on the plate."
+      ],
+      "answer": 3,
+      "reason": "Rule 238: Do not park here during restricted hours.",
+      "ruleIds": [
+        "GB.PRK.YELLOW_LINES"
+      ],
+      "hcRule": "Rule 238"
+    },
+    {
+      "id": "sign_no_waiting_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Waiting or parking is banned at the times shown on the plate.",
+      "image": "content/countries/gb/signs/no_waiting.png",
+      "options": [
+        "GB.SIGN.NO_STOPPING_CLEARWAY",
+        "GB.SIGN.NO_WAITING",
+        "GB.SIGN.CPZ_ENTRY",
+        "GB.SIGN.NO_LOADING"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/no_stopping_clearway.png",
+        "content/countries/gb/signs/no_waiting.png",
+        "content/countries/gb/signs/cpz_entry.png",
+        "content/countries/gb/signs/no_loading.png"
+      ],
+      "answer": 1,
+      "reason": "Rule 238: No waiting. Do not park here during restricted hours.",
+      "ruleIds": [
+        "GB.PRK.YELLOW_LINES"
+      ],
+      "hcRule": "Rule 238"
+    },
+    {
+      "id": "sign_no_stopping_clearway_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (No stopping (Clearway)) mean?",
+      "image": "content/countries/gb/signs/no_stopping_clearway.png",
+      "options": [
+        "You must not stop on the main road at any time.",
+        "Waiting or parking is banned at the times shown on the plate.",
+        "No stopping during peak hours shown, except to pick up or set down.",
+        "Stopping, parking, or loading is banned on this red route."
+      ],
+      "answer": 0,
+      "reason": "Rule 240: Keep moving; do not stop even to drop off a passenger.",
+      "ruleIds": [
+        "GB.PRK.CLEARWAY"
+      ],
+      "hcRule": "Rule 240"
+    },
+    {
+      "id": "sign_no_stopping_clearway_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? You must not stop on the main road at any time.",
+      "image": "content/countries/gb/signs/no_stopping_clearway.png",
+      "options": [
+        "GB.SIGN.NO_WAITING",
+        "GB.SIGN.URBAN_CLEARWAY",
+        "GB.SIGN.NO_STOPPING_CLEARWAY",
+        "GB.SIGN.RED_ROUTE_NO_STOPPING"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/no_waiting.png",
+        "content/countries/gb/signs/urban_clearway.png",
+        "content/countries/gb/signs/no_stopping_clearway.png",
+        "content/countries/gb/signs/red_route_no_stopping.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 240: No stopping (Clearway). Keep moving; do not stop even to drop off a passenger.",
+      "ruleIds": [
+        "GB.PRK.CLEARWAY"
+      ],
+      "hcRule": "Rule 240"
+    },
+    {
+      "id": "sign_urban_clearway_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Urban clearway) mean?",
+      "image": "content/countries/gb/signs/urban_clearway.png",
+      "options": [
+        "You must not stop on the main road at any time.",
+        "No stopping during peak hours shown, except to pick up or set down.",
+        "Waiting or parking is banned at the times shown on the plate.",
+        "Stopping, parking, or loading is banned on this red route."
+      ],
+      "answer": 1,
+      "reason": "Rule 240: Do not wait or park during peak clearway hours.",
+      "ruleIds": [
+        "GB.PRK.CLEARWAY"
+      ],
+      "hcRule": "Rule 240"
+    },
+    {
+      "id": "sign_urban_clearway_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? No stopping during peak hours shown, except to pick up or set down.",
+      "image": "content/countries/gb/signs/urban_clearway.png",
+      "options": [
+        "GB.SIGN.NO_STOPPING_CLEARWAY",
+        "GB.SIGN.NO_WAITING",
+        "GB.SIGN.RED_ROUTE_NO_STOPPING",
+        "GB.SIGN.URBAN_CLEARWAY"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/no_stopping_clearway.png",
+        "content/countries/gb/signs/no_waiting.png",
+        "content/countries/gb/signs/red_route_no_stopping.png",
+        "content/countries/gb/signs/urban_clearway.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 240: Urban clearway. Do not wait or park during peak clearway hours.",
+      "ruleIds": [
+        "GB.PRK.CLEARWAY"
+      ],
+      "hcRule": "Rule 240"
+    },
+    {
+      "id": "sign_red_route_no_stopping_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Red route: no stopping) mean?",
+      "image": "content/countries/gb/signs/red_route_no_stopping.png",
+      "options": [
+        "Red route: no stopping, waiting, or loading at any time.",
+        "You must not stop on the main road at any time.",
+        "Stopping, parking, or loading is banned on this red route.",
+        "Waiting or parking is banned at the times shown on the plate."
+      ],
+      "answer": 2,
+      "reason": "Rule 240: Do not stop here at all unless a bay sign allows it.",
+      "ruleIds": [
+        "GB.PRK.RED_ROUTE"
+      ],
+      "hcRule": "Rule 240"
+    },
+    {
+      "id": "sign_red_route_no_stopping_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Stopping, parking, or loading is banned on this red route.",
+      "image": "content/countries/gb/signs/red_route_no_stopping.png",
+      "options": [
+        "GB.SIGN.RED_ROUTE_NO_STOPPING",
+        "GB.SIGN.DOUBLE_RED_LINES",
+        "GB.SIGN.NO_STOPPING_CLEARWAY",
+        "GB.SIGN.NO_WAITING"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/red_route_no_stopping.png",
+        "content/countries/gb/signs/double_red_lines.png",
+        "content/countries/gb/signs/no_stopping_clearway.png",
+        "content/countries/gb/signs/no_waiting.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 240: Red route: no stopping. Do not stop here at all unless a bay sign allows it.",
+      "ruleIds": [
+        "GB.PRK.RED_ROUTE"
+      ],
+      "hcRule": "Rule 240"
+    },
+    {
+      "id": "sign_no_loading_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (No loading) mean?",
+      "image": "content/countries/gb/signs/no_loading.png",
+      "options": [
+        "No loading or unloading at any time.",
+        "Waiting or parking is banned at the times shown on the plate.",
+        "Bay marked 'Loading Only' for loading and unloading goods.",
+        "Loading or unloading goods is not allowed during the times shown."
+      ],
+      "answer": 3,
+      "reason": "Rule 238: Do not stop to load or unload during these hours.",
+      "ruleIds": [
+        "GB.PRK.YELLOW_LINES"
+      ],
+      "hcRule": "Rule 238"
+    },
+    {
+      "id": "sign_no_loading_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Loading or unloading goods is not allowed during the times shown.",
+      "image": "content/countries/gb/signs/no_loading.png",
+      "options": [
+        "GB.SIGN.DOUBLE_KERB_BLIPS",
+        "GB.SIGN.NO_LOADING",
+        "GB.SIGN.NO_WAITING",
+        "GB.SIGN.LOADING_BAY_MARKING"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/double_kerb_blips.png",
+        "content/countries/gb/signs/no_loading.png",
+        "content/countries/gb/signs/no_waiting.png",
+        "content/countries/gb/signs/loading_bay_marking.png"
+      ],
+      "answer": 1,
+      "reason": "Rule 238: No loading. Do not stop to load or unload during these hours.",
+      "ruleIds": [
+        "GB.PRK.YELLOW_LINES"
+      ],
+      "hcRule": "Rule 238"
+    },
+    {
+      "id": "sign_cpz_entry_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Controlled parking zone entry) mean?",
+      "image": "content/countries/gb/signs/cpz_entry.png",
+      "options": [
+        "You are entering an area where all kerbside waiting is controlled.",
+        "The controlled parking zone rules end at this sign.",
+        "Waiting and loading are banned throughout this zone without yellow lines.",
+        "Waiting or parking is banned at the times shown on the plate."
+      ],
+      "answer": 0,
+      "reason": "Rule 238: Check bay signs before parking; single yellow lines follow zone times.",
+      "ruleIds": [
+        "GB.PRK.YELLOW_LINES",
+        "GB.PRK.BAYS"
+      ],
+      "hcRule": "Rule 238"
+    },
+    {
+      "id": "sign_cpz_entry_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? You are entering an area where all kerbside waiting is controlled.",
+      "image": "content/countries/gb/signs/cpz_entry.png",
+      "options": [
+        "GB.SIGN.CPZ_END",
+        "GB.SIGN.RESTRICTED_PARKING_ZONE",
+        "GB.SIGN.CPZ_ENTRY",
+        "GB.SIGN.NO_WAITING"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/cpz_end.png",
+        "content/countries/gb/signs/restricted_parking_zone.png",
+        "content/countries/gb/signs/cpz_entry.png",
+        "content/countries/gb/signs/no_waiting.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 238: Controlled parking zone entry. Check bay signs before parking; single yellow lines follow zone times.",
+      "ruleIds": [
+        "GB.PRK.YELLOW_LINES",
+        "GB.PRK.BAYS"
+      ],
+      "hcRule": "Rule 238"
+    },
+    {
+      "id": "sign_cpz_end_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Controlled parking zone ends) mean?",
+      "image": "content/countries/gb/signs/cpz_end.png",
+      "options": [
+        "You are entering an area where all kerbside waiting is controlled.",
+        "The 20 mph zone ends here and a higher limit starts.",
+        "The controlled parking zone rules end at this sign.",
+        "The pedestrian zone restrictions end here."
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: Standard local kerbside markings apply beyond this point.",
+      "ruleIds": [
+        "GB.PRK.BAYS"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_cpz_end_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? The controlled parking zone rules end at this sign.",
+      "image": "content/countries/gb/signs/cpz_end.png",
+      "options": [
+        "GB.SIGN.CPZ_END",
+        "GB.SIGN.CPZ_ENTRY",
+        "GB.SIGN.ZONE_20_END",
+        "GB.SIGN.PEDESTRIAN_ZONE_END"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/cpz_end.png",
+        "content/countries/gb/signs/cpz_entry.png",
+        "content/countries/gb/signs/zone_20_end.png",
+        "content/countries/gb/signs/pedestrian_zone_end.png"
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: Controlled parking zone ends. Standard local kerbside markings apply beyond this point.",
+      "ruleIds": [
+        "GB.PRK.BAYS"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_restricted_parking_zone_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Restricted parking zone) mean?",
+      "image": "content/countries/gb/signs/restricted_parking_zone.png",
+      "options": [
+        "You are entering an area where all kerbside waiting is controlled.",
+        "Motor vehicles are banned from this pedestrianised street.",
+        "Waiting or parking is banned at the times shown on the plate.",
+        "Waiting and loading are banned throughout this zone without yellow lines."
+      ],
+      "answer": 3,
+      "reason": "Rule 238: Only park in marked bays where a sign allows it.",
+      "ruleIds": [
+        "GB.PRK.BAYS"
+      ],
+      "hcRule": "Rule 238"
+    },
+    {
+      "id": "sign_restricted_parking_zone_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Waiting and loading are banned throughout this zone without yellow lines.",
+      "image": "content/countries/gb/signs/restricted_parking_zone.png",
+      "options": [
+        "GB.SIGN.CPZ_ENTRY",
+        "GB.SIGN.RESTRICTED_PARKING_ZONE",
+        "GB.SIGN.PEDESTRIAN_ZONE_ENTRY",
+        "GB.SIGN.NO_WAITING"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/cpz_entry.png",
+        "content/countries/gb/signs/restricted_parking_zone.png",
+        "content/countries/gb/signs/pedestrian_zone_entry.png",
+        "content/countries/gb/signs/no_waiting.png"
+      ],
+      "answer": 1,
+      "reason": "Rule 238: Restricted parking zone. Only park in marked bays where a sign allows it.",
+      "ruleIds": [
+        "GB.PRK.BAYS"
+      ],
+      "hcRule": "Rule 238"
+    },
+    {
+      "id": "sign_disabled_bay_sign_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Disabled badge holders only) mean?",
+      "image": "content/countries/gb/signs/disabled_bay_sign.png",
+      "options": [
+        "Bay marked 'Disabled' for Blue Badge holders only.",
+        "Parking bay reserved for vehicles displaying a valid Blue Badge.",
+        "Parking bay reserved for residents or valid permit holders.",
+        "Marks a public car park or designated parking area."
+      ],
+      "answer": 1,
+      "reason": "Rule 239: Do not park here unless you hold and display a Blue Badge.",
+      "ruleIds": [
+        "GB.PRK.BAYS"
+      ],
+      "hcRule": "Rule 239"
+    },
+    {
+      "id": "sign_disabled_bay_sign_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Parking bay reserved for vehicles displaying a valid Blue Badge.",
+      "image": "content/countries/gb/signs/disabled_bay_sign.png",
+      "options": [
+        "GB.SIGN.DISABLED_BAY_MARKING",
+        "GB.SIGN.PERMIT_HOLDERS_SIGN",
+        "GB.SIGN.PARKING_BLUE_P",
+        "GB.SIGN.DISABLED_BAY_SIGN"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/disabled_bay_marking.png",
+        "content/countries/gb/signs/permit_holders_sign.png",
+        "content/countries/gb/signs/parking_blue_p.png",
+        "content/countries/gb/signs/disabled_bay_sign.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 239: Disabled badge holders only. Do not park here unless you hold and display a Blue Badge.",
+      "ruleIds": [
+        "GB.PRK.BAYS"
+      ],
+      "hcRule": "Rule 239"
+    },
+    {
+      "id": "sign_permit_holders_sign_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Permit holders only) mean?",
+      "image": "content/countries/gb/signs/permit_holders_sign.png",
+      "options": [
+        "Parking bay reserved for residents or valid permit holders.",
+        "Parking bay reserved for vehicles displaying a valid Blue Badge.",
+        "You are entering an area where all kerbside waiting is controlled.",
+        "Marked bay where parking is allowed under local rules."
+      ],
+      "answer": 0,
+      "reason": "Rule 239: Do not park here without the correct local permit.",
+      "ruleIds": [
+        "GB.PRK.BAYS"
+      ],
+      "hcRule": "Rule 239"
+    },
+    {
+      "id": "sign_permit_holders_sign_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Parking bay reserved for residents or valid permit holders.",
+      "image": "content/countries/gb/signs/permit_holders_sign.png",
+      "options": [
+        "GB.SIGN.DISABLED_BAY_SIGN",
+        "GB.SIGN.CPZ_ENTRY",
+        "GB.SIGN.PERMIT_HOLDERS_SIGN",
+        "GB.SIGN.WHITE_PARKING_BAY"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/disabled_bay_sign.png",
+        "content/countries/gb/signs/cpz_entry.png",
+        "content/countries/gb/signs/permit_holders_sign.png",
+        "content/countries/gb/signs/white_parking_bay.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 239: Permit holders only. Do not park here without the correct local permit.",
+      "ruleIds": [
+        "GB.PRK.BAYS"
+      ],
+      "hcRule": "Rule 239"
+    }
+  ]
+}

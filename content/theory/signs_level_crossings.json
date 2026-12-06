@@ -1,0 +1,431 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "signs_level_crossings",
+  "title": "Signs: Level crossing signs and countdown markers",
+  "questions": [
+    {
+      "id": "sign_lc_with_barrier_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Level crossing with barrier or gate ahead) mean?",
+      "image": "content/countries/gb/signs/lc_with_barrier.png",
+      "options": [
+        "A railway level crossing without gates or barriers lies ahead.",
+        "A railway level crossing with gates or barriers lies ahead.",
+        "Twin red lights flash after a steady amber light at a crossing.",
+        "Trams cross or share the road ahead."
+      ],
+      "answer": 1,
+      "reason": "Rule 291: Watch for amber and red lights and never zig-zag round barriers.",
+      "ruleIds": [
+        "GB.RUR.LEVEL_CROSSING"
+      ],
+      "hcRule": "Rule 291"
+    },
+    {
+      "id": "sign_lc_with_barrier_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? A railway level crossing with gates or barriers lies ahead.",
+      "image": "content/countries/gb/signs/lc_with_barrier.png",
+      "options": [
+        "GB.SIGN.LC_WITHOUT_BARRIER",
+        "GB.SIGN.LC_TWIN_RED_LIGHTS",
+        "GB.SIGN.TRAMWAY_CROSSING",
+        "GB.SIGN.LC_WITH_BARRIER"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/lc_without_barrier.png",
+        "content/countries/gb/signs/lc_twin_red_lights.png",
+        "content/countries/gb/signs/tramway_crossing.png",
+        "content/countries/gb/signs/lc_with_barrier.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 291: Level crossing with barrier or gate ahead. Watch for amber and red lights and never zig-zag round barriers.",
+      "ruleIds": [
+        "GB.RUR.LEVEL_CROSSING"
+      ],
+      "hcRule": "Rule 291"
+    },
+    {
+      "id": "sign_lc_without_barrier_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Level crossing without barrier ahead) mean?",
+      "image": "content/countries/gb/signs/lc_without_barrier.png",
+      "options": [
+        "A railway level crossing with gates or barriers lies ahead.",
+        "A railway level crossing without gates or barriers lies ahead.",
+        "Marks the exact position of an open crossing without barriers.",
+        "Trams cross or share the road ahead."
+      ],
+      "answer": 1,
+      "reason": "Rule 291: Slow down, look both ways, and listen before crossing.",
+      "ruleIds": [
+        "GB.RUR.LEVEL_CROSSING"
+      ],
+      "hcRule": "Rule 291"
+    },
+    {
+      "id": "sign_lc_without_barrier_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? A railway level crossing without gates or barriers lies ahead.",
+      "image": "content/countries/gb/signs/lc_without_barrier.png",
+      "options": [
+        "GB.SIGN.LC_WITH_BARRIER",
+        "GB.SIGN.LC_OPEN_CROSS",
+        "GB.SIGN.TRAMWAY_CROSSING",
+        "GB.SIGN.LC_WITHOUT_BARRIER"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/lc_with_barrier.png",
+        "content/countries/gb/signs/lc_open_cross.png",
+        "content/countries/gb/signs/tramway_crossing.png",
+        "content/countries/gb/signs/lc_without_barrier.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 291: Level crossing without barrier ahead. Slow down, look both ways, and listen before crossing.",
+      "ruleIds": [
+        "GB.RUR.LEVEL_CROSSING"
+      ],
+      "hcRule": "Rule 291"
+    },
+    {
+      "id": "sign_lc_open_cross_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Open level crossing (St Andrew's cross)) mean?",
+      "image": "content/countries/gb/signs/lc_open_cross.png",
+      "options": [
+        "Marks the exact position of an open crossing without barriers.",
+        "A railway level crossing without gates or barriers lies ahead.",
+        "Twin red lights flash after a steady amber light at a crossing.",
+        "You must give way to traffic on the main road ahead."
+      ],
+      "answer": 0,
+      "reason": "Rule 291: Stop if red lights flash or a train is coming.",
+      "ruleIds": [
+        "GB.RUR.LEVEL_CROSSING"
+      ],
+      "hcRule": "Rule 291"
+    },
+    {
+      "id": "sign_lc_open_cross_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Marks the exact position of an open crossing without barriers.",
+      "image": "content/countries/gb/signs/lc_open_cross.png",
+      "options": [
+        "GB.SIGN.LC_WITHOUT_BARRIER",
+        "GB.SIGN.LC_TWIN_RED_LIGHTS",
+        "GB.SIGN.LC_OPEN_CROSS",
+        "GB.SIGN.GIVE_WAY"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/lc_without_barrier.png",
+        "content/countries/gb/signs/lc_twin_red_lights.png",
+        "content/countries/gb/signs/lc_open_cross.png",
+        "content/countries/gb/signs/give_way.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 291: Open level crossing (St Andrew's cross). Stop if red lights flash or a train is coming.",
+      "ruleIds": [
+        "GB.RUR.LEVEL_CROSSING"
+      ],
+      "hcRule": "Rule 291"
+    },
+    {
+      "id": "sign_lc_countdown_300_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Level crossing 300 yards ahead) mean?",
+      "image": "content/countries/gb/signs/lc_countdown_300.png",
+      "options": [
+        "Two red bars show the level crossing is 200 yards ahead.",
+        "Three white diagonal bars on blue: motorway exit is 300 yards ahead.",
+        "Three red bars show a concealed level crossing 300 yards ahead.",
+        "A railway level crossing with gates or barriers lies ahead."
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: Start easing off speed and prepare to stop if needed.",
+      "ruleIds": [
+        "GB.RUR.LEVEL_CROSSING"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_lc_countdown_300_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Three red bars show a concealed level crossing 300 yards ahead.",
+      "image": "content/countries/gb/signs/lc_countdown_300.png",
+      "options": [
+        "GB.SIGN.LC_COUNTDOWN_300",
+        "GB.SIGN.LC_COUNTDOWN_200",
+        "GB.SIGN.MWY_COUNTDOWN_300",
+        "GB.SIGN.LC_WITH_BARRIER"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/lc_countdown_300.png",
+        "content/countries/gb/signs/lc_countdown_200.png",
+        "content/countries/gb/signs/mwy_countdown_300.png",
+        "content/countries/gb/signs/lc_with_barrier.png"
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: Level crossing 300 yards ahead. Start easing off speed and prepare to stop if needed.",
+      "ruleIds": [
+        "GB.RUR.LEVEL_CROSSING"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_lc_countdown_200_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Level crossing 200 yards ahead) mean?",
+      "image": "content/countries/gb/signs/lc_countdown_200.png",
+      "options": [
+        "Two red bars show the level crossing is 200 yards ahead.",
+        "Three red bars show a concealed level crossing 300 yards ahead.",
+        "One red bar shows the level crossing is 100 yards ahead.",
+        "Two white bars on blue: motorway exit is 200 yards ahead."
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: Look ahead for warning lights or queuing traffic.",
+      "ruleIds": [
+        "GB.RUR.LEVEL_CROSSING"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_lc_countdown_200_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Two red bars show the level crossing is 200 yards ahead.",
+      "image": "content/countries/gb/signs/lc_countdown_200.png",
+      "options": [
+        "GB.SIGN.LC_COUNTDOWN_300",
+        "GB.SIGN.LC_COUNTDOWN_100",
+        "GB.SIGN.LC_COUNTDOWN_200",
+        "GB.SIGN.MWY_COUNTDOWN_200"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/lc_countdown_300.png",
+        "content/countries/gb/signs/lc_countdown_100.png",
+        "content/countries/gb/signs/lc_countdown_200.png",
+        "content/countries/gb/signs/mwy_countdown_200.png"
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: Level crossing 200 yards ahead. Look ahead for warning lights or queuing traffic.",
+      "ruleIds": [
+        "GB.RUR.LEVEL_CROSSING"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_lc_countdown_100_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Level crossing 100 yards ahead) mean?",
+      "image": "content/countries/gb/signs/lc_countdown_100.png",
+      "options": [
+        "One red bar shows the level crossing is 100 yards ahead.",
+        "Two red bars show the level crossing is 200 yards ahead.",
+        "One white bar on blue: motorway exit is 100 yards ahead.",
+        "Marks the exact position of an open crossing without barriers."
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: Be ready to stop behind the white line before the tracks.",
+      "ruleIds": [
+        "GB.RUR.LEVEL_CROSSING"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_lc_countdown_100_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? One red bar shows the level crossing is 100 yards ahead.",
+      "image": "content/countries/gb/signs/lc_countdown_100.png",
+      "options": [
+        "GB.SIGN.LC_COUNTDOWN_200",
+        "GB.SIGN.MWY_COUNTDOWN_100",
+        "GB.SIGN.LC_COUNTDOWN_100",
+        "GB.SIGN.LC_OPEN_CROSS"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/lc_countdown_200.png",
+        "content/countries/gb/signs/mwy_countdown_100.png",
+        "content/countries/gb/signs/lc_countdown_100.png",
+        "content/countries/gb/signs/lc_open_cross.png"
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: Level crossing 100 yards ahead. Be ready to stop behind the white line before the tracks.",
+      "ruleIds": [
+        "GB.RUR.LEVEL_CROSSING"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_tramway_crossing_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Tramway crossing ahead) mean?",
+      "image": "content/countries/gb/signs/tramway_crossing.png",
+      "options": [
+        "Route or lane reserved strictly for trams.",
+        "A railway level crossing with gates or barriers lies ahead.",
+        "Trams cross or share the road ahead.",
+        "A railway level crossing without gates or barriers lies ahead."
+      ],
+      "answer": 2,
+      "reason": "Rule 300: Look both ways for trams; they cannot swerve to avoid you.",
+      "ruleIds": [
+        "GB.RUR.LEVEL_CROSSING"
+      ],
+      "hcRule": "Rule 300"
+    },
+    {
+      "id": "sign_tramway_crossing_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Trams cross or share the road ahead.",
+      "image": "content/countries/gb/signs/tramway_crossing.png",
+      "options": [
+        "GB.SIGN.TRAMWAY_CROSSING",
+        "GB.SIGN.TRAMS_ONLY",
+        "GB.SIGN.LC_WITH_BARRIER",
+        "GB.SIGN.LC_WITHOUT_BARRIER"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/tramway_crossing.png",
+        "content/countries/gb/signs/trams_only.png",
+        "content/countries/gb/signs/lc_with_barrier.png",
+        "content/countries/gb/signs/lc_without_barrier.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 300: Tramway crossing ahead. Look both ways for trams; they cannot swerve to avoid you.",
+      "ruleIds": [
+        "GB.RUR.LEVEL_CROSSING"
+      ],
+      "hcRule": "Rule 300"
+    },
+    {
+      "id": "sign_overhead_cable_plate_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Electrified railway overhead cable) mean?",
+      "image": "content/countries/gb/signs/overhead_cable_plate.png",
+      "options": [
+        "High-voltage overhead cables cross the road ahead.",
+        "Warns of live high-voltage overhead railway wires across the crossing.",
+        "A low bridge ahead restricts vehicle height.",
+        "Vehicles taller than the height shown must not pass under."
+      ],
+      "answer": 1,
+      "reason": "Rule 299: Never exceed the safe height limit shown on the plate.",
+      "ruleIds": [
+        "GB.RUR.LEVEL_CROSSING"
+      ],
+      "hcRule": "Rule 299"
+    },
+    {
+      "id": "sign_overhead_cable_plate_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Warns of live high-voltage overhead railway wires across the crossing.",
+      "image": "content/countries/gb/signs/overhead_cable_plate.png",
+      "options": [
+        "GB.SIGN.OVERHEAD_CABLE",
+        "GB.SIGN.LOW_BRIDGE_ARCH",
+        "GB.SIGN.HEIGHT_LIMIT",
+        "GB.SIGN.OVERHEAD_CABLE_PLATE"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/overhead_cable.png",
+        "content/countries/gb/signs/low_bridge_arch.png",
+        "content/countries/gb/signs/height_limit.png",
+        "content/countries/gb/signs/overhead_cable_plate.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 299: Electrified railway overhead cable. Never exceed the safe height limit shown on the plate.",
+      "ruleIds": [
+        "GB.RUR.LEVEL_CROSSING"
+      ],
+      "hcRule": "Rule 299"
+    },
+    {
+      "id": "sign_lc_twin_red_lights_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Flashing red lights: stop) mean?",
+      "image": "content/countries/gb/signs/lc_twin_red_lights.png",
+      "options": [
+        "Twin red lights flash after a steady amber light at a crossing.",
+        "Twin red lights flash alternately at fire stations, tunnels, or bridges.",
+        "Red means stop and wait behind the white stop line.",
+        "Marks the exact position of an open crossing without barriers."
+      ],
+      "answer": 0,
+      "reason": "Rule 293: You must stop behind the white line until lights go out.",
+      "ruleIds": [
+        "GB.RUR.LEVEL_CROSSING",
+        "GB.TL.RED"
+      ],
+      "hcRule": "Rule 293"
+    },
+    {
+      "id": "sign_lc_twin_red_lights_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Twin red lights flash after a steady amber light at a crossing.",
+      "image": "content/countries/gb/signs/lc_twin_red_lights.png",
+      "options": [
+        "GB.SIGN.WIG_WAG_RED",
+        "GB.SIGN.LIGHT_RED",
+        "GB.SIGN.LC_TWIN_RED_LIGHTS",
+        "GB.SIGN.LC_OPEN_CROSS"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/wig_wag_red.png",
+        "content/countries/gb/signs/light_red.png",
+        "content/countries/gb/signs/lc_twin_red_lights.png",
+        "content/countries/gb/signs/lc_open_cross.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 293: Flashing red lights: stop. You must stop behind the white line until lights go out.",
+      "ruleIds": [
+        "GB.RUR.LEVEL_CROSSING",
+        "GB.TL.RED"
+      ],
+      "hcRule": "Rule 293"
+    },
+    {
+      "id": "sign_lc_keep_clear_box_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Level crossing yellow box marking) mean?",
+      "image": "content/countries/gb/signs/lc_keep_clear_box.png",
+      "options": [
+        "Yellow criss-cross grid painted across a busy junction.",
+        "Yellow criss-cross box across railway tracks.",
+        "White lines and 'Keep Clear' painted across a side-road mouth or entrance.",
+        "Twin red lights flash after a steady amber light at a crossing."
+      ],
+      "answer": 1,
+      "reason": "Rule 292: Never enter the crossing unless your exit on the other side is clear.",
+      "ruleIds": [
+        "GB.RUR.LEVEL_CROSSING",
+        "GB.JCT.BOX"
+      ],
+      "hcRule": "Rule 292"
+    },
+    {
+      "id": "sign_lc_keep_clear_box_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Yellow criss-cross box across railway tracks.",
+      "image": "content/countries/gb/signs/lc_keep_clear_box.png",
+      "options": [
+        "GB.SIGN.BOX_JUNCTION_YELLOW",
+        "GB.SIGN.KEEP_CLEAR_WHITE",
+        "GB.SIGN.LC_TWIN_RED_LIGHTS",
+        "GB.SIGN.LC_KEEP_CLEAR_BOX"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/box_junction_yellow.png",
+        "content/countries/gb/signs/keep_clear_white.png",
+        "content/countries/gb/signs/lc_twin_red_lights.png",
+        "content/countries/gb/signs/lc_keep_clear_box.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 292: Level crossing yellow box marking. Never enter the crossing unless your exit on the other side is clear.",
+      "ruleIds": [
+        "GB.RUR.LEVEL_CROSSING",
+        "GB.JCT.BOX"
+      ],
+      "hcRule": "Rule 292"
+    }
+  ]
+}

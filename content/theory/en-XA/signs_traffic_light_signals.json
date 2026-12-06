@@ -1,0 +1,435 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "signs_traffic_light_signals",
+  "title": "[S\u00edgns: Tr\u00e1ff\u00edc l\u00edghts \u00e1nd cr\u00f3ss\u00edng s\u00edgn\u00e1ls ~~~~~~~~~~~~~~~~~]",
+  "questions": [
+    {
+      "id": "sign_light_red_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (Tr\u00e1ff\u00edc l\u00edght: st\u00e9\u00e1dy r\u00e9d) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/light_red.png",
+      "options": [
+        "[R\u00e9d \u00e1nd \u00e1mb\u00e9r t\u00f3g\u00e9th\u00e9r \u00e1ls\u00f3 m\u00e9\u00e1n st\u00f3p; gr\u00e9\u00e9n w\u00edll sh\u00f3w n\u00e9xt. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[\u00c1mb\u00e9r m\u00e9\u00e1ns st\u00f3p \u00fanl\u00e9ss y\u00f3\u00fa \u00e1r\u00e9 t\u00f3\u00f3 cl\u00f3s\u00e9 t\u00f3 st\u00f3p s\u00e1f\u00e9ly. ~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[R\u00e9d m\u00e9\u00e1ns st\u00f3p \u00e1nd w\u00e1\u00edt b\u00e9h\u00ednd th\u00e9 wh\u00edt\u00e9 st\u00f3p l\u00edn\u00e9. ~~~~~~~~~~~~~~~~~~~~~]",
+        "[\u00c1 r\u00e9d cr\u00f3ss \u00e1b\u00f3v\u00e9 \u00e1 l\u00e1n\u00e9 m\u00e9\u00e1ns th\u00e9 l\u00e1n\u00e9 \u00eds cl\u00f3s\u00e9d. ~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 2,
+      "reason": "[R\u00fal\u00e9 175: St\u00f3p b\u00e9h\u00ednd th\u00e9 l\u00edn\u00e9 \u00e1nd w\u00e1\u00edt f\u00f3r gr\u00e9\u00e9n. ~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.TL.RED",
+        "GB.TL.NO_TURN_ON_RED"
+      ],
+      "hcRule": "Rule 175"
+    },
+    {
+      "id": "sign_light_red_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? R\u00e9d m\u00e9\u00e1ns st\u00f3p \u00e1nd w\u00e1\u00edt b\u00e9h\u00ednd th\u00e9 wh\u00edt\u00e9 st\u00f3p l\u00edn\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/light_red.png",
+      "options": [
+        "GB.SIGN.LIGHT_RED",
+        "GB.SIGN.LIGHT_RED_AMBER",
+        "GB.SIGN.LIGHT_AMBER",
+        "GB.SIGN.MWY_RED_X"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/light_red.png",
+        "content/countries/gb/signs/light_red_amber.png",
+        "content/countries/gb/signs/light_amber.png",
+        "content/countries/gb/signs/mwy_red_x.png"
+      ],
+      "answer": 0,
+      "reason": "[R\u00fal\u00e9 175: Tr\u00e1ff\u00edc l\u00edght: st\u00e9\u00e1dy r\u00e9d. St\u00f3p b\u00e9h\u00ednd th\u00e9 l\u00edn\u00e9 \u00e1nd w\u00e1\u00edt f\u00f3r gr\u00e9\u00e9n. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.TL.RED",
+        "GB.TL.NO_TURN_ON_RED"
+      ],
+      "hcRule": "Rule 175"
+    },
+    {
+      "id": "sign_light_red_amber_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (Tr\u00e1ff\u00edc l\u00edght: r\u00e9d \u00e1nd \u00e1mb\u00e9r t\u00f3g\u00e9th\u00e9r) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/light_red_amber.png",
+      "options": [
+        "[R\u00e9d m\u00e9\u00e1ns st\u00f3p \u00e1nd w\u00e1\u00edt b\u00e9h\u00ednd th\u00e9 wh\u00edt\u00e9 st\u00f3p l\u00edn\u00e9. ~~~~~~~~~~~~~~~~~~~~~]",
+        "[\u00c1mb\u00e9r m\u00e9\u00e1ns st\u00f3p \u00fanl\u00e9ss y\u00f3\u00fa \u00e1r\u00e9 t\u00f3\u00f3 cl\u00f3s\u00e9 t\u00f3 st\u00f3p s\u00e1f\u00e9ly. ~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[R\u00e9d \u00e1nd \u00e1mb\u00e9r t\u00f3g\u00e9th\u00e9r \u00e1ls\u00f3 m\u00e9\u00e1n st\u00f3p; gr\u00e9\u00e9n w\u00edll sh\u00f3w n\u00e9xt. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Gr\u00e9\u00e9n m\u00e9\u00e1ns y\u00f3\u00fa m\u00e1y g\u00f3 \u00f3n \u00edf th\u00e9 w\u00e1y \u00eds cl\u00e9\u00e1r. ~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 2,
+      "reason": "[R\u00fal\u00e9 175: W\u00e1\u00edt b\u00e9h\u00ednd th\u00e9 l\u00edn\u00e9 \u00fant\u00edl th\u00e9 gr\u00e9\u00e9n l\u00edght sh\u00f3ws. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.TL.RED_AMBER"
+      ],
+      "hcRule": "Rule 175"
+    },
+    {
+      "id": "sign_light_red_amber_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? R\u00e9d \u00e1nd \u00e1mb\u00e9r t\u00f3g\u00e9th\u00e9r \u00e1ls\u00f3 m\u00e9\u00e1n st\u00f3p; gr\u00e9\u00e9n w\u00edll sh\u00f3w n\u00e9xt. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/light_red_amber.png",
+      "options": [
+        "GB.SIGN.LIGHT_RED_AMBER",
+        "GB.SIGN.LIGHT_RED",
+        "GB.SIGN.LIGHT_AMBER",
+        "GB.SIGN.LIGHT_GREEN"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/light_red_amber.png",
+        "content/countries/gb/signs/light_red.png",
+        "content/countries/gb/signs/light_amber.png",
+        "content/countries/gb/signs/light_green.png"
+      ],
+      "answer": 0,
+      "reason": "[R\u00fal\u00e9 175: Tr\u00e1ff\u00edc l\u00edght: r\u00e9d \u00e1nd \u00e1mb\u00e9r t\u00f3g\u00e9th\u00e9r. W\u00e1\u00edt b\u00e9h\u00ednd th\u00e9 l\u00edn\u00e9 \u00fant\u00edl th\u00e9 gr\u00e9\u00e9n l\u00edght sh\u00f3ws. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.TL.RED_AMBER"
+      ],
+      "hcRule": "Rule 175"
+    },
+    {
+      "id": "sign_light_green_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (Tr\u00e1ff\u00edc l\u00edght: st\u00e9\u00e1dy gr\u00e9\u00e9n) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/light_green.png",
+      "options": [
+        "[Y\u00f3\u00fa m\u00e1y g\u00f3 \u00edn th\u00e9 d\u00edr\u00e9ct\u00ed\u00f3n \u00f3f th\u00e9 gr\u00e9\u00e9n \u00e1rr\u00f3w \u00e9v\u00e9n \u00edf r\u00e9d sh\u00f3ws. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Gr\u00e9\u00e9n m\u00e9\u00e1ns y\u00f3\u00fa m\u00e1y g\u00f3 \u00f3n \u00edf th\u00e9 w\u00e1y \u00eds cl\u00e9\u00e1r. ~~~~~~~~~~~~~~~~~~~]",
+        "[R\u00e9d \u00e1nd \u00e1mb\u00e9r t\u00f3g\u00e9th\u00e9r \u00e1ls\u00f3 m\u00e9\u00e1n st\u00f3p; gr\u00e9\u00e9n w\u00edll sh\u00f3w n\u00e9xt. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[\u00c1mb\u00e9r m\u00e9\u00e1ns st\u00f3p \u00fanl\u00e9ss y\u00f3\u00fa \u00e1r\u00e9 t\u00f3\u00f3 cl\u00f3s\u00e9 t\u00f3 st\u00f3p s\u00e1f\u00e9ly. ~~~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 1,
+      "reason": "[R\u00fal\u00e9 175: Ch\u00e9ck th\u00e9 j\u00fanct\u00ed\u00f3n \u00eds cl\u00e9\u00e1r \u00e1nd w\u00e1tch f\u00f3r p\u00e9d\u00e9str\u00ed\u00e1ns b\u00e9f\u00f3r\u00e9 g\u00f3\u00edng. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.TL.CLEAR_JUNCTION",
+        "GB.JCT.H2_PEDESTRIANS"
+      ],
+      "hcRule": "Rule 175"
+    },
+    {
+      "id": "sign_light_green_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? Gr\u00e9\u00e9n m\u00e9\u00e1ns y\u00f3\u00fa m\u00e1y g\u00f3 \u00f3n \u00edf th\u00e9 w\u00e1y \u00eds cl\u00e9\u00e1r. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/light_green.png",
+      "options": [
+        "GB.SIGN.LIGHT_GREEN_ARROW",
+        "GB.SIGN.LIGHT_RED_AMBER",
+        "GB.SIGN.LIGHT_AMBER",
+        "GB.SIGN.LIGHT_GREEN"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/light_green_arrow.png",
+        "content/countries/gb/signs/light_red_amber.png",
+        "content/countries/gb/signs/light_amber.png",
+        "content/countries/gb/signs/light_green.png"
+      ],
+      "answer": 3,
+      "reason": "[R\u00fal\u00e9 175: Tr\u00e1ff\u00edc l\u00edght: st\u00e9\u00e1dy gr\u00e9\u00e9n. Ch\u00e9ck th\u00e9 j\u00fanct\u00ed\u00f3n \u00eds cl\u00e9\u00e1r \u00e1nd w\u00e1tch f\u00f3r p\u00e9d\u00e9str\u00ed\u00e1ns b\u00e9f\u00f3r\u00e9 g\u00f3\u00edng. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.TL.CLEAR_JUNCTION",
+        "GB.JCT.H2_PEDESTRIANS"
+      ],
+      "hcRule": "Rule 175"
+    },
+    {
+      "id": "sign_light_amber_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (Tr\u00e1ff\u00edc l\u00edght: st\u00e9\u00e1dy \u00e1mb\u00e9r) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/light_amber.png",
+      "options": [
+        "[\u00c1mb\u00e9r m\u00e9\u00e1ns st\u00f3p \u00fanl\u00e9ss y\u00f3\u00fa \u00e1r\u00e9 t\u00f3\u00f3 cl\u00f3s\u00e9 t\u00f3 st\u00f3p s\u00e1f\u00e9ly. ~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[R\u00e9d \u00e1nd \u00e1mb\u00e9r t\u00f3g\u00e9th\u00e9r \u00e1ls\u00f3 m\u00e9\u00e1n st\u00f3p; gr\u00e9\u00e9n w\u00edll sh\u00f3w n\u00e9xt. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[R\u00e9d m\u00e9\u00e1ns st\u00f3p \u00e1nd w\u00e1\u00edt b\u00e9h\u00ednd th\u00e9 wh\u00edt\u00e9 st\u00f3p l\u00edn\u00e9. ~~~~~~~~~~~~~~~~~~~~~]",
+        "[W\u00e1rns \u00f3f \u00e1 h\u00e1z\u00e1rd \u00f3r sl\u00f3w tr\u00e1ff\u00edc \u00e1h\u00e9\u00e1d \u00f3n th\u00e9 m\u00f3t\u00f3rw\u00e1y. ~~~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[R\u00fal\u00e9 175: St\u00f3p sm\u00f3\u00f3thly \u00fanl\u00e9ss st\u00f3pp\u00edng w\u00f3\u00fald c\u00e1\u00fas\u00e9 \u00e1 cr\u00e1sh. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.TL.AMBER"
+      ],
+      "hcRule": "Rule 175"
+    },
+    {
+      "id": "sign_light_amber_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? \u00c1mb\u00e9r m\u00e9\u00e1ns st\u00f3p \u00fanl\u00e9ss y\u00f3\u00fa \u00e1r\u00e9 t\u00f3\u00f3 cl\u00f3s\u00e9 t\u00f3 st\u00f3p s\u00e1f\u00e9ly. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/light_amber.png",
+      "options": [
+        "GB.SIGN.LIGHT_RED_AMBER",
+        "GB.SIGN.LIGHT_RED",
+        "GB.SIGN.LIGHT_AMBER",
+        "GB.SIGN.MWY_AMBER_FLASH"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/light_red_amber.png",
+        "content/countries/gb/signs/light_red.png",
+        "content/countries/gb/signs/light_amber.png",
+        "content/countries/gb/signs/mwy_amber_flash.png"
+      ],
+      "answer": 2,
+      "reason": "[R\u00fal\u00e9 175: Tr\u00e1ff\u00edc l\u00edght: st\u00e9\u00e1dy \u00e1mb\u00e9r. St\u00f3p sm\u00f3\u00f3thly \u00fanl\u00e9ss st\u00f3pp\u00edng w\u00f3\u00fald c\u00e1\u00fas\u00e9 \u00e1 cr\u00e1sh. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.TL.AMBER"
+      ],
+      "hcRule": "Rule 175"
+    },
+    {
+      "id": "sign_light_green_arrow_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (Gr\u00e9\u00e9n f\u00edlt\u00e9r \u00e1rr\u00f3w) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/light_green_arrow.png",
+      "options": [
+        "[Y\u00f3\u00fa m\u00e1y g\u00f3 \u00edn th\u00e9 d\u00edr\u00e9ct\u00ed\u00f3n \u00f3f th\u00e9 gr\u00e9\u00e9n \u00e1rr\u00f3w \u00e9v\u00e9n \u00edf r\u00e9d sh\u00f3ws. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Gr\u00e9\u00e9n m\u00e9\u00e1ns y\u00f3\u00fa m\u00e1y g\u00f3 \u00f3n \u00edf th\u00e9 w\u00e1y \u00eds cl\u00e9\u00e1r. ~~~~~~~~~~~~~~~~~~~]",
+        "[Y\u00f3\u00fa m\u00fast t\u00farn l\u00e9ft \u00edn th\u00e9 d\u00edr\u00e9ct\u00ed\u00f3n \u00f3f th\u00e9 \u00e1rr\u00f3w. ~~~~~~~~~~~~~~~~~~~~]",
+        "[Th\u00e9 l\u00e1n\u00e9 b\u00e9n\u00e9\u00e1th th\u00eds gr\u00e9\u00e9n \u00e1rr\u00f3w \u00eds \u00f3p\u00e9n t\u00f3 tr\u00e1ff\u00edc. ~~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[R\u00fal\u00e9 177: Ch\u00e9ck th\u00e9 l\u00e1n\u00e9 \u00eds cl\u00e9\u00e1r \u00e1nd f\u00f3ll\u00f3w th\u00e9 \u00e1rr\u00f3w d\u00edr\u00e9ct\u00ed\u00f3n \u00f3nly. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.TL.FILTER_ARROW"
+      ],
+      "hcRule": "Rule 177"
+    },
+    {
+      "id": "sign_light_green_arrow_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? Y\u00f3\u00fa m\u00e1y g\u00f3 \u00edn th\u00e9 d\u00edr\u00e9ct\u00ed\u00f3n \u00f3f th\u00e9 gr\u00e9\u00e9n \u00e1rr\u00f3w \u00e9v\u00e9n \u00edf r\u00e9d sh\u00f3ws. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/light_green_arrow.png",
+      "options": [
+        "GB.SIGN.LIGHT_GREEN",
+        "GB.SIGN.TURN_LEFT_ONLY",
+        "GB.SIGN.LIGHT_GREEN_ARROW",
+        "GB.SIGN.LANE_OPEN_GREEN_ARROW"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/light_green.png",
+        "content/countries/gb/signs/turn_left_only.png",
+        "content/countries/gb/signs/light_green_arrow.png",
+        "content/countries/gb/signs/lane_open_green_arrow.png"
+      ],
+      "answer": 2,
+      "reason": "[R\u00fal\u00e9 177: Gr\u00e9\u00e9n f\u00edlt\u00e9r \u00e1rr\u00f3w. Ch\u00e9ck th\u00e9 l\u00e1n\u00e9 \u00eds cl\u00e9\u00e1r \u00e1nd f\u00f3ll\u00f3w th\u00e9 \u00e1rr\u00f3w d\u00edr\u00e9ct\u00ed\u00f3n \u00f3nly. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.TL.FILTER_ARROW"
+      ],
+      "hcRule": "Rule 177"
+    },
+    {
+      "id": "sign_ped_red_man_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (P\u00e9d\u00e9str\u00ed\u00e1n s\u00edgn\u00e1l: r\u00e9d st\u00e1nd\u00edng f\u00edg\u00far\u00e9) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/ped_red_man.png",
+      "options": [
+        "[P\u00e9d\u00e9str\u00ed\u00e1ns m\u00e1y cr\u00f3ss, \u00e1ft\u00e9r ch\u00e9ck\u00edng th\u00e1t tr\u00e1ff\u00edc h\u00e1s st\u00f3pp\u00e9d. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[P\u00faff\u00edn \u00e1nd t\u00f3\u00fac\u00e1n cr\u00f3ss\u00edngs sh\u00f3w th\u00e9 r\u00e9d/gr\u00e9\u00e9n m\u00e1n \u00f3n th\u00e9 n\u00e9\u00e1r-s\u00edd\u00e9 b\u00f3x. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[P\u00e9d\u00e9str\u00ed\u00e1ns m\u00fast n\u00f3t st\u00e1rt cr\u00f3ss\u00edng th\u00e9 r\u00f3\u00e1d. ~~~~~~~~~~~~~~~~~~]",
+        "[R\u00e9d m\u00e9\u00e1ns st\u00f3p \u00e1nd w\u00e1\u00edt b\u00e9h\u00ednd th\u00e9 wh\u00edt\u00e9 st\u00f3p l\u00edn\u00e9. ~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 2,
+      "reason": "[R\u00fal\u00e9 18: W\u00e1\u00edt \u00f3n th\u00e9 p\u00e1v\u00e9m\u00e9nt \u00fant\u00edl th\u00e9 gr\u00e9\u00e9n f\u00edg\u00far\u00e9 l\u00edghts \u00fap. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.XNG.LIGHT_CROSSINGS"
+      ],
+      "hcRule": "Rule 18"
+    },
+    {
+      "id": "sign_ped_red_man_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? P\u00e9d\u00e9str\u00ed\u00e1ns m\u00fast n\u00f3t st\u00e1rt cr\u00f3ss\u00edng th\u00e9 r\u00f3\u00e1d. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/ped_red_man.png",
+      "options": [
+        "GB.SIGN.PED_RED_MAN",
+        "GB.SIGN.PED_GREEN_MAN",
+        "GB.SIGN.PUFFIN_WAIT_BOX",
+        "GB.SIGN.LIGHT_RED"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/ped_red_man.png",
+        "content/countries/gb/signs/ped_green_man.png",
+        "content/countries/gb/signs/puffin_wait_box.png",
+        "content/countries/gb/signs/light_red.png"
+      ],
+      "answer": 0,
+      "reason": "[R\u00fal\u00e9 18: P\u00e9d\u00e9str\u00ed\u00e1n s\u00edgn\u00e1l: r\u00e9d st\u00e1nd\u00edng f\u00edg\u00far\u00e9. W\u00e1\u00edt \u00f3n th\u00e9 p\u00e1v\u00e9m\u00e9nt \u00fant\u00edl th\u00e9 gr\u00e9\u00e9n f\u00edg\u00far\u00e9 l\u00edghts \u00fap. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.XNG.LIGHT_CROSSINGS"
+      ],
+      "hcRule": "Rule 18"
+    },
+    {
+      "id": "sign_ped_green_man_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (P\u00e9d\u00e9str\u00ed\u00e1n s\u00edgn\u00e1l: gr\u00e9\u00e9n w\u00e1lk\u00edng f\u00edg\u00far\u00e9) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/ped_green_man.png",
+      "options": [
+        "[P\u00e9d\u00e9str\u00ed\u00e1ns m\u00fast n\u00f3t st\u00e1rt cr\u00f3ss\u00edng th\u00e9 r\u00f3\u00e1d. ~~~~~~~~~~~~~~~~~~]",
+        "[P\u00faff\u00edn \u00e1nd t\u00f3\u00fac\u00e1n cr\u00f3ss\u00edngs sh\u00f3w th\u00e9 r\u00e9d/gr\u00e9\u00e9n m\u00e1n \u00f3n th\u00e9 n\u00e9\u00e1r-s\u00edd\u00e9 b\u00f3x. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[P\u00e9d\u00e9str\u00ed\u00e1ns m\u00e1y cr\u00f3ss, \u00e1ft\u00e9r ch\u00e9ck\u00edng th\u00e1t tr\u00e1ff\u00edc h\u00e1s st\u00f3pp\u00e9d. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Gr\u00e9\u00e9n m\u00e9\u00e1ns y\u00f3\u00fa m\u00e1y g\u00f3 \u00f3n \u00edf th\u00e9 w\u00e1y \u00eds cl\u00e9\u00e1r. ~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 2,
+      "reason": "[R\u00fal\u00e9 19: L\u00f3\u00f3k b\u00f3th w\u00e1ys t\u00f3 c\u00f3nf\u00edrm v\u00e9h\u00edcl\u00e9s h\u00e1v\u00e9 st\u00f3pp\u00e9d b\u00e9f\u00f3r\u00e9 cr\u00f3ss\u00edng. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.XNG.LIGHT_CROSSINGS",
+        "GB.VRU.HIERARCHY"
+      ],
+      "hcRule": "Rule 19"
+    },
+    {
+      "id": "sign_ped_green_man_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? P\u00e9d\u00e9str\u00ed\u00e1ns m\u00e1y cr\u00f3ss, \u00e1ft\u00e9r ch\u00e9ck\u00edng th\u00e1t tr\u00e1ff\u00edc h\u00e1s st\u00f3pp\u00e9d. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/ped_green_man.png",
+      "options": [
+        "GB.SIGN.PED_GREEN_MAN",
+        "GB.SIGN.PED_RED_MAN",
+        "GB.SIGN.PUFFIN_WAIT_BOX",
+        "GB.SIGN.LIGHT_GREEN"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/ped_green_man.png",
+        "content/countries/gb/signs/ped_red_man.png",
+        "content/countries/gb/signs/puffin_wait_box.png",
+        "content/countries/gb/signs/light_green.png"
+      ],
+      "answer": 0,
+      "reason": "[R\u00fal\u00e9 19: P\u00e9d\u00e9str\u00ed\u00e1n s\u00edgn\u00e1l: gr\u00e9\u00e9n w\u00e1lk\u00edng f\u00edg\u00far\u00e9. L\u00f3\u00f3k b\u00f3th w\u00e1ys t\u00f3 c\u00f3nf\u00edrm v\u00e9h\u00edcl\u00e9s h\u00e1v\u00e9 st\u00f3pp\u00e9d b\u00e9f\u00f3r\u00e9 cr\u00f3ss\u00edng. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.XNG.LIGHT_CROSSINGS",
+        "GB.VRU.HIERARCHY"
+      ],
+      "hcRule": "Rule 19"
+    },
+    {
+      "id": "sign_puffin_wait_box_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (P\u00faff\u00edn \u00f3r t\u00f3\u00fac\u00e1n cr\u00f3ss\u00edng W\u00c1\u00cdT b\u00f3x) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/puffin_wait_box.png",
+      "options": [
+        "[P\u00e9d\u00e9str\u00ed\u00e1ns m\u00fast n\u00f3t st\u00e1rt cr\u00f3ss\u00edng th\u00e9 r\u00f3\u00e1d. ~~~~~~~~~~~~~~~~~~]",
+        "[P\u00faff\u00edn \u00e1nd t\u00f3\u00fac\u00e1n cr\u00f3ss\u00edngs sh\u00f3w th\u00e9 r\u00e9d/gr\u00e9\u00e9n m\u00e1n \u00f3n th\u00e9 n\u00e9\u00e1r-s\u00edd\u00e9 b\u00f3x. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[P\u00e9d\u00e9str\u00ed\u00e1ns m\u00e1y cr\u00f3ss, \u00e1ft\u00e9r ch\u00e9ck\u00edng th\u00e1t tr\u00e1ff\u00edc h\u00e1s st\u00f3pp\u00e9d. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Cr\u00f3ss\u00edng w\u00edth k\u00e9rb s\u00e9ns\u00f3rs th\u00e1t h\u00f3lds r\u00e9d \u00fant\u00edl p\u00e9\u00f3pl\u00e9 f\u00edn\u00edsh cr\u00f3ss\u00edng. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 1,
+      "reason": "[R\u00fal\u00e9 24: Pr\u00e9ss th\u00e9 b\u00fatt\u00f3n, w\u00e1tch th\u00e9 n\u00e9\u00e1r-s\u00edd\u00e9 b\u00f3x, \u00e1nd w\u00e1\u00edt f\u00f3r gr\u00e9\u00e9n. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.XNG.LIGHT_CROSSINGS"
+      ],
+      "hcRule": "Rule 24"
+    },
+    {
+      "id": "sign_puffin_wait_box_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? P\u00faff\u00edn \u00e1nd t\u00f3\u00fac\u00e1n cr\u00f3ss\u00edngs sh\u00f3w th\u00e9 r\u00e9d/gr\u00e9\u00e9n m\u00e1n \u00f3n th\u00e9 n\u00e9\u00e1r-s\u00edd\u00e9 b\u00f3x. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/puffin_wait_box.png",
+      "options": [
+        "GB.SIGN.PED_RED_MAN",
+        "GB.SIGN.PED_GREEN_MAN",
+        "GB.SIGN.PUFFIN_CROSSING_SIGN",
+        "GB.SIGN.PUFFIN_WAIT_BOX"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/ped_red_man.png",
+        "content/countries/gb/signs/ped_green_man.png",
+        "content/countries/gb/signs/puffin_crossing_sign.png",
+        "content/countries/gb/signs/puffin_wait_box.png"
+      ],
+      "answer": 3,
+      "reason": "[R\u00fal\u00e9 24: P\u00faff\u00edn \u00f3r t\u00f3\u00fac\u00e1n cr\u00f3ss\u00edng W\u00c1\u00cdT b\u00f3x. Pr\u00e9ss th\u00e9 b\u00fatt\u00f3n, w\u00e1tch th\u00e9 n\u00e9\u00e1r-s\u00edd\u00e9 b\u00f3x, \u00e1nd w\u00e1\u00edt f\u00f3r gr\u00e9\u00e9n. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.XNG.LIGHT_CROSSINGS"
+      ],
+      "hcRule": "Rule 24"
+    },
+    {
+      "id": "sign_cycle_traffic_light_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (Cycl\u00e9 tr\u00e1ff\u00edc l\u00edght \u00e1sp\u00e9ct) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/cycle_traffic_light.png",
+      "options": [
+        "[D\u00e9d\u00edc\u00e1t\u00e9d r\u00e9d, \u00e1mb\u00e9r, \u00e1nd gr\u00e9\u00e9n cycl\u00e9-sh\u00e1p\u00e9d l\u00edghts f\u00f3r cycl\u00edsts. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Y\u00f3\u00fa m\u00e1y g\u00f3 \u00edn th\u00e9 d\u00edr\u00e9ct\u00ed\u00f3n \u00f3f th\u00e9 gr\u00e9\u00e9n \u00e1rr\u00f3w \u00e9v\u00e9n \u00edf r\u00e9d sh\u00f3ws. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[R\u00f3\u00fat\u00e9 r\u00e9s\u00e9rv\u00e9d str\u00edctly f\u00f3r p\u00e9d\u00e1l cycl\u00edsts. ~~~~~~~~~~~~~~~~~~]",
+        "[Wh\u00edt\u00e9 v\u00e9rt\u00edc\u00e1l b\u00e1r l\u00e9ts b\u00fas\u00e9s g\u00f3; h\u00f3r\u00edz\u00f3nt\u00e1l b\u00e1r m\u00e9\u00e1ns b\u00fas\u00e9s m\u00fast st\u00f3p. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[R\u00fal\u00e9 175: Cycl\u00edsts \u00f3b\u00e9y th\u00e9 cycl\u00e9 l\u00edghts; m\u00f3t\u00f3r dr\u00edv\u00e9rs \u00f3b\u00e9y m\u00e1\u00edn l\u00edghts. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.TL.ASL",
+        "GB.VRU.PASS_CYCLIST"
+      ],
+      "hcRule": "Rule 175"
+    },
+    {
+      "id": "sign_cycle_traffic_light_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? D\u00e9d\u00edc\u00e1t\u00e9d r\u00e9d, \u00e1mb\u00e9r, \u00e1nd gr\u00e9\u00e9n cycl\u00e9-sh\u00e1p\u00e9d l\u00edghts f\u00f3r cycl\u00edsts. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/cycle_traffic_light.png",
+      "options": [
+        "GB.SIGN.LIGHT_GREEN_ARROW",
+        "GB.SIGN.CYCLES_ONLY",
+        "GB.SIGN.CYCLE_TRAFFIC_LIGHT",
+        "GB.SIGN.BUS_SIGNAL_BAR"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/light_green_arrow.png",
+        "content/countries/gb/signs/cycles_only.png",
+        "content/countries/gb/signs/cycle_traffic_light.png",
+        "content/countries/gb/signs/bus_signal_bar.png"
+      ],
+      "answer": 2,
+      "reason": "[R\u00fal\u00e9 175: Cycl\u00e9 tr\u00e1ff\u00edc l\u00edght \u00e1sp\u00e9ct. Cycl\u00edsts \u00f3b\u00e9y th\u00e9 cycl\u00e9 l\u00edghts; m\u00f3t\u00f3r dr\u00edv\u00e9rs \u00f3b\u00e9y m\u00e1\u00edn l\u00edghts. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.TL.ASL",
+        "GB.VRU.PASS_CYCLIST"
+      ],
+      "hcRule": "Rule 175"
+    },
+    {
+      "id": "sign_bus_signal_bar_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (B\u00fas pr\u00ed\u00f3r\u00edty wh\u00edt\u00e9 b\u00e1r s\u00edgn\u00e1l) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/bus_signal_bar.png",
+      "options": [
+        "[L\u00e1n\u00e9 r\u00e9s\u00e9rv\u00e9d f\u00f3r b\u00fas\u00e9s, cycl\u00e9s, \u00e1nd t\u00e1x\u00eds d\u00far\u00edng th\u00e9 t\u00edm\u00e9s sh\u00f3wn. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Wh\u00edt\u00e9 v\u00e9rt\u00edc\u00e1l b\u00e1r l\u00e9ts b\u00fas\u00e9s g\u00f3; h\u00f3r\u00edz\u00f3nt\u00e1l b\u00e1r m\u00e9\u00e1ns b\u00fas\u00e9s m\u00fast st\u00f3p. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[D\u00e9d\u00edc\u00e1t\u00e9d r\u00e9d, \u00e1mb\u00e9r, \u00e1nd gr\u00e9\u00e9n cycl\u00e9-sh\u00e1p\u00e9d l\u00edghts f\u00f3r cycl\u00edsts. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[R\u00e9d m\u00e9\u00e1ns st\u00f3p \u00e1nd w\u00e1\u00edt b\u00e9h\u00ednd th\u00e9 wh\u00edt\u00e9 st\u00f3p l\u00edn\u00e9. ~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 1,
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: C\u00e1r dr\u00edv\u00e9rs \u00f3b\u00e9y th\u00e9 n\u00f3rm\u00e1l tr\u00e1ff\u00edc l\u00edghts, n\u00f3t th\u00e9 b\u00fas b\u00e1r. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.BUS.ONLY_ROADS"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_bus_signal_bar_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? Wh\u00edt\u00e9 v\u00e9rt\u00edc\u00e1l b\u00e1r l\u00e9ts b\u00fas\u00e9s g\u00f3; h\u00f3r\u00edz\u00f3nt\u00e1l b\u00e1r m\u00e9\u00e1ns b\u00fas\u00e9s m\u00fast st\u00f3p. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/bus_signal_bar.png",
+      "options": [
+        "GB.SIGN.BUS_LANE",
+        "GB.SIGN.CYCLE_TRAFFIC_LIGHT",
+        "GB.SIGN.LIGHT_RED",
+        "GB.SIGN.BUS_SIGNAL_BAR"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/bus_lane.png",
+        "content/countries/gb/signs/cycle_traffic_light.png",
+        "content/countries/gb/signs/light_red.png",
+        "content/countries/gb/signs/bus_signal_bar.png"
+      ],
+      "answer": 3,
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: B\u00fas pr\u00ed\u00f3r\u00edty wh\u00edt\u00e9 b\u00e1r s\u00edgn\u00e1l. C\u00e1r dr\u00edv\u00e9rs \u00f3b\u00e9y th\u00e9 n\u00f3rm\u00e1l tr\u00e1ff\u00edc l\u00edghts, n\u00f3t th\u00e9 b\u00fas b\u00e1r. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.BUS.ONLY_ROADS"
+      ],
+      "hcRule": "Traffic signs"
+    }
+  ]
+}

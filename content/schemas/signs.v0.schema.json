@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://ltolocal.app/schemas/signs.v0.schema.json",
   "title": "L to Local Traffic Signs v0",
-  "description": "Country traffic-sign catalogue with TSRGD diagram numbers, plain-English meanings, licence metadata, and optional local image paths. Shared contract (docs/08 §4).",
+  "description": "Country traffic-sign catalogue with TSRGD diagram numbers, plain-English meanings, licence metadata, and 512px PNG + SVG image paths.",
   "type": "object",
   "required": ["signsFormatVersion", "country", "licence", "signs"],
   "additionalProperties": false,
@@ -29,20 +29,81 @@
   "$defs": {
     "sign": {
       "type": "object",
-      "required": ["id", "name", "tsrgdDiagram", "category", "meaning", "relatedRules", "sourceUrl", "image"],
+      "required": [
+        "id",
+        "name",
+        "tsrgdDiagram",
+        "category",
+        "subcategory",
+        "meaning",
+        "whatToDo",
+        "hcRule",
+        "hcSection",
+        "shape",
+        "colour",
+        "confusedWith",
+        "difficulty",
+        "relatedRules",
+        "sourceUrl",
+        "image",
+        "svg",
+        "imageSource"
+      ],
       "additionalProperties": false,
       "properties": {
         "id": { "type": "string", "pattern": "^GB\\.SIGN\\.[A-Z0-9_]+$" },
         "name": { "type": "string", "minLength": 1 },
         "tsrgdDiagram": { "type": "string", "minLength": 1 },
-        "category": { "enum": ["regulatory", "warning", "information"] },
+        "category": {
+          "enum": [
+            "warning",
+            "regulatory",
+            "information",
+            "direction_and_motorway",
+            "road_works",
+            "level_crossings",
+            "traffic_light_signals",
+            "officer_signals",
+            "road_markings",
+            "vehicle_markings"
+          ]
+        },
+        "subcategory": { "type": "string", "minLength": 1 },
         "meaning": { "type": "string", "minLength": 1 },
+        "whatToDo": { "type": "string", "minLength": 1 },
+        "hcRule": { "type": "string", "minLength": 1 },
+        "hcSection": { "type": "string", "minLength": 1 },
+        "shape": {
+          "enum": [
+            "triangle",
+            "inverted_triangle",
+            "circle",
+            "octagon",
+            "rectangle",
+            "diamond",
+            "cross",
+            "signal",
+            "hand_signal",
+            "marking",
+            "plate"
+          ]
+        },
+        "colour": { "type": "string", "minLength": 1 },
+        "confusedWith": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": { "type": "string", "pattern": "^GB\\.SIGN\\.[A-Z0-9_]+$" }
+        },
+        "difficulty": { "type": "integer", "minimum": 1, "maximum": 3 },
         "relatedRules": {
           "type": "array",
           "items": { "type": "string", "pattern": "^GB\\.[A-Z]+\\.[A-Z0-9_]+$" }
         },
         "sourceUrl": { "type": "string" },
-        "image": { "type": ["string", "null"] }
+        "image": { "type": "string", "minLength": 1 },
+        "svg": { "type": "string", "minLength": 1 },
+        "imageSource": { "type": "string", "minLength": 1 }
       }
     }
   }

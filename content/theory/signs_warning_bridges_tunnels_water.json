@@ -1,0 +1,435 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "signs_warning_bridges_tunnels_water",
+  "title": "Signs: Warning triangles: bridges, tunnels, and queues",
+  "questions": [
+    {
+      "id": "sign_hump_bridge_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Hump bridge ahead) mean?",
+      "image": "content/countries/gb/signs/hump_bridge.png",
+      "options": [
+        "A steep hump-backed bridge hides oncoming traffic ahead.",
+        "Speed humps or raised tables lie across the road ahead.",
+        "The road surface ahead is bumpy or dips sharply.",
+        "A low bridge ahead restricts vehicle height."
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: Slow down, keep left, and sound your horn only if needed.",
+      "ruleIds": [
+        "GB.OVT.UNSAFE_PLACE",
+        "GB.RUR.COUNTRY_BENDS"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_hump_bridge_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? A steep hump-backed bridge hides oncoming traffic ahead.",
+      "image": "content/countries/gb/signs/hump_bridge.png",
+      "options": [
+        "GB.SIGN.ROAD_HUMP",
+        "GB.SIGN.UNEVEN_ROAD",
+        "GB.SIGN.HUMP_BRIDGE",
+        "GB.SIGN.LOW_BRIDGE_ARCH"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/road_hump.png",
+        "content/countries/gb/signs/uneven_road.png",
+        "content/countries/gb/signs/hump_bridge.png",
+        "content/countries/gb/signs/low_bridge_arch.png"
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: Hump bridge ahead. Slow down, keep left, and sound your horn only if needed.",
+      "ruleIds": [
+        "GB.OVT.UNSAFE_PLACE",
+        "GB.RUR.COUNTRY_BENDS"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_tunnel_ahead_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Tunnel ahead) mean?",
+      "image": "content/countries/gb/signs/tunnel_ahead.png",
+      "options": [
+        "A road tunnel lies ahead.",
+        "A low bridge ahead restricts vehicle height.",
+        "Trams cross or share the road ahead.",
+        "Vehicles carrying dangerous goods or explosives must not enter."
+      ],
+      "answer": 0,
+      "reason": "Rule 225: Switch on dipped headlights and remove sunglasses before entering.",
+      "ruleIds": [
+        "GB.WX.HEADLIGHTS_NIGHT",
+        "GB.WX.LIGHTS_REDUCED_VIS"
+      ],
+      "hcRule": "Rule 225"
+    },
+    {
+      "id": "sign_tunnel_ahead_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? A road tunnel lies ahead.",
+      "image": "content/countries/gb/signs/tunnel_ahead.png",
+      "options": [
+        "GB.SIGN.LOW_BRIDGE_ARCH",
+        "GB.SIGN.TRAMWAY_CROSSING",
+        "GB.SIGN.TUNNEL_AHEAD",
+        "GB.SIGN.NO_EXPLOSIVES"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/low_bridge_arch.png",
+        "content/countries/gb/signs/tramway_crossing.png",
+        "content/countries/gb/signs/tunnel_ahead.png",
+        "content/countries/gb/signs/no_explosives.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 225: Tunnel ahead. Switch on dipped headlights and remove sunglasses before entering.",
+      "ruleIds": [
+        "GB.WX.HEADLIGHTS_NIGHT",
+        "GB.WX.LIGHTS_REDUCED_VIS"
+      ],
+      "hcRule": "Rule 225"
+    },
+    {
+      "id": "sign_low_bridge_arch_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Low bridge headroom limit ahead) mean?",
+      "image": "content/countries/gb/signs/low_bridge_arch.png",
+      "options": [
+        "A low bridge ahead restricts vehicle height.",
+        "Vehicles taller than the height shown must not pass under.",
+        "Headroom at the arch bridge is greatest in the centre.",
+        "A steep hump-backed bridge hides oncoming traffic ahead."
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: Check your vehicle height against the numbers shown.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_low_bridge_arch_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? A low bridge ahead restricts vehicle height.",
+      "image": "content/countries/gb/signs/low_bridge_arch.png",
+      "options": [
+        "GB.SIGN.HEIGHT_LIMIT",
+        "GB.SIGN.LOW_BRIDGE_WIDTH",
+        "GB.SIGN.LOW_BRIDGE_ARCH",
+        "GB.SIGN.HUMP_BRIDGE"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/height_limit.png",
+        "content/countries/gb/signs/low_bridge_width.png",
+        "content/countries/gb/signs/low_bridge_arch.png",
+        "content/countries/gb/signs/hump_bridge.png"
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: Low bridge headroom limit ahead. Check your vehicle height against the numbers shown.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_low_bridge_width_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Available width at arch bridge) mean?",
+      "image": "content/countries/gb/signs/low_bridge_width.png",
+      "options": [
+        "A low bridge ahead restricts vehicle height.",
+        "Headroom at the arch bridge is greatest in the centre.",
+        "Vehicles taller than the height shown must not pass under.",
+        "Vehicles wider than 6 feet 6 inches (including mirrors) must not enter."
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Tall vehicles should check clearance carefully before passing under.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_low_bridge_width_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Headroom at the arch bridge is greatest in the centre.",
+      "image": "content/countries/gb/signs/low_bridge_width.png",
+      "options": [
+        "GB.SIGN.LOW_BRIDGE_ARCH",
+        "GB.SIGN.HEIGHT_LIMIT",
+        "GB.SIGN.WIDTH_LIMIT",
+        "GB.SIGN.LOW_BRIDGE_WIDTH"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/low_bridge_arch.png",
+        "content/countries/gb/signs/height_limit.png",
+        "content/countries/gb/signs/width_limit.png",
+        "content/countries/gb/signs/low_bridge_width.png"
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Available width at arch bridge. Tall vehicles should check clearance carefully before passing under.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_opening_bridge_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Opening or swing bridge ahead) mean?",
+      "image": "content/countries/gb/signs/opening_bridge.png",
+      "options": [
+        "Twin red lights flash alternately at fire stations, tunnels, or bridges.",
+        "The road runs beside open water with no barrier.",
+        "A bridge ahead lifts or swings open for boats.",
+        "A railway level crossing with gates or barriers lies ahead."
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: Watch for wig-wag red lights and stop if they flash.",
+      "ruleIds": [
+        "GB.TL.RED"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_opening_bridge_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? A bridge ahead lifts or swings open for boats.",
+      "image": "content/countries/gb/signs/opening_bridge.png",
+      "options": [
+        "GB.SIGN.OPENING_BRIDGE",
+        "GB.SIGN.WIG_WAG_RED",
+        "GB.SIGN.QUAYSIDE_RIVER_BANK",
+        "GB.SIGN.LC_WITH_BARRIER"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/opening_bridge.png",
+        "content/countries/gb/signs/wig_wag_red.png",
+        "content/countries/gb/signs/quayside_river_bank.png",
+        "content/countries/gb/signs/lc_with_barrier.png"
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: Opening or swing bridge ahead. Watch for wig-wag red lights and stop if they flash.",
+      "ruleIds": [
+        "GB.TL.RED"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_ford_ahead_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Ford or water across road ahead) mean?",
+      "image": "content/countries/gb/signs/ford_ahead.png",
+      "options": [
+        "The road runs beside open water with no barrier.",
+        "The road surface may be slippery, especially when wet or icy.",
+        "Water flows across the road ahead.",
+        "A bridge ahead lifts or swings open for boats."
+      ],
+      "answer": 2,
+      "reason": "Rule 237: Check water depth, drive through slowly in a low gear, then test brakes.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Rule 237"
+    },
+    {
+      "id": "sign_ford_ahead_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Water flows across the road ahead.",
+      "image": "content/countries/gb/signs/ford_ahead.png",
+      "options": [
+        "GB.SIGN.FORD_AHEAD",
+        "GB.SIGN.QUAYSIDE_RIVER_BANK",
+        "GB.SIGN.SLIPPERY_ROAD",
+        "GB.SIGN.OPENING_BRIDGE"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/ford_ahead.png",
+        "content/countries/gb/signs/quayside_river_bank.png",
+        "content/countries/gb/signs/slippery_road.png",
+        "content/countries/gb/signs/opening_bridge.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 237: Ford or water across road ahead. Check water depth, drive through slowly in a low gear, then test brakes.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Rule 237"
+    },
+    {
+      "id": "sign_overhead_cable_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Overhead electric cable ahead) mean?",
+      "image": "content/countries/gb/signs/overhead_cable.png",
+      "options": [
+        "Warns of live high-voltage overhead railway wires across the crossing.",
+        "A low bridge ahead restricts vehicle height.",
+        "A hazard ahead is described on the plate underneath.",
+        "High-voltage overhead cables cross the road ahead."
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Tall loads must check the safe height plate below.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_overhead_cable_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? High-voltage overhead cables cross the road ahead.",
+      "image": "content/countries/gb/signs/overhead_cable.png",
+      "options": [
+        "GB.SIGN.OVERHEAD_CABLE_PLATE",
+        "GB.SIGN.OVERHEAD_CABLE",
+        "GB.SIGN.LOW_BRIDGE_ARCH",
+        "GB.SIGN.OTHER_DANGER"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/overhead_cable_plate.png",
+        "content/countries/gb/signs/overhead_cable.png",
+        "content/countries/gb/signs/low_bridge_arch.png",
+        "content/countries/gb/signs/other_danger.png"
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Overhead electric cable ahead. Tall loads must check the safe height plate below.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_ice_snowdrift_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Risk of ice or snowdrifts) mean?",
+      "image": "content/countries/gb/signs/ice_snowdrift.png",
+      "options": [
+        "The road surface may be slippery, especially when wet or icy.",
+        "Snowflake plate under a warning sign warns of ice on the road.",
+        "Warns of fog, ice, or spray ahead on the motorway.",
+        "Icy patches or snowdrifts are likely on the road ahead."
+      ],
+      "answer": 3,
+      "reason": "Rule 228: Slow down gently and leave much more stopping distance.",
+      "ruleIds": [
+        "GB.GAP.WET_ICY",
+        "GB.WX.WET_GAP"
+      ],
+      "hcRule": "Rule 228"
+    },
+    {
+      "id": "sign_ice_snowdrift_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Icy patches or snowdrifts are likely on the road ahead.",
+      "image": "content/countries/gb/signs/ice_snowdrift.png",
+      "options": [
+        "GB.SIGN.SLIPPERY_ROAD",
+        "GB.SIGN.ICE_SNOWDRIFT",
+        "GB.SIGN.PLATE_ICE_SNOWFLAKE",
+        "GB.SIGN.MWY_FOG_ICE_MATRIX"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/slippery_road.png",
+        "content/countries/gb/signs/ice_snowdrift.png",
+        "content/countries/gb/signs/plate_ice_snowflake.png",
+        "content/countries/gb/signs/mwy_fog_ice_matrix.png"
+      ],
+      "answer": 1,
+      "reason": "Rule 228: Risk of ice or snowdrifts. Slow down gently and leave much more stopping distance.",
+      "ruleIds": [
+        "GB.GAP.WET_ICY",
+        "GB.WX.WET_GAP"
+      ],
+      "hcRule": "Rule 228"
+    },
+    {
+      "id": "sign_queues_likely_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Traffic queues likely ahead) mean?",
+      "image": "content/countries/gb/signs/queues_likely.png",
+      "options": [
+        "Overhead matrix warning of stationary queues ahead on the motorway.",
+        "A hazard ahead is described on the plate underneath.",
+        "Used with a hazard triangle to warn drivers to reduce speed.",
+        "Stationary or slow-moving traffic queues often form ahead."
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Look far ahead and be ready to slow down smoothly.",
+      "ruleIds": [
+        "GB.GAP.TWO_SECOND",
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_queues_likely_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Stationary or slow-moving traffic queues often form ahead.",
+      "image": "content/countries/gb/signs/queues_likely.png",
+      "options": [
+        "GB.SIGN.MWY_QUEUES_MATRIX",
+        "GB.SIGN.QUEUES_LIKELY",
+        "GB.SIGN.OTHER_DANGER",
+        "GB.SIGN.WORDED_SLOW_AHEAD"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/mwy_queues_matrix.png",
+        "content/countries/gb/signs/queues_likely.png",
+        "content/countries/gb/signs/other_danger.png",
+        "content/countries/gb/signs/worded_slow_ahead.png"
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Traffic queues likely ahead. Look far ahead and be ready to slow down smoothly.",
+      "ruleIds": [
+        "GB.GAP.TWO_SECOND",
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_other_danger_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Other danger ahead (see plate)) mean?",
+      "image": "content/countries/gb/signs/other_danger.png",
+      "options": [
+        "Stationary or slow-moving traffic queues often form ahead.",
+        "A hazard ahead is described on the plate underneath.",
+        "Used with a hazard triangle to warn drivers to reduce speed.",
+        "Traffic lights are ahead, often around a bend or over a crest."
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Read the plate below and slow down with care.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_other_danger_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? A hazard ahead is described on the plate underneath.",
+      "image": "content/countries/gb/signs/other_danger.png",
+      "options": [
+        "GB.SIGN.QUEUES_LIKELY",
+        "GB.SIGN.WORDED_SLOW_AHEAD",
+        "GB.SIGN.TRAFFIC_SIGNALS_AHEAD",
+        "GB.SIGN.OTHER_DANGER"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/queues_likely.png",
+        "content/countries/gb/signs/worded_slow_ahead.png",
+        "content/countries/gb/signs/traffic_signals_ahead.png",
+        "content/countries/gb/signs/other_danger.png"
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Other danger ahead (see plate). Read the plate below and slow down with care.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Traffic signs"
+    }
+  ]
+}

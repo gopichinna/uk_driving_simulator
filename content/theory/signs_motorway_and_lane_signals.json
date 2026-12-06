@@ -1,0 +1,439 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "signs_motorway_and_lane_signals",
+  "title": "Signs: Motorway and lane control signals",
+  "questions": [
+    {
+      "id": "sign_mwy_red_x_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Motorway Red X: lane closed) mean?",
+      "image": "content/countries/gb/signs/mwy_red_x.png",
+      "options": [
+        "This lane is closing ahead; move across in the arrow direction.",
+        "The lane beneath this green arrow is open to traffic.",
+        "Warns of a hazard or slow traffic ahead on the motorway.",
+        "A red cross above a lane means the lane is closed."
+      ],
+      "answer": 3,
+      "reason": "Rule 258: Leave that lane safely. Never pass under Red X.",
+      "ruleIds": [
+        "GB.MWY.RED_X"
+      ],
+      "hcRule": "Rule 258"
+    },
+    {
+      "id": "sign_mwy_red_x_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? A red cross above a lane means the lane is closed.",
+      "image": "content/countries/gb/signs/mwy_red_x.png",
+      "options": [
+        "GB.SIGN.LANE_MOVE_WHITE_DIAGONAL",
+        "GB.SIGN.MWY_RED_X",
+        "GB.SIGN.LANE_OPEN_GREEN_ARROW",
+        "GB.SIGN.MWY_AMBER_FLASH"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/lane_move_white_diagonal.png",
+        "content/countries/gb/signs/mwy_red_x.png",
+        "content/countries/gb/signs/lane_open_green_arrow.png",
+        "content/countries/gb/signs/mwy_amber_flash.png"
+      ],
+      "answer": 1,
+      "reason": "Rule 258: Motorway Red X: lane closed. Leave that lane safely. Never pass under Red X.",
+      "ruleIds": [
+        "GB.MWY.RED_X"
+      ],
+      "hcRule": "Rule 258"
+    },
+    {
+      "id": "sign_mwy_amber_flash_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Flashing amber lights on motorway) mean?",
+      "image": "content/countries/gb/signs/mwy_amber_flash.png",
+      "options": [
+        "A red cross above a lane means the lane is closed.",
+        "Advises the maximum safe speed (without a red ring) due to a hazard.",
+        "Amber means stop unless you are too close to stop safely.",
+        "Warns of a hazard or slow traffic ahead on the motorway."
+      ],
+      "answer": 3,
+      "reason": "Rule 257: Slow down and watch for queues, debris, or closed lanes.",
+      "ruleIds": [
+        "GB.MWY.AMBER_FLASH"
+      ],
+      "hcRule": "Rule 257"
+    },
+    {
+      "id": "sign_mwy_amber_flash_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Warns of a hazard or slow traffic ahead on the motorway.",
+      "image": "content/countries/gb/signs/mwy_amber_flash.png",
+      "options": [
+        "GB.SIGN.MWY_RED_X",
+        "GB.SIGN.MWY_AMBER_FLASH",
+        "GB.SIGN.MWY_MATRIX_SPEED",
+        "GB.SIGN.LIGHT_AMBER"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/mwy_red_x.png",
+        "content/countries/gb/signs/mwy_amber_flash.png",
+        "content/countries/gb/signs/mwy_matrix_speed.png",
+        "content/countries/gb/signs/light_amber.png"
+      ],
+      "answer": 1,
+      "reason": "Rule 257: Flashing amber lights on motorway. Slow down and watch for queues, debris, or closed lanes.",
+      "ruleIds": [
+        "GB.MWY.AMBER_FLASH"
+      ],
+      "hcRule": "Rule 257"
+    },
+    {
+      "id": "sign_mwy_matrix_speed_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Matrix advisory speed limit) mean?",
+      "image": "content/countries/gb/signs/mwy_matrix_speed.png",
+      "options": [
+        "Number inside a red ring is a legally enforced motorway speed limit.",
+        "The temporary motorway speed limit or hazard warning ends here.",
+        "Temporary speed limit or advisory speed through road works.",
+        "Advises the maximum safe speed (without a red ring) due to a hazard."
+      ],
+      "answer": 3,
+      "reason": "Rule 257: Slow down to the speed shown and look out for queues.",
+      "ruleIds": [
+        "GB.SPD.VARIABLE",
+        "GB.MWY.AMBER_FLASH"
+      ],
+      "hcRule": "Rule 257"
+    },
+    {
+      "id": "sign_mwy_matrix_speed_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Advises the maximum safe speed (without a red ring) due to a hazard.",
+      "image": "content/countries/gb/signs/mwy_matrix_speed.png",
+      "options": [
+        "GB.SIGN.SMART_MWY_VARIABLE",
+        "GB.SIGN.MWY_MATRIX_SPEED",
+        "GB.SIGN.MWY_MATRIX_END",
+        "GB.SIGN.TEMP_MAX_SPEED"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/smart_mwy_variable.png",
+        "content/countries/gb/signs/mwy_matrix_speed.png",
+        "content/countries/gb/signs/mwy_matrix_end.png",
+        "content/countries/gb/signs/temp_max_speed.png"
+      ],
+      "answer": 1,
+      "reason": "Rule 257: Matrix advisory speed limit. Slow down to the speed shown and look out for queues.",
+      "ruleIds": [
+        "GB.SPD.VARIABLE",
+        "GB.MWY.AMBER_FLASH"
+      ],
+      "hcRule": "Rule 257"
+    },
+    {
+      "id": "sign_mwy_matrix_change_lane_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Matrix lane-change arrow) mean?",
+      "image": "content/countries/gb/signs/mwy_matrix_change_lane.png",
+      "options": [
+        "This lane is closing ahead; move across in the arrow direction.",
+        "A red cross above a lane means the lane is closed.",
+        "Advises the maximum safe speed (without a red ring) due to a hazard.",
+        "Shows which lanes are closed ahead and which direction to move."
+      ],
+      "answer": 3,
+      "reason": "Rule 257: Check mirrors and move smoothly into an open lane.",
+      "ruleIds": [
+        "GB.OBS.LANE_CHANGE",
+        "GB.MWY.RED_X"
+      ],
+      "hcRule": "Rule 257"
+    },
+    {
+      "id": "sign_mwy_matrix_change_lane_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Shows which lanes are closed ahead and which direction to move.",
+      "image": "content/countries/gb/signs/mwy_matrix_change_lane.png",
+      "options": [
+        "GB.SIGN.LANE_MOVE_WHITE_DIAGONAL",
+        "GB.SIGN.MWY_MATRIX_CHANGE_LANE",
+        "GB.SIGN.MWY_RED_X",
+        "GB.SIGN.MWY_MATRIX_SPEED"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/lane_move_white_diagonal.png",
+        "content/countries/gb/signs/mwy_matrix_change_lane.png",
+        "content/countries/gb/signs/mwy_red_x.png",
+        "content/countries/gb/signs/mwy_matrix_speed.png"
+      ],
+      "answer": 1,
+      "reason": "Rule 257: Matrix lane-change arrow. Check mirrors and move smoothly into an open lane.",
+      "ruleIds": [
+        "GB.OBS.LANE_CHANGE",
+        "GB.MWY.RED_X"
+      ],
+      "hcRule": "Rule 257"
+    },
+    {
+      "id": "sign_mwy_matrix_end_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Motorway restriction ends (END)) mean?",
+      "image": "content/countries/gb/signs/mwy_matrix_end.png",
+      "options": [
+        "National speed limit applies: 60 mph single road, 70 mph divided highway.",
+        "The temporary motorway speed limit or hazard warning ends here.",
+        "Advises the maximum safe speed (without a red ring) due to a hazard.",
+        "Number inside a red ring is a legally enforced motorway speed limit."
+      ],
+      "answer": 1,
+      "reason": "Rule 257: Return to the normal national speed limit when safe.",
+      "ruleIds": [
+        "GB.SPD.NATIONAL_LIMIT",
+        "GB.SPD.VARIABLE"
+      ],
+      "hcRule": "Rule 257"
+    },
+    {
+      "id": "sign_mwy_matrix_end_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? The temporary motorway speed limit or hazard warning ends here.",
+      "image": "content/countries/gb/signs/mwy_matrix_end.png",
+      "options": [
+        "GB.SIGN.NATIONAL_SPEED_LIMIT",
+        "GB.SIGN.MWY_MATRIX_SPEED",
+        "GB.SIGN.SMART_MWY_VARIABLE",
+        "GB.SIGN.MWY_MATRIX_END"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/national_speed_limit.png",
+        "content/countries/gb/signs/mwy_matrix_speed.png",
+        "content/countries/gb/signs/smart_mwy_variable.png",
+        "content/countries/gb/signs/mwy_matrix_end.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 257: Motorway restriction ends (END). Return to the normal national speed limit when safe.",
+      "ruleIds": [
+        "GB.SPD.NATIONAL_LIMIT",
+        "GB.SPD.VARIABLE"
+      ],
+      "hcRule": "Rule 257"
+    },
+    {
+      "id": "sign_wig_wag_red_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Wig-wag flashing red lights) mean?",
+      "image": "content/countries/gb/signs/wig_wag_red.png",
+      "options": [
+        "Twin red lights flash after a steady amber light at a crossing.",
+        "Red means stop and wait behind the white stop line.",
+        "A bridge ahead lifts or swings open for boats.",
+        "Twin red lights flash alternately at fire stations, tunnels, or bridges."
+      ],
+      "answer": 3,
+      "reason": "Rule 175: You must stop behind the white line when the lights flash.",
+      "ruleIds": [
+        "GB.TL.RED"
+      ],
+      "hcRule": "Rule 175"
+    },
+    {
+      "id": "sign_wig_wag_red_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Twin red lights flash alternately at fire stations, tunnels, or bridges.",
+      "image": "content/countries/gb/signs/wig_wag_red.png",
+      "options": [
+        "GB.SIGN.LC_TWIN_RED_LIGHTS",
+        "GB.SIGN.WIG_WAG_RED",
+        "GB.SIGN.LIGHT_RED",
+        "GB.SIGN.OPENING_BRIDGE"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/lc_twin_red_lights.png",
+        "content/countries/gb/signs/wig_wag_red.png",
+        "content/countries/gb/signs/light_red.png",
+        "content/countries/gb/signs/opening_bridge.png"
+      ],
+      "answer": 1,
+      "reason": "Rule 175: Wig-wag flashing red lights. You must stop behind the white line when the lights flash.",
+      "ruleIds": [
+        "GB.TL.RED"
+      ],
+      "hcRule": "Rule 175"
+    },
+    {
+      "id": "sign_lane_open_green_arrow_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Green downward arrow: lane open) mean?",
+      "image": "content/countries/gb/signs/lane_open_green_arrow.png",
+      "options": [
+        "The lane beneath this green arrow is open to traffic.",
+        "A red cross above a lane means the lane is closed.",
+        "This lane is closing ahead; move across in the arrow direction.",
+        "You may go in the direction of the green arrow even if red shows."
+      ],
+      "answer": 0,
+      "reason": "Rule 258: You may drive in this lane at the normal or displayed limit.",
+      "ruleIds": [
+        "GB.MWY.RED_X"
+      ],
+      "hcRule": "Rule 258"
+    },
+    {
+      "id": "sign_lane_open_green_arrow_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? The lane beneath this green arrow is open to traffic.",
+      "image": "content/countries/gb/signs/lane_open_green_arrow.png",
+      "options": [
+        "GB.SIGN.MWY_RED_X",
+        "GB.SIGN.LANE_MOVE_WHITE_DIAGONAL",
+        "GB.SIGN.LANE_OPEN_GREEN_ARROW",
+        "GB.SIGN.LIGHT_GREEN_ARROW"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/mwy_red_x.png",
+        "content/countries/gb/signs/lane_move_white_diagonal.png",
+        "content/countries/gb/signs/lane_open_green_arrow.png",
+        "content/countries/gb/signs/light_green_arrow.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 258: Green downward arrow: lane open. You may drive in this lane at the normal or displayed limit.",
+      "ruleIds": [
+        "GB.MWY.RED_X"
+      ],
+      "hcRule": "Rule 258"
+    },
+    {
+      "id": "sign_lane_move_white_diagonal_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (White diagonal arrow: move lane) mean?",
+      "image": "content/countries/gb/signs/lane_move_white_diagonal.png",
+      "options": [
+        "A red cross above a lane means the lane is closed.",
+        "Shows which lanes are closed ahead and which direction to move.",
+        "This lane is closing ahead; move across in the arrow direction.",
+        "The lane beneath this green arrow is open to traffic."
+      ],
+      "answer": 2,
+      "reason": "Rule 258: Check mirrors and move into the adjacent lane early.",
+      "ruleIds": [
+        "GB.OBS.LANE_CHANGE",
+        "GB.MWY.RED_X"
+      ],
+      "hcRule": "Rule 258"
+    },
+    {
+      "id": "sign_lane_move_white_diagonal_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? This lane is closing ahead; move across in the arrow direction.",
+      "image": "content/countries/gb/signs/lane_move_white_diagonal.png",
+      "options": [
+        "GB.SIGN.LANE_MOVE_WHITE_DIAGONAL",
+        "GB.SIGN.MWY_RED_X",
+        "GB.SIGN.MWY_MATRIX_CHANGE_LANE",
+        "GB.SIGN.LANE_OPEN_GREEN_ARROW"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/lane_move_white_diagonal.png",
+        "content/countries/gb/signs/mwy_red_x.png",
+        "content/countries/gb/signs/mwy_matrix_change_lane.png",
+        "content/countries/gb/signs/lane_open_green_arrow.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 258: White diagonal arrow: move lane. Check mirrors and move into the adjacent lane early.",
+      "ruleIds": [
+        "GB.OBS.LANE_CHANGE",
+        "GB.MWY.RED_X"
+      ],
+      "hcRule": "Rule 258"
+    },
+    {
+      "id": "sign_smart_mwy_variable_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Mandatory variable speed limit) mean?",
+      "image": "content/countries/gb/signs/smart_mwy_variable.png",
+      "options": [
+        "Advises the maximum safe speed (without a red ring) due to a hazard.",
+        "You must not drive faster than 50 mph.",
+        "Number inside a red ring is a legally enforced motorway speed limit.",
+        "The temporary motorway speed limit or hazard warning ends here."
+      ],
+      "answer": 2,
+      "reason": "Rule 261: Do not exceed this limit; speed cameras enforce it.",
+      "ruleIds": [
+        "GB.SPD.VARIABLE",
+        "GB.MWY.RIGHT_LANE_LIMITS"
+      ],
+      "hcRule": "Rule 261"
+    },
+    {
+      "id": "sign_smart_mwy_variable_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Number inside a red ring is a legally enforced motorway speed limit.",
+      "image": "content/countries/gb/signs/smart_mwy_variable.png",
+      "options": [
+        "GB.SIGN.SMART_MWY_VARIABLE",
+        "GB.SIGN.MWY_MATRIX_SPEED",
+        "GB.SIGN.SPEED_50",
+        "GB.SIGN.MWY_MATRIX_END"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/smart_mwy_variable.png",
+        "content/countries/gb/signs/mwy_matrix_speed.png",
+        "content/countries/gb/signs/speed_50.png",
+        "content/countries/gb/signs/mwy_matrix_end.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 261: Mandatory variable speed limit. Do not exceed this limit; speed cameras enforce it.",
+      "ruleIds": [
+        "GB.SPD.VARIABLE",
+        "GB.MWY.RIGHT_LANE_LIMITS"
+      ],
+      "hcRule": "Rule 261"
+    },
+    {
+      "id": "sign_mwy_fog_ice_matrix_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Motorway fog or ice matrix warning) mean?",
+      "image": "content/countries/gb/signs/mwy_fog_ice_matrix.png",
+      "options": [
+        "Warns of a hazard or slow traffic ahead on the motorway.",
+        "Icy patches or snowdrifts are likely on the road ahead.",
+        "Warns of fog, ice, or spray ahead on the motorway.",
+        "Overhead matrix warning of stationary queues ahead on the motorway."
+      ],
+      "answer": 2,
+      "reason": "Rule 234: Slow down, increase your gap, and use dipped headlights.",
+      "ruleIds": [
+        "GB.WX.LOW_VISIBILITY",
+        "GB.GAP.WET_ICY"
+      ],
+      "hcRule": "Rule 234"
+    },
+    {
+      "id": "sign_mwy_fog_ice_matrix_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Warns of fog, ice, or spray ahead on the motorway.",
+      "image": "content/countries/gb/signs/mwy_fog_ice_matrix.png",
+      "options": [
+        "GB.SIGN.MWY_FOG_ICE_MATRIX",
+        "GB.SIGN.MWY_AMBER_FLASH",
+        "GB.SIGN.ICE_SNOWDRIFT",
+        "GB.SIGN.MWY_QUEUES_MATRIX"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/mwy_fog_ice_matrix.png",
+        "content/countries/gb/signs/mwy_amber_flash.png",
+        "content/countries/gb/signs/ice_snowdrift.png",
+        "content/countries/gb/signs/mwy_queues_matrix.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 234: Motorway fog or ice matrix warning. Slow down, increase your gap, and use dipped headlights.",
+      "ruleIds": [
+        "GB.WX.LOW_VISIBILITY",
+        "GB.GAP.WET_ICY"
+      ],
+      "hcRule": "Rule 234"
+    }
+  ]
+}

@@ -1,0 +1,433 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "signs_no_entry_and_bans",
+  "title": "Signs: No entry, no overtaking, and turn bans",
+  "questions": [
+    {
+      "id": "sign_no_entry_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (No entry) mean?",
+      "image": "content/countries/gb/signs/no_entry.png",
+      "options": [
+        "You must not enter this road or lane.",
+        "No vehicles are allowed except pedal cycles being pushed.",
+        "You must stop completely at the solid white line and give way.",
+        "Traffic on this street travels only in the direction of the arrow."
+      ],
+      "answer": 0,
+      "reason": "Rule 103: Do not drive past this sign; take another route.",
+      "ruleIds": [
+        "GB.POS.KEEP_LEFT",
+        "GB.RBT.WRONG_WAY"
+      ],
+      "hcRule": "Rule 103"
+    },
+    {
+      "id": "sign_no_entry_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? You must not enter this road or lane.",
+      "image": "content/countries/gb/signs/no_entry.png",
+      "options": [
+        "GB.SIGN.NO_VEHICLES",
+        "GB.SIGN.STOP",
+        "GB.SIGN.NO_ENTRY",
+        "GB.SIGN.ONE_WAY"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/no_vehicles.png",
+        "content/countries/gb/signs/stop.png",
+        "content/countries/gb/signs/no_entry.png",
+        "content/countries/gb/signs/one_way.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 103: No entry. Do not drive past this sign; take another route.",
+      "ruleIds": [
+        "GB.POS.KEEP_LEFT",
+        "GB.RBT.WRONG_WAY"
+      ],
+      "hcRule": "Rule 103"
+    },
+    {
+      "id": "sign_no_vehicles_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (No vehicles) mean?",
+      "image": "content/countries/gb/signs/no_vehicles.png",
+      "options": [
+        "No vehicles are allowed except pedal cycles being pushed.",
+        "You must not enter this road or lane.",
+        "Cars, vans, lorries, and motorcycles must not enter.",
+        "Motor vehicles are banned from this pedestrianised street."
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: Do not drive or ride into this road.",
+      "ruleIds": [
+        "GB.BUS.ONLY_ROADS"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_no_vehicles_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? No vehicles are allowed except pedal cycles being pushed.",
+      "image": "content/countries/gb/signs/no_vehicles.png",
+      "options": [
+        "GB.SIGN.NO_ENTRY",
+        "GB.SIGN.NO_MOTOR_VEHICLES",
+        "GB.SIGN.NO_VEHICLES",
+        "GB.SIGN.PEDESTRIAN_ZONE_ENTRY"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/no_entry.png",
+        "content/countries/gb/signs/no_motor_vehicles.png",
+        "content/countries/gb/signs/no_vehicles.png",
+        "content/countries/gb/signs/pedestrian_zone_entry.png"
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: No vehicles. Do not drive or ride into this road.",
+      "ruleIds": [
+        "GB.BUS.ONLY_ROADS"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_no_motor_vehicles_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (No motor vehicles) mean?",
+      "image": "content/countries/gb/signs/no_motor_vehicles.png",
+      "options": [
+        "No vehicles are allowed except pedal cycles being pushed.",
+        "Cars and motorcycles must not enter, though buses or goods vehicles may.",
+        "Cars, vans, lorries, and motorcycles must not enter.",
+        "Solo motorcycles are not allowed past this sign."
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: Do not drive any motor vehicle past this sign.",
+      "ruleIds": [
+        "GB.BUS.ONLY_ROADS"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_no_motor_vehicles_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Cars, vans, lorries, and motorcycles must not enter.",
+      "image": "content/countries/gb/signs/no_motor_vehicles.png",
+      "options": [
+        "GB.SIGN.NO_MOTOR_VEHICLES",
+        "GB.SIGN.NO_VEHICLES",
+        "GB.SIGN.NO_CARS_MOTORCYCLES",
+        "GB.SIGN.NO_MOTORCYCLES"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/no_motor_vehicles.png",
+        "content/countries/gb/signs/no_vehicles.png",
+        "content/countries/gb/signs/no_cars_motorcycles.png",
+        "content/countries/gb/signs/no_motorcycles.png"
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: No motor vehicles. Do not drive any motor vehicle past this sign.",
+      "ruleIds": [
+        "GB.BUS.ONLY_ROADS"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_no_cars_motorcycles_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (No cars or motorcycles) mean?",
+      "image": "content/countries/gb/signs/no_cars_motorcycles.png",
+      "options": [
+        "Cars, vans, lorries, and motorcycles must not enter.",
+        "Solo motorcycles are not allowed past this sign.",
+        "No vehicles are allowed except pedal cycles being pushed.",
+        "Cars and motorcycles must not enter, though buses or goods vehicles may."
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Do not enter if you are driving a car or motorcycle.",
+      "ruleIds": [
+        "GB.BUS.ONLY_ROADS"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_no_cars_motorcycles_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Cars and motorcycles must not enter, though buses or goods vehicles may.",
+      "image": "content/countries/gb/signs/no_cars_motorcycles.png",
+      "options": [
+        "GB.SIGN.NO_MOTOR_VEHICLES",
+        "GB.SIGN.NO_CARS_MOTORCYCLES",
+        "GB.SIGN.NO_MOTORCYCLES",
+        "GB.SIGN.NO_VEHICLES"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/no_motor_vehicles.png",
+        "content/countries/gb/signs/no_cars_motorcycles.png",
+        "content/countries/gb/signs/no_motorcycles.png",
+        "content/countries/gb/signs/no_vehicles.png"
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: No cars or motorcycles. Do not enter if you are driving a car or motorcycle.",
+      "ruleIds": [
+        "GB.BUS.ONLY_ROADS"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_no_motorcycles_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (No motorcycles) mean?",
+      "image": "content/countries/gb/signs/no_motorcycles.png",
+      "options": [
+        "Cars, vans, lorries, and motorcycles must not enter.",
+        "Pedal cyclists must not ride past this sign.",
+        "Solo motorcycles are not allowed past this sign.",
+        "Bus lane sign without a motorcycle symbol means motorcycles are banned."
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: Cars may enter, but motorcycles must not.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_no_motorcycles_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Solo motorcycles are not allowed past this sign.",
+      "image": "content/countries/gb/signs/no_motorcycles.png",
+      "options": [
+        "GB.SIGN.NO_MOTORCYCLES",
+        "GB.SIGN.NO_MOTOR_VEHICLES",
+        "GB.SIGN.NO_CYCLING",
+        "GB.SIGN.NO_MOTORCYCLES_BUS_LANE"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/no_motorcycles.png",
+        "content/countries/gb/signs/no_motor_vehicles.png",
+        "content/countries/gb/signs/no_cycling.png",
+        "content/countries/gb/signs/no_motorcycles_bus_lane.png"
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: No motorcycles. Cars may enter, but motorcycles must not.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_no_overtaking_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (No overtaking) mean?",
+      "image": "content/countries/gb/signs/no_overtaking.png",
+      "options": [
+        "You must not overtake moving motor vehicles past this sign.",
+        "The no-overtaking restriction ends here.",
+        "Cars, vans, lorries, and motorcycles must not enter.",
+        "You must give way to vehicles coming towards you on a narrow road."
+      ],
+      "answer": 0,
+      "reason": "Rule 167: Stay in your lane behind the vehicle ahead.",
+      "ruleIds": [
+        "GB.OVT.NO_OVERTAKING"
+      ],
+      "hcRule": "Rule 167"
+    },
+    {
+      "id": "sign_no_overtaking_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? You must not overtake moving motor vehicles past this sign.",
+      "image": "content/countries/gb/signs/no_overtaking.png",
+      "options": [
+        "GB.SIGN.END_NO_OVERTAKING",
+        "GB.SIGN.NO_MOTOR_VEHICLES",
+        "GB.SIGN.NO_OVERTAKING",
+        "GB.SIGN.GIVE_WAY_ONCOMING"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/end_no_overtaking.png",
+        "content/countries/gb/signs/no_motor_vehicles.png",
+        "content/countries/gb/signs/no_overtaking.png",
+        "content/countries/gb/signs/give_way_oncoming.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 167: No overtaking. Stay in your lane behind the vehicle ahead.",
+      "ruleIds": [
+        "GB.OVT.NO_OVERTAKING"
+      ],
+      "hcRule": "Rule 167"
+    },
+    {
+      "id": "sign_no_right_turn_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (No right turn) mean?",
+      "image": "content/countries/gb/signs/no_right_turn.png",
+      "options": [
+        "You must not turn left at the junction ahead.",
+        "You must not turn right at the junction ahead.",
+        "You must not turn round to face the opposite way.",
+        "You must turn right in the direction of the arrow."
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Go straight ahead or turn left instead.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE",
+        "GB.JCT.TURN_FAR_POSITION"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_no_right_turn_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? You must not turn right at the junction ahead.",
+      "image": "content/countries/gb/signs/no_right_turn.png",
+      "options": [
+        "GB.SIGN.NO_LEFT_TURN",
+        "GB.SIGN.NO_U_TURNS",
+        "GB.SIGN.TURN_RIGHT_ONLY",
+        "GB.SIGN.NO_RIGHT_TURN"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/no_left_turn.png",
+        "content/countries/gb/signs/no_u_turns.png",
+        "content/countries/gb/signs/turn_right_only.png",
+        "content/countries/gb/signs/no_right_turn.png"
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: No right turn. Go straight ahead or turn left instead.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE",
+        "GB.JCT.TURN_FAR_POSITION"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_no_left_turn_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (No left turn) mean?",
+      "image": "content/countries/gb/signs/no_left_turn.png",
+      "options": [
+        "You must not turn right at the junction ahead.",
+        "You must not turn round to face the opposite way.",
+        "You must turn left in the direction of the arrow.",
+        "You must not turn left at the junction ahead."
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Go straight ahead or turn right instead.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE",
+        "GB.JCT.TURN_NEAR"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_no_left_turn_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? You must not turn left at the junction ahead.",
+      "image": "content/countries/gb/signs/no_left_turn.png",
+      "options": [
+        "GB.SIGN.NO_RIGHT_TURN",
+        "GB.SIGN.NO_LEFT_TURN",
+        "GB.SIGN.NO_U_TURNS",
+        "GB.SIGN.TURN_LEFT_ONLY"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/no_right_turn.png",
+        "content/countries/gb/signs/no_left_turn.png",
+        "content/countries/gb/signs/no_u_turns.png",
+        "content/countries/gb/signs/turn_left_only.png"
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: No left turn. Go straight ahead or turn right instead.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE",
+        "GB.JCT.TURN_NEAR"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_no_u_turns_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (No U-turns) mean?",
+      "image": "content/countries/gb/signs/no_u_turns.png",
+      "options": [
+        "You must not turn right at the junction ahead.",
+        "You must not turn round to face the opposite way.",
+        "You must not turn left at the junction ahead.",
+        "Traffic on this street travels only in the direction of the arrow."
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Drive on and find a safe side road or roundabout later.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_no_u_turns_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? You must not turn round to face the opposite way.",
+      "image": "content/countries/gb/signs/no_u_turns.png",
+      "options": [
+        "GB.SIGN.NO_RIGHT_TURN",
+        "GB.SIGN.NO_LEFT_TURN",
+        "GB.SIGN.ONE_WAY",
+        "GB.SIGN.NO_U_TURNS"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/no_right_turn.png",
+        "content/countries/gb/signs/no_left_turn.png",
+        "content/countries/gb/signs/one_way.png",
+        "content/countries/gb/signs/no_u_turns.png"
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: No U-turns. Drive on and find a safe side road or roundabout later.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_end_no_overtaking_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (End of no overtaking zone) mean?",
+      "image": "content/countries/gb/signs/end_no_overtaking.png",
+      "options": [
+        "You must not overtake moving motor vehicles past this sign.",
+        "The no-overtaking restriction ends here.",
+        "National speed limit applies: 60 mph single road, 70 mph divided highway.",
+        "The 20 mph zone ends here and a higher limit starts."
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: You may overtake again only when the road ahead is clear.",
+      "ruleIds": [
+        "GB.OVT.NO_OVERTAKING"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_end_no_overtaking_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? The no-overtaking restriction ends here.",
+      "image": "content/countries/gb/signs/end_no_overtaking.png",
+      "options": [
+        "GB.SIGN.NO_OVERTAKING",
+        "GB.SIGN.NATIONAL_SPEED_LIMIT",
+        "GB.SIGN.ZONE_20_END",
+        "GB.SIGN.END_NO_OVERTAKING"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/no_overtaking.png",
+        "content/countries/gb/signs/national_speed_limit.png",
+        "content/countries/gb/signs/zone_20_end.png",
+        "content/countries/gb/signs/end_no_overtaking.png"
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: End of no overtaking zone. You may overtake again only when the road ahead is clear.",
+      "ruleIds": [
+        "GB.OVT.NO_OVERTAKING"
+      ],
+      "hcRule": "Traffic signs"
+    }
+  ]
+}

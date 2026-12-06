@@ -1,0 +1,427 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "signs_vehicle_and_size_bans",
+  "title": "Signs: Vehicle type and size limits",
+  "questions": [
+    {
+      "id": "sign_no_hgv_over_weight_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (No goods vehicles over weight shown) mean?",
+      "image": "content/countries/gb/signs/no_hgv_over_weight.png",
+      "options": [
+        "Vehicles over 7.5 tonnes maximum gross weight are banned.",
+        "Vehicles heavier than the limit shown must not cross this weak bridge.",
+        "Goods vehicles heavier than the weight shown must not enter.",
+        "Buses and coaches with over eight passenger seats must not enter."
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: Check your vehicle weight before entering.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_no_hgv_over_weight_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Goods vehicles heavier than the weight shown must not enter.",
+      "image": "content/countries/gb/signs/no_hgv_over_weight.png",
+      "options": [
+        "GB.SIGN.NO_HGV_OVER_WEIGHT",
+        "GB.SIGN.WEIGHT_LIMIT",
+        "GB.SIGN.WEAK_BRIDGE_WEIGHT",
+        "GB.SIGN.NO_BUSES"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/no_hgv_over_weight.png",
+        "content/countries/gb/signs/weight_limit.png",
+        "content/countries/gb/signs/weak_bridge_weight.png",
+        "content/countries/gb/signs/no_buses.png"
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: No goods vehicles over weight shown. Check your vehicle weight before entering.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_no_buses_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (No buses) mean?",
+      "image": "content/countries/gb/signs/no_buses.png",
+      "options": [
+        "Lane reserved for buses, cycles, and taxis during the times shown.",
+        "Goods vehicles heavier than the weight shown must not enter.",
+        "Only buses and pedal cycles may enter this street or gate.",
+        "Buses and coaches with over eight passenger seats must not enter."
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Other traffic may enter if no other restriction applies.",
+      "ruleIds": [
+        "GB.BUS.ONLY_ROADS"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_no_buses_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Buses and coaches with over eight passenger seats must not enter.",
+      "image": "content/countries/gb/signs/no_buses.png",
+      "options": [
+        "GB.SIGN.BUS_LANE",
+        "GB.SIGN.NO_BUSES",
+        "GB.SIGN.NO_HGV_OVER_WEIGHT",
+        "GB.SIGN.BUSES_CYCLES_ONLY"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/bus_lane.png",
+        "content/countries/gb/signs/no_buses.png",
+        "content/countries/gb/signs/no_hgv_over_weight.png",
+        "content/countries/gb/signs/buses_cycles_only.png"
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: No buses. Other traffic may enter if no other restriction applies.",
+      "ruleIds": [
+        "GB.BUS.ONLY_ROADS"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_no_caravans_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (No towed caravans) mean?",
+      "image": "content/countries/gb/signs/no_caravans.png",
+      "options": [
+        "Vehicles towing any trailer are banned past this sign.",
+        "Vehicles towing a caravan are not allowed past this sign.",
+        "Vehicles or combinations longer than shown must not enter.",
+        "Goods vehicles heavier than the weight shown must not enter."
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Take an alternative route if towing a caravan.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_no_caravans_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Vehicles towing a caravan are not allowed past this sign.",
+      "image": "content/countries/gb/signs/no_caravans.png",
+      "options": [
+        "GB.SIGN.NO_TRAILERS",
+        "GB.SIGN.LENGTH_LIMIT",
+        "GB.SIGN.NO_HGV_OVER_WEIGHT",
+        "GB.SIGN.NO_CARAVANS"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/no_trailers.png",
+        "content/countries/gb/signs/length_limit.png",
+        "content/countries/gb/signs/no_hgv_over_weight.png",
+        "content/countries/gb/signs/no_caravans.png"
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: No towed caravans. Take an alternative route if towing a caravan.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_no_cycling_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (No cycling) mean?",
+      "image": "content/countries/gb/signs/no_cycling.png",
+      "options": [
+        "Route reserved strictly for pedal cyclists.",
+        "Pedal cyclists must not ride past this sign.",
+        "People on foot must not walk past this sign.",
+        "Solo motorcycles are not allowed past this sign."
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Dismount and push your bicycle if you continue on foot.",
+      "ruleIds": [
+        "GB.VRU.CYCLE_LANE_SOLID"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_no_cycling_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Pedal cyclists must not ride past this sign.",
+      "image": "content/countries/gb/signs/no_cycling.png",
+      "options": [
+        "GB.SIGN.CYCLES_ONLY",
+        "GB.SIGN.NO_PEDESTRIANS",
+        "GB.SIGN.NO_MOTORCYCLES",
+        "GB.SIGN.NO_CYCLING"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/cycles_only.png",
+        "content/countries/gb/signs/no_pedestrians.png",
+        "content/countries/gb/signs/no_motorcycles.png",
+        "content/countries/gb/signs/no_cycling.png"
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: No cycling. Dismount and push your bicycle if you continue on foot.",
+      "ruleIds": [
+        "GB.VRU.CYCLE_LANE_SOLID"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_no_pedestrians_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (No pedestrians) mean?",
+      "image": "content/countries/gb/signs/no_pedestrians.png",
+      "options": [
+        "People on foot must not walk past this sign.",
+        "Pedal cyclists must not ride past this sign.",
+        "People may be walking in the road because there is no pavement.",
+        "No vehicles are allowed except pedal cycles being pushed."
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: Do not walk along this road; use a footway or other route.",
+      "ruleIds": [
+        "GB.VRU.PASS_PEDESTRIAN"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_no_pedestrians_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? People on foot must not walk past this sign.",
+      "image": "content/countries/gb/signs/no_pedestrians.png",
+      "options": [
+        "GB.SIGN.NO_CYCLING",
+        "GB.SIGN.PEDESTRIANS_IN_ROAD",
+        "GB.SIGN.NO_PEDESTRIANS",
+        "GB.SIGN.NO_VEHICLES"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/no_cycling.png",
+        "content/countries/gb/signs/pedestrians_in_road.png",
+        "content/countries/gb/signs/no_pedestrians.png",
+        "content/countries/gb/signs/no_vehicles.png"
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: No pedestrians. Do not walk along this road; use a footway or other route.",
+      "ruleIds": [
+        "GB.VRU.PASS_PEDESTRIAN"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_no_horse_drawn_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (No horse-drawn vehicles) mean?",
+      "image": "content/countries/gb/signs/no_horse_drawn.png",
+      "options": [
+        "Horse-drawn vehicles are banned from this road.",
+        "Unfenced moorland or common ahead with loose horses or ponies.",
+        "No vehicles are allowed except pedal cycles being pushed.",
+        "Vehicles towing a caravan are not allowed past this sign."
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: Drivers of horse-drawn vehicles must take another route.",
+      "ruleIds": [
+        "GB.VRU.PASS_HORSE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_no_horse_drawn_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Horse-drawn vehicles are banned from this road.",
+      "image": "content/countries/gb/signs/no_horse_drawn.png",
+      "options": [
+        "GB.SIGN.HORSES_PONIES",
+        "GB.SIGN.NO_VEHICLES",
+        "GB.SIGN.NO_HORSE_DRAWN",
+        "GB.SIGN.NO_CARAVANS"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/horses_ponies.png",
+        "content/countries/gb/signs/no_vehicles.png",
+        "content/countries/gb/signs/no_horse_drawn.png",
+        "content/countries/gb/signs/no_caravans.png"
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: No horse-drawn vehicles. Drivers of horse-drawn vehicles must take another route.",
+      "ruleIds": [
+        "GB.VRU.PASS_HORSE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_no_explosives_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (No vehicles carrying explosives) mean?",
+      "image": "content/countries/gb/signs/no_explosives.png",
+      "options": [
+        "Goods vehicles heavier than the weight shown must not enter.",
+        "A road tunnel lies ahead.",
+        "No vehicles are allowed except pedal cycles being pushed.",
+        "Vehicles carrying dangerous goods or explosives must not enter."
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Keep dangerous loads away from this tunnel or road.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_no_explosives_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Vehicles carrying dangerous goods or explosives must not enter.",
+      "image": "content/countries/gb/signs/no_explosives.png",
+      "options": [
+        "GB.SIGN.NO_HGV_OVER_WEIGHT",
+        "GB.SIGN.NO_EXPLOSIVES",
+        "GB.SIGN.TUNNEL_AHEAD",
+        "GB.SIGN.NO_VEHICLES"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/no_hgv_over_weight.png",
+        "content/countries/gb/signs/no_explosives.png",
+        "content/countries/gb/signs/tunnel_ahead.png",
+        "content/countries/gb/signs/no_vehicles.png"
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: No vehicles carrying explosives. Keep dangerous loads away from this tunnel or road.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_width_limit_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Width limit 6 ft 6 in) mean?",
+      "image": "content/countries/gb/signs/width_limit.png",
+      "options": [
+        "Vehicles taller than the height shown must not pass under.",
+        "Vehicles wider than 6 feet 6 inches (including mirrors) must not enter.",
+        "Vehicles or combinations longer than shown must not enter.",
+        "The road becomes narrower on both sides ahead."
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Check your vehicle width before entering this narrow gap.",
+      "ruleIds": [
+        "GB.RUR.SINGLE_TRACK"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_width_limit_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Vehicles wider than 6 feet 6 inches (including mirrors) must not enter.",
+      "image": "content/countries/gb/signs/width_limit.png",
+      "options": [
+        "GB.SIGN.HEIGHT_LIMIT",
+        "GB.SIGN.LENGTH_LIMIT",
+        "GB.SIGN.ROAD_NARROWS_BOTH",
+        "GB.SIGN.WIDTH_LIMIT"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/height_limit.png",
+        "content/countries/gb/signs/length_limit.png",
+        "content/countries/gb/signs/road_narrows_both.png",
+        "content/countries/gb/signs/width_limit.png"
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Width limit 6 ft 6 in. Check your vehicle width before entering this narrow gap.",
+      "ruleIds": [
+        "GB.RUR.SINGLE_TRACK"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_height_limit_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Height limit 14 ft 6 in) mean?",
+      "image": "content/countries/gb/signs/height_limit.png",
+      "options": [
+        "Vehicles wider than 6 feet 6 inches (including mirrors) must not enter.",
+        "A low bridge ahead restricts vehicle height.",
+        "Headroom at the arch bridge is greatest in the centre.",
+        "Vehicles taller than the height shown must not pass under."
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Know your vehicle height and turn back if too tall.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_height_limit_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Vehicles taller than the height shown must not pass under.",
+      "image": "content/countries/gb/signs/height_limit.png",
+      "options": [
+        "GB.SIGN.WIDTH_LIMIT",
+        "GB.SIGN.HEIGHT_LIMIT",
+        "GB.SIGN.LOW_BRIDGE_ARCH",
+        "GB.SIGN.LOW_BRIDGE_WIDTH"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/width_limit.png",
+        "content/countries/gb/signs/height_limit.png",
+        "content/countries/gb/signs/low_bridge_arch.png",
+        "content/countries/gb/signs/low_bridge_width.png"
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Height limit 14 ft 6 in. Know your vehicle height and turn back if too tall.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_weight_limit_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Maximum gross weight 7.5 tonnes) mean?",
+      "image": "content/countries/gb/signs/weight_limit.png",
+      "options": [
+        "Goods vehicles heavier than the weight shown must not enter.",
+        "Vehicles over 7.5 tonnes maximum gross weight are banned.",
+        "Vehicles heavier than the limit shown must not cross this weak bridge.",
+        "Vehicles with an axle weight above the limit shown must not enter."
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Heavy vehicles must use another route.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_weight_limit_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Vehicles over 7.5 tonnes maximum gross weight are banned.",
+      "image": "content/countries/gb/signs/weight_limit.png",
+      "options": [
+        "GB.SIGN.NO_HGV_OVER_WEIGHT",
+        "GB.SIGN.WEAK_BRIDGE_WEIGHT",
+        "GB.SIGN.AXLE_WEIGHT_LIMIT",
+        "GB.SIGN.WEIGHT_LIMIT"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/no_hgv_over_weight.png",
+        "content/countries/gb/signs/weak_bridge_weight.png",
+        "content/countries/gb/signs/axle_weight_limit.png",
+        "content/countries/gb/signs/weight_limit.png"
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Maximum gross weight 7.5 tonnes. Heavy vehicles must use another route.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    }
+  ]
+}

@@ -1,0 +1,431 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "signs_information_facilities_and_routes",
+  "title": "Signs: Information signs: facilities and cycle routes",
+  "questions": [
+    {
+      "id": "sign_layby_ahead_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Lay-by ahead) mean?",
+      "image": "content/countries/gb/signs/layby_ahead.png",
+      "options": [
+        "Marks a public car park or designated parking area.",
+        "Widened bay on a narrow single-track road for vehicles to pass.",
+        "Orange SOS sign marks a safe bay on an all-lane-running smart motorway.",
+        "Off-road lay-by ahead where you can stop safely off the road."
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Use lay-bys to rest or check your route off the main road.",
+      "ruleIds": [
+        "GB.BRK.SAFE_PLACE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_layby_ahead_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Off-road lay-by ahead where you can stop safely off the road.",
+      "image": "content/countries/gb/signs/layby_ahead.png",
+      "options": [
+        "GB.SIGN.PARKING_BLUE_P",
+        "GB.SIGN.LAYBY_AHEAD",
+        "GB.SIGN.PASSING_PLACE_WHITE",
+        "GB.SIGN.EMERGENCY_REFUGE_AREA"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/parking_blue_p.png",
+        "content/countries/gb/signs/layby_ahead.png",
+        "content/countries/gb/signs/passing_place_white.png",
+        "content/countries/gb/signs/emergency_refuge_area.png"
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Lay-by ahead. Use lay-bys to rest or check your route off the main road.",
+      "ruleIds": [
+        "GB.BRK.SAFE_PLACE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_tourist_attraction_brown_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Tourist attraction sign) mean?",
+      "image": "content/countries/gb/signs/tourist_attraction_brown.png",
+      "options": [
+        "Brown direction board pointing to a tourist venue or heritage site.",
+        "Off-road parking with picnic tables ahead.",
+        "Green background with white lettering marks a primary A-road route.",
+        "Brown sign directing visitors to a museum, castle, or attraction."
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Follow brown signs for tourist sites and visitor parking.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_tourist_attraction_brown_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Brown sign directing visitors to a museum, castle, or attraction.",
+      "image": "content/countries/gb/signs/tourist_attraction_brown.png",
+      "options": [
+        "GB.SIGN.TOURIST_DIRECTION_BROWN",
+        "GB.SIGN.TOURIST_ATTRACTION_BROWN",
+        "GB.SIGN.PICNIC_AREA",
+        "GB.SIGN.PRIMARY_ROUTE_GREEN"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/tourist_direction_brown.png",
+        "content/countries/gb/signs/tourist_attraction_brown.png",
+        "content/countries/gb/signs/picnic_area.png",
+        "content/countries/gb/signs/primary_route_green.png"
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Tourist attraction sign. Follow brown signs for tourist sites and visitor parking.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_picnic_area_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Picnic area ahead) mean?",
+      "image": "content/countries/gb/signs/picnic_area.png",
+      "options": [
+        "Off-road lay-by ahead where you can stop safely off the road.",
+        "Brown sign directing visitors to a museum, castle, or attraction.",
+        "Marks a public car park or designated parking area.",
+        "Off-road parking with picnic tables ahead."
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Signal early before turning off into the picnic area.",
+      "ruleIds": [
+        "GB.SIG.TIMELY"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_picnic_area_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Off-road parking with picnic tables ahead.",
+      "image": "content/countries/gb/signs/picnic_area.png",
+      "options": [
+        "GB.SIGN.LAYBY_AHEAD",
+        "GB.SIGN.PICNIC_AREA",
+        "GB.SIGN.TOURIST_ATTRACTION_BROWN",
+        "GB.SIGN.PARKING_BLUE_P"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/layby_ahead.png",
+        "content/countries/gb/signs/picnic_area.png",
+        "content/countries/gb/signs/tourist_attraction_brown.png",
+        "content/countries/gb/signs/parking_blue_p.png"
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Picnic area ahead. Signal early before turning off into the picnic area.",
+      "ruleIds": [
+        "GB.SIG.TIMELY"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_emergency_phone_sign_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Emergency telephone ahead) mean?",
+      "image": "content/countries/gb/signs/emergency_phone_sign.png",
+      "options": [
+        "Points to the nearest emergency roadside telephone.",
+        "Orange SOS sign marks a safe bay on an all-lane-running smart motorway.",
+        "Off-road lay-by ahead where you can stop safely off the road.",
+        "Shows distance to the next motorway service area for rest and fuel."
+      ],
+      "answer": 0,
+      "reason": "Rule 275: Walk behind the barrier towards the arrow if you break down.",
+      "ruleIds": [
+        "GB.BRK.GO_LEFT",
+        "GB.BRK.SAFE_PLACE"
+      ],
+      "hcRule": "Rule 275"
+    },
+    {
+      "id": "sign_emergency_phone_sign_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Points to the nearest emergency roadside telephone.",
+      "image": "content/countries/gb/signs/emergency_phone_sign.png",
+      "options": [
+        "GB.SIGN.EMERGENCY_REFUGE_AREA",
+        "GB.SIGN.LAYBY_AHEAD",
+        "GB.SIGN.EMERGENCY_PHONE_SIGN",
+        "GB.SIGN.MWY_SERVICES_AHEAD"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/emergency_refuge_area.png",
+        "content/countries/gb/signs/layby_ahead.png",
+        "content/countries/gb/signs/emergency_phone_sign.png",
+        "content/countries/gb/signs/mwy_services_ahead.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 275: Emergency telephone ahead. Walk behind the barrier towards the arrow if you break down.",
+      "ruleIds": [
+        "GB.BRK.GO_LEFT",
+        "GB.BRK.SAFE_PLACE"
+      ],
+      "hcRule": "Rule 275"
+    },
+    {
+      "id": "sign_fuel_station_sign_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Fuel or petrol station ahead) mean?",
+      "image": "content/countries/gb/signs/fuel_station_sign.png",
+      "options": [
+        "Parking area with electric vehicle charging bays ahead.",
+        "Shows distance to the next motorway service area for rest and fuel.",
+        "Off-road lay-by ahead where you can stop safely off the road.",
+        "Fuel filling station available at the next junction or services."
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Plan fuel stops early on rural or motorway journeys.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_fuel_station_sign_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Fuel filling station available at the next junction or services.",
+      "image": "content/countries/gb/signs/fuel_station_sign.png",
+      "options": [
+        "GB.SIGN.EV_CHARGING_SIGN",
+        "GB.SIGN.FUEL_STATION_SIGN",
+        "GB.SIGN.MWY_SERVICES_AHEAD",
+        "GB.SIGN.LAYBY_AHEAD"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/ev_charging_sign.png",
+        "content/countries/gb/signs/fuel_station_sign.png",
+        "content/countries/gb/signs/mwy_services_ahead.png",
+        "content/countries/gb/signs/layby_ahead.png"
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Fuel or petrol station ahead. Plan fuel stops early on rural or motorway journeys.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_ev_charging_sign_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Electric vehicle charging point) mean?",
+      "image": "content/countries/gb/signs/ev_charging_sign.png",
+      "options": [
+        "Bay reserved for electric vehicles while charging.",
+        "Fuel filling station available at the next junction or services.",
+        "Parking area with electric vehicle charging bays ahead.",
+        "Marks a public car park or designated parking area."
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: Look for marked EV bays if you need to charge.",
+      "ruleIds": [
+        "GB.PRK.BAYS"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_ev_charging_sign_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Parking area with electric vehicle charging bays ahead.",
+      "image": "content/countries/gb/signs/ev_charging_sign.png",
+      "options": [
+        "GB.SIGN.EV_CHARGING_SIGN",
+        "GB.SIGN.EV_CHARGING_BAY",
+        "GB.SIGN.FUEL_STATION_SIGN",
+        "GB.SIGN.PARKING_BLUE_P"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/ev_charging_sign.png",
+        "content/countries/gb/signs/ev_charging_bay.png",
+        "content/countries/gb/signs/fuel_station_sign.png",
+        "content/countries/gb/signs/parking_blue_p.png"
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: Electric vehicle charging point. Look for marked EV bays if you need to charge.",
+      "ruleIds": [
+        "GB.PRK.BAYS"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_cycle_route_number_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Numbered cycle route sign) mean?",
+      "image": "content/countries/gb/signs/cycle_route_number.png",
+      "options": [
+        "Red route badge shows a National Cycle Network route.",
+        "Shows direction and route number for pedal cyclists.",
+        "Indicates a recommended route for cyclists, shared with other traffic.",
+        "Pedal cyclists may cross or join the road ahead."
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Drivers should watch for cyclists following signed cycle routes.",
+      "ruleIds": [
+        "GB.VRU.PASS_CYCLIST"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_cycle_route_number_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Shows direction and route number for pedal cyclists.",
+      "image": "content/countries/gb/signs/cycle_route_number.png",
+      "options": [
+        "GB.SIGN.NATIONAL_CYCLE_NET",
+        "GB.SIGN.RECOMMENDED_CYCLE_ROUTE",
+        "GB.SIGN.CYCLE_ROUTE_AHEAD",
+        "GB.SIGN.CYCLE_ROUTE_NUMBER"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/national_cycle_net.png",
+        "content/countries/gb/signs/recommended_cycle_route.png",
+        "content/countries/gb/signs/cycle_route_ahead.png",
+        "content/countries/gb/signs/cycle_route_number.png"
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Numbered cycle route sign. Drivers should watch for cyclists following signed cycle routes.",
+      "ruleIds": [
+        "GB.VRU.PASS_CYCLIST"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_national_cycle_net_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (National Cycle Network route) mean?",
+      "image": "content/countries/gb/signs/national_cycle_net.png",
+      "options": [
+        "Red route badge shows a National Cycle Network route.",
+        "Shows direction and route number for pedal cyclists.",
+        "Indicates a recommended route for cyclists, shared with other traffic.",
+        "Route reserved strictly for pedal cyclists."
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: Expect cyclists along or crossing roads on this network.",
+      "ruleIds": [
+        "GB.VRU.PASS_CYCLIST"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_national_cycle_net_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Red route badge shows a National Cycle Network route.",
+      "image": "content/countries/gb/signs/national_cycle_net.png",
+      "options": [
+        "GB.SIGN.CYCLE_ROUTE_NUMBER",
+        "GB.SIGN.RECOMMENDED_CYCLE_ROUTE",
+        "GB.SIGN.NATIONAL_CYCLE_NET",
+        "GB.SIGN.CYCLES_ONLY"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/cycle_route_number.png",
+        "content/countries/gb/signs/recommended_cycle_route.png",
+        "content/countries/gb/signs/national_cycle_net.png",
+        "content/countries/gb/signs/cycles_only.png"
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: National Cycle Network route. Expect cyclists along or crossing roads on this network.",
+      "ruleIds": [
+        "GB.VRU.PASS_CYCLIST"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_public_footpath_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Public footpath or bridleway) mean?",
+      "image": "content/countries/gb/signs/public_footpath.png",
+      "options": [
+        "Indicates a recommended route for cyclists, shared with other traffic.",
+        "People may be walking in the road because there is no pavement.",
+        "Fingerpost marking a public footpath or bridleway off the road.",
+        "Riders on horseback may be on or crossing the road ahead."
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: Watch for walkers or horse riders crossing near the path.",
+      "ruleIds": [
+        "GB.VRU.PASS_PEDESTRIAN",
+        "GB.VRU.PASS_HORSE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_public_footpath_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Fingerpost marking a public footpath or bridleway off the road.",
+      "image": "content/countries/gb/signs/public_footpath.png",
+      "options": [
+        "GB.SIGN.PUBLIC_FOOTPATH",
+        "GB.SIGN.RECOMMENDED_CYCLE_ROUTE",
+        "GB.SIGN.PEDESTRIANS_IN_ROAD",
+        "GB.SIGN.ACCOMPANIED_HORSES"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/public_footpath.png",
+        "content/countries/gb/signs/recommended_cycle_route.png",
+        "content/countries/gb/signs/pedestrians_in_road.png",
+        "content/countries/gb/signs/accompanied_horses.png"
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: Public footpath or bridleway. Watch for walkers or horse riders crossing near the path.",
+      "ruleIds": [
+        "GB.VRU.PASS_PEDESTRIAN",
+        "GB.VRU.PASS_HORSE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_recommended_cycle_route_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Recommended route for pedal cycles) mean?",
+      "image": "content/countries/gb/signs/recommended_cycle_route.png",
+      "options": [
+        "Indicates a recommended route for cyclists, shared with other traffic.",
+        "Route reserved strictly for pedal cyclists.",
+        "Shows direction and route number for pedal cyclists.",
+        "Red route badge shows a National Cycle Network route."
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: Give cyclists plenty of room along recommended cycle streets.",
+      "ruleIds": [
+        "GB.VRU.PASS_CYCLIST"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_recommended_cycle_route_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Indicates a recommended route for cyclists, shared with other traffic.",
+      "image": "content/countries/gb/signs/recommended_cycle_route.png",
+      "options": [
+        "GB.SIGN.CYCLES_ONLY",
+        "GB.SIGN.CYCLE_ROUTE_NUMBER",
+        "GB.SIGN.RECOMMENDED_CYCLE_ROUTE",
+        "GB.SIGN.NATIONAL_CYCLE_NET"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/cycles_only.png",
+        "content/countries/gb/signs/cycle_route_number.png",
+        "content/countries/gb/signs/recommended_cycle_route.png",
+        "content/countries/gb/signs/national_cycle_net.png"
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: Recommended route for pedal cycles. Give cyclists plenty of room along recommended cycle streets.",
+      "ruleIds": [
+        "GB.VRU.PASS_CYCLIST"
+      ],
+      "hcRule": "Traffic signs"
+    }
+  ]
+}

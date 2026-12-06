@@ -3,15 +3,15 @@
   "id": "gb-s8-50-mock-test-c-birmingham",
   "stage": 8,
   "order": 50,
-  "title": "Mock test C: Birmingham",
+  "title": "Mock test C: Coventry",
   "titleKey": "lesson.gb-s8-50-mock-test-c-birmingham.title",
   "difficulty": 3,
   "estimatedMinutes": 15,
-  "summary": "Take a full Birmingham city-centre mock test on connected lap routes.",
+  "summary": "Take a full Coventry city-centre mock test on connected lap routes.",
   "freeTier": false,
   "learnCard": {
     "blocks": [
-      "Mock test C runs on Birmingham city-centre lap routes with real bus lanes.",
+      "Mock test C runs on Coventry city-centre lap routes with real bus lanes.",
       "Stay within 15 driving faults and zero serious or dangerous faults.",
       "Follow crossings, speed limits, and roundabout lanes without coaching prompts."
     ],
@@ -33,9 +33,9 @@
   "scenarios": [
     {
       "id": "s8_50_mock_c_bham_city",
-      "course": "birmingham-centre",
+      "course": "coventry",
       "anchor": "start",
-      "goal": "Drive the Birmingham city lap with at most 15 driving faults and zero serious faults.",
+      "goal": "Drive the Coventry city lap with at most 15 driving faults and zero serious faults.",
       "rulesJudged": [
         "GB.POS.KEEP_LEFT",
         "GB.BUS.LANE_HOURS",
@@ -58,9 +58,9 @@
     },
     {
       "id": "s8_50_mock_c_bham_rbt",
-      "course": "birmingham-centre",
-      "anchor": "join",
-      "goal": "Complete the Birmingham roundabout lap following independent route directions.",
+      "course": "coventry",
+      "anchor": "start",
+      "goal": "Complete the Coventry roundabout lap following independent route directions.",
       "rulesJudged": [
         "GB.RBT.STAY_IN_LANE",
         "GB.RBT.GIVE_WAY_RIGHT",

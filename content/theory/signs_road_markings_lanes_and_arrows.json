@@ -1,0 +1,435 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "signs_road_markings_lanes_and_arrows",
+  "title": "Signs: Lane arrows and painted road text",
+  "questions": [
+    {
+      "id": "sign_mini_roundabout_marking_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Mini-roundabout white circle marking) mean?",
+      "image": "content/countries/gb/signs/mini_roundabout_marking.png",
+      "options": [
+        "Painted white disc in the centre of a mini-roundabout.",
+        "You must pass clockwise around the central marking and give way right.",
+        "Warns of a mini-roundabout ahead where space to turn is tight.",
+        "You are approaching a roundabout."
+      ],
+      "answer": 0,
+      "reason": "Rule 188: Drive around the white disc clockwise and avoid driving over it.",
+      "ruleIds": [
+        "GB.RBT.MINI",
+        "GB.RBT.GIVE_WAY_RIGHT"
+      ],
+      "hcRule": "Rule 188"
+    },
+    {
+      "id": "sign_mini_roundabout_marking_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Painted white disc in the centre of a mini-roundabout.",
+      "image": "content/countries/gb/signs/mini_roundabout_marking.png",
+      "options": [
+        "GB.SIGN.MINI_ROUNDABOUT_ORDER",
+        "GB.SIGN.MINI_ROUNDABOUT_WARNING",
+        "GB.SIGN.MINI_ROUNDABOUT_MARKING",
+        "GB.SIGN.ROUNDABOUT_AHEAD"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/mini_roundabout_order.png",
+        "content/countries/gb/signs/mini_roundabout_warning.png",
+        "content/countries/gb/signs/mini_roundabout_marking.png",
+        "content/countries/gb/signs/roundabout_ahead.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 188: Mini-roundabout white circle marking. Drive around the white disc clockwise and avoid driving over it.",
+      "ruleIds": [
+        "GB.RBT.MINI",
+        "GB.RBT.GIVE_WAY_RIGHT"
+      ],
+      "hcRule": "Rule 188"
+    },
+    {
+      "id": "sign_lane_arrow_ahead_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Directional lane arrow: ahead) mean?",
+      "image": "content/countries/gb/signs/lane_arrow_ahead.png",
+      "options": [
+        "White curved arrow showing the lane is for turning left or right.",
+        "White arrow painted on the road showing that this lane goes ahead.",
+        "Deflected white arrow warning drivers to move back left after overtaking.",
+        "You must drive straight ahead only."
+      ],
+      "answer": 1,
+      "reason": "Rule 133: Follow the lane direction shown by the arrow.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Rule 133"
+    },
+    {
+      "id": "sign_lane_arrow_ahead_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? White arrow painted on the road showing that this lane goes ahead.",
+      "image": "content/countries/gb/signs/lane_arrow_ahead.png",
+      "options": [
+        "GB.SIGN.LANE_ARROW_TURN",
+        "GB.SIGN.LANE_DROP_ARROW",
+        "GB.SIGN.AHEAD_ONLY",
+        "GB.SIGN.LANE_ARROW_AHEAD"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/lane_arrow_turn.png",
+        "content/countries/gb/signs/lane_drop_arrow.png",
+        "content/countries/gb/signs/ahead_only.png",
+        "content/countries/gb/signs/lane_arrow_ahead.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 133: Directional lane arrow: ahead. Follow the lane direction shown by the arrow.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Rule 133"
+    },
+    {
+      "id": "sign_lane_arrow_turn_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Directional lane arrow: turn left or right) mean?",
+      "image": "content/countries/gb/signs/lane_arrow_turn.png",
+      "options": [
+        "White curved arrow showing the lane is for turning left or right.",
+        "White arrow painted on the road showing that this lane goes ahead.",
+        "Deflected white arrow warning drivers to move back left after overtaking.",
+        "You must turn left in the direction of the arrow."
+      ],
+      "answer": 0,
+      "reason": "Rule 133: Choose the lane matching your exit before the solid lines start.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE",
+        "GB.RBT.APPROACH_LANE"
+      ],
+      "hcRule": "Rule 133"
+    },
+    {
+      "id": "sign_lane_arrow_turn_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? White curved arrow showing the lane is for turning left or right.",
+      "image": "content/countries/gb/signs/lane_arrow_turn.png",
+      "options": [
+        "GB.SIGN.LANE_ARROW_AHEAD",
+        "GB.SIGN.LANE_DROP_ARROW",
+        "GB.SIGN.LANE_ARROW_TURN",
+        "GB.SIGN.TURN_LEFT_ONLY"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/lane_arrow_ahead.png",
+        "content/countries/gb/signs/lane_drop_arrow.png",
+        "content/countries/gb/signs/lane_arrow_turn.png",
+        "content/countries/gb/signs/turn_left_only.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 133: Directional lane arrow: turn left or right. Choose the lane matching your exit before the solid lines start.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE",
+        "GB.RBT.APPROACH_LANE"
+      ],
+      "hcRule": "Rule 133"
+    },
+    {
+      "id": "sign_lane_drop_arrow_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Lane drop or merge arrow on road) mean?",
+      "image": "content/countries/gb/signs/lane_drop_arrow.png",
+      "options": [
+        "White curved arrow showing the lane is for turning left or right.",
+        "Deflected white arrow warning drivers to move back left after overtaking.",
+        "Longer white dashes with short gaps warning of a hazard ahead.",
+        "The road narrows on the right-hand side ahead."
+      ],
+      "answer": 1,
+      "reason": "Rule 133: Finish overtaking and move back left before the double white lines.",
+      "ruleIds": [
+        "GB.OVT.INTO_LANE",
+        "GB.OVT.DOUBLE_WHITE"
+      ],
+      "hcRule": "Rule 133"
+    },
+    {
+      "id": "sign_lane_drop_arrow_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Deflected white arrow warning drivers to move back left after overtaking.",
+      "image": "content/countries/gb/signs/lane_drop_arrow.png",
+      "options": [
+        "GB.SIGN.LANE_ARROW_TURN",
+        "GB.SIGN.HAZARD_WARNING_LINE",
+        "GB.SIGN.ROAD_NARROWS_RIGHT",
+        "GB.SIGN.LANE_DROP_ARROW"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/lane_arrow_turn.png",
+        "content/countries/gb/signs/hazard_warning_line.png",
+        "content/countries/gb/signs/road_narrows_right.png",
+        "content/countries/gb/signs/lane_drop_arrow.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 133: Lane drop or merge arrow on road. Finish overtaking and move back left before the double white lines.",
+      "ruleIds": [
+        "GB.OVT.INTO_LANE",
+        "GB.OVT.DOUBLE_WHITE"
+      ],
+      "hcRule": "Rule 133"
+    },
+    {
+      "id": "sign_bus_lane_solid_line_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Solid white bus lane boundary line) mean?",
+      "image": "content/countries/gb/signs/bus_lane_solid_line.png",
+      "options": [
+        "Lane reserved for buses, cycles, and taxis during the times shown.",
+        "Thick solid white line separating a bus lane from normal traffic.",
+        "Solid white line marking a mandatory cycle lane.",
+        "Painted words marking a lane reserved for buses or taxis."
+      ],
+      "answer": 1,
+      "reason": "Rule 141: Do not cross this solid line when the bus lane is active.",
+      "ruleIds": [
+        "GB.BUS.LANE_HOURS",
+        "GB.BUS.ONLY_ROADS"
+      ],
+      "hcRule": "Rule 141"
+    },
+    {
+      "id": "sign_bus_lane_solid_line_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Thick solid white line separating a bus lane from normal traffic.",
+      "image": "content/countries/gb/signs/bus_lane_solid_line.png",
+      "options": [
+        "GB.SIGN.BUS_LANE",
+        "GB.SIGN.CYCLE_LANE_SOLID_LINE",
+        "GB.SIGN.ROAD_BUS_TAXI_TEXT",
+        "GB.SIGN.BUS_LANE_SOLID_LINE"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/bus_lane.png",
+        "content/countries/gb/signs/cycle_lane_solid_line.png",
+        "content/countries/gb/signs/road_bus_taxi_text.png",
+        "content/countries/gb/signs/bus_lane_solid_line.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 141: Solid white bus lane boundary line. Do not cross this solid line when the bus lane is active.",
+      "ruleIds": [
+        "GB.BUS.LANE_HOURS",
+        "GB.BUS.ONLY_ROADS"
+      ],
+      "hcRule": "Rule 141"
+    },
+    {
+      "id": "sign_cycle_lane_solid_line_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Solid white cycle lane line) mean?",
+      "image": "content/countries/gb/signs/cycle_lane_solid_line.png",
+      "options": [
+        "Solid white line marking a mandatory cycle lane.",
+        "Broken white line marking an advisory cycle lane.",
+        "Lane reserved for pedal cyclists; a solid white line marks the edge.",
+        "Thick solid white line separating a bus lane from normal traffic."
+      ],
+      "answer": 0,
+      "reason": "Rule 140: Do not drive or park inside a solid-line cycle lane.",
+      "ruleIds": [
+        "GB.VRU.CYCLE_LANE_SOLID"
+      ],
+      "hcRule": "Rule 140"
+    },
+    {
+      "id": "sign_cycle_lane_solid_line_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Solid white line marking a mandatory cycle lane.",
+      "image": "content/countries/gb/signs/cycle_lane_solid_line.png",
+      "options": [
+        "GB.SIGN.CYCLE_LANE_BROKEN_LINE",
+        "GB.SIGN.CYCLE_LANE",
+        "GB.SIGN.CYCLE_LANE_SOLID_LINE",
+        "GB.SIGN.BUS_LANE_SOLID_LINE"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/cycle_lane_broken_line.png",
+        "content/countries/gb/signs/cycle_lane.png",
+        "content/countries/gb/signs/cycle_lane_solid_line.png",
+        "content/countries/gb/signs/bus_lane_solid_line.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 140: Solid white cycle lane line. Do not drive or park inside a solid-line cycle lane.",
+      "ruleIds": [
+        "GB.VRU.CYCLE_LANE_SOLID"
+      ],
+      "hcRule": "Rule 140"
+    },
+    {
+      "id": "sign_cycle_lane_broken_line_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Broken white cycle lane line) mean?",
+      "image": "content/countries/gb/signs/cycle_lane_broken_line.png",
+      "options": [
+        "Solid white line marking a mandatory cycle lane.",
+        "Broken white line marking an advisory cycle lane.",
+        "Lane reserved for pedal cyclists; a solid white line marks the edge.",
+        "Short white dashes with long gaps separating opposite lanes."
+      ],
+      "answer": 1,
+      "reason": "Rule 140: Keep out of the cycle lane unless it is unavoidable and safe.",
+      "ruleIds": [
+        "GB.VRU.CYCLE_LANE_BROKEN"
+      ],
+      "hcRule": "Rule 140"
+    },
+    {
+      "id": "sign_cycle_lane_broken_line_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Broken white line marking an advisory cycle lane.",
+      "image": "content/countries/gb/signs/cycle_lane_broken_line.png",
+      "options": [
+        "GB.SIGN.CYCLE_LANE_SOLID_LINE",
+        "GB.SIGN.CYCLE_LANE",
+        "GB.SIGN.CENTRE_LINE_BROKEN",
+        "GB.SIGN.CYCLE_LANE_BROKEN_LINE"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/cycle_lane_solid_line.png",
+        "content/countries/gb/signs/cycle_lane.png",
+        "content/countries/gb/signs/centre_line_broken.png",
+        "content/countries/gb/signs/cycle_lane_broken_line.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 140: Broken white cycle lane line. Keep out of the cycle lane unless it is unavoidable and safe.",
+      "ruleIds": [
+        "GB.VRU.CYCLE_LANE_BROKEN"
+      ],
+      "hcRule": "Rule 140"
+    },
+    {
+      "id": "sign_road_speed_roundel_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Painted speed limit roundel on road) mean?",
+      "image": "content/countries/gb/signs/road_speed_roundel.png",
+      "options": [
+        "Speed limit number painted inside a white circle on the tarmac.",
+        "You must not drive faster than 30 mph.",
+        "White spaced ticks across a lane used to verify speed camera readings.",
+        "Large white 'SLOW' painted ahead of sharp bends, schools, or junctions."
+      ],
+      "answer": 0,
+      "reason": "Rule 124: Keep your speed at or below the painted limit.",
+      "ruleIds": [
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "hcRule": "Rule 124"
+    },
+    {
+      "id": "sign_road_speed_roundel_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Speed limit number painted inside a white circle on the tarmac.",
+      "image": "content/countries/gb/signs/road_speed_roundel.png",
+      "options": [
+        "GB.SIGN.SPEED_30",
+        "GB.SIGN.SPEED_CAMERA_MARKING",
+        "GB.SIGN.ROAD_SPEED_ROUNDEL",
+        "GB.SIGN.ROAD_SLOW_TEXT"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/speed_30.png",
+        "content/countries/gb/signs/speed_camera_marking.png",
+        "content/countries/gb/signs/road_speed_roundel.png",
+        "content/countries/gb/signs/road_slow_text.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 124: Painted speed limit roundel on road. Keep your speed at or below the painted limit.",
+      "ruleIds": [
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "hcRule": "Rule 124"
+    },
+    {
+      "id": "sign_road_slow_text_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Painted SLOW road marking) mean?",
+      "image": "content/countries/gb/signs/road_slow_text.png",
+      "options": [
+        "Large white 'SLOW' painted ahead of sharp bends, schools, or junctions.",
+        "Used with a hazard triangle to warn drivers to reduce speed.",
+        "Large white 'STOP' painted before a solid white stop line.",
+        "Speed limit number painted inside a white circle on the tarmac."
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: Ease off speed and look ahead for the hazard.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_road_slow_text_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Large white 'SLOW' painted ahead of sharp bends, schools, or junctions.",
+      "image": "content/countries/gb/signs/road_slow_text.png",
+      "options": [
+        "GB.SIGN.WORDED_SLOW_AHEAD",
+        "GB.SIGN.STOP_WORD_MARKING",
+        "GB.SIGN.ROAD_SLOW_TEXT",
+        "GB.SIGN.ROAD_SPEED_ROUNDEL"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/worded_slow_ahead.png",
+        "content/countries/gb/signs/stop_word_marking.png",
+        "content/countries/gb/signs/road_slow_text.png",
+        "content/countries/gb/signs/road_speed_roundel.png"
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: Painted SLOW road marking. Ease off speed and look ahead for the hazard.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_road_bus_taxi_text_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Painted Bus Lane or Taxi text) mean?",
+      "image": "content/countries/gb/signs/road_bus_taxi_text.png",
+      "options": [
+        "Thick solid white line separating a bus lane from normal traffic.",
+        "Lane reserved for buses, cycles, and taxis during the times shown.",
+        "Kerbside bay reserved for licensed taxis waiting for fares.",
+        "Painted words marking a lane reserved for buses or taxis."
+      ],
+      "answer": 3,
+      "reason": "Rule 141: Stay out of the lane during the hours shown on the blue sign.",
+      "ruleIds": [
+        "GB.BUS.LANE_HOURS"
+      ],
+      "hcRule": "Rule 141"
+    },
+    {
+      "id": "sign_road_bus_taxi_text_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Painted words marking a lane reserved for buses or taxis.",
+      "image": "content/countries/gb/signs/road_bus_taxi_text.png",
+      "options": [
+        "GB.SIGN.BUS_LANE_SOLID_LINE",
+        "GB.SIGN.ROAD_BUS_TAXI_TEXT",
+        "GB.SIGN.BUS_LANE",
+        "GB.SIGN.TAXI_RANK_SIGN"
+      ],
+      "optionImages": [
+        "content/countries/gb/signs/bus_lane_solid_line.png",
+        "content/countries/gb/signs/road_bus_taxi_text.png",
+        "content/countries/gb/signs/bus_lane.png",
+        "content/countries/gb/signs/taxi_rank_sign.png"
+      ],
+      "answer": 1,
+      "reason": "Rule 141: Painted Bus Lane or Taxi text. Stay out of the lane during the hours shown on the blue sign.",
+      "ruleIds": [
+        "GB.BUS.LANE_HOURS"
+      ],
+      "hcRule": "Rule 141"
+    }
+  ]
+}

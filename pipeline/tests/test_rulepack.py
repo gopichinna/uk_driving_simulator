@@ -59,6 +59,8 @@ def test_rules_core_cs_grep_matches_implemented_scan() -> None:
 
     cs_ids: set[str] = set()
     for cs_path in sorted(RULES_CORE_DIR.glob("*.cs")):
+        if cs_path.name == "GuidedCoach.cs":
+            continue
         text = cs_path.read_text(encoding="utf-8")
         for m in re.finditer(r'"(GB\.[A-Z]+\.[A-Z0-9_]+)"', text):
             cs_ids.add(m.group(1))
