@@ -207,6 +207,45 @@ def _build_sfx_waveforms() -> dict[str, tuple[np.ndarray, bool]]:
         s_fl[mask] += np.exp(-dt[mask] * 8.0) * np.sin(2 * np.pi * freq * dt[mask])
     out["chime_fault.wav"] = (s_fl, False)
 
+    # Door close thud (0.28 s)
+    t_dr = t_arr(0.28)
+    s_dr = (
+        np.exp(-t_dr * 28.0) * np.sin(2 * np.pi * 85.0 * t_dr)
+        + 0.3 * np.exp(-t_dr * 55.0) * np.sin(2 * np.pi * 220.0 * t_dr)
+    )
+    out["door_close.wav"] = (s_dr, False)
+
+    # Handbrake ratchet clicks (0.35 s, 4 clicks)
+    t_hb = t_arr(0.35)
+    s_hb = np.zeros_like(t_hb)
+    for start in (0.02, 0.09, 0.16, 0.23):
+        mask = t_hb >= start
+        dt = np.maximum(0.0, t_hb - start)
+        s_hb[mask] += np.exp(-dt[mask] * 140.0) * np.sin(2 * np.pi * 1600.0 * dt[mask])
+    out["handbrake.wav"] = (s_hb, False)
+
+    # ABS pulse loop (0.6 s, rapid 12 Hz low thump)
+    t_abs = t_arr(0.6)
+    s_abs = (0.5 + 0.5 * np.sin(2 * np.pi * 12.0 * t_abs)) * np.sin(2 * np.pi * 110.0 * t_abs)
+    out["abs_pulse.wav"] = (s_abs, False)
+
+    # Rural coarse-chip tyre noise loop (2.0 s filtered noise)
+    rng = np.random.default_rng(77)
+    n_rural = rng.normal(0.0, 0.25, size=int(sr * 2.0))
+    s_rural = np.convolve(n_rural, np.ones(16) / 16.0, mode="same")
+    out["tyre_noise_rural.wav"] = (s_rural, True)
+
+    # Toucan / puffin crossing fast beep (0.8 s)
+    t_tc = t_arr(0.8)
+    s_tc = np.where((t_tc % 0.2) < 0.09, np.sin(2 * np.pi * 2400.0 * t_tc), 0.0)
+    out["crossing_beep_toucan.wav"] = (s_tc, False)
+
+    # Bus pneumatic door hiss (0.75 s)
+    n_bus = rng.normal(0.0, 0.3, size=int(sr * 0.75))
+    t_bus = t_arr(0.75)
+    s_bus = n_bus * np.sin(np.pi * t_bus / 0.75)
+    out["bus_doors.wav"] = (s_bus, False)
+
     return out
 
 
