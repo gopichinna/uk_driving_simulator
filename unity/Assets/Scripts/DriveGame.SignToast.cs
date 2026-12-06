@@ -31,6 +31,7 @@ namespace LToLocal.Game
         private void DrawSignToast(float W, float H)
         {
             if (_toastSign == null || Time.time > _toastUntil) return;
+            Styles(H);   // the text styles are otherwise only made by the menu screens, so they are null while driving
             float x = W * 0.11f, y = H * 0.565f, w = W * 0.32f, h = H * 0.22f;   // clear of the speed limit (left), the steering buttons (below) and the pedals
             Fill(new Rect(x, y, w, h), new Color(0.05f, 0.06f, 0.08f, 0.82f));
             var tex = SignTexture(_toastSign.Image);
