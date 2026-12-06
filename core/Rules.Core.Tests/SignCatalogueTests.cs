@@ -147,3 +147,49 @@ namespace LToLocal.Rules.Tests
         }
     }
 }
+
+namespace LToLocal.Rules.Tests
+{
+    public class SignMasteryTests
+    {
+        [Test]
+        public void StatesFollowTheSpec()
+        {
+            var m = new SignMastery();
+            Assert.That(m.State("a"), Is.EqualTo(MasteryState.NotSeen));
+            m.Seen("a");
+            Assert.That(m.State("a"), Is.EqualTo(MasteryState.Learning));
+            m.Answer("a", true, 1); m.Answer("a", true, 1);                      // two right on one day: still learning
+            Assert.That(m.State("a"), Is.EqualTo(MasteryState.Learning));
+            m.Answer("a", true, 2);
+            Assert.That(m.State("a"), Is.EqualTo(MasteryState.Learning));        // two days
+            m.Answer("a", true, 5);
+            Assert.That(m.State("a"), Is.EqualTo(MasteryState.Known));           // three separate days
+            m.Answer("a", false, 6);                                             // a mistake: back to learning
+            Assert.That(m.State("a"), Is.EqualTo(MasteryState.Learning));
+            m.Answer("a", true, 7);
+            Assert.That(m.State("a"), Is.EqualTo(MasteryState.Learning));        // one new day is not enough
+            m.Answer("a", true, 8);
+            Assert.That(m.State("a"), Is.EqualTo(MasteryState.Known));           // two new days
+        }
+
+        [Test]
+        public void AWrongAnswerBeforeKnownDelaysItAndSavingKeepsEverything()
+        {
+            var m = new SignMastery();
+            m.Answer("b", true, 1); m.Answer("b", false, 2); m.Answer("b", true, 3); m.Answer("b", true, 4);
+            Assert.That(m.State("b"), Is.EqualTo(MasteryState.Learning), "a wrong answer in the last 5 tries");
+            var back = SignMastery.Parse(m.Serialize());
+            Assert.That(back.State("b"), Is.EqualTo(MasteryState.Learning));
+            m.Answer("b", true, 5); m.Answer("b", true, 6); m.Answer("b", true, 7);
+            Assert.That(SignMastery.Parse(m.Serialize()).State("b"), Is.EqualTo(MasteryState.Known));
+        }
+
+        [Test]
+        public void FindsTheSignOfAQuizQuestion()
+        {
+            Assert.That(SignMastery.SignOfQuestion("sq_GB.SIGN.STOP_m"), Is.EqualTo("GB.SIGN.STOP"));
+            Assert.That(SignMastery.SignOfQuestion("m14_vuln_01"), Is.Null);
+        }
+    }
+}

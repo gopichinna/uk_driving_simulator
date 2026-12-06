@@ -116,7 +116,13 @@ namespace LToLocal.Game
         private void RecordTheoryForReview()
         {
             for (int i = 0; i < _theory.Count; i++)
-                if (_theory.Answers[i] != TheoryTestSession.NoAnswer) QReview.Record(_theory.Set.Questions[i].Id, _theory.IsCorrect(i), LessonSession.Today);
+                if (_theory.Answers[i] != TheoryTestSession.NoAnswer)
+                {
+                    QReview.Record(_theory.Set.Questions[i].Id, _theory.IsCorrect(i), LessonSession.Today);
+                    string signId = SignMastery.SignOfQuestion(_theory.Set.Questions[i].Id);   // a sign question also trains that sign's mastery
+                    if (signId != null) Mastery.Answer(signId, _theory.IsCorrect(i), LessonSession.Today);
+                }
+            SaveMastery();
             PlayerPrefs.SetString(ReviewKey, QReview.Serialize());
             PlayerPrefs.Save();
         }

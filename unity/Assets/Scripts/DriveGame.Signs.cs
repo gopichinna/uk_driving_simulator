@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Collections.Generic;
 using LToLocal.Rules;
 using UnityEngine;
@@ -90,11 +91,29 @@ namespace LToLocal.Game
             if (GUI.Button(new Rect(W * 0.5f - bw / 2, H - bh - H * 0.03f, bw, bh), Ui.Get("nav.back", "Back"), _buttonStyle)) OpenLessonMenu();
         }
 
+        private SignMastery _signMastery;
+        private const string MasteryKey = "sign_mastery";
+        private SignMastery Mastery => _signMastery ??= SignMastery.Parse(PlayerPrefs.GetString(MasteryKey, ""));
+        private void SaveMastery() { PlayerPrefs.SetString(MasteryKey, Mastery.Serialize()); PlayerPrefs.Save(); }
+
+        /// <summary>A small badge on a sign: a green tick (known), an amber dot (learning), or a grey ring (not seen yet).</summary>
+        private void DrawMasteryBadge(Rect cell, string signId)
+        {
+            var st = Mastery.State(signId);
+            float r = Mathf.Min(cell.width, cell.height) * 0.16f;
+            var at = new Rect(cell.xMax - r * 1.3f, cell.y + r * 0.3f, r, r);
+            var old = GUI.color;
+            GUI.color = st == MasteryState.Known ? new Color(0.35f, 0.9f, 0.5f) : st == MasteryState.Learning ? new Color(1f, 0.75f, 0.25f) : new Color(0.7f, 0.7f, 0.7f, 0.6f);
+            GUI.DrawTexture(at, RingTexture());
+            if (st != MasteryState.NotSeen) GUI.DrawTexture(new Rect(at.x + r * 0.25f, at.y + r * 0.25f, r * 0.5f, r * 0.5f), Texture2D.whiteTexture);
+            GUI.color = old;
+        }
+
         private void DrawSignList(float W, float H)
         {
             Fill(new Rect(0, 0, W, H), new Color(0.05f, 0.06f, 0.08f, 0.97f));
             float x = W * 0.06f, w = W * 0.88f, y = H * 0.03f;
-            GUI.Label(new Rect(x, y, w, H * 0.08f), _signGroupTitle, _bigStyle);
+            GUI.Label(new Rect(x, y, w, H * 0.08f), $"{_signGroupTitle}     {Mastery.CountKnown(_signList.Select(z => z.Id))} of {_signList.Count} known", _bigStyle);
             y += H * 0.09f;
             int cols = 4;
             float gap = W * 0.012f, cw = (w - 30 - gap * (cols - 1)) / cols, ch = cw * 1.25f;
@@ -110,6 +129,7 @@ namespace LToLocal.Game
                 var tex = SignTexture(s.Image);
                 if (tex != null) GUI.DrawTexture(new Rect(cell.x + cw * 0.12f, cell.y + ch * 0.04f, cw * 0.76f, ch * 0.62f), tex, ScaleMode.ScaleToFit);
                 GUI.Label(new Rect(cell.x + 4, cell.y + ch * 0.68f, cw - 8, ch * 0.3f), s.Title, _smallStyle);
+                DrawMasteryBadge(cell, s.Id);
             }
             GUI.EndScrollView();
 
@@ -123,6 +143,7 @@ namespace LToLocal.Game
         {
             Fill(new Rect(0, 0, W, H), new Color(0.05f, 0.06f, 0.08f, 0.97f));
             var s = _signOpen;
+            if (s != null && Mastery.Seen(s.Id)) SaveMastery();   // opening a sign card counts as seeing it
             if (s == null) { SetMode(Mode.SignsHome); return; }
             float x = W * 0.06f, w = W * 0.88f, y = H * 0.04f;
             float side = H * 0.5f;
