@@ -13,10 +13,10 @@
 | High | Theory (`content/theory/*.json`) | `1,031` English questions + `en-XA` | `ltl_pipeline.theory_lint`, `test_theory_audit.py`, `test_theory_lint_r86.py` | PASS (`0` issues) |
 | Medium | Virtual Test (`content/virtual_test/`) | `18` routes, `15` SMTM diagrams, `24` DL25 categories | `test_virtual_routes_r82.py`, `VirtualRouteTests` (4/4), `test_virtual_test_and_coach.py` | PASS |
 | Medium | Signs (`signs.yaml`, `sign_groups.json`, `sign_drives.json`) | `307` signs, `30` groups, `13` sign drives | `test_sign_groups.py`, `test_sign_questions.py`, `test_world_signs_r87.py` | PASS |
-| Medium | Hazard Clips (`content/hazard/`) | `14` clips (`32`–`42` s) | `test_hazard_clips.py`, `test_hazard_clips_r86.py` | PASS |
-| Low | Lessons, Quizzes & Scenarios (`content/lessons/gb/`, `content/scenarios/gb/`) | `53` lessons (+ `8` stage tests queued in PR #91), `238` scenarios | `test_lessons.py`, `test_quizzes.py`, `test_scenarios.py`, `test_difficulty.py` | PASS |
-| Low | Voice & SFX (`content/audio/`) | `374+` voice WAVs, `25+` SFX WAVs | `test_audio.py` | PASS |
-| Low | Diagrams & Badges | `53+` SVG+PNG diagrams & badges, `30` achievement icons, `9` car icons | `test_diagrams.py`, `test_art_assets.py` | PASS |
+| Medium | Hazard Clips (`content/hazard/`) | `24` clips (`30`–`42` s) | `test_hazard_clips.py`, `test_hazard_clips_r86.py` | PASS |
+| Low | Lessons, Quizzes & Scenarios (`content/lessons/gb/`, `content/scenarios/gb/`) | `61` lessons (incl. 8 stage tests), `258` scenarios | `test_lessons.py`, `test_quizzes.py`, `test_scenarios.py`, `test_difficulty.py`, `test_round88.py` | PASS |
+| Low | Voice & SFX (`content/audio/`) | `390+` voice WAVs, `25+` SFX WAVs | `test_audio.py` | PASS |
+| Low | Diagrams & Badges | `61` lesson diagrams & badges, `40` rule diagrams, `32` knowledge diagrams, `30` achievement icons, `9` car icons | `test_diagrams.py`, `test_art_assets.py`, `test_round90.py` | PASS |
 | Low | Strings & Readability (`content/countries/gb/strings/`) | `en` + `en-XA` parity | `ltl_pipeline.readability`, `test_pseudolocale.py` | PASS (`0` errors) |
 
 ## 2. One-Page Instructor Review Before Launch (`docs/adi-review/`)
