@@ -240,8 +240,8 @@ def build_flashcards() -> None:
                 }
             )
 
-    en_doc = {"flashcardsFormatVersion": "0.1", "country": "GB", "language": "en", "cards": cards}
-    xa_doc = {"flashcardsFormatVersion": "0.1", "country": "GB", "language": "en-XA", "cards": xa_cards}
+    en_doc = {"stringsFormatVersion": "0.1", "country": "GB", "language": "en", "kind": "flashcards", "cards": cards}
+    xa_doc = {"stringsFormatVersion": "0.1", "country": "GB", "language": "en-XA", "kind": "flashcards", "cards": xa_cards}
     EN_OUT.write_text(json.dumps(en_doc, indent=2) + "\n", encoding="utf-8")
     XA_OUT.write_text(json.dumps(xa_doc, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote {len(cards)} flash-cards across {len(implemented)} rules.")
