@@ -33,8 +33,9 @@ namespace LToLocal.Rules
     public static class HazardScoring
     {
         public const int MaxPoints = 5;
-        public static int MaxTapsPerClip = 6;           // more taps than this in a clip is treated as tapping at random
-        public static double PatternWithinS = 1.5;      // three taps inside this many seconds is a pattern, not a response
+        public static int MaxTapsBase = 3, MaxTapsPerHazard = 3;   // more taps than 3 + 3 per hazard in a clip is treated as tapping at random (6 for one hazard, 9 for two)
+        public static double PatternWithinS = 1.0;      // three taps inside this many seconds is a pattern, not a response (a double tap and a correction is not)
+        public static int MaxTapsFor(int hazardCount) => MaxTapsBase + MaxTapsPerHazard * Math.Max(1, hazardCount);
         public static double PassFraction = 44.0 / 75.0;
 
         /// <summary>Scores one clip: the taps (times in seconds from the start of the clip) against its hazards.</summary>
@@ -42,8 +43,8 @@ namespace LToLocal.Rules
         {
             var results = hazards.Select(h => new HazardResult { HazardId = h.Id }).ToList();
             var sorted = taps.OrderBy(t => t).ToList();
-            bool spam = sorted.Count > MaxTapsPerClip;
-            for (int i = 0; i + 2 < sorted.Count && !spam; i++) if (sorted[i + 2] - sorted[i] <= PatternWithinS) spam = true;
+            bool spam = sorted.Count > MaxTapsFor(hazards.Count);
+            for (int i = 0; i + 2 < sorted.Count && !spam; i++) if (sorted[i + 2] - sorted[i] <= PatternWithinS + 1e-9) spam = true;
             if (spam)
             {
                 foreach (var r in results) r.Note = "Too many taps. Tap once when you see a hazard start to develop.";

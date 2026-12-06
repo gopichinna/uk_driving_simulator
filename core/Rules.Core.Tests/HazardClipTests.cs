@@ -120,3 +120,41 @@ namespace LToLocal.Rules.Tests
         }
     }
 }
+
+namespace LToLocal.Rules.Tests
+{
+    public class HazardScoringVectorTests
+    {
+        [Test]
+        public void HydrogensScoringVectorsAllScoreAsExpected()
+        {
+            var dir = new System.IO.DirectoryInfo(NUnit.Framework.TestContext.CurrentContext.TestDirectory);
+            while (dir != null && !System.IO.Directory.Exists(System.IO.Path.Combine(dir.FullName, "content"))) dir = dir.Parent;
+            string f = System.IO.Path.Combine(dir!.FullName, "content", "hazard", "vectors", "scoring_vectors.json");
+            if (!System.IO.File.Exists(f)) Assert.Ignore("no vectors in this branch");
+            var o = LToLocal.Sim.MiniJson.Obj(LToLocal.Sim.MiniJson.Parse(System.IO.File.ReadAllText(f)));
+            int n = 0;
+            foreach (var v in (System.Collections.Generic.List<object?>)o["vectors"]!)
+            {
+                var d = (System.Collections.Generic.Dictionary<string, object?>)v!;
+                var taps = ((System.Collections.Generic.List<object?>)d["taps"]!).Select(x => (double)x!).ToList();
+                var h = new HazardWindow { Id = "h", WindowStartS = (double)d["windowStartS"]!, WindowEndS = (double)d["windowEndS"]! };
+                var r = HazardScoring.ScoreClip(new[] { h }, taps);
+                Assert.That(r[0].Points, Is.EqualTo((int)(double)d["expectedPoints"]!), (string)d["id"]!);
+                n++;
+            }
+            Assert.That(n, Is.EqualTo(6));
+        }
+
+        [Test]
+        public void ADoubleHazardClipAllowsMoreTapsThanASingleOne()
+        {
+            var a = new HazardWindow { Id = "a", WindowStartS = 10, WindowEndS = 15 };
+            var b = new HazardWindow { Id = "b", WindowStartS = 30, WindowEndS = 35 };
+            var taps = new[] { 3.0, 6.0, 10.4, 14.0, 19.0, 24.0, 30.5, 36.0 };       // 8 spread-out taps, 2 of them on hazards
+            Assert.That(HazardScoring.ScoreClip(new[] { a }, taps)[0].Points, Is.EqualTo(0), "too many taps for one hazard");
+            Assert.That(HazardScoring.ScoreClip(new[] { a, b }, taps).Sum(r => r.Points), Is.GreaterThan(0), "fine for two hazards");
+            Assert.That(HazardScoring.ScoreClip(new[] { a }, new[] { 10.4, 10.9, 12.0 })[0].Points, Is.GreaterThan(0), "a double tap and a correction is not spam");
+        }
+    }
+}
