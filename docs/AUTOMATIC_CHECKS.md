@@ -26,6 +26,7 @@ It stops at the first failing step, says which, and prints where the logs are. "
 - Code: `unity/Assets/Tests/PlayMode/ScreenSmokeTests.cs`.
 - It needs a **real Unity window** (Unity does not draw its on-screen UI in batch mode). The script opens Unity, waits for the result and closes it. Do not click in the window while it runs.
 - It opens screens through the game's own methods by name (reflection). **If you rename a screen method the test fails and tells you which name to update**; add new screens to the list in `EveryScreenDrawsWithoutErrors`.
+- **Proof it works:** with the old sign-card bug put back (the missing text style), the smoke test fails with "Copied style is null"; with the fix it passes, even when the shared text styles are reset on every frame while driving.
 - It does not tap buttons or drive for long, so it does not replace testing on the phone. It checks that nothing throws, not that things look right.
 
 ## Run one part yourself

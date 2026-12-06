@@ -191,7 +191,15 @@ namespace LToLocal.Tests
             var g = Game();
             Call(g, "SetMode", Enum.Parse(g.GetType().GetNestedType("Mode", BindingFlags.NonPublic), "Driving"));
             Set(g, "_dashOpen", true);
-            yield return Frames(20);                              // the car drives, the HUD, the buttons bar and the controls panel draw
+            // The "You are passing a sign" card over the driving view (this is the one that threw when its text styles had never been created).
+            var signs = Get(g, "Signs"); var all = (System.Collections.IList)signs.GetType().GetProperty("Signs").GetValue(signs);
+            if (all.Count > 0) { Set(g, "_toastSign", all[0]); Set(g, "_toastUntil", Time.time + 30f); }
+            // The worst case for text styles: on every frame, forget the shared text styles that only the menu screens create, as if the learner had gone straight to driving.
+            for (int i = 0; i < 20; i++)
+            {
+                foreach (var name in new[] { "_textStyle", "_smallStyle", "_bigStyle", "_rowStyle", "_panelStyle" }) Set(g, name, null);
+                yield return null;                                // the car drives, the HUD, the buttons bar and the controls panel draw
+            }
             g.PressAllDashControlsForTest();
             yield return Frames(30);                              // wipers, headlight beam, hazard lights
         }
