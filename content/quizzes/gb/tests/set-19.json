@@ -1,0 +1,858 @@
+{
+  "theoryTestFormatVersion": "0.1",
+  "id": "gb-theory-set-19",
+  "setNumber": 19,
+  "passMark": 43,
+  "questionCount": 50,
+  "timeLimitMinutes": 57,
+  "questions": [
+    {
+      "id": "s19_q01",
+      "rule": "GB.MWY.LEAVE",
+      "topic": "road_and_traffic_signs",
+      "question": "What does this traffic sign or marking (Motorway lane drop ahead) mean?",
+      "options": [
+        "Joining slip road becomes a new left-hand lane on the motorway.",
+        "Blue board showing the next motorway exit and destinations.",
+        "The left-hand lane leaves the motorway at the next junction.",
+        "This lane is closing ahead; move across in the arrow direction."
+      ],
+      "answer": 2,
+      "explain": "Rule 273: Move right if staying on the motorway; keep left to exit.",
+      "hc_rule": "Rule 273",
+      "difficulty": 1,
+      "image": "content/countries/gb/signs/mwy_lane_drop.png"
+    },
+    {
+      "id": "s19_q02",
+      "rule": "GB.MWY.LEAVE",
+      "topic": "road_and_traffic_signs",
+      "question": "Which sign matches this? The left-hand lane leaves the motorway at the next junction.",
+      "options": [
+        "Motorway lane drop ahead",
+        "Motorway lane gain ahead",
+        "Motorway advance direction sign",
+        "White diagonal arrow: move lane"
+      ],
+      "answer": 0,
+      "explain": "Rule 273: Motorway lane drop ahead. Move right if staying on the motorway; keep left to exit.",
+      "hc_rule": "Rule 273",
+      "difficulty": 1,
+      "image": "content/countries/gb/signs/mwy_lane_drop.png",
+      "optionImages": [
+        "mwy_lane_drop.png",
+        "mwy_lane_gain.png",
+        "motorway_advance_blue.png",
+        "lane_move_white_diagonal.png"
+      ]
+    },
+    {
+      "id": "s19_q03",
+      "rule": "GB.DRV.FATIGUE",
+      "topic": "road_and_traffic_signs",
+      "question": "What does this traffic sign or marking (Motorway services ahead) mean?",
+      "options": [
+        "Fuel filling station available at the next junction or services.",
+        "Off-road lay-by ahead where you can stop safely off the road.",
+        "Shows distance to the next motorway service area for rest and fuel.",
+        "Orange SOS sign marks a safe bay on an all-lane-running smart motorway."
+      ],
+      "answer": 2,
+      "explain": "Rule 91: Take a break every two hours if you feel tired.",
+      "hc_rule": "Rule 91",
+      "difficulty": 1,
+      "image": "content/countries/gb/signs/mwy_services_ahead.png"
+    },
+    {
+      "id": "s19_q04",
+      "rule": "GB.DRV.FATIGUE",
+      "topic": "road_and_traffic_signs",
+      "question": "Which sign matches this? Shows distance to the next motorway service area for rest and fuel.",
+      "options": [
+        "Motorway services ahead",
+        "Fuel or petrol station ahead",
+        "Lay-by ahead",
+        "Emergency refuge area (SOS)"
+      ],
+      "answer": 0,
+      "explain": "Rule 91: Motorway services ahead. Take a break every two hours if you feel tired.",
+      "hc_rule": "Rule 91",
+      "difficulty": 1,
+      "image": "content/countries/gb/signs/mwy_services_ahead.png",
+      "optionImages": [
+        "mwy_services_ahead.png",
+        "fuel_station_sign.png",
+        "layby_ahead.png",
+        "emergency_refuge_area.png"
+      ]
+    },
+    {
+      "id": "s19_q05",
+      "rule": "GB.MWY.EMERGENCY_AREA",
+      "topic": "road_and_traffic_signs",
+      "question": "What does this traffic sign or marking (Emergency refuge area (SOS)) mean?",
+      "options": [
+        "Points to the nearest emergency roadside telephone.",
+        "Orange SOS sign marks a safe bay on an all-lane-running smart motorway.",
+        "Do not drive or stop on the hard shoulder except in an emergency.",
+        "Off-road lay-by ahead where you can stop safely off the road."
+      ],
+      "answer": 1,
+      "explain": "Rule 270: Use only in an emergency; call Highways England from the SOS phone.",
+      "hc_rule": "Rule 270",
+      "difficulty": 1,
+      "image": "content/countries/gb/signs/emergency_refuge_area.png"
+    },
+    {
+      "id": "s19_q06",
+      "rule": "GB.MWY.EMERGENCY_AREA",
+      "topic": "road_and_traffic_signs",
+      "question": "Which sign matches this? Orange SOS sign marks a safe bay on an all-lane-running smart motorway.",
+      "options": [
+        "Emergency telephone ahead",
+        "Hard shoulder: no stopping except emergency",
+        "Lay-by ahead",
+        "Emergency refuge area (SOS)"
+      ],
+      "answer": 3,
+      "explain": "Rule 270: Emergency refuge area (SOS). Use only in an emergency; call Highways England from the SOS phone.",
+      "hc_rule": "Rule 270",
+      "difficulty": 1,
+      "image": "content/countries/gb/signs/emergency_refuge_area.png",
+      "optionImages": [
+        "emergency_phone_sign.png",
+        "hard_shoulder_no_stop.png",
+        "layby_ahead.png",
+        "emergency_refuge_area.png"
+      ]
+    },
+    {
+      "id": "s19_q07",
+      "rule": "GB.MWY.HARD_SHOULDER",
+      "topic": "road_and_traffic_signs",
+      "question": "What does this traffic sign or marking (Hard shoulder: no stopping except emergency) mean?",
+      "options": [
+        "Orange SOS sign marks a safe bay on an all-lane-running smart motorway.",
+        "Do not drive or stop on the hard shoulder except in an emergency.",
+        "Motorway rules apply from this point: no learners (without ADI), cyclists, or walkers.",
+        "Continuous white line marking the left or right edge of the road."
+      ],
+      "answer": 1,
+      "explain": "Rule 270: Use the hard shoulder only for breakdowns or when signs direct.",
+      "hc_rule": "Rule 270",
+      "difficulty": 1,
+      "image": "content/countries/gb/signs/hard_shoulder_no_stop.png"
+    },
+    {
+      "id": "s19_q08",
+      "rule": "GB.MWY.HARD_SHOULDER",
+      "topic": "road_and_traffic_signs",
+      "question": "Which sign matches this? Do not drive or stop on the hard shoulder except in an emergency.",
+      "options": [
+        "Emergency refuge area (SOS)",
+        "Start of motorway",
+        "Solid white edge line",
+        "Hard shoulder: no stopping except emergency"
+      ],
+      "answer": 3,
+      "explain": "Rule 270: Hard shoulder: no stopping except emergency. Use the hard shoulder only for breakdowns or when signs direct.",
+      "hc_rule": "Rule 270",
+      "difficulty": 1,
+      "image": "content/countries/gb/signs/hard_shoulder_no_stop.png",
+      "optionImages": [
+        "emergency_refuge_area.png",
+        "motorway_start.png",
+        "edge_line_solid.png",
+        "hard_shoulder_no_stop.png"
+      ]
+    },
+    {
+      "id": "s19_q09",
+      "rule": "GB.POS.LANE_FOR_ROUTE",
+      "topic": "road_and_traffic_signs",
+      "question": "What does this traffic sign or marking (Primary route direction sign (green)) mean?",
+      "options": [
+        "Green background with white lettering marks a primary A-road route.",
+        "White background with black border marks a non-primary local road.",
+        "Blue board showing the next motorway exit and destinations.",
+        "Brown direction board pointing to a tourist venue or heritage site."
+      ],
+      "answer": 0,
+      "explain": "Traffic signs: Follow green signs for main trunk routes between towns.",
+      "hc_rule": "Traffic signs",
+      "difficulty": 1,
+      "image": "content/countries/gb/signs/primary_route_green.png"
+    },
+    {
+      "id": "s19_q10",
+      "rule": "GB.POS.LANE_FOR_ROUTE",
+      "topic": "road_and_traffic_signs",
+      "question": "Which sign matches this? Green background with white lettering marks a primary A-road route.",
+      "options": [
+        "Non-primary route direction (white)",
+        "Motorway advance direction sign",
+        "Primary route direction sign (green)",
+        "Tourist route direction sign (brown)"
+      ],
+      "answer": 2,
+      "explain": "Traffic signs: Primary route direction sign (green). Follow green signs for main trunk routes between towns.",
+      "hc_rule": "Traffic signs",
+      "difficulty": 1,
+      "image": "content/countries/gb/signs/primary_route_green.png",
+      "optionImages": [
+        "non_primary_white.png",
+        "motorway_advance_blue.png",
+        "primary_route_green.png",
+        "tourist_direction_brown.png"
+      ]
+    },
+    {
+      "id": "s19_q11",
+      "rule": "GB.POS.LANE_FOR_ROUTE",
+      "topic": "road_and_traffic_signs",
+      "question": "What does this traffic sign or marking (Primary route map-type advance sign) mean?",
+      "options": [
+        "Green advance sign showing all exits around a primary-route roundabout.",
+        "Green background with white lettering marks a primary A-road route.",
+        "Green map-style board showing the junction layout ahead.",
+        "Blue board showing the next motorway exit and destinations."
+      ],
+      "answer": 2,
+      "explain": "Traffic signs: Read your destination early and pick the right approach lane.",
+      "hc_rule": "Traffic signs",
+      "difficulty": 1,
+      "image": "content/countries/gb/signs/primary_advance_map.png"
+    },
+    {
+      "id": "s19_q12",
+      "rule": "GB.POS.LANE_FOR_ROUTE",
+      "topic": "road_and_traffic_signs",
+      "question": "Which sign matches this? Green map-style board showing the junction layout ahead.",
+      "options": [
+        "Primary route map-type advance sign",
+        "Roundabout map sign (primary route)",
+        "Primary route direction sign (green)",
+        "Motorway advance direction sign"
+      ],
+      "answer": 0,
+      "explain": "Traffic signs: Primary route map-type advance sign. Read your destination early and pick the right approach lane.",
+      "hc_rule": "Traffic signs",
+      "difficulty": 1,
+      "image": "content/countries/gb/signs/primary_advance_map.png",
+      "optionImages": [
+        "primary_advance_map.png",
+        "roundabout_map_green.png",
+        "primary_route_green.png",
+        "motorway_advance_blue.png"
+      ]
+    },
+    {
+      "id": "s19_q13",
+      "rule": "GB.HAZ.CYCLIST_PASS_PARKED",
+      "topic": "vulnerable_road_users",
+      "question": "On a narrow road or bend behind a cyclist, what should you do?",
+      "options": [
+        "Squeeze past leaving 30 cm",
+        "Hold back patiently until there is space to pass safely",
+        "Sound your horn until they mount the pavement",
+        "Overtake on the blind bend"
+      ],
+      "answer": 1,
+      "explain": "Rule 213: Wait behind cyclists on narrow roads rather than squeezing past.",
+      "hc_rule": "213",
+      "difficulty": 1
+    },
+    {
+      "id": "s19_q14",
+      "rule": "GB.HAZ.CYCLIST_PASS_PARKED",
+      "topic": "vulnerable_road_users",
+      "question": "Why might a cyclist ride near the middle of a narrow lane?",
+      "options": [
+        "To race cars behind them",
+        "Because they are lost",
+        "To avoid potholes, drains, or being squeezed at a pinch point",
+        "To block traffic on purpose"
+      ],
+      "answer": 2,
+      "explain": "Rule 213: Give cyclists room and wait until it is safe to pass.",
+      "hc_rule": "213",
+      "difficulty": 1
+    },
+    {
+      "id": "s19_q15",
+      "rule": "GB.HC.RULE_216",
+      "topic": "attitude",
+      "question": "How should you drive around older drivers?",
+      "options": [
+        "Tailgate them to make them speed up",
+        "Flash your lights at junctions",
+        "Overtake on the left",
+        "Allow extra time and space because their reactions may be slower"
+      ],
+      "answer": 3,
+      "explain": "Rule 216: Make allowance for older drivers whose reactions may be slower.",
+      "hc_rule": "216",
+      "difficulty": 1
+    },
+    {
+      "id": "s19_q16",
+      "rule": "GB.HC.RULE_216",
+      "topic": "attitude",
+      "question": "An older driver hesitates at a roundabout exit. What is the right response?",
+      "options": [
+        "Stay back calmly and give them time to complete their turn",
+        "Sound your horn loudly",
+        "Pull alongside them in the same lane",
+        "Flash main beam repeatedly"
+      ],
+      "answer": 0,
+      "explain": "Rule 216: Be patient and give older drivers time.",
+      "hc_rule": "216",
+      "difficulty": 1
+    },
+    {
+      "id": "s19_q17",
+      "rule": "GB.HC.RULE_217",
+      "topic": "attitude",
+      "question": "When following a car displaying L-plates or P-plates, what should you do?",
+      "options": [
+        "Drive closer so they move faster",
+        "Stay patient, leave extra space, and expect hesitation or stalls",
+        "Overtake at every junction",
+        "Rev your engine behind them"
+      ],
+      "answer": 1,
+      "explain": "Rule 217: Be patient with learner and newly qualified drivers.",
+      "hc_rule": "217",
+      "difficulty": 1
+    },
+    {
+      "id": "s19_q18",
+      "rule": "GB.HC.RULE_217",
+      "topic": "attitude",
+      "question": "If a learner driver stalls at traffic lights in front of you, what should you do?",
+      "options": [
+        "Sound your horn immediately",
+        "Bump gently into their rear bumper",
+        "Wait calmly and give them room to restart",
+        "Drive onto the pavement to pass"
+      ],
+      "answer": 2,
+      "explain": "Rule 217: Allow learner drivers time and space.",
+      "hc_rule": "217",
+      "difficulty": 1
+    },
+    {
+      "id": "s19_q19",
+      "rule": "GB.HC.RULE_218",
+      "topic": "vulnerable_road_users",
+      "question": "What should you expect when driving in a Home Zone or Quiet Lane?",
+      "options": [
+        "A 60 mph speed limit",
+        "Heavy motorway traffic",
+        "No pedestrians allowed",
+        "Pedestrians and children may use the entire road space"
+      ],
+      "answer": 3,
+      "explain": "Rule 218: Drive slowly in Home Zones and Quiet Lanes where people use the road.",
+      "hc_rule": "218",
+      "difficulty": 1
+    },
+    {
+      "id": "s19_q20",
+      "rule": "GB.HC.RULE_218",
+      "topic": "vulnerable_road_users",
+      "question": "At what speed should you drive through a Home Zone?",
+      "options": [
+        "Very slowly, ready to stop at any moment",
+        "40 mph",
+        "At the national speed limit",
+        "30 mph minimum"
+      ],
+      "answer": 0,
+      "explain": "Rule 218: Keep speed very low in Home Zones and Quiet Lanes.",
+      "hc_rule": "218",
+      "difficulty": 1
+    },
+    {
+      "id": "s19_q21",
+      "rule": "GB.HC.RULE_221",
+      "topic": "other_types_of_vehicle",
+      "question": "Why do long lorries and buses sometimes swing out to the right before turning left?",
+      "options": [
+        "Because their steering is broken",
+        "To give their rear wheels enough room to clear the left kerb",
+        "To block cars behind them",
+        "To park on the right"
+      ],
+      "answer": 1,
+      "explain": "Rule 221: Large vehicles need extra space to turn.",
+      "hc_rule": "221",
+      "difficulty": 2
+    },
+    {
+      "id": "s19_q22",
+      "rule": "GB.HC.RULE_221",
+      "topic": "other_types_of_vehicle",
+      "question": "What should you NEVER do when a lorry signals left at a junction?",
+      "options": [
+        "Wait behind it until it clears the junction",
+        "Give it extra space",
+        "Filter up on its left side where you could be crushed as it turns",
+        "Check its mirrors"
+      ],
+      "answer": 2,
+      "explain": "Rule 221: Never move up alongside a turning lorry.",
+      "hc_rule": "221",
+      "difficulty": 2
+    },
+    {
+      "id": "s19_q23",
+      "rule": "GB.HC.RULE_222",
+      "topic": "other_types_of_vehicle",
+      "question": "Why should you stay well back when following a large lorry?",
+      "options": [
+        "It makes the lorry go faster",
+        "It hides you from speed cameras",
+        "It saves your wipers",
+        "It improves your view ahead and keeps you visible in the lorry's mirrors"
+      ],
+      "answer": 3,
+      "explain": "Rule 222: Dropping back behind large vehicles improves your view.",
+      "hc_rule": "222",
+      "difficulty": 2
+    },
+    {
+      "id": "s19_q24",
+      "rule": "GB.HC.RULE_222",
+      "topic": "other_types_of_vehicle",
+      "question": "If you cannot see the lorry driver in their wing mirrors, what does that mean?",
+      "options": [
+        "The lorry driver cannot see you either",
+        "The lorry is parked",
+        "You are at a safe overtaking distance",
+        "The lorry has no mirrors"
+      ],
+      "answer": 0,
+      "explain": "Rule 222: Stay out of large vehicles' blind spots.",
+      "hc_rule": "222",
+      "difficulty": 2
+    },
+    {
+      "id": "s19_q25",
+      "rule": "GB.HC.RULE_224",
+      "topic": "other_types_of_vehicle",
+      "question": "Why must drivers and pedestrians take extra care around electric cars and trams at low speed?",
+      "options": [
+        "They have no headlights",
+        "They are very quiet, so people may not hear them approaching",
+        "They cannot use brakes",
+        "They only travel backwards"
+      ],
+      "answer": 1,
+      "explain": "Rule 224: Electric vehicles and trams move very quietly.",
+      "hc_rule": "224",
+      "difficulty": 2
+    },
+    {
+      "id": "s19_q26",
+      "rule": "GB.HC.RULE_224",
+      "topic": "other_types_of_vehicle",
+      "question": "When driving a quiet electric or hybrid car in town, what should you watch for?",
+      "options": [
+        "No need to check mirrors",
+        "Pedestrians always hearing you from 100 m away",
+        "Pedestrians stepping out because they did not hear your car",
+        "Bus lanes becoming open to cars"
+      ],
+      "answer": 2,
+      "explain": "Rule 224: Watch for pedestrians who cannot hear quiet electric vehicles.",
+      "hc_rule": "224",
+      "difficulty": 2
+    },
+    {
+      "id": "s19_q27",
+      "rule": "GB.HC.RULE_229",
+      "topic": "safety_and_your_vehicle",
+      "question": "Before driving off in snowy weather, what MUST you clear from your vehicle?",
+      "options": [
+        "Only a small peephole on the driver's side of the windscreen",
+        "Only the rear window",
+        "Nothing if the heater is on",
+        "All snow and ice from every window, mirror, light, and number plate"
+      ],
+      "answer": 3,
+      "explain": "Rule 229: Clear snow and ice from all windows, lights, mirrors, and plates.",
+      "hc_rule": "229",
+      "difficulty": 2
+    },
+    {
+      "id": "s19_q28",
+      "rule": "GB.HC.RULE_229",
+      "topic": "safety_and_your_vehicle",
+      "question": "Why should you also clear loose snow from your car roof before setting off?",
+      "options": [
+        "It can slide onto your windscreen when braking or blow onto cars behind",
+        "It improves radio reception",
+        "It keeps the tyres warmer",
+        "It stops the wipers freezing in summer"
+      ],
+      "answer": 0,
+      "explain": "Rule 229: Remove snow that could fall and block your view or hit others.",
+      "hc_rule": "229",
+      "difficulty": 2
+    },
+    {
+      "id": "s19_q29",
+      "rule": "GB.HC.RULE_231",
+      "topic": "vehicle_handling",
+      "question": "How should you control your car on icy roads?",
+      "options": [
+        "Brake hard before every corner",
+        "Use very gentle steering, braking, and acceleration",
+        "Accelerate sharply to clear ice",
+        "Coast in neutral"
+      ],
+      "answer": 1,
+      "explain": "Rule 231: Avoid sudden actions on icy roads.",
+      "hc_rule": "231",
+      "difficulty": 2
+    },
+    {
+      "id": "s19_q30",
+      "rule": "GB.HC.RULE_231",
+      "topic": "vehicle_handling",
+      "question": "Which gear helps prevent wheelspin when pulling away on snow or ice?",
+      "options": [
+        "First gear at high revs",
+        "Fifth gear from a standstill",
+        "Second gear, using gentle clutch and throttle control",
+        "Reverse gear"
+      ],
+      "answer": 2,
+      "explain": "Rule 231: Smooth, gentle control prevents skids on ice.",
+      "hc_rule": "231",
+      "difficulty": 2
+    },
+    {
+      "id": "s19_q31",
+      "rule": "GB.HC.RULE_233",
+      "topic": "vehicle_handling",
+      "question": "What hazard can occur when overtaking a high-sided lorry in strong winds?",
+      "options": [
+        "The road surface turns to ice",
+        "Your headlights dim automatically",
+        "Your tyres gain extra grip",
+        "Sudden side-wind blasts and turbulence as you pass the lorry"
+      ],
+      "answer": 3,
+      "explain": "Rule 233: Watch for turbulence from large vehicles in high winds.",
+      "hc_rule": "233",
+      "difficulty": 2
+    },
+    {
+      "id": "s19_q32",
+      "rule": "GB.HC.RULE_233",
+      "topic": "vehicle_handling",
+      "question": "Which road users are most easily blown off course by lorry turbulence in windy weather?",
+      "options": [
+        "Motorcyclists, cyclists, and high-sided vans",
+        "Heavy trains",
+        "Steamrollers",
+        "Parked cars with handbrakes on"
+      ],
+      "answer": 0,
+      "explain": "Rule 233: Cyclists and motorcyclists are especially affected by wind turbulence.",
+      "hc_rule": "233",
+      "difficulty": 2
+    },
+    {
+      "id": "s19_q33",
+      "rule": "GB.HC.RULE_89",
+      "topic": "safety_and_your_vehicle",
+      "question": "Before driving, what must you ensure about your vehicle?",
+      "options": [
+        "Only the engine and fuel tank are checked",
+        "Lights, brakes, steering, exhaust, and tyres are legal and working",
+        "The car has been washed within a week",
+        "A spare wheel is fitted on the roof"
+      ],
+      "answer": 1,
+      "explain": "Rule 89: Your vehicle must be roadworthy and meet legal standards.",
+      "hc_rule": "89",
+      "difficulty": 2
+    },
+    {
+      "id": "s19_q34",
+      "rule": "GB.HC.RULE_89",
+      "topic": "safety_and_your_vehicle",
+      "question": "Whose responsibility is it that a car's tyres and lights are legal?",
+      "options": [
+        "Only the garage that did the last service",
+        "The local council's road team",
+        "The driver's responsibility before every journey",
+        "The passenger in the front seat"
+      ],
+      "answer": 2,
+      "explain": "Rule 89: The driver must ensure the vehicle is roadworthy.",
+      "hc_rule": "89",
+      "difficulty": 2
+    },
+    {
+      "id": "s19_q35",
+      "rule": "GB.HC.RULE_90",
+      "topic": "alertness",
+      "question": "Who must you tell if you develop a medical condition that affects your driving?",
+      "options": [
+        "Your local council",
+        "The nearest police station only",
+        "Your MOT testing centre",
+        "The DVLA"
+      ],
+      "answer": 3,
+      "explain": "Rule 90: Report any medical condition affecting driving to the DVLA.",
+      "hc_rule": "90",
+      "difficulty": 2
+    },
+    {
+      "id": "s19_q36",
+      "rule": "GB.HC.RULE_90",
+      "topic": "alertness",
+      "question": "What should you do if a doctor advises you not to drive after an operation?",
+      "options": [
+        "Do not drive until you are fit again",
+        "Drive only short local trips",
+        "Drive only during daylight",
+        "Ask a friend to sit in the back"
+      ],
+      "answer": 0,
+      "explain": "Rule 90: Make sure you are medically fit before driving.",
+      "hc_rule": "90",
+      "difficulty": 2
+    },
+    {
+      "id": "s19_q37",
+      "rule": "GB.HC.RULE_92",
+      "topic": "alertness",
+      "question": "From what distance must you be able to read a clean number plate in good daylight?",
+      "options": [
+        "10 metres",
+        "20 metres",
+        "35 metres",
+        "50 metres"
+      ],
+      "answer": 1,
+      "explain": "Rule 92: You must be able to read a number plate from 20 metres.",
+      "hc_rule": "92",
+      "difficulty": 2
+    },
+    {
+      "id": "s19_q38",
+      "rule": "GB.HC.RULE_92",
+      "topic": "alertness",
+      "question": "If you need glasses to pass the 20-metre eyesight check, when must you wear them?",
+      "options": [
+        "Only at night",
+        "Only on motorways",
+        "Every time you drive",
+        "Only in rain or fog"
+      ],
+      "answer": 2,
+      "explain": "Rule 92: Wear glasses or lenses whenever driving if needed for the eyesight standard.",
+      "hc_rule": "92",
+      "difficulty": 2
+    },
+    {
+      "id": "s19_q39",
+      "rule": "GB.HC.RULE_93",
+      "topic": "alertness",
+      "question": "What should you do if bright low sunlight dazzles you while driving?",
+      "options": [
+        "Look directly at the road edge only",
+        "Flash your main beam at oncoming cars",
+        "Speed up to get past the glare",
+        "Slow down and stop safely if you cannot see"
+      ],
+      "answer": 3,
+      "explain": "Rule 93: Slow down, and stop if necessary, when dazzled by sunlight.",
+      "hc_rule": "93",
+      "difficulty": 2
+    },
+    {
+      "id": "s19_q40",
+      "rule": "GB.HC.RULE_93",
+      "topic": "alertness",
+      "question": "Which habit helps reduce sun dazzle on a bright morning?",
+      "options": [
+        "Keep your windscreen clean inside and out",
+        "Tilt the rear-view mirror down",
+        "Switch on rear fog lights",
+        "Open the boot slightly"
+      ],
+      "answer": 0,
+      "explain": "Rule 93: Slow down if dazzled and keep glass clean.",
+      "hc_rule": "93",
+      "difficulty": 2
+    },
+    {
+      "id": "s19_q41",
+      "rule": "GB.HC.RULE_94",
+      "topic": "alertness",
+      "question": "When should you avoid wearing tinted glasses or visors?",
+      "options": [
+        "On bright summer afternoons",
+        "At night or in poor visibility",
+        "When parked in a bay",
+        "On snowy days in bright sun"
+      ],
+      "answer": 1,
+      "explain": "Rule 94: Do not use tinted lenses at night or in poor visibility.",
+      "hc_rule": "94",
+      "difficulty": 3
+    },
+    {
+      "id": "s19_q42",
+      "rule": "GB.HC.RULE_94",
+      "topic": "alertness",
+      "question": "Why are dark sunglasses unsafe for night driving?",
+      "options": [
+        "They reflect dashboard warning lights",
+        "They are illegal for passengers too",
+        "They reduce the light reaching your eyes and hide hazards",
+        "They cause the windscreen to mist up"
+      ],
+      "answer": 2,
+      "explain": "Rule 94: Tinted lenses restrict vision in darkness or poor light.",
+      "hc_rule": "94",
+      "difficulty": 3
+    },
+    {
+      "id": "s19_q43",
+      "rule": "GB.DRV.DRINK_DRUGS",
+      "topic": "attitude",
+      "question": "How does even a small amount of alcohol affect your driving?",
+      "options": [
+        "It sharpens night vision",
+        "It improves steering smoothness",
+        "It only affects drivers over 60",
+        "It slows reactions and weakens judgement"
+      ],
+      "answer": 3,
+      "explain": "Rule 95: Alcohol impairs judgement and reaction speed.",
+      "hc_rule": "95",
+      "difficulty": 3
+    },
+    {
+      "id": "s19_q44",
+      "rule": "GB.DRV.DRINK_DRUGS",
+      "topic": "attitude",
+      "question": "What is the safest rule about alcohol when you plan to drive?",
+      "options": [
+        "Do not drink any alcohol at all",
+        "Drink only with a meal",
+        "Wait 30 minutes after one drink",
+        "Drink strong coffee before setting off"
+      ],
+      "answer": 0,
+      "explain": "Rule 95: Do not drink and drive.",
+      "hc_rule": "95",
+      "difficulty": 3
+    },
+    {
+      "id": "s19_q45",
+      "rule": "GB.DRV.DRINK_DRUGS",
+      "topic": "attitude",
+      "question": "Before driving after taking prescription or shop-bought medicine, what must you do?",
+      "options": [
+        "Double the dose so it wears off faster",
+        "Check the label or ask a doctor or pharmacist if it causes drowsiness",
+        "Drive only in 20 mph zones",
+        "Take it with coffee"
+      ],
+      "answer": 1,
+      "explain": "Rule 96: Check with a doctor or read the label for medicines.",
+      "hc_rule": "96",
+      "difficulty": 3
+    },
+    {
+      "id": "s19_q46",
+      "rule": "GB.DRV.DRINK_DRUGS",
+      "topic": "attitude",
+      "question": "Is driving while impaired by legal prescription medicine an offence?",
+      "options": [
+        "No, only illegal drugs are covered",
+        "Only if you drive on a motorway",
+        "Yes, you must not drive if unfit through any drugs or medicine",
+        "Only if you are under 25"
+      ],
+      "answer": 2,
+      "explain": "Rule 96: You must not drive under the influence of drugs or impairing medicine.",
+      "hc_rule": "96",
+      "difficulty": 3
+    },
+    {
+      "id": "s19_q47",
+      "rule": "GB.HC.RULE_97",
+      "topic": "documents",
+      "question": "Which documents must be valid before you drive a car on a public road?",
+      "options": [
+        "Passport and birth certificate",
+        "Breakdown cover card only",
+        "Car wash receipt",
+        "Driving licence, insurance, and MOT (if the car needs one)"
+      ],
+      "answer": 3,
+      "explain": "Rule 97: Hold a valid licence, insurance, and current MOT.",
+      "hc_rule": "97",
+      "difficulty": 3
+    },
+    {
+      "id": "s19_q48",
+      "rule": "GB.HC.RULE_97",
+      "topic": "documents",
+      "question": "What happens if you drive without valid motor insurance?",
+      "options": [
+        "You break the law and risk fines, points, and disqualification",
+        "You only get a verbal warning",
+        "Your MOT becomes invalid for one week",
+        "Nothing if the car is parked"
+      ],
+      "answer": 0,
+      "explain": "Rule 97: Valid insurance is a legal requirement before driving.",
+      "hc_rule": "97",
+      "difficulty": 3
+    },
+    {
+      "id": "s19_q49",
+      "rule": "GB.HC.RULE_98",
+      "topic": "vehicle_loading",
+      "question": "What must you check before towing a trailer?",
+      "options": [
+        "Only that the trailer lights are blue",
+        "That your licence and vehicle permit the trailer's weight",
+        "That the trailer has no brakes",
+        "That the trailer is wider than 3 metres"
+      ],
+      "answer": 1,
+      "explain": "Rule 98: Never tow more than your licence and vehicle allow.",
+      "hc_rule": "98",
+      "difficulty": 3
+    },
+    {
+      "id": "s19_q50",
+      "rule": "GB.HC.RULE_98",
+      "topic": "vehicle_loading",
+      "question": "If a trailer exceeds your car's maximum towing limit, what must you do?",
+      "options": [
+        "Tow it at night below 20 mph",
+        "Let air out of the rear tyres",
+        "Do not tow it with that vehicle",
+        "Remove the rear number plate"
+      ],
+      "answer": 2,
+      "explain": "Rule 98: You must not exceed your towing limits.",
+      "hc_rule": "98",
+      "difficulty": 3
+    }
+  ]
+}

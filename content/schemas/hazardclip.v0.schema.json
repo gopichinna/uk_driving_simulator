@@ -18,14 +18,23 @@
   "additionalProperties": false,
   "properties": {
     "hazardClipFormatVersion": { "const": "0.1" },
-    "id": { "type": "string", "pattern": "^hz_[a-z0-9_]+$" },
+    "id": { "type": "string", "pattern": "^(hz|tut)_[a-z0-9_]+$" },
+    "kind": { "enum": ["practice", "tutorial"] },
     "title": { "type": "string", "minLength": 1 },
     "course": { "type": "string", "minLength": 1 },
     "introText": { "type": "string", "minLength": 1 },
-    "durationS": { "type": "number", "minimum": 30, "maximum": 60 },
+    "durationS": { "type": "number", "minimum": 8, "maximum": 60 },
+    "conditions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "timeOfDay": { "enum": ["day", "dusk", "night"] },
+        "weather": { "enum": ["dry", "rain", "fog"] }
+      }
+    },
     "player": {
       "type": "array",
-      "minItems": 10,
+      "minItems": 8,
       "items": { "$ref": "#/$defs/keyframe" }
     },
     "actors": {
@@ -58,7 +67,9 @@
           "id": { "type": "string", "minLength": 1 },
           "windowStartS": { "type": "number", "minimum": 1 },
           "windowEndS": { "type": "number", "minimum": 2 },
-          "explanation": { "type": "string", "minLength": 1 }
+          "explanation": { "type": "string", "minLength": 1 },
+          "actorId": { "type": "string", "minLength": 1 },
+          "hint": { "type": "string", "minLength": 1 }
         }
       }
     }

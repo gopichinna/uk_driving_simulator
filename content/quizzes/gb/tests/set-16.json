@@ -1,0 +1,858 @@
+{
+  "theoryTestFormatVersion": "0.1",
+  "id": "gb-theory-set-16",
+  "setNumber": 16,
+  "passMark": 43,
+  "questionCount": 50,
+  "timeLimitMinutes": 57,
+  "questions": [
+    {
+      "id": "s16_q01",
+      "rule": "GB.BUS.LANE_HOURS",
+      "topic": "road_and_traffic_signs",
+      "question": "What does this traffic sign or marking (With-flow bus lane) mean?",
+      "options": [
+        "Buses travel in the opposite direction to general traffic in this lane.",
+        "The bus lane ends here and all traffic may use the left lane.",
+        "Only buses and pedal cycles may enter this street or gate.",
+        "Lane reserved for buses, cycles, and taxis during the times shown."
+      ],
+      "answer": 3,
+      "explain": "Rule 141: Check the times on the sign and keep out when active.",
+      "hc_rule": "Rule 141",
+      "difficulty": 1,
+      "image": "content/countries/gb/signs/bus_lane.png"
+    },
+    {
+      "id": "s16_q02",
+      "rule": "GB.BUS.LANE_HOURS",
+      "topic": "road_and_traffic_signs",
+      "question": "Which sign matches this? Lane reserved for buses, cycles, and taxis during the times shown.",
+      "options": [
+        "Contraflow bus lane",
+        "With-flow bus lane",
+        "End of bus lane",
+        "Buses and cycles only"
+      ],
+      "answer": 1,
+      "explain": "Rule 141: With-flow bus lane. Check the times on the sign and keep out when active.",
+      "hc_rule": "Rule 141",
+      "difficulty": 1,
+      "image": "content/countries/gb/signs/bus_lane.png",
+      "optionImages": [
+        "contraflow_bus_lane.png",
+        "bus_lane.png",
+        "end_bus_lane.png",
+        "buses_cycles_only.png"
+      ]
+    },
+    {
+      "id": "s16_q03",
+      "rule": "GB.BUS.ONLY_ROADS",
+      "topic": "road_and_traffic_signs",
+      "question": "What does this traffic sign or marking (Contraflow bus lane) mean?",
+      "options": [
+        "Buses travel in the opposite direction to general traffic in this lane.",
+        "Lane reserved for buses, cycles, and taxis during the times shown.",
+        "A one-way street ends and two-way traffic begins ahead.",
+        "Traffic on this street travels only in the direction of the arrow."
+      ],
+      "answer": 0,
+      "explain": "Rule 141: Never enter a contraflow bus lane; watch for oncoming buses.",
+      "hc_rule": "Rule 141",
+      "difficulty": 1,
+      "image": "content/countries/gb/signs/contraflow_bus_lane.png"
+    },
+    {
+      "id": "s16_q04",
+      "rule": "GB.BUS.ONLY_ROADS",
+      "topic": "road_and_traffic_signs",
+      "question": "Which sign matches this? Buses travel in the opposite direction to general traffic in this lane.",
+      "options": [
+        "With-flow bus lane",
+        "Two-way traffic straight ahead",
+        "Contraflow bus lane",
+        "One-way traffic"
+      ],
+      "answer": 2,
+      "explain": "Rule 141: Contraflow bus lane. Never enter a contraflow bus lane; watch for oncoming buses.",
+      "hc_rule": "Rule 141",
+      "difficulty": 1,
+      "image": "content/countries/gb/signs/contraflow_bus_lane.png",
+      "optionImages": [
+        "bus_lane.png",
+        "two_way_traffic_ahead.png",
+        "contraflow_bus_lane.png",
+        "one_way.png"
+      ]
+    },
+    {
+      "id": "s16_q05",
+      "rule": "GB.VRU.CYCLE_LANE_SOLID",
+      "topic": "road_and_traffic_signs",
+      "question": "What does this traffic sign or marking (Mandatory cycle lane) mean?",
+      "options": [
+        "Route reserved strictly for pedal cyclists.",
+        "Shared path used by both pedal cyclists and pedestrians.",
+        "Solid white line marking a mandatory cycle lane.",
+        "Lane reserved for pedal cyclists; a solid white line marks the edge."
+      ],
+      "answer": 3,
+      "explain": "Rule 140: Do not drive or park in a mandatory cycle lane.",
+      "hc_rule": "Rule 140",
+      "difficulty": 1,
+      "image": "content/countries/gb/signs/cycle_lane.png"
+    },
+    {
+      "id": "s16_q06",
+      "rule": "GB.VRU.CYCLE_LANE_SOLID",
+      "topic": "road_and_traffic_signs",
+      "question": "Which sign matches this? Lane reserved for pedal cyclists; a solid white line marks the edge.",
+      "options": [
+        "Route for pedal cycles only",
+        "Mandatory cycle lane",
+        "Shared cycle and pedestrian route",
+        "Solid white cycle lane line"
+      ],
+      "answer": 1,
+      "explain": "Rule 140: Mandatory cycle lane. Do not drive or park in a mandatory cycle lane.",
+      "hc_rule": "Rule 140",
+      "difficulty": 1,
+      "image": "content/countries/gb/signs/cycle_lane.png",
+      "optionImages": [
+        "cycles_only.png",
+        "cycle_lane.png",
+        "shared_cycle_ped.png",
+        "cycle_lane_solid_line.png"
+      ]
+    },
+    {
+      "id": "s16_q07",
+      "rule": "GB.VRU.CYCLE_LANE_SOLID",
+      "topic": "road_and_traffic_signs",
+      "question": "What does this traffic sign or marking (Route for pedal cycles only) mean?",
+      "options": [
+        "Pedal cyclists must not ride past this sign.",
+        "Route split into separate sides for pedal cyclists and pedestrians.",
+        "Shared path used by both pedal cyclists and pedestrians.",
+        "Route reserved strictly for pedal cyclists."
+      ],
+      "answer": 3,
+      "explain": "Traffic signs: Do not drive motor vehicles onto a cycles-only path.",
+      "hc_rule": "Traffic signs",
+      "difficulty": 1,
+      "image": "content/countries/gb/signs/cycles_only.png"
+    },
+    {
+      "id": "s16_q08",
+      "rule": "GB.VRU.CYCLE_LANE_SOLID",
+      "topic": "road_and_traffic_signs",
+      "question": "Which sign matches this? Route reserved strictly for pedal cyclists.",
+      "options": [
+        "No cycling",
+        "Route for pedal cycles only",
+        "Segregated cycle and pedestrian route",
+        "Shared cycle and pedestrian route"
+      ],
+      "answer": 1,
+      "explain": "Traffic signs: Route for pedal cycles only. Do not drive motor vehicles onto a cycles-only path.",
+      "hc_rule": "Traffic signs",
+      "difficulty": 1,
+      "image": "content/countries/gb/signs/cycles_only.png",
+      "optionImages": [
+        "no_cycling.png",
+        "cycles_only.png",
+        "segregated_cycle_ped.png",
+        "shared_cycle_ped.png"
+      ]
+    },
+    {
+      "id": "s16_q09",
+      "rule": "GB.VRU.HIERARCHY",
+      "topic": "road_and_traffic_signs",
+      "question": "What does this traffic sign or marking (Segregated cycle and pedestrian route) mean?",
+      "options": [
+        "Shared path used by both pedal cyclists and pedestrians.",
+        "Route reserved strictly for pedal cyclists.",
+        "The dedicated cycle lane or path ends ahead.",
+        "Route split into separate sides for pedal cyclists and pedestrians."
+      ],
+      "answer": 3,
+      "explain": "Traffic signs: Cyclists and walkers must keep to their marked side.",
+      "hc_rule": "Traffic signs",
+      "difficulty": 1,
+      "image": "content/countries/gb/signs/segregated_cycle_ped.png"
+    },
+    {
+      "id": "s16_q10",
+      "rule": "GB.VRU.HIERARCHY",
+      "topic": "road_and_traffic_signs",
+      "question": "Which sign matches this? Route split into separate sides for pedal cyclists and pedestrians.",
+      "options": [
+        "Shared cycle and pedestrian route",
+        "Segregated cycle and pedestrian route",
+        "Route for pedal cycles only",
+        "End of cycle route"
+      ],
+      "answer": 1,
+      "explain": "Traffic signs: Segregated cycle and pedestrian route. Cyclists and walkers must keep to their marked side.",
+      "hc_rule": "Traffic signs",
+      "difficulty": 1,
+      "image": "content/countries/gb/signs/segregated_cycle_ped.png",
+      "optionImages": [
+        "shared_cycle_ped.png",
+        "segregated_cycle_ped.png",
+        "cycles_only.png",
+        "end_cycle_route.png"
+      ]
+    },
+    {
+      "id": "s16_q11",
+      "rule": "GB.VRU.HIERARCHY",
+      "topic": "road_and_traffic_signs",
+      "question": "What does this traffic sign or marking (Shared cycle and pedestrian route) mean?",
+      "options": [
+        "Route split into separate sides for pedal cyclists and pedestrians.",
+        "Route reserved strictly for pedal cyclists.",
+        "Shared path used by both pedal cyclists and pedestrians.",
+        "The dedicated cycle lane or path ends ahead."
+      ],
+      "answer": 2,
+      "explain": "Traffic signs: Cyclists must give space and pass walkers slowly.",
+      "hc_rule": "Traffic signs",
+      "difficulty": 1,
+      "image": "content/countries/gb/signs/shared_cycle_ped.png"
+    },
+    {
+      "id": "s16_q12",
+      "rule": "GB.VRU.HIERARCHY",
+      "topic": "road_and_traffic_signs",
+      "question": "Which sign matches this? Shared path used by both pedal cyclists and pedestrians.",
+      "options": [
+        "Shared cycle and pedestrian route",
+        "Segregated cycle and pedestrian route",
+        "Route for pedal cycles only",
+        "End of cycle route"
+      ],
+      "answer": 0,
+      "explain": "Traffic signs: Shared cycle and pedestrian route. Cyclists must give space and pass walkers slowly.",
+      "hc_rule": "Traffic signs",
+      "difficulty": 1,
+      "image": "content/countries/gb/signs/shared_cycle_ped.png",
+      "optionImages": [
+        "shared_cycle_ped.png",
+        "segregated_cycle_ped.png",
+        "cycles_only.png",
+        "end_cycle_route.png"
+      ]
+    },
+    {
+      "id": "s16_q13",
+      "rule": "GB.BUS.LANE_HOURS",
+      "topic": "rules_of_the_road",
+      "question": "When may you drive in a bus lane marked with operating hours?",
+      "options": [
+        "Outside the hours shown on the blue sign",
+        "Whenever traffic is slow",
+        "At any time if under 20 mph",
+        "Never under any rule"
+      ],
+      "answer": 0,
+      "explain": "Rule 141: Bus lanes are open to other traffic outside their signed hours.",
+      "hc_rule": "141",
+      "difficulty": 1
+    },
+    {
+      "id": "s16_q14",
+      "rule": "GB.BUS.LANE_HOURS",
+      "topic": "rules_of_the_road",
+      "question": "A bus lane sign shows no times on it. When does it apply?",
+      "options": [
+        "Only in winter",
+        "At all times, 24 hours a day",
+        "Only at rush hour",
+        "Only on weekdays"
+      ],
+      "answer": 1,
+      "explain": "Rule 141: A bus lane sign with no times applies 24 hours a day.",
+      "hc_rule": "141",
+      "difficulty": 1
+    },
+    {
+      "id": "s16_q15",
+      "rule": "GB.VRU.CYCLE_LANE_SOLID",
+      "topic": "rules_of_the_road",
+      "question": "What does a solid white line beside a cycle lane mean?",
+      "options": [
+        "Use it to overtake cars",
+        "Only lorries must stay out",
+        "Do not drive or park in it during its hours",
+        "Park there for five minutes"
+      ],
+      "answer": 2,
+      "explain": "Rule 140: Do not drive or park in a solid-line cycle lane.",
+      "hc_rule": "140",
+      "difficulty": 1
+    },
+    {
+      "id": "s16_q16",
+      "rule": "GB.VRU.CYCLE_LANE_BROKEN",
+      "topic": "rules_of_the_road",
+      "question": "What does a broken white line beside a cycle lane mean?",
+      "options": [
+        "Drive in it freely",
+        "Park there anytime",
+        "Use it as a fast lane",
+        "Do not enter unless unavoidable and it is safe"
+      ],
+      "answer": 3,
+      "explain": "Rule 140: Keep out of broken-line cycle lanes unless unavoidable.",
+      "hc_rule": "140",
+      "difficulty": 1
+    },
+    {
+      "id": "s16_q17",
+      "rule": "GB.BUS.LANE_HOURS",
+      "topic": "rules_of_the_road",
+      "question": "You need to turn left across a bus lane during its active hours. Where should you cross?",
+      "options": [
+        "Where the dashed white line marks the turn zone",
+        "Half a mile early",
+        "Over the kerb",
+        "Never"
+      ],
+      "answer": 0,
+      "explain": "Rule 141: Cross only where dashed markings allow turning traffic.",
+      "hc_rule": "141",
+      "difficulty": 1
+    },
+    {
+      "id": "s16_q18",
+      "rule": "GB.JCT.TURN_NEAR",
+      "topic": "rules_of_the_road",
+      "question": "Who has priority when you turn left across an active cycle lane?",
+      "options": [
+        "Whoever signals first",
+        "Cyclists riding straight ahead in the cycle lane",
+        "Turning cars",
+        "Delivery vans"
+      ],
+      "answer": 1,
+      "explain": "Rule 182: Give way to cyclists going straight ahead.",
+      "hc_rule": "182",
+      "difficulty": 1
+    },
+    {
+      "id": "s16_q19",
+      "rule": "GB.BUS.LANE_HOURS",
+      "topic": "rules_of_the_road",
+      "question": "What is a contra-flow bus lane?",
+      "options": [
+        "A motorway hard shoulder",
+        "A parking bay",
+        "A lane where buses travel against the main traffic direction",
+        "A lane for bicycles only"
+      ],
+      "answer": 2,
+      "explain": "Rule 141: Never enter a contra-flow bus lane.",
+      "hc_rule": "141",
+      "difficulty": 1
+    },
+    {
+      "id": "s16_q20",
+      "rule": "GB.TL.ASL",
+      "topic": "rules_of_the_road",
+      "question": "Why should you leave the left feeder lane clear approaching red lights?",
+      "options": [
+        "To save tarmac",
+        "To let cars undertake",
+        "To test mirrors",
+        "So cyclists can reach the advance stop box safely"
+      ],
+      "answer": 3,
+      "explain": "Rule 178: Keep cycle feeder lanes clear for cyclists reaching the box.",
+      "hc_rule": "178",
+      "difficulty": 1
+    },
+    {
+      "id": "s16_q21",
+      "rule": "GB.VRU.PASS_CYCLIST",
+      "topic": "rules_of_the_road",
+      "question": "How much side room should you leave passing a cyclist up to 30 mph?",
+      "options": [
+        "At least 1.5 metres",
+        "0.5 metres",
+        "0.8 metres",
+        "Just enough not to touch"
+      ],
+      "answer": 0,
+      "explain": "Rule 163: Leave at least 1.5 metres up to 30 mph.",
+      "hc_rule": "163",
+      "difficulty": 2
+    },
+    {
+      "id": "s16_q22",
+      "rule": "GB.VRU.CYCLE_LANE_SOLID",
+      "topic": "rules_of_the_road",
+      "question": "Where should you check before crossing a dashed cycle lane to turn left?",
+      "options": [
+        "Nowhere if you signal",
+        "Your left mirror and blind spot for approaching cyclists",
+        "Only ahead",
+        "Only your right mirror"
+      ],
+      "answer": 1,
+      "explain": "Rule 140: Always check mirrors and blind spot before crossing a cycle lane.",
+      "hc_rule": "140",
+      "difficulty": 2
+    },
+    {
+      "id": "s16_q23",
+      "rule": "GB.POS.DUAL_KEEP_LEFT",
+      "topic": "rules_of_the_road",
+      "question": "When may you move into the right-hand lane of a dual carriageway?",
+      "options": [
+        "Whenever the left lane is empty",
+        "To overtake slower traffic or prepare for a right turn",
+        "Whenever you drive at 70 mph",
+        "Only at night"
+      ],
+      "answer": 1,
+      "explain": "Rule 137: Use outer lanes only to overtake or turn right.",
+      "hc_rule": "137",
+      "difficulty": 2
+    },
+    {
+      "id": "s16_q24",
+      "rule": "GB.POS.DUAL_KEEP_LEFT",
+      "topic": "rules_of_the_road",
+      "question": "What should you do once you finish overtaking on a dual carriageway?",
+      "options": [
+        "Slow down in the right lane",
+        "Sound your horn",
+        "Move back to the left lane when safely clear",
+        "Stay in the right lane"
+      ],
+      "answer": 2,
+      "explain": "Rule 137: Return left smoothly once safely past.",
+      "hc_rule": "137",
+      "difficulty": 2
+    },
+    {
+      "id": "s16_q25",
+      "rule": "GB.POS.DUAL_KEEP_LEFT",
+      "topic": "rules_of_the_road",
+      "question": "What is a dual carriageway?",
+      "options": [
+        "Any road with two lanes",
+        "Only a motorway",
+        "A one-way street",
+        "A road with a central reservation separating opposing traffic"
+      ],
+      "answer": 3,
+      "explain": "Rule 137: A central reservation separates the two carriageways.",
+      "hc_rule": "137",
+      "difficulty": 2
+    },
+    {
+      "id": "s16_q26",
+      "rule": "GB.OBS.LANE_CHANGE",
+      "topic": "rules_of_the_road",
+      "question": "Before changing lanes on a dual carriageway, what must you check?",
+      "options": [
+        "Mirrors and your blind spot over your shoulder",
+        "Only the rear-view mirror",
+        "Only straight ahead",
+        "Your fuel gauge"
+      ],
+      "answer": 0,
+      "explain": "Rule 133: Check mirrors and blind spot before changing lanes.",
+      "hc_rule": "133",
+      "difficulty": 2
+    },
+    {
+      "id": "s16_q27",
+      "rule": "GB.GAP.TWO_SECOND",
+      "topic": "rules_of_the_road",
+      "question": "What minimum gap should you leave on a dry dual carriageway?",
+      "options": [
+        "Ten metres",
+        "Two seconds",
+        "Half a second",
+        "One car length"
+      ],
+      "answer": 1,
+      "explain": "Rule 126: Keep at least a two-second gap in dry conditions.",
+      "hc_rule": "126",
+      "difficulty": 2
+    },
+    {
+      "id": "s16_q28",
+      "rule": "GB.POS.DUAL_KEEP_LEFT",
+      "topic": "rules_of_the_road",
+      "question": "What is a crawler or climbing lane on a steep dual carriageway?",
+      "options": [
+        "A cycle lane",
+        "A lane for U-turns",
+        "A left-hand lane for slow heavy vehicles going uphill",
+        "A lane for emergency vehicles only"
+      ],
+      "answer": 2,
+      "explain": "Rule 137: Slow vehicles use climbing lanes so faster traffic can pass.",
+      "hc_rule": "137",
+      "difficulty": 2
+    },
+    {
+      "id": "s16_q29",
+      "rule": "GB.POS.DUAL_KEEP_LEFT",
+      "topic": "rules_of_the_road",
+      "question": "You want to turn right ahead on a dual carriageway. When should you move right?",
+      "options": [
+        "In good time after checking mirrors and signalling",
+        "At the very last metre",
+        "Five miles early",
+        "Never"
+      ],
+      "answer": 0,
+      "explain": "Rule 137: Move right in good time before a right turn.",
+      "hc_rule": "137",
+      "difficulty": 2
+    },
+    {
+      "id": "s16_q30",
+      "rule": "GB.POS.DUAL_KEEP_LEFT",
+      "topic": "rules_of_the_road",
+      "question": "Why is staying in an outer lane when the left lane is clear unsafe?",
+      "options": [
+        "It widens the road",
+        "It holds up faster traffic and causes lane weaving",
+        "It saves fuel",
+        "It improves grip"
+      ],
+      "answer": 1,
+      "explain": "Rule 137: Lane hogging blocks traffic and increases risk.",
+      "hc_rule": "137",
+      "difficulty": 2
+    },
+    {
+      "id": "s16_q31",
+      "rule": "GB.HC.RULE_117",
+      "topic": "vehicle_handling",
+      "question": "How should you brake in normal driving?",
+      "options": [
+        "Wait until the last metre and stamp hard",
+        "Pull the handbrake at 30 mph",
+        "Shift into reverse while moving",
+        "Early and lightly, then firmer, easing off just before stopping"
+      ],
+      "answer": 3,
+      "explain": "Rule 117: Brake early and gently in normal conditions.",
+      "hc_rule": "117",
+      "difficulty": 2
+    },
+    {
+      "id": "s16_q32",
+      "rule": "GB.HC.RULE_117",
+      "topic": "vehicle_handling",
+      "question": "Why do you ease off the brake pedal slightly just before stopping?",
+      "options": [
+        "For a smooth stop without jerking the car",
+        "To save brake fluid",
+        "To turn off the brake lights early",
+        "To lock the steering wheel"
+      ],
+      "answer": 0,
+      "explain": "Rule 117: Easing off slightly gives a smooth stop.",
+      "hc_rule": "117",
+      "difficulty": 2
+    },
+    {
+      "id": "s16_q33",
+      "rule": "GB.HC.RULE_118",
+      "topic": "vehicle_handling",
+      "question": "What should you do in an emergency stop without ABS?",
+      "options": [
+        "Pump the accelerator",
+        "Brake immediately without locking the wheels",
+        "Turn off the ignition",
+        "Look at your feet"
+      ],
+      "answer": 1,
+      "explain": "Rule 118: Brake immediately and avoid locking the wheels.",
+      "hc_rule": "118",
+      "difficulty": 2
+    },
+    {
+      "id": "s16_q34",
+      "rule": "GB.HC.RULE_118",
+      "topic": "vehicle_handling",
+      "question": "Why should you avoid locking your wheels during emergency braking?",
+      "options": [
+        "It saves tyre tread",
+        "It helps the car turn faster",
+        "Locked wheels cannot steer and lengthen stopping distance on dry roads",
+        "It turns on hazard lights automatically"
+      ],
+      "answer": 2,
+      "explain": "Rule 118: Try to avoid locking the wheels.",
+      "hc_rule": "118",
+      "difficulty": 2
+    },
+    {
+      "id": "s16_q35",
+      "rule": "GB.HC.RULE_119",
+      "topic": "vehicle_handling",
+      "question": "What usually causes a car to skid?",
+      "options": [
+        "Using dipped headlights",
+        "Driving in a straight line at 20 mph",
+        "Checking mirrors too often",
+        "Braking, accelerating, or steering too harshly for the road surface"
+      ],
+      "answer": 3,
+      "explain": "Rule 119: Harsh braking, acceleration, or steering causes skids.",
+      "hc_rule": "119",
+      "difficulty": 2
+    },
+    {
+      "id": "s16_q36",
+      "rule": "GB.HC.RULE_119",
+      "topic": "vehicle_handling",
+      "question": "If the rear of your car starts to skid, what should you do?",
+      "options": [
+        "Ease off the brake or power and steer gently into the direction of the skid",
+        "Brake as hard as possible and turn the other way",
+        "Pull the handbrake up",
+        "Press the accelerator flat"
+      ],
+      "answer": 0,
+      "explain": "Rule 119: Ease off and steer gently into the skid.",
+      "hc_rule": "119",
+      "difficulty": 2
+    },
+    {
+      "id": "s16_q37",
+      "rule": "GB.HC.RULE_120",
+      "topic": "vehicle_handling",
+      "question": "How should you brake in an emergency if your car has ABS (anti-lock brakes)?",
+      "options": [
+        "Pump the brake pedal rapidly on and off",
+        "Press the brake pedal firmly and keep it pressed, steering if needed",
+        "Avoid touching the brake pedal",
+        "Use only the handbrake"
+      ],
+      "answer": 1,
+      "explain": "Rule 120: With ABS, press firmly and keep steering if safe.",
+      "hc_rule": "120",
+      "difficulty": 2
+    },
+    {
+      "id": "s16_q38",
+      "rule": "GB.HC.RULE_120",
+      "topic": "vehicle_handling",
+      "question": "What does ABS prevent during hard emergency braking?",
+      "options": [
+        "It doubles your engine power",
+        "It makes tyres last twice as long",
+        "It stops the wheels locking so you can still steer",
+        "It turns off cruise control only"
+      ],
+      "answer": 2,
+      "explain": "Rule 120: ABS prevents wheel lock so steering control remains.",
+      "hc_rule": "120",
+      "difficulty": 2
+    },
+    {
+      "id": "s16_q39",
+      "rule": "GB.HC.RULE_121",
+      "topic": "vehicle_handling",
+      "question": "After driving through deep water or a flood, what should you check?",
+      "options": [
+        "Accelerate to 60 mph immediately",
+        "Turn off your headlights",
+        "Open all four doors",
+        "Test your brakes gently at low speed to dry them"
+      ],
+      "answer": 3,
+      "explain": "Rule 121: Test brakes gently after driving through water.",
+      "hc_rule": "121",
+      "difficulty": 2
+    },
+    {
+      "id": "s16_q40",
+      "rule": "GB.HC.RULE_121",
+      "topic": "vehicle_handling",
+      "question": "Why can brakes feel weak right after driving through a puddle or flood?",
+      "options": [
+        "Water on the discs or drums reduces friction until dried by gentle braking",
+        "Water freezes the steering rack",
+        "Tyres lose all air pressure",
+        "The fuel tank fills with water"
+      ],
+      "answer": 0,
+      "explain": "Rule 121: Wet brakes are less effective until dried.",
+      "hc_rule": "121",
+      "difficulty": 2
+    },
+    {
+      "id": "s16_q41",
+      "rule": "GB.HC.RULE_122",
+      "topic": "vehicle_handling",
+      "question": "What is 'coasting' in a manual car?",
+      "options": [
+        "Driving at a steady 50 mph in top gear",
+        "Travelling in neutral or with the clutch pedal held down",
+        "Using engine braking downhill",
+        "Parking on a slope"
+      ],
+      "answer": 1,
+      "explain": "Rule 122: Coasting means driving in neutral or with the clutch down.",
+      "hc_rule": "122",
+      "difficulty": 3
+    },
+    {
+      "id": "s16_q42",
+      "rule": "GB.HC.RULE_122",
+      "topic": "vehicle_handling",
+      "question": "Why is coasting downhill dangerous?",
+      "options": [
+        "It uses more fuel",
+        "It turns off the indicators",
+        "It reduces engine braking and gives you less control over speed",
+        "It locks the steering wheel"
+      ],
+      "answer": 2,
+      "explain": "Rule 122: Coasting reduces control of your vehicle.",
+      "hc_rule": "122",
+      "difficulty": 3
+    },
+    {
+      "id": "s16_q43",
+      "rule": "GB.HC.RULE_123",
+      "topic": "safety_and_your_vehicle",
+      "question": "What must you do before leaving a parked vehicle unattended?",
+      "options": [
+        "Leave the engine idling to keep the heater warm",
+        "Leave hazard lights on",
+        "Leave it in neutral without the handbrake",
+        "Switch off the engine and secure the vehicle"
+      ],
+      "answer": 3,
+      "explain": "Rule 123: Never leave a parked vehicle unattended with the engine running.",
+      "hc_rule": "123",
+      "difficulty": 3
+    },
+    {
+      "id": "s16_q44",
+      "rule": "GB.HC.RULE_123",
+      "topic": "safety_and_your_vehicle",
+      "question": "When waiting in a long stationary traffic queue, what should you do to cut fumes and fuel waste?",
+      "options": [
+        "Switch off the engine if likely to wait for a while",
+        "Rev the engine gently",
+        "Keep the car in first gear with the clutch slipping",
+        "Sound the horn"
+      ],
+      "answer": 0,
+      "explain": "Rule 123: Switch off in stationary queues to reduce emissions.",
+      "hc_rule": "123",
+      "difficulty": 3
+    },
+    {
+      "id": "s16_q45",
+      "rule": "GB.HC.RULE_128",
+      "topic": "road_and_traffic_signs",
+      "question": "You see double white lines in the centre of the road, and the broken line is on your side. When may you cross it?",
+      "options": [
+        "Never under any circumstances",
+        "To overtake or turn right, only if the road ahead is clear",
+        "Only at night",
+        "Only to park on the opposite side"
+      ],
+      "answer": 1,
+      "explain": "Rule 128: You may cross a broken line nearer you if clear and safe.",
+      "hc_rule": "128",
+      "difficulty": 3
+    },
+    {
+      "id": "s16_q46",
+      "rule": "GB.HC.RULE_128",
+      "topic": "road_and_traffic_signs",
+      "question": "Before crossing a broken white line alongside a solid line to overtake, what must you be sure of?",
+      "options": [
+        "You are driving faster than 60 mph",
+        "The car behind flashes its lights",
+        "You can complete the overtake and return before the solid line or oncoming traffic",
+        "There is a bend ahead"
+      ],
+      "answer": 2,
+      "explain": "Rule 128: Only cross if you can finish safely.",
+      "hc_rule": "128",
+      "difficulty": 3
+    },
+    {
+      "id": "s16_q47",
+      "rule": "GB.HC.RULE_131",
+      "topic": "road_and_traffic_signs",
+      "question": "What do short broken white lines between lanes moving the same way mean?",
+      "options": [
+        "You must not cross them",
+        "They mark a bus-only lane",
+        "They warn of a level crossing",
+        "They mark lane boundaries; stay in your lane unless changing safely"
+      ],
+      "answer": 3,
+      "explain": "Rule 131: Broken lines separate lanes; change lanes only when safe.",
+      "hc_rule": "131",
+      "difficulty": 3
+    },
+    {
+      "id": "s16_q48",
+      "rule": "GB.HC.RULE_131",
+      "topic": "road_and_traffic_signs",
+      "question": "How should you use lanes marked by broken white lines?",
+      "options": [
+        "Keep within one lane and check mirrors and blind spots before changing",
+        "Straddle the line so others cannot pass",
+        "Weave between lanes in queues",
+        "Drive on the line in fog"
+      ],
+      "answer": 0,
+      "explain": "Rule 131: Stay inside your lane unless changing safely.",
+      "hc_rule": "131",
+      "difficulty": 3
+    },
+    {
+      "id": "s16_q49",
+      "rule": "GB.HC.RULE_132",
+      "topic": "road_and_traffic_signs",
+      "question": "Which colour reflective road studs mark the left-hand edge of the carriageway?",
+      "options": [
+        "Green",
+        "Red",
+        "Amber",
+        "White"
+      ],
+      "answer": 1,
+      "explain": "Rule 132: Red studs mark the left edge; amber mark the central reservation.",
+      "hc_rule": "132",
+      "difficulty": 3
+    },
+    {
+      "id": "s16_q50",
+      "rule": "GB.HC.RULE_132",
+      "topic": "road_and_traffic_signs",
+      "question": "What do green reflective road studs mark on a motorway or dual carriageway?",
+      "options": [
+        "The right-hand central reservation",
+        "Pedestrian crossings",
+        "Slip roads and lay-by entrances",
+        "Speed camera zones"
+      ],
+      "answer": 2,
+      "explain": "Rule 132: Green studs mark slip roads and lay-bys.",
+      "hc_rule": "132",
+      "difficulty": 3
+    }
+  ]
+}
