@@ -13,6 +13,7 @@ from ltl_pipeline.pseudolocale import pseudolocalise
 REPO_ROOT = Path(__file__).resolve().parents[2]
 THEORY_DIR = REPO_ROOT / "content" / "theory"
 THEORY_XA_DIR = THEORY_DIR / "en-XA"
+HC_RULES_PATH = REPO_ROOT / "content" / "countries" / "gb" / "hc_rules.json"
 
 
 def _rotate_options(options: list[str], answer_idx: int, target_idx: int) -> tuple[list[str], int]:
@@ -28,6 +29,12 @@ def build_hc_theory_files() -> list[Path]:
     THEORY_XA_DIR.mkdir(parents=True, exist_ok=True)
     written: list[Path] = []
     all_groups = HC_THEORY_GROUPS_1 + HC_THEORY_GROUPS_2
+    hc_app_map: dict[str, list[str]] = {}
+    if HC_RULES_PATH.is_file():
+        hc_doc = json.loads(HC_RULES_PATH.read_text(encoding="utf-8"))
+        for r in hc_doc.get("rules", []):
+            if r.get("appRuleIds"):
+                hc_app_map[str(r["number"])] = list(r["appRuleIds"])
 
     for g_idx, (file_id, title, rows) in enumerate(all_groups):
         assert 10 <= len(rows) <= 25, f"{file_id} has {len(rows)} questions (expected 10..25)"
@@ -35,6 +42,7 @@ def build_hc_theory_files() -> list[Path]:
         for q_idx, (hc_rule, topic, difficulty, question, options, ans, reason) in enumerate(rows):
             target_idx = (g_idx + q_idx) % 4
             rot_opts, new_ans = _rotate_options(options, ans, target_idx)
+            rids = hc_app_map.get(str(hc_rule)) or [f"GB.HC.RULE_{hc_rule}"]
             questions.append(
                 {
                     "id": f"{file_id}_q{q_idx + 1:02d}",
@@ -42,6 +50,7 @@ def build_hc_theory_files() -> list[Path]:
                     "options": rot_opts,
                     "answer": new_ans,
                     "reason": reason,
+                    "ruleIds": rids,
                     "hcRule": hc_rule,
                     "difficulty": difficulty,
                     "topic": topic,

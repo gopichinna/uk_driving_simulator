@@ -6,21 +6,21 @@ Maps all 307 numbered Highway Code rules (`content/countries/gb/hc_rules.json`) 
 
 | Section | Rules | Driven | Taught | Theory only | None | Cards | Signs | Theory Qs (Before -> After R80.3) | Priority |
 |---|---:|---:|---:|---:|---:|---:|---:|---|---|
-| Rules for pedestrians (1 to 35) | 35 | 0 | 6 | 1 | 28 | 0 | 3 | 58 -> 62 | low |
+| Rules for pedestrians (1 to 35) | 35 | 0 | 6 | 1 | 28 | 0 | 3 | 58 -> 68 | low |
 | Rules for users of powered wheelchairs and mobility scooters (36 to 46) | 11 | 0 | 0 | 1 | 10 | 0 | 0 | 0 -> 2 | low |
 | Rules about animals (47 to 58) | 12 | 0 | 1 | 0 | 11 | 1 | 0 | 0 -> 2 | low |
 | Rules for cyclists (59 to 82) | 24 | 0 | 0 | 7 | 17 | 0 | 0 | 0 -> 14 | low |
 | Rules for motorcyclists (83 to 88) | 6 | 0 | 0 | 0 | 6 | 0 | 0 | 0 -> 0 | low |
-| Rules for drivers and motorcyclists (89 to 102) | 14 | 0 | 10 | 4 | 0 | 7 | 1 | 2 -> 28 | high |
-| General rules, techniques and advice for all drivers and riders (103 to 158) | 56 | 7 | 23 | 26 | 0 | 12 | 15 | 514 -> 581 | high |
-| Using the road (159 to 203) | 45 | 18 | 19 | 8 | 0 | 19 | 18 | 431 -> 463 | high |
+| Rules for drivers and motorcyclists (89 to 102) | 14 | 0 | 10 | 4 | 0 | 7 | 1 | 2 -> 36 | high |
+| General rules, techniques and advice for all drivers and riders (103 to 158) | 56 | 7 | 23 | 26 | 0 | 12 | 15 | 514 -> 588 | high |
+| Using the road (159 to 203) | 45 | 18 | 19 | 8 | 0 | 19 | 18 | 431 -> 471 | high |
 | Road users requiring extra care (204 to 225) | 22 | 1 | 14 | 7 | 0 | 5 | 11 | 102 -> 118 | high |
 | Driving in adverse weather conditions (226 to 237) | 12 | 0 | 11 | 1 | 0 | 5 | 5 | 43 -> 49 | high |
-| Waiting and parking (238 to 252) | 15 | 1 | 6 | 8 | 0 | 6 | 3 | 54 -> 76 | low |
+| Waiting and parking (238 to 252) | 15 | 1 | 6 | 8 | 0 | 6 | 3 | 54 -> 84 | low |
 | Motorways (253 to 274) | 22 | 0 | 15 | 7 | 0 | 0 | 7 | 102 -> 122 | high |
-| Breakdowns and incidents (275 to 287) | 13 | 0 | 8 | 5 | 0 | 5 | 1 | 9 -> 31 | high |
+| Breakdowns and incidents (275 to 287) | 13 | 0 | 8 | 5 | 0 | 5 | 1 | 9 -> 33 | high |
 | Road works, level crossings and tramways (288 to 307) | 20 | 0 | 10 | 10 | 0 | 5 | 6 | 78 -> 102 | high |
-| **Total** | **307** | **27** | **123** | **85** | **72** | **65** | **70** | **1393 -> 1650** | — |
+| **Total** | **307** | **27** | **123** | **85** | **72** | **65** | **70** | **1393 -> 1689** | — |
 
 ## Rules that cannot be taught by driving in this game
 
@@ -41,13 +41,13 @@ The 3D driving simulator judges live road-craft (speed, lane choice, signals, fo
 | 1 | none | vulnerable_road_users | — | — | — | — | — | 0 -> 0 |
 | 2 | none | vulnerable_road_users | — | — | — | — | — | 0 -> 0 |
 | 3 | none | vulnerable_road_users | — | — | — | — | — | 0 -> 0 |
-| 4 | taught | vulnerable_road_users | GB.PRK.SCOTLAND_PAVEMENT | — | — | — | — | 0 -> 2 |
+| 4 | taught | vulnerable_road_users | GB.PRK.SCOTLAND_PAVEMENT | — | — | — | — | 0 -> 4 |
 | 5 | none | vulnerable_road_users | — | — | — | — | — | 0 -> 0 |
 | 6 | theory_only | motorway_rules | — | — | — | — | — | 0 -> 2 |
 | 7 | none | vulnerable_road_users | — | — | — | — | — | 0 -> 0 |
 | 8 | none | vulnerable_road_users | — | — | — | — | — | 0 -> 0 |
 | 9 | none | vulnerable_road_users | — | — | — | — | — | 0 -> 0 |
-| 10 | taught | vulnerable_road_users | GB.BUS.ONLY_ROADS, GB.PRK.SCOTLAND_PAVEMENT | — | — | — | — | 26 -> 26 |
+| 10 | taught | vulnerable_road_users | GB.BUS.ONLY_ROADS, GB.PRK.SCOTLAND_PAVEMENT | — | — | — | — | 26 -> 30 |
 | 11 | none | vulnerable_road_users | — | — | — | — | — | 0 -> 0 |
 | 12 | none | vulnerable_road_users | — | — | — | — | — | 0 -> 0 |
 | 13 | none | vulnerable_road_users | — | — | — | — | — | 0 -> 0 |
@@ -132,12 +132,12 @@ The 3D driving simulator judges live road-craft (speed, lane choice, signals, fo
 | 92 | taught | alertness | — | — | — | kc_veh_eyesight_20m | — | 0 -> 2 |
 | 93 | theory_only | alertness | — | — | — | — | — | 0 -> 2 |
 | 94 | theory_only | alertness | — | — | — | — | — | 0 -> 2 |
-| 95 | taught | attitude | GB.DRV.DRINK_DRUGS | — | — | kc_veh_alcohol_drugs | — | 0 -> 2 |
-| 96 | taught | attitude | GB.DRV.DRINK_DRUGS | — | — | — | — | 0 -> 2 |
+| 95 | taught | attitude | GB.DRV.DRINK_DRUGS | — | — | kc_veh_alcohol_drugs | — | 0 -> 4 |
+| 96 | taught | attitude | GB.DRV.DRINK_DRUGS | — | — | — | — | 0 -> 4 |
 | 97 | taught | documents | — | — | — | kc_doc_licence_insurance_mot | — | 0 -> 2 |
 | 98 | taught | vehicle_loading | — | — | — | kc_load_towing_limits | — | 0 -> 2 |
-| 99 | taught | safety_and_your_vehicle | GB.DRV.SEATBELT | — | — | kc_veh_seatbelts_children | — | 0 -> 2 |
-| 100 | taught | safety_and_your_vehicle | GB.DRV.SEATBELT | — | — | — | — | 0 -> 2 |
+| 99 | taught | safety_and_your_vehicle | GB.DRV.SEATBELT | — | — | kc_veh_seatbelts_children | — | 0 -> 4 |
+| 100 | taught | safety_and_your_vehicle | GB.DRV.SEATBELT | — | — | — | — | 0 -> 4 |
 | 101 | theory_only | safety_and_your_vehicle | — | — | — | — | — | 0 -> 2 |
 | 102 | theory_only | safety_and_your_vehicle | — | — | — | — | — | 0 -> 2 |
 | 103 | driven | rules_of_the_road | GB.SIG.MISLEADING, GB.SIG.TIMELY | — | — | GB.SIG.TIMELY, GB.SIG.MISLEADING | GB.SIGN.NO_ENTRY | 15 -> 15 |
@@ -147,8 +147,8 @@ The 3D driving simulator judges live road-craft (speed, lane choice, signals, fo
 | 107 | theory_only | rules_of_the_road | — | — | — | — | — | 0 -> 2 |
 | 108 | taught | rules_of_the_road | — | — | — | — | GB.SIGN.TRAFFIC_OFFICER_STOP | 2 -> 2 |
 | 109 | theory_only | road_and_traffic_signs | — | — | — | — | — | 0 -> 2 |
-| 110 | taught | attitude | GB.SIG.HEADLIGHT_FLASH | — | — | — | — | 1 -> 2 |
-| 111 | taught | alertness | GB.SIG.HEADLIGHT_FLASH | — | — | — | — | 0 -> 2 |
+| 110 | taught | attitude | GB.SIG.HEADLIGHT_FLASH | — | — | — | — | 1 -> 4 |
+| 111 | taught | alertness | GB.SIG.HEADLIGHT_FLASH | — | — | — | — | 0 -> 3 |
 | 112 | taught | attitude | GB.SIG.HORN | — | — | — | — | 0 -> 2 |
 | 113 | taught | safety_and_your_vehicle | GB.WX.HEADLIGHTS_NIGHT, GB.WX.LIGHTS_REDUCED_VIS | — | — | GB.WX.LIGHTS_REDUCED_VIS | — | 6 -> 6 |
 | 114 | taught | attitude | GB.WX.NO_DAZZLE | — | — | — | — | 2 -> 2 |
@@ -182,8 +182,8 @@ The 3D driving simulator judges live road-craft (speed, lane choice, signals, fo
 | 142 | theory_only | rules_of_the_road | — | — | — | — | — | 0 -> 2 |
 | 143 | taught | rules_of_the_road | — | — | — | — | GB.SIGN.ONE_WAY | 2 -> 2 |
 | 144 | theory_only | attitude | — | — | — | — | — | 0 -> 2 |
-| 145 | taught | rules_of_the_road | GB.PARK.PAVEMENT | — | — | GB.PARK.PAVEMENT | — | 0 -> 2 |
-| 146 | taught | hazard_awareness | GB.HAZ.BUS_PULL_OUT, GB.HAZ.PEDESTRIAN_STEP_OUT, GB.HAZ.SIDE_ROAD_PULL_OUT | — | — | GB.HAZ.PEDESTRIAN_STEP_OUT, GB.HAZ.SIDE_ROAD_PULL_OUT, GB.HAZ.BUS_PULL_OUT | — | 14 -> 14 |
+| 145 | taught | rules_of_the_road | GB.PARK.PAVEMENT | — | — | GB.PARK.PAVEMENT | — | 0 -> 4 |
+| 146 | taught | hazard_awareness | GB.HAZ.BUS_PULL_OUT, GB.HAZ.PEDESTRIAN_STEP_OUT, GB.HAZ.SIDE_ROAD_PULL_OUT | — | — | GB.HAZ.PEDESTRIAN_STEP_OUT, GB.HAZ.SIDE_ROAD_PULL_OUT, GB.HAZ.BUS_PULL_OUT | — | 14 -> 16 |
 | 147 | theory_only | attitude | — | — | — | — | — | 0 -> 2 |
 | 148 | theory_only | alertness | — | — | — | — | — | 0 -> 2 |
 | 149 | taught | alertness | GB.DRV.PHONE | — | — | kc_cond_phones_and_focus | — | 0 -> 2 |
@@ -200,7 +200,7 @@ The 3D driving simulator judges live road-craft (speed, lane choice, signals, fo
 | 160 | driven | rules_of_the_road | GB.POS.AFTER_TURN, GB.POS.KEEP_LEFT | — | — | GB.POS.KEEP_LEFT | GB.SIGN.KEEP_LEFT | 24 -> 24 |
 | 161 | taught | alertness | GB.OBS.MSM | — | — | — | — | 0 -> 2 |
 | 162 | taught | hazard_awareness | GB.OVT.PARKED_GIVE_WAY | — | — | GB.OVT.PARKED_GIVE_WAY | — | 0 -> 2 |
-| 163 | driven | hazard_awareness | GB.HAZ.CAR_DOOR_OPENS, GB.HAZ.CYCLIST_PASS_PARKED, GB.OVT.PARKED_GIVE_WAY, GB.VRU.PASS_CYCLIST, GB.VRU.PASS_HORSE, GB.VRU.PASS_PEDESTRIAN | — | — | GB.VRU.PASS_CYCLIST, GB.VRU.PASS_PEDESTRIAN, GB.OVT.PARKED_GIVE_WAY... | GB.SIGN.GIVE_WAY_ONCOMING | 55 -> 55 |
+| 163 | driven | hazard_awareness | GB.HAZ.CAR_DOOR_OPENS, GB.HAZ.CYCLIST_PASS_PARKED, GB.OVT.PARKED_GIVE_WAY, GB.VRU.PASS_CYCLIST, GB.VRU.PASS_HORSE, GB.VRU.PASS_PEDESTRIAN | — | — | GB.VRU.PASS_CYCLIST, GB.VRU.PASS_PEDESTRIAN, GB.OVT.PARKED_GIVE_WAY... | GB.SIGN.GIVE_WAY_ONCOMING | 55 -> 59 |
 | 164 | theory_only | hazard_awareness | — | — | — | — | — | 0 -> 2 |
 | 165 | taught | hazard_awareness | GB.OVT.DOUBLE_WHITE, GB.OVT.INTO_LANE, GB.OVT.NO_OVERTAKING | — | — | — | — | 18 -> 18 |
 | 166 | taught | hazard_awareness | GB.OVT.UNSAFE_PLACE | — | — | — | — | 14 -> 14 |
@@ -226,8 +226,8 @@ The 3D driving simulator judges live road-craft (speed, lane choice, signals, fo
 | 186 | driven | rules_of_the_road | GB.RBT.APPROACH_LANE, GB.RBT.CYCLISTS, GB.RBT.SIGNAL_APPROACH, GB.RBT.SIGNAL_EXIT, GB.RBT.STAY_IN_LANE, GB.RBT.WRONG_WAY | — | — | GB.RBT.APPROACH_LANE, GB.RBT.STAY_IN_LANE, GB.RBT.SIGNAL_APPROACH... | GB.SIGN.ROUNDABOUT_MAP_GREEN, GB.SIGN.ROUNDABOUT_MAP_WHITE | 21 -> 21 |
 | 187 | taught | vulnerable_road_users | GB.RBT.CYCLISTS, GB.RBT.LONG_VEHICLES | — | — | — | — | 4 -> 4 |
 | 188 | driven | rules_of_the_road | GB.RBT.MINI | — | — | GB.RBT.MINI | GB.SIGN.MINI_ROUNDABOUT_MARKING, GB.SIGN.MINI_ROUNDABOUT_ORDER, GB.SIGN.MINI_ROUNDABOUT_WARNING | 16 -> 16 |
-| 189 | taught | rules_of_the_road | GB.RBT.DOUBLE_MINI | — | — | — | — | 0 -> 2 |
-| 190 | taught | rules_of_the_road | GB.RBT.DOUBLE_MINI | — | — | — | — | 0 -> 2 |
+| 189 | taught | rules_of_the_road | GB.RBT.DOUBLE_MINI | — | — | — | — | 0 -> 4 |
+| 190 | taught | rules_of_the_road | GB.RBT.DOUBLE_MINI | — | — | — | — | 0 -> 4 |
 | 191 | driven | rules_of_the_road | GB.PARK.ZIGZAG, GB.XNG.ZIGZAG_OVERTAKE | — | — | GB.XNG.ZIGZAG_OVERTAKE, GB.PARK.ZIGZAG | GB.SIGN.PED_CROSSING_ZIGZAG | 5 -> 5 |
 | 192 | taught | rules_of_the_road | GB.XNG.KEEP_CLEAR | — | — | — | — | 2 -> 2 |
 | 193 | theory_only | hazard_awareness | — | — | — | — | — | 0 -> 2 |
@@ -280,8 +280,8 @@ The 3D driving simulator judges live road-craft (speed, lane choice, signals, fo
 | 240 | taught | motorway_rules | GB.PRK.CLEARWAY, GB.PRK.RED_ROUTE | — | — | — | GB.SIGN.DOUBLE_RED_LINES, GB.SIGN.NO_STOPPING_CLEARWAY, GB.SIGN.RED_ROUTE_NO_STOPPING... | 10 -> 10 |
 | 241 | taught | rules_of_the_road | — | — | — | kc_park_bays_and_blips | — | 0 -> 2 |
 | 242 | theory_only | rules_of_the_road | — | — | — | — | — | 0 -> 2 |
-| 243 | driven | rules_of_the_road | GB.PARK.JUNCTION_10M, GB.PARK.ZIGZAG, GB.PRK.JUNCTION_10M, GB.PRK.SCOTLAND_PAVEMENT, GB.SCH.ENTRANCE_PARK | — | — | GB.PARK.ZIGZAG, GB.PARK.JUNCTION_10M | — | 6 -> 6 |
-| 244 | taught | rules_of_the_road | GB.PARK.PAVEMENT, GB.PRK.SCOTLAND_PAVEMENT | — | — | GB.PARK.PAVEMENT, kc_park_pavements_and_hills | — | 0 -> 2 |
+| 243 | driven | rules_of_the_road | GB.PARK.JUNCTION_10M, GB.PARK.ZIGZAG, GB.PRK.JUNCTION_10M, GB.PRK.SCOTLAND_PAVEMENT, GB.SCH.ENTRANCE_PARK | — | — | GB.PARK.ZIGZAG, GB.PARK.JUNCTION_10M | — | 6 -> 10 |
+| 244 | taught | rules_of_the_road | GB.PARK.PAVEMENT, GB.PRK.SCOTLAND_PAVEMENT | — | — | GB.PARK.PAVEMENT, kc_park_pavements_and_hills | — | 0 -> 6 |
 | 245 | theory_only | rules_of_the_road | — | — | — | — | — | 0 -> 2 |
 | 246 | theory_only | rules_of_the_road | — | — | — | — | — | 0 -> 2 |
 | 247 | theory_only | rules_of_the_road | — | — | — | — | — | 0 -> 2 |
@@ -314,7 +314,7 @@ The 3D driving simulator judges live road-craft (speed, lane choice, signals, fo
 | 274 | taught | motorway_rules | GB.MWY.LEAVE | — | — | — | — | 16 -> 16 |
 | 275 | taught | incidents_accidents_emergencies | GB.BRK.SAFE_PLACE | — | — | — | GB.SIGN.EMERGENCY_PHONE_SIGN | 7 -> 7 |
 | 276 | taught | incidents_accidents_emergencies | GB.BRK.NO_TRIANGLE_MWY | — | — | kc_brk_ordinary_triangle | — | 0 -> 2 |
-| 277 | taught | incidents_accidents_emergencies | GB.BRK.GO_LEFT, GB.BRK.NO_TRIANGLE_MWY | — | — | kc_brk_motorway_sos | — | 2 -> 2 |
+| 277 | taught | incidents_accidents_emergencies | GB.BRK.GO_LEFT, GB.BRK.NO_TRIANGLE_MWY | — | — | kc_brk_motorway_sos | — | 2 -> 4 |
 | 278 | taught | incidents_accidents_emergencies | GB.BRK.REJOIN | — | — | — | — | 0 -> 2 |
 | 279 | theory_only | incidents_accidents_emergencies | — | — | — | — | — | 0 -> 2 |
 | 280 | taught | incidents_accidents_emergencies | GB.BRK.NO_OBSTRUCTION | — | — | — | — | 0 -> 2 |
