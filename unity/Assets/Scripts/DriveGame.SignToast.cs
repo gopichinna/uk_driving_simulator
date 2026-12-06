@@ -20,7 +20,7 @@ namespace LToLocal.Game
                 _toastSign = sign; _toastUntil = Time.time + 6f;
                 return;
             }
-            string key = "sign_toast_" + id;
+            string key = "sign_toast2_" + id;   // v2: the first version counted showings whose text failed to draw
             int seen = PlayerPrefs.GetInt(key, 0);
             if (seen >= ToastsPerSign) return;
             PlayerPrefs.SetInt(key, seen + 1);
