@@ -46,3 +46,34 @@ namespace LToLocal.Rules.Tests
         }
     }
 }
+
+namespace LToLocal.Rules.Tests
+{
+    public class SignCatalogueContentTests
+    {
+        private static string Gb()
+        {
+            var dir = new System.IO.DirectoryInfo(NUnit.Framework.TestContext.CurrentContext.TestDirectory);
+            while (dir != null && !System.IO.Directory.Exists(System.IO.Path.Combine(dir.FullName, "content"))) dir = dir.Parent;
+            return System.IO.Path.Combine(dir!.FullName, "content", "countries", "gb");
+        }
+
+        [Test]
+        public void TheRealCatalogueLoadsEverySignHasAPictureAndTheGroupsCoverThem()
+        {
+            string gb = Gb();
+            if (!System.IO.File.Exists(System.IO.Path.Combine(gb, "signs.json"))) Assert.Ignore("the sign catalogue is not in this branch yet");
+            var cat = SignCatalogue.FromJson(System.IO.File.ReadAllText(System.IO.Path.Combine(gb, "signs.json")), System.IO.File.ReadAllText(System.IO.Path.Combine(gb, "sign_groups.json")));
+            Assert.That(cat.Signs.Count, Is.GreaterThan(250));
+            Assert.That(cat.Groups.Count, Is.GreaterThan(20));
+            foreach (var s in cat.Signs)
+            {
+                Assert.That(s.Name, Is.Not.Empty, s.Id); Assert.That(s.Meaning, Is.Not.Empty, s.Id);
+                Assert.That(System.IO.File.Exists(System.IO.Path.Combine(gb, "signs", s.Image)), Is.True, $"{s.Id}: picture {s.Image}");
+            }
+            foreach (var g in cat.Groups) Assert.That(cat.InGroup(g).Count, Is.EqualTo(g.SignIds.Count), $"group {g.Id} has unknown sign ids");
+            var quiz = cat.MakeQuiz(cat.Signs, 10, 1);
+            Assert.That(quiz.Questions.Count, Is.EqualTo(10));
+        }
+    }
+}
