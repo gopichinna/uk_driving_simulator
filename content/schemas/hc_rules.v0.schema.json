@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ltolocal.app/schemas/hc_rules.v0.schema.json",
+  "title": "Highway Code Catalogue (GB)",
+  "description": "Every numbered Highway Code rule (1-307) and annex heading with GOV.UK anchor, topic, force, and app coverage.",
+  "type": "object",
+  "required": ["schemaVersion", "country", "sourceUrl", "rules", "annexes"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": "0.1" },
+    "country": { "const": "GB" },
+    "sourceUrl": { "type": "string", "format": "uri" },
+    "rules": {
+      "type": "array",
+      "minItems": 307,
+      "maxItems": 307,
+      "items": {
+        "type": "object",
+        "required": [
+          "number",
+          "section",
+          "title",
+          "force",
+          "summary",
+          "topic",
+          "url",
+          "appRuleIds",
+          "signIds",
+          "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "number": { "type": "integer", "minimum": 1, "maximum": 307 },
+          "section": { "type": "string", "minLength": 1 },
+          "title": { "type": "string", "minLength": 3 },
+          "force": { "enum": ["must", "must_not", "should", "should_not", "info"] },
+          "summary": { "type": "string", "minLength": 5 },
+          "topic": { "$ref": "#/$defs/topicEnum" },
+          "url": { "type": "string", "pattern": "^https://www\\.gov\\.uk/guidance/the-highway-code/" },
+          "appRuleIds": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "signIds": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "status": { "enum": ["driven", "taught", "theory_only", "none"] }
+        }
+      }
+    },
+    "annexes": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": ["id", "section", "title", "summary", "topic", "url", "status"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^annex-[1-8]$" },
+          "section": { "type": "string", "minLength": 1 },
+          "title": { "type": "string", "minLength": 3 },
+          "summary": { "type": "string", "minLength": 5 },
+          "topic": { "$ref": "#/$defs/topicEnum" },
+          "url": { "type": "string", "pattern": "^https://www\\.gov\\.uk/guidance/the-highway-code/annex-" },
+          "status": { "enum": ["driven", "taught", "theory_only", "none"] }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "topicEnum": {
+      "enum": [
+        "alertness",
+        "attitude",
+        "safety_and_your_vehicle",
+        "safety_margins",
+        "hazard_awareness",
+        "vulnerable_road_users",
+        "other_types_of_vehicle",
+        "vehicle_handling",
+        "motorway_rules",
+        "rules_of_the_road",
+        "road_and_traffic_signs",
+        "documents",
+        "incidents_accidents_emergencies",
+        "vehicle_loading"
+      ]
+    }
+  }
+}
