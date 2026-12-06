@@ -54,8 +54,12 @@ namespace LToLocal.Game
             }
             GUI.Label(new Rect(x, y, w, H * 0.1f), title, _bigStyle);
             y += H * 0.12f;
-            float bh = _textStyle.CalcHeight(new GUIContent(body), w);
-            GUI.Label(new Rect(x, y, w, bh), body, _textStyle);
+            // The picture for the answer (where to look or what to touch), when there is one.
+            Texture2D pic = _preStep == 2 && _preQuestion != null && _preQuestion.Image.Length > 0 ? Resources.Load<Texture2D>("Content/smtm/" + System.IO.Path.GetFileNameWithoutExtension(_preQuestion.Image)) : null;
+            float textW = pic != null ? w * 0.58f : w;
+            float bh = _textStyle.CalcHeight(new GUIContent(body), textW);
+            GUI.Label(new Rect(x, y, textW, bh), body, _textStyle);
+            if (pic != null) GUI.DrawTexture(new Rect(x + w * 0.62f, y, w * 0.38f, w * 0.38f), pic, ScaleMode.ScaleToFit);
 
             float bw = W * 0.3f, bth = H * 0.1f, by = H * 0.8f;
             if (_preStep == 2)

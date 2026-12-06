@@ -29,6 +29,7 @@ namespace LToLocal.Game
         private SchoolSlowRule _school;
         private KeepLeftRule _keepLeft;
         private GuidedCoach _coach;
+        private double _lastFadeSave;
         private SignSpotter _spotter;
         private string _spottedSign;
 
@@ -91,7 +92,7 @@ namespace LToLocal.Game
         public string DisplayName => resourcePrefix == "wolverhampton" ? "Wolverhampton city centre (beta)" : resourcePrefix == "m54_j2" ? "M54 motorway (beta)" : $"{Built.Pack.DisplayName} (beta)";
         public LaneGraph Graph => Built.Graph;
 
-        private RoadPackGraph Built
+        public RoadPackGraph Built
         {
             get
             {
@@ -105,10 +106,14 @@ namespace LToLocal.Game
             }
         }
 
+        /// <summary>Where the mock test route begins (set by the game before the drive); replaces the normal start.</summary>
+        public CarState? StartOverride;
+
         public CarState StartState
         {
             get
             {
+                if (StartOverride.HasValue) return StartOverride.Value;
                 var b = Built;
                 int lane = b.LinkLanes.TryGetValue(startLink, out var l) && l.forward.Count > 0 ? l.forward[0] : b.Spawns[0].lane;
                 double s0 = startOffset;
@@ -166,7 +171,7 @@ namespace LToLocal.Game
             LoadClimbingLanes();
             LoadSignSpotter();
             var coachAsset = Resources.Load<TextAsset>("Content/coach_prompts");
-            _coach = new GuidedCoach(b.Graph, ringLinks, coachAsset != null ? CoachScript.FromJson(coachAsset.text) : null);
+            _coach = new GuidedCoach(b.Graph, ringLinks, coachAsset != null ? CoachScript.FromJson(coachAsset.text) : null) { Fade = CoachFade.Parse(PlayerPrefs.GetString("coach_fade", "")) };
             LoadBusLanes(b);
             LoadCycleLanes(b);
             LoadLightCrossings();
@@ -329,6 +334,11 @@ namespace LToLocal.Game
             _keepLeft.OnFrame(frame, _users, events);
             _school.OnFrame(frame, _peds != null ? _peds.People : _noPeople, events);
             WatchGantry(player, simTime, events);
+            if (_coach != null)
+            {
+                foreach (var ev in events) _coach.OnEvent(ev);   // the coach fades as you show you can do things
+                if (simTime - _lastFadeSave > 20 && _coach.Fade != null) { _lastFadeSave = simTime; PlayerPrefs.SetString("coach_fade", _coach.Fade.Serialize()); PlayerPrefs.Save(); }
+            }
         }
 
         private void UpdateLights()

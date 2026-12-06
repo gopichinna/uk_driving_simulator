@@ -221,7 +221,9 @@ namespace LToLocal.EditorTools
             CopyDir("../content/lessons/gb/quiz", $"{dest}/quiz", "*.json", _ => true);
             CopyDir("../content/quizzes/gb/tests", $"{dest}/theory", "set-*.json", _ => true); // mock theory test sets
             CopyDir("../content/theory", $"{dest}/theory_topics", "*.json", _ => true);        // short tests by topic
-            CopyDir("../content/hazard", $"{dest}/hazard", "*.json", _ => true);                // hazard awareness clips
+            CopyDir("../content/hazard", $"{dest}/hazard", "*.json", _ => true);
+            CopyDir("../content/virtual_test/routes", $"{dest}/routes", "*.json", _ => true);       // mock driving test routes
+            CopyDir("../content/virtual_test/diagrams", $"{dest}/smtm", "*.png", _ => true);         // pictures for the show me, tell me answers                // hazard awareness clips
             Directory.CreateDirectory(dest);
             foreach (var (src, name) in new[] { ("../content/virtual_test/show_me_tell_me.json", "show_me_tell_me.json"), ("../content/virtual_test/examiner.json", "examiner.json"), ("../content/coach/prompts.json", "coach_prompts.json") })
                 if (File.Exists(src)) File.Copy(src, $"{dest}/{name}", true);

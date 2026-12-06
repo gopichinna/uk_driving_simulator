@@ -90,6 +90,8 @@ namespace LToLocal.Rules.Tests
             Assert.That(m.CategoryOf("GB.SPD.OVER_LIMIT"), Is.EqualTo("use_of_speed"));
             Assert.That(m.CategoryOf("GB.NO.SUCH"), Is.EqualTo("other"));
             Assert.That(TestMarking.CategoryLabel("junctions_observation"), Is.EqualTo("Junctions: observation"));
+            Assert.That(m.CategoryDisplay("use_of_speed"), Is.Not.Empty);
+            Assert.That(m.CategoryLabels.Count, Is.GreaterThan(10), "official names come from the marking file");
             Assert.That(TestMarking.CategoryLabel("use_of_speed"), Is.EqualTo("Use of speed"));
         }
 

@@ -144,6 +144,12 @@ namespace LToLocal.Rules
         /// <summary>The test's fault category for each rule (from the rules: section of test_marking.yaml), for the result sheet.</summary>
         public readonly Dictionary<string, string> Categories = new Dictionary<string, string>();
 
+        /// <summary>The official name of each category, taken from the label on its rules in test_marking.yaml.</summary>
+        public readonly Dictionary<string, string> CategoryLabels = new Dictionary<string, string>();
+
+        /// <summary>What to show for a category: its official name when the marking file has one, otherwise a readable form of the id.</summary>
+        public string CategoryDisplay(string category) => CategoryLabels.TryGetValue(category, out var l) && l.Length > 0 ? l : CategoryLabel(category);
+
         public string CategoryOf(string ruleId) => Categories.TryGetValue(ruleId, out var c) ? c : "other";
 
         /// <summary>A readable name for a category id: "junctions_observation" becomes "Junctions: observation".</summary>
@@ -183,7 +189,14 @@ namespace LToLocal.Rules
                     {
                         string cat = value.Substring(at + 9).TrimStart();
                         int end = cat.IndexOfAny(new[] { ',', '}' });
-                        m.Categories[key] = (end >= 0 ? cat.Substring(0, end) : cat).Trim();
+                        string category = (end >= 0 ? cat.Substring(0, end) : cat).Trim();
+                        m.Categories[key] = category;
+                        int la = value.IndexOf("label:", StringComparison.Ordinal);
+                        if (la >= 0 && !m.CategoryLabels.ContainsKey(category))
+                        {
+                            string lab = value.Substring(la + 6).TrimStart();
+                            if (lab.StartsWith("\"")) { int q = lab.IndexOf('"', 1); if (q > 0) m.CategoryLabels[category] = lab.Substring(1, q - 1); }
+                        }
                     }
                 }
             }

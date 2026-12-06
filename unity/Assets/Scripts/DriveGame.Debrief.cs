@@ -380,7 +380,7 @@ namespace LToLocal.Game
                 OpenTextPage(Ui.Get("settings.whats_new", "What's new"), ResourceText("Content/changelog"), Mode.Settings);
             if (GUI.Button(new Rect(colX(0), row2, colW, bh * 0.9f), Ui.Get("settings.credits", "Credits"), _buttonStyle)) OpenCredits();
             int coach = PlayerPrefs.GetInt("coach_level", (int)CoachLevel.Full);
-            if (GUI.Button(new Rect(colX(1), row2, colW, bh * 0.9f), coach == 2 ? "Coach hints: full" : coach == 1 ? "Coach hints: light" : "Coach hints: off", _buttonStyle))
+            if (GUI.Button(new Rect(colX(1), row2, colW, bh * 0.9f), coach == 2 ? "Coach hints: adaptive" : coach == 1 ? "Coach hints: light" : "Coach hints: off", _buttonStyle))
             {
                 PlayerPrefs.SetInt("coach_level", (coach + 2) % 3);   // full (2) to light (1) to off (0) and round again
                 PlayerPrefs.Save();
@@ -395,6 +395,7 @@ namespace LToLocal.Game
         /// <summary>Clears saved progress (everything except settings). Lessons will store progress under "progress_" keys.</summary>
         private static void ResetProgress()
         {
+            PlayerPrefs.DeleteKey("coach_fade"); PlayerPrefs.DeleteKey("theory_review"); PlayerPrefs.DeleteKey("flash_review"); PlayerPrefs.DeleteKey("flash_known");
             float sens = TouchControls.SteeringSensitivity;
             bool sound = SoundOn, voice = VoiceOn;
             var assist = AssistSetting;

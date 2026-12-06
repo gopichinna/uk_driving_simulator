@@ -64,13 +64,15 @@ namespace LToLocal.Game
             {
                 _nav = new SatNav(wolv.Graph);
                 _plan = new MockTestPlan(wolv.Graph, (ulong)System.DateTime.Now.Ticks);
-                _nav.SetDestination(_plan.NextDestination(new Vec2(_curr.X, _curr.Z)), _curr);
+                _routeGuide = StartMockRoute(wolv);
+                if (_routeGuide == null) _nav.SetDestination(_plan.NextDestination(new Vec2(_curr.X, _curr.Z)), _curr);   // no route for this map: the sat-nav picks places as before
                 _mockStart = _clock.SimTime;
                 // The examiner opens the test, and in about one test in three asks for an emergency stop part-way through (warned about first).
                 _mockSay.Clear();
                 _mockSay.Add((0.5, "examiner.welcome")); _mockSay.Add((9, "examiner.brief.route"));
                 var rng = new System.Random((int)(System.DateTime.Now.Ticks & 0x7fffffff));
-                _mockEstopAt = rng.NextDouble() < 0.34 ? 150 + rng.NextDouble() * 270 : -1;
+                _routeEstopWanted = rng.NextDouble() < 0.34;
+                _mockEstopAt = _routeGuide == null && _routeEstopWanted ? 150 + rng.NextDouble() * 270 : -1;
                 _mockEstopSignalled = false;
                 if (_mockEstopAt > 0) { _mockSay.Add((_mockEstopAt - 25, "examiner.estop.brief")); }
                 LessonSession.ScenarioPending = false;
@@ -146,7 +148,7 @@ namespace LToLocal.Game
             if (_nav != null)
             {
                 _nav.Update(_curr, _clock.SimTime);
-                if (_nav.Arrived) _nav.SetDestination(_plan.NextDestination(new Vec2(_curr.X, _curr.Z)), _curr);
+                if (_nav.Arrived && _routeGuide == null) _nav.SetDestination(_plan.NextDestination(new Vec2(_curr.X, _curr.Z)), _curr);
                 if (_director == null) MockExaminer();
                 if (_director == null && _clock.SimTime - _mockStart >= _plan.DurationS) EndMockTest();
             }
@@ -168,6 +170,60 @@ namespace LToLocal.Game
             SetMode(Mode.ScenarioDone);
         }
 
+        private ExaminerRouteGuide _routeGuide;
+        private bool _routeEstopWanted, _routeEstopBriefed, _routeSatNavSet;
+
+        /// <summary>Picks a test route for this map (one whose roads are all in the game), puts the car at its start and returns a guide; null if there is none.</summary>
+        private ExaminerRouteGuide StartMockRoute(WolverhamptonCourse wolv)
+        {
+            var candidates = new List<VirtualRoute>();
+            foreach (var a in Resources.LoadAll<TextAsset>("Content/routes"))
+            {
+                try
+                {
+                    var r = VirtualRoute.FromJson(a.text);
+                    if (r.PackId == "wolverhampton" && r.Steps.Count > 5 && r.Steps.TrueForAll(st => wolv.Built.LinkLanes.ContainsKey(st.LinkId))) candidates.Add(r);
+                }
+                catch (System.Exception e) { Debug.LogWarning($"[LToLocal] Route {a.name}: {e.Message}"); }
+            }
+            if (candidates.Count == 0) return null;
+            var route = candidates[new System.Random((int)(System.DateTime.Now.Ticks & 0x7fffffff)).Next(candidates.Count)];
+            var guide = new ExaminerRouteGuide(route, wolv.Built);
+            var start = guide.StartPose();
+            if (start == null) return null;
+            wolv.StartOverride = new CarState { X = start.Value.pos.X, Z = start.Value.pos.Z, Heading = start.Value.heading };
+            _curr = wolv.StartOverride.Value;
+            _routeEstopBriefed = _routeSatNavSet = false;
+            return guide;
+        }
+
+        /// <summary>Follows the test route: the examiner's directions, the hand-over to the sat-nav for the independent section, the emergency stop, and the end of the route.</summary>
+        private void RouteExaminer()
+        {
+            _routeGuide.Update(_curr, _clock.SimTime, _curr.SpeedMps);
+            for (var line = _routeGuide.TakeSay(); line != null; line = _routeGuide.TakeSay()) PlayVoiceKey(line);
+            if (_routeGuide.InSatNavSection && !_routeSatNavSet && _routeGuide.SatNavSection != null)
+            {
+                var end = _routeGuide.SectionEnd(_routeGuide.SatNavSection.To);
+                if (end.HasValue) { _nav.SetDestination(end.Value, _curr); _routeSatNavSet = true; }
+            }
+            if (_routeEstopWanted && !_routeEstopBriefed && _routeGuide.StepIndex >= 0 && _routeGuide.StepIndex == System.Math.Max(0, _routeGuide.EstopStepIndex - 1)) { _routeEstopBriefed = true; PlayVoiceKey("examiner.estop.brief"); }
+            if (_routeGuide.TakeEstop() && _routeEstopWanted && _routeEstopBriefed)
+            {
+                _emergencyStopRule.Signal(new DriverFrame(_clock.SimTime, _curr, _indicator));
+                _stopBannerUntil = Time.time + 1.8f;
+                PlayVoiceKey("examiner.estop.signal");
+                _mockSay.Add((_clock.SimTime - _mockStart + 12, "examiner.estop.complete"));
+            }
+            if (_routeGuide.OffRoute)
+            {
+                // You have left the route: carry on with the sat-nav, as before, and the examiner goes quiet.
+                _routeGuide = null;
+                _nav.SetDestination(_plan.NextDestination(new Vec2(_curr.X, _curr.Z)), _curr);
+            }
+            else if (_routeGuide.Finished) { _routeGuide = null; EndMockTest(); }
+        }
+
         private readonly List<(double at, string key)> _mockSay = new List<(double, string)>();
         private double _mockEstopAt = -1;
         private bool _mockEstopSignalled;
@@ -176,6 +232,7 @@ namespace LToLocal.Game
         private void MockExaminer()
         {
             double elapsed = _clock.SimTime - _mockStart;
+            if (_routeGuide != null) RouteExaminer();
             for (int i = 0; i < _mockSay.Count; i++)
                 if (elapsed >= _mockSay[i].at) { PlayVoiceKey(_mockSay[i].key); _mockSay.RemoveAt(i); break; }
             if (_mockEstopAt > 0 && !_mockEstopSignalled && elapsed >= _mockEstopAt && _curr.SpeedMps >= 8)

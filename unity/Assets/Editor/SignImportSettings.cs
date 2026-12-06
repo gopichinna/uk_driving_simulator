@@ -7,7 +7,8 @@ namespace LToLocal.EditorTools
     {
         private void OnPreprocessTexture()
         {
-            if (!assetPath.Replace('\\', '/').Contains("Resources/Content/signs/")) return;
+            string path = assetPath.Replace('\\', '/');
+            if (!path.Contains("Resources/Content/signs/") && !path.Contains("Resources/Content/smtm/")) return;
             var t = (TextureImporter)assetImporter;
             t.textureType = TextureImporterType.Default;
             t.mipmapEnabled = false;

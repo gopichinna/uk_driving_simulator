@@ -30,7 +30,7 @@ namespace LToLocal.Rules
                 foreach (var e in g.Faults)
                 {
                     string cat = marking.CategoryOf(g.RuleId);
-                    if (!rows.TryGetValue(cat, out var row)) rows[cat] = row = new Row { CategoryId = cat, Label = TestMarking.CategoryLabel(cat) };
+                    if (!rows.TryGetValue(cat, out var row)) rows[cat] = row = new Row { CategoryId = cat, Label = marking.CategoryDisplay(cat) };
                     if (e.Severity == Severity.Dangerous) row.Dangerous++;
                     else if (e.Severity == Severity.Serious) row.Serious++;
                     else if (e.Severity == Severity.Driving) row.Driving++;

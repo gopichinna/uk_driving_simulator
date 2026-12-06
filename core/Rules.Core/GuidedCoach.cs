@@ -67,6 +67,22 @@ namespace LToLocal.Rules
         private string _placeKey = "";
 
         public CoachLevel Level = CoachLevel.Full;
+        /// <summary>When set, Full means "adaptive": each kind of prompt fades by itself as you show you can do it (see <see cref="CoachFade"/>).</summary>
+        public CoachFade? Fade { get; set; }
+
+        /// <summary>The level at which this kind of prompt is given now: the player's setting, or for Full the prompt's own faded level.</summary>
+        private CoachLevel LevelFor(string id) => Level == CoachLevel.Full && Fade != null ? Fade.LevelOf(id) : Level;
+
+        private bool Allowed(string id)
+        {
+            var lv = LevelFor(id);
+            if (lv == CoachLevel.Off) return false;
+            if (lv == CoachLevel.Light) { var e = _script.Get(id); if (e != null && !e.Levels.Contains("light")) return false; }
+            return true;
+        }
+
+        /// <summary>Forward a rule event so the fade can see faults.</summary>
+        public void OnEvent(RuleEvent e) => Fade?.OnEvent(e);
         public double FullDistanceM = 90, LightDistanceM = 50, CrossingDistanceM = 45, MinSpeedMps = 2, ShowForS = 7;
 
         public GuidedCoach(LaneGraph graph, IEnumerable<string>? ringLinkIds = null, CoachScript? script = null)
@@ -89,6 +105,7 @@ namespace LToLocal.Rules
         public void Update(in CarState player, double time, IReadOnlyList<RoadUser>? users = null)
         {
             Fresh = false;
+            Fade?.Update(time);
             if (Level == CoachLevel.Off) { Current = null; return; }
             if (Current != null && (time - _shownAt > ShowForS)) Current = null;
 
@@ -155,9 +172,12 @@ namespace LToLocal.Rules
                 }
             }
 
+            if (prompt != null && !Allowed(prompt.Id == "coach.lights" || prompt.Id == "coach.stop" || prompt.Id == "coach.giveway" ? "coach.junction" : prompt.Id)) { _fired.Add(key); prompt = null; }   // faded out: stay quiet for this one
+
             if (prompt != null)
             {
                 _fired.Add(key);
+                Fade?.OnPrompt(prompt.Id == "coach.lights" || prompt.Id == "coach.stop" || prompt.Id == "coach.giveway" ? "coach.junction" : prompt.Id, prompt.RuleIds, time);
                 Current = prompt; Fresh = true; _shownAt = time; _placeKey = key;
             }
             else if (Current != null && _placeKey.StartsWith("end:") && !(seg.Id.ToString() == _placeKey.Substring(4)) ) Current = null; // you have passed it
