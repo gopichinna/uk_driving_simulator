@@ -98,6 +98,8 @@ namespace LToLocal.EditorTools
                 ("../content/countries/gb/strings/en/rule_topics.json", "rule_topics.json"),
                 ("../content/countries/gb/strings/en/help.json", "help.json"),
                 ("../content/countries/gb/strings/en/flashcards.json", "flashcards.json"),
+                ("../content/countries/gb/hc_rules.json", "hc_rules.json"),
+                ("../content/countries/gb/strings/en/knowledge_cards.json", "knowledge_cards.json"),
                 ("../content/countries/gb/strings/en/credits.json", "credits.json"),
                 ("../docs/CHANGELOG.md", "changelog.txt"),
                 ("../content/countries/gb/strings/en/judging.json", "judging.json"),
