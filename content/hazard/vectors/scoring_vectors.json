@@ -1,0 +1,47 @@
+{
+  "description": "Six deterministic scoring test vectors matching HazardScoring.ScoreClip (R93.4).",
+  "vectors": [
+    {
+      "id": "early_tap_5pts",
+      "windowStartS": 22.0,
+      "windowEndS": 27.0,
+      "taps": [22.4],
+      "expectedPoints": 5
+    },
+    {
+      "id": "mid_tap_3pts",
+      "windowStartS": 22.0,
+      "windowEndS": 27.0,
+      "taps": [24.5],
+      "expectedPoints": 3
+    },
+    {
+      "id": "late_tap_1pt",
+      "windowStartS": 22.0,
+      "windowEndS": 27.0,
+      "taps": [26.8],
+      "expectedPoints": 1
+    },
+    {
+      "id": "outside_window_late_0pts",
+      "windowStartS": 22.0,
+      "windowEndS": 27.0,
+      "taps": [28.2],
+      "expectedPoints": 0
+    },
+    {
+      "id": "spam_too_many_taps_0pts",
+      "windowStartS": 22.0,
+      "windowEndS": 27.0,
+      "taps": [10.0, 14.0, 18.0, 22.2, 23.5, 25.0, 26.0],
+      "expectedPoints": 0
+    },
+    {
+      "id": "pattern_rapid_taps_0pts",
+      "windowStartS": 22.0,
+      "windowEndS": 27.0,
+      "taps": [22.2, 22.7, 23.2],
+      "expectedPoints": 0
+    }
+  ]
+}

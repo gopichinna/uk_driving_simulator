@@ -308,10 +308,31 @@ def generate_all_r91_hazards() -> None:
         out_p.write_text(json.dumps(clip, indent=2) + "\n", encoding="utf-8")
         jsonschema.validate(instance=clip, schema=hc_schema)
 
-    # 3. 10 round-3 hazard clips (hz_15..hz_24)
-    for spec in R91_CLIPS:
+    # 3. 10 round-3 hazard clips (hz_15_night..hz_24_night) using R93 careful paths & timing
+    from ltl_pipeline.hazard_clips import _apply_careful_driver, _build_actors, _normalized_spec
+
+    for raw_spec in R91_CLIPS:
+        cid = raw_spec["id"]
+        akind = raw_spec["actorType"]
+        if len(raw_spec["hazards"]) > 1:
+            btype = "double_hazard"
+        elif "oncoming" in cid:
+            btype = "oncoming_squeeze"
+        elif any(k in cid for k in ("tractor", "tailback", "horse")):
+            btype = "slow_ahead"
+        elif akind == "pedestrian":
+            btype = "cross_from_left"
+        elif akind == "cyclist":
+            btype = "cyclist_swerve"
+        elif akind == "bus":
+            btype = "bus_pullout"
+        else:
+            btype = "side_pullout"
+        spec = _normalized_spec({**raw_spec, "actorKind": akind, "actorType": btype})
         course = spec["course"]
         player = _sample_course_path(course, spec["durationS"], spec["speedMps"])
+        actors = _build_actors(spec, player)
+        player = _apply_careful_driver(player, actors, spec["durationS"])
         clip = {
             "hazardClipFormatVersion": "0.1",
             "id": spec["id"],
@@ -322,7 +343,7 @@ def generate_all_r91_hazards() -> None:
             "durationS": spec["durationS"],
             "conditions": spec["conditions"],
             "player": player,
-            "actors": _build_actor_list(spec, player),
+            "actors": actors,
             "hazards": spec["hazards"],
         }
         out_p = HAZARD_DIR / f"{spec['id']}.json"

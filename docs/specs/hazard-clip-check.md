@@ -1,10 +1,46 @@
-# Hazard Clip Check (R86.4)
+# Hazard Clip Check Report (R93.1)
 
-- **Scope:** All **14** hazard perception clips (`content/hazard/hz_01_parked_pedestrian.json` through `hz_14_double_hazard_town.json`).
-- **Checks Performed:**
-  1. **Lane geometry:** Every player keyframe sits within `1.60 m` of its course's `roadpack.json` link centreline (exact left-hand lane offset).
-  2. **Buildings:** All 12 non-motorway clips reference courses with `472` to `4,496` buildings in `buildings.json`; `m54-j2` (`hz_11`, `hz_12`) is a rural motorway junction (`0` buildings).
-  3. **Realistic speeds:** `8.5 m/s` (~19 mph) in school zones up to `22.0 m/s` (~49 mph) on the M54.
-  4. **Timing windows:** Every `hazards[]` entry has `0 <= windowStartS < windowEndS <= durationS`.
-  5. **Duration:** All 14 clips run `32 s`–`42 s` (within `20`–`60 s`).
-- **Automated Test:** `pipeline/tests/test_hazard_clips_r86.py`.
+Checked 40 clips: **40 passed**, **0 failed**.
+
+| Clip | Status | Issues |
+|---|---|---|
+| `hz_01_parked_pedestrian.json` | PASS | none |
+| `hz_02_side_road_pullout.json` | PASS | none |
+| `hz_03_bus_pulling_out.json` | PASS | none |
+| `hz_04_cyclist_parked_car.json` | PASS | none |
+| `hz_05_car_door_opens.json` | PASS | none |
+| `hz_06_school_child_crossing.json` | PASS | none |
+| `hz_07_zebra_approach.json` | PASS | none |
+| `hz_08_rural_blind_bend_cyclist.json` | PASS | none |
+| `hz_09_oncoming_narrow_van.json` | PASS | none |
+| `hz_10_ring_road_lane_cut.json` | PASS | none |
+| `hz_11_motorway_slow_lorry.json` | PASS | none |
+| `hz_12_motorway_slip_merge.json` | PASS | none |
+| `hz_13_wet_queue_braking.json` | PASS | none |
+| `hz_14_double_hazard_town.json` | PASS | none |
+| `hz_15_night_pedestrian_parked.json` | PASS | none |
+| `hz_15_wolverhampton_zebra_ped.json` | PASS | none |
+| `hz_16_rain_side_road_van.json` | PASS | none |
+| `hz_16_wolverhampton_bus_pullout.json` | PASS | none |
+| `hz_17_dusk_cyclist_puddle.json` | PASS | none |
+| `hz_17_queslett_entry_merge.json` | PASS | none |
+| `hz_18_coventry_door_rain.json` | PASS | none |
+| `hz_18_night_bus_and_ped.json` | PASS | none |
+| `hz_19_fog_oncoming_headlights.json` | PASS | none |
+| `hz_19_rural_dusk_cyclist.json` | PASS | none |
+| `hz_20_rain_tractor_mud.json` | PASS | none |
+| `hz_20_ring_dusk_lane_cut.json` | PASS | none |
+| `hz_21_fog_tailback_slow_build.json` | PASS | none |
+| `hz_21_suburb_dusk_pickup.json` | PASS | none |
+| `hz_22_m54_rain_slow_lorry.json` | PASS | none |
+| `hz_22_night_blind_bend_cyclist.json` | PASS | none |
+| `hz_23_coventry_double_rain.json` | PASS | none |
+| `hz_23_dusk_horse_rider.json` | PASS | none |
+| `hz_24_night_rain_double_hazard.json` | PASS | none |
+| `hz_24_wolverhampton_double_peak.json` | PASS | none |
+| `hz_25_suburb_driveway_reverse.json` | PASS | none |
+| `hz_26_ring_motorcyclist_filter.json` | PASS | none |
+| `hz_27_rural_slow_tractor.json` | PASS | none |
+| `hz_28_queslett_sudden_brake.json` | PASS | none |
+| `hz_29_wolverhampton_emergency_vehicle.json` | PASS | none |
+| `hz_30_suburb_ball_and_child.json` | PASS | none |

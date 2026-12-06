@@ -10,11 +10,14 @@ from typing import Any
 
 import jsonschema
 
+from ltl_pipeline.pseudolocale import pseudolocalise
 from ltl_pipeline.schema import REPO_ROOT
 
 CITIES_DIR = REPO_ROOT / "content" / "cities"
 HAZARD_DIR = REPO_ROOT / "content" / "hazard"
 HAZARD_SCHEMA = REPO_ROOT / "content" / "schemas" / "hazardclip.v0.schema.json"
+VOICE_EN_PATH = REPO_ROOT / "content" / "countries" / "gb" / "strings" / "en" / "voice.json"
+VOICE_XA_PATH = REPO_ROOT / "content" / "countries" / "gb" / "strings" / "en-XA" / "voice.json"
 
 # 14 distinct scenarios (15 total scoring hazards -> 75 max points, matching 44/75 pass threshold)
 CLIP_SPECS: list[dict[str, Any]] = [
@@ -282,7 +285,7 @@ CLIP_SPECS: list[dict[str, Any]] = [
         ],
     },
     {
-        "id": "hz_15_leeds_zebra_ped",
+        "id": "hz_15_wolverhampton_zebra_ped",
         "title": "Pedestrian approaches zebra crossing in wet weather",
         "course": "wolverhampton-test-area",
         "introText": "Wet weather in Wolverhampton. Tap when you see a hazard start to develop.",
@@ -301,7 +304,7 @@ CLIP_SPECS: list[dict[str, Any]] = [
         ],
     },
     {
-        "id": "hz_16_birmingham_bus_pullout",
+        "id": "hz_16_wolverhampton_bus_pullout",
         "title": "City bus pulls out in busy town traffic",
         "course": "wolverhampton",
         "introText": "Busy town street in Wolverhampton. Tap when you see a developing hazard.",
@@ -428,7 +431,7 @@ CLIP_SPECS: list[dict[str, Any]] = [
         ],
     },
     {
-        "id": "hz_23_leeds_double_rain",
+        "id": "hz_23_coventry_double_rain",
         "title": "Double hazard in rainy dusk: bus pulls out then pedestrian crosses",
         "course": "coventry",
         "introText": "Rainy dusk in Coventry with two developing hazards. Tap once as each hazard starts.",
@@ -453,7 +456,7 @@ CLIP_SPECS: list[dict[str, Any]] = [
         ],
     },
     {
-        "id": "hz_24_birmingham_double_peak",
+        "id": "hz_24_wolverhampton_double_peak",
         "title": "Double hazard in peak hour: bus pulls out then pedestrian crosses",
         "course": "wolverhampton-test-area",
         "introText": "Peak hour traffic in Wolverhampton with two developing hazards. Tap once as each starts.",
@@ -477,6 +480,121 @@ CLIP_SPECS: list[dict[str, Any]] = [
             },
         ],
     },
+    {
+        "id": "hz_25_suburb_driveway_reverse",
+        "title": "Car reverses out of a residential driveway",
+        "course": "suburb_practice",
+        "introText": "Quiet residential street with driveways. Tap when you see a developing hazard.",
+        "durationS": 42,
+        "speedMps": 9.0,
+        "actorKind": "car",
+        "actorType": "side_pullout",
+        "hazards": [
+            {
+                "id": "h_suburb_driveway",
+                "windowStartS": 22.0,
+                "windowEndS": 29.0,
+                "hint": "Check the driveways and hedges on your left.",
+                "explanation": "Rule 201: a car reverses out of a driveway into your path; slow down early.",
+            }
+        ],
+    },
+    {
+        "id": "hz_26_ring_motorcyclist_filter",
+        "title": "Motorcyclist filters past queuing ring-road traffic",
+        "course": "ring_road_practice",
+        "introText": "Busy ring-road lanes. Tap when you spot a two-wheeler becoming a hazard.",
+        "durationS": 42,
+        "speedMps": 12.0,
+        "actorKind": "cyclist",
+        "actorType": "cyclist_swerve",
+        "hazards": [
+            {
+                "id": "h_ring_filter",
+                "windowStartS": 22.0,
+                "windowEndS": 29.0,
+                "hint": "Watch the lane lines for two-wheeled riders filtering through.",
+                "explanation": "Rule 211: watch for riders filtering between slow lanes.",
+            }
+        ],
+    },
+    {
+        "id": "hz_27_rural_slow_tractor",
+        "title": "Slow tractor ahead after a rural bend",
+        "course": "rural_practice",
+        "introText": "Country road with bends and farm entrances. Tap when you see a slow vehicle.",
+        "durationS": 44,
+        "speedMps": 12.0,
+        "actorKind": "lorry",
+        "actorType": "slow_ahead",
+        "hazards": [
+            {
+                "id": "h_rural_tractor",
+                "windowStartS": 23.0,
+                "windowEndS": 31.0,
+                "hint": "Look as far round the bend ahead as you can.",
+                "explanation": "Rule 154: slow farm vehicles appear around country bends; hold back safely.",
+            }
+        ],
+    },
+    {
+        "id": "hz_28_queslett_sudden_brake",
+        "title": "Car ahead brakes suddenly on roundabout approach",
+        "course": "queslett_roundabout",
+        "introText": "Busy approach to Queslett roundabout. Tap when traffic ahead becomes a hazard.",
+        "durationS": 42,
+        "speedMps": 11.0,
+        "actorKind": "car",
+        "actorType": "slow_ahead",
+        "hazards": [
+            {
+                "id": "h_queslett_brake",
+                "windowStartS": 22.0,
+                "windowEndS": 29.0,
+                "hint": "Watch the brake lights of the car ahead.",
+                "explanation": "Rule 126: keep a two-second gap so sudden braking ahead never catches you out.",
+            }
+        ],
+    },
+    {
+        "id": "hz_29_wolverhampton_emergency_vehicle",
+        "title": "Emergency vehicle approaches from side street",
+        "course": "wolverhampton",
+        "introText": "Town street with side junctions. Tap when an emergency vehicle becomes a hazard.",
+        "durationS": 42,
+        "speedMps": 9.5,
+        "actorKind": "van",
+        "actorType": "side_pullout",
+        "hazards": [
+            {
+                "id": "h_wolv_emergency",
+                "windowStartS": 22.0,
+                "windowEndS": 29.0,
+                "hint": "Scan side streets ahead for approaching vehicles.",
+                "explanation": "Rule 219: look and listen for emergency vehicles and give way safely.",
+            }
+        ],
+    },
+    {
+        "id": "hz_30_suburb_ball_and_child",
+        "title": "Ball rolls into the road near parked cars",
+        "course": "suburb_practice",
+        "introText": "Suburban street near front gardens. Tap when you see a hazard developing.",
+        "durationS": 42,
+        "speedMps": 9.0,
+        "actorKind": "pedestrian",
+        "actorType": "cross_from_left",
+        "parkedKind": "car",
+        "hazards": [
+            {
+                "id": "h_suburb_ball",
+                "windowStartS": 22.0,
+                "windowEndS": 29.0,
+                "hint": "Watch the pavement edge beside the parked cars.",
+                "explanation": "Rule 206: a ball in the road often means a child will follow; slow down.",
+            }
+        ],
+    },
 ]
 
 
@@ -491,7 +609,7 @@ def _link_dir(lk: dict[str, Any], at_end: bool) -> tuple[float, float]:
 def _sample_course_path(course: str, duration_s: int, speed_mps: float) -> list[dict[str, Any]]:
     """Build a continuous 1-second-step non-looping player path along a real roadpack.json path."""
     rp = json.loads((CITIES_DIR / course / "roadpack.json").read_text(encoding="utf-8"))
-    links = rp["links"]
+    links = [lk for lk in rp["links"] if lk.get("inMainNetwork") is not False]
     by_from: dict[str, list[dict[str, Any]]] = {}
     for lk in links:
         by_from.setdefault(lk["from"], []).append(lk)
@@ -521,7 +639,7 @@ def _sample_course_path(course: str, duration_s: int, speed_mps: float) -> list[
                 if o["id"] in used_links or o["to"] in visited_nodes:
                     continue
                 n_dx, n_dz = _link_dir(o, at_end=False)
-                if c_dx * n_dx + c_dz * n_dz > 0.25:
+                if c_dx * n_dx + c_dz * n_dz > 0.7:
                     cands.append(o)
             if not cands:
                 break
@@ -534,9 +652,9 @@ def _sample_course_path(course: str, duration_s: int, speed_mps: float) -> list[
             if total >= target_dist:
                 break
         ratio = chain_net_ratio(chain, total)
-        if ratio < 0.55 and best_chain:
+        if ratio < 0.72 and best_chain:
             continue
-        score = total * min(1.0, ratio / 0.6)
+        score = total * min(1.0, ratio / 0.75)
         if score > best_score:
             best_score = score
             best_chain = chain
@@ -582,19 +700,32 @@ def _sample_course_path(course: str, duration_s: int, speed_mps: float) -> list[
                 "indicator": "none",
             }
         )
+    for i, kf in enumerate(keyframes):
+        if i + 1 < len(keyframes):
+            dx = keyframes[i + 1]["x"] - kf["x"]
+            dz = keyframes[i + 1]["z"] - kf["z"]
+        else:
+            dx = kf["x"] - keyframes[i - 1]["x"]
+            dz = kf["z"] - keyframes[i - 1]["z"]
+        if math.hypot(dx, dz) > 0.2:
+            kf["headingDeg"] = round(math.degrees(math.atan2(dx, dz)), 2)
     return keyframes
 
 
 def _build_actors(spec: dict[str, Any], player: list[dict[str, Any]]) -> list[dict[str, Any]]:
     actors: list[dict[str, Any]] = []
     h0 = spec["hazards"][0]
-    t_mid = int((h0["windowStartS"] + h0["windowEndS"]) / 2)
-    anchor = player[min(t_mid, len(player) - 1)]
+    t_start = float(h0["windowStartS"])
+    t_end = min(float(len(player) - 1), float(h0["windowEndS"]))
+    t_mid = (t_start + t_end) / 2.0
+    # Anchor ahead of the player so careful braking keeps > 7 m from VRU hazards
+    anchor_idx = min(len(player) - 1, int(round(t_end + 3)))
+    anchor = player[anchor_idx]
     rad = math.radians(anchor["headingDeg"])
     lx, lz = -math.cos(rad), math.sin(rad)
 
     if "parkedKind" in spec:
-        p_ref = player[max(0, t_mid - 2)]
+        p_ref = player[max(0, anchor_idx - 2)]
         prad = math.radians(p_ref["headingDeg"])
         actors.append(
             {
@@ -603,8 +734,8 @@ def _build_actors(spec: dict[str, Any], player: list[dict[str, Any]]) -> list[di
                 "keyframes": [
                     {
                         "t": 0.0,
-                        "x": round(p_ref["x"] - math.cos(prad) * 2.2, 3),
-                        "z": round(p_ref["z"] + math.sin(prad) * 2.2, 3),
+                        "x": round(p_ref["x"] - math.cos(prad) * 2.4, 3),
+                        "z": round(p_ref["z"] + math.sin(prad) * 2.4, 3),
                         "headingDeg": p_ref["headingDeg"],
                         "speedMps": 0.0,
                     }
@@ -613,39 +744,58 @@ def _build_actors(spec: dict[str, Any], player: list[dict[str, Any]]) -> list[di
         )
 
     atype = spec["actorType"]
-    t_start = max(0, int(h0["windowStartS"]) - 2)
-    t_end = min(len(player) - 1, int(h0["windowEndS"]) + 3)
 
     if atype in ("cross_from_left", "door_open"):
         kfs = [
-            {"t": float(t_start), "x": round(anchor["x"] + lx * 4.0, 3), "z": round(anchor["z"] + lz * 4.0, 3), "headingDeg": round(anchor["headingDeg"] + 90, 2), "speedMps": 1.2},
-            {"t": float(t_mid), "x": round(anchor["x"] + lx * 1.2, 3), "z": round(anchor["z"] + lz * 1.2, 3), "headingDeg": round(anchor["headingDeg"] + 90, 2), "speedMps": 1.4},
-            {"t": float(t_end), "x": round(anchor["x"] - lx * 1.0, 3), "z": round(anchor["z"] - lz * 1.0, 3), "headingDeg": round(anchor["headingDeg"] + 90, 2), "speedMps": 1.0},
+            {"t": t_start, "x": round(anchor["x"] + lx * 5.0, 3), "z": round(anchor["z"] + lz * 5.0, 3), "headingDeg": round(anchor["headingDeg"] + 90, 2), "speedMps": 1.4},
+            {"t": round(t_mid, 1), "x": round(anchor["x"] - lx * 1.5, 3), "z": round(anchor["z"] - lz * 1.5, 3), "headingDeg": round(anchor["headingDeg"] + 90, 2), "speedMps": 1.6},
+            {"t": t_end, "x": round(anchor["x"] - lx * 8.5, 3), "z": round(anchor["z"] - lz * 8.5, 3), "headingDeg": round(anchor["headingDeg"] + 90, 2), "speedMps": 1.4},
         ]
     elif atype in ("side_pullout", "bus_pullout", "lane_cut", "cyclist_swerve"):
+        dur_idx = len(player) - 1
+        mid_ref = player[min(dur_idx, int(round(t_end)) + 5)]
+        end_idx = int(round(t_end)) + 9
+        if end_idx <= dur_idx:
+            end_ref = player[end_idx]
+        else:
+            last = player[dur_idx]
+            hr = math.radians(last["headingDeg"])
+            extra = (end_idx - dur_idx) * 8.0
+            end_ref = {"x": last["x"] + math.sin(hr) * extra, "z": last["z"] + math.cos(hr) * extra, "headingDeg": last["headingDeg"]}
         kfs = [
-            {"t": float(t_start), "x": round(anchor["x"] + lx * 3.0, 3), "z": round(anchor["z"] + lz * 3.0, 3), "headingDeg": anchor["headingDeg"], "speedMps": 1.0},
-            {"t": float(t_mid), "x": round(anchor["x"] + lx * 0.5, 3), "z": round(anchor["z"] + lz * 0.5, 3), "headingDeg": anchor["headingDeg"], "speedMps": 5.0},
-            {"t": float(t_end), "x": round(player[t_end]["x"], 3), "z": round(player[t_end]["z"], 3), "headingDeg": player[t_end]["headingDeg"], "speedMps": 7.0},
+            {"t": t_start, "x": round(anchor["x"] + lx * 3.2, 3), "z": round(anchor["z"] + lz * 3.2, 3), "headingDeg": anchor["headingDeg"], "speedMps": 2.0},
+            {"t": round(t_mid, 1), "x": round(anchor["x"] + lx * 1.2, 3), "z": round(anchor["z"] + lz * 1.2, 3), "headingDeg": anchor["headingDeg"], "speedMps": 6.5},
+            {"t": t_end, "x": round(mid_ref["x"], 3), "z": round(mid_ref["z"], 3), "headingDeg": mid_ref["headingDeg"], "speedMps": 9.5},
+            {"t": float(dur_idx), "x": round(end_ref["x"], 3), "z": round(end_ref["z"], 3), "headingDeg": end_ref["headingDeg"], "speedMps": 10.0},
         ]
     elif atype == "oncoming_squeeze":
+        s_ref = player[min(len(player) - 1, int(round(t_start)))]
+        m_ref = player[min(len(player) - 1, int(round(t_mid)))]
+        e_ref = player[min(len(player) - 1, int(round(t_end)))]
+        m_rad = math.radians(m_ref["headingDeg"])
+        mlx, mlz = -math.cos(m_rad), math.sin(m_rad)
         kfs = [
-            {"t": float(t_start), "x": round(player[t_end]["x"] - lx * 3.2, 3), "z": round(player[t_end]["z"] - lz * 3.2, 3), "headingDeg": round(anchor["headingDeg"] + 180, 2), "speedMps": 9.0},
-            {"t": float(t_mid), "x": round(anchor["x"] - lx * 3.2, 3), "z": round(anchor["z"] - lz * 3.2, 3), "headingDeg": round(anchor["headingDeg"] + 180, 2), "speedMps": 8.0},
-            {"t": float(t_end), "x": round(player[t_start]["x"] - lx * 3.2, 3), "z": round(player[t_start]["z"] - lz * 3.2, 3), "headingDeg": round(anchor["headingDeg"] + 180, 2), "speedMps": 9.0},
+            {"t": t_start, "x": round(e_ref["x"] - mlx * 3.3, 3), "z": round(e_ref["z"] - mlz * 3.3, 3), "headingDeg": round(m_ref["headingDeg"] + 180, 2), "speedMps": 9.0},
+            {"t": round(t_mid, 1), "x": round(m_ref["x"] - mlx * 3.3, 3), "z": round(m_ref["z"] - mlz * 3.3, 3), "headingDeg": round(m_ref["headingDeg"] + 180, 2), "speedMps": 8.5},
+            {"t": t_end, "x": round(s_ref["x"] - mlx * 3.3, 3), "z": round(s_ref["z"] - mlz * 3.3, 3), "headingDeg": round(m_ref["headingDeg"] + 180, 2), "speedMps": 9.0},
         ]
     else:  # slow_ahead or double_hazard
+        ti0 = int(round(t_start))
+        dur_idx = len(player) - 1
         kfs = [
-            {"t": float(t), "x": player[min(t + 3, len(player) - 1)]["x"], "z": player[min(t + 3, len(player) - 1)]["z"], "headingDeg": player[min(t + 3, len(player) - 1)]["headingDeg"], "speedMps": 4.5}
-            for t in range(t_start, t_end + 1, 2)
+            {"t": float(t), "x": player[min(t + 6, dur_idx)]["x"], "z": player[min(t + 6, dur_idx)]["z"], "headingDeg": player[min(t + 6, dur_idx)]["headingDeg"], "speedMps": 8.0}
+            for t in range(ti0, dur_idx + 1, 2)
         ]
+        if kfs[-1]["t"] < float(dur_idx):
+            kfs.append({"t": float(dur_idx), "x": player[dur_idx]["x"], "z": player[dur_idx]["z"], "headingDeg": player[dur_idx]["headingDeg"], "speedMps": 8.0})
 
     actors.append({"id": "hazard_actor_1", "kind": spec["actorKind"], "keyframes": kfs})
 
     if atype == "double_hazard" and len(spec["hazards"]) > 1:
         h1 = spec["hazards"][1]
-        t2 = int((h1["windowStartS"] + h1["windowEndS"]) / 2)
-        a2 = player[min(t2, len(player) - 1)]
+        t2s = float(h1["windowStartS"])
+        t2e = min(float(len(player) - 1), float(h1["windowEndS"]))
+        a2 = player[min(len(player) - 1, int(round(t2e + 1)))]
         r2 = math.radians(a2["headingDeg"])
         lx2, lz2 = -math.cos(r2), math.sin(r2)
         actors.append(
@@ -653,8 +803,8 @@ def _build_actors(spec: dict[str, Any], player: list[dict[str, Any]]) -> list[di
                 "id": "hazard_actor_2",
                 "kind": "pedestrian",
                 "keyframes": [
-                    {"t": float(int(h1["windowStartS"]) - 1), "x": round(a2["x"] + lx2 * 3.5, 3), "z": round(a2["z"] + lz2 * 3.5, 3), "headingDeg": round(a2["headingDeg"] + 90, 2), "speedMps": 1.3},
-                    {"t": float(t2), "x": round(a2["x"] + lx2 * 0.8, 3), "z": round(a2["z"] + lz2 * 0.8, 3), "headingDeg": round(a2["headingDeg"] + 90, 2), "speedMps": 1.3},
+                    {"t": t2s, "x": round(a2["x"] + lx2 * 5.0, 3), "z": round(a2["z"] + lz2 * 5.0, 3), "headingDeg": round(a2["headingDeg"] + 90, 2), "speedMps": 1.4},
+                    {"t": t2e, "x": round(a2["x"] - lx2 * 8.5, 3), "z": round(a2["z"] - lz2 * 8.5, 3), "headingDeg": round(a2["headingDeg"] + 90, 2), "speedMps": 1.4},
                 ],
             }
         )
@@ -750,9 +900,10 @@ def _apply_careful_driver(
                 dx, dz = q["x"] - p_la["x"], q["z"] - p_la["z"]
                 dist = math.hypot(dx, dz)
                 fwd = (q["x"] - p["x"]) * fx + (q["z"] - p["z"]) * fz
-                if dist < 3.4 and fwd > -1.0:
-                    if fwd < 8.0:
-                        target_v = min(target_v, max(5.0, min(q["speedMps"] * 0.6, (fwd - 4.5) * 0.7)))
+                if dist < 5.0 and fwd > -1.0:
+                    min_req = 9.0 if actor.get("kind") in ("pedestrian", "cyclist") else 4.0
+                    if fwd < min_req + 5.0:
+                        target_v = min(target_v, max(5.0, min(q["speedMps"] * 0.6, (fwd - min_req) * 0.7)))
                     else:
                         target_v = min(target_v, max(5.0, q["speedMps"] * 0.85))
         if target_v < v:
@@ -763,23 +914,45 @@ def _apply_careful_driver(
     return out
 
 
+DEFAULT_HINTS = {
+    "cross_from_left": "Watch the kerb and parked vehicles on your left.",
+    "door_open": "Check beside the parked cars on your left.",
+    "side_pullout": "Scan side roads ahead for emerging vehicles.",
+    "bus_pullout": "Watch the bus stop ahead on your left.",
+    "lane_cut": "Keep an eye on traffic alongside your lane.",
+    "cyclist_swerve": "Watch cyclists ahead near the kerb.",
+    "oncoming_squeeze": "Check ahead for oncoming vehicles on narrow stretches.",
+    "slow_ahead": "Look well ahead for slower moving traffic.",
+    "double_hazard": "Scan ahead for developing hazards near stops and crossings.",
+}
+
+
 def _normalized_spec(spec: dict[str, Any]) -> dict[str, Any]:
-    """Ensure 40-60 s duration, hazard starting 20-30 s in, and <= 8 s tail."""
+    """Ensure 40-60 s duration, hazard starting 20-30 s in, <= 8 s tail, actorId & hint."""
     hazards = [dict(h) for h in spec["hazards"]]
     shift = max(20.0 - hazards[0]["windowStartS"], 32.0 - hazards[-1]["windowEndS"], 0.0)
-    for h in hazards:
+    for idx, h in enumerate(hazards):
         h["windowStartS"] = round(h["windowStartS"] + shift, 1)
         h["windowEndS"] = round(h["windowEndS"] + shift, 1)
+        h.setdefault("actorId", "hazard_actor_1" if idx == 0 else "hazard_actor_2")
+        h.setdefault("hint", DEFAULT_HINTS.get(spec["actorType"], "Scan the road ahead for developing hazards."))
     dur = max(40, int(math.ceil(hazards[-1]["windowEndS"] + 7.0)))
     return {**spec, "durationS": dur, "hazards": hazards}
 
 
 def build_all_clips() -> list[Path]:
-    """Generate all 24 hazard awareness clips and remove the sample clip."""
+    """Generate all hazard awareness clips and remove stale sample/legacy clips."""
     HAZARD_DIR.mkdir(parents=True, exist_ok=True)
-    sample = HAZARD_DIR / "hz_sample_suburb.json"
-    if sample.is_file():
-        sample.unlink()
+    for stale_name in (
+        "hz_sample_suburb.json",
+        "hz_15_leeds_zebra_ped.json",
+        "hz_16_birmingham_bus_pullout.json",
+        "hz_23_leeds_double_rain.json",
+        "hz_24_birmingham_double_peak.json",
+    ):
+        stale = HAZARD_DIR / stale_name
+        if stale.is_file():
+            stale.unlink()
 
     written: list[Path] = []
     for raw_spec in CLIP_SPECS:
@@ -801,14 +974,51 @@ def build_all_clips() -> list[Path]:
         out_path = HAZARD_DIR / f"{spec['id']}.json"
         out_path.write_text(json.dumps(clip, indent=2) + "\n", encoding="utf-8")
         written.append(out_path)
+    sync_hazard_voice()
     return written
+
+
+def _short_voice_line(text: str) -> str:
+    """Shorten a hazard explanation to <= 10 words for coach voice.json (<= 6s audio)."""
+    head = text.split(";")[0].strip().rstrip(".")
+    words = head.split()
+    if len(words) > 10:
+        words = words[:10]
+    return " ".join(words) + "."
+
+
+def sync_hazard_voice() -> None:
+    """Sync voice.hazard.<clipId>.<hazardId> entries into en and en-XA voice.json."""
+    all_clips = sorted(HAZARD_DIR.glob("hz_*.json"))
+    for vp, is_xa in ((VOICE_EN_PATH, False), (VOICE_XA_PATH, True)):
+        if not vp.is_file():
+            continue
+        data = json.loads(vp.read_text(encoding="utf-8"))
+        entries = data.get("entries", {})
+        for k in [
+            k for k in entries
+            if k.startswith("voice.hazard.")
+            and not k.startswith("voice.hazard.tut_")
+            and "leeds" not in k
+            and "birmingham" not in k
+        ]:
+            del entries[k]
+        for cp in all_clips:
+            cdoc = json.loads(cp.read_text(encoding="utf-8"))
+            cid = cdoc["id"]
+            for h in cdoc.get("hazards", []):
+                key = f"voice.hazard.{cid}.{h['id']}"
+                text = _short_voice_line(h["explanation"])
+                entries[key] = pseudolocalise(text) if is_xa else text
+        data["entries"] = entries
+        vp.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def lint_hazard_clips() -> list[str]:
     """Validate all clips in content/hazard/*.json against schema and timing rules."""
     schema = json.loads(HAZARD_SCHEMA.read_text(encoding="utf-8"))
     errors: list[str] = []
-    for path in sorted(HAZARD_DIR.glob("*.json")):
+    for path in sorted(HAZARD_DIR.glob("hz_*.json")):
         doc = json.loads(path.read_text(encoding="utf-8"))
         try:
             jsonschema.validate(instance=doc, schema=schema)
