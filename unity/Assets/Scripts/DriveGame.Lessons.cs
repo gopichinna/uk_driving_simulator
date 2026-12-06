@@ -66,6 +66,13 @@ namespace LToLocal.Game
                 _plan = new MockTestPlan(wolv.Graph, (ulong)System.DateTime.Now.Ticks);
                 _nav.SetDestination(_plan.NextDestination(new Vec2(_curr.X, _curr.Z)), _curr);
                 _mockStart = _clock.SimTime;
+                // The examiner opens the test, and in about one test in three asks for an emergency stop part-way through (warned about first).
+                _mockSay.Clear();
+                _mockSay.Add((0.5, "examiner.welcome")); _mockSay.Add((9, "examiner.brief.route"));
+                var rng = new System.Random((int)(System.DateTime.Now.Ticks & 0x7fffffff));
+                _mockEstopAt = rng.NextDouble() < 0.34 ? 150 + rng.NextDouble() * 270 : -1;
+                _mockEstopSignalled = false;
+                if (_mockEstopAt > 0) { _mockSay.Add((_mockEstopAt - 25, "examiner.estop.brief")); }
                 LessonSession.ScenarioPending = false;
             }
         }
@@ -128,12 +135,19 @@ namespace LToLocal.Game
             if (_director != null && !_director.Finished)
             {
                 _director.Step(dt, World, _curr);
+                for (string line = _director.TakeExaminerLine(); line != null; line = _director.TakeExaminerLine()) PlayVoiceKey(line);
+                if (_director.TakeEmergencyStop())
+                {
+                    _emergencyStopRule.Signal(new DriverFrame(_clock.SimTime, _curr, _indicator));
+                    _stopBannerUntil = Time.time + 1.8f;
+                }
                 if (_director.Finished) EndScenario(_director.Completed, _director.Note);
             }
             if (_nav != null)
             {
                 _nav.Update(_curr, _clock.SimTime);
                 if (_nav.Arrived) _nav.SetDestination(_plan.NextDestination(new Vec2(_curr.X, _curr.Z)), _curr);
+                if (_director == null) MockExaminer();
                 if (_director == null && _clock.SimTime - _mockStart >= _plan.DurationS) EndMockTest();
             }
         }
@@ -154,12 +168,33 @@ namespace LToLocal.Game
             SetMode(Mode.ScenarioDone);
         }
 
+        private readonly List<(double at, string key)> _mockSay = new List<(double, string)>();
+        private double _mockEstopAt = -1;
+        private bool _mockEstopSignalled;
+
+        /// <summary>The examiner's part of the mock test: opening lines, the emergency stop warning, and the "Stop!" itself once the car is moving fast enough on the road.</summary>
+        private void MockExaminer()
+        {
+            double elapsed = _clock.SimTime - _mockStart;
+            for (int i = 0; i < _mockSay.Count; i++)
+                if (elapsed >= _mockSay[i].at) { PlayVoiceKey(_mockSay[i].key); _mockSay.RemoveAt(i); break; }
+            if (_mockEstopAt > 0 && !_mockEstopSignalled && elapsed >= _mockEstopAt && _curr.SpeedMps >= 8)
+            {
+                _mockEstopSignalled = true;
+                _emergencyStopRule.Signal(new DriverFrame(_clock.SimTime, _curr, _indicator));
+                _stopBannerUntil = Time.time + 1.8f;
+                PlayVoiceKey("examiner.estop.signal");
+                _mockSay.Add((elapsed + 12, "examiner.estop.complete"));
+            }
+        }
+
         private void EndMockTest()
         {
             _nav = null;
             _mockDebrief = true;
             OpenDebrief();
             if (_summary.Passed) LessonSession.AwardLicence();
+            PlayVoiceKey(_summary.Passed ? "examiner.result.pass" : "examiner.result.fail");
         }
 
         /// <summary>"Finish" during a lesson ends the scenario (or the mock test) instead of the free drive.</summary>

@@ -723,6 +723,8 @@ Branch: `hydrogen/r79-hazard-test-coach`. Start after R78.
 
 ## PRIORITY ORDER UPDATE (2026-12-06, late): R78 and R79 are merged and in use. The next four rounds serve the goal "teach the whole Highway Code, give a real-test-style theory practice and a virtual driving test with a coach". Do **R80, then R81, R82, R83**, before the leftovers of R76 and R77 (R76.3 flash-cards and R76.5 theory tidy still first among those). Claude is wiring the examiner script, "show me, tell me", the emergency stop and the coach prompts from R79 into the game, and the hazard clips run already.
 
+**Claude changes to your R79 content (2026-12-06, please keep):** (1) the three emergency stop scenarios `s5_est_*` now have `examiner` and `emergency_stop` events (the examiner says the brief at 4 s, "Stop!" at 13 s, thanks at 24 s); the game plays the examiner lines from `virtual_test/examiner.json`; (2) `test_marking.yaml` has a new rule `GB.TEST.SHOW_ME_TELL_ME` (category `vehicle_safety_questions`, one driving fault for a wrong "tell me"); give it its official category name in R82.4 and add its explainer card; (3) the coach now reads `content/coach/prompts.json` (text, distance, rule ids, levels, voice `voice.coach.*`), so keep the ids stable. Please add `examiner` and `emergency_stop` events to any new scenario that needs them.
+
 ## Round 80: the whole Highway Code (data + questions + cards)
 Branch: `hydrogen/r80-highway-code`. The Highway Code has 307 numbered rules plus annexes. Today the app teaches the ones that can be driven and a set of signs; this round makes the rest learnable.
 

@@ -69,5 +69,26 @@ namespace LToLocal.Rules.Tests
             c.Reset();
             Assert.That(Drive(c), Has.Count.EqualTo(1));
         }
+
+        [Test]
+        public void TheRealScriptLoadsAndItsWordsAndVoiceKeysAreUsed()
+        {
+            var dir = new System.IO.DirectoryInfo(NUnit.Framework.TestContext.CurrentContext.TestDirectory);
+            while (dir != null && !System.IO.Directory.Exists(System.IO.Path.Combine(dir.FullName, "content"))) dir = dir.Parent;
+            var script = CoachScript.FromJson(System.IO.File.ReadAllText(System.IO.Path.Combine(dir!.FullName, "content", "coach", "prompts.json")));
+            Assert.That(script.Prompts.Count, Is.EqualTo(10));
+            Assert.That(script.Get("coach.junction")!.Levels, Does.Contain("light"));
+            foreach (var p in script.Prompts.Values)
+                Assert.That(System.IO.File.Exists(System.IO.Path.Combine(dir.FullName, "content", "audio", "voice", "en", "voice." + p.Id + ".wav")), Is.True, p.Id);
+
+            var g = new LaneGraph();
+            int node = g.AddNode("j", new Vec2(0, 300));
+            g.AddLane("a", new[] { new Vec2(0, 0), new Vec2(0, 300) }, 30, node, LineControl.None);
+            var c = new GuidedCoach(g, null, script);
+            var said = Drive(c);
+            Assert.That(said, Has.Count.EqualTo(1));
+            Assert.That(c.Current!.Text, Is.EqualTo(script.Get("coach.junction")!.Text));
+            Assert.That(c.Current.VoiceKey, Is.EqualTo("voice.coach.junction"));
+        }
     }
 }

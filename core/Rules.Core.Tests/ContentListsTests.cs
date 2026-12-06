@@ -60,3 +60,23 @@ namespace LToLocal.Rules.Tests
         }
     }
 }
+
+namespace LToLocal.Rules.Tests
+{
+    public class VehicleSafetyQuestionsTests
+    {
+        [Test]
+        public void TheRealQuestionsLoadWithBothKindsAndPickIsRepeatable()
+        {
+            var dir = new System.IO.DirectoryInfo(NUnit.Framework.TestContext.CurrentContext.TestDirectory);
+            while (dir != null && !System.IO.Directory.Exists(System.IO.Path.Combine(dir.FullName, "content"))) dir = dir.Parent;
+            var q = VehicleSafetyQuestions.FromJson(System.IO.File.ReadAllText(System.IO.Path.Combine(dir!.FullName, "content", "virtual_test", "show_me_tell_me.json")));
+            Assert.That(q.Questions.Count, Is.GreaterThanOrEqualTo(15));
+            Assert.That(q.Pick(true, 3)!.IsTellMe, Is.True);
+            Assert.That(q.Pick(false, 3)!.IsShowMe, Is.True);
+            Assert.That(q.Pick(true, 5)!.Id, Is.EqualTo(q.Pick(true, 5)!.Id));
+            foreach (var x in q.Questions) { Assert.That(x.Explanation, Is.Not.Empty, x.Id); Assert.That(x.HowToShow, Is.Not.Empty, x.Id); }
+            Assert.That(VehicleSafetyQuestions.FromJson("{}").Pick(true, 1), Is.Null);
+        }
+    }
+}

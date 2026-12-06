@@ -137,6 +137,17 @@ namespace LToLocal.Rules.Tests
                 var rule = new DualKeepLeftRule(g);
                 return (in DriverFrame f, IReadOnlyList<RoadUser> u, IReadOnlyList<Pedestrian> p, List<RuleEvent> o) => rule.OnFrame(f, u, o);
             },
+            [EmergencyStopRule.RuleId] = env =>
+            {
+                // The examiner says "stop" at t = 1 s in every scripted drive (the keyframes cruise until then).
+                var rule = new EmergencyStopRule();
+                bool signalled = false;
+                return (in DriverFrame f, IReadOnlyList<RoadUser> u, IReadOnlyList<Pedestrian> p, List<RuleEvent> o) =>
+                {
+                    if (!signalled && f.Time >= 1.0) { signalled = true; rule.Signal(f); }
+                    rule.OnFrame(f, o);
+                };
+            },
             [SchoolSlowRule.RuleId] = env =>
             {
                 var rule = new SchoolSlowRule(env.SchoolSigns);
