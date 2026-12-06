@@ -810,6 +810,8 @@ Branch: `hydrogen/r88-virtual-test-everywhere`. Start after R87.
 - [ ] R88.4 **Learn cards for the new features.** The learn cards and first-run tutorial need to mention the coach, signs cards, hazard practice and the Highway Code browser at the right places (not all at once): a short "tips" list for the loading screen of 20 tips (B1, at most 18 words, one per feature or habit, no pressure language) in `ui.json` (+ `en-XA`); and one-line hints for each new screen (`hint.signs`, `hint.hazard`, `hint.flashcards`, `hint.highway_code`, `hint.review`) with the screen reader versions.
 - [ ] R88.5 **Difficulty ladder check.** Using lap and route results, check each stage's lessons form a gentle ladder (traffic density, speed, number of junctions per minute, complexity of the roundabouts) and write `docs/specs/difficulty-ladder.md` with a table of lessons and a measure each; flag jumps that are too big and propose a fix (a bridging scenario), and add up to 5 bridging scenarios yourself.
 
+- [ ] R88.6 **Lesson stage placement (found in the owner's video).** The lesson list is now grouped by stage. Looking at it: "Lights and crossings" (lesson 42) sits in Stage 3 (roundabouts) but is about Stage 2 topics; "Zebra crossings" (lesson 45) duplicates "Zebra crossings and zig-zags" (lesson 9) in Stage 2; Stage 4 has 11 lessons while Stage 3 has 5; Stage 5 repeats "Dual carriageway lane discipline", "Dual carriageways" and "Dual carriageway driving". Review every lesson's `stage` and `order` for a sensible teaching sequence, move or merge duplicates (keep ids stable, say what you changed), update `progression.json`, and list the final order in `docs/specs/lesson-order.md`.
+
 ## Round 89: release readiness
 Branch: `hydrogen/r89-release`. Start after R88.
 
