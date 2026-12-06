@@ -815,11 +815,11 @@ Branch: `hydrogen/r88-virtual-test-everywhere`. Start after R87.
 ## Round 89: release readiness
 Branch: `hydrogen/r89-release`. Start after R88.
 
-- [ ] R89.1 **Content freeze checklist.** `docs/store/content-freeze.md`: for each content area (rules, lessons, scenarios, quizzes, theory, signs, hazard, virtual test, Highway Code, voice, diagrams, strings) the checks that must pass (linters, tests, audits, counts), the last known result and date, and anything still `UNVERIFIED` or `ASSUMPTION` with a count, ordered by risk; plus the one-page "what an instructor must review before launch" list from `docs/adi-review/`.
-- [ ] R89.2 **Release notes and known issues.** Update `docs/CHANGELOG.md` (what is new in the last builds in plain English), `docs/beta/known-issues.md` (current), and `docs/beta/tester-guide.md` for the features added since it was written.
-- [ ] R89.3 **Accessibility strings pass.** Check every player-facing string in `unity/Assets/Scripts/*.cs` (read only) is in `ui.json` with an `en-XA` version and, for controls, an `a11y.*` description; list what is still typed in the code with file and line in `docs/specs/ui-strings-to-wire-3.md` and add all keys.
-- [ ] R89.4 **Beta invitation.** `docs/beta/invitation.md`: a short message to invite beta testers (what the app is, what you need, how long, what you will ask, privacy, how to give feedback), a consent line, and a one-page "what we are looking for" for the owner to hand out; plain English, no promises about results.
-- [ ] R89.5 **Wrap-up.** Regenerate reports, dated note in `docs/08` §6, `ruff`, `pytest`, readability linter green; one PR per round titled `Hydrogen R86:` to `Hydrogen R89:`.
+- [x] R89.1 **Content freeze checklist.** `docs/store/content-freeze.md`: for each content area (rules, lessons, scenarios, quizzes, theory, signs, hazard, virtual test, Highway Code, voice, diagrams, strings) the checks that must pass (linters, tests, audits, counts), the last known result and date, and anything still `UNVERIFIED` or `ASSUMPTION` with a count, ordered by risk; plus the one-page "what an instructor must review before launch" list from `docs/adi-review/`.
+- [x] R89.2 **Release notes and known issues.** Update `docs/CHANGELOG.md` (what is new in the last builds in plain English), `docs/beta/known-issues.md` (current), and `docs/beta/tester-guide.md` for the features added since it was written.
+- [x] R89.3 **Accessibility strings pass.** Check every player-facing string in `unity/Assets/Scripts/*.cs` (read only) is in `ui.json` with an `en-XA` version and, for controls, an `a11y.*` description; list what is still typed in the code with file and line in `docs/specs/ui-strings-to-wire-3.md` and add all keys.
+- [x] R89.4 **Beta invitation.** `docs/beta/invitation.md`: a short message to invite beta testers (what the app is, what you need, how long, what you will ask, privacy, how to give feedback), a consent line, and a one-page "what we are looking for" for the owner to hand out; plain English, no promises about results.
+- [x] R89.5 **Wrap-up.** Regenerate reports, dated note in `docs/08` §6, `ruff`, `pytest`, readability linter green; one PR per round titled `Hydrogen R86:` to `Hydrogen R89:`.
 
 ---
 
