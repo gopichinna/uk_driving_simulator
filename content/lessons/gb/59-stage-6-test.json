@@ -1,0 +1,101 @@
+{
+  "lessonFormatVersion": "0.1",
+  "id": "gb-s6-59-stage-test",
+  "stage": 6,
+  "order": 59,
+  "title": "Stage 6 test: Motorways",
+  "titleKey": "lesson.gb-s6-59-stage-test.title",
+  "difficulty": 3,
+  "estimatedMinutes": 5,
+  "summary": "Drive five minutes on motorways and answer ten stage questions.",
+  "freeTier": false,
+  "learnCard": {
+    "blocks": [
+      "Drive a five-minute check covering only Stage 6 rules.",
+      "Answer ten theory questions from this stage after your drive.",
+      "Pass with at most three minor faults and zero serious faults."
+    ],
+    "blockKeys": [
+      "lesson.gb-s6-59-stage-test.card.1",
+      "lesson.gb-s6-59-stage-test.card.2",
+      "lesson.gb-s6-59-stage-test.card.3"
+    ],
+    "ruleIds": [
+      "GB.MWY.JOIN",
+      "GB.MWY.LEAVE",
+      "GB.MWY.KEEP_LEFT",
+      "GB.MWY.OVERTAKE_RIGHT",
+      "GB.MWY.NO_UNDERTAKE",
+      "GB.MWY.RED_X"
+    ],
+    "govUkUrl": "https://www.gov.uk/guidance/the-highway-code",
+    "diagram": "content/lessons/gb/diagrams/gb-s6-59-stage-test.png"
+  },
+  "scenarios": [
+    {
+      "id": "s6_59_stage_test_a",
+      "course": "motorway",
+      "anchor": "start",
+      "goal": "Complete the five-minute Stage 6 check drive smoothly.",
+      "rulesJudged": [
+        "GB.MWY.JOIN",
+        "GB.MWY.LEAVE",
+        "GB.MWY.KEEP_LEFT",
+        "GB.MWY.OVERTAKE_RIGHT",
+        "GB.MWY.NO_UNDERTAKE",
+        "GB.MWY.RED_X"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.25,
+          0.45
+        ],
+        "cyclistShare": 0.1,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 3,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s6_59_stage_test_b",
+      "course": "motorway",
+      "anchor": "start",
+      "goal": "Repeat the Stage 6 check drive in busier traffic.",
+      "rulesJudged": [
+        "GB.MWY.JOIN",
+        "GB.MWY.LEAVE",
+        "GB.MWY.KEEP_LEFT",
+        "GB.MWY.OVERTAKE_RIGHT",
+        "GB.MWY.NO_UNDERTAKE",
+        "GB.MWY.RED_X"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.45,
+          0.65
+        ],
+        "cyclistShare": 0.15,
+        "pedestrianIntent": "random",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 3,
+        "maxSerious": 0
+      }
+    }
+  ],
+  "recap": [
+    "You completed the Stage 6 driving check and ten-question quiz.",
+    "Review any faults before moving to the next stage."
+  ],
+  "signsYouWillMeet": [
+    "GB.SIGN.MOTORWAY_ADVANCE_BLUE",
+    "GB.SIGN.MOTORWAY_EXIT_BLUE",
+    "GB.SIGN.LIGHT_RED",
+    "GB.SIGN.ZEBRA_STRIPES",
+    "GB.SIGN.CYCLE_LANE"
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "lessonFormatVersion": "0.1",
+  "id": "gb-s5-58-stage-test",
+  "stage": 5,
+  "order": 58,
+  "title": "Stage 5 test: Faster roads",
+  "titleKey": "lesson.gb-s5-58-stage-test.title",
+  "difficulty": 2,
+  "estimatedMinutes": 5,
+  "summary": "Drive five minutes on faster roads and answer ten stage questions.",
+  "freeTier": false,
+  "learnCard": {
+    "blocks": [
+      "Drive a five-minute check covering only Stage 5 rules.",
+      "Answer ten theory questions from this stage after your drive.",
+      "Pass with at most three minor faults and zero serious faults."
+    ],
+    "blockKeys": [
+      "lesson.gb-s5-58-stage-test.card.1",
+      "lesson.gb-s5-58-stage-test.card.2",
+      "lesson.gb-s5-58-stage-test.card.3"
+    ],
+    "ruleIds": [
+      "GB.POS.DUAL_KEEP_LEFT",
+      "GB.OBS.LANE_CHANGE",
+      "GB.SIG.TIMELY",
+      "GB.GAP.TWO_SECOND",
+      "GB.SPD.OVER_LIMIT",
+      "GB.POS.KEEP_LEFT"
+    ],
+    "govUkUrl": "https://www.gov.uk/guidance/the-highway-code",
+    "diagram": "content/lessons/gb/diagrams/gb-s5-58-stage-test.png"
+  },
+  "scenarios": [
+    {
+      "id": "s5_58_stage_test_a",
+      "course": "ring_road_practice",
+      "anchor": "start",
+      "goal": "Complete the five-minute Stage 5 check drive smoothly.",
+      "rulesJudged": [
+        "GB.POS.DUAL_KEEP_LEFT",
+        "GB.OBS.LANE_CHANGE",
+        "GB.SIG.TIMELY",
+        "GB.GAP.TWO_SECOND",
+        "GB.SPD.OVER_LIMIT",
+        "GB.POS.KEEP_LEFT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.25,
+          0.45
+        ],
+        "cyclistShare": 0.1,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 3,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s5_58_stage_test_b",
+      "course": "ring_road_practice",
+      "anchor": "start",
+      "goal": "Repeat the Stage 5 check drive in busier traffic.",
+      "rulesJudged": [
+        "GB.POS.DUAL_KEEP_LEFT",
+        "GB.OBS.LANE_CHANGE",
+        "GB.SIG.TIMELY",
+        "GB.GAP.TWO_SECOND",
+        "GB.SPD.OVER_LIMIT",
+        "GB.POS.KEEP_LEFT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.45,
+          0.65
+        ],
+        "cyclistShare": 0.15,
+        "pedestrianIntent": "random",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 3,
+        "maxSerious": 0
+      }
+    }
+  ],
+  "recap": [
+    "You completed the Stage 5 driving check and ten-question quiz.",
+    "Review any faults before moving to the next stage."
+  ],
+  "signsYouWillMeet": [
+    "GB.SIGN.SCHOOL_CHILDREN",
+    "GB.SIGN.AHEAD_ONLY",
+    "GB.SIGN.T_JUNCTION_PRIORITY",
+    "GB.SIGN.ROAD_NARROWS_BOTH",
+    "GB.SIGN.ONE_WAY",
+    "GB.SIGN.NO_ENTRY",
+    "GB.SIGN.CROSSROADS_AHEAD",
+    "GB.SIGN.PEDESTRIANS_IN_ROAD",
+    "GB.SIGN.BEND_RIGHT",
+    "GB.SIGN.SIDE_ROAD_LEFT",
+    "GB.SIGN.DUAL_CARRIAGEWAY_ENDS",
+    "GB.SIGN.SIDE_ROAD_RIGHT"
+  ]
+}

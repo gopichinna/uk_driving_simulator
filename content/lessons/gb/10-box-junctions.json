@@ -77,6 +77,30 @@
   ],
   "variants": [
     {
+      "id": "s2_10_box_bridge_b",
+      "label": "Quiet warm-up",
+      "blurb": "Practise stopping before a yellow box in lighter traffic first.",
+      "course": "town",
+      "anchor": "box_junction",
+      "goal": "Practise stopping before a yellow box in lighter traffic first.",
+      "rulesJudged": [
+        "GB.TL.CLEAR_JUNCTION"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.35,
+          0.45
+        ],
+        "cyclistShare": 0.05,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    },
+    {
       "id": "s2_10_box_straight_b",
       "course": "town",
       "anchor": "crossroads_signals",
