@@ -18,15 +18,17 @@ Thank you for testing **L to Local**! You do not need any technical background. 
 
 ---
 
-## 2. Your First 15-Minute Session
+## 2. Your 30-Minute Beta Test Script
 
-Please try these steps in order:
+Please try these steps in order and note what you expect to see:
 
-1. **First launch (2 mins):** Read the welcome screens, tap **I am 18 or older**, and open the lessons list.
-2. **Lesson 1 — Keep left and controls (4 mins):** Read the short learn card, drive the scenario, and answer the quick quiz at the end.
-3. **Lesson 2 or 3 (5 mins):** Try moving off or speed limits. Watch for the coach voice and on-screen tips.
-4. **Check your debrief (2 mins):** After a drive, read the fault list and tap one fault to watch the bird's-eye replay.
-5. **Explore Settings & Theory (2 mins):** Open **Settings** (try changing steering sensitivity or toggling sound/voice) and glance at **Theory test** or **Rules**.
+1. **First launch & controls tutorial (3 mins):** Read the welcome screens, tap **I am 18 or older**, and open Stage 0 **Try the controls**. Expect clear on-screen steering buttons, pedals, and swipe free look.
+2. **Steering buttons, free look & coach hints (6 mins):** Drive Lesson 1 (**Keep left**) and Lesson 2 (**Moving off**). Expect the coach strip and calm voice hints before junctions, plus smooth steering buttons and swipe-to-look over your shoulder.
+3. **Result sheet & debrief (4 mins):** Finish a drive (or try a mock test) and open the **Result sheet**. Expect driving, serious, and dangerous faults grouped by official test categories, with bird's-eye replays on tap.
+4. **Signs & sign quizzes (5 mins):** Open **Signs**, browse a sign group (e.g. Warning or Speed limits), and complete one **Sign quiz**. Expect crisp sign images, plain-English meanings, and immediate right/wrong feedback.
+5. **Theory test, picture questions & Review due (6 mins):** Open **Theory test**, try **Quick 10** or a 50-question mock test (including a picture question), miss at least one question, then open **Review due**. Expect missed items queued for spaced-repetition review.
+6. **Hazard awareness practice (4 mins):** Open **Hazard awareness**, play 2 clips (including a dusk or rain clip), and tap once when a hazard starts to develop. Expect 5-to-1 point scoring and clear explanation notes.
+7. **Settings & bug report (2 mins):** Open **Settings**, switch steering mode or coach level (`Full` / `Light` / `Off`), and tap **Copy bug report** to verify clipboard copy works.
 
 ---
 
@@ -54,17 +56,17 @@ If something goes wrong:
 
 ---
 
-## 5. Short Feedback Form (10 Questions)
+## 5. Short Feedback Form (What Felt Confusing?)
 
-Please reply with quick answers after your first session:
+Please reply with quick answers after your 30-minute session:
 
-1. Could you install and start the app without help?
-2. Were the controls (steer buttons, gas, brake, swipe to look) comfortable on your phone?
-3. Did the learn card before each lesson make sense?
-4. Did you understand why you got each fault in the debrief?
-5. Was anything unfair in how your driving was marked?
-6. Was the coach voice clear and helpful, or too fast/too frequent?
-7. Could you read all text, signs, and colours easily on your screen?
-8. Did you hit any bugs, freezes, or awkward road layouts?
-9. What was the most useful part of the session?
-10. What is the one thing you would fix or change first?
+1. **Install & first launch:** Could you install and start the app without help? What felt confusing?
+2. **Steering buttons & pedals:** Were the steering buttons, gas, and brake comfortable on your phone? What felt confusing?
+3. **Free look:** Was swiping to look left/right or over your shoulder easy to use? What felt confusing?
+4. **Coach hints:** Were the coach strip and voice hints clear, timely, and helpful? What felt confusing?
+5. **Result sheet & debrief:** Did the result sheet categories and fault replays make sense? What felt confusing?
+6. **Signs & sign quiz:** Were the 307 signs easy to browse and understand in the sign quiz? What felt confusing?
+7. **Theory test & Review due:** Did picture questions and the **Review due** queue work as expected? What felt confusing?
+8. **Hazard awareness:** Was it clear when to tap in the 3D hazard clips, and did the 5-to-1 score feel fair? What felt confusing?
+9. **Bugs or layout issues:** Did you hit any freezes, awkward roads, or unreadable text?
+10. **Top fix:** What is the one thing you would fix or improve first?

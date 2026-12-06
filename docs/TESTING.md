@@ -55,3 +55,21 @@ Plain-English checks for every feature added in the last three builds (`docs/CHA
   - **Tap / Drive:** Open **Settings**, tap **How to play** (page through with **Next**/**Previous**), open **What's new**, and tap **Copy bug report**.
   - **See / Hear:** Plain-English help pages and changelog text load cleanly; **Copy bug report** confirms text was copied to clipboard.
   - **Bug looks like:** Blank page on **How to play**/**What's new**, or **Copy bug report** crashes on tap.
+
+## New Features (Signs, Hazard Practice, Review Due, Result Sheet, Controls & Coach)
+- **Signs & sign quizzes:**
+  - **Tap / Drive:** Open **Signs**, pick a group, tap a sign, then start its **Sign quiz**.
+  - **See / Hear:** Crisp sign image, Highway Code rule & what-to-do card, and 4-option picture/meaning questions.
+  - **Bug looks like:** Missing sign PNG (white square) or quiz fails to score.
+- **Hazard practice:**
+  - **Tap / Drive:** Open **Hazard awareness**, start a clip, and tap once as a hazard starts to develop.
+  - **See / Hear:** Replayable 3D drive, 5-to-1 point score inside the window, and spam warning only if tapping repeatedly.
+  - **Bug looks like:** Tapping once gives 0 points inside the obvious window, or clip freezes.
+- **Theory Review due:**
+  - **Tap / Drive:** Miss a theory question, finish the set, then open **Review due**.
+  - **See / Hear:** Missed question appears in the review queue and clears when answered right.
+  - **Bug looks like:** **Review due** stays empty after missing questions.
+- **Result sheet & Coach hints:**
+  - **Tap / Drive:** Drive a lesson or mock test with **Coach** set to `Full` or `Light`, using **steering buttons** and **free look**, then view the **Result sheet**.
+  - **See / Hear:** Coach strip + voice fires before junctions/crossings; steering buttons & swipe look respond smoothly; Result sheet groups faults by official test category.
+  - **Bug looks like:** Coach repeats every second, free look locks camera, or Result sheet shows raw category keys.

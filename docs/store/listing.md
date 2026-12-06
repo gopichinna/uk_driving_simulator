@@ -12,11 +12,11 @@ Practise UK road rules in 3D with instant Highway Code feedback.
 Try the first 3 lessons free. Unlock the full course for a single £14.99 one-off payment.
 
 ### What you get
-- **32 structured lessons across Stages 0 to 8:** Practise keeping left, speed limits, school zones, STOP signs, turning signals, roundabouts, overtaking cyclists (1.5 m), following gaps (2 s), crossings, and box junctions. <!-- claim: lessons_32 --> <!-- claim: live_rules -->
-- **10 mock theory tests:** Practise with 50 questions per test, a 43/50 pass mark, and a 57-minute timer. <!-- claim: theory_mock_tests -->
-- **Right-hand-drive cockpit and mirrors:** Drive from the right-hand seat view or chase view with live rear-view and door mirrors, plus an optional look over your shoulder. <!-- claim: cameras_mirrors -->
-- **End-of-drive debrief and replays:** Review your drive with clear verdicts and replays so you see what happened and why. <!-- claim: debrief_replays -->
-- **Offline by design:** No account is required, and your settings stay on your device. <!-- claim: offline_device -->
+- **Signs and markings (307 signs):** Browse 307 Highway Code and TSRGD signs, road markings, and light signals grouped into 30 themed quizzes. <!-- claim: signs_library_307 -->
+- **Theory tests and hazard awareness:** Practise 50-question mock theory tests (43/50 pass mark, 57 minutes, picture questions, spaced-repetition review) plus 24 original 3D hazard clips scored 5-to-1. <!-- claim: theory_mock_tests --> <!-- claim: hazard_awareness_clips -->
+- **Virtual driving test with a coach:** Drive with calm voice coach hints, emergency stops, pre-test "tell me" checks, and a DL25-style result sheet across 32+ lessons. <!-- claim: virtual_test_coach --> <!-- claim: lessons_32 --> <!-- claim: live_rules -->
+- **Right-hand-drive cockpit and mirrors:** Drive from the right-hand seat view or chase view with live rear-view and door mirrors, plus free look over your shoulder. <!-- claim: cameras_mirrors -->
+- **End-of-drive debrief and offline play:** Review faults with bird's-eye replays, with no account required and settings saved on your device. <!-- claim: debrief_replays --> <!-- claim: offline_device -->
 
 ### Important notice
 L to Local is an independent learning aid for adults aged 18+. It is not a substitute for lessons with an approved driving instructor. It is not affiliated with or endorsed by any UK government driving agency or test body, and does not guarantee a test pass.
@@ -27,13 +27,13 @@ L to Local is an independent learning aid for adults aged 18+. It is not a subst
 
 ## Screenshot captions (8, from content/store/screenshots.json)
 1. `free_lessons`: Try the first three lessons free
-2. `roundabout`: Master multi-lane roundabouts in real UK layouts
-3. `ring_road`: Keep left on busy ring roads
-4. `school_zone`: Slow down safely through signed school zones
-5. `debrief`: Get clear debrief tips linked to Highway Code
-6. `theory_test`: Practise full 50-question UK theory mock tests
-7. `coventry`: Drive real Coventry junctions and crossings
-8. `m54_junction`: Join and leave motorway slip roads safely
+2. `signs_library`: Browse 307 UK signs and road markings
+3. `sign_quiz`: Test yourself with 30 sign quizzes
+4. `theory_picture`: Practise 50-question theory tests with pictures
+5. `hazard_awareness`: Spot developing hazards in 3D clips
+6. `result_sheet`: Review faults on a DL25 result sheet
+7. `coach_strip`: Get calm voice hints from your coach
+8. `car_on_map`: Drive your car on real UK maps
 
 ## Keywords
 UK driving, Highway Code, keep left, roundabouts, road rules, theory practice, learner driver, Great Britain, 3D driving, traffic signs

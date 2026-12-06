@@ -12,14 +12,14 @@ Plain-English copy for the product landing page (`OWNER: <insert domain URL>`).
 
 ---
 
-## Three Benefits
+## Three Jobs, One App
 
-1. **Real UK layouts, zero pressure**  
-   Drive layouts based on Wolverhampton, Coventry, Birmingham, Queslett Roundabout, and M54 Junction 2 before or between real lessons.
-2. **Instant, fair feedback**  
-   No mirror-tap busywork. Every fault explains *why* it matters in plain English, links to the Highway Code rule, and lets you watch a bird's-eye replay.
-3. **Try 3 lessons free, offline**  
-   Start driving straight away with no account and no ads. Unlock all 50+ Great Britain lessons, theory sets, and mock tests for a one-off **£14.99**.
+1. **Signs and markings (307 official signs)**  
+   Browse 307 Highway Code and TSRGD traffic signs, road markings, and signals, and lock them in with 30 themed sign quizzes.
+2. **Theory tests and 3D hazard awareness**  
+   Practise timed 50-question mock theory tests (with picture questions and spaced-repetition review) plus 24 original 3D hazard awareness clips scored 5-to-1.
+3. **Virtual driving test with a calm coach**  
+   Drive layouts based on Wolverhampton, Coventry, Birmingham, Leeds, Queslett Roundabout, and M54 Junction 2 with voice coach hints, emergency stops, "tell me" checks, and a DL25-style result sheet. Try 3 lessons free, then unlock everything offline for **£14.99** one-off.
 
 ---
 

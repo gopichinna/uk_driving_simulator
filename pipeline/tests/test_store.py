@@ -168,9 +168,7 @@ def test_credits_cover_all_audio_licences() -> None:
             encoding="utf-8"
         )
     )
-    credits_xa = (
-        REPO_ROOT / "content" / "countries" / "gb" / "strings" / "en-XA" / "credits.json"
-    )
+    credits_xa = REPO_ROOT / "content" / "countries" / "gb" / "strings" / "en-XA" / "credits.json"
     assert credits_xa.is_file()
     credits_md = (REPO_ROOT / "docs" / "store" / "credits.md").read_text(encoding="utf-8")
     credits_text = "\n".join(credits_json["entries"].values())
@@ -246,3 +244,24 @@ def test_every_city_pack_source_md_has_osm_attribution() -> None:
         assert "© OpenStreetMap contributors" in text, (
             f"{pack_dir.name}/SOURCE.md missing '© OpenStreetMap contributors'"
         )
+
+
+def test_ios_listing_and_screenshot_long_captions() -> None:
+    ios_path = REPO_ROOT / "docs" / "store" / "listing-ios.md"
+    assert ios_path.is_file()
+    ios_txt = ios_path.read_text(encoding="utf-8")
+    name_m = re.search(r"## Name[^\n]*\n+([^\n#]+)", ios_txt)
+    sub_m = re.search(r"## Subtitle[^\n]*\n+([^\n#]+)", ios_txt)
+    promo_m = re.search(r"## Promotional Text[^\n]*\n+([^\n#]+)", ios_txt)
+    kw_m = re.search(r"## Keywords[^\n]*\n+([^\n#]+)", ios_txt)
+    assert name_m and len(name_m.group(1).strip()) <= 30
+    assert sub_m and len(sub_m.group(1).strip()) <= 30
+    assert promo_m and len(promo_m.group(1).strip()) <= 170
+    assert kw_m and len(kw_m.group(1).strip()) <= 100
+
+    shots = json.loads(
+        (REPO_ROOT / "content" / "store" / "screenshots.json").read_text(encoding="utf-8")
+    )["shots"]
+    for s in shots:
+        assert len(s["caption"].split()) <= 8
+        assert 1 <= len(s.get("captionLong", "")) <= 120
