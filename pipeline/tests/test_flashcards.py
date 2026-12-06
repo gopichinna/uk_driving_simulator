@@ -35,3 +35,13 @@ def test_flashcards_cover_every_implemented_rule_with_three_cards() -> None:
     assert set(counts.keys()) >= implemented
     for rid in implemented:
         assert counts[rid] == 3, f"{rid} has {counts.get(rid)} cards (expected 3)"
+
+    assert len(en_doc["cards"]) >= 151
+    fronts = [c["front"] for c in en_doc["cards"]]
+    assert len(set(fronts)) == len(fronts), "Duplicate flash-card fronts"
+    topic_counts: dict[str, int] = {}
+    for c in en_doc["cards"]:
+        if c.get("topic"):
+            topic_counts[c["topic"]] = topic_counts.get(c["topic"], 0) + 1
+    assert len(topic_counts) >= 5
+    assert all(n >= 8 for n in topic_counts.values())

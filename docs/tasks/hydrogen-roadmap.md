@@ -895,11 +895,11 @@ Branch: `hydrogen/r96-store-beta`.
 ## Round 97: content gaps the app now exposes
 Branch: `hydrogen/r97-gaps`.
 
-- [ ] R97.1 **Coverage after the new screens.** Refresh `docs/specs/rule-coverage` (or the report that lists which Highway Code rules are driven, taught, theory-only, or not covered) for what the app does today (sign drives, rule diagrams, who-goes-first puzzles, hazard guide, stage tests, flash-cards, knowledge cards). List the 20 most important rules that are still only `not covered` and propose where each would be taught (an existing lesson, a flash-card, a puzzle, a knowledge card). Do not add lessons or maps.
-- [ ] R97.2 **Look-alike sign quiz data.** The achievement "ach_lookalike_pro" needs a quiz of look-alike signs: write `content/countries/gb/sign_lookalikes.json`: 40 pairs or triples of signs people confuse (use `confusedWith` in `signs.json` and add pairs the data misses), each with a one-line "how to tell them apart" (at most 15 words), and a test that every sign id exists.
-- [ ] R97.3 **Flash-cards for the weakest topics.** Using the theory audit and the fault-to-study map, find the 5 topics with the fewest flash-cards and write 40 new original flash-cards (8 per topic) with `hcRule`, one-line answers, no repeats, `en-XA`; update the flash-card tests.
-- [ ] R97.4 **Puzzle answers explained.** For the 40 "who goes first" puzzles add a `diagramNote` (one sentence: which road user has priority and why, written so the picture can be checked at a glance) and run the puzzle linter.
-- [ ] R97.5 **Wrap-up.** Regenerate reports, content freeze updated, dated note in `docs/08` section 6, `ruff`, `pytest`, `dotnet test core/LToLocal.Core.slnx` green; PR titled `Hydrogen R97:`.
+- [x] R97.1 **Coverage after the new screens.** Refresh `docs/specs/rule-coverage` (or the report that lists which Highway Code rules are driven, taught, theory-only, or not covered) for what the app does today (sign drives, rule diagrams, who-goes-first puzzles, hazard guide, stage tests, flash-cards, knowledge cards). List the 20 most important rules that are still only `not covered` and propose where each would be taught (an existing lesson, a flash-card, a puzzle, a knowledge card). Do not add lessons or maps.
+- [x] R97.2 **Look-alike sign quiz data.** The achievement "ach_lookalike_pro" needs a quiz of look-alike signs: write `content/countries/gb/sign_lookalikes.json`: 40 pairs or triples of signs people confuse (use `confusedWith` in `signs.json` and add pairs the data misses), each with a one-line "how to tell them apart" (at most 15 words), and a test that every sign id exists.
+- [x] R97.3 **Flash-cards for the weakest topics.** Using the theory audit and the fault-to-study map, find the 5 topics with the fewest flash-cards and write 40 new original flash-cards (8 per topic) with `hcRule`, one-line answers, no repeats, `en-XA`; update the flash-card tests.
+- [x] R97.4 **Puzzle answers explained.** For the 40 "who goes first" puzzles add a `diagramNote` (one sentence: which road user has priority and why, written so the picture can be checked at a glance) and run the puzzle linter.
+- [x] R97.5 **Wrap-up.** Regenerate reports, content freeze updated, dated note in `docs/08` section 6, `ruff`, `pytest`, `dotnet test core/LToLocal.Core.slnx` green; PR titled `Hydrogen R97:`.
 
 ---
 

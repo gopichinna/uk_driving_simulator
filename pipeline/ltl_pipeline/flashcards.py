@@ -8,6 +8,7 @@ from typing import Any
 
 import yaml
 
+from ltl_pipeline.flashcards_extra_data import EXTRA_TOPIC_CARDS
 from ltl_pipeline.pseudolocale import pseudolocalise
 from ltl_pipeline.schema import REPO_ROOT
 
@@ -234,6 +235,32 @@ def build_flashcards() -> None:
                 {
                     "id": cid,
                     "ruleId": rid,
+                    "front": pseudolocalise(front),
+                    "back": pseudolocalise(back),
+                    "hcRule": hc_rule,
+                }
+            )
+
+    for topic, items in EXTRA_TOPIC_CARDS.items():
+        for idx, (front, back, hc_rule, rid) in enumerate(items, start=1):
+            assert len(front.split()) <= 15, f"{topic}#{idx} front > 15 words"
+            assert len(back.split()) <= 15, f"{topic}#{idx} back > 15 words"
+            cid = f"fc_r97_{topic}_{idx}"
+            cards.append(
+                {
+                    "id": cid,
+                    "ruleId": rid,
+                    "topic": topic,
+                    "front": front,
+                    "back": back,
+                    "hcRule": hc_rule,
+                }
+            )
+            xa_cards.append(
+                {
+                    "id": cid,
+                    "ruleId": rid,
+                    "topic": topic,
                     "front": pseudolocalise(front),
                     "back": pseudolocalise(back),
                     "hcRule": hc_rule,
