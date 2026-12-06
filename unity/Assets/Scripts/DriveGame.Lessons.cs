@@ -416,11 +416,13 @@ namespace LToLocal.Game
                 bool open = playable && (LessonSession.UnlockAll || LessonSession.Progress.Unlocked(l, lessons, LessonSession.Progression, LessonSession.StagePlayable));
                 int stars = LessonSession.Progress.StarsFor(l.Id);
                 string label = $"{number++}. {l.Title}{(l.FreeTier ? "  (free)" : "")}   {new string('★', stars)}{new string('☆', 3 - stars)}   {LessonSession.DifficultyWord(LessonSession.Difficulty(l))}{(l.EstimatedMinutes > 0 ? $" · {l.EstimatedMinutes} min" : "")}{(!playable ? "   Coming soon" : open ? "" : "   Locked")}";
-                GUI.enabled = open;
+                bool paid = playable && !Ent.CanPlayLesson(l.FreeTier);      // needs the Full Licence
+                if (paid) label = label.Replace("   Locked", "") + "   Full Licence";
+                GUI.enabled = open || paid;
                 if (GUI.Button(new Rect(0, cy, w - 30, rowH), label, _rowStyle) && !_scrollBlock)
                 {
-                    LessonSession.Begin(l);
-                    SetMode(Mode.LearnCard);
+                    if (paid) OpenPaywall();
+                    else { LessonSession.Begin(l); SetMode(Mode.LearnCard); }
                 }
                 GUI.enabled = true;
                 cy += rowH + 6;
@@ -433,7 +435,7 @@ namespace LToLocal.Game
             if (GUI.Button(new Rect(bx0 + (bw + bgap), byy, bw, bh), "Hazard practice", _buttonStyle)) OpenHazardMenu();
             if (GUI.Button(new Rect(bx0 + 2 * (bw + bgap), byy, bw, bh), "Signs", _buttonStyle)) OpenSigns();
             if (GUI.Button(new Rect(bx0 + 3 * (bw + bgap), byy, bw, bh), Ui.Get("menu.rules", "Rules"), _buttonStyle)) OpenRulesList();
-            if (GUI.Button(new Rect(bx0 + 4 * (bw + bgap), byy, bw, bh), "Mock driving test", _buttonStyle)) LessonSession.BeginMockTest();
+            if (GUI.Button(new Rect(bx0 + 4 * (bw + bgap), byy, bw, bh), "Mock driving test", _buttonStyle)) { if (Ent.CanTakeMockDrivingTest) LessonSession.BeginMockTest(); else OpenPaywall(); }
             if (GUI.Button(new Rect(bx0 + 5 * (bw + bgap), byy, bw, bh), Ui.Get("menu.free_drive", "Free drive"), _buttonStyle))
             {
                 LessonSession.End();

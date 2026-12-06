@@ -307,12 +307,13 @@ namespace LToLocal.Game
                 int best = PlayerPrefs.GetInt(HazardBestKey(clips[i].Id), -1);
                 int possible = clips[i].Hazards.Count * HazardScoring.MaxPoints;
                 string result = best < 0 ? "Not tried" : $"Best {best}/{possible}";
-                if (GUI.Button(new Rect(0, i * (rowH + 6), w - 30, rowH), $"{clips[i].Title}     {result}", _rowStyle) && !_scrollBlock) StartHazardClip(clips[i]);
+                bool locked = !Ent.CanPlayHazardClip(i);
+                if (GUI.Button(new Rect(0, i * (rowH + 6), w - 30, rowH), $"{clips[i].Title}     {(locked ? "Full Licence" : result)}", _rowStyle) && !_scrollBlock) { if (locked) OpenPaywall(); else StartHazardClip(clips[i]); }
             }
             GUI.EndScrollView();
             float bw = W * 0.22f, bh = H * 0.09f;
             if (Guide.Types.Count > 0 && GUI.Button(new Rect(W * 0.05f, H - bh - H * 0.03f, W * 0.26f, bh), "Hazard guide", _buttonStyle)) OpenHazardGuide();
-            if (clips.Count >= 3 && GUI.Button(new Rect(W * 0.33f, H - bh - H * 0.03f, W * 0.34f, bh), $"Hazard test ({System.Math.Min(14, clips.Count)} clips)", _buttonStyle)) StartHazardTest();
+            if (clips.Count >= 3 && GUI.Button(new Rect(W * 0.33f, H - bh - H * 0.03f, W * 0.34f, bh), $"Hazard test ({System.Math.Min(14, clips.Count)} clips)", _buttonStyle)) { if (Ent.CanTakeHazardTest) StartHazardTest(); else OpenPaywall(); }
             if (GUI.Button(new Rect(W * 0.7f, H - bh - H * 0.03f, W * 0.22f, bh), Ui.Get("nav.back", "Back"), _buttonStyle)) OpenTheoryMenu();
         }
 

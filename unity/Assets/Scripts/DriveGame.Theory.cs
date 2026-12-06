@@ -242,7 +242,8 @@ namespace LToLocal.Game
                 int best = TheoryBest(n);
                 string result = best < 0 ? Ui.Get("theory.not_tried", "Not tried") : best >= 43 ? $"Best {best}/50  Passed" : $"Best {best}/50";
                 if (best >= 43) GUI.color = new Color(0.5f, 1f, 0.6f);
-                if (GUI.Button(new Rect(0, (n - 1) * (rowH + 6), w - 30, rowH), $"Practice test {n}     {result}", _rowStyle) && !_scrollBlock) StartTheory(n);
+                bool locked = !Ent.CanTakeTheorySet(n);
+                if (GUI.Button(new Rect(0, (n - 1) * (rowH + 6), w - 30, rowH), $"Practice test {n}     {(locked ? "Full Licence" : result)}", _rowStyle) && !_scrollBlock) { if (locked) OpenPaywall(); else StartTheory(n); }
                 GUI.color = Color.white;
             }
             float ty = TheorySetCount * (rowH + 6);

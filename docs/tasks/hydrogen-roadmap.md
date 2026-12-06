@@ -881,6 +881,26 @@ Branch: `hydrogen/r95-polish`.
 - [x] R95.4 **Store text refresh.** Update `docs/store/listing.md` and `release-notes.md` for what the app really has now: sign drives, rule diagrams, stopping distances, who goes first, the hazard test, left-handed controls, text size. Keep every claim checkable against the app; remove any claim that is not in the build.
 - [x] R95.5 **Wrap-up.** Regenerate reports, content freeze updated, dated note in `docs/08` section 6, `ruff`, `pytest`, readability linter green; `dotnet test core/LToLocal.Core.slnx` green; one PR per round titled `Hydrogen R93:` to `Hydrogen R95:`.
 
+## PRIORITY (2026-12-07): Round 96 and Round 97. The game now has a Full Licence paywall (`docs/01-product-spec.md` section 6; the free and paid split is in `core/Rules.Core/Entitlements.cs`: free = controls tutorial, first 3 lessons, signs, Highway Code, flash-cards, stopping distances, puzzles, 2 theory tests, 3 hazard clips; paid = the rest), achievements, a Today plan, a progress summary, a hazard guide and a 14-clip hazard test.
+
+## Round 96: store and beta paperwork that matches the app
+Branch: `hydrogen/r96-store-beta`.
+
+- [ ] R96.1 **Paywall and price wording review.** Read `unity/Assets/Scripts/DriveGame.Paywall.cs` (read only) and review its text against Google Play and Apple rules for paid apps (no misleading "free" claims, clear one-off price, what is included, restore purchases, no ads promise only if true: the spec says rewarded ads are optional and off for now). Write `docs/store/paywall-review.md` with required changes and replacement copy at most 25 words per paragraph, B1 reading level, `en-XA`.
+- [ ] R96.2 **Privacy policy and Play Data Safety answers.** Update `docs/store/privacy.md` and write `docs/store/data-safety.md` (every Data Safety form answer) for: on-device progress only, a purchase through RevenueCat/Google Play (purchase identifiers), crash reporting only if added, no account, no ads, age check. State exactly what leaves the phone (nothing except the store purchase) so the form is accurate; list any claim in the existing docs that is no longer true.
+- [ ] R96.3 **Beta tester guide.** `docs/beta/tester-guide.md`: one page for a non-technical tester: how to install the beta, what is free and what the test purchase does, a 30-minute route through the app (use the "START HERE" list in `docs/OWNER_TEST_LIST.md`), how to send a bug report (Settings > Copy bug report), and what we do NOT want feedback on yet. Plus a short invitation message in two lengths (WhatsApp and email).
+- [ ] R96.4 **Refund and support text.** `docs/store/support.md`: support page text, refund policy that matches store rules, restore purchase steps on a new phone, contact route (use a placeholder address, do not invent one).
+- [ ] R96.5 **Wrap-up.** Regenerate reports, content freeze updated, dated note in `docs/08` section 6, `ruff`, `pytest`, `dotnet test core/LToLocal.Core.slnx` green; PR titled `Hydrogen R96:`.
+
+## Round 97: content gaps the app now exposes
+Branch: `hydrogen/r97-gaps`.
+
+- [ ] R97.1 **Coverage after the new screens.** Refresh `docs/specs/rule-coverage` (or the report that lists which Highway Code rules are driven, taught, theory-only, or not covered) for what the app does today (sign drives, rule diagrams, who-goes-first puzzles, hazard guide, stage tests, flash-cards, knowledge cards). List the 20 most important rules that are still only `not covered` and propose where each would be taught (an existing lesson, a flash-card, a puzzle, a knowledge card). Do not add lessons or maps.
+- [ ] R97.2 **Look-alike sign quiz data.** The achievement "ach_lookalike_pro" needs a quiz of look-alike signs: write `content/countries/gb/sign_lookalikes.json`: 40 pairs or triples of signs people confuse (use `confusedWith` in `signs.json` and add pairs the data misses), each with a one-line "how to tell them apart" (at most 15 words), and a test that every sign id exists.
+- [ ] R97.3 **Flash-cards for the weakest topics.** Using the theory audit and the fault-to-study map, find the 5 topics with the fewest flash-cards and write 40 new original flash-cards (8 per topic) with `hcRule`, one-line answers, no repeats, `en-XA`; update the flash-card tests.
+- [ ] R97.4 **Puzzle answers explained.** For the 40 "who goes first" puzzles add a `diagramNote` (one sentence: which road user has priority and why, written so the picture can be checked at a glance) and run the puzzle linter.
+- [ ] R97.5 **Wrap-up.** Regenerate reports, content freeze updated, dated note in `docs/08` section 6, `ruff`, `pytest`, `dotnet test core/LToLocal.Core.slnx` green; PR titled `Hydrogen R97:`.
+
 ---
 
 ## Requests from Claude

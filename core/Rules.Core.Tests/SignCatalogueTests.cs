@@ -367,3 +367,29 @@ namespace LToLocal.Rules.Tests
         }
     }
 }
+
+namespace LToLocal.Rules.Tests
+{
+    public class EntitlementsTests
+    {
+        [Test]
+        public void FreeLearnerGetsTheFirstThingsAndNothingElse()
+        {
+            var e = new Entitlements();
+            Assert.That(e.CanPlayLesson(true), Is.True); Assert.That(e.CanPlayLesson(false), Is.False);
+            Assert.That(e.CanTakeTheorySet(2), Is.True); Assert.That(e.CanTakeTheorySet(3), Is.False);
+            Assert.That(e.CanPlayHazardClip(2), Is.True); Assert.That(e.CanPlayHazardClip(3), Is.False);
+            Assert.That(e.CanTakeHazardTest, Is.False); Assert.That(e.CanTakeMockDrivingTest, Is.False);
+        }
+
+        [Test]
+        public void PurchaseOrTheBetaSwitchOpensEverything()
+        {
+            foreach (var e in new[] { new Entitlements { Purchased = true }, new Entitlements { BetaUnlockAll = true } })
+            {
+                Assert.That(e.CanPlayLesson(false), Is.True); Assert.That(e.CanTakeTheorySet(20), Is.True); Assert.That(e.CanPlayHazardClip(39), Is.True);
+                Assert.That(e.CanTakeHazardTest, Is.True); Assert.That(e.CanTakeMockDrivingTest, Is.True);
+            }
+        }
+    }
+}
