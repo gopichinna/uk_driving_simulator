@@ -18,6 +18,13 @@ namespace LToLocal.Game
 
         public bool showMirrors = true;
 
+        /// <summary>The player's switch in Settings: mirrors off saves a lot of drawing on a slow phone. On by default.</summary>
+        public static bool MirrorsOn
+        {
+            get => PlayerPrefs.GetInt("mirrors_on", 1) == 1;
+            set { PlayerPrefs.SetInt("mirrors_on", value ? 1 : 0); PlayerPrefs.Save(); }
+        }
+
         [Tooltip("Off by default: play-testing showed tapping mirrors to 'check' them felt like a chore. "
                + "Lane changes are judged by what actually happened instead (LaneChangeRule).")]
         public bool tapToCheck = false;
@@ -47,7 +54,7 @@ namespace LToLocal.Game
         /// </summary>
         private void LateUpdate()
         {
-            if (!showMirrors || _rear == null) return;
+            if (!showMirrors || !MirrorsOn || _rear == null) return;
             _nextMirror = (_nextMirror + 1) % 3;
             (_nextMirror == 0 ? _rear : _nextMirror == 1 ? _left : _right).Render();
         }
@@ -84,7 +91,7 @@ namespace LToLocal.Game
 
         private void OnGUI()
         {
-            if (!showMirrors || _rearTex == null) return;
+            if (!showMirrors || !MirrorsOn || _rearTex == null) return;
             float W = Screen.width, H = Screen.height;
 
             float sideW = W * 0.17f, sideH = sideW / 1.55f;

@@ -196,14 +196,14 @@ namespace LToLocal.Game
             if (!steering) _steer = Mathf.MoveTowards(_steer, 0f, selfCentreRate * Time.deltaTime);
         }
 
+        private GUIStyle _padStyle, _tagStyle;
+
         private void OnGUI()
         {
-            var style = new GUIStyle(GUI.skin.box)
-            {
-                fontSize = Mathf.RoundToInt(Screen.height * 0.045f),
-                alignment = TextAnchor.MiddleCenter,
-                fontStyle = FontStyle.Bold,
-            };
+            // Styles are made once: building new ones on every draw (twice a frame) made garbage that the phone had to collect, which shows as a stutter.
+            _padStyle ??= new GUIStyle(GUI.skin.box) { alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold };
+            _padStyle.fontSize = Mathf.RoundToInt(Screen.height * 0.045f);
+            var style = _padStyle;
 
             if (SteerWithButtons)
             {
@@ -231,7 +231,9 @@ namespace LToLocal.Game
             float glow = Mathf.Clamp01(AssistAmount * 6f);
             if (glow > 0.05f)
             {
-                var tag = new GUIStyle(style) { fontSize = Mathf.RoundToInt(Screen.height * 0.034f) };
+                _tagStyle ??= new GUIStyle(style);
+                _tagStyle.fontSize = Mathf.RoundToInt(Screen.height * 0.034f);
+                var tag = _tagStyle;
                 GUI.color = new Color(0.4f, 1f, 0.5f, 0.35f + 0.65f * glow);
                 GUI.Box(SteerWithButtons ? new Rect(Screen.width * 0.03f, Screen.height * 0.745f, Screen.width * 0.1f, Screen.height * 0.05f) : new Rect(c.x - r - Screen.width * 0.115f, c.y - Screen.height * 0.03f, Screen.width * 0.1f, Screen.height * 0.06f), "ASSIST", tag);
             }

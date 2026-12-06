@@ -365,7 +365,8 @@ namespace LToLocal.Game
                 OpenTextPage(Ui.Get("settings.whats_new", "What's new"), ResourceText("Content/changelog"), Mode.Settings);
             if (GUI.Button(new Rect(colX(0), row2, colW, bh * 0.9f), Ui.Get("settings.credits", "Credits"), _buttonStyle)) OpenCredits();
             if (GUI.Button(new Rect(colX(1), row2, colW, bh * 0.9f), Ui.Get("settings.show_welcome", "Show welcome"), _buttonStyle)) { PlayerPrefs.SetInt(FirstRunKey, 0); StartFirstRun(); }
-            if (_bugReportStatus.Length > 0) GUI.Label(new Rect(colX(2), row2, colW, bh * 0.9f), _bugReportStatus, _smallStyle);
+            if (GUI.Button(new Rect(colX(2), row2, colW, bh * 0.9f), MirrorRig.MirrorsOn ? "Mirrors: on" : "Mirrors: off", _buttonStyle)) MirrorRig.MirrorsOn = !MirrorRig.MirrorsOn;
+            if (_bugReportStatus.Length > 0) GUI.Label(new Rect(colX(0), row2 + bh * 0.95f, w, bh * 0.5f), _bugReportStatus, _smallStyle);
 
             if (GUI.Button(new Rect(W * 0.5f - bw / 2, H - bh - H * 0.04f, bw, bh), Ui.Get("settings.close", "Close"), _buttonStyle))
                 SetMode(Mode.Driving);
