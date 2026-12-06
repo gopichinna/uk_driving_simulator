@@ -18,7 +18,18 @@ namespace LToLocal.Rules
         public List<Step> Steps = new List<Step>();
         public List<Instruction> Instructions = new List<Instruction>();
         public List<Section> Sections = new List<Section>();
+        /// <summary>The examiner's first lines as you leave the test centre (test_centre_starts.json): "leave the test centre" on step 0, "join the road" on step 1.</summary>
+        public List<(int step, string lineId)> StartLines = new List<(int, string)>();
         public string EstopLinkId = ""; public int EstopStep = -1; public double EstopOffsetM;
+
+        /// <summary>Adds the test-centre start lines for this route from test_centre_starts.json (routes by id), keeping only the first two steps (the rest are the normal instructions).</summary>
+        public void AddStartLines(string startsJson)
+        {
+            if (MiniJson.Obj(MiniJson.Parse(startsJson)).Get("routes") is Dictionary<string, object?> routes && routes.Get(Id) is Dictionary<string, object?> r && r.Get("sequence") is List<object?> seq)
+                foreach (var o in seq)
+                    if (o is Dictionary<string, object?> d && d.Get("stepIndex") is double si && si <= 1 && d.Get("lineId") is string line && line.StartsWith("examiner.start."))
+                        StartLines.Add(((int)si, line));
+        }
 
         public static VirtualRoute FromJson(string json)
         {
@@ -52,6 +63,7 @@ namespace LToLocal.Rules
         private readonly LaneGraph _g;
         private readonly List<HashSet<int>> _stepLanes = new List<HashSet<int>>();
         private readonly HashSet<int> _said = new HashSet<int>();
+        private readonly HashSet<int> _startSaid = new HashSet<int>();
         private readonly Queue<string> _say = new Queue<string>();
         private int _at = -1;
         private double _offSince = double.NaN;
@@ -121,6 +133,10 @@ namespace LToLocal.Rules
 
             double remaining = seg!.Length - s;
             InSatNavSection = _route.Sections.Any(x => x.Kind == "satnav" && _at >= x.From && _at <= x.To);
+
+            // The opening lines as you set off from the test centre (steps 0 and 1).
+            for (int k = 0; k < _route.StartLines.Count; k++)
+                if (_route.StartLines[k].step == _at && _startSaid.Add(k)) _say.Enqueue(_route.StartLines[k].lineId);
 
             // Section changes: say when the independent driving starts.
             for (int k = 0; k < _route.Sections.Count; k++)

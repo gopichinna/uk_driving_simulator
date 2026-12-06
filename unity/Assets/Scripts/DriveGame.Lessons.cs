@@ -186,6 +186,9 @@ namespace LToLocal.Game
         private bool _routeEstopWanted, _routeEstopBriefed, _routeSatNavSet;
 
         /// <summary>Picks a test route for this map (one whose roads are all in the game), puts the car at its start and returns a guide; null if there is none.</summary>
+        private string _centreStartsCache;
+        private string _centreStarts => _centreStartsCache ??= (Resources.Load<TextAsset>("Content/test_centre_starts")?.text ?? "");
+
         private ExaminerRouteGuide StartMockRoute(WolverhamptonCourse wolv, string routeId = null)
         {
             var candidates = new List<VirtualRoute>();
@@ -194,6 +197,7 @@ namespace LToLocal.Game
                 try
                 {
                     var r = VirtualRoute.FromJson(a.text);
+                    if (_centreStarts.Length > 0) r.AddStartLines(_centreStarts);
                     if ((routeId != null ? r.Id == routeId : r.PackId == "wolverhampton") && r.Steps.Count > 5 && r.Steps.TrueForAll(st => wolv.Built.LinkLanes.ContainsKey(st.LinkId))) candidates.Add(r);
                 }
                 catch (System.Exception e) { Debug.LogWarning($"[LToLocal] Route {a.name}: {e.Message}"); }

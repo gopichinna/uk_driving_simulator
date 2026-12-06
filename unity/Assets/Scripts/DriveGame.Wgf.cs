@@ -21,6 +21,16 @@ namespace LToLocal.Game
             SetMode(Mode.Wgf);
         }
 
+        /// <summary>One puzzle by id (from the 14-day plan), then back to where you were.</summary>
+        private void OpenWgfOne(string id)
+        {
+            var p = WgfAll.Find(x => x.Id == id);
+            if (p == null) return;
+            _wgfRound = new List<WgfPuzzle> { p.Shuffled(new System.Random()) };
+            _wgfIndex = 0; _wgfScore = 0; _wgfPicked = -1;
+            SetMode(Mode.Wgf);
+        }
+
         private void DrawWgf(float W, float H)
         {
             Fill(new Rect(0, 0, W, H), new Color(0.05f, 0.06f, 0.08f, 0.97f));

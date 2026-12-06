@@ -39,6 +39,10 @@ Tick as you go and send me screenshots of anything that looks wrong. The older i
 - [ ] Tap any locked item: the paywall says what is free and what the Full Licence opens, with "Unlock for £14.99", "Restore purchase" and "Not now". "Unlock" is a TEST purchase (no money is taken): it unlocks everything and returns you to where you were. "Restore purchase" works after a test purchase. Settings > Reset progress clears the test purchase too. Tell me if the wording is wrong, if the price should be different, or if anything that should be free is locked (or the other way round).
 - [ ] The real store purchase (RevenueCat) is not wired yet: it needs the Google Play developer account and a product. The screen and the rules are ready for it.
 
+**B5. 14-day plan and examiner start (new, 10 min)**
+- [ ] Today screen (Lessons list > Today): two buttons at the top, "Smart plan" and "14-day plan". The 14-day plan shows "Day N of 14" and a "Next day" button (you choose when to move on). For the chosen time (5, 15 or 30 minutes) it lists that day's items: a sign group, a lesson, a hazard clip, a "Who goes first?" puzzle, a theory practice test. Tap each: does it open the right thing, with a readable title? The choice and the day are remembered.
+- [ ] Mock driving test, the first seconds: you hear the examiner say "leave the test centre" at the start and "join the road" a moment later (before the first directions). Tell me if it is missing, repeated, or too early or late.
+
 **C. Signs and Highway Code (15 min)**
 - [ ] Signs > "Sign drives": 13 drives. Start one (for example "Signs that tell you to stop or give way"): it loads the map, the sat-nav takes you along the route, a card shows at each sign, and at the end you see which signs you met (missed ones greyed) with "Quiz these signs" and "Drive it again".
 - [ ] On the maps: signs for stop, give way, no entry, ahead only, one way, junction ahead, and bends (left bends point left, right bends right) appear and face the right way, without looking like a forest of signs.

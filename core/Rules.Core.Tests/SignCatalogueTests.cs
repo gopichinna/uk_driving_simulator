@@ -393,3 +393,65 @@ namespace LToLocal.Rules.Tests
         }
     }
 }
+
+namespace LToLocal.Rules.Tests
+{
+    public class StartLinesTests
+    {
+        [Test]
+        public void TheRealStartsFileGivesTwoOpeningLinesForEveryRoute()
+        {
+            var dir = new System.IO.DirectoryInfo(NUnit.Framework.TestContext.CurrentContext.TestDirectory);
+            while (dir != null && !System.IO.Directory.Exists(System.IO.Path.Combine(dir.FullName, "content"))) dir = dir.Parent;
+            string starts = System.IO.Path.Combine(dir!.FullName, "content", "virtual_test", "test_centre_starts.json");
+            string routes = System.IO.Path.Combine(dir.FullName, "content", "virtual_test", "routes");
+            if (!System.IO.File.Exists(starts) || !System.IO.Directory.Exists(routes)) Assert.Ignore("no starts in this branch");
+            string json = System.IO.File.ReadAllText(starts);
+            int n = 0;
+            foreach (var f in System.IO.Directory.GetFiles(routes, "*.json"))
+            {
+                var r = VirtualRoute.FromJson(System.IO.File.ReadAllText(f));
+                r.AddStartLines(json);
+                Assert.That(r.StartLines.Select(s => s.lineId), Is.EqualTo(new[] { "examiner.start.leave_centre", "examiner.start.join_road" }), r.Id);
+                n++;
+            }
+            Assert.That(n, Is.GreaterThanOrEqualTo(18));
+        }
+    }
+}
+
+namespace LToLocal.Rules.Tests
+{
+    public class FixedPlanTests
+    {
+        [Test]
+        public void TheRealFourteenDayPlanLoadsAndEveryIdPointsAtRealContent()
+        {
+            var dir = new System.IO.DirectoryInfo(NUnit.Framework.TestContext.CurrentContext.TestDirectory);
+            while (dir != null && !System.IO.Directory.Exists(System.IO.Path.Combine(dir.FullName, "content"))) dir = dir.Parent;
+            string f = System.IO.Path.Combine(dir!.FullName, "content", "progress", "daily_plan_days.json");
+            if (!System.IO.File.Exists(f)) Assert.Ignore("no plan in this branch");
+            var plan = FixedPlan.FromJson(System.IO.File.ReadAllText(f));
+            Assert.That(plan.DayCount, Is.EqualTo(14));
+            string c = System.IO.Path.Combine(dir.FullName, "content");
+            for (int day = 1; day <= 14; day++)
+                foreach (int budget in new[] { 5, 15, 30 })
+                {
+                    var items = plan.Items(day, budget);
+                    Assert.That(items, Is.Not.Empty, $"day {day} / {budget}");
+                    foreach (var it in items)
+                    {
+                        bool ok = it.Kind switch
+                        {
+                            PlanKind.Lesson => System.IO.Directory.GetFiles(System.IO.Path.Combine(c, "lessons", "gb"), "*.json").Any(file => System.IO.File.ReadAllText(file).Contains("\"" + it.RefId + "\"")),
+                            PlanKind.HazardClip => System.IO.File.Exists(System.IO.Path.Combine(c, "hazard", it.RefId + ".json")),
+                            PlanKind.TheorySet => FixedPlan.TheorySetNumber(it.RefId) >= 1 && System.IO.File.Exists(System.IO.Path.Combine(c, "quizzes", "gb", "tests", $"set-{FixedPlan.TheorySetNumber(it.RefId):00}.json")) || System.IO.File.Exists(System.IO.Path.Combine(c, "quizzes", "gb", "tests", $"set-{FixedPlan.TheorySetNumber(it.RefId)}.json")),
+                            _ => it.RefId.Length > 0,
+                        };
+                        Assert.That(ok, Is.True, $"day {day}: {it.Kind} {it.RefId}");
+                    }
+                }
+            Assert.That(FixedPlan.TheorySetNumber("gb-theory-set-07"), Is.EqualTo(7));
+        }
+    }
+}

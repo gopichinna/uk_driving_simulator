@@ -5,7 +5,7 @@ using System.Linq;
 
 namespace LToLocal.Rules
 {
-    public enum PlanKind { TheoryReview, NewSigns, FlashCards, Lesson, HazardClip, MiniMock }
+    public enum PlanKind { TheoryReview, NewSigns, FlashCards, Lesson, HazardClip, MiniMock, SignGroup, Puzzle, TheorySet }
 
     public sealed class PlanItem
     {
