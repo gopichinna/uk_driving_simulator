@@ -20,16 +20,18 @@ namespace LToLocal.Rules
         {
             public string Id = "", Kind = "car";
             public List<Key> Keys = new List<Key>();
-            public ActorKind PoseKind => Kind == "pedestrian" ? ActorKind.Pedestrian : Kind == "cyclist" ? ActorKind.Cyclist : ActorKind.Car;
+            public ActorKind PoseKind => Kind switch { "pedestrian" => ActorKind.Pedestrian, "cyclist" => ActorKind.Cyclist, "van" => ActorKind.Van, "bus" => ActorKind.Bus, "lorry" or "truck" or "hgv" => ActorKind.Lorry, _ => ActorKind.Car };
         }
 
         public string Id = "", Title = "", Course = "", IntroText = "";
         public double DurationS;
+        /// <summary>False if the scripted player path loops back on itself (a generator fault): such a clip cannot be played sensibly.</summary>
+        public bool PathIsUsable = true;
         public List<Key> Player = new List<Key>();
         public List<Actor> Actors = new List<Actor>();
         public List<HazardWindow> Hazards = new List<HazardWindow>();
 
-        public static HazardClip FromJson(string json)
+        public static HazardClip FromJson(string json, bool carefulDriver = true)
         {
             var o = MiniJson.Obj(MiniJson.Parse(json));
             var c = new HazardClip { Id = S(o, "id"), Title = S(o, "title"), Course = S(o, "course"), IntroText = S(o, "introText"), DurationS = N(o, "durationS") };
@@ -41,6 +43,8 @@ namespace LToLocal.Rules
                 foreach (var h in hl)
                     if (h is Dictionary<string, object?> hd) c.Hazards.Add(new HazardWindow { Id = S(hd, "id"), WindowStartS = N(hd, "windowStartS"), WindowEndS = N(hd, "windowEndS"), Explanation = S(hd, "explanation"), Hint = S(hd, "hint"), ActorId = S(hd, "actorId") });
             if (c.DurationS <= 0 && c.Player.Count > 0) c.DurationS = c.Player[c.Player.Count - 1].T;
+            c.PathIsUsable = HazardSafeDriver.PathIsUsable(c.Player);
+            if (carefulDriver) c.Player = HazardSafeDriver.Careful(c);   // the filmed driver is careful: see HazardSafeDriver
             return c;
         }
 
@@ -92,7 +96,7 @@ namespace LToLocal.Rules
                 var a = Actors[i];
                 if (a.Keys.Count == 0) continue;
                 var k = At(a.Keys, t);
-                list.Add(new ActorPose { Id = i + 1, Kind = a.PoseKind, X = (float)k.X, Z = (float)k.Z, Heading = (float)k.HeadingRad, Indicator = (sbyte)k.Indicator, Colour = (byte)(Math.Abs(a.Id.GetHashCode()) % 6) });
+                list.Add(new ActorPose { Id = i + 1, Kind = a.PoseKind, X = (float)k.X, Z = (float)k.Z, Heading = (float)k.HeadingRad, Indicator = (sbyte)k.Indicator, Colour = a.PoseKind == ActorKind.Bus ? (byte)0 : a.PoseKind == ActorKind.Van ? (byte)1 : a.PoseKind == ActorKind.Lorry ? (byte)2 : (byte)(Math.Abs(a.Id.GetHashCode()) % 6) });
             }
             return list;
         }

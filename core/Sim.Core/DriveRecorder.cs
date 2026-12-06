@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace LToLocal.Sim
 {
-    public enum ActorKind : byte { Car = 0, Cyclist = 1, Pedestrian = 2 }
+    public enum ActorKind : byte { Car = 0, Cyclist = 1, Pedestrian = 2, Van = 3, Bus = 4, Lorry = 5 }
 
     /// <summary>Where one other road user was at a recorded moment.</summary>
     public struct ActorPose

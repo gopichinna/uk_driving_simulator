@@ -14,6 +14,8 @@ namespace LToLocal.Game
         public int Indicator;
         public int Colour;
         public bool IsCyclist;
+        /// <summary>The size of vehicle (an <see cref="LToLocal.Sim.ActorKind"/> value): 0 car, 3 van, 4 bus, 5 lorry.</summary>
+        public byte Kind;
     }
 
     /// <summary>
@@ -83,6 +85,7 @@ namespace LToLocal.Game
                 float z = Mathf.Lerp((float)p.Z, (float)v.Z, alpha);
                 float yaw = Mathf.LerpAngle((float)(p.Heading * Mathf.Rad2Deg), (float)(v.Heading * Mathf.Rad2Deg), alpha);
                 t.SetPositionAndRotation(new Vector3(x, 0f, z), Quaternion.Euler(0f, yaw, 0f));
+                t.localScale = v.Kind == 3 ? new Vector3(1.05f, 1.3f, 1.25f) : v.Kind == 4 ? new Vector3(1.3f, 1.9f, 2.7f) : v.Kind == 5 ? new Vector3(1.3f, 2.0f, 3.2f) : Vector3.one;   // a van, bus or lorry is a taller, longer car
 
                 var lamps = _lamps[t];
                 SetLamps(lamps.left, v.Indicator < 0 && blinkOn);
@@ -133,6 +136,7 @@ namespace LToLocal.Game
         private void Release(Transform t)
         {
             t.gameObject.SetActive(false);
+            t.localScale = Vector3.one;
             if (t.name.StartsWith("Cyclist")) _freeCyclists.Add(t);
             else _freeByColour[ColourOf(t)].Add(t);
         }

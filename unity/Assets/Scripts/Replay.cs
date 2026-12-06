@@ -22,7 +22,7 @@ namespace LToLocal.Game
             into.Clear();
             foreach (var a in f.Actors)
                 if (a.Kind != ActorKind.Pedestrian)
-                    into.Add(new VehicleSnapshot { Id = a.Id, X = a.X, Z = a.Z, Heading = a.Heading, Indicator = a.Indicator, Colour = a.Colour, IsCyclist = a.Kind == ActorKind.Cyclist });
+                    into.Add(new VehicleSnapshot { Id = a.Id, X = a.X, Z = a.Z, Heading = a.Heading, Indicator = a.Indicator, Colour = a.Colour, IsCyclist = a.Kind == ActorKind.Cyclist, Kind = (byte)a.Kind });
         }
     }
 }

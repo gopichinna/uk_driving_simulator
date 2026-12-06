@@ -17,7 +17,10 @@ Tick as you go and send me screenshots of anything that looks wrong. The older i
 - [ ] Open a clip: the start text fits in its box. Exit, View and Hint are big and easy to tap. Tapping View or Hint does not count as a hazard tap.
 - [ ] The clip ends about 3 seconds after the hazard is over (they used to run 30+ seconds). Try 3 clips, including a school child crossing.
 - [ ] Hint button, chase and seat views, "Show me" replay with the ring around the hazard (as before).
-- [ ] New clips from Hydrogen (15 to 24 are in the list now): each opens on its own map and plays.
+- [ ] Hazard clips now only show if they can play properly: Coventry clips with a looping path and the Leeds and Birmingham clips are hidden (so the list is shorter, about 17). Tell me how many you see.
+- [ ] The learner's car no longer drives through the hazard: it slows and keeps a gap (cyclist, pedestrian, bus, car pulling out). Try the cyclist clips and the school crossing clip. Tell me if the car ever touches anyone, stops for too long, or looks odd.
+- [ ] A bus is a long red vehicle, a van is a taller white one, a lorry is longest. Check the "bus pulling out" clip: you should see a bus.
+- [ ] NEW "Hazard test (10 clips)" button, bottom of the hazard menu: like the real test: clips back to back ("Clip 3 of 10"), no Hint, no feedback until the end, then a total score, PASS or not yet (pass mark 44 of 75), and a list where you tap a clip to practise it. Exit during the test ends it.
 
 **C. Signs and Highway Code (15 min)**
 - [ ] Signs > "Sign drives": 13 drives. Start one (for example "Signs that tell you to stop or give way"): it loads the map, the sat-nav takes you along the route, a card shows at each sign, and at the end you see which signs you met (missed ones greyed) with "Quiz these signs" and "Drive it again".

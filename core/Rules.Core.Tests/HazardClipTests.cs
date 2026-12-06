@@ -17,7 +17,7 @@ namespace LToLocal.Rules.Tests
         [Test]
         public void ParsesAndInterpolatesThePlayerAndTheActors()
         {
-            var clip = HazardClip.FromJson(Json);
+            var clip = HazardClip.FromJson(Json, carefulDriver: false);
             Assert.That(clip.Course, Is.EqualTo("suburb_practice"));
             Assert.That(clip.Hazards.Single().WindowEndS, Is.EqualTo(6));
             Assert.That(clip.PlayerAt(5).Z, Is.EqualTo(50).Within(1e-6));
@@ -25,13 +25,13 @@ namespace LToLocal.Rules.Tests
             Assert.That(actors, Has.Count.EqualTo(2));
             Assert.That(actors[0].Kind, Is.EqualTo(ActorKind.Pedestrian));
             Assert.That(actors[0].X, Is.EqualTo(0).Within(1e-4));
-            Assert.That(actors[1].Kind, Is.EqualTo(ActorKind.Car), "a van is drawn as a car");
+            Assert.That(actors[1].Kind, Is.EqualTo(ActorKind.Van), "a van is drawn as a taller, longer car");
         }
 
         [Test]
         public void BuildsRecordedFramesTheReplayCanSample()
         {
-            var rec = HazardClip.FromJson(Json).BuildRecorder();
+            var rec = HazardClip.FromJson(Json, carefulDriver: false).BuildRecorder();
             Assert.That(rec.Frames.Count, Is.InRange(100, 102));
             var f = rec.SampleAt(7.25)!;
             Assert.That(f.Player.Z, Is.EqualTo(72.5).Within(0.01));
@@ -71,7 +71,7 @@ namespace LToLocal.Rules.Tests
         [Test]
         public void ThePlayStopsShortlyAfterTheLastHazardAndThePointedAtActorIsTheOneThatMoves()
         {
-            var clip = HazardClip.FromJson(Json);
+            var clip = HazardClip.FromJson(Json, carefulDriver: false);
             // The child is level with the car at 6 s (z = 60 at 10 m/s) and the window ends at 6 s: the hazard is over at 6 s, so the clip stops at 9 s.
             Assert.That(clip.PlayUntilS(), Is.EqualTo(9.0).Within(0.15));
             Assert.That(clip.PlayUntilS(10), Is.EqualTo(10).Within(1e-9), "never longer than the clip");

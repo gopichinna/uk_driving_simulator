@@ -10,6 +10,13 @@ namespace LToLocal.Game
     public static class HazardSession
     {
         public static HazardClip Pending;
+
+        // The real-test-style hazard test: clips back to back, no hints and no feedback until the end. Static, because each clip may be on a different map and a new map is a new scene.
+        public static List<HazardClip> TestQueue;
+        public static int TestIndex;
+        public static readonly List<(HazardClip clip, int points)> TestScores = new List<(HazardClip, int)>();
+        public static bool TestActive => TestQueue != null;
+        public static void EndTest() { TestQueue = null; TestIndex = 0; TestScores.Clear(); }
     }
 
     /// <summary>
@@ -43,7 +50,14 @@ namespace LToLocal.Game
                 _hazardClips = new List<HazardClip>();
                 foreach (var a in Resources.LoadAll<TextAsset>("Content/hazard"))
                 {
-                    try { var c = HazardClip.FromJson(a.text); if (c.Player.Count > 1 && c.Hazards.Count > 0) _hazardClips.Add(c); }
+                    try
+                    {
+                        var c = HazardClip.FromJson(a.text);
+                        // Only clips that can be played properly: a sane path, and a map that is in this build (a clip played on the wrong map has nothing around it).
+                        string scene = LessonSession.SceneFor(c.Course);
+                        bool mapHere = SceneManager.GetActiveScene().name == scene || Application.CanStreamedLevelBeLoaded(scene);
+                        if (c.Player.Count > 1 && c.Hazards.Count > 0 && c.PathIsUsable && mapHere) _hazardClips.Add(c);
+                    }
                     catch (System.Exception e) { Debug.LogWarning($"[LToLocal] Hazard clip {a.name}: {e.Message}"); }
                 }
                 _hazardClips.Sort((x, y) => string.CompareOrdinal(x.Id, y.Id));
@@ -84,6 +98,17 @@ namespace LToLocal.Game
             _hazTaps.Clear();
             _hazFlash = 0;
             SetMode(Mode.HazardPlay);
+        }
+
+        private void StartHazardTest()
+        {
+            var rng = new System.Random();
+            var pool = HazardClips.OrderBy(_ => rng.Next()).Take(10).ToList();
+            if (pool.Count < 3) return;
+            HazardSession.EndTest();
+            HazardSession.TestQueue = pool;
+            HazardSession.TestIndex = 0;
+            StartHazardClip(pool[0]);
         }
 
         private bool TapThisFrame()
@@ -133,6 +158,15 @@ namespace LToLocal.Game
             int points = HazardScoring.Total(_hazResults);
             if (points > PlayerPrefs.GetInt(HazardBestKey(_hazClip.Id), -1)) { PlayerPrefs.SetInt(HazardBestKey(_hazClip.Id), points); PlayerPrefs.Save(); }
             _hazScroll = Vector2.zero;
+            if (HazardSession.TestActive)
+            {
+                // Like the real test: no feedback after each clip, straight on to the next.
+                HazardSession.TestScores.Add((_hazClip, points));
+                HazardSession.TestIndex++;
+                if (HazardSession.TestIndex < HazardSession.TestQueue.Count) StartHazardClip(HazardSession.TestQueue[HazardSession.TestIndex]);
+                else SetMode(Mode.HazardTestResult);
+                return;
+            }
             SetMode(Mode.HazardResult);
         }
 
@@ -258,23 +292,24 @@ namespace LToLocal.Game
             }
             GUI.EndScrollView();
             float bw = W * 0.22f, bh = H * 0.09f;
-            if (GUI.Button(new Rect(W * 0.5f - bw / 2, H - bh - H * 0.03f, bw, bh), Ui.Get("nav.back", "Back"), _buttonStyle)) OpenTheoryMenu();
+            if (clips.Count >= 3 && GUI.Button(new Rect(W * 0.5f - bw * 1.6f, H - bh - H * 0.03f, bw * 1.4f, bh), $"Hazard test ({System.Math.Min(10, clips.Count)} clips)", _buttonStyle)) StartHazardTest();
+            if (GUI.Button(new Rect(W * 0.5f + bw * 0.2f, H - bh - H * 0.03f, bw, bh), Ui.Get("nav.back", "Back"), _buttonStyle)) OpenTheoryMenu();
         }
 
         private void DrawHazardPlay(float W, float H)
         {
             if (_hazFlash > 0) { GUI.color = new Color(1f, 0.85f, 0.2f, _hazFlash * 1.2f); GUI.DrawTexture(new Rect(0, 0, W, H * 0.02f), Texture2D.whiteTexture); GUI.DrawTexture(new Rect(0, H * 0.98f, W, H * 0.02f), Texture2D.whiteTexture); GUI.DrawTexture(new Rect(0, 0, W * 0.01f, H), Texture2D.whiteTexture); GUI.DrawTexture(new Rect(W * 0.99f, 0, W * 0.01f, H), Texture2D.whiteTexture); GUI.color = Color.white; }
-            if (GUI.Button(HazardExitRect, _hazShowing != null ? "Results" : "Exit", HazButton())) { if (_hazShowing != null) { _hazShowing = null; SetMode(Mode.HazardResult); } else OpenHazardMenu(); return; }
+            if (GUI.Button(HazardExitRect, _hazShowing != null ? "Results" : "Exit", HazButton())) { if (_hazShowing != null) { _hazShowing = null; SetMode(Mode.HazardResult); } else { HazardSession.EndTest(); OpenHazardMenu(); } return; }
             if (_hazShowing == null)
             {
                 if (GUI.Button(HazardViewRect, _hazChaseView ? "View: chase" : "View: seat", HazButton())) { _hazChaseView = !_hazChaseView; _chasePos = Vector3.zero; }
-                if (_hazTime >= 0 && GUI.Button(HazardHintRect, "Hint", HazButton())) ShowHazardHint();
+                if (_hazTime >= 0 && !HazardSession.TestActive && GUI.Button(HazardHintRect, "Hint", HazButton())) ShowHazardHint();
             }
             DrawHazardHelp(W, H);
             if (_hazTime < 0)
             {
                 var intro = new GUIStyle(_smallBoxStyle()) { fontSize = Mathf.RoundToInt(H * 0.05f), alignment = TextAnchor.MiddleCenter };
-                GUI.Box(new Rect(W * 0.2f, H * 0.33f, W * 0.6f, H * 0.3f), (_hazClip.IntroText.Length > 0 ? _hazClip.IntroText : "Get ready.") + "\n\nTap anywhere when you see a hazard start to develop.", intro);
+                GUI.Box(new Rect(W * 0.2f, H * 0.33f, W * 0.6f, H * 0.3f), (HazardSession.TestActive ? $"Clip {HazardSession.TestIndex + 1} of {HazardSession.TestQueue.Count}\n\n" : "") + (_hazClip.IntroText.Length > 0 ? _hazClip.IntroText : "Get ready.") + "\n\nTap anywhere when you see a hazard start to develop.", intro);
             }
             else
             {
@@ -285,6 +320,38 @@ namespace LToLocal.Game
                 GUI.DrawTexture(new Rect(W * 0.2f, H * 0.96f, W * 0.6f * p, H * 0.018f), Texture2D.whiteTexture);
                 GUI.color = Color.white;
             }
+        }
+
+        private void DrawHazardTestResult(float W, float H)
+        {
+            Fill(new Rect(0, 0, W, H), new Color(0.05f, 0.06f, 0.08f, 0.97f));
+            float x = W * 0.08f, w = W * 0.84f, y = H * 0.03f;
+            var scores = HazardSession.TestScores;
+            int points = scores.Sum(s => s.points), possible = scores.Sum(s => s.clip.Hazards.Count) * HazardScoring.MaxPoints;
+            bool pass = HazardScoring.Passed(points, possible);
+            GUI.Label(new Rect(x, y, w * 0.6f, H * 0.08f), "Hazard test result", _bigStyle);
+            GUI.color = pass ? new Color(0.4f, 1f, 0.7f) : new Color(1f, 0.65f, 0.3f);
+            GUI.Label(new Rect(x + w * 0.6f, y, w * 0.4f, H * 0.08f), $"{points} / {possible}   {(pass ? "PASS" : "not yet")}", _bigStyle);
+            GUI.color = Color.white;
+            y += H * 0.09f;
+            GUI.Label(new Rect(x, y, w, H * 0.06f), "Like the real test, you were not told how you did until the end. Tap a clip to practise it with help.", _smallStyle);
+            y += H * 0.07f;
+            var view = new Rect(x, y, w, H * 0.86f - y);
+            _touchScrollRect = view;
+            float rowH = H * 0.09f;
+            _hazScroll = GUI.BeginScrollView(view, _hazScroll, new Rect(0, 0, w - 30, scores.Count * (rowH + 6)));
+            for (int i = 0; i < scores.Count; i++)
+            {
+                var (clip, pts) = scores[i];
+                int max = clip.Hazards.Count * HazardScoring.MaxPoints;
+                GUI.color = pts >= max - 1 ? new Color(0.4f, 1f, 0.7f) : pts > 0 ? new Color(1f, 0.85f, 0.4f) : new Color(1f, 0.55f, 0.45f);
+                if (GUI.Button(new Rect(0, i * (rowH + 6), w - 30, rowH), $"{i + 1}. {clip.Title}     {pts} / {max}", _rowStyle) && !_scrollBlock) { HazardSession.EndTest(); StartHazardClip(clip); }
+                GUI.color = Color.white;
+            }
+            GUI.EndScrollView();
+            float bw = W * 0.22f, bh = H * 0.09f;
+            if (GUI.Button(new Rect(W * 0.5f - bw * 1.1f, H - bh - H * 0.03f, bw, bh), "Take another", _buttonStyle)) StartHazardTest();
+            if (GUI.Button(new Rect(W * 0.5f + bw * 0.1f, H - bh - H * 0.03f, bw, bh), Ui.Get("nav.back", "Back"), _buttonStyle)) { HazardSession.EndTest(); OpenHazardMenu(); }
         }
 
         private void DrawHazardResult(float W, float H)
