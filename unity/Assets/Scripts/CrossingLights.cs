@@ -34,13 +34,16 @@ namespace LToLocal.Game
             s_heads.Clear();
             s_set = set;
             if (set == null || set.Count == 0) return;
-            var probe = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            Material Copy(Color c) { var m = new Material(probe.GetComponent<Renderer>().sharedMaterial) { color = c }; return m; }
+            // No GameObject.CreatePrimitive: it adds physics colliders, and the phone build leaves those out ("Can't add component CapsuleCollider").
+            // The lights are plain boxes drawn with a copy of a material the scene already uses.
+            Material source = null;
+            foreach (var r in Object.FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None)) if (r.sharedMaterial != null) { source = r.sharedMaterial; break; }
+            if (source == null) { s_set = null; return; }
+            Material Copy(Color c) { var m = new Material(source); m.color = c; return m; }
             s_off = Copy(new Color(0.08f, 0.08f, 0.09f));
             s_red = Copy(new Color(1f, 0.15f, 0.12f));
             s_amber = Copy(new Color(1f, 0.7f, 0.1f));
             s_green = Copy(new Color(0.0f, 0.9f, 0.6f));   // blue-green, so it is not mistaken for amber (colour-blind check, docs/specs/colour-accessibility.md)
-            Object.Destroy(probe);
 
             var root = new GameObject("CrossingLights").transform;
             for (int i = 0; i < set.Count; i++)
@@ -49,10 +52,10 @@ namespace LToLocal.Game
                 var kerb = set.Points[i] + forward.LeftNormal * roadHalfWidthM;   // the nearside kerb, a little before the line
                 var pos = new Vector3((float)kerb.X, 0, (float)kerb.Z);
                 var rot = Quaternion.Euler(0, (float)(set.Headings[i] * Mathf.Rad2Deg) + 180f, 0); // lenses face back towards the oncoming traffic
-                Part(root, PrimitiveType.Cylinder, pos + Vector3.up * 1.4f, new Vector3(0.1f, 1.4f, 0.1f), Quaternion.identity, s_off);
+                Part(root, pos + Vector3.up * 1.4f, new Vector3(0.1f, 2.8f, 0.1f), Quaternion.identity, s_off);
                 var head = new Head { Index = i };
-                var box = Part(root, PrimitiveType.Cube, pos + Vector3.up * 2.9f, new Vector3(0.4f, 1.0f, 0.3f), rot, s_off);
-                Renderer Lens(float dy) => Part(root, PrimitiveType.Cube, pos + Vector3.up * (2.9f + dy) + rot * Vector3.forward * 0.16f, new Vector3(0.26f, 0.26f, 0.05f), rot, s_off).GetComponent<Renderer>();
+                var box = Part(root, pos + Vector3.up * 2.9f, new Vector3(0.4f, 1.0f, 0.3f), rot, s_off);
+                Renderer Lens(float dy) => Part(root, pos + Vector3.up * (2.9f + dy) + rot * Vector3.forward * 0.16f, new Vector3(0.26f, 0.26f, 0.05f), rot, s_off).GetComponent<Renderer>();
                 head.Red = Lens(0.32f); head.Amber = Lens(0f); head.Green = Lens(-0.32f);
                 s_heads.Add(head);
             }
@@ -60,14 +63,35 @@ namespace LToLocal.Game
             for (int i = 0; i < s_last.Length; i++) s_last[i] = (CrossingPhase)(-1);
         }
 
-        private static GameObject Part(Transform parent, PrimitiveType type, Vector3 pos, Vector3 scale, Quaternion rot, Material m)
+        private static Mesh s_cube;
+
+        private static Mesh CubeMesh()
         {
-            var go = GameObject.CreatePrimitive(type);
-            Object.Destroy(go.GetComponent<Collider>());
+            if (s_cube != null) return s_cube;
+            var v = new List<Vector3>(); var n = new List<Vector3>(); var t = new List<int>();
+            void Face(Vector3 normal, Vector3 up)
+            {
+                Vector3 right = Vector3.Cross(up, normal);
+                int i = v.Count;
+                v.Add((normal - right - up) * 0.5f); v.Add((normal + right - up) * 0.5f); v.Add((normal + right + up) * 0.5f); v.Add((normal - right + up) * 0.5f);
+                for (int k = 0; k < 4; k++) n.Add(normal);
+                t.AddRange(new[] { i, i + 2, i + 1, i, i + 3, i + 2 });
+            }
+            Face(Vector3.forward, Vector3.up); Face(Vector3.back, Vector3.up); Face(Vector3.right, Vector3.up);
+            Face(Vector3.left, Vector3.up); Face(Vector3.up, Vector3.forward); Face(Vector3.down, Vector3.forward);
+            s_cube = new Mesh { name = "CrossingLightCube" };
+            s_cube.SetVertices(v); s_cube.SetNormals(n); s_cube.SetTriangles(t, 0);
+            return s_cube;
+        }
+
+        private static GameObject Part(Transform parent, Vector3 pos, Vector3 scale, Quaternion rot, Material m)
+        {
+            var go = new GameObject("Part");
+            go.AddComponent<MeshFilter>().sharedMesh = CubeMesh();
+            go.AddComponent<MeshRenderer>().sharedMaterial = m;
             go.transform.SetParent(parent, false);
             go.transform.SetPositionAndRotation(pos, rot);
             go.transform.localScale = scale;
-            go.GetComponent<Renderer>().sharedMaterial = m;
             return go;
         }
 

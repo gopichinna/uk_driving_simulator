@@ -76,8 +76,8 @@ namespace LToLocal.Game
         public static Rect IndicatorLeftRect => new Rect(Screen.width * 0.70f, Screen.height * 0.47f, Screen.width * 0.07f, Screen.height * 0.13f);
 
         // Steering buttons (bottom left, where the wheel was): hold to steer, let go to centre.
-        public static Rect SteerLeftRect => new Rect(Screen.width * 0.03f, Screen.height * 0.66f, Screen.width * 0.14f, Screen.height * 0.29f);
-        public static Rect SteerRightRect => new Rect(Screen.width * 0.18f, Screen.height * 0.66f, Screen.width * 0.14f, Screen.height * 0.29f);
+        public static Rect SteerLeftRect => new Rect(Screen.width * 0.03f, Screen.height * 0.805f, Screen.width * 0.07f, Screen.height * 0.145f);
+        public static Rect SteerRightRect => new Rect(Screen.width * 0.112f, Screen.height * 0.805f, Screen.width * 0.07f, Screen.height * 0.145f);
 
         // Pedals, like a real car: the wide brake on the left, the tall gas on the right, a gap between them.
         // The right indicator sits right above the brake.
@@ -233,7 +233,7 @@ namespace LToLocal.Game
             {
                 var tag = new GUIStyle(style) { fontSize = Mathf.RoundToInt(Screen.height * 0.034f) };
                 GUI.color = new Color(0.4f, 1f, 0.5f, 0.35f + 0.65f * glow);
-                GUI.Box(SteerWithButtons ? new Rect(Screen.width * 0.03f, Screen.height * 0.60f, Screen.width * 0.1f, Screen.height * 0.05f) : new Rect(c.x - r - Screen.width * 0.115f, c.y - Screen.height * 0.03f, Screen.width * 0.1f, Screen.height * 0.06f), "ASSIST", tag);
+                GUI.Box(SteerWithButtons ? new Rect(Screen.width * 0.03f, Screen.height * 0.745f, Screen.width * 0.1f, Screen.height * 0.05f) : new Rect(c.x - r - Screen.width * 0.115f, c.y - Screen.height * 0.03f, Screen.width * 0.1f, Screen.height * 0.06f), "ASSIST", tag);
             }
             GUI.color = Color.white;
         }

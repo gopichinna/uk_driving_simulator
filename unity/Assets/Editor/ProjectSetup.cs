@@ -62,6 +62,7 @@ namespace LToLocal.EditorTools
         public static void BuildAndroid()
         {
             CopyContent();
+            PlayerSettings.Android.optimizedFramePacing = true;   // even frame pacing on 90 and 120 Hz phones (uneven pacing shows as stutter on moving cars)
             EditorUserBuildSettings.buildAppBundle = false;
             Directory.CreateDirectory(Path.GetDirectoryName(ApkPath)!);
             var options = new BuildPlayerOptions
