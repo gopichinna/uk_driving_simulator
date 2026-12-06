@@ -34,6 +34,17 @@ namespace LToLocal.Game
                 BudgetMinutes = TodayBudget, DueReviews = ReviewDueCount(), SignOrder = SignOrder, SignState = id => Mastery.State(id),
                 NextLessonId = next?.Id ?? "", NextLessonTitle = next?.Title ?? "",
             };
+            // A fault from a recent drive that is due for review picks the lesson that teaches it (fault_to_study.json), as long as that lesson can be played.
+            foreach (var (ruleId, _) in LessonSession.DueReviews())
+            {
+                var entry = Study.For(ruleId);
+                var lesson = entry == null ? null : lessons.FirstOrDefault(l => entry.LessonIds.Contains(l.Id) && LessonSession.Playable(l) && (LessonSession.UnlockAll || LessonSession.Progress.Unlocked(l, lessons, LessonSession.Progression, LessonSession.StagePlayable)));
+                if (lesson == null) continue;
+                string rule = Rules.For(ruleId)?.Title;
+                st.FaultLessonId = lesson.Id; st.FaultLessonTitle = lesson.Title;
+                st.FaultWhy = $"You made a fault on this recently: {(string.IsNullOrEmpty(rule) ? ruleId : rule)}.";
+                break;
+            }
             foreach (var c in HazardClips) st.Clips.Add((c.Id, c.Title, PlayerPrefs.GetInt(HazardBestKey(c.Id), -1), c.Hazards.Count * HazardScoring.MaxPoints));
             return DailyPlan.Build(st);
         }
