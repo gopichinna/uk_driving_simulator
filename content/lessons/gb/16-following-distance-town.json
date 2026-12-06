@@ -81,6 +81,30 @@
   "titleKey": "lesson.gb-s4-16-following-distance-town.title",
   "variants": [
     {
+      "id": "s4_16_gap_bridge_b",
+      "label": "Quiet warm-up",
+      "blurb": "Hold a calm two-second gap in moderate town traffic first.",
+      "course": "town",
+      "anchor": "start",
+      "goal": "Hold a calm two-second gap in moderate town traffic first.",
+      "rulesJudged": [
+        "GB.GAP.TWO_SECOND"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.35,
+          0.45
+        ],
+        "cyclistShare": 0.05,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    },
+    {
       "id": "s4_16_town_traffic_b",
       "course": "town",
       "anchor": "start",

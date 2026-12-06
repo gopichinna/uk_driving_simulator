@@ -225,6 +225,15 @@
               "type": { "const": "emergency_stop" },
               "atS": { "type": "number", "minimum": 0 }
             }
+          },
+          {
+            "type": "object",
+            "required": ["type", "routeId"],
+            "additionalProperties": false,
+            "properties": {
+              "type": { "const": "route" },
+              "routeId": { "type": "string", "minLength": 1 }
+            }
           }
         ]
       }

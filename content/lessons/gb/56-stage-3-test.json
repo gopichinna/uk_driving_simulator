@@ -1,0 +1,108 @@
+{
+  "lessonFormatVersion": "0.1",
+  "id": "gb-s3-56-stage-test",
+  "stage": 3,
+  "order": 56,
+  "title": "Stage 3 test: Roundabouts",
+  "titleKey": "lesson.gb-s3-56-stage-test.title",
+  "difficulty": 2,
+  "estimatedMinutes": 5,
+  "summary": "Drive five minutes through roundabouts and answer ten stage questions.",
+  "freeTier": false,
+  "learnCard": {
+    "blocks": [
+      "Drive a five-minute check covering only Stage 3 rules.",
+      "Answer ten theory questions from this stage after your drive.",
+      "Pass with at most three minor faults and zero serious faults."
+    ],
+    "blockKeys": [
+      "lesson.gb-s3-56-stage-test.card.1",
+      "lesson.gb-s3-56-stage-test.card.2",
+      "lesson.gb-s3-56-stage-test.card.3"
+    ],
+    "ruleIds": [
+      "GB.RBT.GIVE_WAY_RIGHT",
+      "GB.RBT.WRONG_WAY",
+      "GB.RBT.APPROACH_LANE",
+      "GB.RBT.SIGNAL_APPROACH",
+      "GB.RBT.SIGNAL_EXIT",
+      "GB.RBT.STAY_IN_LANE"
+    ],
+    "govUkUrl": "https://www.gov.uk/guidance/the-highway-code",
+    "diagram": "content/lessons/gb/diagrams/gb-s3-56-stage-test.png"
+  },
+  "scenarios": [
+    {
+      "id": "s3_56_stage_test_a",
+      "course": "queslett_roundabout",
+      "anchor": "start",
+      "goal": "Complete the five-minute Stage 3 check drive smoothly.",
+      "rulesJudged": [
+        "GB.RBT.GIVE_WAY_RIGHT",
+        "GB.RBT.WRONG_WAY",
+        "GB.RBT.APPROACH_LANE",
+        "GB.RBT.SIGNAL_APPROACH",
+        "GB.RBT.SIGNAL_EXIT",
+        "GB.RBT.STAY_IN_LANE"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.25,
+          0.45
+        ],
+        "cyclistShare": 0.1,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 3,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s3_56_stage_test_b",
+      "course": "queslett_roundabout",
+      "anchor": "start",
+      "goal": "Repeat the Stage 3 check drive in busier traffic.",
+      "rulesJudged": [
+        "GB.RBT.GIVE_WAY_RIGHT",
+        "GB.RBT.WRONG_WAY",
+        "GB.RBT.APPROACH_LANE",
+        "GB.RBT.SIGNAL_APPROACH",
+        "GB.RBT.SIGNAL_EXIT",
+        "GB.RBT.STAY_IN_LANE"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.45,
+          0.65
+        ],
+        "cyclistShare": 0.15,
+        "pedestrianIntent": "random",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 3,
+        "maxSerious": 0
+      }
+    }
+  ],
+  "recap": [
+    "You completed the Stage 3 driving check and ten-question quiz.",
+    "Review any faults before moving to the next stage."
+  ],
+  "signsYouWillMeet": [
+    "GB.SIGN.ROUNDABOUT_AHEAD",
+    "GB.SIGN.ONE_WAY",
+    "GB.SIGN.AHEAD_ONLY",
+    "GB.SIGN.CROSSROADS_AHEAD",
+    "GB.SIGN.T_JUNCTION_PRIORITY",
+    "GB.SIGN.ROAD_NARROWS_BOTH",
+    "GB.SIGN.NO_ENTRY",
+    "GB.SIGN.SIDE_ROAD_LEFT",
+    "GB.SIGN.GIVE_WAY",
+    "GB.SIGN.DUAL_CARRIAGEWAY_ENDS",
+    "GB.SIGN.SIDE_ROAD_RIGHT",
+    "GB.SIGN.STOP"
+  ]
+}

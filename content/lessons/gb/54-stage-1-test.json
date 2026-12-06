@@ -1,0 +1,108 @@
+{
+  "lessonFormatVersion": "0.1",
+  "id": "gb-s1-54-stage-test",
+  "stage": 1,
+  "order": 54,
+  "title": "Stage 1 test: Junctions and turns",
+  "titleKey": "lesson.gb-s1-54-stage-test.title",
+  "difficulty": 1,
+  "estimatedMinutes": 5,
+  "summary": "Drive five minutes through junctions and answer ten stage questions.",
+  "freeTier": false,
+  "learnCard": {
+    "blocks": [
+      "Drive a five-minute check covering only Stage 1 rules.",
+      "Answer ten theory questions from this stage after your drive.",
+      "Pass with at most three minor faults and zero serious faults."
+    ],
+    "blockKeys": [
+      "lesson.gb-s1-54-stage-test.card.1",
+      "lesson.gb-s1-54-stage-test.card.2",
+      "lesson.gb-s1-54-stage-test.card.3"
+    ],
+    "ruleIds": [
+      "GB.JCT.GIVE_WAY",
+      "GB.JCT.EMERGE_LOOK",
+      "GB.JCT.H2_PEDESTRIANS",
+      "GB.VRU.HIERARCHY",
+      "GB.POS.AFTER_TURN",
+      "GB.JCT.TURN_NEAR"
+    ],
+    "govUkUrl": "https://www.gov.uk/guidance/the-highway-code",
+    "diagram": "content/lessons/gb/diagrams/gb-s1-54-stage-test.png"
+  },
+  "scenarios": [
+    {
+      "id": "s1_54_stage_test_a",
+      "course": "wolverhampton",
+      "anchor": "start",
+      "goal": "Complete the five-minute Stage 1 check drive smoothly.",
+      "rulesJudged": [
+        "GB.JCT.GIVE_WAY",
+        "GB.JCT.EMERGE_LOOK",
+        "GB.JCT.H2_PEDESTRIANS",
+        "GB.VRU.HIERARCHY",
+        "GB.POS.AFTER_TURN",
+        "GB.JCT.TURN_NEAR"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.25,
+          0.45
+        ],
+        "cyclistShare": 0.1,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 3,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s1_54_stage_test_b",
+      "course": "wolverhampton",
+      "anchor": "start",
+      "goal": "Repeat the Stage 1 check drive in busier traffic.",
+      "rulesJudged": [
+        "GB.JCT.GIVE_WAY",
+        "GB.JCT.EMERGE_LOOK",
+        "GB.JCT.H2_PEDESTRIANS",
+        "GB.VRU.HIERARCHY",
+        "GB.POS.AFTER_TURN",
+        "GB.JCT.TURN_NEAR"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.45,
+          0.65
+        ],
+        "cyclistShare": 0.15,
+        "pedestrianIntent": "random",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 3,
+        "maxSerious": 0
+      }
+    }
+  ],
+  "recap": [
+    "You completed the Stage 1 driving check and ten-question quiz.",
+    "Review any faults before moving to the next stage."
+  ],
+  "signsYouWillMeet": [
+    "GB.SIGN.SCHOOL_CHILDREN",
+    "GB.SIGN.AHEAD_ONLY",
+    "GB.SIGN.T_JUNCTION_PRIORITY",
+    "GB.SIGN.NO_ENTRY",
+    "GB.SIGN.PEDESTRIANS_IN_ROAD",
+    "GB.SIGN.ONE_WAY",
+    "GB.SIGN.CROSSROADS_AHEAD",
+    "GB.SIGN.BEND_RIGHT",
+    "GB.SIGN.ROAD_NARROWS_BOTH",
+    "GB.SIGN.STOP",
+    "GB.SIGN.TRAFFIC_SIGNALS_AHEAD",
+    "GB.SIGN.GIVE_WAY"
+  ]
+}

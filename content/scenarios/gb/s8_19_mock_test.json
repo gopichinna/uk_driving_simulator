@@ -3,17 +3,30 @@
   "scenarioId": "s8_19_mock_test",
   "course": "wolverhampton",
   "anchor": "start",
-  "durationS": 2100,
+  "durationS": 544,
   "events": [
+    {
+      "type": "route",
+      "routeId": "wolverhampton_1"
+    },
     {
       "type": "traffic_density",
       "value": 0.55
     },
     {
       "type": "independent_driving",
-      "minutes": 35,
+      "minutes": 9,
       "mode": "mixed",
       "instruction": "Follow the sat nav and road signs across Wolverhampton."
+    },
+    {
+      "type": "examiner",
+      "atS": 5,
+      "key": "voice.examiner.follow_signs"
+    },
+    {
+      "type": "emergency_stop",
+      "atS": 240
     }
   ],
   "difficulty": 1

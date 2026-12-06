@@ -3,9 +3,13 @@
   "scenarioId": "s8_48_mock_b_wolv_lap",
   "course": "wolverhampton",
   "anchor": "start",
-  "durationS": 120,
+  "durationS": 540,
   "difficulty": 1,
   "events": [
+    {
+      "type": "route",
+      "routeId": "wolverhampton_3"
+    },
     {
       "type": "traffic_density",
       "value": 0.55
@@ -13,6 +17,15 @@
     {
       "type": "finish_after_s",
       "seconds": 120
+    },
+    {
+      "type": "examiner",
+      "atS": 5,
+      "key": "voice.examiner.follow_signs"
+    },
+    {
+      "type": "emergency_stop",
+      "atS": 240
     }
   ]
 }
