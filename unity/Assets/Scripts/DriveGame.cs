@@ -143,6 +143,7 @@ namespace LToLocal.Game
                 _cyclistRule.OnFrame(frame, _roadUsers, _events);
                 (_raining ? _wetGapRule : _gapRule).OnFrame(frame, _roadUsers, _events);
                 _emergencyStopRule.OnFrame(frame, _events);
+                if (_course is WolverhamptonCourse wsc) { var sid = wsc.TakeSpottedSign(); if (sid != null) ShowSignToast(sid); }
                 if (_course is WolverhamptonCourse wc) { var cp = wc.TakeFreshCoachPrompt(); if (cp != null && PlayerPrefs.GetInt("coach_level", 2) == 2) PlayVoiceKey(cp.VoiceKey); }
                 if (feedback != null) foreach (var e in _events) feedback.Push(e);
                 foreach (var e in _events) RuleAudio(e);
@@ -266,6 +267,8 @@ namespace LToLocal.Game
                 GUI.Box(new Rect(W * 0.3f, H * 0.3f, W * 0.4f, H * 0.2f), "STOP!", _hudStyle);
                 GUI.color = oldc;
             }
+
+            DrawSignToast(W, H);
 
             // Speed
             GUI.Box(new Rect(W * 0.5f - H * 0.16f, H * 0.84f, H * 0.32f, H * 0.13f), $"{_curr.SpeedMph:0} mph", _hudStyle);

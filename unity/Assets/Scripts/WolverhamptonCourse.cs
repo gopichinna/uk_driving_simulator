@@ -29,6 +29,43 @@ namespace LToLocal.Game
         private SchoolSlowRule _school;
         private KeepLeftRule _keepLeft;
         private GuidedCoach _coach;
+        private SignSpotter _spotter;
+        private string _spottedSign;
+
+        /// <summary>The catalogue id of a sign the car has just come up to (once per sign), or null. Used for the "you are passing a sign" card.</summary>
+        public string TakeSpottedSign() { var s = _spottedSign; _spottedSign = null; return s; }
+
+        private static readonly Dictionary<string, string> SignIdOfKind = new Dictionary<string, string>
+        {
+            ["roundabout_ahead"] = "GB.SIGN.ROUNDABOUT_AHEAD", ["give_way"] = "GB.SIGN.GIVE_WAY", ["road_narrows"] = "GB.SIGN.ROAD_NARROWS_BOTH", ["pedestrians_in_road"] = "GB.SIGN.PEDESTRIANS_IN_ROAD",
+            ["traffic_signals_ahead"] = "GB.SIGN.TRAFFIC_SIGNALS_AHEAD", ["dual_carriageway_ends"] = "GB.SIGN.DUAL_CARRIAGEWAY_ENDS", ["queues_likely"] = "GB.SIGN.QUEUES_LIKELY", ["one_way"] = "GB.SIGN.ONE_WAY",
+            ["school"] = "GB.SIGN.SCHOOL_CHILDREN",
+        };
+
+        /// <summary>The signs placed in this map (warning_signs.json and the speed limit signs), so the game can point one out the first time you approach it.</summary>
+        private void LoadSignSpotter()
+        {
+            var placed = new List<SignSpotter.Placed>();
+            var warn = Resources.Load<TextAsset>($"Content/{resourcePrefix}_warning_signs");
+            if (warn != null && MiniJson.Parse(warn.text) is Dictionary<string, object> wr && wr.TryGetValue("warningSigns", out var wl))
+                foreach (var o in MiniJson.Arr(wl))
+                {
+                    var d = MiniJson.Obj(o);
+                    if (SignIdOfKind.TryGetValue(d["kind"] as string ?? "", out var id))
+                        placed.Add(new SignSpotter.Placed { At = new Vec2(MiniJson.Num(d["x"]), MiniJson.Num(d["z"])), Heading = MiniJson.Num(d["heading"]) * System.Math.PI / 180, SignId = id });
+                }
+            var spd = Resources.Load<TextAsset>($"Content/{resourcePrefix}_speed_signs");
+            if (spd != null && MiniJson.Parse(spd.text) is Dictionary<string, object> sr && sr.TryGetValue("speedSigns", out var sl))
+                foreach (var o in MiniJson.Arr(sl))
+                {
+                    var d = MiniJson.Obj(o);
+                    if ((d.TryGetValue("kind", out var t) ? t as string : "start") == "repeater") continue;
+                    int mph = (int)MiniJson.Num(d["mph"]);
+                    if (mph < 20 || mph > 70 || mph % 10 != 0) continue;
+                    placed.Add(new SignSpotter.Placed { At = new Vec2(MiniJson.Num(d["x"]), MiniJson.Num(d["z"])), Heading = MiniJson.Num(d["heading"]) * System.Math.PI / 180, SignId = $"GB.SIGN.SPEED_{mph}" });
+                }
+            _spotter = new SignSpotter(placed);
+        }
         private CoachPrompt _freshCoach;
 
         /// <summary>A coach prompt that has just appeared (once), so the game can speak it; null if none.</summary>
@@ -127,6 +164,7 @@ namespace LToLocal.Game
             _rules = new TownRules(b.Graph, DrivingSide.Left, ringLinks, laneData, id => laneOf.TryGetValue(id, out var v) ? v : ((string, int)?)null, id => pavedLinks.Contains(id), _minis);
             var (schoolCentres, schoolHeadings, schoolExtents) = LoadSchoolZones();
             LoadClimbingLanes();
+            LoadSignSpotter();
             var coachAsset = Resources.Load<TextAsset>("Content/coach_prompts");
             _coach = new GuidedCoach(b.Graph, ringLinks, coachAsset != null ? CoachScript.FromJson(coachAsset.text) : null);
             LoadBusLanes(b);
@@ -279,6 +317,7 @@ namespace LToLocal.Game
                 // The coach guides in practice; in a mock test it keeps quiet, as an examiner would.
                 _coach.Level = LessonSession.MockTest ? CoachLevel.Off : (CoachLevel)PlayerPrefs.GetInt("coach_level", (int)CoachLevel.Full);
                 _coach.Update(player, simTime, _users);
+                if (_spotter != null && !LessonSession.MockTest && _spottedSign == null) _spottedSign = _spotter.Update(player, simTime);
                 if (_coach.Fresh && _coach.Current != null) _freshCoach = _coach.Current;
             }
             _peds?.Step(dt, _traffic, player);

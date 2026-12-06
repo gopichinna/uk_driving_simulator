@@ -582,6 +582,7 @@ namespace LToLocal.EditorTools
                     if (!PushOffRoad(g, laneWidth, 1.3, ref at)) { skipped++; continue; }
                     SchoolSign(root, at, Rad(wo), m, black);
                 }
+            DrawWarningSignPictures(root, cityDir, g, laneWidth, m, ref skipped);
             if (File.Exists(cityDir + "bus_stops.json"))
                 foreach (var o in MiniJson.Arr(MiniJson.Obj(MiniJson.Parse(File.ReadAllText(cityDir + "bus_stops.json")))["busStops"]))
                 {
@@ -597,6 +598,85 @@ namespace LToLocal.EditorTools
                     Text(stop, "BUS", new Vector3(0, 2.7f, -0.05f), 0.02f, Color.black, TextAnchor.MiddleCenter);
                 }
             Debug.Log($"[LToLocal] Placed signs: {skipped} skipped (no clear spot off the road).");
+        }
+
+        private static readonly Dictionary<string, string> WarningPictures = new Dictionary<string, string>
+        {
+            ["roundabout_ahead"] = "roundabout_ahead", ["give_way"] = "give_way", ["road_narrows"] = "road_narrows_both", ["pedestrians_in_road"] = "pedestrians_in_road",
+            ["traffic_signals_ahead"] = "traffic_signals_ahead", ["dual_carriageway_ends"] = "dual_carriageway_ends", ["queues_likely"] = "queues_likely", ["one_way"] = "one_way",
+        };
+
+        /// <summary>
+        /// The other warning and information signs from warning_signs.json (roundabout ahead, traffic signals ahead, give way, road narrows, pedestrians in road, one way and so on),
+        /// drawn with the real sign pictures from the catalogue: a pole and a picture quad facing the oncoming driver, merged into one mesh per kind. Bend signs are left out
+        /// until the data says which way the bend goes; one-way signs are thinned to one every 70 m.
+        /// </summary>
+        private static void DrawWarningSignPictures(Transform root, string cityDir, LaneGraph g, double laneWidth, Palette m, ref int skipped)
+        {
+            string file = cityDir + "warning_signs.json";
+            if (!File.Exists(file)) return;
+            var byKind = new Dictionary<string, List<(Vec2 at, double heading)>>();
+            var keptOneWay = new List<Vec2>();
+            foreach (var o in MiniJson.Arr(MiniJson.Obj(MiniJson.Parse(File.ReadAllText(file)))["warningSigns"]))
+            {
+                var wo = MiniJson.Obj(o);
+                string kind = wo["kind"] as string ?? "";
+                if (!WarningPictures.ContainsKey(kind)) continue;
+                var at = new Vec2(MiniJson.Num(wo["x"]), MiniJson.Num(wo["z"]));
+                if (!PushOffRoad(g, laneWidth, 1.3, ref at)) { skipped++; continue; }
+                if (kind == "one_way")
+                {
+                    bool near = false;
+                    foreach (var k in keptOneWay) if ((k - at).Length < 70) { near = true; break; }
+                    if (near) continue;
+                    keptOneWay.Add(at);
+                }
+                if (!byKind.TryGetValue(kind, out var list)) byKind[kind] = list = new List<(Vec2, double)>();
+                list.Add((at, MiniJson.Num(wo["heading"]) * System.Math.PI / 180));
+            }
+            var poles = new MeshBuilder();
+            int drawn = 0;
+            foreach (var kv in byKind)
+            {
+                var tex = AssetDatabase.LoadAssetAtPath<Texture2D>($"Assets/Resources/Content/signs/{WarningPictures[kv.Key]}.png");
+                if (tex == null) continue;
+                float h = 0.9f, w = kv.Key == "one_way" ? 1.1f : h * tex.width / Mathf.Max(1f, tex.height);
+                var verts = new List<Vector3>(); var uvs = new List<Vector2>(); var norms = new List<Vector3>(); var tris = new List<int>();
+                foreach (var (at, heading) in kv.Value)
+                {
+                    var f = Vec2.FromHeading(heading);
+                    var right = new Vec2(f.Z, -f.X);                      // the driver's right as they look along the heading
+                    float y0 = 1.6f, y1 = y0 + h;
+                    Vector3 P(Vec2 p, float y) => new Vector3((float)p.X, y, (float)p.Z);
+                    var c = at - f * 0.05;                              // a hair in front of the pole, facing the driver
+                    int i = verts.Count;
+                    verts.Add(P(c - right * (w / 2), y0)); verts.Add(P(c + right * (w / 2), y0)); verts.Add(P(c + right * (w / 2), y1)); verts.Add(P(c - right * (w / 2), y1));
+                    uvs.Add(new Vector2(0, 0)); uvs.Add(new Vector2(1, 0)); uvs.Add(new Vector2(1, 1)); uvs.Add(new Vector2(0, 1));
+                    for (int k = 0; k < 4; k++) norms.Add(new Vector3((float)-f.X, 0, (float)-f.Z));
+                    tris.AddRange(new[] { i, i + 2, i + 1, i, i + 3, i + 2 });   // clockwise seen from the driver, which is how Unity treats the front
+                    poles.Box(at, 0, 0.04, 0.04, 0f, y1);
+                    drawn++;
+                }
+                var mesh = new Mesh { name = $"{MeshPrefix}_Signs_{kv.Key}" };
+                mesh.SetVertices(verts); mesh.SetUVs(0, uvs); mesh.SetNormals(norms); mesh.SetTriangles(tris, 0);
+                mesh.RecalculateBounds();
+                Directory.CreateDirectory(GeneratedDir);
+                string path = $"{GeneratedDir}/{mesh.name}.asset";
+                AssetDatabase.DeleteAsset(path);
+                AssetDatabase.CreateAsset(mesh, path);
+                var mat = Mat($"SignPicture_{kv.Key}", Color.white);
+                mat.mainTexture = tex;
+                // Cut out the transparent corners so the sign is the shape of the sign, not a square.
+                mat.SetFloat("_AlphaClip", 1f); mat.SetFloat("_Cutoff", 0.5f);
+                mat.EnableKeyword("_ALPHATEST_ON"); mat.renderQueue = 2450;
+                EditorUtility.SetDirty(mat);
+                var go = new GameObject(mesh.name);
+                go.transform.SetParent(root, false);
+                go.AddComponent<MeshFilter>().sharedMesh = mesh;
+                go.AddComponent<MeshRenderer>().sharedMaterial = mat;
+            }
+            poles.Save($"{MeshPrefix}_SignPoles", root, m.Pole);
+            Debug.Log($"[LToLocal] {s_city}: {drawn} picture signs drawn.");
         }
 
         /// <summary>Gantries with a panel over each lane (red X / limit shown by scenarios) and the motorway signs.</summary>

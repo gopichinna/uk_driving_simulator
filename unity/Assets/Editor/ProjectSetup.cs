@@ -202,7 +202,7 @@ namespace LToLocal.EditorTools
                 if (NotInTheApp.Contains(pack)) continue;   // data kept in the repo, but not shipped: see docs/specs/product-focus-plan.md
                 foreach (var (name, target) in new[] { ("roadpack.json", "roadpack.json"), ("pois.json", "pois.json"), ("pedestrian_routes.json", "pedestrians.json"), ("warning_signs.json", "warning_signs.json"),
                     ("zebra_crossings.json", "zebra_crossings.json"), ("signalled_crossings.json", "signalled_crossings.json"), ("cycle_lanes.json", "cycle_lanes.json"), ("bus_lanes.json", "bus_lanes.json"),
-                    ("dual_carriageways.json", "dual_carriageways.json"), ("mini_roundabouts.json", "mini_roundabouts.json"), ("roundabout_lanes.json", "roundabout_lanes.json") })
+                    ("dual_carriageways.json", "dual_carriageways.json"), ("mini_roundabouts.json", "mini_roundabouts.json"), ("roundabout_lanes.json", "roundabout_lanes.json"), ("speed_signs.json", "speed_signs.json") })
                 {
                     string to = $"{prefix}_{target}";
                     if (File.Exists(Path.Combine(dir, name)) && !all.Exists(x => x.to == to)) all.Add((Path.Combine(dir, name).Replace('\\', '/'), to));
