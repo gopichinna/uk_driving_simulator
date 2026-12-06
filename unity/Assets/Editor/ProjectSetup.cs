@@ -218,6 +218,7 @@ namespace LToLocal.EditorTools
             CopyDir("../content/lessons/gb/quiz", $"{dest}/quiz", "*.json", _ => true);
             CopyDir("../content/quizzes/gb/tests", $"{dest}/theory", "set-*.json", _ => true); // mock theory test sets
             CopyDir("../content/theory", $"{dest}/theory_topics", "*.json", _ => true);        // short tests by topic
+            CopySigns($"{dest}/signs");                                                         // sign pictures for the signs screens and picture questions
             CopyDir("../content/lessons/gb/diagrams", $"{dest}/diagrams", "*.png", f => !Path.GetFileName(f).StartsWith("_"));
             // Audio arrives as Ogg Opus, which Unity can't import (it only reads Ogg Vorbis), so convert to WAV;
             // Unity then compresses it for each platform. The synthetic engine loop isn't shipped.
@@ -252,6 +253,25 @@ namespace LToLocal.EditorTools
                 catch (System.Exception e) { failed++; Debug.LogWarning($"[LToLocal] ffmpeg not available ({e.Message}); audio skipped."); break; }
             }
             Debug.Log($"[LToLocal] Audio converted to WAV: {ok} ok, {failed} failed ({from}).");
+        }
+
+        /// <summary>The sign pictures (JPG and PNG; the SVG sources stay in the repo) from content/countries/gb/signs, and the catalogue and groups.</summary>
+        private static void CopySigns(string to)
+        {
+            const string from = "../content/countries/gb/signs";
+            if (!Directory.Exists(from)) return;
+            if (Directory.Exists(to)) foreach (var old in Directory.GetFiles(to)) File.Delete(old);
+            Directory.CreateDirectory(to);
+            foreach (var f in Directory.GetFiles(from))
+            {
+                string ext = Path.GetExtension(f).ToLowerInvariant();
+                if (ext == ".png" || ext == ".jpg" || ext == ".jpeg") File.Copy(f, Path.Combine(to, Path.GetFileName(f)), true);
+            }
+            foreach (var name in new[] { "signs.json", "sign_groups.json" })
+            {
+                string src = Path.Combine("../content/countries/gb", name);
+                if (File.Exists(src)) File.Copy(src, $"Assets/Resources/Content/{Path.GetFileNameWithoutExtension(name)}.json", true);
+            }
         }
 
         private static void CopyDir(string from, string to, string pattern, System.Func<string, bool> keep)

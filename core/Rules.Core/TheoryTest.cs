@@ -16,6 +16,10 @@ namespace LToLocal.Rules
         {
             public string Id = "", Text = "", Explanation = "", RuleId = "", HighwayCodeRule = "";
             public List<string> Options = new List<string>();
+            /// <summary>A picture shown with the question (a sign), as a file name in the signs folder; empty for text only.</summary>
+            public string Image = "";
+            /// <summary>For questions whose answers are pictures: one file name per option (same order as <see cref="Options"/>); empty for text answers.</summary>
+            public List<string> OptionImages = new List<string>();
             public int AnswerIndex;
             public int Difficulty;
         }
@@ -81,6 +85,8 @@ namespace LToLocal.Rules
                         AnswerIndex = (int)LessonDef.N(qo, "answer"), Difficulty = (int)LessonDef.N(qo, "difficulty"),
                     };
                     LessonDef.Strings(qo.Get("options"), q.Options);
+                    q.Image = LessonDef.S(qo, "image");
+                    LessonDef.Strings(qo.Get("optionImages"), q.OptionImages);
                     set.Questions.Add(q);
                 }
             if (set.PassMark <= 0) set.PassMark = (int)Math.Ceiling(set.Questions.Count * 0.86);
@@ -137,6 +143,9 @@ namespace LToLocal.Rules
 
         /// <summary>The options of question <paramref name="i"/> in the order shown on screen.</summary>
         public List<string> ShownOptions(int i) => _order[i].Select(o => Set.Questions[i].Options[o]).ToList();
+
+        /// <summary>The picture for each shown option (in the shown order), or an empty list when the answers are text.</summary>
+        public List<string> ShownOptionImages(int i) => Set.Questions[i].OptionImages.Count == 0 ? new List<string>() : _order[i].Select(o => Set.Questions[i].OptionImages[o]).ToList();
 
         /// <summary>Where the right answer of question <paramref name="i"/> appears on screen.</summary>
         public int CorrectShownIndex(int i) => Array.IndexOf(_order[i], Set.Questions[i].AnswerIndex);

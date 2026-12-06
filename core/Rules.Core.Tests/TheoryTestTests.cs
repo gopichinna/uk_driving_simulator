@@ -195,5 +195,19 @@ namespace LToLocal.Rules.Tests
                 }
             }
         }
+
+        [Test]
+        public void PictureQuestionsKeepTheirImagesWhenTheAnswersAreShuffled()
+        {
+            var set = TheorySetDef.FromJson("{\"id\":\"s\",\"questions\":[{\"id\":\"q1\",\"question\":\"Which sign means stop?\",\"image\":\"x.png\",\"options\":[\"A\",\"B\",\"C\",\"D\"],\"optionImages\":[\"a.png\",\"b.png\",\"c.png\",\"d.png\"],\"answer\":2,\"reason\":\"r\",\"ruleIds\":[\"GB.X\"]}]}");
+            Assert.That(set.Questions[0].Image, Is.EqualTo("x.png"));
+            var session = new TheoryTestSession(set, 7);
+            var names = session.ShownOptions(0);
+            var images = session.ShownOptionImages(0);
+            Assert.That(images, Has.Count.EqualTo(4));
+            for (int i = 0; i < 4; i++) Assert.That(images[i], Is.EqualTo(names[i].ToLowerInvariant() + ".png"), "each picture stays with its answer");
+            Assert.That(names[session.CorrectShownIndex(0)], Is.EqualTo("C"));
+            Assert.That(new TheoryTestSession(TheorySetDef.FromJson("{\"questions\":[{\"options\":[\"a\",\"b\"],\"answer\":0}]}"), 1).ShownOptionImages(0), Is.Empty);
+        }
 }
 }

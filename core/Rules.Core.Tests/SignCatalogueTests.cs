@@ -1,0 +1,48 @@
+using System.Linq;
+using LToLocal.Rules;
+using NUnit.Framework;
+
+namespace LToLocal.Rules.Tests
+{
+    public class SignCatalogueTests
+    {
+        private const string Signs = @"{""signs"":[
+          {""id"":""stop"",""name"":""Stop"",""category"":""Orders"",""meaning"":""Stop and give way."",""image"":""stop.png"",""hcRule"":""Rule 107"",""confusedWith"":[""giveway""]},
+          {""id"":""giveway"",""name"":""Give way"",""category"":""Orders"",""meaning"":""Give way to traffic on the major road."",""image"":""giveway.png""},
+          {""id"":""noentry"",""name"":""No entry"",""category"":""Orders"",""meaning"":""No vehicles may enter."",""image"":""noentry.png""},
+          {""id"":""humps"",""name"":""Road humps"",""category"":""Warning"",""meaning"":""Humps in the road."",""image"":""humps.png""},
+          {""id"":""bend"",""name"":""Bend to left"",""category"":""Warning"",""meaning"":""A bend to the left."",""image"":""bend.png""}]}";
+        private const string Groups = @"{""groups"":[{""id"":""g1"",""title"":""Stop or give way"",""summary"":""s"",""difficulty"":1,""signIds"":[""stop"",""giveway"",""missing""]}]}";
+
+        [Test]
+        public void LoadsSignsGroupsAndSearches()
+        {
+            var cat = SignCatalogue.FromJson(Signs, Groups);
+            Assert.That(cat.Signs, Has.Count.EqualTo(5));
+            Assert.That(cat.Categories, Is.EquivalentTo(new[] { "Orders", "Warning" }));
+            Assert.That(cat.InGroup(cat.Groups[0]).Select(s => s.Id), Is.EqualTo(new[] { "stop", "giveway" }), "an unknown id in a group is skipped");
+            Assert.That(cat.Search("hump").Single().Id, Is.EqualTo("humps"));
+            Assert.That(cat.Search("ORDERS"), Has.Count.EqualTo(3));
+            Assert.That(SignCatalogue.FromJson("{}").Signs, Is.Empty);
+        }
+
+        [Test]
+        public void TheQuizHasPictureAndMeaningQuestionsWithTheLookAlikeAsADistractor()
+        {
+            var cat = SignCatalogue.FromJson(Signs, Groups);
+            var quiz = cat.MakeQuiz(cat.Signs, 5, 3);
+            Assert.That(quiz.Questions, Has.Count.EqualTo(5));
+            Assert.That(quiz.Questions.Any(q => q.Image.Length > 0 && q.OptionImages.Count == 0), Is.True, "picture to meaning");
+            Assert.That(quiz.Questions.Any(q => q.Image.Length == 0 && q.OptionImages.Count == 4), Is.True, "meaning to picture");
+            foreach (var q in quiz.Questions)
+            {
+                Assert.That(q.Options, Has.Count.EqualTo(4));
+                Assert.That(q.Options.Distinct().Count(), Is.EqualTo(4));
+                Assert.That(q.AnswerIndex, Is.InRange(0, 3));
+            }
+            var stopQ = quiz.Questions.First(q => q.Id.StartsWith("sq_stop_"));
+            Assert.That(stopQ.Options, Does.Contain("Give way"), "the look-alike is offered as a wrong answer");
+            Assert.That(cat.MakeQuiz(cat.Signs, 5, 3).Questions.Select(q => q.Id), Is.EqualTo(quiz.Questions.Select(q => q.Id)), "same seed, same quiz");
+        }
+    }
+}

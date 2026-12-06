@@ -58,6 +58,18 @@ namespace LToLocal.Game
             GUI.color = Color.white;
         }
 
+        private readonly Dictionary<string, Texture2D> _signTextures = new Dictionary<string, Texture2D>();
+
+        /// <summary>A sign picture from the signs folder (Resources/Content/signs/&lt;name&gt;), or null if there is none.</summary>
+        private Texture2D SignTexture(string file)
+        {
+            if (string.IsNullOrEmpty(file)) return null;
+            if (_signTextures.TryGetValue(file, out var t)) return t;
+            t = Resources.Load<Texture2D>("Content/signs/" + System.IO.Path.GetFileNameWithoutExtension(file));
+            _signTextures[file] = t;
+            return t;
+        }
+
         private const int QuickCount = 10;
         private List<TheorySetDef> _topicSets;
 
@@ -203,7 +215,34 @@ namespace LToLocal.Game
             GUI.Label(new Rect(x, y, w, qh), q.Text, _textStyle);
             y += qh + H * 0.03f;
 
+            // A picture with the question (a sign), when it has one.
+            var qTex = SignTexture(q.Image);
+            if (qTex != null)
+            {
+                float ih = H * 0.2f;
+                GUI.DrawTexture(new Rect(x + w / 2 - ih / 2, y, ih, ih), qTex, ScaleMode.ScaleToFit);
+                y += ih + H * 0.015f;
+            }
+
             var shown = t.ShownOptions(t.Index);
+            var shownImages = t.ShownOptionImages(t.Index);
+            if (shownImages.Count == shown.Count && shown.Count > 0)
+            {
+                // The answers are pictures: a grid, two across.
+                float cw = (w - W * 0.02f) / 2f, chh = H * 0.2f;
+                for (int i = 0; i < shown.Count; i++)
+                {
+                    var cell = new Rect(x + (i % 2) * (cw + W * 0.02f), y + (i / 2) * (chh + H * 0.015f), cw, chh);
+                    bool chosen = t.Answers[t.Index] == i;
+                    GUI.color = chosen ? new Color(0.55f, 0.8f, 1f) : Color.white;
+                    if (GUI.Button(cell, GUIContent.none, _rowStyle)) t.Choose(i);
+                    var tex = SignTexture(shownImages[i]);
+                    GUI.color = Color.white;
+                    if (tex != null) GUI.DrawTexture(new Rect(cell.x + cell.width * 0.2f, cell.y + cell.height * 0.05f, cell.width * 0.6f, cell.height * 0.9f), tex, ScaleMode.ScaleToFit);
+                    GUI.Label(new Rect(cell.x + 6, cell.y + 2, 60, 40), ((char)('A' + i)).ToString(), _textStyle);
+                }
+            }
+            else
             for (int i = 0; i < shown.Count; i++)
             {
                 bool chosen = t.Answers[t.Index] == i;
