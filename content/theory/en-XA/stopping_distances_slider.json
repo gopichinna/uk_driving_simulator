@@ -1,0 +1,187 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "stopping_distances_slider",
+  "title": "[Stóppíng dístáncés ~~~~~~~~]",
+  "questions": [
+    {
+      "id": "sd_q01",
+      "question": "[Ín góód dry cóndítíóns, whát ís thé typícál óvéráll stóppíng dístáncé át 20 mph? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[12 métrés (3 cár léngths) ~~~~~~~~~~]",
+        "[6 métrés (1.5 cár léngths) ~~~~~~~~~~~]",
+        "[23 métrés (6 cár léngths) ~~~~~~~~~~]",
+        "[36 métrés (9 cár léngths) ~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 126: Át 20 mph, thínkíng ís 6 m ánd brákíng ís 6 m, mákíng 12 m tótál. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.GAP.TWO_SECOND"
+      ],
+      "hcRule": "126",
+      "difficulty": 1,
+      "topic": "safety_margins"
+    },
+    {
+      "id": "sd_q02",
+      "question": "[Whát ís thé typícál thínkíng dístáncé át 30 mph? ~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[6 métrés ~~~~]",
+        "[9 métrés ~~~~]",
+        "[14 métrés ~~~~]",
+        "[23 métrés ~~~~]"
+      ],
+      "answer": 1,
+      "reason": "[Rúlé 126: Thínkíng dístáncé át 30 mph ís 9 métrés, wíth 14 m brákíng. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.GAP.TWO_SECOND"
+      ],
+      "hcRule": "126",
+      "difficulty": 1,
+      "topic": "safety_margins"
+    },
+    {
+      "id": "sd_q03",
+      "question": "[Ín dry cóndítíóns, whát ís thé óvéráll stóppíng dístáncé át 40 mph? ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[23 métrés (6 cár léngths) ~~~~~~~~~~]",
+        "[53 métrés (13 cár léngths) ~~~~~~~~~~~]",
+        "[36 métrés (9 cár léngths) ~~~~~~~~~~]",
+        "[73 métrés (18 cár léngths) ~~~~~~~~~~~]"
+      ],
+      "answer": 2,
+      "reason": "[Rúlé 126: Át 40 mph, thínkíng ís 12 m ánd brákíng ís 24 m, gívíng 36 m tótál. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.GAP.TWO_SECOND"
+      ],
+      "hcRule": "126",
+      "difficulty": 1,
+      "topic": "safety_margins"
+    },
+    {
+      "id": "sd_q04",
+      "question": "[Whát ís thé óvéráll stóppíng dístáncé át 50 mph ón á dry róád? ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[36 métrés ~~~~]",
+        "[73 métrés ~~~~]",
+        "[96 métrés ~~~~]",
+        "[53 métrés ~~~~]"
+      ],
+      "answer": 3,
+      "reason": "[Rúlé 126: Át 50 mph, 15 m thínkíng plús 38 m brákíng éqúáls 53 métrés. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.GAP.TWO_SECOND"
+      ],
+      "hcRule": "126",
+      "difficulty": 2,
+      "topic": "safety_margins"
+    },
+    {
+      "id": "sd_q05",
+      "question": "[Át 60 mph ín dry cóndítíóns, hów mány cár léngths ís thé óvéráll stóppíng dístáncé? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[18 cár léngths (73 métrés) ~~~~~~~~~~~]",
+        "[9 cár léngths (36 métrés) ~~~~~~~~~~]",
+        "[13 cár léngths (53 métrés) ~~~~~~~~~~~]",
+        "[24 cár léngths (96 métrés) ~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 126: Át 60 mph, óvéráll stóppíng dístáncé ís 73 métrés (18 cár léngths). ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.GAP.TWO_SECOND"
+      ],
+      "hcRule": "126",
+      "difficulty": 2,
+      "topic": "safety_margins"
+    },
+    {
+      "id": "sd_q06",
+      "question": "[Whát ís thé typícál óvéráll stóppíng dístáncé át 70 mph ón á dry mótórwáy? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[53 métrés ~~~~]",
+        "[96 métrés (24 cár léngths) ~~~~~~~~~~~]",
+        "[73 métrés ~~~~]",
+        "[36 métrés ~~~~]"
+      ],
+      "answer": 1,
+      "reason": "[Rúlé 126: Át 70 mph, 21 m thínkíng plús 75 m brákíng gívés 96 métrés. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.GAP.TWO_SECOND"
+      ],
+      "hcRule": "126",
+      "difficulty": 1,
+      "topic": "safety_margins"
+    },
+    {
+      "id": "sd_q07",
+      "question": "[Hów dóés wét wéáthér áfféct yóúr óvéráll stóppíng dístáncé? ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Ít mákés nó dífféréncé ~~~~~~~~~]",
+        "[Ít ádds twó métrés ónly ~~~~~~~~~~]",
+        "[Ít át léást dóúblés thé dry dístáncé ~~~~~~~~~~~~~~~]",
+        "[Ít hálvés thé brákíng dístáncé ~~~~~~~~~~~~]"
+      ],
+      "answer": 2,
+      "reason": "[Rúlé 126 & 227: Stóppíng dístáncés áré át léást dóúblé ín wét cóndítíóns. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.WX.WET_GAP"
+      ],
+      "hcRule": "126",
+      "difficulty": 1,
+      "topic": "safety_margins"
+    },
+    {
+      "id": "sd_q08",
+      "question": "[Hów múch lóngér cán stóppíng dístáncés bécómé ón ícy ór snówy róáds? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Ábóút 50% lóngér ~~~~~~~]",
+        "[Twícé ás lóng ~~~~~~]",
+        "[Thréé tímés ás lóng ~~~~~~~~]",
+        "[Úp tó tén tímés lóngér ~~~~~~~~~]"
+      ],
+      "answer": 3,
+      "reason": "[Rúlé 230: Ín ícé ór snów, stóppíng dístáncés cán bé úp tó tén tímés lóngér. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.WX.WET_GAP"
+      ],
+      "hcRule": "230",
+      "difficulty": 1,
+      "topic": "safety_margins"
+    },
+    {
+      "id": "sd_q09",
+      "question": "[Whát máínly íncréásés yóúr thínkíng dístáncé át á gívén spééd? ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Tírédnéss, dístráctíóns, álcóhól, ór drúgs ~~~~~~~~~~~~~~~~~]",
+        "[Wídér tyrés ~~~~~]",
+        "[Úsíng díppéd héádlíghts ~~~~~~~~~~]",
+        "[Drívíng ín á lówér géár ~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Rúlé 126: Thínkíng dístáncé dépénds ón yóúr réáctíón tímé ánd álértnéss. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.GAP.TWO_SECOND"
+      ],
+      "hcRule": "126",
+      "difficulty": 1,
+      "topic": "safety_margins"
+    },
+    {
+      "id": "sd_q10",
+      "question": "[Whát mínímúm tímé gáp shóúld yóú léávé béhínd thé véhíclé áhéád ón á dry róád? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Óné sécónd ~~~~]",
+        "[Twó sécónds ~~~~~]",
+        "[Hálf á sécónd ~~~~~~]",
+        "[Síx sécónds ~~~~~]"
+      ],
+      "answer": 1,
+      "reason": "[Rúlé 126: Állów át léást á twó-sécónd gáp ón dry róáds. ~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.GAP.TWO_SECOND"
+      ],
+      "hcRule": "126",
+      "difficulty": 1,
+      "topic": "safety_margins"
+    }
+  ]
+}

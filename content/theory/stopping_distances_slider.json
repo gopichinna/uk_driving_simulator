@@ -1,0 +1,117 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "stopping_distances_slider",
+  "title": "Stopping distances",
+  "questions": [
+    {
+      "id": "sd_q01",
+      "question": "In good dry conditions, what is the typical overall stopping distance at 20 mph?",
+      "options": ["12 metres (3 car lengths)", "6 metres (1.5 car lengths)", "23 metres (6 car lengths)", "36 metres (9 car lengths)"],
+      "answer": 0,
+      "reason": "Rule 126: At 20 mph, thinking is 6 m and braking is 6 m, making 12 m total.",
+      "ruleIds": ["GB.GAP.TWO_SECOND"],
+      "hcRule": "126",
+      "difficulty": 1,
+      "topic": "safety_margins"
+    },
+    {
+      "id": "sd_q02",
+      "question": "What is the typical thinking distance at 30 mph?",
+      "options": ["6 metres", "9 metres", "14 metres", "23 metres"],
+      "answer": 1,
+      "reason": "Rule 126: Thinking distance at 30 mph is 9 metres, with 14 m braking.",
+      "ruleIds": ["GB.GAP.TWO_SECOND"],
+      "hcRule": "126",
+      "difficulty": 1,
+      "topic": "safety_margins"
+    },
+    {
+      "id": "sd_q03",
+      "question": "In dry conditions, what is the overall stopping distance at 40 mph?",
+      "options": ["23 metres (6 car lengths)", "53 metres (13 car lengths)", "36 metres (9 car lengths)", "73 metres (18 car lengths)"],
+      "answer": 2,
+      "reason": "Rule 126: At 40 mph, thinking is 12 m and braking is 24 m, giving 36 m total.",
+      "ruleIds": ["GB.GAP.TWO_SECOND"],
+      "hcRule": "126",
+      "difficulty": 1,
+      "topic": "safety_margins"
+    },
+    {
+      "id": "sd_q04",
+      "question": "What is the overall stopping distance at 50 mph on a dry road?",
+      "options": ["36 metres", "73 metres", "96 metres", "53 metres"],
+      "answer": 3,
+      "reason": "Rule 126: At 50 mph, 15 m thinking plus 38 m braking equals 53 metres.",
+      "ruleIds": ["GB.GAP.TWO_SECOND"],
+      "hcRule": "126",
+      "difficulty": 2,
+      "topic": "safety_margins"
+    },
+    {
+      "id": "sd_q05",
+      "question": "At 60 mph in dry conditions, how many car lengths is the overall stopping distance?",
+      "options": ["18 car lengths (73 metres)", "9 car lengths (36 metres)", "13 car lengths (53 metres)", "24 car lengths (96 metres)"],
+      "answer": 0,
+      "reason": "Rule 126: At 60 mph, overall stopping distance is 73 metres (18 car lengths).",
+      "ruleIds": ["GB.GAP.TWO_SECOND"],
+      "hcRule": "126",
+      "difficulty": 2,
+      "topic": "safety_margins"
+    },
+    {
+      "id": "sd_q06",
+      "question": "What is the typical overall stopping distance at 70 mph on a dry motorway?",
+      "options": ["53 metres", "96 metres (24 car lengths)", "73 metres", "36 metres"],
+      "answer": 1,
+      "reason": "Rule 126: At 70 mph, 21 m thinking plus 75 m braking gives 96 metres.",
+      "ruleIds": ["GB.GAP.TWO_SECOND"],
+      "hcRule": "126",
+      "difficulty": 1,
+      "topic": "safety_margins"
+    },
+    {
+      "id": "sd_q07",
+      "question": "How does wet weather affect your overall stopping distance?",
+      "options": ["It makes no difference", "It adds two metres only", "It at least doubles the dry distance", "It halves the braking distance"],
+      "answer": 2,
+      "reason": "Rule 126 & 227: Stopping distances are at least double in wet conditions.",
+      "ruleIds": ["GB.WX.WET_GAP"],
+      "hcRule": "126",
+      "difficulty": 1,
+      "topic": "safety_margins"
+    },
+    {
+      "id": "sd_q08",
+      "question": "How much longer can stopping distances become on icy or snowy roads?",
+      "options": ["About 50% longer", "Twice as long", "Three times as long", "Up to ten times longer"],
+      "answer": 3,
+      "reason": "Rule 230: In ice or snow, stopping distances can be up to ten times longer.",
+      "ruleIds": ["GB.WX.WET_GAP"],
+      "hcRule": "230",
+      "difficulty": 1,
+      "topic": "safety_margins"
+    },
+    {
+      "id": "sd_q09",
+      "question": "What mainly increases your thinking distance at a given speed?",
+      "options": ["Tiredness, distractions, alcohol, or drugs", "Wider tyres", "Using dipped headlights", "Driving in a lower gear"],
+      "answer": 0,
+      "reason": "Rule 126: Thinking distance depends on your reaction time and alertness.",
+      "ruleIds": ["GB.GAP.TWO_SECOND"],
+      "hcRule": "126",
+      "difficulty": 1,
+      "topic": "safety_margins"
+    },
+    {
+      "id": "sd_q10",
+      "question": "What minimum time gap should you leave behind the vehicle ahead on a dry road?",
+      "options": ["One second", "Two seconds", "Half a second", "Six seconds"],
+      "answer": 1,
+      "reason": "Rule 126: Allow at least a two-second gap on dry roads.",
+      "ruleIds": ["GB.GAP.TWO_SECOND"],
+      "hcRule": "126",
+      "difficulty": 1,
+      "topic": "safety_margins"
+    }
+  ]
+}
