@@ -1,0 +1,244 @@
+{
+  "routeFormatVersion": "0.1",
+  "id": "m54-j2_2",
+  "packId": "gb-m54-j2",
+  "routeNumber": 2,
+  "estimatedMinutes": 8.2,
+  "distanceM": 2422.1,
+  "mode": "mixed",
+  "emergencyStop": {
+    "linkId": "l_142603148_1",
+    "stepIndex": 11,
+    "offsetM": 25.0
+  },
+  "sections": [
+    {
+      "kind": "examiner",
+      "fromStep": 0,
+      "toStep": 7
+    },
+    {
+      "kind": "satnav",
+      "fromStep": 8,
+      "toStep": 23
+    },
+    {
+      "kind": "examiner",
+      "fromStep": 24,
+      "toStep": 32
+    }
+  ],
+  "links": [
+    {
+      "linkId": "l_84723551_1",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_84723551_2",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_58998379_0",
+      "direction": "backward"
+    },
+    {
+      "linkId": "l_104736257_1",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_84723551_1",
+      "direction": "backward"
+    },
+    {
+      "linkId": "l_84723551_0",
+      "direction": "backward"
+    },
+    {
+      "linkId": "l_133607516_2",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_133607516_3",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_904731392_0",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_904731392_1",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_142603148_0",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_142603148_1",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_142603148_2",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_58962995_1",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_133607512_0",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_1149802631_0",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_1149802630_0",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_1149802629_0",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_1149802628_0",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_1149802627_0",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_1149802626_0",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_1265392911_0",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_220758610_0",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_856256300_0",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_1265392910_0",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_1265392909_0",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_1265392909_1",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_1265392909_2",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_27764108_0",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_1265392919_0",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_1248683992_0",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_1265392918_0",
+      "direction": "forward"
+    },
+    {
+      "linkId": "l_32112369_0",
+      "direction": "forward"
+    }
+  ],
+  "instructions": [
+    {
+      "stepIndex": 0,
+      "nodeId": "n_731240618",
+      "source": "examiner",
+      "lineId": "examiner.inst.follow_ahead",
+      "sectionKind": "examiner"
+    },
+    {
+      "stepIndex": 1,
+      "nodeId": "n_731240633",
+      "source": "examiner",
+      "lineId": "examiner.inst.turn_right_dist",
+      "sectionKind": "examiner"
+    },
+    {
+      "stepIndex": 2,
+      "nodeId": "n_731240626",
+      "source": "examiner",
+      "lineId": "examiner.inst.turn_right_dist",
+      "sectionKind": "examiner"
+    },
+    {
+      "stepIndex": 3,
+      "nodeId": "n_731240618",
+      "source": "examiner",
+      "lineId": "examiner.inst.turn_left_dist",
+      "sectionKind": "examiner"
+    },
+    {
+      "stepIndex": 4,
+      "nodeId": "n_6479797048",
+      "source": "examiner",
+      "lineId": "examiner.inst.follow_ahead",
+      "sectionKind": "examiner"
+    },
+    {
+      "stepIndex": 5,
+      "nodeId": "n_730675911",
+      "source": "examiner",
+      "lineId": "examiner.inst.turn_right_dist",
+      "sectionKind": "examiner"
+    },
+    {
+      "stepIndex": 8,
+      "nodeId": "n_13953040198",
+      "source": "satnav",
+      "lineId": "satnav.straight_on.100",
+      "sectionKind": "satnav"
+    },
+    {
+      "stepIndex": 9,
+      "nodeId": "n_730675946",
+      "source": "satnav",
+      "lineId": "satnav.straight_on.100",
+      "sectionKind": "satnav"
+    },
+    {
+      "stepIndex": 13,
+      "nodeId": "n_665549332",
+      "source": "satnav",
+      "lineId": "satnav.turn_right.100",
+      "sectionKind": "satnav"
+    },
+    {
+      "stepIndex": 20,
+      "nodeId": "n_735817634",
+      "source": "satnav",
+      "lineId": "satnav.straight_on.100",
+      "sectionKind": "satnav"
+    },
+    {
+      "stepIndex": 24,
+      "nodeId": "n_11606235011",
+      "source": "examiner",
+      "lineId": "examiner.inst.follow_ahead",
+      "sectionKind": "examiner"
+    }
+  ]
+}

@@ -90,3 +90,8 @@
 
 ## Parked Vehicles (R74.5)
 - Vehicles placed: **1098**
+## Virtual Test Routes (R82.1)
+
+- `wolverhampton_1` (mixed): **8.20 min** (3789 m, 103 links, E-stop `l_22757767_2`)
+- `wolverhampton_2` (mixed): **8.20 min** (3789 m, 103 links, E-stop `l_22757767_2`)
+- `wolverhampton_3` (signs): **8.20 min** (3826 m, 104 links, E-stop `l_22757767_2`)
