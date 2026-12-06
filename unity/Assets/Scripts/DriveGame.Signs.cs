@@ -91,6 +91,7 @@ namespace LToLocal.Game
             if (GUI.Button(new Rect(W * 0.5f - bw / 2, H - bh - H * 0.03f, bw, bh), Ui.Get("nav.back", "Back"), _buttonStyle)) OpenLessonMenu();
         }
 
+        private string _signQuizGroup = "";
         private SignMastery _signMastery;
         private const string MasteryKey = "sign_mastery";
         private SignMastery Mastery => _signMastery ??= SignMastery.Parse(PlayerPrefs.GetString(MasteryKey, ""));
@@ -192,6 +193,7 @@ namespace LToLocal.Game
         /// <summary>A ten-question quiz made from the signs in a list (pictures and meanings), run like any short theory test.</summary>
         private void StartSignQuiz(List<SignInfo> from)
         {
+            _signQuizGroup = _signGroupTitle;   // remembered so a pass can count towards the "sign quizzes passed" achievements
             var set = Signs.MakeQuiz(from, 10, System.Environment.TickCount);
             if (set.Questions.Count == 0) return;
             _theorySetNumber = 0;

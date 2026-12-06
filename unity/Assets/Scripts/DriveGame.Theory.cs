@@ -123,6 +123,11 @@ namespace LToLocal.Game
                     if (signId != null) Mastery.Answer(signId, _theory.IsCorrect(i), LessonSession.Today);
                 }
             SaveMastery();
+            int answered = 0, signQs = 0;
+            for (int i = 0; i < _theory.Count; i++) if (_theory.Answers[i] != TheoryTestSession.NoAnswer) { answered++; if (SignMastery.SignOfQuestion(_theory.Set.Questions[i].Id) != null) signQs++; }
+            if (_theory.Set.Id == "review-due") Counters.Bump("theory_questions_reviewed", answered);
+            if (_signQuizGroup.Length > 0 && signQs == _theory.Count && _theory.Count >= 4 && _theory.Score * 10 >= _theory.Count * 8) Counters.AddToSet("sign_quizzes_passed", _signQuizGroup);   // 80% or more on a themed sign quiz
+            _signQuizGroup = "";
             PlayerPrefs.SetString(ReviewKey, QReview.Serialize());
             PlayerPrefs.Save();
         }
@@ -209,6 +214,7 @@ namespace LToLocal.Game
                 PlayerPrefs.Save();
             }
             _theoryWrongIndex = 0;
+            CheckAchievements();
             SetMode(Mode.TheoryResult);
         }
 

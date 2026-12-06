@@ -29,6 +29,11 @@ Tick as you go and send me screenshots of anything that looks wrong. The older i
 - [ ] Mock driving test: after about 75 seconds, on a straight stretch while moving, the examiner asks you to show one control ("When it is safe, show me how you switch on the rear windscreen demister"). A box shows the question and a countdown (8 s). Open Controls and press the right one: "Good". Do nothing, or press the wrong one: "Not in time" and one driving fault appears on the result sheet under "Vehicle checks". Tell me if the prompt fires at a bad moment (a junction, a bend), or never fires.
 - [ ] Not done yet: the lights, demisters and wipers do not change what you see in the 3D view (the panel lights are the only feedback), the horn makes no sound, and hazards do not flash the indicators.
 
+**B3. Achievements (new, 10 min)**
+- [ ] Lessons list > "How I am doing" > "Achievements": 30 badges with icons, each showing "have of need" (for example "3 of 10") or "unlocked". Locked ones are faded. The title shows "N of 30".
+- [ ] A green toast at the top ("Achievement unlocked" and the name) appears when one unlocks, on any screen: try knowing 10 signs, a first lesson, a first hazard clip, first theory pass, opening the app on 3 days in a row (3-day streak), knowing a flash-card ("Knew it" 25 times), spotting signs while driving (50 different), a clean emergency stop, passing a mock test. Tell me which unlock too early, too late or never.
+- [ ] Not counted yet: the look-alike achievement ("ach_lookalike_pro") and the one Hydrogen cut ("ach_smtm_ready"). The counter for "best hazard test score" only counts a full Hazard test.
+
 **C. Signs and Highway Code (15 min)**
 - [ ] Signs > "Sign drives": 13 drives. Start one (for example "Signs that tell you to stop or give way"): it loads the map, the sat-nav takes you along the route, a card shows at each sign, and at the end you see which signs you met (missed ones greyed) with "Quiz these signs" and "Drive it again".
 - [ ] On the maps: signs for stop, give way, no entry, ahead only, one way, junction ahead, and bends (left bends point left, right bends right) appear and face the right way, without looking like a forest of signs.

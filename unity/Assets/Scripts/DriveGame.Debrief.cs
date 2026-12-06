@@ -11,7 +11,7 @@ namespace LToLocal.Game
     /// </summary>
     public sealed partial class DriveGame
     {
-        private enum Mode { Driving, Debrief, Replay, Settings, LessonMenu, LearnCard, ScenarioDone, Quiz, LessonDone, TheoryMenu, Theory, TheoryReview, TheoryResult, TheoryWrong, RulesList, RuleCard, Help, TextPage, FirstRun, SignsHome, SignList, SignCard, TestSheet, HazardMenu, HazardPlay, HazardResult, PreTest, Flash, HcHome, HcList, HcRule, KnowledgeList, PracticeNext, SignDriveList, SignDriveResult, Stopping, Wgf, HazardTestResult, Today, HazardGuide, MyProgress }
+        private enum Mode { Driving, Debrief, Replay, Settings, LessonMenu, LearnCard, ScenarioDone, Quiz, LessonDone, TheoryMenu, Theory, TheoryReview, TheoryResult, TheoryWrong, RulesList, RuleCard, Help, TextPage, FirstRun, SignsHome, SignList, SignCard, TestSheet, HazardMenu, HazardPlay, HazardResult, PreTest, Flash, HcHome, HcList, HcRule, KnowledgeList, PracticeNext, SignDriveList, SignDriveResult, Stopping, Wgf, HazardTestResult, Today, HazardGuide, MyProgress, Achievements }
         private Mode _mode = Mode.Driving;
 
         private readonly DriveRecorder _recorder = new DriveRecorder();
@@ -174,6 +174,7 @@ namespace LToLocal.Game
                 case Mode.HazardTestResult: DrawHazardTestResult(W, H); break;
                 case Mode.Today: DrawToday(W, H); break;
                 case Mode.MyProgress: DrawMyProgress(W, H); break;
+                case Mode.Achievements: DrawAchievements(W, H); break;
                 case Mode.HazardGuide: DrawHazardGuide(W, H); break;
                 case Mode.PreTest: DrawPreTest(W, H); break;
                 case Mode.Flash: DrawFlash(W, H); break;

@@ -61,6 +61,7 @@ namespace LToLocal.Game
             _progressScroll = GUI.BeginScrollView(view, _progressScroll, new Rect(0, 0, cw, need));
             GUI.Label(new Rect(0, 0, cw, need), _progressText, _textStyle);
             GUI.EndScrollView();
+            if (GUI.Button(new Rect(W * 0.5f - bw * 2.2f, by, bw, bh), "Achievements", _buttonStyle)) OpenAchievements();
             if (GUI.Button(new Rect(W * 0.5f - bw * 1.1f, by, bw, bh), "Copy as text", _buttonStyle)) { GUIUtility.systemCopyBuffer = _progressText; }
             if (GUI.Button(new Rect(W * 0.5f + bw * 0.1f, by, bw, bh), Ui.Get("nav.back", "Back"), _buttonStyle)) OpenLessonMenu();
         }

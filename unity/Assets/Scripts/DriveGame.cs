@@ -83,6 +83,8 @@ namespace LToLocal.Game
 
         private void Start()
         {
+            UpdateStreak();
+            CheckAchievements();
             PrepareLessonStart();
             ResetDrive();
             if (LessonSession.MockTest && _nav != null && !HazardPlayPending()) OpenPreTest();
@@ -149,6 +151,7 @@ namespace LToLocal.Game
                 if (feedback != null) foreach (var e in _events) feedback.Push(e);
                 foreach (var e in _events) RuleAudio(e);
                 _driveEvents.AddRange(_events);
+                foreach (var e in _events) if (e.RuleId == EmergencyStopRule.RuleId && e.Outcome == RuleOutcome.GoodPractice) { Counters.Bump("emergency_stops_clean"); CheckAchievements(); }
                 RecordStep();
                 LessonStep(_clock.StepSeconds);
                 if (_mode != Mode.Driving) break;
@@ -260,7 +263,7 @@ namespace LToLocal.Game
             _signStyle.fontSize = UiScale.Font(H, 0.05f);
             _buttonStyle.fontSize = UiScale.Font(H, 0.03f);
             _titleStyle.fontSize = UiScale.Font(H, 0.045f);
-            if (_mode != Mode.Driving) { DrawOverlay(W, H); return; }
+            if (_mode != Mode.Driving) { DrawOverlay(W, H); DrawAchievementToast(W, H); return; }
 
             if (Time.time < _stopBannerUntil)
             {
@@ -270,6 +273,7 @@ namespace LToLocal.Game
             }
 
             DrawSignToast(W, H);
+            DrawAchievementToast(W, H);
             DrawSignDriveHud(W, H);
 
             // Speed

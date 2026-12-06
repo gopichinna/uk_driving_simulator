@@ -165,13 +165,14 @@ namespace LToLocal.Game
             int points = HazardScoring.Total(_hazResults);
             if (points > PlayerPrefs.GetInt(HazardBestKey(_hazClip.Id), -1)) { PlayerPrefs.SetInt(HazardBestKey(_hazClip.Id), points); PlayerPrefs.Save(); }
             _hazScroll = Vector2.zero;
+            CheckAchievements();
             if (HazardSession.TestActive)
             {
                 // Like the real test: no feedback after each clip, straight on to the next.
                 HazardSession.TestScores.Add((_hazClip, points));
                 HazardSession.TestIndex++;
                 if (HazardSession.TestIndex < HazardSession.TestQueue.Count) StartHazardClip(HazardSession.TestQueue[HazardSession.TestIndex]);
-                else SetMode(Mode.HazardTestResult);
+                else { Counters.SetMax("best_hazard_score", HazardSession.TestScores.Sum(s => s.points)); CheckAchievements(); SetMode(Mode.HazardTestResult); }
                 return;
             }
             SetMode(Mode.HazardResult);

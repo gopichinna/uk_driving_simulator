@@ -326,3 +326,44 @@ namespace LToLocal.Rules.Tests
         }
     }
 }
+
+namespace LToLocal.Rules.Tests
+{
+    public class AchievementsTests
+    {
+        [Test]
+        public void UnlocksWhenTheCounterReachesTheMinimumAndOnlyOnce()
+        {
+            var set = AchievementSet.FromJson("{\"achievements\":[{\"id\":\"a\",\"name\":\"A\",\"icon\":\"x/a.png\",\"criteria\":{\"counter\":\"signs\",\"min\":2}},{\"id\":\"b\",\"name\":\"B\",\"criteria\":{\"counter\":\"signs\",\"min\":3}}]}");
+            var c = new CounterStore();
+            c.Bump("signs"); Assert.That(set.Check(c), Is.Empty);
+            c.Bump("signs"); Assert.That(set.Check(c).Select(a => a.Id), Is.EqualTo(new[] { "a" }));
+            Assert.That(set.Check(c), Is.Empty, "not twice");
+            c.Bump("signs"); Assert.That(set.Check(c).Select(a => a.Id), Is.EqualTo(new[] { "b" }));
+            var back = new AchievementSet { All = set.All }; back.Restore(set.Serialize());
+            Assert.That(back.IsUnlocked("a") && back.IsUnlocked("b"), Is.True);
+        }
+
+        [Test]
+        public void SetsCountDifferentThingsAndSurviveSaving()
+        {
+            var c = new CounterStore();
+            Assert.That(c.AddToSet("seen", "x"), Is.True); Assert.That(c.AddToSet("seen", "x"), Is.False); c.AddToSet("seen", "y");
+            c.SetMax("best", 40); c.SetMax("best", 30);
+            var back = CounterStore.Parse(c.Serialize());
+            Assert.That(back.Get("seen"), Is.EqualTo(2)); Assert.That(back.Get("best"), Is.EqualTo(40));
+        }
+
+        [Test]
+        public void TheRealAchievementsLoadAndEveryIconExists()
+        {
+            var dir = new System.IO.DirectoryInfo(NUnit.Framework.TestContext.CurrentContext.TestDirectory);
+            while (dir != null && !System.IO.Directory.Exists(System.IO.Path.Combine(dir.FullName, "content"))) dir = dir.Parent;
+            string f = System.IO.Path.Combine(dir!.FullName, "content", "progress", "achievements.json");
+            if (!System.IO.File.Exists(f)) Assert.Ignore("no achievements in this branch");
+            var set = AchievementSet.FromJson(System.IO.File.ReadAllText(f));
+            Assert.That(set.All.Count, Is.EqualTo(30));
+            foreach (var a in set.All) Assert.That(System.IO.File.Exists(System.IO.Path.Combine(dir.FullName, "content", "ui", "icons", "achievements", a.IconName + ".png")), Is.True, a.Id);
+        }
+    }
+}

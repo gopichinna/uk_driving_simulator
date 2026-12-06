@@ -267,6 +267,8 @@ namespace LToLocal.Game
             var e = new MockTestHistory.Entry { Date = System.DateTime.Now.ToString("d MMM"), Passed = _summary.Passed, Driving = _summary.Driving, Serious = _summary.Serious, Dangerous = _summary.Dangerous };
             foreach (var row in sheet.Rows) if (row.Any) e.Categories.Add(row.Label);
             MockHistory.Add(e);
+            if (e.Passed) Counters.Bump("clean_mock_tests");
+            CheckAchievements();
             PlayerPrefs.SetString(MockHistoryKey, MockHistory.Serialize());
             PlayerPrefs.Save();
         }
@@ -595,6 +597,7 @@ namespace LToLocal.Game
         private void FinishLesson(bool quizAllCorrect)
         {
             _lessonStars = LessonSession.Finish(quizAllCorrect);
+            CheckAchievements();
             SetMode(Mode.LessonDone);
         }
 

@@ -14,6 +14,7 @@ namespace LToLocal.Game
         {
             var sign = Signs.Find(id);
             if (sign == null) return;
+            if (Counters.AddToSet("signs_seen_driving", id)) CheckAchievements();
             if (_signDrive != null)   // on a sign drive every sign gets its card, and is counted
             {
                 if (!_signDriveSeen.Contains(id)) _signDriveSeen.Add(id);

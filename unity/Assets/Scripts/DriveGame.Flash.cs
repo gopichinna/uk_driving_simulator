@@ -35,6 +35,7 @@ namespace LToLocal.Game
         {
             var card = _flashSession[_flashIndex];
             FlashReview.Record(card.Id, knew, LessonSession.Today);
+            if (knew && Counters.AddToSet("flashcards_known", card.Id)) CheckAchievements();
             if (!knew) FlashKnown.Remove(card.Id);
             if (knew) { FlashKnown.Add(card.Id); _flashKnew++; }
             if (FlashKnown.Count >= Deck.Cards.Count) FlashKnown.Clear();   // the whole deck is known: start again

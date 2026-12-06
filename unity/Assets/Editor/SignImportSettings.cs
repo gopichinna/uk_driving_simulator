@@ -8,7 +8,7 @@ namespace LToLocal.EditorTools
         private void OnPreprocessTexture()
         {
             string path = assetPath.Replace('\\', '/');
-            bool rule = path.Contains("Resources/Content/diagrams/") || path.Contains("Resources/Content/hazard_guide/") || path.Contains("Resources/Content/icons_car/");
+            bool rule = path.Contains("Resources/Content/diagrams/") || path.Contains("Resources/Content/hazard_guide/") || path.Contains("Resources/Content/icons_car/") || path.Contains("Resources/Content/icons_ach/");
             if (!rule && !path.Contains("Resources/Content/signs/") && !path.Contains("Resources/Content/smtm/")) return;
             var t = (TextureImporter)assetImporter;
             t.textureType = TextureImporterType.Default;

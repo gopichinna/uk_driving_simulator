@@ -101,6 +101,7 @@ namespace LToLocal.EditorTools
                 ("../content/countries/gb/sign_drives.json", "sign_drives.json"),
                 ("../content/diagrams/rules/manifest.json", "diagrams_manifest.json"),
                 ("../content/hazard/guide/hazard_types.json", "hazard_types.json"),
+                ("../content/progress/achievements.json", "achievements.json"),
                 ("../content/countries/gb/stopping_distances.json", "stopping_distances.json"),
                 ("../content/puzzles/who_goes_first.json", "who_goes_first.json"),
                 ("../content/countries/gb/sign_order.json", "sign_order.json"),
@@ -233,7 +234,8 @@ namespace LToLocal.EditorTools
             CopyDir("../content/hazard/guide", $"{dest}/hazard_tut", "tut_*.json", _ => true);                 // the guide's short example clips
             CopyDir("../content/hazard/guide/diagrams", $"{dest}/hazard_guide", "*.png", _ => true);            // pictures for the guide cards
             CopyDir("../content/virtual_test/routes", $"{dest}/routes", "*.json", _ => true);       // mock driving test routes
-            CopyDir("../content/ui/icons/car", $"{dest}/icons_car", "*.png", _ => true);                 // the dashboard control icons
+            CopyDir("../content/ui/icons/car", $"{dest}/icons_car", "*.png", _ => true);
+            CopyDir("../content/ui/icons/achievements", $"{dest}/icons_ach", "*.png", _ => true);           // achievement badges                 // the dashboard control icons
             CopyDir("../content/diagrams/rules", $"{dest}/diagrams", "*.png", _ => true);               // rule pictures for the Highway Code screens
             CopyDir("../content/virtual_test/diagrams", $"{dest}/smtm", "*.png", _ => true);         // pictures for the show me, tell me answers                // hazard awareness clips
             Directory.CreateDirectory(dest);
