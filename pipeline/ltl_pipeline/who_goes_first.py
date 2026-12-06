@@ -604,27 +604,43 @@ def lint_puzzles(puzzles: list[dict[str, Any]]) -> list[str]:
             errs.append(f"{pid}: bad answerIndex")
         if not p.get("actors"):
             errs.append(f"{pid}: empty actors")
+        if not p.get("diagramNote"):
+            errs.append(f"{pid}: missing diagramNote")
     return errs
 
 
+def _with_diagram_notes(puzzles: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    for p in puzzles:
+        np = dict(p)
+        if not np.get("diagramNote"):
+            winner = np["options"][np["answerIndex"]]
+            why = np["reason"][0].lower() + np["reason"][1:] if np["reason"] else ""
+            np["diagramNote"] = f"{winner} goes first because {why}"
+        out.append(np)
+    return out
+
+
 def main() -> int:
-    errs = lint_puzzles(PUZZLES)
+    enriched = _with_diagram_notes(PUZZLES)
+    errs = lint_puzzles(enriched)
     if errs:
         print("Puzzle lint errors:", errs)
         return 1
     OUT_EN.parent.mkdir(parents=True, exist_ok=True)
     OUT_XA.parent.mkdir(parents=True, exist_ok=True)
     OUT_EN.write_text(
-        json.dumps({"puzzleFormatVersion": "0.1", "country": "GB", "puzzles": PUZZLES}, indent=2, ensure_ascii=False) + "\n",
+        json.dumps({"puzzleFormatVersion": "0.1", "country": "GB", "puzzles": enriched}, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
     xa_puzzles = []
-    for p in PUZZLES:
+    for p in enriched:
         np = dict(p)
         np["prompt"] = pseudolocalise(p["prompt"])
         np["question"] = pseudolocalise(p["question"])
         np["options"] = [pseudolocalise(o) for o in p["options"]]
         np["reason"] = pseudolocalise(p["reason"])
+        np["diagramNote"] = pseudolocalise(p["diagramNote"])
         xa_puzzles.append(np)
     OUT_XA.write_text(
         json.dumps({"puzzleFormatVersion": "0.1", "country": "GB", "language": "en-XA", "puzzles": xa_puzzles}, indent=2, ensure_ascii=False) + "\n",

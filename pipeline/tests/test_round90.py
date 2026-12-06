@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 from ltl_pipeline.schema import REPO_ROOT
-from ltl_pipeline.who_goes_first import PUZZLES, lint_puzzles
+from ltl_pipeline.who_goes_first import PUZZLES, _with_diagram_notes, lint_puzzles
 
 
 def _load(rel: str) -> dict:
@@ -53,7 +53,7 @@ def test_stopping_distances_match_hc_rule_126_r90_2() -> None:
 
 def test_who_goes_first_puzzles_r90_3() -> None:
     assert len(PUZZLES) >= 40
-    assert lint_puzzles(PUZZLES) == []
+    assert lint_puzzles(_with_diagram_notes(PUZZLES)) == []
     en = _load("content/puzzles/who_goes_first.json")
     xa = _load("content/puzzles/en-XA/who_goes_first.json")
     assert len(en["puzzles"]) >= 40
