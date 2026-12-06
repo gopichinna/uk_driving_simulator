@@ -364,7 +364,12 @@ namespace LToLocal.Game
             if (GUI.Button(new Rect(colX(2), row1, colW, bh * 0.9f), Ui.Get("settings.whats_new", "What's new"), _buttonStyle))
                 OpenTextPage(Ui.Get("settings.whats_new", "What's new"), ResourceText("Content/changelog"), Mode.Settings);
             if (GUI.Button(new Rect(colX(0), row2, colW, bh * 0.9f), Ui.Get("settings.credits", "Credits"), _buttonStyle)) OpenCredits();
-            if (GUI.Button(new Rect(colX(1), row2, colW, bh * 0.9f), Ui.Get("settings.show_welcome", "Show welcome"), _buttonStyle)) { PlayerPrefs.SetInt(FirstRunKey, 0); StartFirstRun(); }
+            int coach = PlayerPrefs.GetInt("coach_level", (int)CoachLevel.Full);
+            if (GUI.Button(new Rect(colX(1), row2, colW, bh * 0.9f), coach == 2 ? "Coach hints: full" : coach == 1 ? "Coach hints: light" : "Coach hints: off", _buttonStyle))
+            {
+                PlayerPrefs.SetInt("coach_level", (coach + 2) % 3);   // full (2) to light (1) to off (0) and round again
+                PlayerPrefs.Save();
+            }
             if (GUI.Button(new Rect(colX(2), row2, colW, bh * 0.9f), MirrorRig.MirrorsOn ? "Mirrors: on" : "Mirrors: off", _buttonStyle)) MirrorRig.MirrorsOn = !MirrorRig.MirrorsOn;
             if (_bugReportStatus.Length > 0) GUI.Label(new Rect(colX(0), row2 + bh * 0.95f, w, bh * 0.5f), _bugReportStatus, _smallStyle);
 

@@ -34,6 +34,7 @@ namespace LToLocal.Game
             if (GUI.Button(new Rect(x + w - bw, by, bw, bth), Ui.Get("nav.next", "Next"), _buttonStyle)) _helpPage++;
             GUI.enabled = true;
             if (GUI.Button(new Rect(W * 0.5f - bw / 2, by, bw, bth), Ui.Get("nav.back", "Back"), _buttonStyle)) SetMode(Mode.Settings);
+            if (GUI.Button(new Rect(W * 0.5f - bw * 0.8f, by - bth * 1.15f, bw * 1.6f, bth * 0.9f), Ui.Get("settings.show_welcome", "Show welcome again"), _buttonStyle)) { PlayerPrefs.SetInt(FirstRunKey, 0); StartFirstRun(); }
         }
     }
 }

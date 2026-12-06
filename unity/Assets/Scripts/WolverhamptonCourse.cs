@@ -28,6 +28,7 @@ namespace LToLocal.Game
         private List<(Vec2 centre, double diameterM)> _minis = new List<(Vec2 centre, double diameterM)>();
         private SchoolSlowRule _school;
         private KeepLeftRule _keepLeft;
+        private GuidedCoach _coach;
         private double _time, _simTime;
         private CarState _lastPlayer;
         private string _attribution = "© OpenStreetMap contributors";
@@ -122,6 +123,7 @@ namespace LToLocal.Game
             _rules = new TownRules(b.Graph, DrivingSide.Left, ringLinks, laneData, id => laneOf.TryGetValue(id, out var v) ? v : ((string, int)?)null, id => pavedLinks.Contains(id), _minis);
             var (schoolCentres, schoolHeadings, schoolExtents) = LoadSchoolZones();
             LoadClimbingLanes();
+            _coach = new GuidedCoach(b.Graph, ringLinks);
             LoadBusLanes(b);
             LoadCycleLanes(b);
             LoadLightCrossings();
@@ -222,7 +224,7 @@ namespace LToLocal.Game
             : _rules?.BusLane != null && _rules.BusLane.InLane ? "Bus lane: keep out while it is in use"
             : _rules?.CycleSolid != null && _rules.CycleSolid.Inside ? "Cycle lane: keep out"
             : _rules?.CycleBroken != null && _rules.CycleBroken.Inside ? "Cycle lane: keep out if you can"
-            : _rules?.CrossingSet?.HintFor(_lastPlayer, _simTime);
+            : _rules?.CrossingSet?.HintFor(_lastPlayer, _simTime) ?? _coach?.Current?.Text;
 
         private static GameObject Lamp(Transform head, string colour)
         {
@@ -267,6 +269,12 @@ namespace LToLocal.Game
             _time += dt;
             _lastPlayer = player;
             _simTime = simTime;
+            if (_coach != null)
+            {
+                // The coach guides in practice; in a mock test it keeps quiet, as an examiner would.
+                _coach.Level = LessonSession.MockTest ? CoachLevel.Off : (CoachLevel)PlayerPrefs.GetInt("coach_level", (int)CoachLevel.Full);
+                _coach.Update(player, simTime);
+            }
             _peds?.Step(dt, _traffic, player);
             _traffic.Step(dt, player, _time);
             UpdateLights();
