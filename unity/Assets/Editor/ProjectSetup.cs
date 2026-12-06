@@ -100,6 +100,7 @@ namespace LToLocal.EditorTools
                 ("../content/countries/gb/strings/en/flashcards.json", "flashcards.json"),
                 ("../content/countries/gb/sign_drives.json", "sign_drives.json"),
                 ("../content/diagrams/rules/manifest.json", "diagrams_manifest.json"),
+                ("../content/hazard/guide/hazard_types.json", "hazard_types.json"),
                 ("../content/countries/gb/stopping_distances.json", "stopping_distances.json"),
                 ("../content/puzzles/who_goes_first.json", "who_goes_first.json"),
                 ("../content/countries/gb/sign_order.json", "sign_order.json"),
@@ -229,6 +230,8 @@ namespace LToLocal.EditorTools
             CopyDir("../content/quizzes/gb/tests", $"{dest}/theory", "set-*.json", _ => true); // mock theory test sets
             CopyDir("../content/theory", $"{dest}/theory_topics", "*.json", _ => true);        // short tests by topic
             CopyDir("../content/hazard", $"{dest}/hazard", "*.json", _ => true);
+            CopyDir("../content/hazard/guide", $"{dest}/hazard_tut", "tut_*.json", _ => true);                 // the guide's short example clips
+            CopyDir("../content/hazard/guide/diagrams", $"{dest}/hazard_guide", "*.png", _ => true);            // pictures for the guide cards
             CopyDir("../content/virtual_test/routes", $"{dest}/routes", "*.json", _ => true);       // mock driving test routes
             CopyDir("../content/diagrams/rules", $"{dest}/diagrams", "*.png", _ => true);               // rule pictures for the Highway Code screens
             CopyDir("../content/virtual_test/diagrams", $"{dest}/smtm", "*.png", _ => true);         // pictures for the show me, tell me answers                // hazard awareness clips

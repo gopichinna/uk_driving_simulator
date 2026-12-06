@@ -56,7 +56,7 @@ namespace LToLocal.Game
                         // Only clips that can be played properly: a sane path, and a map that is in this build (a clip played on the wrong map has nothing around it).
                         string scene = LessonSession.SceneFor(c.Course);
                         bool mapHere = SceneManager.GetActiveScene().name == scene || Application.CanStreamedLevelBeLoaded(scene);
-                        if (c.Player.Count > 1 && c.Hazards.Count > 0 && c.PathIsUsable && mapHere) _hazardClips.Add(c);
+                        if (c.Player.Count > 1 && c.Hazards.Count > 0 && c.PathIsUsable && mapHere && !c.IsTutorial) _hazardClips.Add(c);
                     }
                     catch (System.Exception e) { Debug.LogWarning($"[LToLocal] Hazard clip {a.name}: {e.Message}"); }
                 }
@@ -129,7 +129,7 @@ namespace LToLocal.Game
             // "Show me": the same moment again, slowly, with the hazard circled; no scoring.
             _hazTime += Time.deltaTime * (_hazShowing != null ? 0.5f : 1f);
             _hazFlash = Mathf.Max(0, _hazFlash - Time.deltaTime);
-            if (_hazShowing == null && TapThisFrame() && _hazTime >= 0)
+            if (_hazShowing == null && !_hazClip.IsTutorial && TapThisFrame() && _hazTime >= 0)
             {
                 Vector2 p = Input.touchCount > 0 ? Input.GetTouch(0).position : (Vector2)Input.mousePosition;
                 var gui = new Vector2(p.x, Screen.height - p.y);
@@ -152,6 +152,7 @@ namespace LToLocal.Game
 
         private void FinishHazardClip()
         {
+            if (_hazClip.IsTutorial) { OpenHazardGuide(); return; }   // an example clip: nothing to score
             _hazResults = HazardScoring.ScoreClip(_hazClip.Hazards, _hazTaps);
             if (_hazHintUsed)   // a hint was used: spotting it still counts, but for at most 3 of 5
                 foreach (var r in _hazResults) if (r.Points > 3) { r.Points = 3; r.Note += " (hint used)"; }
@@ -244,6 +245,17 @@ namespace LToLocal.Game
         /// <summary>Help on screen: the hint text and ring after a tap on Hint, or the whole "show me" overlay in the replay of a hazard.</summary>
         private void DrawHazardHelp(float W, float H)
         {
+            if (_hazClip.IsTutorial && _hazShowing == null)
+            {
+                // An example: the hazard is circled as soon as it starts to develop, with what to do about it.
+                var th = _hazClip.Hazards[0];
+                if (_hazTime >= th.WindowStartS - 1.0)
+                {
+                    GUI.Box(new Rect(W * 0.15f, H * 0.03f, W * 0.55f, H * 0.2f), th.Hint + "\n" + th.Explanation, _smallBoxStyle());
+                    DrawHazardRing(th, "Here", W, H);
+                }
+                return;
+            }
             if (_hazShowing != null)
             {
                 GUI.Box(new Rect(W * 0.15f, H * 0.03f, W * 0.55f, H * 0.2f), "Here is the hazard, slowed down.\n" + _hazShowing.Explanation, _smallBoxStyle());
@@ -292,18 +304,19 @@ namespace LToLocal.Game
             }
             GUI.EndScrollView();
             float bw = W * 0.22f, bh = H * 0.09f;
-            if (clips.Count >= 3 && GUI.Button(new Rect(W * 0.5f - bw * 1.6f, H - bh - H * 0.03f, bw * 1.4f, bh), $"Hazard test ({System.Math.Min(10, clips.Count)} clips)", _buttonStyle)) StartHazardTest();
-            if (GUI.Button(new Rect(W * 0.5f + bw * 0.2f, H - bh - H * 0.03f, bw, bh), Ui.Get("nav.back", "Back"), _buttonStyle)) OpenTheoryMenu();
+            if (Guide.Types.Count > 0 && GUI.Button(new Rect(W * 0.05f, H - bh - H * 0.03f, W * 0.26f, bh), "Hazard guide", _buttonStyle)) OpenHazardGuide();
+            if (clips.Count >= 3 && GUI.Button(new Rect(W * 0.33f, H - bh - H * 0.03f, W * 0.34f, bh), $"Hazard test ({System.Math.Min(10, clips.Count)} clips)", _buttonStyle)) StartHazardTest();
+            if (GUI.Button(new Rect(W * 0.7f, H - bh - H * 0.03f, W * 0.22f, bh), Ui.Get("nav.back", "Back"), _buttonStyle)) OpenTheoryMenu();
         }
 
         private void DrawHazardPlay(float W, float H)
         {
             if (_hazFlash > 0) { GUI.color = new Color(1f, 0.85f, 0.2f, _hazFlash * 1.2f); GUI.DrawTexture(new Rect(0, 0, W, H * 0.02f), Texture2D.whiteTexture); GUI.DrawTexture(new Rect(0, H * 0.98f, W, H * 0.02f), Texture2D.whiteTexture); GUI.DrawTexture(new Rect(0, 0, W * 0.01f, H), Texture2D.whiteTexture); GUI.DrawTexture(new Rect(W * 0.99f, 0, W * 0.01f, H), Texture2D.whiteTexture); GUI.color = Color.white; }
-            if (GUI.Button(HazardExitRect, _hazShowing != null ? "Results" : "Exit", HazButton())) { if (_hazShowing != null) { _hazShowing = null; SetMode(Mode.HazardResult); } else { HazardSession.EndTest(); OpenHazardMenu(); } return; }
+            if (GUI.Button(HazardExitRect, _hazShowing != null ? "Results" : "Exit", HazButton())) { if (_hazShowing != null) { _hazShowing = null; SetMode(Mode.HazardResult); } else { HazardSession.EndTest(); if (_hazClip.IsTutorial) OpenHazardGuide(); else OpenHazardMenu(); } return; }
             if (_hazShowing == null)
             {
                 if (GUI.Button(HazardViewRect, _hazChaseView ? "View: chase" : "View: seat", HazButton())) { _hazChaseView = !_hazChaseView; _chasePos = Vector3.zero; }
-                if (_hazTime >= 0 && !HazardSession.TestActive && GUI.Button(HazardHintRect, "Hint", HazButton())) ShowHazardHint();
+                if (_hazTime >= 0 && !HazardSession.TestActive && !_hazClip.IsTutorial && GUI.Button(HazardHintRect, "Hint", HazButton())) ShowHazardHint();
             }
             DrawHazardHelp(W, H);
             if (_hazTime < 0)

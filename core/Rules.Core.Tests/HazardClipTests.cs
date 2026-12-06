@@ -82,3 +82,29 @@ namespace LToLocal.Rules.Tests
         }
     }
 }
+
+namespace LToLocal.Rules.Tests
+{
+    public class HazardGuideTests
+    {
+        [Test]
+        public void TheRealGuideLoadsAndEveryTypeHasItsTutorialClip()
+        {
+            var dir = new System.IO.DirectoryInfo(NUnit.Framework.TestContext.CurrentContext.TestDirectory);
+            while (dir != null && !System.IO.Directory.Exists(System.IO.Path.Combine(dir.FullName, "content"))) dir = dir.Parent;
+            string guide = System.IO.Path.Combine(dir!.FullName, "content", "hazard", "guide");
+            if (!System.IO.File.Exists(System.IO.Path.Combine(guide, "hazard_types.json"))) Assert.Ignore("no guide in this branch");
+            var g = HazardGuide.FromJson(System.IO.File.ReadAllText(System.IO.Path.Combine(guide, "hazard_types.json")));
+            Assert.That(g.IntroCards.Count, Is.EqualTo(5)); Assert.That(g.Types.Count, Is.EqualTo(12));
+            foreach (var t in g.Types)
+            {
+                Assert.That(t.EarlySigns.Count, Is.GreaterThanOrEqualTo(2), t.Id); Assert.That(t.Actions.Count, Is.GreaterThanOrEqualTo(2), t.Id);
+                Assert.That(t.TutorialClipId, Is.Not.Empty, t.Id);
+                string path = System.IO.Path.Combine(guide, t.TutorialClipId + ".json");
+                Assert.That(System.IO.File.Exists(path), Is.True, path);
+                var clip = HazardClip.FromJson(System.IO.File.ReadAllText(path));
+                Assert.That(clip.IsTutorial, Is.True, t.Id); Assert.That(clip.Hazards.Count, Is.GreaterThan(0), t.Id);
+            }
+        }
+    }
+}

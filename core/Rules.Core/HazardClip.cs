@@ -24,6 +24,9 @@ namespace LToLocal.Rules
         }
 
         public string Id = "", Title = "", Course = "", IntroText = "";
+        /// <summary>"tutorial" for the guide's short example clips (played with the hazard circled, no scoring), otherwise empty.</summary>
+        public string Kind = "";
+        public bool IsTutorial => Kind == "tutorial";
         public double DurationS;
         /// <summary>False if the scripted player path loops back on itself (a generator fault): such a clip cannot be played sensibly.</summary>
         public bool PathIsUsable = true;
@@ -34,7 +37,7 @@ namespace LToLocal.Rules
         public static HazardClip FromJson(string json, bool carefulDriver = true)
         {
             var o = MiniJson.Obj(MiniJson.Parse(json));
-            var c = new HazardClip { Id = S(o, "id"), Title = S(o, "title"), Course = S(o, "course"), IntroText = S(o, "introText"), DurationS = N(o, "durationS") };
+            var c = new HazardClip { Id = S(o, "id"), Title = S(o, "title"), Course = S(o, "course"), IntroText = S(o, "introText"), DurationS = N(o, "durationS"), Kind = S(o, "kind") };
             c.Player = Keys(o.Get("player"));
             if (o.Get("actors") is List<object?> al)
                 foreach (var a in al)
