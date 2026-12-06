@@ -8,6 +8,13 @@ import shutil
 from typing import Any
 
 from ltl_pipeline.pseudolocale import pseudolocalise
+from ltl_pipeline.readability import (
+    DEFAULT_GLOSSARY,
+    check_text_readability,
+    extract_glossary_abbreviations,
+    load_banned_phrases,
+    load_jargon_phrases,
+)
 from ltl_pipeline.schema import (
     REPO_ROOT,
     validate_lesson_file,
@@ -27,14 +34,14 @@ LESSONS_STR_XA = REPO_ROOT / "content" / "countries" / "gb" / "strings" / "en-XA
 THEORY_DIR = REPO_ROOT / "content" / "theory"
 
 STAGE_SPECS: list[dict[str, Any]] = [
-    {"stage": 0, "title": "Stage 0 test: First steps", "course": "suburb_practice", "anchor": "start", "topic": "rules_of_the_road", "summary": "Drive five minutes using stage 0 skills and answer ten stage questions."},
-    {"stage": 1, "title": "Stage 1 test: Junctions and turns", "course": "wolverhampton", "anchor": "start", "topic": "junction_priority", "summary": "Drive five minutes through junctions and answer ten stage questions."},
-    {"stage": 2, "title": "Stage 2 test: Traffic lights and crossings", "course": "wolverhampton", "anchor": "start", "topic": "traffic_lights_and_crossings", "summary": "Drive five minutes past lights and crossings plus ten stage questions."},
-    {"stage": 3, "title": "Stage 3 test: Roundabouts", "course": "queslett_roundabout", "anchor": "start", "topic": "roundabouts", "summary": "Drive five minutes through roundabouts and answer ten stage questions."},
-    {"stage": 4, "title": "Stage 4 test: Busy town", "course": "coventry", "anchor": "start", "topic": "vulnerable_road_users", "summary": "Drive five minutes in busy town traffic plus ten stage questions."},
-    {"stage": 5, "title": "Stage 5 test: Faster roads", "course": "ring_road_practice", "anchor": "start", "topic": "dual_carriageways", "summary": "Drive five minutes on faster roads and answer ten stage questions."},
-    {"stage": 6, "title": "Stage 6 test: Motorways", "course": "motorway", "anchor": "start", "topic": "motorways", "summary": "Drive five minutes on motorways and answer ten stage questions."},
-    {"stage": 7, "title": "Stage 7 test: Conditions", "course": "rural_practice", "anchor": "start", "topic": "weather_and_night_driving", "summary": "Drive five minutes in changing conditions plus ten stage questions."},
+    {"stage": 0, "title": "Stage 0 test: First steps", "course": "suburb_practice", "anchor": "start", "topic": "speed_limits_and_zones", "quizTopic": "rules_of_the_road", "summary": "Drive five minutes using stage 0 skills and answer ten stage questions."},
+    {"stage": 1, "title": "Stage 1 test: Junctions and turns", "course": "wolverhampton", "anchor": "start", "topic": "junction_priority", "quizTopic": "rules_of_the_road", "summary": "Drive five minutes through junctions and answer ten stage questions."},
+    {"stage": 2, "title": "Stage 2 test: Traffic lights and crossings", "course": "wolverhampton", "anchor": "start", "topic": "signalled_crossings", "quizTopic": "road_and_traffic_signs", "summary": "Drive five minutes past lights and crossings plus ten stage questions."},
+    {"stage": 3, "title": "Stage 3 test: Roundabouts", "course": "queslett_roundabout", "anchor": "start", "topic": "roundabout_lanes_and_signals", "quizTopic": "rules_of_the_road", "summary": "Drive five minutes through roundabouts and answer ten stage questions."},
+    {"stage": 4, "title": "Stage 4 test: Busy town", "course": "coventry", "anchor": "start", "topic": "vulnerable_road_users", "quizTopic": "vulnerable_road_users", "summary": "Drive five minutes in busy town traffic plus ten stage questions."},
+    {"stage": 5, "title": "Stage 5 test: Faster roads", "course": "ring_road_practice", "anchor": "start", "topic": "dual_carriageways", "quizTopic": "rules_of_the_road", "summary": "Drive five minutes on faster roads and answer ten stage questions."},
+    {"stage": 6, "title": "Stage 6 test: Motorways", "course": "motorway", "anchor": "start", "topic": "motorways", "quizTopic": "motorway_rules", "summary": "Drive five minutes on motorways and answer ten stage questions."},
+    {"stage": 7, "title": "Stage 7 test: Conditions", "course": "rural_practice", "anchor": "start", "topic": "weather_and_night_driving", "quizTopic": "safety_margins", "summary": "Drive five minutes in changing conditions plus ten stage questions."},
 ]
 
 
@@ -66,10 +73,17 @@ def _pick_10_questions(topic: str) -> list[dict[str, Any]]:
             break
         candidates.extend(json.loads(fp.read_text(encoding="utf-8")).get("questions", []))
 
+    banned = load_banned_phrases()
+    jargon = load_jargon_phrases()
+    allowed = extract_glossary_abbreviations(json.loads(DEFAULT_GLOSSARY.read_text(encoding="utf-8")))
+
     clean: list[dict[str, Any]] = []
     for q in candidates:
-        blob = " ".join([q.get("question", ""), q.get("reason", ""), *q.get("options", [])])
-        if "ABS" in blob or "major road" in blob.lower() or len(q.get("reason", "").split()) > 15:
+        texts = [q.get("question", ""), q.get("reason", ""), *q.get("options", [])]
+        blob = " ".join(texts)
+        if "ABS" in blob or "major road" in blob.lower() or "caravan" in blob.lower():
+            continue
+        if any(check_text_readability(t, topic, banned, allowed, 15, jargon) for t in texts):
             continue
         clean.append(q)
         if len(clean) >= 10:
@@ -166,6 +180,7 @@ def generate_stage_tests() -> int:
                     "answerIndex": q["answer"],
                     "explanation": q["reason"],
                     "ruleId": stage_rules[0],
+                    "topic": spec["quizTopic"],
                 }
                 for idx, q in enumerate(quiz_qs[:4])
             ],

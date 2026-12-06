@@ -19,7 +19,7 @@
       ],
       "hcRule": "170",
       "difficulty": 1,
-      "topic": "junction_priority"
+      "topic": "rules_of_the_road"
     },
     {
       "id": "tc_jp_3",
@@ -37,7 +37,7 @@
       ],
       "hcRule": "171",
       "difficulty": 3,
-      "topic": "junction_priority"
+      "topic": "rules_of_the_road"
     },
     {
       "id": "tc_jp_4",
@@ -55,7 +55,7 @@
       ],
       "hcRule": "179",
       "difficulty": 1,
-      "topic": "junction_priority"
+      "topic": "rules_of_the_road"
     },
     {
       "id": "tc_jp_5",
@@ -73,7 +73,7 @@
       ],
       "hcRule": "H2",
       "difficulty": 2,
-      "topic": "junction_priority"
+      "topic": "rules_of_the_road"
     },
     {
       "id": "tc_jp_6",
@@ -91,7 +91,7 @@
       ],
       "hcRule": "172",
       "difficulty": 3,
-      "topic": "junction_priority"
+      "topic": "rules_of_the_road"
     },
     {
       "id": "tc_jp_7",
@@ -109,7 +109,7 @@
       ],
       "hcRule": "174",
       "difficulty": 1,
-      "topic": "junction_priority"
+      "topic": "rules_of_the_road"
     },
     {
       "id": "tc_jp_8",
@@ -127,7 +127,7 @@
       ],
       "hcRule": "110",
       "difficulty": 2,
-      "topic": "junction_priority"
+      "topic": "rules_of_the_road"
     },
     {
       "id": "tc_jp_9",
@@ -146,25 +146,7 @@
       ],
       "hcRule": "182",
       "difficulty": 3,
-      "topic": "junction_priority"
-    },
-    {
-      "id": "tc_jp_10",
-      "question": "What should you do if a parked van blocks your view at a T-junction?",
-      "options": [
-        "Reverse back down the side road",
-        "Creep forward slowly until you can see clearly before emerging",
-        "Pull out quickly so you clear the junction faster",
-        "Sound your horn and emerge without stopping"
-      ],
-      "answer": 1,
-      "reason": "Rule 172: Edge forward gently when sightlines are blocked.",
-      "ruleIds": [
-        "GB.JCT.GIVE_WAY"
-      ],
-      "hcRule": "172",
-      "difficulty": 1,
-      "topic": "junction_priority"
+      "topic": "rules_of_the_road"
     },
     {
       "id": "tc_bc_1",
@@ -182,7 +164,25 @@
       ],
       "hcRule": "141",
       "difficulty": 1,
-      "topic": "bus_and_cycle_lanes"
+      "topic": "other_types_of_vehicle"
+    },
+    {
+      "id": "tc_bc_2",
+      "question": "A bus lane sign shows no times on it. When does it apply?",
+      "options": [
+        "Only in winter",
+        "At all times, 24 hours a day",
+        "Only at rush hour",
+        "Only on weekdays"
+      ],
+      "answer": 1,
+      "reason": "Rule 141: A bus lane sign with no times applies 24 hours a day.",
+      "ruleIds": [
+        "GB.BUS.LANE_HOURS"
+      ],
+      "hcRule": "141",
+      "difficulty": 2,
+      "topic": "other_types_of_vehicle"
     }
   ]
 }

@@ -4,6 +4,168 @@
   "questionCount": 10,
   "questions": [
     {
+      "id": "tc_sz_1",
+      "question": "When entering a lower speed limit, where must you reach the new speed?",
+      "options": [
+        "Before passing the lower speed sign",
+        "50 metres after the sign",
+        "At the next junction",
+        "Within one minute"
+      ],
+      "answer": 0,
+      "reason": "Rule 124: Slow down before you pass the lower speed sign.",
+      "ruleIds": [
+        "GB.SPD.ZONE_CHANGE"
+      ],
+      "hcRule": "124",
+      "difficulty": 1,
+      "topic": "rules_of_the_road"
+    },
+    {
+      "id": "tc_sz_3",
+      "question": "What is the national speed limit for cars on a dual carriageway?",
+      "options": [
+        "50 mph",
+        "80 mph",
+        "70 mph",
+        "60 mph"
+      ],
+      "answer": 2,
+      "reason": "Rule 124: Cars have a 70 mph national limit on dual carriageways.",
+      "ruleIds": [
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "hcRule": "124",
+      "difficulty": 3,
+      "topic": "rules_of_the_road"
+    },
+    {
+      "id": "tc_sz_4",
+      "question": "What limit normally applies on a street with street lights and no speed signs?",
+      "options": [
+        "40 mph",
+        "50 mph",
+        "60 mph",
+        "30 mph (or 20 mph in Wales)"
+      ],
+      "answer": 3,
+      "reason": "Rule 124: Street lights indicate 30 mph unless signed otherwise (20 mph in Wales).",
+      "ruleIds": [
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "hcRule": "124",
+      "difficulty": 1,
+      "topic": "rules_of_the_road"
+    },
+    {
+      "id": "tc_sz_5",
+      "question": "What speed should you drop to past flashing school warning lights?",
+      "options": [
+        "20 mph or slower",
+        "35 mph",
+        "40 mph",
+        "50 mph"
+      ],
+      "answer": 0,
+      "reason": "Rule 208: Slow down to 20 mph or less past school warning signs.",
+      "ruleIds": [
+        "GB.SCH.SLOW"
+      ],
+      "hcRule": "208",
+      "difficulty": 2,
+      "topic": "rules_of_the_road"
+    },
+    {
+      "id": "tc_sz_6",
+      "question": "What does a white circle with a black diagonal stripe mean?",
+      "options": [
+        "End of dual carriageway",
+        "National speed limit applies",
+        "No entry",
+        "20 mph zone"
+      ],
+      "answer": 1,
+      "reason": "Rule 124: The white circle with black stripe means national speed limit.",
+      "ruleIds": [
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "hcRule": "124",
+      "difficulty": 3,
+      "topic": "rules_of_the_road"
+    },
+    {
+      "id": "tc_sz_7",
+      "question": "Why must you treat speed limits as a maximum, not a target?",
+      "options": [
+        "Signs only apply in town",
+        "Limits change every mile",
+        "Wet roads, bends, or pedestrians often need slower speeds",
+        "Cars run better faster"
+      ],
+      "answer": 2,
+      "reason": "Rule 124: Always match your speed to road and weather conditions.",
+      "ruleIds": [
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "hcRule": "124",
+      "difficulty": 1,
+      "topic": "rules_of_the_road"
+    },
+    {
+      "id": "tc_sz_8",
+      "question": "How far ahead should you start easing off when you spot a lower speed sign?",
+      "options": [
+        "Right under the sign",
+        "After passing the sign",
+        "Only if a camera is visible",
+        "Early enough to coast smoothly to the new speed before the sign"
+      ],
+      "answer": 3,
+      "reason": "Rule 124: Brake or ease off early before the terminal sign.",
+      "ruleIds": [
+        "GB.SPD.ZONE_CHANGE"
+      ],
+      "hcRule": "124",
+      "difficulty": 2,
+      "topic": "rules_of_the_road"
+    },
+    {
+      "id": "tc_sz_9",
+      "question": "What happens to stopping distance when speed rises from 20 mph to 30 mph?",
+      "options": [
+        "Overall stopping distance nearly doubles from 12 m to 23 m",
+        "It stays the same",
+        "It drops slightly",
+        "It rises by 1 metre"
+      ],
+      "answer": 0,
+      "reason": "Rule 126: Stopping distance jumps from 12 m to 23 m.",
+      "ruleIds": [
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "hcRule": "126",
+      "difficulty": 3,
+      "topic": "rules_of_the_road"
+    },
+    {
+      "id": "tc_sz_10",
+      "question": "Where can small repeater speed signs be placed?",
+      "options": [
+        "Never inside towns",
+        "Along roads with limits other than the default street-lit limit",
+        "Only at motorway exits",
+        "Only on roundabouts"
+      ],
+      "answer": 1,
+      "reason": "Rule 124: Repeaters remind drivers of limits like 20, 40, or 50 mph.",
+      "ruleIds": [
+        "GB.SPD.ZONE_CHANGE"
+      ],
+      "hcRule": "124",
+      "difficulty": 1,
+      "topic": "rules_of_the_road"
+    },
+    {
       "id": "tc_bc_1",
       "question": "When may you drive in a bus lane marked with operating hours?",
       "options": [
@@ -19,169 +181,7 @@
       ],
       "hcRule": "141",
       "difficulty": 1,
-      "topic": "bus_and_cycle_lanes"
-    },
-    {
-      "id": "tc_bc_2",
-      "question": "A bus lane sign shows no times on it. When does it apply?",
-      "options": [
-        "Only in winter",
-        "At all times, 24 hours a day",
-        "Only at rush hour",
-        "Only on weekdays"
-      ],
-      "answer": 1,
-      "reason": "Rule 141: A bus lane sign with no times applies 24 hours a day.",
-      "ruleIds": [
-        "GB.BUS.LANE_HOURS"
-      ],
-      "hcRule": "141",
-      "difficulty": 2,
-      "topic": "bus_and_cycle_lanes"
-    },
-    {
-      "id": "tc_bc_3",
-      "question": "What does a solid white line beside a cycle lane mean?",
-      "options": [
-        "Use it to overtake cars",
-        "Only lorries must stay out",
-        "Do not drive or park in it during its hours",
-        "Park there for five minutes"
-      ],
-      "answer": 2,
-      "reason": "Rule 140: Do not drive or park in a solid-line cycle lane.",
-      "ruleIds": [
-        "GB.VRU.CYCLE_LANE_SOLID"
-      ],
-      "hcRule": "140",
-      "difficulty": 3,
-      "topic": "bus_and_cycle_lanes"
-    },
-    {
-      "id": "tc_bc_4",
-      "question": "What does a broken white line beside a cycle lane mean?",
-      "options": [
-        "Drive in it freely",
-        "Park there anytime",
-        "Use it as a fast lane",
-        "Do not enter unless unavoidable and it is safe"
-      ],
-      "answer": 3,
-      "reason": "Rule 140: Keep out of broken-line cycle lanes unless unavoidable.",
-      "ruleIds": [
-        "GB.VRU.CYCLE_LANE_BROKEN"
-      ],
-      "hcRule": "140",
-      "difficulty": 1,
-      "topic": "bus_and_cycle_lanes"
-    },
-    {
-      "id": "tc_bc_5",
-      "question": "You need to turn left across a bus lane during its active hours. Where should you cross?",
-      "options": [
-        "Where the dashed white line marks the turn zone",
-        "Half a mile early",
-        "Over the kerb",
-        "Never"
-      ],
-      "answer": 0,
-      "reason": "Rule 141: Cross only where dashed markings allow turning traffic.",
-      "ruleIds": [
-        "GB.BUS.LANE_HOURS"
-      ],
-      "hcRule": "141",
-      "difficulty": 2,
-      "topic": "bus_and_cycle_lanes"
-    },
-    {
-      "id": "tc_bc_6",
-      "question": "Who has priority when you turn left across an active cycle lane?",
-      "options": [
-        "Whoever signals first",
-        "Cyclists riding straight ahead in the cycle lane",
-        "Turning cars",
-        "Delivery vans"
-      ],
-      "answer": 1,
-      "reason": "Rule 182: Give way to cyclists going straight ahead.",
-      "ruleIds": [
-        "GB.JCT.TURN_NEAR"
-      ],
-      "hcRule": "182",
-      "difficulty": 3,
-      "topic": "bus_and_cycle_lanes"
-    },
-    {
-      "id": "tc_bc_7",
-      "question": "What is a contra-flow bus lane?",
-      "options": [
-        "A motorway hard shoulder",
-        "A parking bay",
-        "A lane where buses travel against the main traffic direction",
-        "A lane for bicycles only"
-      ],
-      "answer": 2,
-      "reason": "Rule 141: Never enter a contra-flow bus lane.",
-      "ruleIds": [
-        "GB.BUS.LANE_HOURS"
-      ],
-      "hcRule": "141",
-      "difficulty": 1,
-      "topic": "bus_and_cycle_lanes"
-    },
-    {
-      "id": "tc_bc_8",
-      "question": "Why should you leave the left feeder lane clear approaching red lights?",
-      "options": [
-        "To save tarmac",
-        "To let cars undertake",
-        "To test mirrors",
-        "So cyclists can reach the advance stop box safely"
-      ],
-      "answer": 3,
-      "reason": "Rule 178: Keep cycle feeder lanes clear for cyclists reaching the box.",
-      "ruleIds": [
-        "GB.TL.ASL"
-      ],
-      "hcRule": "178",
-      "difficulty": 2,
-      "topic": "bus_and_cycle_lanes"
-    },
-    {
-      "id": "tc_bc_9",
-      "question": "How much side room should you leave passing a cyclist up to 30 mph?",
-      "options": [
-        "At least 1.5 metres",
-        "0.5 metres",
-        "0.8 metres",
-        "Just enough not to touch"
-      ],
-      "answer": 0,
-      "reason": "Rule 163: Leave at least 1.5 metres up to 30 mph.",
-      "ruleIds": [
-        "GB.VRU.PASS_CYCLIST"
-      ],
-      "hcRule": "163",
-      "difficulty": 3,
-      "topic": "bus_and_cycle_lanes"
-    },
-    {
-      "id": "tc_bc_10",
-      "question": "Where should you check before crossing a dashed cycle lane to turn left?",
-      "options": [
-        "Nowhere if you signal",
-        "Your left mirror and blind spot for approaching cyclists",
-        "Only ahead",
-        "Only your right mirror"
-      ],
-      "answer": 1,
-      "reason": "Rule 140: Always check mirrors and blind spot before crossing a cycle lane.",
-      "ruleIds": [
-        "GB.VRU.CYCLE_LANE_SOLID"
-      ],
-      "hcRule": "140",
-      "difficulty": 1,
-      "topic": "bus_and_cycle_lanes"
+      "topic": "other_types_of_vehicle"
     }
   ]
 }
