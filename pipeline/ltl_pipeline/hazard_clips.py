@@ -1,0 +1,490 @@
+# ruff: noqa: E501
+"""Generate and lint 14 original 30-40 s hazard awareness clips (R79.1 / R79.1b)."""
+
+from __future__ import annotations
+
+import json
+import math
+from pathlib import Path
+from typing import Any
+
+import jsonschema
+
+from ltl_pipeline.schema import REPO_ROOT
+
+CITIES_DIR = REPO_ROOT / "content" / "cities"
+HAZARD_DIR = REPO_ROOT / "content" / "hazard"
+HAZARD_SCHEMA = REPO_ROOT / "content" / "schemas" / "hazardclip.v0.schema.json"
+
+# 14 distinct scenarios (15 total scoring hazards -> 75 max points, matching 44/75 pass threshold)
+CLIP_SPECS: list[dict[str, Any]] = [
+    {
+        "id": "hz_01_parked_pedestrian",
+        "title": "Pedestrian steps out from behind a parked van",
+        "course": "suburb_practice",
+        "introText": "Quiet residential street with parked vans. Tap when you see a hazard start to develop.",
+        "durationS": 32,
+        "speedMps": 9.0,
+        "actorKind": "pedestrian",
+        "actorType": "cross_from_left",
+        "parkedKind": "van",
+        "hazards": [
+            {
+                "id": "h_ped_step_out",
+                "windowStartS": 11.0,
+                "windowEndS": 18.0,
+                "explanation": "A person steps out from behind a parked van; slow down early and be ready to stop.",
+            }
+        ],
+    },
+    {
+        "id": "hz_02_side_road_pullout",
+        "title": "Car noses out from a side road on the left",
+        "course": "suburb_practice",
+        "introText": "Suburban road with side junctions. Tap when a vehicle becomes a developing hazard.",
+        "durationS": 32,
+        "speedMps": 11.0,
+        "actorKind": "car",
+        "actorType": "side_pullout",
+        "hazards": [
+            {
+                "id": "h_side_pullout",
+                "windowStartS": 12.0,
+                "windowEndS": 19.0,
+                "explanation": "The car at the side road edges past the give way line into your path.",
+            }
+        ],
+    },
+    {
+        "id": "hz_03_bus_pulling_out",
+        "title": "Bus signals right to pull away from a stop",
+        "course": "wolverhampton",
+        "introText": "Town street with bus stops ahead. Tap when you see a hazard start to develop.",
+        "durationS": 34,
+        "speedMps": 10.0,
+        "actorKind": "bus",
+        "actorType": "bus_pullout",
+        "hazards": [
+            {
+                "id": "h_bus_signal",
+                "windowStartS": 13.0,
+                "windowEndS": 21.0,
+                "explanation": "Rule 223: the bus signals right to pull out; hold back and let it merge safely.",
+            }
+        ],
+    },
+    {
+        "id": "hz_04_cyclist_parked_car",
+        "title": "Cyclist pulls right past parked cars",
+        "course": "wolverhampton",
+        "introText": "Urban street with parked cars and cyclists. Tap when you spot the developing hazard.",
+        "durationS": 32,
+        "speedMps": 10.0,
+        "actorKind": "cyclist",
+        "actorType": "cyclist_swerve",
+        "parkedKind": "car",
+        "hazards": [
+            {
+                "id": "h_cyclist_swerve",
+                "windowStartS": 10.0,
+                "windowEndS": 17.0,
+                "explanation": "The cyclist moves out into your lane to pass a parked car; hold back behind them.",
+            }
+        ],
+    },
+    {
+        "id": "hz_05_car_door_opens",
+        "title": "Driver opens door into the road beside parked cars",
+        "course": "coventry",
+        "introText": "Busy town street with kerbside parking. Tap when you see a hazard developing.",
+        "durationS": 32,
+        "speedMps": 9.5,
+        "actorKind": "pedestrian",
+        "actorType": "door_open",
+        "parkedKind": "car",
+        "hazards": [
+            {
+                "id": "h_door_open",
+                "windowStartS": 12.0,
+                "windowEndS": 18.5,
+                "explanation": "Someone steps out on the traffic side of a parked car; leave at least one metre room.",
+            }
+        ],
+    },
+    {
+        "id": "hz_06_school_child_crossing",
+        "title": "Child runs toward the kerb near a school",
+        "course": "wolverhampton-test-area",
+        "introText": "Passing a school area at 20 mph. Tap when you spot a developing hazard.",
+        "durationS": 32,
+        "speedMps": 8.5,
+        "actorKind": "pedestrian",
+        "actorType": "cross_from_left",
+        "hazards": [
+            {
+                "id": "h_school_child",
+                "windowStartS": 11.0,
+                "windowEndS": 17.5,
+                "explanation": "Rule 208: watch the kerb near schools and slow down as a child moves toward the road.",
+            }
+        ],
+    },
+    {
+        "id": "hz_07_zebra_approach",
+        "title": "Pedestrian walks up to a zebra crossing",
+        "course": "coventry",
+        "introText": "Approaching a pedestrian crossing in town. Tap when you see the hazard developing.",
+        "durationS": 34,
+        "speedMps": 10.0,
+        "actorKind": "pedestrian",
+        "actorType": "cross_from_left",
+        "hazards": [
+            {
+                "id": "h_zebra_ped",
+                "windowStartS": 14.0,
+                "windowEndS": 21.0,
+                "explanation": "Rule 195: a pedestrian reaches the zebra crossing; slow down and prepare to stop.",
+            }
+        ],
+    },
+    {
+        "id": "hz_08_rural_blind_bend_cyclist",
+        "title": "Slow cyclist just beyond a rural bend",
+        "course": "rural_practice",
+        "introText": "Country lane with hedges and bends. Tap when you see a hazard start to develop.",
+        "durationS": 36,
+        "speedMps": 13.0,
+        "actorKind": "cyclist",
+        "actorType": "slow_ahead",
+        "hazards": [
+            {
+                "id": "h_rural_cyclist",
+                "windowStartS": 15.0,
+                "windowEndS": 22.0,
+                "explanation": "A slow cyclist appears ahead on a narrow lane; slow down and wait for a safe view to pass.",
+            }
+        ],
+    },
+    {
+        "id": "hz_09_oncoming_narrow_van",
+        "title": "Oncoming van squeezes past a parked car",
+        "course": "rural_practice",
+        "introText": "Narrow village road with oncoming traffic. Tap when a hazard starts to develop.",
+        "durationS": 34,
+        "speedMps": 11.0,
+        "actorKind": "van",
+        "actorType": "oncoming_squeeze",
+        "parkedKind": "car",
+        "hazards": [
+            {
+                "id": "h_oncoming_van",
+                "windowStartS": 12.0,
+                "windowEndS": 19.0,
+                "explanation": "An oncoming van pulls across the centre line past a parked car; ease off and give space.",
+            }
+        ],
+    },
+    {
+        "id": "hz_10_ring_road_lane_cut",
+        "title": "Car changes lane across your path without space",
+        "course": "ring_road_practice",
+        "introText": "Multi-lane ring road with busy traffic. Tap when you see a hazard developing.",
+        "durationS": 34,
+        "speedMps": 14.0,
+        "actorKind": "car",
+        "actorType": "lane_cut",
+        "hazards": [
+            {
+                "id": "h_lane_cut",
+                "windowStartS": 13.0,
+                "windowEndS": 20.0,
+                "explanation": "A car from the adjacent lane drifts into your gap; drop back to restore a two-second space.",
+            }
+        ],
+    },
+    {
+        "id": "hz_11_motorway_slow_lorry",
+        "title": "Slow vehicle ahead on the motorway approach",
+        "course": "m54-j2",
+        "introText": "Motorway lane driving at higher speed. Tap when you see a developing hazard.",
+        "durationS": 38,
+        "speedMps": 22.0,
+        "actorKind": "van",
+        "actorType": "slow_ahead",
+        "hazards": [
+            {
+                "id": "h_mwy_slow",
+                "windowStartS": 14.0,
+                "windowEndS": 22.0,
+                "explanation": "You are closing quickly on a slow goods van ahead; check mirrors and plan an early lane change.",
+            }
+        ],
+    },
+    {
+        "id": "hz_12_motorway_slip_merge",
+        "title": "Car joins from the left slip road",
+        "course": "m54-j2",
+        "introText": "Passing a motorway entry slip road. Tap when you spot the developing hazard.",
+        "durationS": 36,
+        "speedMps": 22.0,
+        "actorKind": "car",
+        "actorType": "side_pullout",
+        "hazards": [
+            {
+                "id": "h_slip_merge",
+                "windowStartS": 13.0,
+                "windowEndS": 20.0,
+                "explanation": "Rule 259: a vehicle is merging from the slip road; adjust speed or move right if clear.",
+            }
+        ],
+    },
+    {
+        "id": "hz_13_wet_queue_braking",
+        "title": "Lead car brakes hard for queuing traffic",
+        "course": "wolverhampton-test-area",
+        "introText": "Approach to a busy junction in town. Tap when you see a hazard developing.",
+        "durationS": 34,
+        "speedMps": 12.0,
+        "actorKind": "car",
+        "actorType": "slow_ahead",
+        "hazards": [
+            {
+                "id": "h_queue_brake",
+                "windowStartS": 14.0,
+                "windowEndS": 21.0,
+                "explanation": "Traffic ahead slows sharply for a queue; brake early to keep a safe stopping gap.",
+            }
+        ],
+    },
+    {
+        "id": "hz_14_double_hazard_town",
+        "title": "Bus pulls out and a pedestrian steps out",
+        "course": "wolverhampton",
+        "introText": "Busy high street with two developing hazards. Tap once as each hazard starts.",
+        "durationS": 42,
+        "speedMps": 9.5,
+        "actorKind": "bus",
+        "actorType": "double_hazard",
+        "parkedKind": "van",
+        "hazards": [
+            {
+                "id": "h_double_bus",
+                "windowStartS": 10.0,
+                "windowEndS": 16.5,
+                "explanation": "Rule 223: the bus signals to pull out from the kerb ahead.",
+            },
+            {
+                "id": "h_double_ped",
+                "windowStartS": 24.0,
+                "windowEndS": 31.0,
+                "explanation": "Rule 206: a pedestrian steps into the road past a parked van.",
+            },
+        ],
+    },
+]
+
+
+def _sample_course_path(course: str, duration_s: int, speed_mps: float) -> list[dict[str, Any]]:
+    """Build a continuous 1-second-step player path along a real roadpack.json path."""
+    rp = json.loads((CITIES_DIR / course / "roadpack.json").read_text(encoding="utf-8"))
+    links = rp["links"]
+    # Pick longest smooth link or chain of links
+    by_from: dict[str, list[dict[str, Any]]] = {}
+    for lk in links:
+        by_from.setdefault(lk["from"], []).append(lk)
+
+    def link_len(lk: dict[str, Any]) -> float:
+        g = lk["geometry"]
+        return sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(g, g[1:]))
+
+    best_chain: list[dict[str, Any]] = []
+    best_total = 0.0
+    for start_lk in sorted(links, key=link_len, reverse=True)[:30]:
+        chain = [start_lk]
+        total = link_len(start_lk)
+        cur = start_lk
+        for _ in range(8):
+            cands = [o for o in by_from.get(cur["to"], []) if o["id"] != cur["id"]]
+            if not cands:
+                break
+            nxt = max(cands, key=link_len)
+            chain.append(nxt)
+            total += link_len(nxt)
+            cur = nxt
+            if total >= duration_s * speed_mps + 20.0:
+                break
+        if total > best_total:
+            best_total = total
+            best_chain = chain
+        if total >= duration_s * speed_mps + 20.0:
+            break
+
+    # Concatenate polyline
+    raw_pts: list[list[float]] = []
+    for lk in best_chain:
+        for p in lk["geometry"]:
+            if not raw_pts or math.hypot(p[0] - raw_pts[-1][0], p[1] - raw_pts[-1][1]) > 0.2:
+                raw_pts.append(p)
+
+    # Resample at speed_mps * t, offset 1.6 m left of centreline
+    cum: list[float] = [0.0]
+    for a, b in zip(raw_pts, raw_pts[1:]):
+        cum.append(cum[-1] + math.hypot(b[0] - a[0], b[1] - a[1]))
+    max_dist = cum[-1]
+    actual_speed = min(speed_mps, max(5.0, (max_dist - 4.0) / max(1, duration_s)))
+
+    keyframes: list[dict[str, Any]] = []
+    for t in range(duration_s + 1):
+        d = min(max_dist - 1.0, t * actual_speed)
+        idx = 0
+        while idx + 1 < len(cum) - 1 and cum[idx + 1] < d:
+            idx += 1
+        a, b = raw_pts[idx], raw_pts[min(idx + 1, len(raw_pts) - 1)]
+        seg = max(1e-6, math.hypot(b[0] - a[0], b[1] - a[1]))
+        frac = max(0.0, min(1.0, (d - cum[idx]) / seg))
+        cx = a[0] + frac * (b[0] - a[0])
+        cz = a[1] + frac * (b[1] - a[1])
+        hdg_rad = math.atan2(b[0] - a[0], b[1] - a[1])
+        # Drive on left: left normal of (sin, cos) is (-cos, sin)
+        x = round(cx - math.cos(hdg_rad) * 1.6, 3)
+        z = round(cz + math.sin(hdg_rad) * 1.6, 3)
+        keyframes.append(
+            {
+                "t": float(t),
+                "x": x,
+                "z": z,
+                "headingDeg": round(math.degrees(hdg_rad), 2),
+                "speedMps": round(actual_speed, 2),
+                "indicator": "none",
+            }
+        )
+    return keyframes
+
+
+def _build_actors(spec: dict[str, Any], player: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    actors: list[dict[str, Any]] = []
+    h0 = spec["hazards"][0]
+    t_mid = int((h0["windowStartS"] + h0["windowEndS"]) / 2)
+    anchor = player[min(t_mid, len(player) - 1)]
+    rad = math.radians(anchor["headingDeg"])
+    lx, lz = -math.cos(rad), math.sin(rad)
+
+    if "parkedKind" in spec:
+        p_ref = player[max(0, t_mid - 2)]
+        prad = math.radians(p_ref["headingDeg"])
+        actors.append(
+            {
+                "id": "parked_1",
+                "kind": spec["parkedKind"],
+                "keyframes": [
+                    {
+                        "t": 0.0,
+                        "x": round(p_ref["x"] - math.cos(prad) * 2.2, 3),
+                        "z": round(p_ref["z"] + math.sin(prad) * 2.2, 3),
+                        "headingDeg": p_ref["headingDeg"],
+                        "speedMps": 0.0,
+                    }
+                ],
+            }
+        )
+
+    atype = spec["actorType"]
+    t_start = max(0, int(h0["windowStartS"]) - 2)
+    t_end = min(len(player) - 1, int(h0["windowEndS"]) + 3)
+
+    if atype in ("cross_from_left", "door_open"):
+        kfs = [
+            {"t": float(t_start), "x": round(anchor["x"] + lx * 4.0, 3), "z": round(anchor["z"] + lz * 4.0, 3), "headingDeg": round(anchor["headingDeg"] + 90, 2), "speedMps": 1.2},
+            {"t": float(t_mid), "x": round(anchor["x"] + lx * 1.2, 3), "z": round(anchor["z"] + lz * 1.2, 3), "headingDeg": round(anchor["headingDeg"] + 90, 2), "speedMps": 1.4},
+            {"t": float(t_end), "x": round(anchor["x"] - lx * 1.0, 3), "z": round(anchor["z"] - lz * 1.0, 3), "headingDeg": round(anchor["headingDeg"] + 90, 2), "speedMps": 1.0},
+        ]
+    elif atype in ("side_pullout", "bus_pullout", "lane_cut", "cyclist_swerve"):
+        kfs = [
+            {"t": float(t_start), "x": round(anchor["x"] + lx * 3.0, 3), "z": round(anchor["z"] + lz * 3.0, 3), "headingDeg": anchor["headingDeg"], "speedMps": 1.0},
+            {"t": float(t_mid), "x": round(anchor["x"] + lx * 0.5, 3), "z": round(anchor["z"] + lz * 0.5, 3), "headingDeg": anchor["headingDeg"], "speedMps": 5.0},
+            {"t": float(t_end), "x": round(player[t_end]["x"], 3), "z": round(player[t_end]["z"], 3), "headingDeg": player[t_end]["headingDeg"], "speedMps": 7.0},
+        ]
+    elif atype == "oncoming_squeeze":
+        kfs = [
+            {"t": float(t_start), "x": round(player[t_end]["x"] - lx * 3.2, 3), "z": round(player[t_end]["z"] - lz * 3.2, 3), "headingDeg": round(anchor["headingDeg"] + 180, 2), "speedMps": 9.0},
+            {"t": float(t_mid), "x": round(anchor["x"] - lx * 1.2, 3), "z": round(anchor["z"] - lz * 1.2, 3), "headingDeg": round(anchor["headingDeg"] + 180, 2), "speedMps": 8.0},
+            {"t": float(t_end), "x": round(player[t_start]["x"] - lx * 3.2, 3), "z": round(player[t_start]["z"] - lz * 3.2, 3), "headingDeg": round(anchor["headingDeg"] + 180, 2), "speedMps": 9.0},
+        ]
+    else:  # slow_ahead or double_hazard
+        kfs = [
+            {"t": float(t), "x": player[min(t + 3, len(player) - 1)]["x"], "z": player[min(t + 3, len(player) - 1)]["z"], "headingDeg": player[min(t + 3, len(player) - 1)]["headingDeg"], "speedMps": 4.5}
+            for t in range(t_start, t_end + 1, 2)
+        ]
+
+    actors.append({"id": "hazard_actor_1", "kind": spec["actorKind"], "keyframes": kfs})
+
+    if atype == "double_hazard" and len(spec["hazards"]) > 1:
+        h1 = spec["hazards"][1]
+        t2 = int((h1["windowStartS"] + h1["windowEndS"]) / 2)
+        a2 = player[min(t2, len(player) - 1)]
+        r2 = math.radians(a2["headingDeg"])
+        lx2, lz2 = -math.cos(r2), math.sin(r2)
+        actors.append(
+            {
+                "id": "hazard_actor_2",
+                "kind": "pedestrian",
+                "keyframes": [
+                    {"t": float(int(h1["windowStartS"]) - 1), "x": round(a2["x"] + lx2 * 3.5, 3), "z": round(a2["z"] + lz2 * 3.5, 3), "headingDeg": round(a2["headingDeg"] + 90, 2), "speedMps": 1.3},
+                    {"t": float(t2), "x": round(a2["x"] + lx2 * 0.8, 3), "z": round(a2["z"] + lz2 * 0.8, 3), "headingDeg": round(a2["headingDeg"] + 90, 2), "speedMps": 1.3},
+                ],
+            }
+        )
+    return actors
+
+
+def build_all_clips() -> list[Path]:
+    """Generate all 14 hazard awareness clips and remove the sample clip."""
+    HAZARD_DIR.mkdir(parents=True, exist_ok=True)
+    sample = HAZARD_DIR / "hz_sample_suburb.json"
+    if sample.is_file():
+        sample.unlink()
+
+    written: list[Path] = []
+    for spec in CLIP_SPECS:
+        player = _sample_course_path(spec["course"], spec["durationS"], spec["speedMps"])
+        actors = _build_actors(spec, player)
+        clip = {
+            "hazardClipFormatVersion": "0.1",
+            "id": spec["id"],
+            "title": spec["title"],
+            "course": spec["course"],
+            "introText": spec["introText"],
+            "durationS": spec["durationS"],
+            "player": player,
+            "actors": actors,
+            "hazards": spec["hazards"],
+        }
+        out_path = HAZARD_DIR / f"{spec['id']}.json"
+        out_path.write_text(json.dumps(clip, indent=2) + "\n", encoding="utf-8")
+        written.append(out_path)
+    return written
+
+
+def lint_hazard_clips() -> list[str]:
+    """Validate all clips in content/hazard/*.json against schema and timing rules."""
+    schema = json.loads(HAZARD_SCHEMA.read_text(encoding="utf-8"))
+    errors: list[str] = []
+    for path in sorted(HAZARD_DIR.glob("*.json")):
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        try:
+            jsonschema.validate(instance=doc, schema=schema)
+        except jsonschema.ValidationError as exc:
+            errors.append(f"{path.name}: schema error: {exc.message}")
+            continue
+        dur = doc["durationS"]
+        for h in doc["hazards"]:
+            if not (0 < h["windowStartS"] < h["windowEndS"] <= dur):
+                errors.append(f"{path.name}.{h['id']}: invalid window {h['windowStartS']}..{h['windowEndS']} for duration {dur}")
+    return errors
+
+
+if __name__ == "__main__":
+    paths = build_all_clips()
+    errs = lint_hazard_clips()
+    assert not errs, f"Hazard clip lint errors: {errs}"
+    print(f"Generated and validated {len(paths)} hazard clips.")

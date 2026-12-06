@@ -86,6 +86,21 @@ def collect_voice_and_narration_entries(
     if satnav_path.is_file():
         satnav_data = json.loads(satnav_path.read_text(encoding="utf-8"))
         entries.update(satnav_data.get("entries", {}))
+    smtm_path = REPO_ROOT / "content" / "virtual_test" / "show_me_tell_me.json"
+    if smtm_path.is_file():
+        smtm_data = json.loads(smtm_path.read_text(encoding="utf-8"))
+        for q in smtm_data.get("questions", []):
+            entries[f"voice.{q['id']}"] = q["question"]
+    examiner_path = REPO_ROOT / "content" / "virtual_test" / "examiner.json"
+    if examiner_path.is_file():
+        ex_data = json.loads(examiner_path.read_text(encoding="utf-8"))
+        entries.update(ex_data.get("entries", {}))
+    coach_path = REPO_ROOT / "content" / "coach" / "prompts.json"
+    if coach_path.is_file():
+        coach_data = json.loads(coach_path.read_text(encoding="utf-8"))
+        for p in coach_data.get("prompts", []):
+            if "full" in p.get("levels", []):
+                entries[f"voice.{p['id']}"] = p["text"]
     for lf in sorted(lessons_dir.glob("[0-9][0-9]-*.json")):
         lesson = json.loads(lf.read_text(encoding="utf-8"))
         lid = lesson["id"]
