@@ -14,50 +14,66 @@
       ],
       "answer": 0,
       "reason": "Rule 171: You must stop completely at a Stop sign.",
-      "ruleIds": ["GB.JCT.STOP_SIGN"],
-      "hcRule": "171"
+      "ruleIds": [
+        "GB.JCT.STOP_SIGN"
+      ],
+      "hcRule": "171",
+      "difficulty": 1,
+      "topic": "signals_and_signs"
     },
     {
       "id": "tc_ss_2",
       "question": "What shape are traffic signs that give orders?",
       "options": [
+        "Always diamond-shaped",
         "Mostly circular",
         "Always triangular",
-        "Always rectangular",
-        "Always diamond-shaped"
+        "Always rectangular"
       ],
-      "answer": 0,
+      "answer": 1,
       "reason": "Know Your Traffic Signs: Signs giving orders are mostly circular.",
-      "ruleIds": ["GB.JCT.STOP_SIGN"],
-      "hcRule": "103"
+      "ruleIds": [
+        "GB.JCT.STOP_SIGN"
+      ],
+      "hcRule": "103",
+      "difficulty": 2,
+      "topic": "signals_and_signs"
     },
     {
       "id": "tc_ss_3",
       "question": "What shape are warning signs on UK roads?",
       "options": [
-        "Triangular",
-        "Circular",
         "Octagonal",
-        "Square"
+        "Square",
+        "Triangular",
+        "Circular"
       ],
-      "answer": 0,
+      "answer": 2,
       "reason": "Know Your Traffic Signs: Warning signs are mostly triangular.",
-      "ruleIds": ["GB.SPD.ZONE_CHANGE"],
-      "hcRule": "103"
+      "ruleIds": [
+        "GB.SPD.ZONE_CHANGE"
+      ],
+      "hcRule": "103",
+      "difficulty": 3,
+      "topic": "signals_and_signs"
     },
     {
       "id": "tc_ss_4",
       "question": "What does a steady amber traffic light mean?",
       "options": [
-        "Stop behind the line unless stopping is unsafe",
         "Accelerate to clear the junction",
         "Go if the junction looks empty",
-        "Turn left only"
+        "Turn left only",
+        "Stop behind the line unless stopping is unsafe"
       ],
-      "answer": 0,
+      "answer": 3,
       "reason": "Rule 175: Stop on amber unless you are too close to stop safely.",
-      "ruleIds": ["GB.TL.AMBER"],
-      "hcRule": "175"
+      "ruleIds": [
+        "GB.TL.AMBER"
+      ],
+      "hcRule": "175",
+      "difficulty": 1,
+      "topic": "signals_and_signs"
     },
     {
       "id": "tc_ss_5",
@@ -70,50 +86,66 @@
       ],
       "answer": 0,
       "reason": "Rule 175: Red and amber still mean stop and wait for green.",
-      "ruleIds": ["GB.TL.RED"],
-      "hcRule": "175"
+      "ruleIds": [
+        "GB.TL.RED"
+      ],
+      "hcRule": "175",
+      "difficulty": 2,
+      "topic": "signals_and_signs"
     },
     {
       "id": "tc_ss_6",
       "question": "When may you enter a yellow box junction?",
       "options": [
+        "At any time under 10 mph",
         "Only when your exit road is clear",
         "Whenever the traffic light is green",
-        "To wait for a gap in any lane",
-        "At any time under 10 mph"
+        "To wait for a gap in any lane"
       ],
-      "answer": 0,
+      "answer": 1,
       "reason": "Rule 174: Do not enter a yellow box unless your exit is clear.",
-      "ruleIds": ["GB.JCT.BOX"],
-      "hcRule": "174"
+      "ruleIds": [
+        "GB.JCT.BOX"
+      ],
+      "hcRule": "174",
+      "difficulty": 3,
+      "topic": "signals_and_signs"
     },
     {
       "id": "tc_ss_7",
       "question": "What is the one exception when you may stop inside a yellow box junction?",
       "options": [
-        "When waiting to turn right and only oncoming traffic blocks you",
-        "When dropping off a passenger",
         "When answering a phone call",
-        "When turning left on red"
+        "When turning left on red",
+        "When waiting to turn right and only oncoming traffic blocks you",
+        "When dropping off a passenger"
       ],
-      "answer": 0,
+      "answer": 2,
       "reason": "Rule 174: You may wait in the box when turning right.",
-      "ruleIds": ["GB.JCT.BOX"],
-      "hcRule": "174"
+      "ruleIds": [
+        "GB.JCT.BOX"
+      ],
+      "hcRule": "174",
+      "difficulty": 1,
+      "topic": "signals_and_signs"
     },
     {
       "id": "tc_ss_8",
       "question": "When should you cancel your indicator after completing a turn?",
       "options": [
-        "Straight after the turn is finished",
         "One mile down the road",
         "Only at the next junction",
-        "Leave it on in town"
+        "Leave it on in town",
+        "Straight after the turn is finished"
       ],
-      "answer": 0,
+      "answer": 3,
       "reason": "Rule 103: Cancel indicators promptly so you do not mislead others.",
-      "ruleIds": ["GB.SIG.MISLEADING"],
-      "hcRule": "103"
+      "ruleIds": [
+        "GB.SIG.MISLEADING"
+      ],
+      "hcRule": "103",
+      "difficulty": 2,
+      "topic": "signals_and_signs"
     },
     {
       "id": "tc_ss_9",
@@ -126,22 +158,30 @@
       ],
       "answer": 0,
       "reason": "Rule 172: Give way to traffic on the main road.",
-      "ruleIds": ["GB.JCT.GIVE_WAY"],
-      "hcRule": "172"
+      "ruleIds": [
+        "GB.JCT.GIVE_WAY"
+      ],
+      "hcRule": "172",
+      "difficulty": 3,
+      "topic": "signals_and_signs"
     },
     {
       "id": "tc_ss_10",
       "question": "When pulling away from the kerb, when should you signal?",
       "options": [
+        "Use hazard lights instead",
         "Before moving off, if it helps other road users",
         "Only after entering the main lane",
-        "Never in daylight",
-        "Use hazard lights instead"
+        "Never in daylight"
       ],
-      "answer": 0,
+      "answer": 1,
       "reason": "Rule 103: Give clear signals in good time before moving off.",
-      "ruleIds": ["GB.SIG.TURN"],
-      "hcRule": "103"
+      "ruleIds": [
+        "GB.SIG.TURN"
+      ],
+      "hcRule": "103",
+      "difficulty": 1,
+      "topic": "signals_and_signs"
     }
   ]
 }

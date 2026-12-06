@@ -14,50 +14,66 @@
       ],
       "answer": 0,
       "reason": "Rule 129: Do not cross a solid white centre line to overtake moving traffic.",
-      "ruleIds": ["GB.POS.KEEP_LEFT"],
-      "hcRule": "129"
+      "ruleIds": [
+        "GB.POS.KEEP_LEFT"
+      ],
+      "hcRule": "129",
+      "difficulty": 1,
+      "topic": "road_markings"
     },
     {
       "id": "tc_rm_2",
       "question": "What do white zig-zag lines on both sides of a zebra crossing mean?",
       "options": [
+        "Cyclists must dismount",
         "No parking and no overtaking in the controlled area",
         "Slow down to 20 mph only",
-        "Waiting is allowed for up to 5 minutes",
-        "Cyclists must dismount"
+        "Waiting is allowed for up to 5 minutes"
       ],
-      "answer": 0,
+      "answer": 1,
       "reason": "Rule 191: Never park or overtake on crossing zig-zag lines.",
-      "ruleIds": ["GB.XNG.ZIGZAG_OVERTAKE"],
-      "hcRule": "191"
+      "ruleIds": [
+        "GB.XNG.ZIGZAG_OVERTAKE"
+      ],
+      "hcRule": "191",
+      "difficulty": 2,
+      "topic": "road_markings"
     },
     {
       "id": "tc_rm_3",
       "question": "What does a solid white line separating a cycle lane from the main lane mean?",
       "options": [
-        "Do not drive or park in the cycle lane during its operating hours",
-        "Drive in it whenever the main lane is full",
         "It marks a bus-only lane",
-        "It means cycles must give way to cars"
+        "It means cycles must give way to cars",
+        "Do not drive or park in the cycle lane during its operating hours",
+        "Drive in it whenever the main lane is full"
       ],
-      "answer": 0,
+      "answer": 2,
       "reason": "Rule 140: Keep out of a mandatory cycle lane with a solid white line.",
-      "ruleIds": ["GB.VRU.CYCLE_LANE_SOLID"],
-      "hcRule": "140"
+      "ruleIds": [
+        "GB.VRU.CYCLE_LANE_SOLID"
+      ],
+      "hcRule": "140",
+      "difficulty": 3,
+      "topic": "road_markings"
     },
     {
       "id": "tc_rm_4",
       "question": "What does a dashed white line beside a cycle lane mean?",
       "options": [
-        "Do not drive or park in it unless unavoidable",
         "Cars have priority inside the cycle lane",
         "It is only for motorcycles",
-        "You must stop before crossing it"
+        "You must stop before crossing it",
+        "Do not drive or park in it unless unavoidable"
       ],
-      "answer": 0,
+      "answer": 3,
       "reason": "Rule 140: Avoid driving in a broken-line cycle lane unless unavoidable.",
-      "ruleIds": ["GB.VRU.CYCLE_LANE_BROKEN"],
-      "hcRule": "140"
+      "ruleIds": [
+        "GB.VRU.CYCLE_LANE_BROKEN"
+      ],
+      "hcRule": "140",
+      "difficulty": 1,
+      "topic": "road_markings"
     },
     {
       "id": "tc_rm_5",
@@ -70,50 +86,66 @@
       ],
       "answer": 0,
       "reason": "Rule 141: A solid white line marks a bus lane you must stay out of.",
-      "ruleIds": ["GB.BUS.LANE_HOURS"],
-      "hcRule": "141"
+      "ruleIds": [
+        "GB.BUS.LANE_HOURS"
+      ],
+      "hcRule": "141",
+      "difficulty": 2,
+      "topic": "road_markings"
     },
     {
       "id": "tc_rm_6",
       "question": "When may you enter a yellow criss-cross box junction?",
       "options": [
+        "Never under any circumstances",
         "Only when your exit is clear, unless waiting to turn right",
         "Whenever the traffic light is green, even if your exit is blocked",
-        "Only when following a bus",
-        "Never under any circumstances"
+        "Only when following a bus"
       ],
-      "answer": 0,
+      "answer": 1,
       "reason": "Rule 174: Do not enter a box junction unless your exit is clear.",
-      "ruleIds": ["GB.JCT.BOX"],
-      "hcRule": "174"
+      "ruleIds": [
+        "GB.JCT.BOX"
+      ],
+      "hcRule": "174",
+      "difficulty": 3,
+      "topic": "road_markings"
     },
     {
       "id": "tc_rm_7",
       "question": "What do double broken white lines across your lane at a junction mean?",
       "options": [
-        "Give way to traffic on the major road",
-        "Come to a full stop even if clear",
         "No entry ahead",
-        "Box junction starts here"
+        "Box junction starts here",
+        "Give way to traffic on the major road",
+        "Come to a full stop even if clear"
       ],
-      "answer": 0,
+      "answer": 2,
       "reason": "Rule 172: Double broken lines mark a Give Way line.",
-      "ruleIds": ["GB.JCT.GIVE_WAY"],
-      "hcRule": "172"
+      "ruleIds": [
+        "GB.JCT.GIVE_WAY"
+      ],
+      "hcRule": "172",
+      "difficulty": 1,
+      "topic": "road_markings"
     },
     {
       "id": "tc_rm_8",
       "question": "What does a single solid white line across your lane at a Stop sign mean?",
       "options": [
-        "Stop completely behind the line before moving on",
         "Give way only if traffic is approaching",
         "Slow down to 10 mph and roll through",
-        "Wait only if a pedestrian is near"
+        "Wait only if a pedestrian is near",
+        "Stop completely behind the line before moving on"
       ],
-      "answer": 0,
+      "answer": 3,
       "reason": "Rule 171: Come to a complete stop behind the solid Stop line.",
-      "ruleIds": ["GB.JCT.STOP_SIGN"],
-      "hcRule": "171"
+      "ruleIds": [
+        "GB.JCT.STOP_SIGN"
+      ],
+      "hcRule": "171",
+      "difficulty": 2,
+      "topic": "road_markings"
     },
     {
       "id": "tc_rm_9",
@@ -126,22 +158,30 @@
       ],
       "answer": 0,
       "reason": "Rule 178: Stop at the first white line if the lights turn red.",
-      "ruleIds": ["GB.TL.ASL"],
-      "hcRule": "178"
+      "ruleIds": [
+        "GB.TL.ASL"
+      ],
+      "hcRule": "178",
+      "difficulty": 3,
+      "topic": "road_markings"
     },
     {
       "id": "tc_rm_10",
       "question": "What do double yellow lines beside the kerb mean?",
       "options": [
+        "A 20 mph speed zone",
         "No waiting or parking at any time",
         "Parking allowed on Sundays",
-        "Loading only for cars",
-        "A 20 mph speed zone"
+        "Loading only for cars"
       ],
-      "answer": 0,
+      "answer": 1,
       "reason": "Rule 238: Double yellow lines mean no waiting at any time.",
-      "ruleIds": ["GB.PARK.DOUBLE_YELLOW"],
-      "hcRule": "238"
+      "ruleIds": [
+        "GB.PARK.DOUBLE_YELLOW"
+      ],
+      "hcRule": "238",
+      "difficulty": 1,
+      "topic": "road_markings"
     }
   ]
 }

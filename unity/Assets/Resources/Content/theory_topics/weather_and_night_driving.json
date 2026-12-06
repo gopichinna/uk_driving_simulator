@@ -14,50 +14,66 @@
       ],
       "answer": 0,
       "reason": "Rule 126: Double your following distance to four seconds in the wet.",
-      "ruleIds": ["GB.DST.TWO_SECONDS"],
-      "hcRule": "126"
+      "ruleIds": [
+        "GB.DST.TWO_SECONDS"
+      ],
+      "hcRule": "126",
+      "difficulty": 1,
+      "topic": "weather_and_night_driving"
     },
     {
       "id": "tc_wn_2",
       "question": "When must you switch on headlights in reduced visibility?",
       "options": [
+        "Never in built-up areas",
         "When visibility drops below 100 metres, or at night",
         "Only after midnight",
-        "Only on motorways",
-        "Never in built-up areas"
+        "Only on motorways"
       ],
-      "answer": 0,
+      "answer": 1,
       "reason": "Rule 226: Use headlights when you cannot see for more than 100 metres.",
-      "ruleIds": ["GB.WX.LIGHTS_REDUCED_VIS"],
-      "hcRule": "226"
+      "ruleIds": [
+        "GB.WX.LIGHTS_REDUCED_VIS"
+      ],
+      "hcRule": "226",
+      "difficulty": 2,
+      "topic": "weather_and_night_driving"
     },
     {
       "id": "tc_wn_3",
       "question": "When may you use front or rear fog lights?",
       "options": [
-        "Only when visibility is seriously reduced below 100 metres",
-        "Whenever it is raining lightly",
         "Every night on country roads",
-        "In queues of slow city traffic"
+        "In queues of slow city traffic",
+        "Only when visibility is seriously reduced below 100 metres",
+        "Whenever it is raining lightly"
       ],
-      "answer": 0,
+      "answer": 2,
       "reason": "Rule 236: Only use fog lights when visibility is under 100 metres.",
-      "ruleIds": ["GB.WX.FOG_LIGHTS_MISUSE"],
-      "hcRule": "236"
+      "ruleIds": [
+        "GB.WX.FOG_LIGHTS_MISUSE"
+      ],
+      "hcRule": "236",
+      "difficulty": 3,
+      "topic": "weather_and_night_driving"
     },
     {
       "id": "tc_wn_4",
       "question": "What must you do with fog lights as soon as visibility improves?",
       "options": [
-        "Switch them off straight away",
         "Leave rear fog lights on until home",
         "Switch to full beam instead",
-        "Keep front fog lights on in town"
+        "Keep front fog lights on in town",
+        "Switch them off straight away"
       ],
-      "answer": 0,
+      "answer": 3,
       "reason": "Rule 236: Switch fog lights off once visibility improves to avoid dazzle.",
-      "ruleIds": ["GB.WX.FOG_LIGHTS_MISUSE"],
-      "hcRule": "236"
+      "ruleIds": [
+        "GB.WX.FOG_LIGHTS_MISUSE"
+      ],
+      "hcRule": "236",
+      "difficulty": 1,
+      "topic": "weather_and_night_driving"
     },
     {
       "id": "tc_wn_5",
@@ -70,50 +86,66 @@
       ],
       "answer": 0,
       "reason": "Rule 235: Always drive so you can stop within your sight distance.",
-      "ruleIds": ["GB.WX.FOG_STOPPING"],
-      "hcRule": "235"
+      "ruleIds": [
+        "GB.WX.FOG_STOPPING"
+      ],
+      "hcRule": "235",
+      "difficulty": 2,
+      "topic": "weather_and_night_driving"
     },
     {
       "id": "tc_wn_6",
       "question": "When driving at night with oncoming traffic ahead, which lights should you use?",
       "options": [
+        "Sidelights only",
         "Dipped headlights",
         "Full-beam headlights",
-        "Hazard warning lights",
-        "Sidelights only"
+        "Hazard warning lights"
       ],
-      "answer": 0,
+      "answer": 1,
       "reason": "Rule 114: Dip your headlights so you do not dazzle oncoming drivers.",
-      "ruleIds": ["GB.WX.LIGHTS_REDUCED_VIS"],
-      "hcRule": "114"
+      "ruleIds": [
+        "GB.WX.LIGHTS_REDUCED_VIS"
+      ],
+      "hcRule": "114",
+      "difficulty": 3,
+      "topic": "weather_and_night_driving"
     },
     {
       "id": "tc_wn_7",
       "question": "When following closely behind another vehicle at night, which headlights should you use?",
       "options": [
-        "Dipped headlights",
-        "Full-beam headlights",
         "Rear fog lights",
-        "No headlights"
+        "No headlights",
+        "Dipped headlights",
+        "Full-beam headlights"
       ],
-      "answer": 0,
+      "answer": 2,
       "reason": "Rule 114: Use dipped headlights behind another vehicle to avoid dazzle.",
-      "ruleIds": ["GB.WX.LIGHTS_REDUCED_VIS"],
-      "hcRule": "114"
+      "ruleIds": [
+        "GB.WX.LIGHTS_REDUCED_VIS"
+      ],
+      "hcRule": "114",
+      "difficulty": 1,
+      "topic": "weather_and_night_driving"
     },
     {
       "id": "tc_wn_8",
       "question": "Why should you not chase the tail lights of the car ahead in fog?",
       "options": [
-        "They give a false sense of speed and distance",
         "Tail lights are only used on motorways",
         "It uses more fuel",
-        "It dims your headlights"
+        "It dims your headlights",
+        "They give a false sense of speed and distance"
       ],
-      "answer": 0,
+      "answer": 3,
       "reason": "Rule 235: Do not hang onto tail lights in fog; keep a safe gap.",
-      "ruleIds": ["GB.WX.FOG_STOPPING"],
-      "hcRule": "235"
+      "ruleIds": [
+        "GB.WX.FOG_STOPPING"
+      ],
+      "hcRule": "235",
+      "difficulty": 2,
+      "topic": "weather_and_night_driving"
     },
     {
       "id": "tc_wn_9",
@@ -126,22 +158,30 @@
       ],
       "answer": 0,
       "reason": "Rule 230: Stopping distances can be ten times greater in ice and snow.",
-      "ruleIds": ["GB.DST.TWO_SECONDS"],
-      "hcRule": "230"
+      "ruleIds": [
+        "GB.DST.TWO_SECONDS"
+      ],
+      "hcRule": "230",
+      "difficulty": 3,
+      "topic": "weather_and_night_driving"
     },
     {
       "id": "tc_wn_10",
       "question": "If you feel the car aquaplaning in heavy surface water, what should you do?",
       "options": [
+        "Accelerate to clear the water",
         "Ease off the accelerator and hold the steering steady",
         "Brake hard immediately",
-        "Turn the wheel sharply left and right",
-        "Accelerate to clear the water"
+        "Turn the wheel sharply left and right"
       ],
-      "answer": 0,
+      "answer": 1,
       "reason": "Rule 227: Ease off the accelerator gently if tyres lose grip in water.",
-      "ruleIds": ["GB.WX.LIGHTS_REDUCED_VIS"],
-      "hcRule": "227"
+      "ruleIds": [
+        "GB.WX.LIGHTS_REDUCED_VIS"
+      ],
+      "hcRule": "227",
+      "difficulty": 1,
+      "topic": "weather_and_night_driving"
     }
   ]
 }

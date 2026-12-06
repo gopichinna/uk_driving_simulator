@@ -14,50 +14,66 @@
       ],
       "answer": 0,
       "reason": "Rule 170: Nobody has priority at an unmarked junction.",
-      "ruleIds": ["GB.JCT.GIVE_WAY"],
-      "hcRule": "170"
+      "ruleIds": [
+        "GB.JCT.GIVE_WAY"
+      ],
+      "hcRule": "170",
+      "difficulty": 1,
+      "topic": "junction_priority"
     },
     {
       "id": "tc_jp_2",
       "question": "What must you do when approaching a Give Way sign?",
       "options": [
+        "Speed up to merge ahead of approaching cars",
         "Give way to traffic on the main road",
         "Stop completely even when the road is clear",
-        "Sound your horn before emerging",
-        "Speed up to merge ahead of approaching cars"
+        "Sound your horn before emerging"
       ],
-      "answer": 0,
+      "answer": 1,
       "reason": "Rule 172: Yield to traffic on the major road at Give Way lines.",
-      "ruleIds": ["GB.JCT.GIVE_WAY"],
-      "hcRule": "172"
+      "ruleIds": [
+        "GB.JCT.GIVE_WAY"
+      ],
+      "hcRule": "172",
+      "difficulty": 2,
+      "topic": "junction_priority"
     },
     {
       "id": "tc_jp_3",
       "question": "What must you do at a red octagonal Stop sign?",
       "options": [
-        "Stop completely behind the solid white line before moving on",
-        "Slow to walking pace and roll out if clear",
         "Stop only if another car is visible",
-        "Flash your headlights before pulling out"
+        "Flash your headlights before pulling out",
+        "Stop completely behind the solid white line before moving on",
+        "Slow to walking pace and roll out if clear"
       ],
-      "answer": 0,
+      "answer": 2,
       "reason": "Rule 171: Come to a complete stop behind the line.",
-      "ruleIds": ["GB.JCT.STOP_SIGN"],
-      "hcRule": "171"
+      "ruleIds": [
+        "GB.JCT.STOP_SIGN"
+      ],
+      "hcRule": "171",
+      "difficulty": 3,
+      "topic": "junction_priority"
     },
     {
       "id": "tc_jp_4",
       "question": "You want to turn right into a side road. Who has priority?",
       "options": [
-        "Oncoming vehicles going straight ahead",
         "You have priority once you signal right",
         "The vehicle that reaches the junction first",
-        "Neither vehicle until one flashes its lights"
+        "Neither vehicle until one flashes its lights",
+        "Oncoming vehicles going straight ahead"
       ],
-      "answer": 0,
+      "answer": 3,
       "reason": "Rule 179: Give way to oncoming traffic when turning right.",
-      "ruleIds": ["GB.JCT.TURN_FAR_GAP"],
-      "hcRule": "179"
+      "ruleIds": [
+        "GB.JCT.TURN_FAR_GAP"
+      ],
+      "hcRule": "179",
+      "difficulty": 1,
+      "topic": "junction_priority"
     },
     {
       "id": "tc_jp_5",
@@ -70,50 +86,66 @@
       ],
       "answer": 0,
       "reason": "Rule H2: Give way to pedestrians crossing or waiting to cross.",
-      "ruleIds": ["GB.JCT.TURN_NEAR"],
-      "hcRule": "H2"
+      "ruleIds": [
+        "GB.JCT.TURN_NEAR"
+      ],
+      "hcRule": "H2",
+      "difficulty": 2,
+      "topic": "junction_priority"
     },
     {
       "id": "tc_jp_6",
       "question": "When turning left from a side road, what should you check before pulling out?",
       "options": [
+        "Only the mirror behind your car",
         "Traffic from the right, cyclists, and pedestrians crossing",
         "Only traffic approaching from your left",
-        "Only vehicles with headlights switched on",
-        "Only the mirror behind your car"
+        "Only vehicles with headlights switched on"
       ],
-      "answer": 0,
+      "answer": 1,
       "reason": "Rule 172: Look both ways for traffic, cyclists, and pedestrians.",
-      "ruleIds": ["GB.JCT.GIVE_WAY"],
-      "hcRule": "172"
+      "ruleIds": [
+        "GB.JCT.GIVE_WAY"
+      ],
+      "hcRule": "172",
+      "difficulty": 3,
+      "topic": "junction_priority"
     },
     {
       "id": "tc_jp_7",
       "question": "When may you enter a yellow criss-cross box junction to turn right?",
       "options": [
-        "When your exit road is clear and only oncoming traffic blocks you",
-        "Whenever the traffic light is green even if your exit is full",
         "Only if you are driving a bus or lorry",
-        "Never under any circumstances"
+        "Never under any circumstances",
+        "When your exit road is clear and only oncoming traffic blocks you",
+        "Whenever the traffic light is green even if your exit is full"
       ],
-      "answer": 0,
+      "answer": 2,
       "reason": "Rule 174: You may wait in a box junction to turn right.",
-      "ruleIds": ["GB.JCT.BOX"],
-      "hcRule": "174"
+      "ruleIds": [
+        "GB.JCT.BOX"
+      ],
+      "hcRule": "174",
+      "difficulty": 1,
+      "topic": "junction_priority"
     },
     {
       "id": "tc_jp_8",
       "question": "An oncoming driver flashes their headlights at a junction. What does this mean?",
       "options": [
-        "They are letting you know they are there, not always giving way",
         "You definitely have priority to pull out",
         "Their hazard lights are broken",
-        "You must stop immediately"
+        "You must stop immediately",
+        "They are letting you know they are there, not always giving way"
       ],
-      "answer": 0,
+      "answer": 3,
       "reason": "Rule 110: Flashing headlights only warns of presence, never assume priority.",
-      "ruleIds": ["GB.JCT.TURN_FAR_GAP"],
-      "hcRule": "110"
+      "ruleIds": [
+        "GB.JCT.TURN_FAR_GAP"
+      ],
+      "hcRule": "110",
+      "difficulty": 2,
+      "topic": "junction_priority"
     },
     {
       "id": "tc_jp_9",
@@ -126,22 +158,31 @@
       ],
       "answer": 0,
       "reason": "Rule 182: Signal in good time and keep left when turning left.",
-      "ruleIds": ["GB.POS.KEEP_LEFT", "GB.SIG.TIMELY"],
-      "hcRule": "182"
+      "ruleIds": [
+        "GB.POS.KEEP_LEFT",
+        "GB.SIG.TIMELY"
+      ],
+      "hcRule": "182",
+      "difficulty": 3,
+      "topic": "junction_priority"
     },
     {
       "id": "tc_jp_10",
       "question": "What should you do if a parked van blocks your view at a T-junction?",
       "options": [
+        "Reverse back down the side road",
         "Creep forward slowly until you can see clearly before emerging",
         "Pull out quickly so you clear the junction faster",
-        "Sound your horn and emerge without stopping",
-        "Reverse back down the side road"
+        "Sound your horn and emerge without stopping"
       ],
-      "answer": 0,
+      "answer": 1,
       "reason": "Rule 172: Edge forward gently when sightlines are blocked.",
-      "ruleIds": ["GB.JCT.GIVE_WAY"],
-      "hcRule": "172"
+      "ruleIds": [
+        "GB.JCT.GIVE_WAY"
+      ],
+      "hcRule": "172",
+      "difficulty": 1,
+      "topic": "junction_priority"
     }
   ]
 }

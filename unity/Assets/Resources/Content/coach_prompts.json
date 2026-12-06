@@ -1,0 +1,110 @@
+{
+  "coachPromptsFormatVersion": "0.1",
+  "country": "GB",
+  "language": "en",
+  "levels": {
+    "full": {
+      "description": "All 10 proactive prompts enabled at full approach distance (75-90 m).",
+      "fadeRule": "Step down to light after 3 consecutive clean approaches per rule group."
+    },
+    "light": {
+      "description": "Only critical junction, roundabout, crossing, and cyclist prompts at shorter distance (45-50 m).",
+      "fadeRule": "Step down to off once all rules in the current stage reach mastery."
+    },
+    "off": {
+      "description": "Silent during mock tests and mastered free-drive sessions."
+    }
+  },
+  "prompts": [
+    {
+      "id": "coach.junction",
+      "situation": "Approaching a junction",
+      "distanceM": 75,
+      "timeS": 5.0,
+      "text": "Junction ahead. Check mirrors, signal early, and look both ways.",
+      "ruleIds": ["GB.JCT.GIVE_WAY", "GB.OBS.MSM", "GB.SIG.TIMELY"],
+      "levels": ["full", "light"]
+    },
+    {
+      "id": "coach.roundabout",
+      "situation": "Approaching a roundabout",
+      "distanceM": 90,
+      "timeS": 6.0,
+      "text": "Roundabout ahead. Pick your lane early and give way right.",
+      "ruleIds": ["GB.RBT.GIVE_WAY_RIGHT", "GB.RBT.APPROACH_LANE"],
+      "levels": ["full", "light"]
+    },
+    {
+      "id": "coach.crossing",
+      "situation": "Approaching a pedestrian crossing",
+      "distanceM": 45,
+      "timeS": 4.0,
+      "text": "Crossing ahead. Scan both kerbs and be ready to stop.",
+      "ruleIds": ["GB.XNG.ZEBRA", "GB.XNG.LIGHT_CROSSINGS"],
+      "levels": ["full", "light"]
+    },
+    {
+      "id": "coach.lane_change",
+      "situation": "Changing lanes",
+      "distanceM": 50,
+      "timeS": 4.0,
+      "text": "Check mirrors, swipe to check your blind spot, then signal.",
+      "ruleIds": ["GB.OBS.LANE_CHANGE", "GB.SIG.TIMELY"],
+      "levels": ["full"]
+    },
+    {
+      "id": "coach.bend",
+      "situation": "Approaching a sharp bend",
+      "distanceM": 70,
+      "timeS": 4.5,
+      "text": "Sharp bend ahead. Ease off early and keep left.",
+      "ruleIds": ["GB.RUR.COUNTRY_BENDS", "GB.SPD.APPROPRIATE"],
+      "levels": ["full"]
+    },
+    {
+      "id": "coach.school_zone",
+      "situation": "Approaching a school zone",
+      "distanceM": 90,
+      "timeS": 6.0,
+      "text": "School zone ahead. Slow down and watch for children crossing.",
+      "ruleIds": ["GB.SCH.SLOW", "GB.SCH.CHILD_STEPS_OUT"],
+      "levels": ["full", "light"]
+    },
+    {
+      "id": "coach.bus_stop",
+      "situation": "Approaching a bus stop",
+      "distanceM": 55,
+      "timeS": 4.0,
+      "text": "Bus ahead. Watch for its right indicator and give way.",
+      "ruleIds": ["GB.BUS.PULLING_OUT", "GB.HAZ.BUS_PULL_OUT"],
+      "levels": ["full"]
+    },
+    {
+      "id": "coach.cyclist_ahead",
+      "situation": "Approaching a cyclist ahead",
+      "distanceM": 60,
+      "timeS": 4.5,
+      "text": "Cyclist ahead. Hold back or leave at least 1.5 metres.",
+      "ruleIds": ["GB.VRU.PASS_CYCLIST", "GB.HAZ.CYCLIST_PASS_PARKED"],
+      "levels": ["full", "light"]
+    },
+    {
+      "id": "coach.overtaking",
+      "situation": "Preparing to overtake",
+      "distanceM": 65,
+      "timeS": 4.5,
+      "text": "Wait for a clear view and solid-line rules before passing.",
+      "ruleIds": ["GB.OVT.UNSAFE_PLACE", "GB.OVT.DOUBLE_WHITE"],
+      "levels": ["full"]
+    },
+    {
+      "id": "coach.dual_carriageway",
+      "situation": "Driving on a dual carriageway",
+      "distanceM": 90,
+      "timeS": 5.0,
+      "text": "Keep in the left lane unless overtaking another vehicle.",
+      "ruleIds": ["GB.POS.DUAL_KEEP_LEFT", "GB.SPD.NATIONAL_LIMIT"],
+      "levels": ["full"]
+    }
+  ]
+}

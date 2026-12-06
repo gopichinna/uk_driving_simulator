@@ -1,0 +1,32 @@
+{
+  "scenarioFormatVersion": "0.1",
+  "scenarioId": "s5_est_suburb_30",
+  "course": "suburb_practice",
+  "anchor": "join",
+  "durationS": 35,
+  "difficulty": 2,
+  "events": [
+    {
+      "type": "examiner",
+      "atS": 4,
+      "key": "examiner.estop.brief"
+    },
+    {
+      "type": "emergency_stop",
+      "atS": 13
+    },
+    {
+      "type": "examiner",
+      "atS": 24,
+      "key": "examiner.estop.complete"
+    },
+    {
+      "type": "traffic_density",
+      "value": 0.1
+    },
+    {
+      "type": "finish_after_s",
+      "seconds": 35
+    }
+  ]
+}

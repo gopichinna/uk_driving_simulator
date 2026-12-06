@@ -17,55 +17,63 @@
       "ruleIds": [
         "GB.SPD.ZONE_CHANGE"
       ],
-      "hcRule": "124"
+      "hcRule": "124",
+      "difficulty": 1,
+      "topic": "speed_limits_and_zones"
     },
     {
       "id": "tc_sz_2",
       "question": "What is the national speed limit for cars on a single carriageway?",
       "options": [
+        "40 mph",
         "60 mph",
         "70 mph",
-        "50 mph",
-        "40 mph"
+        "50 mph"
       ],
-      "answer": 0,
+      "answer": 1,
       "reason": "Rule 124: Cars have a 60 mph national limit on single carriageways.",
       "ruleIds": [
         "GB.SPD.OVER_LIMIT"
       ],
-      "hcRule": "124"
+      "hcRule": "124",
+      "difficulty": 2,
+      "topic": "speed_limits_and_zones"
     },
     {
       "id": "tc_sz_3",
       "question": "What is the national speed limit for cars on a dual carriageway?",
       "options": [
-        "70 mph",
-        "60 mph",
         "50 mph",
-        "80 mph"
+        "80 mph",
+        "70 mph",
+        "60 mph"
       ],
-      "answer": 0,
+      "answer": 2,
       "reason": "Rule 124: Cars have a 70 mph national limit on dual carriageways.",
       "ruleIds": [
         "GB.SPD.OVER_LIMIT"
       ],
-      "hcRule": "124"
+      "hcRule": "124",
+      "difficulty": 3,
+      "topic": "speed_limits_and_zones"
     },
     {
       "id": "tc_sz_4",
       "question": "What limit normally applies on a street with street lights and no speed signs?",
       "options": [
-        "30 mph (or 20 mph in Wales)",
         "40 mph",
         "50 mph",
-        "60 mph"
+        "60 mph",
+        "30 mph (or 20 mph in Wales)"
       ],
-      "answer": 0,
+      "answer": 3,
       "reason": "Rule 124: Street lights indicate 30 mph unless signed otherwise (20 mph in Wales).",
       "ruleIds": [
         "GB.SPD.OVER_LIMIT"
       ],
-      "hcRule": "124"
+      "hcRule": "124",
+      "difficulty": 1,
+      "topic": "speed_limits_and_zones"
     },
     {
       "id": "tc_sz_5",
@@ -81,55 +89,63 @@
       "ruleIds": [
         "GB.SCH.SLOW"
       ],
-      "hcRule": "208"
+      "hcRule": "208",
+      "difficulty": 2,
+      "topic": "speed_limits_and_zones"
     },
     {
       "id": "tc_sz_6",
       "question": "What does a white circle with a black diagonal stripe mean?",
       "options": [
+        "End of dual carriageway",
         "National speed limit applies",
         "No entry",
-        "20 mph zone",
-        "End of dual carriageway"
+        "20 mph zone"
       ],
-      "answer": 0,
+      "answer": 1,
       "reason": "Rule 124: The white circle with black stripe means national speed limit.",
       "ruleIds": [
         "GB.SPD.OVER_LIMIT"
       ],
-      "hcRule": "124"
+      "hcRule": "124",
+      "difficulty": 3,
+      "topic": "speed_limits_and_zones"
     },
     {
       "id": "tc_sz_7",
       "question": "Why must you treat speed limits as a maximum, not a target?",
       "options": [
-        "Wet roads, bends, or pedestrians often need slower speeds",
-        "Cars run better faster",
         "Signs only apply in town",
-        "Limits change every mile"
+        "Limits change every mile",
+        "Wet roads, bends, or pedestrians often need slower speeds",
+        "Cars run better faster"
       ],
-      "answer": 0,
+      "answer": 2,
       "reason": "Rule 124: Always match your speed to road and weather conditions.",
       "ruleIds": [
         "GB.SPD.OVER_LIMIT"
       ],
-      "hcRule": "124"
+      "hcRule": "124",
+      "difficulty": 1,
+      "topic": "speed_limits_and_zones"
     },
     {
       "id": "tc_sz_8",
       "question": "How far ahead should you start easing off when you spot a lower speed sign?",
       "options": [
-        "Early enough to coast smoothly to the new speed before the sign",
         "Right under the sign",
         "After passing the sign",
-        "Only if a camera is visible"
+        "Only if a camera is visible",
+        "Early enough to coast smoothly to the new speed before the sign"
       ],
-      "answer": 0,
+      "answer": 3,
       "reason": "Rule 124: Brake or ease off early before the terminal sign.",
       "ruleIds": [
         "GB.SPD.ZONE_CHANGE"
       ],
-      "hcRule": "124"
+      "hcRule": "124",
+      "difficulty": 2,
+      "topic": "speed_limits_and_zones"
     },
     {
       "id": "tc_sz_9",
@@ -145,23 +161,27 @@
       "ruleIds": [
         "GB.SPD.OVER_LIMIT"
       ],
-      "hcRule": "126"
+      "hcRule": "126",
+      "difficulty": 3,
+      "topic": "speed_limits_and_zones"
     },
     {
       "id": "tc_sz_10",
       "question": "Where can small repeater speed signs be placed?",
       "options": [
+        "Never inside towns",
         "Along roads with limits other than the default street-lit limit",
         "Only at motorway exits",
-        "Only on roundabouts",
-        "Never inside towns"
+        "Only on roundabouts"
       ],
-      "answer": 0,
+      "answer": 1,
       "reason": "Rule 124: Repeaters remind drivers of limits like 20, 40, or 50 mph.",
       "ruleIds": [
         "GB.SPD.ZONE_CHANGE"
       ],
-      "hcRule": "124"
+      "hcRule": "124",
+      "difficulty": 1,
+      "topic": "speed_limits_and_zones"
     }
   ]
 }

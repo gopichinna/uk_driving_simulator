@@ -14,50 +14,66 @@
       ],
       "answer": 0,
       "reason": "Rule 103: Warning signs are triangular with a red border.",
-      "ruleIds": ["GB.SPD.ZONE_CHANGE"],
-      "hcRule": "103"
+      "ruleIds": [
+        "GB.SPD.ZONE_CHANGE"
+      ],
+      "hcRule": "103",
+      "difficulty": 1,
+      "topic": "warning_signs"
     },
     {
       "id": "tc_ws_2",
       "question": "A triangular sign shows two children walking. What does it warn you about?",
       "options": [
+        "A bus lane ahead",
         "A school or playground ahead where children may cross",
         "A pedestrian-only street you cannot enter",
-        "A zebra crossing 5 metres ahead",
-        "A bus lane ahead"
+        "A zebra crossing 5 metres ahead"
       ],
-      "answer": 0,
+      "answer": 1,
       "reason": "Rule 208: Slow down and watch for children near schools.",
-      "ruleIds": ["GB.SCH.SLOW"],
-      "hcRule": "208"
+      "ruleIds": [
+        "GB.SCH.SLOW"
+      ],
+      "hcRule": "208",
+      "difficulty": 2,
+      "topic": "warning_signs"
     },
     {
       "id": "tc_ws_3",
       "question": "A triangular sign shows three arrows forming a circle. What is ahead?",
       "options": [
-        "A roundabout ahead",
-        "A one-way street",
         "A sharp bend to the right",
-        "A mini-roundabout only for buses"
+        "A mini-roundabout only for buses",
+        "A roundabout ahead",
+        "A one-way street"
       ],
-      "answer": 0,
+      "answer": 2,
       "reason": "Rule 184: Prepare early and slow down for the roundabout ahead.",
-      "ruleIds": ["GB.RBT.GIVE_WAY_RIGHT"],
-      "hcRule": "184"
+      "ruleIds": [
+        "GB.RBT.GIVE_WAY_RIGHT"
+      ],
+      "hcRule": "184",
+      "difficulty": 3,
+      "topic": "warning_signs"
     },
     {
       "id": "tc_ws_4",
       "question": "A triangular sign shows a black bend curving to the left. What should you do?",
       "options": [
-        "Slow down before the bend and stay in your lane",
         "Speed up to clear the bend faster",
         "Move into the right lane before turning",
-        "Sound your horn at every bend"
+        "Sound your horn at every bend",
+        "Slow down before the bend and stay in your lane"
       ],
-      "answer": 0,
+      "answer": 3,
       "reason": "Rule 154: Reduce speed before a sharp bend.",
-      "ruleIds": ["GB.SPD.OVER_LIMIT"],
-      "hcRule": "154"
+      "ruleIds": [
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "hcRule": "154",
+      "difficulty": 1,
+      "topic": "warning_signs"
     },
     {
       "id": "tc_ws_5",
@@ -70,50 +86,66 @@
       ],
       "answer": 0,
       "reason": "Rule 211: Look out for cyclists at junctions and crossings.",
-      "ruleIds": ["GB.VRU.PASS_CYCLIST"],
-      "hcRule": "211"
+      "ruleIds": [
+        "GB.VRU.PASS_CYCLIST"
+      ],
+      "hcRule": "211",
+      "difficulty": 2,
+      "topic": "warning_signs"
     },
     {
       "id": "tc_ws_6",
       "question": "A triangular sign shows a red, amber, and green traffic light. What is ahead?",
       "options": [
+        "A motorway exit ahead",
         "Traffic lights ahead",
         "A zebra crossing ahead",
-        "A level crossing with no lights",
-        "A motorway exit ahead"
+        "A level crossing with no lights"
       ],
-      "answer": 0,
+      "answer": 1,
       "reason": "Rule 175: Be ready to stop if the lights ahead turn red.",
-      "ruleIds": ["GB.TL.RED"],
-      "hcRule": "175"
+      "ruleIds": [
+        "GB.TL.RED"
+      ],
+      "hcRule": "175",
+      "difficulty": 3,
+      "topic": "warning_signs"
     },
     {
       "id": "tc_ws_7",
       "question": "A triangular sign shows a road narrowing on both sides. What should you do?",
       "options": [
-        "Hold back if needed and leave space for oncoming traffic",
-        "Overtake slower cars before the road narrows",
         "Drive on the pavement to pass",
-        "Flash your headlights to claim priority"
+        "Flash your headlights to claim priority",
+        "Hold back if needed and leave space for oncoming traffic",
+        "Overtake slower cars before the road narrows"
       ],
-      "answer": 0,
+      "answer": 2,
       "reason": "Rule 163: Do not overtake where the road narrows.",
-      "ruleIds": ["GB.GAP.TWO_SECOND"],
-      "hcRule": "163"
+      "ruleIds": [
+        "GB.GAP.TWO_SECOND"
+      ],
+      "hcRule": "163",
+      "difficulty": 1,
+      "topic": "warning_signs"
     },
     {
       "id": "tc_ws_8",
       "question": "A triangular sign shows a black car skidding on wavy lines. What is the warning?",
       "options": [
-        "The road surface may be slippery ahead",
         "A sharp turn to the right",
         "A steep hill downwards",
-        "Loose chippings only"
+        "Loose chippings only",
+        "The road surface may be slippery ahead"
       ],
-      "answer": 0,
+      "answer": 3,
       "reason": "Rule 227: Leave extra space and brake gently on slippery roads.",
-      "ruleIds": ["GB.GAP.TWO_SECOND"],
-      "hcRule": "227"
+      "ruleIds": [
+        "GB.GAP.TWO_SECOND"
+      ],
+      "hcRule": "227",
+      "difficulty": 2,
+      "topic": "warning_signs"
     },
     {
       "id": "tc_ws_9",
@@ -126,22 +158,30 @@
       ],
       "answer": 0,
       "reason": "Rule 195: Watch for pedestrians waiting to cross at the zebra ahead.",
-      "ruleIds": ["GB.XNG.ZEBRA"],
-      "hcRule": "195"
+      "ruleIds": [
+        "GB.XNG.ZEBRA"
+      ],
+      "hcRule": "195",
+      "difficulty": 3,
+      "topic": "warning_signs"
     },
     {
       "id": "tc_ws_10",
       "question": "A triangular sign shows a white cross with a thick vertical line. What is ahead?",
       "options": [
+        "A motorway service area",
         "A crossroads where you are on the priority road",
         "A hospital ahead",
-        "A no-entry junction",
-        "A motorway service area"
+        "A no-entry junction"
       ],
-      "answer": 0,
+      "answer": 1,
       "reason": "Rule 170: Watch for traffic emerging from the side roads.",
-      "ruleIds": ["GB.JCT.GIVE_WAY"],
-      "hcRule": "170"
+      "ruleIds": [
+        "GB.JCT.GIVE_WAY"
+      ],
+      "hcRule": "170",
+      "difficulty": 1,
+      "topic": "warning_signs"
     }
   ]
 }
