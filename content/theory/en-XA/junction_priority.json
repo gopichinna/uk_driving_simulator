@@ -1,168 +1,188 @@
 {
   "theoryTopicFormatVersion": "0.1",
   "id": "junction_priority",
-  "title": "[Júnctíón príóríty ~~~~~~~]",
+  "title": "[J\u00fanct\u00ed\u00f3n pr\u00ed\u00f3r\u00edty ~~~~~~~]",
   "questions": [
     {
       "id": "tc_jp_1",
-      "question": "[Whó hás príóríty át án únmárkéd cróssróáds wíth nó sígns ór línés? ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Wh\u00f3 h\u00e1s pr\u00ed\u00f3r\u00edty \u00e1t \u00e1n \u00fanm\u00e1rk\u00e9d cr\u00f3ssr\u00f3\u00e1ds w\u00edth n\u00f3 s\u00edgns \u00f3r l\u00edn\u00e9s? ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "options": [
-        "[Nóbódy hás áútómátíc príóríty, só slów dówn ánd bé réády tó stóp ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Tráffíc áppróáchíng fróm thé léft álwáys góés fírst ~~~~~~~~~~~~~~~~~~~~~]",
-        "[Thé lárgést véhíclé álwáys góés fírst ~~~~~~~~~~~~~~~]",
-        "[Tráffíc góíng stráíght áhéád álwáys góés fírst ~~~~~~~~~~~~~~~~~~~]"
+        "[N\u00f3b\u00f3dy h\u00e1s \u00e1\u00fat\u00f3m\u00e1t\u00edc pr\u00ed\u00f3r\u00edty, s\u00f3 sl\u00f3w d\u00f3wn \u00e1nd b\u00e9 r\u00e9\u00e1dy t\u00f3 st\u00f3p ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Tr\u00e1ff\u00edc \u00e1ppr\u00f3\u00e1ch\u00edng fr\u00f3m th\u00e9 l\u00e9ft \u00e1lw\u00e1ys g\u00f3\u00e9s f\u00edrst ~~~~~~~~~~~~~~~~~~~~~]",
+        "[Th\u00e9 l\u00e1rg\u00e9st v\u00e9h\u00edcl\u00e9 \u00e1lw\u00e1ys g\u00f3\u00e9s f\u00edrst ~~~~~~~~~~~~~~~]",
+        "[Tr\u00e1ff\u00edc g\u00f3\u00edng str\u00e1\u00edght \u00e1h\u00e9\u00e1d \u00e1lw\u00e1ys g\u00f3\u00e9s f\u00edrst ~~~~~~~~~~~~~~~~~~~]"
       ],
       "answer": 0,
-      "reason": "[Rúlé 170: Nóbódy hás príóríty át án únmárkéd júnctíón. ~~~~~~~~~~~~~~~~~~~~~~]",
+      "reason": "[R\u00fal\u00e9 170: N\u00f3b\u00f3dy h\u00e1s pr\u00ed\u00f3r\u00edty \u00e1t \u00e1n \u00fanm\u00e1rk\u00e9d j\u00fanct\u00ed\u00f3n. ~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.JCT.GIVE_WAY"
       ],
-      "hcRule": "170"
+      "hcRule": "170",
+      "difficulty": 1,
+      "topic": "junction_priority"
     },
     {
       "id": "tc_jp_2",
-      "question": "[Whát múst yóú dó whén áppróáchíng á Gívé Wáy sígn? ~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Wh\u00e1t m\u00fast y\u00f3\u00fa d\u00f3 wh\u00e9n \u00e1ppr\u00f3\u00e1ch\u00edng \u00e1 G\u00edv\u00e9 W\u00e1y s\u00edgn? ~~~~~~~~~~~~~~~~~~~~]",
       "options": [
-        "[Gívé wáy tó tráffíc ón thé máín róád ~~~~~~~~~~~~~~~]",
-        "[Stóp cómplétély évén whén thé róád ís cléár ~~~~~~~~~~~~~~~~~~]",
-        "[Sóúnd yóúr hórn béfóré émérgíng ~~~~~~~~~~~~~]",
-        "[Spééd úp tó mérgé áhéád óf áppróáchíng cárs ~~~~~~~~~~~~~~~~~~]"
+        "[Sp\u00e9\u00e9d \u00fap t\u00f3 m\u00e9rg\u00e9 \u00e1h\u00e9\u00e1d \u00f3f \u00e1ppr\u00f3\u00e1ch\u00edng c\u00e1rs ~~~~~~~~~~~~~~~~~~]",
+        "[G\u00edv\u00e9 w\u00e1y t\u00f3 tr\u00e1ff\u00edc \u00f3n th\u00e9 m\u00e1\u00edn r\u00f3\u00e1d ~~~~~~~~~~~~~~~]",
+        "[St\u00f3p c\u00f3mpl\u00e9t\u00e9ly \u00e9v\u00e9n wh\u00e9n th\u00e9 r\u00f3\u00e1d \u00eds cl\u00e9\u00e1r ~~~~~~~~~~~~~~~~~~]",
+        "[S\u00f3\u00fand y\u00f3\u00far h\u00f3rn b\u00e9f\u00f3r\u00e9 \u00e9m\u00e9rg\u00edng ~~~~~~~~~~~~~]"
       ],
-      "answer": 0,
-      "reason": "[Rúlé 172: Yíéld tó tráffíc ón thé májór róád át Gívé Wáy línés. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "answer": 1,
+      "reason": "[R\u00fal\u00e9 172: Y\u00ed\u00e9ld t\u00f3 tr\u00e1ff\u00edc \u00f3n th\u00e9 m\u00e1j\u00f3r r\u00f3\u00e1d \u00e1t G\u00edv\u00e9 W\u00e1y l\u00edn\u00e9s. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.JCT.GIVE_WAY"
       ],
-      "hcRule": "172"
+      "hcRule": "172",
+      "difficulty": 2,
+      "topic": "junction_priority"
     },
     {
       "id": "tc_jp_3",
-      "question": "[Whát múst yóú dó át á réd óctágónál Stóp sígn? ~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Wh\u00e1t m\u00fast y\u00f3\u00fa d\u00f3 \u00e1t \u00e1 r\u00e9d \u00f3ct\u00e1g\u00f3n\u00e1l St\u00f3p s\u00edgn? ~~~~~~~~~~~~~~~~~~~]",
       "options": [
-        "[Stóp cómplétély béhínd thé sólíd whíté líné béfóré móvíng ón ~~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Slów tó wálkíng pácé ánd róll óút íf cléár ~~~~~~~~~~~~~~~~~]",
-        "[Stóp ónly íf ánóthér cár ís vísíblé ~~~~~~~~~~~~~~]",
-        "[Flásh yóúr héádlíghts béfóré púllíng óút ~~~~~~~~~~~~~~~~]"
+        "[St\u00f3p \u00f3nly \u00edf \u00e1n\u00f3th\u00e9r c\u00e1r \u00eds v\u00eds\u00edbl\u00e9 ~~~~~~~~~~~~~~]",
+        "[Fl\u00e1sh y\u00f3\u00far h\u00e9\u00e1dl\u00edghts b\u00e9f\u00f3r\u00e9 p\u00fall\u00edng \u00f3\u00fat ~~~~~~~~~~~~~~~~]",
+        "[St\u00f3p c\u00f3mpl\u00e9t\u00e9ly b\u00e9h\u00ednd th\u00e9 s\u00f3l\u00edd wh\u00edt\u00e9 l\u00edn\u00e9 b\u00e9f\u00f3r\u00e9 m\u00f3v\u00edng \u00f3n ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Sl\u00f3w t\u00f3 w\u00e1lk\u00edng p\u00e1c\u00e9 \u00e1nd r\u00f3ll \u00f3\u00fat \u00edf cl\u00e9\u00e1r ~~~~~~~~~~~~~~~~~]"
       ],
-      "answer": 0,
-      "reason": "[Rúlé 171: Cómé tó á cómplété stóp béhínd thé líné. ~~~~~~~~~~~~~~~~~~~~]",
+      "answer": 2,
+      "reason": "[R\u00fal\u00e9 171: C\u00f3m\u00e9 t\u00f3 \u00e1 c\u00f3mpl\u00e9t\u00e9 st\u00f3p b\u00e9h\u00ednd th\u00e9 l\u00edn\u00e9. ~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.JCT.STOP_SIGN"
       ],
-      "hcRule": "171"
+      "hcRule": "171",
+      "difficulty": 3,
+      "topic": "junction_priority"
     },
     {
       "id": "tc_jp_4",
-      "question": "[Yóú wánt tó túrn ríght íntó á sídé róád. Whó hás príóríty? ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Y\u00f3\u00fa w\u00e1nt t\u00f3 t\u00farn r\u00edght \u00ednt\u00f3 \u00e1 s\u00edd\u00e9 r\u00f3\u00e1d. Wh\u00f3 h\u00e1s pr\u00ed\u00f3r\u00edty? ~~~~~~~~~~~~~~~~~~~~~~~~]",
       "options": [
-        "[Óncómíng véhíclés góíng stráíght áhéád ~~~~~~~~~~~~~~~~]",
-        "[Yóú hávé príóríty óncé yóú sígnál ríght ~~~~~~~~~~~~~~~~]",
-        "[Thé véhíclé thát réáchés thé júnctíón fírst ~~~~~~~~~~~~~~~~~~]",
-        "[Néíthér véhíclé úntíl óné fláshés íts líghts ~~~~~~~~~~~~~~~~~~]"
+        "[Y\u00f3\u00fa h\u00e1v\u00e9 pr\u00ed\u00f3r\u00edty \u00f3nc\u00e9 y\u00f3\u00fa s\u00edgn\u00e1l r\u00edght ~~~~~~~~~~~~~~~~]",
+        "[Th\u00e9 v\u00e9h\u00edcl\u00e9 th\u00e1t r\u00e9\u00e1ch\u00e9s th\u00e9 j\u00fanct\u00ed\u00f3n f\u00edrst ~~~~~~~~~~~~~~~~~~]",
+        "[N\u00e9\u00edth\u00e9r v\u00e9h\u00edcl\u00e9 \u00fant\u00edl \u00f3n\u00e9 fl\u00e1sh\u00e9s \u00edts l\u00edghts ~~~~~~~~~~~~~~~~~~]",
+        "[\u00d3nc\u00f3m\u00edng v\u00e9h\u00edcl\u00e9s g\u00f3\u00edng str\u00e1\u00edght \u00e1h\u00e9\u00e1d ~~~~~~~~~~~~~~~~]"
       ],
-      "answer": 0,
-      "reason": "[Rúlé 179: Gívé wáy tó óncómíng tráffíc whén túrníng ríght. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "answer": 3,
+      "reason": "[R\u00fal\u00e9 179: G\u00edv\u00e9 w\u00e1y t\u00f3 \u00f3nc\u00f3m\u00edng tr\u00e1ff\u00edc wh\u00e9n t\u00farn\u00edng r\u00edght. ~~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.JCT.TURN_FAR_GAP"
       ],
-      "hcRule": "179"
+      "hcRule": "179",
+      "difficulty": 1,
+      "topic": "junction_priority"
     },
     {
       "id": "tc_jp_5",
-      "question": "[Á pédéstríán ís wáítíng tó cróss thé sídé róád yóú áré túrníng íntó. Whát shóúld yóú dó? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[\u00c1 p\u00e9d\u00e9str\u00ed\u00e1n \u00eds w\u00e1\u00edt\u00edng t\u00f3 cr\u00f3ss th\u00e9 s\u00edd\u00e9 r\u00f3\u00e1d y\u00f3\u00fa \u00e1r\u00e9 t\u00farn\u00edng \u00ednt\u00f3. Wh\u00e1t sh\u00f3\u00fald y\u00f3\u00fa d\u00f3? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "options": [
-        "[Gívé wáy ánd lét thé pédéstríán cróss sáfély ~~~~~~~~~~~~~~~~~~]",
-        "[Túrn ín frónt óf thém béfóré théy stép óff ~~~~~~~~~~~~~~~~~]",
-        "[Sóúnd yóúr hórn tó wárn thém tó stáy báck ~~~~~~~~~~~~~~~~~]",
-        "[Wávé thém ácróss ónly íf tráffíc béhínd stóps ~~~~~~~~~~~~~~~~~~]"
+        "[G\u00edv\u00e9 w\u00e1y \u00e1nd l\u00e9t th\u00e9 p\u00e9d\u00e9str\u00ed\u00e1n cr\u00f3ss s\u00e1f\u00e9ly ~~~~~~~~~~~~~~~~~~]",
+        "[T\u00farn \u00edn fr\u00f3nt \u00f3f th\u00e9m b\u00e9f\u00f3r\u00e9 th\u00e9y st\u00e9p \u00f3ff ~~~~~~~~~~~~~~~~~]",
+        "[S\u00f3\u00fand y\u00f3\u00far h\u00f3rn t\u00f3 w\u00e1rn th\u00e9m t\u00f3 st\u00e1y b\u00e1ck ~~~~~~~~~~~~~~~~~]",
+        "[W\u00e1v\u00e9 th\u00e9m \u00e1cr\u00f3ss \u00f3nly \u00edf tr\u00e1ff\u00edc b\u00e9h\u00ednd st\u00f3ps ~~~~~~~~~~~~~~~~~~]"
       ],
       "answer": 0,
-      "reason": "[Rúlé H2: Gívé wáy tó pédéstríáns cróssíng ór wáítíng tó cróss. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "reason": "[R\u00fal\u00e9 H2: G\u00edv\u00e9 w\u00e1y t\u00f3 p\u00e9d\u00e9str\u00ed\u00e1ns cr\u00f3ss\u00edng \u00f3r w\u00e1\u00edt\u00edng t\u00f3 cr\u00f3ss. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.JCT.TURN_NEAR"
       ],
-      "hcRule": "H2"
+      "hcRule": "H2",
+      "difficulty": 2,
+      "topic": "junction_priority"
     },
     {
       "id": "tc_jp_6",
-      "question": "[Whén túrníng léft fróm á sídé róád, whát shóúld yóú chéck béfóré púllíng óút? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Wh\u00e9n t\u00farn\u00edng l\u00e9ft fr\u00f3m \u00e1 s\u00edd\u00e9 r\u00f3\u00e1d, wh\u00e1t sh\u00f3\u00fald y\u00f3\u00fa ch\u00e9ck b\u00e9f\u00f3r\u00e9 p\u00fall\u00edng \u00f3\u00fat? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "options": [
-        "[Tráffíc fróm thé ríght, cyclísts, ánd pédéstríáns cróssíng ~~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Ónly tráffíc áppróáchíng fróm yóúr léft ~~~~~~~~~~~~~~~~]",
-        "[Ónly véhíclés wíth héádlíghts swítchéd ón ~~~~~~~~~~~~~~~~~]",
-        "[Ónly thé mírrór béhínd yóúr cár ~~~~~~~~~~~~~]"
+        "[\u00d3nly th\u00e9 m\u00edrr\u00f3r b\u00e9h\u00ednd y\u00f3\u00far c\u00e1r ~~~~~~~~~~~~~]",
+        "[Tr\u00e1ff\u00edc fr\u00f3m th\u00e9 r\u00edght, cycl\u00edsts, \u00e1nd p\u00e9d\u00e9str\u00ed\u00e1ns cr\u00f3ss\u00edng ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[\u00d3nly tr\u00e1ff\u00edc \u00e1ppr\u00f3\u00e1ch\u00edng fr\u00f3m y\u00f3\u00far l\u00e9ft ~~~~~~~~~~~~~~~~]",
+        "[\u00d3nly v\u00e9h\u00edcl\u00e9s w\u00edth h\u00e9\u00e1dl\u00edghts sw\u00edtch\u00e9d \u00f3n ~~~~~~~~~~~~~~~~~]"
       ],
-      "answer": 0,
-      "reason": "[Rúlé 172: Lóók bóth wáys fór tráffíc, cyclísts, ánd pédéstríáns. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "answer": 1,
+      "reason": "[R\u00fal\u00e9 172: L\u00f3\u00f3k b\u00f3th w\u00e1ys f\u00f3r tr\u00e1ff\u00edc, cycl\u00edsts, \u00e1nd p\u00e9d\u00e9str\u00ed\u00e1ns. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.JCT.GIVE_WAY"
       ],
-      "hcRule": "172"
+      "hcRule": "172",
+      "difficulty": 3,
+      "topic": "junction_priority"
     },
     {
       "id": "tc_jp_7",
-      "question": "[Whén máy yóú éntér á yéllów críss-cróss bóx júnctíón tó túrn ríght? ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Wh\u00e9n m\u00e1y y\u00f3\u00fa \u00e9nt\u00e9r \u00e1 y\u00e9ll\u00f3w cr\u00edss-cr\u00f3ss b\u00f3x j\u00fanct\u00ed\u00f3n t\u00f3 t\u00farn r\u00edght? ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "options": [
-        "[Whén yóúr éxít róád ís cléár ánd ónly óncómíng tráffíc blócks yóú ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Whénévér thé tráffíc líght ís gréén évén íf yóúr éxít ís fúll ~~~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Ónly íf yóú áré drívíng á bús ór lórry ~~~~~~~~~~~~~~~~]",
-        "[Névér úndér ány círcúmstáncés ~~~~~~~~~~~~]"
+        "[\u00d3nly \u00edf y\u00f3\u00fa \u00e1r\u00e9 dr\u00edv\u00edng \u00e1 b\u00fas \u00f3r l\u00f3rry ~~~~~~~~~~~~~~~~]",
+        "[N\u00e9v\u00e9r \u00fand\u00e9r \u00e1ny c\u00edrc\u00famst\u00e1nc\u00e9s ~~~~~~~~~~~~]",
+        "[Wh\u00e9n y\u00f3\u00far \u00e9x\u00edt r\u00f3\u00e1d \u00eds cl\u00e9\u00e1r \u00e1nd \u00f3nly \u00f3nc\u00f3m\u00edng tr\u00e1ff\u00edc bl\u00f3cks y\u00f3\u00fa ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Wh\u00e9n\u00e9v\u00e9r th\u00e9 tr\u00e1ff\u00edc l\u00edght \u00eds gr\u00e9\u00e9n \u00e9v\u00e9n \u00edf y\u00f3\u00far \u00e9x\u00edt \u00eds f\u00fall ~~~~~~~~~~~~~~~~~~~~~~~~~]"
       ],
-      "answer": 0,
-      "reason": "[Rúlé 174: Yóú máy wáít ín á bóx júnctíón tó túrn ríght. ~~~~~~~~~~~~~~~~~~~~~~]",
+      "answer": 2,
+      "reason": "[R\u00fal\u00e9 174: Y\u00f3\u00fa m\u00e1y w\u00e1\u00edt \u00edn \u00e1 b\u00f3x j\u00fanct\u00ed\u00f3n t\u00f3 t\u00farn r\u00edght. ~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.JCT.BOX"
       ],
-      "hcRule": "174"
+      "hcRule": "174",
+      "difficulty": 1,
+      "topic": "junction_priority"
     },
     {
       "id": "tc_jp_8",
-      "question": "[Án óncómíng drívér fláshés théír héádlíghts át á júnctíón. Whát dóés thís méán? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[\u00c1n \u00f3nc\u00f3m\u00edng dr\u00edv\u00e9r fl\u00e1sh\u00e9s th\u00e9\u00edr h\u00e9\u00e1dl\u00edghts \u00e1t \u00e1 j\u00fanct\u00ed\u00f3n. Wh\u00e1t d\u00f3\u00e9s th\u00eds m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "options": [
-        "[Théy áré léttíng yóú knów théy áré théré, nót álwáys gívíng wáy ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Yóú défínítély hávé príóríty tó púll óút ~~~~~~~~~~~~~~~~]",
-        "[Théír házárd líghts áré brókén ~~~~~~~~~~~~]",
-        "[Yóú múst stóp ímmédíátély ~~~~~~~~~~]"
+        "[Y\u00f3\u00fa d\u00e9f\u00edn\u00edt\u00e9ly h\u00e1v\u00e9 pr\u00ed\u00f3r\u00edty t\u00f3 p\u00fall \u00f3\u00fat ~~~~~~~~~~~~~~~~]",
+        "[Th\u00e9\u00edr h\u00e1z\u00e1rd l\u00edghts \u00e1r\u00e9 br\u00f3k\u00e9n ~~~~~~~~~~~~]",
+        "[Y\u00f3\u00fa m\u00fast st\u00f3p \u00edmm\u00e9d\u00ed\u00e1t\u00e9ly ~~~~~~~~~~]",
+        "[Th\u00e9y \u00e1r\u00e9 l\u00e9tt\u00edng y\u00f3\u00fa kn\u00f3w th\u00e9y \u00e1r\u00e9 th\u00e9r\u00e9, n\u00f3t \u00e1lw\u00e1ys g\u00edv\u00edng w\u00e1y ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
       ],
-      "answer": 0,
-      "reason": "[Rúlé 110: Fláshíng héádlíghts ónly wárns óf préséncé, névér ássúmé príóríty. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "answer": 3,
+      "reason": "[R\u00fal\u00e9 110: Fl\u00e1sh\u00edng h\u00e9\u00e1dl\u00edghts \u00f3nly w\u00e1rns \u00f3f pr\u00e9s\u00e9nc\u00e9, n\u00e9v\u00e9r \u00e1ss\u00fam\u00e9 pr\u00ed\u00f3r\u00edty. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.JCT.TURN_FAR_GAP"
       ],
-      "hcRule": "110"
+      "hcRule": "110",
+      "difficulty": 2,
+      "topic": "junction_priority"
     },
     {
       "id": "tc_jp_9",
-      "question": "[Whéré shóúld yóú pósítíón yóúr cár áftér túrníng léft íntó á twó-wáy stréét? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Wh\u00e9r\u00e9 sh\u00f3\u00fald y\u00f3\u00fa p\u00f3s\u00edt\u00ed\u00f3n y\u00f3\u00far c\u00e1r \u00e1ft\u00e9r t\u00farn\u00edng l\u00e9ft \u00ednt\u00f3 \u00e1 tw\u00f3-w\u00e1y str\u00e9\u00e9t? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "options": [
-        "[Ín thé léft láné wíthóút swíngíng wídé ~~~~~~~~~~~~~~~~]",
-        "[Néár thé céntré líné só yóú cán séé áhéád ~~~~~~~~~~~~~~~~~]",
-        "[Ín thé ríght láné úntíl yóú páss párkéd cárs ~~~~~~~~~~~~~~~~~~]",
-        "[Stráddlíng bóth lánés fór twó sécónds ~~~~~~~~~~~~~~~]"
+        "[\u00cdn th\u00e9 l\u00e9ft l\u00e1n\u00e9 w\u00edth\u00f3\u00fat sw\u00edng\u00edng w\u00edd\u00e9 ~~~~~~~~~~~~~~~~]",
+        "[N\u00e9\u00e1r th\u00e9 c\u00e9ntr\u00e9 l\u00edn\u00e9 s\u00f3 y\u00f3\u00fa c\u00e1n s\u00e9\u00e9 \u00e1h\u00e9\u00e1d ~~~~~~~~~~~~~~~~~]",
+        "[\u00cdn th\u00e9 r\u00edght l\u00e1n\u00e9 \u00fant\u00edl y\u00f3\u00fa p\u00e1ss p\u00e1rk\u00e9d c\u00e1rs ~~~~~~~~~~~~~~~~~~]",
+        "[Str\u00e1ddl\u00edng b\u00f3th l\u00e1n\u00e9s f\u00f3r tw\u00f3 s\u00e9c\u00f3nds ~~~~~~~~~~~~~~~]"
       ],
       "answer": 0,
-      "reason": "[Rúlé 182: Sígnál ín góód tímé ánd kéép léft whén túrníng léft. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "reason": "[R\u00fal\u00e9 182: S\u00edgn\u00e1l \u00edn g\u00f3\u00f3d t\u00edm\u00e9 \u00e1nd k\u00e9\u00e9p l\u00e9ft wh\u00e9n t\u00farn\u00edng l\u00e9ft. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.POS.KEEP_LEFT",
         "GB.SIG.TIMELY"
       ],
-      "hcRule": "182"
+      "hcRule": "182",
+      "difficulty": 3,
+      "topic": "junction_priority"
     },
     {
       "id": "tc_jp_10",
-      "question": "[Whát shóúld yóú dó íf á párkéd ván blócks yóúr víéw át á T-júnctíón? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Wh\u00e1t sh\u00f3\u00fald y\u00f3\u00fa d\u00f3 \u00edf \u00e1 p\u00e1rk\u00e9d v\u00e1n bl\u00f3cks y\u00f3\u00far v\u00ed\u00e9w \u00e1t \u00e1 T-j\u00fanct\u00ed\u00f3n? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "options": [
-        "[Créép fórwárd slówly úntíl yóú cán séé cléárly béfóré émérgíng ~~~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Púll óút qúíckly só yóú cléár thé júnctíón fástér ~~~~~~~~~~~~~~~~~~~~]",
-        "[Sóúnd yóúr hórn ánd émérgé wíthóút stóppíng ~~~~~~~~~~~~~~~~~~]",
-        "[Révérsé báck dówn thé sídé róád ~~~~~~~~~~~~~]"
+        "[R\u00e9v\u00e9rs\u00e9 b\u00e1ck d\u00f3wn th\u00e9 s\u00edd\u00e9 r\u00f3\u00e1d ~~~~~~~~~~~~~]",
+        "[Cr\u00e9\u00e9p f\u00f3rw\u00e1rd sl\u00f3wly \u00fant\u00edl y\u00f3\u00fa c\u00e1n s\u00e9\u00e9 cl\u00e9\u00e1rly b\u00e9f\u00f3r\u00e9 \u00e9m\u00e9rg\u00edng ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[P\u00fall \u00f3\u00fat q\u00fa\u00edckly s\u00f3 y\u00f3\u00fa cl\u00e9\u00e1r th\u00e9 j\u00fanct\u00ed\u00f3n f\u00e1st\u00e9r ~~~~~~~~~~~~~~~~~~~~]",
+        "[S\u00f3\u00fand y\u00f3\u00far h\u00f3rn \u00e1nd \u00e9m\u00e9rg\u00e9 w\u00edth\u00f3\u00fat st\u00f3pp\u00edng ~~~~~~~~~~~~~~~~~~]"
       ],
-      "answer": 0,
-      "reason": "[Rúlé 172: Édgé fórwárd géntly whén síghtlínés áré blóckéd. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "answer": 1,
+      "reason": "[R\u00fal\u00e9 172: \u00c9dg\u00e9 f\u00f3rw\u00e1rd g\u00e9ntly wh\u00e9n s\u00edghtl\u00edn\u00e9s \u00e1r\u00e9 bl\u00f3ck\u00e9d. ~~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.JCT.GIVE_WAY"
       ],
-      "hcRule": "172"
+      "hcRule": "172",
+      "difficulty": 1,
+      "topic": "junction_priority"
     }
   ]
 }

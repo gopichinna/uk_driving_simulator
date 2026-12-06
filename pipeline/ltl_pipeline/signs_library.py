@@ -297,6 +297,8 @@ def _build_question_bank(by_id: dict[str, SignDef]) -> list[tuple[str, dict[str,
                     "reason": f"{hc_rule}: {s[12]}",
                     "ruleIds": rel_rules,
                     "hcRule": hc_rule,
+                    "difficulty": s[8],
+                    "topic": "traffic_signs",
                 }
             )
 
@@ -315,6 +317,8 @@ def _build_question_bank(by_id: dict[str, SignDef]) -> list[tuple[str, dict[str,
                     "reason": f"{hc_rule}: {name}. {s[12]}",
                     "ruleIds": rel_rules,
                     "hcRule": hc_rule,
+                    "difficulty": s[8],
+                    "topic": "traffic_signs",
                 }
             )
 

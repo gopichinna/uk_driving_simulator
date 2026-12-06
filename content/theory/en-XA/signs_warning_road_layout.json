@@ -12,7 +12,7 @@
         "[Th\u00e9 r\u00f3\u00e1d n\u00e1rr\u00f3ws \u00f3n th\u00e9 r\u00edght-h\u00e1nd s\u00edd\u00e9 \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~]",
         "[Th\u00e9 r\u00f3\u00e1d n\u00e1rr\u00f3ws \u00f3n th\u00e9 l\u00e9ft-h\u00e1nd s\u00edd\u00e9 \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~]",
         "[Th\u00e9 r\u00f3\u00e1d b\u00e9c\u00f3m\u00e9s n\u00e1rr\u00f3w\u00e9r \u00f3n b\u00f3th s\u00edd\u00e9s \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~]",
-        "[Th\u00e9 c\u00e9ntr\u00e1l r\u00e9s\u00e9rv\u00e1t\u00ed\u00f3n \u00e9nds \u00e1nd tw\u00f3-w\u00e1y s\u00edngl\u00e9-r\u00f3\u00e1d tr\u00e1ff\u00edc st\u00e1rts. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+        "[Th\u00e9 c\u00e9ntr\u00e1l r\u00e9s\u00e9rv\u00e1t\u00ed\u00f3n \u00e9nds \u00e1nd tw\u00f3-w\u00e1y s\u00edngl\u00e9-c\u00e1rr\u00ed\u00e1g\u00e9w\u00e1y tr\u00e1ff\u00edc st\u00e1rts. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
       ],
       "answer": 2,
       "reason": "[Tr\u00e1ff\u00edc s\u00edgns: Sl\u00f3w d\u00f3wn \u00e1nd ch\u00e9ck w\u00eddth b\u00e9f\u00f3r\u00e9 p\u00e1ss\u00edng \u00f3nc\u00f3m\u00edng tr\u00e1ff\u00edc. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
@@ -20,7 +20,9 @@
         "GB.SPD.APPROPRIATE",
         "GB.RUR.SINGLE_TRACK"
       ],
-      "hcRule": "Traffic signs"
+      "hcRule": "Traffic signs",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_road_narrows_both_m2p",
@@ -31,13 +33,13 @@
         "[R\u00f3\u00e1d n\u00e1rr\u00f3ws \u00f3n b\u00f3th s\u00edd\u00e9s ~~~~~~~~~~~]",
         "[R\u00f3\u00e1d n\u00e1rr\u00f3ws \u00f3n th\u00e9 r\u00edght ~~~~~~~~~~]",
         "[R\u00f3\u00e1d n\u00e1rr\u00f3ws \u00f3n th\u00e9 l\u00e9ft ~~~~~~~~~~]",
-        "[D\u00edv\u00edd\u00e9d h\u00edghw\u00e1y \u00e9nds \u00e1h\u00e9\u00e1d ~~~~~~~~~~~]"
+        "[D\u00fa\u00e1l c\u00e1rr\u00ed\u00e1g\u00e9w\u00e1y \u00e9nds \u00e1h\u00e9\u00e1d ~~~~~~~~~~~]"
       ],
       "optionImages": [
         "road_narrows_both.png",
         "road_narrows_right.png",
         "road_narrows_left.png",
-        "dual_road_ends.png"
+        "dual_carriageway_ends.png"
       ],
       "answer": 0,
       "reason": "[Tr\u00e1ff\u00edc s\u00edgns: R\u00f3\u00e1d n\u00e1rr\u00f3ws \u00f3n b\u00f3th s\u00edd\u00e9s. Sl\u00f3w d\u00f3wn \u00e1nd ch\u00e9ck w\u00eddth b\u00e9f\u00f3r\u00e9 p\u00e1ss\u00edng \u00f3nc\u00f3m\u00edng tr\u00e1ff\u00edc. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
@@ -45,7 +47,9 @@
         "GB.SPD.APPROPRIATE",
         "GB.RUR.SINGLE_TRACK"
       ],
-      "hcRule": "Traffic signs"
+      "hcRule": "Traffic signs",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_road_narrows_right_p2m",
@@ -64,7 +68,9 @@
         "GB.POS.KEEP_LEFT",
         "GB.OVT.INTO_LANE"
       ],
-      "hcRule": "Traffic signs"
+      "hcRule": "Traffic signs",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_road_narrows_right_m2p",
@@ -89,7 +95,9 @@
         "GB.POS.KEEP_LEFT",
         "GB.OVT.INTO_LANE"
       ],
-      "hcRule": "Traffic signs"
+      "hcRule": "Traffic signs",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_road_narrows_left_p2m",
@@ -107,7 +115,9 @@
       "ruleIds": [
         "GB.OBS.LANE_CHANGE"
       ],
-      "hcRule": "Traffic signs"
+      "hcRule": "Traffic signs",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_road_narrows_left_m2p",
@@ -131,15 +141,17 @@
       "ruleIds": [
         "GB.OBS.LANE_CHANGE"
       ],
-      "hcRule": "Traffic signs"
+      "hcRule": "Traffic signs",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
-      "id": "sign_dual_road_ends_p2m",
+      "id": "sign_dual_carriageway_ends_p2m",
       "kind": "picture_to_meaning",
-      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (D\u00edv\u00edd\u00e9d h\u00edghw\u00e1y \u00e9nds \u00e1h\u00e9\u00e1d) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "image": "content/countries/gb/signs/dual_road_ends.png",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (D\u00fa\u00e1l c\u00e1rr\u00ed\u00e1g\u00e9w\u00e1y \u00e9nds \u00e1h\u00e9\u00e1d) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/dual_carriageway_ends.png",
       "options": [
-        "[Th\u00e9 c\u00e9ntr\u00e1l r\u00e9s\u00e9rv\u00e1t\u00ed\u00f3n \u00e9nds \u00e1nd tw\u00f3-w\u00e1y s\u00edngl\u00e9-r\u00f3\u00e1d tr\u00e1ff\u00edc st\u00e1rts. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Th\u00e9 c\u00e9ntr\u00e1l r\u00e9s\u00e9rv\u00e1t\u00ed\u00f3n \u00e9nds \u00e1nd tw\u00f3-w\u00e1y s\u00edngl\u00e9-c\u00e1rr\u00ed\u00e1g\u00e9w\u00e1y tr\u00e1ff\u00edc st\u00e1rts. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
         "[\u00c1 \u00f3n\u00e9-w\u00e1y str\u00e9\u00e9t \u00e9nds \u00e1nd tw\u00f3-w\u00e1y tr\u00e1ff\u00edc b\u00e9g\u00edns \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~~~~]",
         "[Th\u00e9 r\u00f3\u00e1d b\u00e9c\u00f3m\u00e9s n\u00e1rr\u00f3w\u00e9r \u00f3n b\u00f3th s\u00edd\u00e9s \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~]",
         "[D\u00edv\u00edd\u00e9d h\u00edghw\u00e1y m\u00e9rg\u00e9s b\u00e1ck \u00ednt\u00f3 s\u00edngl\u00e9 tw\u00f3-w\u00e1y r\u00f3\u00e1d \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~~~~~~]"
@@ -150,32 +162,36 @@
         "GB.POS.KEEP_LEFT",
         "GB.SPD.NATIONAL_LIMIT"
       ],
-      "hcRule": "Traffic signs"
+      "hcRule": "Traffic signs",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
-      "id": "sign_dual_road_ends_m2p",
+      "id": "sign_dual_carriageway_ends_m2p",
       "kind": "meaning_to_picture",
-      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? Th\u00e9 c\u00e9ntr\u00e1l r\u00e9s\u00e9rv\u00e1t\u00ed\u00f3n \u00e9nds \u00e1nd tw\u00f3-w\u00e1y s\u00edngl\u00e9-r\u00f3\u00e1d tr\u00e1ff\u00edc st\u00e1rts. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "image": "content/countries/gb/signs/dual_road_ends.png",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? Th\u00e9 c\u00e9ntr\u00e1l r\u00e9s\u00e9rv\u00e1t\u00ed\u00f3n \u00e9nds \u00e1nd tw\u00f3-w\u00e1y s\u00edngl\u00e9-c\u00e1rr\u00ed\u00e1g\u00e9w\u00e1y tr\u00e1ff\u00edc st\u00e1rts. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/dual_carriageway_ends.png",
       "options": [
         "[Tw\u00f3-w\u00e1y tr\u00e1ff\u00edc str\u00e1\u00edght \u00e1h\u00e9\u00e1d ~~~~~~~~~~~~]",
         "[R\u00f3\u00e1d n\u00e1rr\u00f3ws \u00f3n b\u00f3th s\u00edd\u00e9s ~~~~~~~~~~~]",
-        "[D\u00edv\u00edd\u00e9d h\u00edghw\u00e1y \u00e9nds \u00e1h\u00e9\u00e1d ~~~~~~~~~~~]",
+        "[D\u00fa\u00e1l c\u00e1rr\u00ed\u00e1g\u00e9w\u00e1y \u00e9nds \u00e1h\u00e9\u00e1d ~~~~~~~~~~~]",
         "[\u00c9nd \u00f3f d\u00edv\u00edd\u00e9d h\u00edghw\u00e1y (s\u00edngl\u00e9 \u00e1h\u00e9\u00e1d) ~~~~~~~~~~~~~~~]"
       ],
       "optionImages": [
         "two_way_traffic_ahead.png",
         "road_narrows_both.png",
-        "dual_road_ends.png",
+        "dual_carriageway_ends.png",
         "end_dual_road_order.png"
       ],
       "answer": 2,
-      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: D\u00edv\u00edd\u00e9d h\u00edghw\u00e1y \u00e9nds \u00e1h\u00e9\u00e1d. Sl\u00f3w d\u00f3wn \u00e1nd k\u00e9\u00e9p l\u00e9ft \u00e1s \u00f3nc\u00f3m\u00edng tr\u00e1ff\u00edc w\u00edll sh\u00e1r\u00e9 th\u00e9 r\u00f3\u00e1d. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: D\u00fa\u00e1l c\u00e1rr\u00ed\u00e1g\u00e9w\u00e1y \u00e9nds \u00e1h\u00e9\u00e1d. Sl\u00f3w d\u00f3wn \u00e1nd k\u00e9\u00e9p l\u00e9ft \u00e1s \u00f3nc\u00f3m\u00edng tr\u00e1ff\u00edc w\u00edll sh\u00e1r\u00e9 th\u00e9 r\u00f3\u00e1d. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.POS.KEEP_LEFT",
         "GB.SPD.NATIONAL_LIMIT"
       ],
-      "hcRule": "Traffic signs"
+      "hcRule": "Traffic signs",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_two_way_traffic_ahead_p2m",
@@ -184,7 +200,7 @@
       "image": "content/countries/gb/signs/two_way_traffic_ahead.png",
       "options": [
         "[Th\u00e9 r\u00f3\u00e1d cr\u00f3ss\u00edng \u00e1h\u00e9\u00e1d c\u00e1rr\u00ed\u00e9s tr\u00e1ff\u00edc \u00edn b\u00f3th d\u00edr\u00e9ct\u00ed\u00f3ns. ~~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Th\u00e9 c\u00e9ntr\u00e1l r\u00e9s\u00e9rv\u00e1t\u00ed\u00f3n \u00e9nds \u00e1nd tw\u00f3-w\u00e1y s\u00edngl\u00e9-r\u00f3\u00e1d tr\u00e1ff\u00edc st\u00e1rts. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Th\u00e9 c\u00e9ntr\u00e1l r\u00e9s\u00e9rv\u00e1t\u00ed\u00f3n \u00e9nds \u00e1nd tw\u00f3-w\u00e1y s\u00edngl\u00e9-c\u00e1rr\u00ed\u00e1g\u00e9w\u00e1y tr\u00e1ff\u00edc st\u00e1rts. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
         "[Y\u00f3\u00fa m\u00fast g\u00edv\u00e9 w\u00e1y t\u00f3 v\u00e9h\u00edcl\u00e9s c\u00f3m\u00edng t\u00f3w\u00e1rds y\u00f3\u00fa \u00f3n \u00e1 n\u00e1rr\u00f3w r\u00f3\u00e1d. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
         "[\u00c1 \u00f3n\u00e9-w\u00e1y str\u00e9\u00e9t \u00e9nds \u00e1nd tw\u00f3-w\u00e1y tr\u00e1ff\u00edc b\u00e9g\u00edns \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~~~~]"
       ],
@@ -193,7 +209,9 @@
       "ruleIds": [
         "GB.POS.KEEP_LEFT"
       ],
-      "hcRule": "Traffic signs"
+      "hcRule": "Traffic signs",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_two_way_traffic_ahead_m2p",
@@ -203,13 +221,13 @@
       "options": [
         "[Tw\u00f3-w\u00e1y tr\u00e1ff\u00edc cr\u00f3ss\u00e9s \u00f3n\u00e9-w\u00e1y r\u00f3\u00e1d ~~~~~~~~~~~~~~~]",
         "[Tw\u00f3-w\u00e1y tr\u00e1ff\u00edc str\u00e1\u00edght \u00e1h\u00e9\u00e1d ~~~~~~~~~~~~]",
-        "[D\u00edv\u00edd\u00e9d h\u00edghw\u00e1y \u00e9nds \u00e1h\u00e9\u00e1d ~~~~~~~~~~~]",
+        "[D\u00fa\u00e1l c\u00e1rr\u00ed\u00e1g\u00e9w\u00e1y \u00e9nds \u00e1h\u00e9\u00e1d ~~~~~~~~~~~]",
         "[G\u00edv\u00e9 w\u00e1y t\u00f3 \u00f3nc\u00f3m\u00edng v\u00e9h\u00edcl\u00e9s ~~~~~~~~~~~~]"
       ],
       "optionImages": [
         "two_way_crosses_one_way.png",
         "two_way_traffic_ahead.png",
-        "dual_road_ends.png",
+        "dual_carriageway_ends.png",
         "give_way_oncoming.png"
       ],
       "answer": 1,
@@ -217,7 +235,9 @@
       "ruleIds": [
         "GB.POS.KEEP_LEFT"
       ],
-      "hcRule": "Traffic signs"
+      "hcRule": "Traffic signs",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_two_way_crosses_one_way_p2m",
@@ -235,7 +255,9 @@
       "ruleIds": [
         "GB.JCT.EMERGE_LOOK"
       ],
-      "hcRule": "Traffic signs"
+      "hcRule": "Traffic signs",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_two_way_crosses_one_way_m2p",
@@ -259,7 +281,9 @@
       "ruleIds": [
         "GB.JCT.EMERGE_LOOK"
       ],
-      "hcRule": "Traffic signs"
+      "hcRule": "Traffic signs",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_steep_hill_down_p2m",
@@ -277,7 +301,9 @@
       "ruleIds": [
         "GB.SPD.APPROPRIATE"
       ],
-      "hcRule": "Rule 155"
+      "hcRule": "Rule 155",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_steep_hill_down_m2p",
@@ -301,7 +327,9 @@
       "ruleIds": [
         "GB.SPD.APPROPRIATE"
       ],
-      "hcRule": "Rule 155"
+      "hcRule": "Rule 155",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_steep_hill_up_p2m",
@@ -319,7 +347,9 @@
       "ruleIds": [
         "GB.SPD.APPROPRIATE"
       ],
-      "hcRule": "Rule 155"
+      "hcRule": "Rule 155",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_steep_hill_up_m2p",
@@ -343,7 +373,9 @@
       "ruleIds": [
         "GB.SPD.APPROPRIATE"
       ],
-      "hcRule": "Rule 155"
+      "hcRule": "Rule 155",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_uneven_road_p2m",
@@ -361,7 +393,9 @@
       "ruleIds": [
         "GB.SPD.APPROPRIATE"
       ],
-      "hcRule": "Traffic signs"
+      "hcRule": "Traffic signs",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_uneven_road_m2p",
@@ -385,7 +419,9 @@
       "ruleIds": [
         "GB.SPD.APPROPRIATE"
       ],
-      "hcRule": "Traffic signs"
+      "hcRule": "Traffic signs",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_road_hump_p2m",
@@ -404,7 +440,9 @@
         "GB.SPD.APPROPRIATE",
         "GB.SCH.SLOW"
       ],
-      "hcRule": "Traffic signs"
+      "hcRule": "Traffic signs",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_road_hump_m2p",
@@ -429,7 +467,9 @@
         "GB.SPD.APPROPRIATE",
         "GB.SCH.SLOW"
       ],
-      "hcRule": "Traffic signs"
+      "hcRule": "Traffic signs",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     }
   ]
 }

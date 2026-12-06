@@ -23,6 +23,32 @@
       }
     },
     {
+      "required": ["stringsFormatVersion", "country", "language", "kind", "cards"],
+      "additionalProperties": false,
+      "properties": {
+        "stringsFormatVersion": { "const": "0.1" },
+        "country": { "type": "string", "pattern": "^[A-Z]{2}$" },
+        "language": { "type": "string", "pattern": "^[a-z]{2}(-[A-Z]{2})?$" },
+        "kind": { "const": "flashcards" },
+        "cards": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "ruleId", "front", "back", "hcRule"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "ruleId": { "type": "string", "pattern": "^GB\\.[A-Z]+\\.[A-Z0-9_]+$" },
+              "front": { "type": "string", "minLength": 1 },
+              "back": { "type": "string", "minLength": 1 },
+              "hcRule": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    },
+    {
       "required": ["stringsFormatVersion", "country", "language", "kind", "terms"],
       "additionalProperties": false,
       "properties": {

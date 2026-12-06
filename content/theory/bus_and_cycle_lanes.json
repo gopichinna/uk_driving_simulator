@@ -17,55 +17,63 @@
       "ruleIds": [
         "GB.BUS.LANE_HOURS"
       ],
-      "hcRule": "141"
+      "hcRule": "141",
+      "difficulty": 1,
+      "topic": "bus_and_cycle_lanes"
     },
     {
       "id": "tc_bc_2",
       "question": "A bus lane sign shows no times on it. When does it apply?",
       "options": [
+        "Only in winter",
         "At all times, 24 hours a day",
         "Only at rush hour",
-        "Only on weekdays",
-        "Only in winter"
+        "Only on weekdays"
       ],
-      "answer": 0,
+      "answer": 1,
       "reason": "Rule 141: A bus lane sign with no times applies 24 hours a day.",
       "ruleIds": [
         "GB.BUS.LANE_HOURS"
       ],
-      "hcRule": "141"
+      "hcRule": "141",
+      "difficulty": 2,
+      "topic": "bus_and_cycle_lanes"
     },
     {
       "id": "tc_bc_3",
       "question": "What does a solid white line beside a cycle lane mean?",
       "options": [
-        "Do not drive or park in it during its hours",
-        "Park there for five minutes",
         "Use it to overtake cars",
-        "Only lorries must stay out"
+        "Only lorries must stay out",
+        "Do not drive or park in it during its hours",
+        "Park there for five minutes"
       ],
-      "answer": 0,
+      "answer": 2,
       "reason": "Rule 140: Do not drive or park in a solid-line cycle lane.",
       "ruleIds": [
         "GB.VRU.CYCLE_LANE_SOLID"
       ],
-      "hcRule": "140"
+      "hcRule": "140",
+      "difficulty": 3,
+      "topic": "bus_and_cycle_lanes"
     },
     {
       "id": "tc_bc_4",
       "question": "What does a broken white line beside a cycle lane mean?",
       "options": [
-        "Do not enter unless unavoidable and it is safe",
         "Drive in it freely",
         "Park there anytime",
-        "Use it as a fast lane"
+        "Use it as a fast lane",
+        "Do not enter unless unavoidable and it is safe"
       ],
-      "answer": 0,
+      "answer": 3,
       "reason": "Rule 140: Keep out of broken-line cycle lanes unless unavoidable.",
       "ruleIds": [
         "GB.VRU.CYCLE_LANE_BROKEN"
       ],
-      "hcRule": "140"
+      "hcRule": "140",
+      "difficulty": 1,
+      "topic": "bus_and_cycle_lanes"
     },
     {
       "id": "tc_bc_5",
@@ -81,55 +89,63 @@
       "ruleIds": [
         "GB.BUS.LANE_HOURS"
       ],
-      "hcRule": "141"
+      "hcRule": "141",
+      "difficulty": 2,
+      "topic": "bus_and_cycle_lanes"
     },
     {
       "id": "tc_bc_6",
       "question": "Who has priority when you turn left across an active cycle lane?",
       "options": [
+        "Whoever signals first",
         "Cyclists riding straight ahead in the cycle lane",
         "Turning cars",
-        "Delivery vans",
-        "Whoever signals first"
+        "Delivery vans"
       ],
-      "answer": 0,
+      "answer": 1,
       "reason": "Rule 182: Give way to cyclists going straight ahead.",
       "ruleIds": [
         "GB.JCT.TURN_NEAR"
       ],
-      "hcRule": "182"
+      "hcRule": "182",
+      "difficulty": 3,
+      "topic": "bus_and_cycle_lanes"
     },
     {
       "id": "tc_bc_7",
       "question": "What is a contra-flow bus lane?",
       "options": [
-        "A lane where buses travel against the main traffic direction",
-        "A lane for bicycles only",
         "A motorway hard shoulder",
-        "A parking bay"
+        "A parking bay",
+        "A lane where buses travel against the main traffic direction",
+        "A lane for bicycles only"
       ],
-      "answer": 0,
+      "answer": 2,
       "reason": "Rule 141: Never enter a contra-flow bus lane.",
       "ruleIds": [
         "GB.BUS.LANE_HOURS"
       ],
-      "hcRule": "141"
+      "hcRule": "141",
+      "difficulty": 1,
+      "topic": "bus_and_cycle_lanes"
     },
     {
       "id": "tc_bc_8",
       "question": "Why should you leave the left feeder lane clear approaching red lights?",
       "options": [
-        "So cyclists can reach the advance stop box safely",
         "To save tarmac",
         "To let cars undertake",
-        "To test mirrors"
+        "To test mirrors",
+        "So cyclists can reach the advance stop box safely"
       ],
-      "answer": 0,
+      "answer": 3,
       "reason": "Rule 178: Keep cycle feeder lanes clear for cyclists reaching the box.",
       "ruleIds": [
         "GB.TL.ASL"
       ],
-      "hcRule": "178"
+      "hcRule": "178",
+      "difficulty": 2,
+      "topic": "bus_and_cycle_lanes"
     },
     {
       "id": "tc_bc_9",
@@ -145,23 +161,27 @@
       "ruleIds": [
         "GB.VRU.PASS_CYCLIST"
       ],
-      "hcRule": "163"
+      "hcRule": "163",
+      "difficulty": 3,
+      "topic": "bus_and_cycle_lanes"
     },
     {
       "id": "tc_bc_10",
       "question": "Where should you check before crossing a dashed cycle lane to turn left?",
       "options": [
+        "Nowhere if you signal",
         "Your left mirror and blind spot for approaching cyclists",
         "Only ahead",
-        "Only your right mirror",
-        "Nowhere if you signal"
+        "Only your right mirror"
       ],
-      "answer": 0,
+      "answer": 1,
       "reason": "Rule 140: Always check mirrors and blind spot before crossing a cycle lane.",
       "ruleIds": [
         "GB.VRU.CYCLE_LANE_SOLID"
       ],
-      "hcRule": "140"
+      "hcRule": "140",
+      "difficulty": 1,
+      "topic": "bus_and_cycle_lanes"
     }
   ]
 }
