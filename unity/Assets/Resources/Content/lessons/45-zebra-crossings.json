@@ -36,15 +36,22 @@
       "goal": "Stop cleanly for pedestrians waiting at Coventry zebra crossings.",
       "rulesJudged": [
         "GB.XNG.ZEBRA",
-        "GB.XNG.ZIGZAG_OVERTAKE"
+        "GB.XNG.ZIGZAG_OVERTAKE",
+        "GB.PARK.ZIGZAG"
       ],
       "variations": {
-        "trafficDensity": [0.3, 0.45],
+        "trafficDensity": [
+          0.3,
+          0.45
+        ],
         "cyclistShare": 0.05,
         "pedestrianIntent": "wait",
         "timeOfDay": "day"
       },
-      "passCriteria": { "maxMinor": 2, "maxSerious": 0 }
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
     },
     {
       "id": "s2_45_ring_zebra_queue",
@@ -53,15 +60,22 @@
       "goal": "Hold behind slower traffic inside zebra crossing zig-zag zones.",
       "rulesJudged": [
         "GB.XNG.ZEBRA",
-        "GB.XNG.ZIGZAG_OVERTAKE"
+        "GB.XNG.ZIGZAG_OVERTAKE",
+        "GB.PARK.ZIGZAG"
       ],
       "variations": {
-        "trafficDensity": [0.4, 0.6],
+        "trafficDensity": [
+          0.4,
+          0.6
+        ],
         "cyclistShare": 0.05,
         "pedestrianIntent": "cross",
         "timeOfDay": "day"
       },
-      "passCriteria": { "maxMinor": 2, "maxSerious": 0 }
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
     },
     {
       "id": "s2_45_wolv_zebra_cross",
@@ -73,12 +87,18 @@
         "GB.JCT.H2_PEDESTRIANS"
       ],
       "variations": {
-        "trafficDensity": [0.3, 0.5],
+        "trafficDensity": [
+          0.3,
+          0.5
+        ],
         "cyclistShare": 0.05,
         "pedestrianIntent": "cross",
         "timeOfDay": "day"
       },
-      "passCriteria": { "maxMinor": 2, "maxSerious": 0 }
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
     }
   ],
   "variants": [
@@ -94,12 +114,18 @@
         "GB.XNG.ZIGZAG_OVERTAKE"
       ],
       "variations": {
-        "trafficDensity": [0.45, 0.65],
+        "trafficDensity": [
+          0.45,
+          0.65
+        ],
         "cyclistShare": 0.05,
         "pedestrianIntent": "cross",
         "timeOfDay": "dusk"
       },
-      "passCriteria": { "maxMinor": 1, "maxSerious": 0 }
+      "passCriteria": {
+        "maxMinor": 1,
+        "maxSerious": 0
+      }
     },
     {
       "id": "s2_45_cov_zebra_wait_c",
@@ -113,12 +139,18 @@
         "GB.JCT.H2_PEDESTRIANS"
       ],
       "variations": {
-        "trafficDensity": [0.55, 0.75],
+        "trafficDensity": [
+          0.55,
+          0.75
+        ],
         "cyclistShare": 0.1,
         "pedestrianIntent": "cross",
         "timeOfDay": "day"
       },
-      "passCriteria": { "maxMinor": 1, "maxSerious": 0 }
+      "passCriteria": {
+        "maxMinor": 1,
+        "maxSerious": 0
+      }
     }
   ],
   "recap": [

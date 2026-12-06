@@ -314,6 +314,7 @@ namespace LToLocal.Game
             "ring_road_practice" => "RingRoadPractice",
             "coventry" => "Coventry",
             "birmingham-centre" => "Birmingham",
+            "leeds-centre" => "Leeds",
             "queslett_roundabout" => "Queslett",
             _ => "Town",
         };

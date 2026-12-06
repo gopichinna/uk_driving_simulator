@@ -1,0 +1,147 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "regulatory_signs",
+  "title": "Regulatory signs",
+  "questions": [
+    {
+      "id": "tc_rs_1",
+      "question": "What does a circular sign with a red border and the number 30 mean?",
+      "options": [
+        "The maximum legal speed limit is 30 mph",
+        "The minimum speed is 30 mph",
+        "An advisory speed of 30 mph",
+        "Roadworks end in 30 metres"
+      ],
+      "answer": 0,
+      "reason": "Rule 124: Red-bordered speed signs show the maximum legal limit.",
+      "ruleIds": ["GB.SPD.OVER_LIMIT"],
+      "hcRule": "124"
+    },
+    {
+      "id": "tc_rs_2",
+      "question": "What does a red circle with a solid white horizontal bar across it mean?",
+      "options": [
+        "No entry for vehicles",
+        "Give way to traffic on the right",
+        "National speed limit applies",
+        "Waiting is allowed for 10 minutes"
+      ],
+      "answer": 0,
+      "reason": "Rule 103: A red circle with a white bar means no entry.",
+      "ruleIds": ["GB.POS.KEEP_LEFT"],
+      "hcRule": "103"
+    },
+    {
+      "id": "tc_rs_3",
+      "question": "What shape is a UK Stop sign?",
+      "options": [
+        "An eight-sided red octagon",
+        "A red-bordered triangle",
+        "A blue circle",
+        "A white rectangle"
+      ],
+      "answer": 0,
+      "reason": "Rule 171: Stop signs are octagonal so they stand out in all weather.",
+      "ruleIds": ["GB.JCT.STOP_SIGN"],
+      "hcRule": "171"
+    },
+    {
+      "id": "tc_rs_4",
+      "question": "What does an upside-down white triangle with a red border mean?",
+      "options": [
+        "Give way to traffic on the main road",
+        "Stop completely even if the road is clear",
+        "Priority over oncoming vehicles",
+        "Roundabout ahead"
+      ],
+      "answer": 0,
+      "reason": "Rule 172: An inverted triangle means you must give way.",
+      "ruleIds": ["GB.JCT.GIVE_WAY"],
+      "hcRule": "172"
+    },
+    {
+      "id": "tc_rs_5",
+      "question": "What does a white circle with a single black diagonal stripe mean?",
+      "options": [
+        "National speed limit applies",
+        "No overtaking",
+        "No entry ahead",
+        "20 mph zone ends"
+      ],
+      "answer": 0,
+      "reason": "Rule 124: This sign means the national speed limit applies for your road type.",
+      "ruleIds": ["GB.SPD.OVER_LIMIT"],
+      "hcRule": "124"
+    },
+    {
+      "id": "tc_rs_6",
+      "question": "What does a blue circular sign with a white arrow pointing down-left mean?",
+      "options": [
+        "Keep left past this sign",
+        "Turn left at the next side road",
+        "One-way street ahead",
+        "Bus lane starts here"
+      ],
+      "answer": 0,
+      "reason": "Rule 103: Blue circles give positive instructions such as keep left.",
+      "ruleIds": ["GB.POS.KEEP_LEFT"],
+      "hcRule": "103"
+    },
+    {
+      "id": "tc_rs_7",
+      "question": "What does a blue rectangular sign showing a bus and times of day mean?",
+      "options": [
+        "A bus lane operates during those times",
+        "Buses must not use this road",
+        "Free parking for buses only at night",
+        "A bus stop is closed"
+      ],
+      "answer": 0,
+      "reason": "Rule 141: Stay out of the bus lane during the hours on the sign.",
+      "ruleIds": ["GB.BUS.LANE_HOURS"],
+      "hcRule": "141"
+    },
+    {
+      "id": "tc_rs_8",
+      "question": "What does a red circle showing a black car beside a red car mean?",
+      "options": [
+        "No overtaking",
+        "No motor vehicles",
+        "Two-way traffic ahead",
+        "Clearway ahead"
+      ],
+      "answer": 0,
+      "reason": "Rule 167: Do not overtake where a no-overtaking sign is shown.",
+      "ruleIds": ["GB.SPD.OVER_LIMIT"],
+      "hcRule": "167"
+    },
+    {
+      "id": "tc_rs_9",
+      "question": "What does a blue circle with three white arrows in a ring mean?",
+      "options": [
+        "A mini-roundabout where you must go clockwise",
+        "A two-way street",
+        "A U-turn is required",
+        "End of dual carriageway"
+      ],
+      "answer": 0,
+      "reason": "Rule 188: Drive around the central marking clockwise at a mini-roundabout.",
+      "ruleIds": ["GB.RBT.MINI"],
+      "hcRule": "188"
+    },
+    {
+      "id": "tc_rs_10",
+      "question": "What does a blue circle with a red border and one red line mean?",
+      "options": [
+        "No waiting during the signed hours",
+        "No entry",
+        "National speed limit",
+        "End of controlled zone"
+      ],
+      "answer": 0,
+      "reason": "Rule 238: One red bar means no waiting; two crossed bars mean no stopping.",
+      "ruleIds": ["GB.PARK.DOUBLE_YELLOW"],
+      "hcRule": "238"
+    }
+  ]
+}

@@ -93,6 +93,40 @@
         "GB.VRU.CYCLE_LANE_SOLID",
         "GB.VRU.CYCLE_LANE_BROKEN"
       ]
+    },
+    {
+      "id": "parking",
+      "title": "Parking and stopping",
+      "description": "Keep double yellow lines, zig-zags, pavements, and junctions clear.",
+      "ruleIds": [
+        "GB.PARK.DOUBLE_YELLOW",
+        "GB.PARK.ZIGZAG",
+        "GB.PARK.PAVEMENT",
+        "GB.PARK.JUNCTION_10M"
+      ]
+    },
+    {
+      "id": "hazards",
+      "title": "Road hazards",
+      "description": "Spot developing hazards early and yield before passing parked vehicles.",
+      "ruleIds": [
+        "GB.HAZ.PEDESTRIAN_STEP_OUT",
+        "GB.HAZ.SIDE_ROAD_PULL_OUT",
+        "GB.HAZ.BUS_PULL_OUT",
+        "GB.OVT.PARKED_GIVE_WAY",
+        "GB.HAZ.CAR_DOOR_OPENS",
+        "GB.HAZ.CYCLIST_PASS_PARKED"
+      ]
+    },
+    {
+      "id": "weather",
+      "title": "Weather and lights",
+      "description": "Use dipped headlights and fog lights properly, and double your gap in rain.",
+      "ruleIds": [
+        "GB.WX.LIGHTS_REDUCED_VIS",
+        "GB.WX.WET_GAP",
+        "GB.WX.FOG_LIGHTS_MISUSE"
+      ]
     }
   ]
 }

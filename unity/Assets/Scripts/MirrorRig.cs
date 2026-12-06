@@ -36,6 +36,20 @@ namespace LToLocal.Game
             // Door mirrors look back and slightly outward. Yaw > 180 turns toward the car's left.
             _left = MakeMirrorCamera("NearsideMirrorCam", new Vector3(-1.04f, 1.0f, 0.78f), new Vector3(3f, 191f, 0f), 19f, 448, 288, out _leftTex);
             _right = MakeMirrorCamera("OffsideMirrorCam", new Vector3(1.04f, 1.0f, 0.78f), new Vector3(3f, 169f, 0f), 19f, 448, 288, out _rightTex);
+            _rear.Render(); _left.Render(); _right.Render();   // fill them once so they are never blank
+        }
+
+        private int _nextMirror;
+
+        /// <summary>
+        /// The mirror cameras draw the whole scene again, so three of them cost as much as three more frames. They take turns instead: one mirror per
+        /// frame (each updates about 20 times a second, plenty for a mirror), which roughly halves the extra drawing.
+        /// </summary>
+        private void LateUpdate()
+        {
+            if (!showMirrors || _rear == null) return;
+            _nextMirror = (_nextMirror + 1) % 3;
+            (_nextMirror == 0 ? _rear : _nextMirror == 1 ? _left : _right).Render();
         }
 
         private Camera MakeMirrorCamera(string name, Vector3 localPos, Vector3 localEuler, float verticalFov, int w, int h, out RenderTexture tex)
@@ -49,7 +63,8 @@ namespace LToLocal.Game
             var cam = go.AddComponent<Camera>();
             cam.fieldOfView = verticalFov;
             cam.nearClipPlane = 0.1f;
-            cam.farClipPlane = 250f;
+            cam.farClipPlane = 160f;
+            cam.enabled = false;   // rendered by hand, one per frame (LateUpdate)
             cam.targetTexture = tex;
             cam.depth = -10;
             cam.clearFlags = CameraClearFlags.SolidColor;
@@ -64,7 +79,7 @@ namespace LToLocal.Game
         public void SetVisible(bool visible)
         {
             showMirrors = visible;
-            if (_rear != null) _rear.enabled = _left.enabled = _right.enabled = visible;
+
         }
 
         private void OnGUI()

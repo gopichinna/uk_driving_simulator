@@ -24,6 +24,7 @@ namespace LToLocal.EditorTools
         public const string RingRoadScene = "Assets/Scenes/RingRoadPractice.unity";
         public const string CoventryScene = "Assets/Scenes/Coventry.unity";
         public const string BirminghamScene = "Assets/Scenes/Birmingham.unity";
+        public const string LeedsScene = "Assets/Scenes/Leeds.unity";
         public const string QueslettScene = "Assets/Scenes/Queslett.unity";
         /// <summary>The content/cities folder being built (a city builder is shared by every real-streets course).</summary>
         private static string s_city = "wolverhampton";
@@ -692,6 +693,7 @@ namespace LToLocal.EditorTools
         private static void BuildRingRoadScene() => BuildCityScene("ring_road_practice", RingRoadScene);
         private static void BuildCoventryScene() => BuildCityScene("coventry", CoventryScene);
         private static void BuildBirminghamScene() => BuildCityScene("birmingham-centre", BirminghamScene);
+        private static void BuildLeedsScene() => BuildCityScene("leeds-centre", LeedsScene);
         private static void BuildQueslettScene() => BuildCityScene("queslett_roundabout", QueslettScene);
 
         /// <summary>
@@ -711,6 +713,7 @@ namespace LToLocal.EditorTools
             BuildRingRoadScene();
             BuildCoventryScene();
             BuildBirminghamScene();
+            BuildLeedsScene();
             BuildQueslettScene();
             AssetDatabase.SaveAssets();
             Debug.Log("[LToLocal] Practice-area scenes built.");

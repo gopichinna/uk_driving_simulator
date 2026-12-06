@@ -388,6 +388,18 @@
       "hcRule": "Rule 140",
       "govUkUrl": "https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158"
     },
+    "GB.VRU.CYCLE_LANE_BROKEN": {
+      "rule": "Do not drive or park in a broken-line cycle lane unless unavoidable.",
+      "why": "Cyclists rely on advisory cycle lanes for safe space beside traffic.",
+      "mistake": "Drifting over the broken white line instead of holding your lane.",
+      "tip": "Keep all wheels right of the broken line whenever your lane fits.",
+      "severityNotes": {
+        "minor": "Clipping the broken line briefly when no cyclist is near.",
+        "serious": "Driving inside the broken-line cycle lane near a cyclist."
+      },
+      "hcRule": "Rule 140",
+      "govUkUrl": "https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158"
+    },
     "GB.SPD.ZONE_CHANGE": {
       "rule": "Slow down to the new lower speed limit before passing the sign.",
       "why": "The lower limit starts at the sign, not further down the road.",
@@ -399,6 +411,162 @@
       },
       "hcRule": "Rule 124",
       "govUkUrl": "https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158"
+    },
+    "GB.PARK.DOUBLE_YELLOW": {
+      "rule": "Do not wait or park on double yellow lines at any time.",
+      "why": "Double yellow lines keep busy kerbs clear for traffic flow and sightlines.",
+      "mistake": "Pulling onto double yellow lines for a quick stop.",
+      "tip": "Find a marked bay or legal kerb space away from yellow lines.",
+      "severityNotes": {
+        "minor": "Pausing briefly beside double yellow lines without obstructing traffic.",
+        "serious": "Stopping or parking for several seconds on double yellow lines."
+      },
+      "hcRule": "Rule 238",
+      "govUkUrl": "https://www.gov.uk/guidance/the-highway-code/waiting-and-parking-238-to-252"
+    },
+    "GB.PARK.ZIGZAG": {
+      "rule": "Never park or stop on crossing zig-zag lines unless yielding.",
+      "why": "Parked cars on zig-zags hide pedestrians from approaching drivers.",
+      "mistake": "Pulling in on white crossing zig-zags to drop someone off.",
+      "tip": "Only stop at a crossing for signals or people crossing, never to park.",
+      "severityNotes": {
+        "minor": "Pausing briefly inside clear zig-zags when no signal requires stopping.",
+        "serious": "Parking or waiting inside white crossing zig-zag lines."
+      },
+      "hcRule": "Rule 191",
+      "govUkUrl": "https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203"
+    },
+    "GB.PARK.PAVEMENT": {
+      "rule": "Do not drive or park on a pavement.",
+      "why": "Pavements are for pedestrians, wheelchairs, and pushchairs.",
+      "mistake": "Mounting the kerb with two wheels when pulling over.",
+      "tip": "Keep all four tyres on the road surface, clear of the kerb.",
+      "severityNotes": {
+        "minor": "Brushing the pavement edge briefly while parking slowly.",
+        "serious": "Driving or parking with wheels up on the pavement."
+      },
+      "hcRule": "Rule 244",
+      "govUkUrl": "https://www.gov.uk/guidance/the-highway-code/waiting-and-parking-238-to-252"
+    },
+    "GB.PARK.JUNCTION_10M": {
+      "rule": "Do not stop or park within 10 metres of a junction.",
+      "why": "Cars parked near corners block turning drivers from seeing oncoming traffic.",
+      "mistake": "Pulling over right next to a side-road mouth.",
+      "tip": "Leave at least two car lengths clear of every junction corner.",
+      "severityNotes": {
+        "minor": "Parking just inside the 10-metre mark from a junction.",
+        "serious": "Parking close to a junction corner and blocking sightlines."
+      },
+      "hcRule": "Rule 243",
+      "govUkUrl": "https://www.gov.uk/guidance/the-highway-code/waiting-and-parking-238-to-252"
+    },
+    "GB.HAZ.PEDESTRIAN_STEP_OUT": {
+      "rule": "Slow down and give extra room near parked cars where people may step out.",
+      "why": "Parked vehicles hide people on the kerb until they enter the road.",
+      "mistake": "Driving past parked cars at full speed with no space to react.",
+      "tip": "Ease off near parked cars and scan under and between them for feet.",
+      "severityNotes": {
+        "minor": "Reacting slightly late when a pedestrian steps out.",
+        "serious": "Passing fast or close without braking when someone steps out."
+      },
+      "hcRule": "Rule 205",
+      "govUkUrl": "https://www.gov.uk/guidance/the-highway-code/road-users-requiring-extra-care-204-to-225"
+    },
+    "GB.HAZ.SIDE_ROAD_PULL_OUT": {
+      "rule": "Watch side-road mouths and slow early if a vehicle edges forward.",
+      "why": "A waiting driver may not see you until their bonnet enters your lane.",
+      "mistake": "Keeping full speed when a side-road car creeps over its give-way line.",
+      "tip": "Cover the brake early whenever a side-road car rolls forward.",
+      "severityNotes": {
+        "minor": "Braking late after a side-road car starts nosing out.",
+        "serious": "Holding full speed towards a vehicle edging into your lane."
+      },
+      "hcRule": "Rule 172",
+      "govUkUrl": "https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203"
+    },
+    "GB.HAZ.BUS_PULL_OUT": {
+      "rule": "Give priority to buses signalling to pull away from a stop when safe.",
+      "why": "Buses carry many passengers and need space to rejoin traffic safely.",
+      "mistake": "Speeding up to pass a bus whose right indicator is flashing.",
+      "tip": "Slow smoothly and let a signalling bus pull out whenever safe.",
+      "severityNotes": {
+        "minor": "Braking late before letting the signalling bus pull out.",
+        "serious": "Accelerating past or blocking a signalling bus when stopping was safe."
+      },
+      "hcRule": "Rule 223",
+      "govUkUrl": "https://www.gov.uk/guidance/the-highway-code/road-users-requiring-extra-care-204-to-225"
+    },
+    "GB.OVT.PARKED_GIVE_WAY": {
+      "rule": "Give way to oncoming traffic before passing parked vehicles on your side.",
+      "why": "The obstruction is on your side, so oncoming traffic has priority.",
+      "mistake": "Pulling out past parked cars and forcing oncoming traffic to brake.",
+      "tip": "Wait behind the parked car until the opposite lane is completely clear.",
+      "severityNotes": {
+        "minor": "Passing a parked car with slightly tight door clearance.",
+        "serious": "Pulling past parked vehicles into the path of oncoming traffic."
+      },
+      "hcRule": "Rule 162",
+      "govUkUrl": "https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203"
+    },
+    "GB.WX.LIGHTS_REDUCED_VIS": {
+      "rule": "Switch on dipped headlights at dusk, night, or in rain or fog.",
+      "why": "Headlights help you see hazards early and help other road users spot you.",
+      "mistake": "Driving in darkness, dusk, or rain with headlights switched off.",
+      "tip": "Turn on dipped headlights before dusk, rain, or fog reduces your view.",
+      "severityNotes": {
+        "minor": "Delaying headlights briefly in dusk or light daytime rain.",
+        "serious": "Driving at night or in dense fog with headlights off."
+      },
+      "hcRule": "Rules 113 & 226",
+      "govUkUrl": "https://www.gov.uk/guidance/the-highway-code/driving-in-adverse-weather-conditions-226-to-237"
+    },
+    "GB.WX.WET_GAP": {
+      "rule": "Leave at least a 4-second following gap when roads are wet.",
+      "why": "Stopping distances double on wet roads because tyres have less grip.",
+      "mistake": "Following at a dry 2-second gap on a wet road.",
+      "tip": "Double your dry 2-second gap to 4 seconds in rain.",
+      "severityNotes": {
+        "minor": "Dropping to a 3-second gap in wet weather.",
+        "serious": "Tailgating under 2.5 seconds on a wet road."
+      },
+      "hcRule": "Rule 126",
+      "govUkUrl": "https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158#rule126"
+    },
+    "GB.WX.FOG_LIGHTS_MISUSE": {
+      "rule": "Switch off front and rear fog lights once visibility exceeds 100 metres.",
+      "why": "Fog lights dazzle other drivers and can hide your brake lights.",
+      "mistake": "Leaving fog lights switched on in clear weather or light mist.",
+      "tip": "Only use fog lights when you cannot see 100 metres ahead.",
+      "severityNotes": {
+        "minor": "Leaving fog lights on briefly after fog clears.",
+        "serious": "Driving with fog lights on for over 20 seconds in clear visibility."
+      },
+      "hcRule": "Rule 236",
+      "govUkUrl": "https://www.gov.uk/guidance/the-highway-code/driving-in-adverse-weather-conditions-226-to-237#rule236"
+    },
+    "GB.HAZ.CAR_DOOR_OPENS": {
+      "rule": "Leave at least 1 metre door-width room when passing parked vehicles.",
+      "why": "Anyone inside a parked car may open a door into your path.",
+      "mistake": "Driving too fast or too close beside parked cars.",
+      "tip": "Leave a full door width when passing parked cars.",
+      "severityNotes": {
+        "minor": "Passing a parked car with under 1 metre door clearance.",
+        "serious": "Passing an opening car door fast or within 0.7 metres."
+      },
+      "hcRule": "Rule 239",
+      "govUkUrl": "https://www.gov.uk/guidance/the-highway-code/waiting-and-parking-238-to-252#rule239"
+    },
+    "GB.HAZ.CYCLIST_PASS_PARKED": {
+      "rule": "Hold back or leave 1.5 metres room when a cyclist passes a parked car.",
+      "why": "Cyclists must move out away from parked cars and opening doors.",
+      "mistake": "Squeezing past a cyclist while they overtake a parked vehicle.",
+      "tip": "Stay behind cyclists until they pass parked cars safely.",
+      "severityNotes": {
+        "minor": "Closing too tightly behind a cyclist moving out.",
+        "serious": "Overtaking a cyclist alongside a parked car with under 1.5 metres room."
+      },
+      "hcRule": "Rule 163",
+      "govUkUrl": "https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203#rule163"
     }
   }
 }

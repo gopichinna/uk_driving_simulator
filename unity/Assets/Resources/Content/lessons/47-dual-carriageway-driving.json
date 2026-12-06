@@ -39,12 +39,18 @@
         "GB.GAP.TWO_SECOND"
       ],
       "variations": {
-        "trafficDensity": [0.35, 0.55],
+        "trafficDensity": [
+          0.35,
+          0.55
+        ],
         "cyclistShare": 0.0,
         "pedestrianIntent": "wait",
         "timeOfDay": "day"
       },
-      "passCriteria": { "maxMinor": 2, "maxSerious": 0 }
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
     },
     {
       "id": "s5_47_m54_dual_approach",
@@ -56,12 +62,18 @@
         "GB.SPD.OVER_LIMIT"
       ],
       "variations": {
-        "trafficDensity": [0.4, 0.6],
+        "trafficDensity": [
+          0.4,
+          0.6
+        ],
         "cyclistShare": 0.0,
         "pedestrianIntent": "wait",
         "timeOfDay": "day"
       },
-      "passCriteria": { "maxMinor": 2, "maxSerious": 0 }
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
     },
     {
       "id": "s5_47_cov_dual_overtake",
@@ -73,12 +85,18 @@
         "GB.GAP.TWO_SECOND"
       ],
       "variations": {
-        "trafficDensity": [0.35, 0.55],
+        "trafficDensity": [
+          0.35,
+          0.55
+        ],
         "cyclistShare": 0.0,
         "pedestrianIntent": "wait",
         "timeOfDay": "day"
       },
-      "passCriteria": { "maxMinor": 2, "maxSerious": 0 }
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
     }
   ],
   "variants": [
@@ -94,12 +112,18 @@
         "GB.GAP.TWO_SECOND"
       ],
       "variations": {
-        "trafficDensity": [0.55, 0.75],
+        "trafficDensity": [
+          0.55,
+          0.75
+        ],
         "cyclistShare": 0.0,
         "pedestrianIntent": "wait",
         "timeOfDay": "day"
       },
-      "passCriteria": { "maxMinor": 1, "maxSerious": 0 }
+      "passCriteria": {
+        "maxMinor": 1,
+        "maxSerious": 0
+      }
     },
     {
       "id": "s5_47_ring_dual_keep_left_c",
@@ -113,12 +137,43 @@
         "GB.SPD.OVER_LIMIT"
       ],
       "variations": {
-        "trafficDensity": [0.45, 0.65],
+        "trafficDensity": [
+          0.45,
+          0.65
+        ],
         "cyclistShare": 0.0,
         "pedestrianIntent": "wait",
         "timeOfDay": "dusk"
       },
-      "passCriteria": { "maxMinor": 1, "maxSerious": 0 }
+      "passCriteria": {
+        "maxMinor": 1,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s5_47_ring_dual_keep_left_d",
+      "course": "ring_road_practice",
+      "anchor": "start",
+      "label": "Rainy dusk",
+      "blurb": "Wet roads in fading dusk light.",
+      "goal": "Replay variant: Stay in the left lane between overtakes on the Wolverhampton ring road.",
+      "rulesJudged": [
+        "GB.POS.DUAL_KEEP_LEFT",
+        "GB.GAP.TWO_SECOND"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.45,
+          0.65
+        ],
+        "cyclistShare": 0.0,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "dusk"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
     }
   ],
   "recap": [

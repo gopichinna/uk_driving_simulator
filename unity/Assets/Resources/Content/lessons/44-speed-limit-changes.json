@@ -149,6 +149,31 @@
         "maxMinor": 1,
         "maxSerious": 0
       }
+    },
+    {
+      "id": "s5_44_cov_zone_drop_d",
+      "course": "coventry",
+      "anchor": "start",
+      "label": "Rainy dusk",
+      "blurb": "Wet roads in fading dusk light.",
+      "goal": "Replay variant: Slow down before Coventry 30 mph and 20 mph speed-limit signs.",
+      "rulesJudged": [
+        "GB.SPD.ZONE_CHANGE",
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.45,
+          0.65
+        ],
+        "cyclistShare": 0.05,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "dusk"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
     }
   ],
   "recap": [

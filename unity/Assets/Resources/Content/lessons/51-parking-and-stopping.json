@@ -1,0 +1,184 @@
+{
+  "lessonFormatVersion": "0.1",
+  "id": "gb-s4-51-parking-and-stopping",
+  "stage": 4,
+  "order": 51,
+  "title": "Parking and stopping",
+  "titleKey": "lesson.gb-s4-51-parking-and-stopping.title",
+  "difficulty": 2,
+  "estimatedMinutes": 7,
+  "summary": "Choose legal places to stop without blocking crossings, junctions, or pavements.",
+  "freeTier": false,
+  "learnCard": {
+    "blocks": [
+      "Do not park on double yellow lines or within 10 metres of a junction.",
+      "Never stop or park on crossing zig-zag lines.",
+      "Keep off the pavement so pedestrians have a clear path."
+    ],
+    "blockKeys": [
+      "lesson.gb-s4-51-parking-and-stopping.card.1",
+      "lesson.gb-s4-51-parking-and-stopping.card.2",
+      "lesson.gb-s4-51-parking-and-stopping.card.3"
+    ],
+    "ruleIds": [
+      "GB.PARK.DOUBLE_YELLOW",
+      "GB.PARK.ZIGZAG",
+      "GB.PARK.PAVEMENT",
+      "GB.PARK.JUNCTION_10M"
+    ],
+    "govUkUrl": "https://www.gov.uk/guidance/the-highway-code/waiting-and-parking-238-to-252#rule243",
+    "diagram": "content/lessons/gb/diagrams/gb-s4-51-parking-and-stopping.png"
+  },
+  "scenarios": [
+    {
+      "id": "s4_51_bham_double_yellow",
+      "course": "birmingham-centre",
+      "anchor": "start",
+      "goal": "Find a legal stopping space clear of double yellow lines and pavements.",
+      "rulesJudged": [
+        "GB.PARK.DOUBLE_YELLOW",
+        "GB.PARK.PAVEMENT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.35,
+          0.55
+        ],
+        "cyclistShare": 0.1,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s4_51_cov_zigzag_crossing",
+      "course": "coventry",
+      "anchor": "start",
+      "goal": "Pull up safely without stopping on crossing zig-zags or near junctions.",
+      "rulesJudged": [
+        "GB.PARK.ZIGZAG",
+        "GB.PARK.JUNCTION_10M"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.4,
+          0.55
+        ],
+        "cyclistShare": 0.1,
+        "pedestrianIntent": "cross",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s4_51_bham_junction_stop",
+      "course": "birmingham-centre",
+      "anchor": "join",
+      "goal": "Leave at least 10 metres clear from every junction when stopping.",
+      "rulesJudged": [
+        "GB.PARK.JUNCTION_10M",
+        "GB.PARK.ZIGZAG"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.4,
+          0.6
+        ],
+        "cyclistShare": 0.1,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    }
+  ],
+  "variants": [
+    {
+      "id": "s4_51_bham_double_yellow_b",
+      "course": "birmingham-centre",
+      "anchor": "start",
+      "label": "Busy town",
+      "blurb": "Find a legal bay in busy Birmingham town traffic.",
+      "goal": "Replay variant: Stop legally away from double yellow lines in heavy traffic.",
+      "rulesJudged": [
+        "GB.PARK.DOUBLE_YELLOW",
+        "GB.PARK.PAVEMENT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.6,
+          0.75
+        ],
+        "cyclistShare": 0.15,
+        "pedestrianIntent": "cross",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s4_51_bham_double_yellow_c",
+      "course": "birmingham-centre",
+      "anchor": "start",
+      "label": "Dusk pickup",
+      "blurb": "Stop legally at dusk without blocking junctions or crossings.",
+      "goal": "Replay variant: Stop cleanly at dusk clear of junctions and zig-zags.",
+      "rulesJudged": [
+        "GB.PARK.JUNCTION_10M",
+        "GB.PARK.ZIGZAG"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.45,
+          0.6
+        ],
+        "cyclistShare": 0.1,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "dusk"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s4_51_bham_double_yellow_d",
+      "course": "birmingham-centre",
+      "anchor": "start",
+      "label": "Rainy dusk",
+      "blurb": "Wet roads in fading dusk light.",
+      "goal": "Replay variant: Find a legal stopping space clear of double yellow lines and pavements.",
+      "rulesJudged": [
+        "GB.PARK.DOUBLE_YELLOW",
+        "GB.PARK.PAVEMENT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.45,
+          0.65
+        ],
+        "cyclistShare": 0.1,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "dusk"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    }
+  ],
+  "recap": [
+    "Leave at least 10 metres clear at junctions so turning drivers can see.",
+    "Never stop on crossing zig-zag lines or drive onto the pavement."
+  ]
+}

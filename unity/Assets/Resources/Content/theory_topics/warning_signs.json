@@ -1,0 +1,147 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "warning_signs",
+  "title": "Warning signs",
+  "questions": [
+    {
+      "id": "tc_ws_1",
+      "question": "What shape are almost all UK road warning signs?",
+      "options": [
+        "Red-bordered triangles",
+        "Red-bordered circles",
+        "Blue circles",
+        "Blue rectangles"
+      ],
+      "answer": 0,
+      "reason": "Rule 103: Warning signs are triangular with a red border.",
+      "ruleIds": ["GB.SPD.ZONE_CHANGE"],
+      "hcRule": "103"
+    },
+    {
+      "id": "tc_ws_2",
+      "question": "A triangular sign shows two children walking. What does it warn you about?",
+      "options": [
+        "A school or playground ahead where children may cross",
+        "A pedestrian-only street you cannot enter",
+        "A zebra crossing 5 metres ahead",
+        "A bus lane ahead"
+      ],
+      "answer": 0,
+      "reason": "Rule 208: Slow down and watch for children near schools.",
+      "ruleIds": ["GB.SCH.SLOW"],
+      "hcRule": "208"
+    },
+    {
+      "id": "tc_ws_3",
+      "question": "A triangular sign shows three arrows forming a circle. What is ahead?",
+      "options": [
+        "A roundabout ahead",
+        "A one-way street",
+        "A sharp bend to the right",
+        "A mini-roundabout only for buses"
+      ],
+      "answer": 0,
+      "reason": "Rule 184: Prepare early and slow down for the roundabout ahead.",
+      "ruleIds": ["GB.RBT.GIVE_WAY_RIGHT"],
+      "hcRule": "184"
+    },
+    {
+      "id": "tc_ws_4",
+      "question": "A triangular sign shows a black bend curving to the left. What should you do?",
+      "options": [
+        "Slow down before the bend and stay in your lane",
+        "Speed up to clear the bend faster",
+        "Move into the right lane before turning",
+        "Sound your horn at every bend"
+      ],
+      "answer": 0,
+      "reason": "Rule 154: Reduce speed before a sharp bend.",
+      "ruleIds": ["GB.SPD.OVER_LIMIT"],
+      "hcRule": "154"
+    },
+    {
+      "id": "tc_ws_5",
+      "question": "A triangular sign shows a person on a bicycle. What does it mean?",
+      "options": [
+        "Watch out for cyclists crossing or joining ahead",
+        "Cyclists are banned from this road",
+        "You must turn into a cycle lane",
+        "Only cycles may use this road"
+      ],
+      "answer": 0,
+      "reason": "Rule 211: Look out for cyclists at junctions and crossings.",
+      "ruleIds": ["GB.VRU.PASS_CYCLIST"],
+      "hcRule": "211"
+    },
+    {
+      "id": "tc_ws_6",
+      "question": "A triangular sign shows a red, amber, and green traffic light. What is ahead?",
+      "options": [
+        "Traffic lights ahead",
+        "A zebra crossing ahead",
+        "A level crossing with no lights",
+        "A motorway exit ahead"
+      ],
+      "answer": 0,
+      "reason": "Rule 175: Be ready to stop if the lights ahead turn red.",
+      "ruleIds": ["GB.TL.RED"],
+      "hcRule": "175"
+    },
+    {
+      "id": "tc_ws_7",
+      "question": "A triangular sign shows a road narrowing on both sides. What should you do?",
+      "options": [
+        "Hold back if needed and leave space for oncoming traffic",
+        "Overtake slower cars before the road narrows",
+        "Drive on the pavement to pass",
+        "Flash your headlights to claim priority"
+      ],
+      "answer": 0,
+      "reason": "Rule 163: Do not overtake where the road narrows.",
+      "ruleIds": ["GB.GAP.TWO_SECOND"],
+      "hcRule": "163"
+    },
+    {
+      "id": "tc_ws_8",
+      "question": "A triangular sign shows a black car skidding on wavy lines. What is the warning?",
+      "options": [
+        "The road surface may be slippery ahead",
+        "A sharp turn to the right",
+        "A steep hill downwards",
+        "Loose chippings only"
+      ],
+      "answer": 0,
+      "reason": "Rule 227: Leave extra space and brake gently on slippery roads.",
+      "ruleIds": ["GB.GAP.TWO_SECOND"],
+      "hcRule": "227"
+    },
+    {
+      "id": "tc_ws_9",
+      "question": "A triangular sign shows a person walking on a zebra crossing. What is ahead?",
+      "options": [
+        "A zebra crossing ahead",
+        "A school patrol only",
+        "A no-pedestrians zone",
+        "A motorway slip road"
+      ],
+      "answer": 0,
+      "reason": "Rule 195: Watch for pedestrians waiting to cross at the zebra ahead.",
+      "ruleIds": ["GB.XNG.ZEBRA"],
+      "hcRule": "195"
+    },
+    {
+      "id": "tc_ws_10",
+      "question": "A triangular sign shows a white cross with a thick vertical line. What is ahead?",
+      "options": [
+        "A crossroads where you are on the priority road",
+        "A hospital ahead",
+        "A no-entry junction",
+        "A motorway service area"
+      ],
+      "answer": 0,
+      "reason": "Rule 170: Watch for traffic emerging from the side roads.",
+      "ruleIds": ["GB.JCT.GIVE_WAY"],
+      "hcRule": "170"
+    }
+  ]
+}
