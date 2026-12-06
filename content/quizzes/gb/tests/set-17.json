@@ -1,0 +1,858 @@
+{
+  "theoryTestFormatVersion": "0.1",
+  "id": "gb-theory-set-17",
+  "setNumber": 17,
+  "passMark": 43,
+  "questionCount": 50,
+  "timeLimitMinutes": 57,
+  "questions": [
+    {
+      "id": "s17_q01",
+      "rule": "GB.BUS.ONLY_ROADS",
+      "topic": "traffic_signs",
+      "question": "What does this traffic sign or marking (Trams only) mean?",
+      "options": [
+        "Trams cross or share the road ahead.",
+        "Only buses and pedal cycles may enter this street or gate.",
+        "Lane reserved for buses, cycles, and taxis during the times shown.",
+        "Route or lane reserved strictly for trams."
+      ],
+      "answer": 3,
+      "explain": "Traffic signs: Never drive into a trams-only lane or track.",
+      "hc_rule": "Traffic signs",
+      "difficulty": 1,
+      "image": "content/countries/gb/signs/trams_only.png"
+    },
+    {
+      "id": "s17_q02",
+      "rule": "GB.BUS.ONLY_ROADS",
+      "topic": "traffic_signs",
+      "question": "Which sign matches this? Route or lane reserved strictly for trams.",
+      "options": [
+        "Tramway crossing ahead",
+        "Trams only",
+        "Buses and cycles only",
+        "With-flow bus lane"
+      ],
+      "answer": 1,
+      "explain": "Traffic signs: Trams only. Never drive into a trams-only lane or track.",
+      "hc_rule": "Traffic signs",
+      "difficulty": 1,
+      "image": "content/countries/gb/signs/trams_only.png",
+      "optionImages": [
+        "tramway_crossing.png",
+        "trams_only.png",
+        "buses_cycles_only.png",
+        "bus_lane.png"
+      ]
+    },
+    {
+      "id": "s17_q03",
+      "rule": "GB.BUS.ONLY_ROADS",
+      "topic": "traffic_signs",
+      "question": "What does this traffic sign or marking (Buses and cycles only) mean?",
+      "options": [
+        "Only buses and pedal cycles may enter this street or gate.",
+        "Lane reserved for buses, cycles, and taxis during the times shown.",
+        "Cars, vans, lorries, and motorcycles must not enter.",
+        "Route or lane reserved strictly for trams."
+      ],
+      "answer": 0,
+      "explain": "Rule 141: Do not drive a car past this sign.",
+      "hc_rule": "Rule 141",
+      "difficulty": 1,
+      "image": "content/countries/gb/signs/buses_cycles_only.png"
+    },
+    {
+      "id": "s17_q04",
+      "rule": "GB.BUS.ONLY_ROADS",
+      "topic": "traffic_signs",
+      "question": "Which sign matches this? Only buses and pedal cycles may enter this street or gate.",
+      "options": [
+        "With-flow bus lane",
+        "No motor vehicles",
+        "Buses and cycles only",
+        "Trams only"
+      ],
+      "answer": 2,
+      "explain": "Rule 141: Buses and cycles only. Do not drive a car past this sign.",
+      "hc_rule": "Rule 141",
+      "difficulty": 1,
+      "image": "content/countries/gb/signs/buses_cycles_only.png",
+      "optionImages": [
+        "bus_lane.png",
+        "no_motor_vehicles.png",
+        "buses_cycles_only.png",
+        "trams_only.png"
+      ]
+    },
+    {
+      "id": "s17_q05",
+      "rule": "GB.POS.KEEP_LEFT",
+      "topic": "traffic_signs",
+      "question": "What does this traffic sign or marking (End of bus lane) mean?",
+      "options": [
+        "Lane reserved for buses, cycles, and taxis during the times shown.",
+        "The dedicated cycle lane or path ends ahead.",
+        "The bus lane ends here and all traffic may use the left lane.",
+        "The 20 mph zone ends here and a higher limit starts."
+      ],
+      "answer": 2,
+      "explain": "Rule 141: Check mirrors and move left when safe to keep left.",
+      "hc_rule": "Rule 141",
+      "difficulty": 1,
+      "image": "content/countries/gb/signs/end_bus_lane.png"
+    },
+    {
+      "id": "s17_q06",
+      "rule": "GB.POS.KEEP_LEFT",
+      "topic": "traffic_signs",
+      "question": "Which sign matches this? The bus lane ends here and all traffic may use the left lane.",
+      "options": [
+        "End of bus lane",
+        "With-flow bus lane",
+        "End of cycle route",
+        "End of 20 mph zone"
+      ],
+      "answer": 0,
+      "explain": "Rule 141: End of bus lane. Check mirrors and move left when safe to keep left.",
+      "hc_rule": "Rule 141",
+      "difficulty": 1,
+      "image": "content/countries/gb/signs/end_bus_lane.png",
+      "optionImages": [
+        "end_bus_lane.png",
+        "bus_lane.png",
+        "end_cycle_route.png",
+        "zone_20_end.png"
+      ]
+    },
+    {
+      "id": "s17_q07",
+      "rule": "GB.VRU.PASS_CYCLIST",
+      "topic": "traffic_signs",
+      "question": "What does this traffic sign or marking (End of cycle route) mean?",
+      "options": [
+        "Lane reserved for pedal cyclists; a solid white line marks the edge.",
+        "The bus lane ends here and all traffic may use the left lane.",
+        "The dedicated cycle lane or path ends ahead.",
+        "Route reserved strictly for pedal cyclists."
+      ],
+      "answer": 2,
+      "explain": "Traffic signs: Cyclists should check behind before joining the main road.",
+      "hc_rule": "Traffic signs",
+      "difficulty": 1,
+      "image": "content/countries/gb/signs/end_cycle_route.png"
+    },
+    {
+      "id": "s17_q08",
+      "rule": "GB.VRU.PASS_CYCLIST",
+      "topic": "traffic_signs",
+      "question": "Which sign matches this? The dedicated cycle lane or path ends ahead.",
+      "options": [
+        "End of cycle route",
+        "Mandatory cycle lane",
+        "End of bus lane",
+        "Route for pedal cycles only"
+      ],
+      "answer": 0,
+      "explain": "Traffic signs: End of cycle route. Cyclists should check behind before joining the main road.",
+      "hc_rule": "Traffic signs",
+      "difficulty": 1,
+      "image": "content/countries/gb/signs/end_cycle_route.png",
+      "optionImages": [
+        "end_cycle_route.png",
+        "cycle_lane.png",
+        "end_bus_lane.png",
+        "cycles_only.png"
+      ]
+    },
+    {
+      "id": "s17_q09",
+      "rule": "GB.MWY.LEARNERS",
+      "topic": "traffic_signs",
+      "question": "What does this traffic sign or marking (Start of motorway) mean?",
+      "options": [
+        "Motorway regulations end ahead; expect slower limits or junctions.",
+        "Blue board showing the next motorway exit and destinations.",
+        "Do not drive or stop on the hard shoulder except in an emergency.",
+        "Motorway rules apply from this point: no learners (without ADI), cyclists, or walkers."
+      ],
+      "answer": 3,
+      "explain": "Rule 253: Only enter if you and your vehicle are allowed on motorways.",
+      "hc_rule": "Rule 253",
+      "difficulty": 1,
+      "image": "content/countries/gb/signs/motorway_start.png"
+    },
+    {
+      "id": "s17_q10",
+      "rule": "GB.MWY.LEARNERS",
+      "topic": "traffic_signs",
+      "question": "Which sign matches this? Motorway rules apply from this point: no learners (without ADI), cyclists, or walkers.",
+      "options": [
+        "End of motorway",
+        "Start of motorway",
+        "Motorway advance direction sign",
+        "Hard shoulder: no stopping except emergency"
+      ],
+      "answer": 1,
+      "explain": "Rule 253: Start of motorway. Only enter if you and your vehicle are allowed on motorways.",
+      "hc_rule": "Rule 253",
+      "difficulty": 1,
+      "image": "content/countries/gb/signs/motorway_start.png",
+      "optionImages": [
+        "motorway_end.png",
+        "motorway_start.png",
+        "motorway_advance_blue.png",
+        "hard_shoulder_no_stop.png"
+      ]
+    },
+    {
+      "id": "s17_q11",
+      "rule": "GB.MWY.LEAVE",
+      "topic": "traffic_signs",
+      "question": "What does this traffic sign or marking (End of motorway) mean?",
+      "options": [
+        "Motorway rules apply from this point: no learners (without ADI), cyclists, or walkers.",
+        "The central reservation ends and two-way single-carriageway traffic starts.",
+        "Motorway regulations end ahead; expect slower limits or junctions.",
+        "The 20 mph zone ends here and a higher limit starts."
+      ],
+      "answer": 2,
+      "explain": "Rule 273: Check your speed and watch for traffic lights or roundabouts.",
+      "hc_rule": "Rule 273",
+      "difficulty": 1,
+      "image": "content/countries/gb/signs/motorway_end.png"
+    },
+    {
+      "id": "s17_q12",
+      "rule": "GB.MWY.LEAVE",
+      "topic": "traffic_signs",
+      "question": "Which sign matches this? Motorway regulations end ahead; expect slower limits or junctions.",
+      "options": [
+        "End of motorway",
+        "Start of motorway",
+        "Dual carriageway ends ahead",
+        "End of 20 mph zone"
+      ],
+      "answer": 0,
+      "explain": "Rule 273: End of motorway. Check your speed and watch for traffic lights or roundabouts.",
+      "hc_rule": "Rule 273",
+      "difficulty": 1,
+      "image": "content/countries/gb/signs/motorway_end.png",
+      "optionImages": [
+        "motorway_end.png",
+        "motorway_start.png",
+        "dual_carriageway_ends.png",
+        "zone_20_end.png"
+      ]
+    },
+    {
+      "id": "s17_q13",
+      "rule": "GB.POS.THREE_LANE_SINGLE",
+      "topic": "rules_of_the_road",
+      "question": "On a normal two-way single carriageway, which side should you drive on?",
+      "options": [
+        "The centre of the road",
+        "The right-hand side",
+        "Whichever side has fewer potholes",
+        "The left-hand side"
+      ],
+      "answer": 3,
+      "explain": "Rule 135: Keep to the left except when overtaking or turning right.",
+      "hc_rule": "135",
+      "difficulty": 1
+    },
+    {
+      "id": "s17_q14",
+      "rule": "GB.POS.THREE_LANE_SINGLE",
+      "topic": "rules_of_the_road",
+      "question": "When may you move across the centre line on a two-lane road?",
+      "options": [
+        "When overtaking or turning right safely where markings allow",
+        "Whenever driving above 40 mph",
+        "To let passengers out on the right",
+        "To park facing oncoming cars at night"
+      ],
+      "answer": 0,
+      "explain": "Rule 135: Keep left unless overtaking or turning right.",
+      "hc_rule": "135",
+      "difficulty": 1
+    },
+    {
+      "id": "s17_q15",
+      "rule": "GB.HC.RULE_135",
+      "topic": "rules_of_the_road",
+      "question": "On a three-lane single carriageway, what is the centre lane used for?",
+      "options": [
+        "Parking lorries overnight",
+        "Overtaking or turning right in either direction",
+        "Driving continuously at 70 mph",
+        "Emergency vehicles only"
+      ],
+      "answer": 1,
+      "explain": "Rule 135: Use the centre lane of a three-lane single carriageway only to overtake or turn right.",
+      "hc_rule": "135",
+      "difficulty": 1
+    },
+    {
+      "id": "s17_q16",
+      "rule": "GB.HC.RULE_135",
+      "topic": "rules_of_the_road",
+      "question": "Why must you be extra careful in the centre lane of a three-lane single carriageway?",
+      "options": [
+        "It is a bus lane",
+        "It has no speed limit",
+        "Oncoming traffic may also try to use the same centre lane",
+        "Pedestrians walk down the centre lane"
+      ],
+      "answer": 2,
+      "explain": "Rule 135: Watch for oncoming traffic using the centre lane.",
+      "hc_rule": "135",
+      "difficulty": 1
+    },
+    {
+      "id": "s17_q17",
+      "rule": "GB.BRK.NO_TRIANGLE_MWY",
+      "topic": "incidents_accidents_emergencies",
+      "question": "If your car breaks down on an ordinary two-way road, how far behind should you place a warning triangle if safe?",
+      "options": [
+        "2 metres behind the bumper",
+        "On top of the car roof",
+        "At least 45 metres behind the vehicle on the same side",
+        "In the middle of the opposite lane"
+      ],
+      "answer": 2,
+      "explain": "Rule 276: Place a warning triangle at least 45 m behind on ordinary roads if safe.",
+      "hc_rule": "276",
+      "difficulty": 1
+    },
+    {
+      "id": "s17_q18",
+      "rule": "GB.BRK.NO_TRIANGLE_MWY",
+      "topic": "incidents_accidents_emergencies",
+      "question": "Should you EVER use a warning triangle on a motorway?",
+      "options": [
+        "Yes, 10 metres behind the car",
+        "Yes, in lane 3",
+        "Yes, only in fog",
+        "No, never use a warning triangle on a motorway"
+      ],
+      "answer": 3,
+      "explain": "Rule 276: Warning triangles are for ordinary roads, never motorways.",
+      "hc_rule": "276",
+      "difficulty": 1
+    },
+    {
+      "id": "s17_q19",
+      "rule": "GB.BRK.REJOIN",
+      "topic": "incidents_accidents_emergencies",
+      "question": "How should you rejoin a motorway after breaking down on the hard shoulder?",
+      "options": [
+        "Build up speed on the hard shoulder, signal, check mirrors, and merge safely",
+        "Pull straight out from a standstill into lane 1",
+        "Reverse to the nearest slip road",
+        "Flash full beam and pull out immediately"
+      ],
+      "answer": 0,
+      "explain": "Rule 278: Gain speed on the hard shoulder before merging safely.",
+      "hc_rule": "278",
+      "difficulty": 1
+    },
+    {
+      "id": "s17_q20",
+      "rule": "GB.BRK.REJOIN",
+      "topic": "incidents_accidents_emergencies",
+      "question": "What must you check before moving off the hard shoulder back onto the motorway?",
+      "options": [
+        "Only the left mirror",
+        "Mirrors and blind spot for fast-approaching lane 1 traffic",
+        "Only your fuel gauge",
+        "Nothing if your hazard lights are on"
+      ],
+      "answer": 1,
+      "explain": "Rule 278: Wait for a safe gap before rejoining.",
+      "hc_rule": "278",
+      "difficulty": 1
+    },
+    {
+      "id": "s17_q21",
+      "rule": "GB.HC.RULE_279",
+      "topic": "incidents_accidents_emergencies",
+      "question": "If a disabled driver breaks down on a motorway and cannot safely leave the car, what should they do?",
+      "options": [
+        "Crawl out into lane 1",
+        "Turn off all lights and wait",
+        "Stay inside with seat belt on, hazard lights flashing, and call 999",
+        "Climb onto the roof"
+      ],
+      "answer": 2,
+      "explain": "Rule 279: Stay belted inside with hazards on and call 999 if unable to exit safely.",
+      "hc_rule": "279",
+      "difficulty": 2
+    },
+    {
+      "id": "s17_q22",
+      "rule": "GB.HC.RULE_279",
+      "topic": "incidents_accidents_emergencies",
+      "question": "Why should a disabled driver who cannot climb the barrier stay belted inside the car?",
+      "options": [
+        "It keeps the air conditioning running",
+        "It unlocks the SOS phone",
+        "It turns off the engine",
+        "A seat belt helps protect them if another vehicle hits the stopped car"
+      ],
+      "answer": 3,
+      "explain": "Rule 279: Keep your seat belt fastened and call 999.",
+      "hc_rule": "279",
+      "difficulty": 2
+    },
+    {
+      "id": "s17_q23",
+      "rule": "GB.BRK.NO_OBSTRUCTION",
+      "topic": "incidents_accidents_emergencies",
+      "question": "If you see fallen cargo or debris on a motorway lane, what should you do?",
+      "options": [
+        "Do not stop or walk onto the road to remove it; report it to police or highways",
+        "Stop in lane 2 and drag it off",
+        "Reverse back to look at it",
+        "Drive straight over it at 70 mph"
+      ],
+      "answer": 0,
+      "explain": "Rule 280: Never remove debris from a motorway yourself; report it.",
+      "hc_rule": "280",
+      "difficulty": 2
+    },
+    {
+      "id": "s17_q24",
+      "rule": "GB.BRK.NO_OBSTRUCTION",
+      "topic": "incidents_accidents_emergencies",
+      "question": "Why must you never walk onto a live motorway carriageway to pick up a fallen object?",
+      "options": [
+        "It is fine if you wear a hi-vis vest",
+        "Fast motorway traffic leaves no safe margin for pedestrians",
+        "Only lorry drivers may do it",
+        "Motorway tarmac is too hot"
+      ],
+      "answer": 1,
+      "explain": "Rule 280: Report motorway debris to authorities rather than walking out.",
+      "hc_rule": "280",
+      "difficulty": 2
+    },
+    {
+      "id": "s17_q25",
+      "rule": "GB.HC.RULE_281",
+      "topic": "incidents_accidents_emergencies",
+      "question": "What do flashing red lights on a Traffic Officer or police vehicle at a motorway incident mean?",
+      "options": [
+        "Speed up to clear the area",
+        "Overtake on the hard shoulder",
+        "You must obey their signals and slow down or stop as directed",
+        "Switch off your headlights"
+      ],
+      "answer": 2,
+      "explain": "Rule 281: Obey warning signs and flashing lights at incidents.",
+      "hc_rule": "281",
+      "difficulty": 2
+    },
+    {
+      "id": "s17_q26",
+      "rule": "GB.HC.RULE_281",
+      "topic": "incidents_accidents_emergencies",
+      "question": "When approaching emergency vehicles stopped at an incident, what should you do?",
+      "options": [
+        "Keep at 70 mph right past them",
+        "Stop alongside to ask questions",
+        "Sound your horn",
+        "Slow down, keep well clear, and watch for people working in the road"
+      ],
+      "answer": 3,
+      "explain": "Rule 281: Take extra care and obey signals near incident vehicles.",
+      "hc_rule": "281",
+      "difficulty": 2
+    },
+    {
+      "id": "s17_q27",
+      "rule": "GB.HC.RULE_282",
+      "topic": "incidents_accidents_emergencies",
+      "question": "Why must you NOT slow down just to stare when passing a collision on the other carriageway?",
+      "options": [
+        "It causes sudden braking behind you and risks secondary crashes",
+        "It damages your speedometer",
+        "It turns off your hazard lights",
+        "It wastes washer fluid"
+      ],
+      "answer": 0,
+      "explain": "Rule 282: Focus on your own road and do not slow down to look.",
+      "hc_rule": "282",
+      "difficulty": 2
+    },
+    {
+      "id": "s17_q28",
+      "rule": "GB.HC.RULE_282",
+      "topic": "incidents_accidents_emergencies",
+      "question": "What hazards should you watch for when passing an incident ahead?",
+      "options": [
+        "Only speed cameras",
+        "Debris, spilled fuel, and emergency workers in the road",
+        "Free parking spaces",
+        "Green filter arrows"
+      ],
+      "answer": 1,
+      "explain": "Rule 282: Stay alert for debris and slow vehicles near an incident.",
+      "hc_rule": "282",
+      "difficulty": 2
+    },
+    {
+      "id": "s17_q29",
+      "rule": "GB.HC.RULE_283",
+      "topic": "incidents_accidents_emergencies",
+      "question": "If you stop to help at a collision, what should you NEVER do to an injured motorcyclist unless in immediate danger?",
+      "options": [
+        "Call 999",
+        "Switch off car engines",
+        "Remove their helmet or move them",
+        "Turn on hazard lights"
+      ],
+      "answer": 2,
+      "explain": "Rule 283: Never remove a motorcyclist's helmet or move injured people unless in immediate danger.",
+      "hc_rule": "283",
+      "difficulty": 2
+    },
+    {
+      "id": "s17_q30",
+      "rule": "GB.HC.RULE_283",
+      "topic": "incidents_accidents_emergencies",
+      "question": "What are the first safety steps if you arrive at a collision?",
+      "options": [
+        "Light a cigarette near the cars",
+        "Move all injured people onto the grass",
+        "Drive away immediately",
+        "Park safely, switch off engines, warn traffic with hazard lights, and call 999"
+      ],
+      "answer": 3,
+      "explain": "Rule 283: Make the scene safe, switch off engines, and call 999.",
+      "hc_rule": "283",
+      "difficulty": 2
+    },
+    {
+      "id": "s17_q31",
+      "rule": "GB.HC.RULE_284",
+      "topic": "incidents_accidents_emergencies",
+      "question": "What does a plain orange reflective plate on the front and rear of a lorry indicate?",
+      "options": [
+        "The lorry is carrying dangerous goods in packages",
+        "The lorry is carrying fresh fruit",
+        "The lorry is a driving school vehicle",
+        "The lorry is exempt from speed limits"
+      ],
+      "answer": 0,
+      "explain": "Rule 284: Plain orange plates show packaged dangerous goods.",
+      "hc_rule": "284",
+      "difficulty": 2
+    },
+    {
+      "id": "s17_q32",
+      "rule": "GB.HC.RULE_284",
+      "topic": "incidents_accidents_emergencies",
+      "question": "If a tanker displays a hazard warning panel with numbers and symbols, why is that useful in a crash?",
+      "options": [
+        "It shows the driver's phone number",
+        "Emergency services use the code to identify the chemical safely",
+        "It shows the lorry's maximum speed",
+        "It is an advert"
+      ],
+      "answer": 1,
+      "explain": "Rule 284: Orange hazard panels identify dangerous cargo.",
+      "hc_rule": "284",
+      "difficulty": 2
+    },
+    {
+      "id": "s17_q33",
+      "rule": "GB.HC.RULE_285",
+      "topic": "incidents_accidents_emergencies",
+      "question": "If a vehicle carrying dangerous goods is involved in a collision, where should you wait?",
+      "options": [
+        "Right beside the leaking tank",
+        "Downwind in the smoke",
+        "Well back and upwind from any spill, fumes, or smoke, and call 999",
+        "Inside the lorry cab"
+      ],
+      "answer": 2,
+      "explain": "Rule 285: Keep well back and upwind, and report plate details to 999.",
+      "hc_rule": "285",
+      "difficulty": 2
+    },
+    {
+      "id": "s17_q34",
+      "rule": "GB.HC.RULE_285",
+      "topic": "incidents_accidents_emergencies",
+      "question": "What details should you give 999 if a dangerous-goods lorry crashes?",
+      "options": [
+        "Only the colour of the tyres",
+        "The radio station playing",
+        "Nothing until police arrive",
+        "The numbers and codes on the orange hazard warning plate"
+      ],
+      "answer": 3,
+      "explain": "Rule 285: Give 999 the hazard plate details from a safe distance.",
+      "hc_rule": "285",
+      "difficulty": 2
+    },
+    {
+      "id": "s17_q35",
+      "rule": "GB.HC.RULE_286",
+      "topic": "incidents_accidents_emergencies",
+      "question": "If you are involved in a collision causing damage or injury, what MUST you do?",
+      "options": [
+        "Stop, give your name, address, and vehicle registration to anyone with good reason",
+        "Drive home and call your insurer next week",
+        "Leave a blank piece of paper",
+        "Stop only if a police car is behind you"
+      ],
+      "answer": 0,
+      "explain": "Rule 286: You must stop and exchange details after a damage or injury crash.",
+      "hc_rule": "286",
+      "difficulty": 2
+    },
+    {
+      "id": "s17_q36",
+      "rule": "GB.HC.RULE_286",
+      "topic": "incidents_accidents_emergencies",
+      "question": "If you damage a parked car or wall and no one is around to take your details, within how long must you report it to the police?",
+      "options": [
+        "Within 7 days",
+        "As soon as reasonably practicable, and within 24 hours",
+        "Within 1 month",
+        "Never if the scratch is small"
+      ],
+      "answer": 1,
+      "explain": "Rule 286: Report to police as soon as possible and within 24 hours.",
+      "hc_rule": "286",
+      "difficulty": 2
+    },
+    {
+      "id": "s17_q37",
+      "rule": "GB.HC.RULE_287",
+      "topic": "incidents_accidents_emergencies",
+      "question": "If someone is injured in a collision and you do not show your insurance certificate at the scene, what must you do?",
+      "options": [
+        "Post it on social media",
+        "Wait for a letter in 6 months",
+        "Report the collision to the police as soon as possible and within 24 hours, and produce insurance",
+        "Nothing if the other driver seemed fine"
+      ],
+      "answer": 2,
+      "explain": "Rule 287: Report injury collisions and produce insurance within 24 hours.",
+      "hc_rule": "287",
+      "difficulty": 2
+    },
+    {
+      "id": "s17_q38",
+      "rule": "GB.HC.RULE_287",
+      "topic": "incidents_accidents_emergencies",
+      "question": "Within how many days must you produce your insurance certificate if requested after an injury collision?",
+      "options": [
+        "Within 90 days",
+        "Within 1 year",
+        "Never",
+        "Within 7 days (after reporting within 24 hours)"
+      ],
+      "answer": 3,
+      "explain": "Rule 287: Report within 24 hours and produce insurance as required.",
+      "hc_rule": "287",
+      "difficulty": 2
+    },
+    {
+      "id": "s17_q39",
+      "rule": "GB.HC.RULE_138",
+      "topic": "rules_of_the_road",
+      "question": "On a three-lane dual carriageway, which lane should you normally drive in?",
+      "options": [
+        "The left-hand lane",
+        "The middle lane",
+        "The right-hand lane",
+        "Any lane you prefer"
+      ],
+      "answer": 0,
+      "explain": "Rule 138: Keep to the left lane unless overtaking.",
+      "hc_rule": "138",
+      "difficulty": 2
+    },
+    {
+      "id": "s17_q40",
+      "rule": "GB.HC.RULE_138",
+      "topic": "rules_of_the_road",
+      "question": "When you finish overtaking in the middle or right lane of a dual carriageway, what should you do?",
+      "options": [
+        "Stay in the middle lane for the rest of your trip",
+        "Move back to the left lane as soon as it is safe",
+        "Speed up to stay ahead",
+        "Flash cars behind you"
+      ],
+      "answer": 1,
+      "explain": "Rule 138: Return to the left lane after overtaking.",
+      "hc_rule": "138",
+      "difficulty": 2
+    },
+    {
+      "id": "s17_q41",
+      "rule": "GB.HC.RULE_139",
+      "topic": "rules_of_the_road",
+      "question": "What is a climbing (crawler) lane on a steep hill for?",
+      "options": [
+        "Parking broken-down cars",
+        "Cyclists riding downhill only",
+        "Slow-moving vehicles so faster traffic can overtake safely",
+        "Emergency stops only"
+      ],
+      "answer": 2,
+      "explain": "Rule 139: Use the left lane if you are slower than following traffic.",
+      "hc_rule": "139",
+      "difficulty": 3
+    },
+    {
+      "id": "s17_q42",
+      "rule": "GB.HC.RULE_139",
+      "topic": "rules_of_the_road",
+      "question": "If you are driving a heavy or slow vehicle up a hill with a climbing lane, which lane should you use?",
+      "options": [
+        "The right-hand lane",
+        "Straddle both lanes",
+        "The hard shoulder",
+        "The left-hand climbing lane"
+      ],
+      "answer": 3,
+      "explain": "Rule 139: Keep left in the climbing lane when moving slowly.",
+      "hc_rule": "139",
+      "difficulty": 3
+    },
+    {
+      "id": "s17_q43",
+      "rule": "GB.HC.RULE_142",
+      "topic": "rules_of_the_road",
+      "question": "Who may use a High-Occupancy Vehicle (HOV) lane?",
+      "options": [
+        "Only vehicles carrying the required number of people shown on the sign",
+        "Any car with a full fuel tank",
+        "Solo drivers overtaking slow traffic",
+        "Motorcycles only after midnight"
+      ],
+      "answer": 0,
+      "explain": "Rule 142: Obey HOV lane signs and passenger requirements.",
+      "hc_rule": "142",
+      "difficulty": 3
+    },
+    {
+      "id": "s17_q44",
+      "rule": "GB.HC.RULE_142",
+      "topic": "rules_of_the_road",
+      "question": "Where do you check the minimum number of occupants needed for an HOV lane?",
+      "options": [
+        "In your car's handbook",
+        "On the blue roadside signs at the start and along the lane",
+        "On the rear number plate",
+        "At the nearest petrol station"
+      ],
+      "answer": 1,
+      "explain": "Rule 142: Signs show the rules for each HOV lane.",
+      "hc_rule": "142",
+      "difficulty": 3
+    },
+    {
+      "id": "s17_q45",
+      "rule": "GB.HC.RULE_144",
+      "topic": "attitude",
+      "question": "What does the Highway Code say about dangerous or careless driving?",
+      "options": [
+        "Careless driving is allowed in empty streets",
+        "Only speeding counts as dangerous driving",
+        "You must never drive dangerously, carelessly, or without consideration",
+        "It applies only on motorways"
+      ],
+      "answer": 2,
+      "explain": "Rule 144: Never drive dangerously or carelessly.",
+      "hc_rule": "144",
+      "difficulty": 3
+    },
+    {
+      "id": "s17_q46",
+      "rule": "GB.HC.RULE_144",
+      "topic": "attitude",
+      "question": "Which action could count as driving without reasonable consideration for others?",
+      "options": [
+        "Stopping at a zebra crossing",
+        "Checking mirrors before signalling",
+        "Leaving a two-second gap",
+        "Splashing pedestrians on purpose or tailgating"
+      ],
+      "answer": 3,
+      "explain": "Rule 144: Show consideration for all other road users.",
+      "hc_rule": "144",
+      "difficulty": 3
+    },
+    {
+      "id": "s17_q47",
+      "rule": "GB.PARK.PAVEMENT",
+      "topic": "rules_of_the_road",
+      "question": "When are you allowed to drive a car on a pavement?",
+      "options": [
+        "Only to cross it directly into a driveway or property",
+        "When traffic ahead is jammed",
+        "When delivering parcels",
+        "To overtake a cyclist"
+      ],
+      "answer": 0,
+      "explain": "Rule 145: Do not drive on pavements except to cross into property.",
+      "hc_rule": "145",
+      "difficulty": 3
+    },
+    {
+      "id": "s17_q48",
+      "rule": "GB.PARK.PAVEMENT",
+      "topic": "rules_of_the_road",
+      "question": "When crossing a pavement to enter a driveway, who has priority?",
+      "options": [
+        "The car turning off the main road",
+        "Pedestrians and mobility scooter users on the pavement",
+        "Whichever is heavier",
+        "The car if its indicator is on"
+      ],
+      "answer": 1,
+      "explain": "Rule 145: Watch for and give way to pedestrians on the pavement.",
+      "hc_rule": "145",
+      "difficulty": 3
+    },
+    {
+      "id": "s17_q49",
+      "rule": "GB.HC.RULE_147",
+      "topic": "attitude",
+      "question": "If another driver makes a mistake in front of you, how should you react?",
+      "options": [
+        "Sound your horn and tailgate them",
+        "Overtake and brake sharply in front of them",
+        "Stay calm, keep a safe gap, and avoid reacting angrily",
+        "Flash your full-beam lights"
+      ],
+      "answer": 2,
+      "explain": "Rule 147: Be considerate and never react aggressively.",
+      "hc_rule": "147",
+      "difficulty": 3
+    },
+    {
+      "id": "s17_q50",
+      "rule": "GB.HC.RULE_147",
+      "topic": "attitude",
+      "question": "Why should you avoid racing or forcing your way into a gap?",
+      "options": [
+        "It wears out the handbrake",
+        "It uses less fuel",
+        "It is required at roundabouts",
+        "It raises crash risk and stresses other road users"
+      ],
+      "answer": 3,
+      "explain": "Rule 147: Drive calmly and courteously.",
+      "hc_rule": "147",
+      "difficulty": 3
+    }
+  ]
+}
