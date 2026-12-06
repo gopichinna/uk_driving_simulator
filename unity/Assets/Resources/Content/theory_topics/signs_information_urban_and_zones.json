@@ -1,0 +1,519 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "signs_information_urban_and_zones",
+  "title": "Signs: Information signs: urban roads and zones",
+  "questions": [
+    {
+      "id": "sign_no_through_road_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (No through road (dead end)) mean?",
+      "image": "content/countries/gb/signs/no_through_road.png",
+      "options": [
+        "The side road on the left or right has no through route.",
+        "The road ahead is a dead end with no way through for vehicles.",
+        "Traffic on this street travels only in the direction of the arrow.",
+        "You must not enter this road or lane."
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Only enter if visiting a property or turning round safely.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_no_through_road_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? The road ahead is a dead end with no way through for vehicles.",
+      "image": "content/countries/gb/signs/no_through_road.png",
+      "options": [
+        "No through road on left or right",
+        "One-way traffic",
+        "No entry",
+        "No through road (dead end)"
+      ],
+      "optionImages": [
+        "no_through_side.png",
+        "one_way.png",
+        "no_entry.png",
+        "no_through_road.png"
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: No through road (dead end). Only enter if visiting a property or turning round safely.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_no_through_side_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (No through road on left or right) mean?",
+      "image": "content/countries/gb/signs/no_through_side.png",
+      "options": [
+        "The road ahead is a dead end with no way through for vehicles.",
+        "The side road on the left or right has no through route.",
+        "Heavy goods vehicles cannot get through this route.",
+        "Traffic on this street travels only in the direction of the arrow."
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Do not turn into that side road expecting a shortcut.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_no_through_side_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? The side road on the left or right has no through route.",
+      "image": "content/countries/gb/signs/no_through_side.png",
+      "options": [
+        "No through road (dead end)",
+        "No through route for goods vehicles",
+        "One-way traffic",
+        "No through road on left or right"
+      ],
+      "optionImages": [
+        "no_through_road.png",
+        "no_through_for_hgv.png",
+        "one_way.png",
+        "no_through_side.png"
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: No through road on left or right. Do not turn into that side road expecting a shortcut.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_hospital_ahead_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Hospital ahead (with A&E)) mean?",
+      "image": "content/countries/gb/signs/hospital_ahead.png",
+      "options": [
+        "Marks a public car park or designated parking area.",
+        "Traffic on this street travels only in the direction of the arrow.",
+        "Off-road lay-by ahead where you can stop safely off the road.",
+        "Directs drivers to a hospital with an Accident and Emergency unit."
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Watch for ambulances and slow down near the hospital entrance.",
+      "ruleIds": [
+        "GB.EMG.LET_PASS"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_hospital_ahead_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Directs drivers to a hospital with an Accident and Emergency unit.",
+      "image": "content/countries/gb/signs/hospital_ahead.png",
+      "options": [
+        "Parking place ahead",
+        "Hospital ahead (with A&E)",
+        "One-way traffic",
+        "Lay-by ahead"
+      ],
+      "optionImages": [
+        "parking_blue_p.png",
+        "hospital_ahead.png",
+        "one_way.png",
+        "layby_ahead.png"
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Hospital ahead (with A&E). Watch for ambulances and slow down near the hospital entrance.",
+      "ruleIds": [
+        "GB.EMG.LET_PASS"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_parking_blue_p_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Parking place ahead) mean?",
+      "image": "content/countries/gb/signs/parking_blue_p.png",
+      "options": [
+        "Car park outside the town centre with bus or tram links.",
+        "Parking bay reserved for vehicles displaying a valid Blue Badge.",
+        "Off-road lay-by ahead where you can stop safely off the road.",
+        "Marks a public car park or designated parking area."
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Follow the arrow if turning into the car park.",
+      "ruleIds": [
+        "GB.PRK.BAYS"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_parking_blue_p_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Marks a public car park or designated parking area.",
+      "image": "content/countries/gb/signs/parking_blue_p.png",
+      "options": [
+        "Park and Ride facility",
+        "Parking place ahead",
+        "Disabled badge holders only",
+        "Lay-by ahead"
+      ],
+      "optionImages": [
+        "park_and_ride.png",
+        "parking_blue_p.png",
+        "disabled_bay_sign.png",
+        "layby_ahead.png"
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Parking place ahead. Follow the arrow if turning into the car park.",
+      "ruleIds": [
+        "GB.PRK.BAYS"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_park_and_ride_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Park and Ride facility) mean?",
+      "image": "content/countries/gb/signs/park_and_ride.png",
+      "options": [
+        "Marks a public car park or designated parking area.",
+        "Lane reserved for buses, cycles, and taxis during the times shown.",
+        "Car park outside the town centre with bus or tram links.",
+        "Points towards the main town or city centre."
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: Follow signs to park outside busy city centres.",
+      "ruleIds": [
+        "GB.PRK.BAYS"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_park_and_ride_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Car park outside the town centre with bus or tram links.",
+      "image": "content/countries/gb/signs/park_and_ride.png",
+      "options": [
+        "Park and Ride facility",
+        "Parking place ahead",
+        "With-flow bus lane",
+        "Town or city centre direction"
+      ],
+      "optionImages": [
+        "park_and_ride.png",
+        "parking_blue_p.png",
+        "bus_lane.png",
+        "city_centre_sign.png"
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: Park and Ride facility. Follow signs to park outside busy city centres.",
+      "ruleIds": [
+        "GB.PRK.BAYS"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_passing_place_white_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Passing place on single-track road) mean?",
+      "image": "content/countries/gb/signs/passing_place_white.png",
+      "options": [
+        "Widened bay on a narrow single-track road for vehicles to pass.",
+        "Shows a passing place where you can pull in or wait for oncoming traffic.",
+        "Single-track road with passing places ahead.",
+        "Off-road lay-by ahead where you can stop safely off the road."
+      ],
+      "answer": 0,
+      "reason": "Rule 156: Pull into or wait opposite a passing place to let others pass.",
+      "ruleIds": [
+        "GB.RUR.SINGLE_TRACK"
+      ],
+      "hcRule": "Rule 156"
+    },
+    {
+      "id": "sign_passing_place_white_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Widened bay on a narrow single-track road for vehicles to pass.",
+      "image": "content/countries/gb/signs/passing_place_white.png",
+      "options": [
+        "Passing place on single-track road",
+        "Single-track road ahead",
+        "Passing place on single-track road",
+        "Lay-by ahead"
+      ],
+      "optionImages": [
+        "passing_place_ahead.png",
+        "single_track_road.png",
+        "passing_place_white.png",
+        "layby_ahead.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 156: Passing place on single-track road. Pull into or wait opposite a passing place to let others pass.",
+      "ruleIds": [
+        "GB.RUR.SINGLE_TRACK"
+      ],
+      "hcRule": "Rule 156"
+    },
+    {
+      "id": "sign_taxi_rank_sign_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Taxi rank) mean?",
+      "image": "content/countries/gb/signs/taxi_rank_sign.png",
+      "options": [
+        "Marks where buses stop to pick up and set down passengers.",
+        "Painted words marking a lane reserved for buses or taxis.",
+        "Kerbside bay reserved for licensed taxis waiting for fares.",
+        "Waiting or parking is banned at the times shown on the plate."
+      ],
+      "answer": 2,
+      "reason": "Rule 239: Do not stop or park in a marked taxi rank.",
+      "ruleIds": [
+        "GB.PRK.BAYS"
+      ],
+      "hcRule": "Rule 239"
+    },
+    {
+      "id": "sign_taxi_rank_sign_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Kerbside bay reserved for licensed taxis waiting for fares.",
+      "image": "content/countries/gb/signs/taxi_rank_sign.png",
+      "options": [
+        "Taxi rank",
+        "Bus stop",
+        "Painted Bus Lane or Taxi text",
+        "No waiting"
+      ],
+      "optionImages": [
+        "taxi_rank_sign.png",
+        "bus_stop_flag.png",
+        "road_bus_taxi_text.png",
+        "no_waiting.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 239: Taxi rank. Do not stop or park in a marked taxi rank.",
+      "ruleIds": [
+        "GB.PRK.BAYS"
+      ],
+      "hcRule": "Rule 239"
+    },
+    {
+      "id": "sign_bus_stop_flag_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Bus stop) mean?",
+      "image": "content/countries/gb/signs/bus_stop_flag.png",
+      "options": [
+        "Lane reserved for buses, cycles, and taxis during the times shown.",
+        "Marks where buses stop to pick up and set down passengers.",
+        "Kerbside bay reserved for licensed taxis waiting for fares.",
+        "Yellow sign showing a bus carrying school children."
+      ],
+      "answer": 1,
+      "reason": "Rule 223: Do not park at a bus stop; watch for buses pulling out.",
+      "ruleIds": [
+        "GB.BUS.PULLING_OUT",
+        "GB.HAZ.BUS_PULL_OUT"
+      ],
+      "hcRule": "Rule 223"
+    },
+    {
+      "id": "sign_bus_stop_flag_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Marks where buses stop to pick up and set down passengers.",
+      "image": "content/countries/gb/signs/bus_stop_flag.png",
+      "options": [
+        "With-flow bus lane",
+        "Taxi rank",
+        "School bus yellow sign",
+        "Bus stop"
+      ],
+      "optionImages": [
+        "bus_lane.png",
+        "taxi_rank_sign.png",
+        "school_bus_plate.png",
+        "bus_stop_flag.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 223: Bus stop. Do not park at a bus stop; watch for buses pulling out.",
+      "ruleIds": [
+        "GB.BUS.PULLING_OUT",
+        "GB.HAZ.BUS_PULL_OUT"
+      ],
+      "hcRule": "Rule 223"
+    },
+    {
+      "id": "sign_home_zone_entry_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Home zone entry) mean?",
+      "image": "content/countries/gb/signs/home_zone_entry.png",
+      "options": [
+        "You are leaving the residential home zone.",
+        "Residential street designed for people walking, playing, and cycling.",
+        "You are entering a 20 mph speed limit zone with traffic calming.",
+        "Minor rural lane shared with walkers, cyclists, and horse riders."
+      ],
+      "answer": 1,
+      "reason": "Rule 206: Drive very slowly and give priority to people on foot.",
+      "ruleIds": [
+        "GB.VRU.HIERARCHY",
+        "GB.VRU.CHILDREN"
+      ],
+      "hcRule": "Rule 206"
+    },
+    {
+      "id": "sign_home_zone_entry_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Residential street designed for people walking, playing, and cycling.",
+      "image": "content/countries/gb/signs/home_zone_entry.png",
+      "options": [
+        "Home zone ends",
+        "20 mph zone entry",
+        "Quiet lane",
+        "Home zone entry"
+      ],
+      "optionImages": [
+        "home_zone_end.png",
+        "zone_20.png",
+        "quiet_lane_sign.png",
+        "home_zone_entry.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 206: Home zone entry. Drive very slowly and give priority to people on foot.",
+      "ruleIds": [
+        "GB.VRU.HIERARCHY",
+        "GB.VRU.CHILDREN"
+      ],
+      "hcRule": "Rule 206"
+    },
+    {
+      "id": "sign_home_zone_end_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Home zone ends) mean?",
+      "image": "content/countries/gb/signs/home_zone_end.png",
+      "options": [
+        "Residential street designed for people walking, playing, and cycling.",
+        "The 20 mph zone ends here and a higher limit starts.",
+        "The pedestrian zone restrictions end here.",
+        "You are leaving the residential home zone."
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Normal road speeds and rules apply beyond this sign.",
+      "ruleIds": [
+        "GB.SPD.ZONE_CHANGE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_home_zone_end_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? You are leaving the residential home zone.",
+      "image": "content/countries/gb/signs/home_zone_end.png",
+      "options": [
+        "Home zone entry",
+        "Home zone ends",
+        "End of 20 mph zone",
+        "Pedestrian zone ends"
+      ],
+      "optionImages": [
+        "home_zone_entry.png",
+        "home_zone_end.png",
+        "zone_20_end.png",
+        "pedestrian_zone_end.png"
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Home zone ends. Normal road speeds and rules apply beyond this sign.",
+      "ruleIds": [
+        "GB.SPD.ZONE_CHANGE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_clean_air_zone_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Clean Air or Congestion Zone) mean?",
+      "image": "content/countries/gb/signs/clean_air_zone.png",
+      "options": [
+        "You are entering a Clean Air, ULEZ, or Congestion Charge zone.",
+        "You are entering a 20 mph speed limit zone with traffic calming.",
+        "You are entering an area where all kerbside waiting is controlled.",
+        "Points towards the main town or city centre."
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: Check if your vehicle must pay a charge before entering.",
+      "ruleIds": [
+        "GB.ZON.ULEZ",
+        "GB.ZON.CAZ",
+        "GB.ZON.CONGESTION"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_clean_air_zone_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? You are entering a Clean Air, ULEZ, or Congestion Charge zone.",
+      "image": "content/countries/gb/signs/clean_air_zone.png",
+      "options": [
+        "20 mph zone entry",
+        "Controlled parking zone entry",
+        "Clean Air or Congestion Zone",
+        "Town or city centre direction"
+      ],
+      "optionImages": [
+        "zone_20.png",
+        "cpz_entry.png",
+        "clean_air_zone.png",
+        "city_centre_sign.png"
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: Clean Air or Congestion Zone. Check if your vehicle must pay a charge before entering.",
+      "ruleIds": [
+        "GB.ZON.ULEZ",
+        "GB.ZON.CAZ",
+        "GB.ZON.CONGESTION"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_speed_camera_sign_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Speed camera ahead) mean?",
+      "image": "content/countries/gb/signs/speed_camera_sign.png",
+      "options": [
+        "White spaced ticks across a lane used to verify speed camera readings.",
+        "You must not drive faster than 30 mph.",
+        "You must not drive faster than 40 mph.",
+        "Warns that speed enforcement cameras operate along this road."
+      ],
+      "answer": 3,
+      "reason": "Rule 124: Check your speedometer and stay within the speed limit.",
+      "ruleIds": [
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "hcRule": "Rule 124"
+    },
+    {
+      "id": "sign_speed_camera_sign_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Warns that speed enforcement cameras operate along this road.",
+      "image": "content/countries/gb/signs/speed_camera_sign.png",
+      "options": [
+        "Speed camera calibration marks",
+        "Speed camera ahead",
+        "30 mph speed limit",
+        "40 mph speed limit"
+      ],
+      "optionImages": [
+        "speed_camera_marking.png",
+        "speed_camera_sign.png",
+        "speed_30.png",
+        "speed_40.png"
+      ],
+      "answer": 1,
+      "reason": "Rule 124: Speed camera ahead. Check your speedometer and stay within the speed limit.",
+      "ruleIds": [
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "hcRule": "Rule 124"
+    }
+  ]
+}

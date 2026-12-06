@@ -1,0 +1,527 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "signs_direction_motorway_signs",
+  "title": "Signs: Motorway signs and countdown markers",
+  "questions": [
+    {
+      "id": "sign_motorway_start_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Start of motorway) mean?",
+      "image": "content/countries/gb/signs/motorway_start.png",
+      "options": [
+        "Motorway regulations end ahead; expect slower limits or junctions.",
+        "Blue board showing the next motorway exit and destinations.",
+        "Do not drive or stop on the hard shoulder except in an emergency.",
+        "Motorway rules apply from this point: no learners (without ADI), cyclists, or walkers."
+      ],
+      "answer": 3,
+      "reason": "Rule 253: Only enter if you and your vehicle are allowed on motorways.",
+      "ruleIds": [
+        "GB.MWY.LEARNERS",
+        "GB.MWY.KEEP_LEFT"
+      ],
+      "hcRule": "Rule 253"
+    },
+    {
+      "id": "sign_motorway_start_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Motorway rules apply from this point: no learners (without ADI), cyclists, or walkers.",
+      "image": "content/countries/gb/signs/motorway_start.png",
+      "options": [
+        "End of motorway",
+        "Start of motorway",
+        "Motorway advance direction sign",
+        "Hard shoulder: no stopping except emergency"
+      ],
+      "optionImages": [
+        "motorway_end.png",
+        "motorway_start.png",
+        "motorway_advance_blue.png",
+        "hard_shoulder_no_stop.png"
+      ],
+      "answer": 1,
+      "reason": "Rule 253: Start of motorway. Only enter if you and your vehicle are allowed on motorways.",
+      "ruleIds": [
+        "GB.MWY.LEARNERS",
+        "GB.MWY.KEEP_LEFT"
+      ],
+      "hcRule": "Rule 253"
+    },
+    {
+      "id": "sign_motorway_end_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (End of motorway) mean?",
+      "image": "content/countries/gb/signs/motorway_end.png",
+      "options": [
+        "Motorway rules apply from this point: no learners (without ADI), cyclists, or walkers.",
+        "The central reservation ends and two-way single-road traffic starts.",
+        "Motorway regulations end ahead; expect slower limits or junctions.",
+        "The 20 mph zone ends here and a higher limit starts."
+      ],
+      "answer": 2,
+      "reason": "Rule 273: Check your speed and watch for traffic lights or roundabouts.",
+      "ruleIds": [
+        "GB.MWY.LEAVE",
+        "GB.SPD.ZONE_CHANGE"
+      ],
+      "hcRule": "Rule 273"
+    },
+    {
+      "id": "sign_motorway_end_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Motorway regulations end ahead; expect slower limits or junctions.",
+      "image": "content/countries/gb/signs/motorway_end.png",
+      "options": [
+        "End of motorway",
+        "Start of motorway",
+        "Divided highway ends ahead",
+        "End of 20 mph zone"
+      ],
+      "optionImages": [
+        "motorway_end.png",
+        "motorway_start.png",
+        "dual_road_ends.png",
+        "zone_20_end.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 273: End of motorway. Check your speed and watch for traffic lights or roundabouts.",
+      "ruleIds": [
+        "GB.MWY.LEAVE",
+        "GB.SPD.ZONE_CHANGE"
+      ],
+      "hcRule": "Rule 273"
+    },
+    {
+      "id": "sign_motorway_advance_blue_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Motorway advance direction sign) mean?",
+      "image": "content/countries/gb/signs/motorway_advance_blue.png",
+      "options": [
+        "Blue board showing the next motorway exit and destinations.",
+        "Placed at the slip-road nose to mark the motorway exit.",
+        "Green background with white lettering marks a primary A-road route.",
+        "Three white diagonal bars on blue: motorway exit is 300 yards ahead."
+      ],
+      "answer": 0,
+      "reason": "Rule 273: Move into the left lane early if you plan to leave here.",
+      "ruleIds": [
+        "GB.MWY.LEAVE",
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Rule 273"
+    },
+    {
+      "id": "sign_motorway_advance_blue_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Blue board showing the next motorway exit and destinations.",
+      "image": "content/countries/gb/signs/motorway_advance_blue.png",
+      "options": [
+        "Motorway exit direction sign",
+        "Primary route direction sign (green)",
+        "Motorway advance direction sign",
+        "Motorway exit 300 yards"
+      ],
+      "optionImages": [
+        "motorway_exit_blue.png",
+        "primary_route_green.png",
+        "motorway_advance_blue.png",
+        "mwy_countdown_300.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 273: Motorway advance direction sign. Move into the left lane early if you plan to leave here.",
+      "ruleIds": [
+        "GB.MWY.LEAVE",
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Rule 273"
+    },
+    {
+      "id": "sign_motorway_exit_blue_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Motorway exit direction sign) mean?",
+      "image": "content/countries/gb/signs/motorway_exit_blue.png",
+      "options": [
+        "Blue board showing the next motorway exit and destinations.",
+        "One white bar on blue: motorway exit is 100 yards ahead.",
+        "V-shaped white chevrons separating lanes going in the same direction.",
+        "Placed at the slip-road nose to mark the motorway exit."
+      ],
+      "answer": 3,
+      "reason": "Rule 273: Do not swerve late across chevrons to take an exit.",
+      "ruleIds": [
+        "GB.MWY.LEAVE"
+      ],
+      "hcRule": "Rule 273"
+    },
+    {
+      "id": "sign_motorway_exit_blue_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Placed at the slip-road nose to mark the motorway exit.",
+      "image": "content/countries/gb/signs/motorway_exit_blue.png",
+      "options": [
+        "Motorway advance direction sign",
+        "Motorway exit direction sign",
+        "Motorway exit 100 yards",
+        "Chevron markings between traffic streams"
+      ],
+      "optionImages": [
+        "motorway_advance_blue.png",
+        "motorway_exit_blue.png",
+        "mwy_countdown_100.png",
+        "chevron_markings.png"
+      ],
+      "answer": 1,
+      "reason": "Rule 273: Motorway exit direction sign. Do not swerve late across chevrons to take an exit.",
+      "ruleIds": [
+        "GB.MWY.LEAVE"
+      ],
+      "hcRule": "Rule 273"
+    },
+    {
+      "id": "sign_mwy_countdown_300_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Motorway exit 300 yards) mean?",
+      "image": "content/countries/gb/signs/mwy_countdown_300.png",
+      "options": [
+        "Two white bars on blue: motorway exit is 200 yards ahead.",
+        "Three white diagonal bars on blue: motorway exit is 300 yards ahead.",
+        "Three red bars show a concealed level crossing 300 yards ahead.",
+        "Blue board showing the next motorway exit and destinations."
+      ],
+      "answer": 1,
+      "reason": "Rule 273: Signal left and prepare to move onto the exit slip road.",
+      "ruleIds": [
+        "GB.MWY.LEAVE",
+        "GB.SIG.TIMELY"
+      ],
+      "hcRule": "Rule 273"
+    },
+    {
+      "id": "sign_mwy_countdown_300_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Three white diagonal bars on blue: motorway exit is 300 yards ahead.",
+      "image": "content/countries/gb/signs/mwy_countdown_300.png",
+      "options": [
+        "Motorway exit 200 yards",
+        "Level crossing 300 yards ahead",
+        "Motorway advance direction sign",
+        "Motorway exit 300 yards"
+      ],
+      "optionImages": [
+        "mwy_countdown_200.png",
+        "lc_countdown_300.png",
+        "motorway_advance_blue.png",
+        "mwy_countdown_300.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 273: Motorway exit 300 yards. Signal left and prepare to move onto the exit slip road.",
+      "ruleIds": [
+        "GB.MWY.LEAVE",
+        "GB.SIG.TIMELY"
+      ],
+      "hcRule": "Rule 273"
+    },
+    {
+      "id": "sign_mwy_countdown_200_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Motorway exit 200 yards) mean?",
+      "image": "content/countries/gb/signs/mwy_countdown_200.png",
+      "options": [
+        "Three white diagonal bars on blue: motorway exit is 300 yards ahead.",
+        "Two white bars on blue: motorway exit is 200 yards ahead.",
+        "One white bar on blue: motorway exit is 100 yards ahead.",
+        "Two red bars show the level crossing is 200 yards ahead."
+      ],
+      "answer": 1,
+      "reason": "Rule 273: Stay in the left lane and maintain speed until on the slip road.",
+      "ruleIds": [
+        "GB.MWY.LEAVE"
+      ],
+      "hcRule": "Rule 273"
+    },
+    {
+      "id": "sign_mwy_countdown_200_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Two white bars on blue: motorway exit is 200 yards ahead.",
+      "image": "content/countries/gb/signs/mwy_countdown_200.png",
+      "options": [
+        "Motorway exit 300 yards",
+        "Motorway exit 100 yards",
+        "Level crossing 200 yards ahead",
+        "Motorway exit 200 yards"
+      ],
+      "optionImages": [
+        "mwy_countdown_300.png",
+        "mwy_countdown_100.png",
+        "lc_countdown_200.png",
+        "mwy_countdown_200.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 273: Motorway exit 200 yards. Stay in the left lane and maintain speed until on the slip road.",
+      "ruleIds": [
+        "GB.MWY.LEAVE"
+      ],
+      "hcRule": "Rule 273"
+    },
+    {
+      "id": "sign_mwy_countdown_100_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Motorway exit 100 yards) mean?",
+      "image": "content/countries/gb/signs/mwy_countdown_100.png",
+      "options": [
+        "One white bar on blue: motorway exit is 100 yards ahead.",
+        "Two white bars on blue: motorway exit is 200 yards ahead.",
+        "Placed at the slip-road nose to mark the motorway exit.",
+        "One red bar shows the level crossing is 100 yards ahead."
+      ],
+      "answer": 0,
+      "reason": "Rule 273: Leave cleanly onto the deceleration lane and slow down on it.",
+      "ruleIds": [
+        "GB.MWY.LEAVE"
+      ],
+      "hcRule": "Rule 273"
+    },
+    {
+      "id": "sign_mwy_countdown_100_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? One white bar on blue: motorway exit is 100 yards ahead.",
+      "image": "content/countries/gb/signs/mwy_countdown_100.png",
+      "options": [
+        "Motorway exit 200 yards",
+        "Motorway exit direction sign",
+        "Motorway exit 100 yards",
+        "Level crossing 100 yards ahead"
+      ],
+      "optionImages": [
+        "mwy_countdown_200.png",
+        "motorway_exit_blue.png",
+        "mwy_countdown_100.png",
+        "lc_countdown_100.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 273: Motorway exit 100 yards. Leave cleanly onto the deceleration lane and slow down on it.",
+      "ruleIds": [
+        "GB.MWY.LEAVE"
+      ],
+      "hcRule": "Rule 273"
+    },
+    {
+      "id": "sign_mwy_lane_gain_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Motorway lane gain ahead) mean?",
+      "image": "content/countries/gb/signs/mwy_lane_gain.png",
+      "options": [
+        "The left-hand lane leaves the motorway at the next junction.",
+        "Joining slip road becomes a new left-hand lane on the motorway.",
+        "Traffic from a slip road joins your road from the left.",
+        "Slip road traffic joins the main road from the left ahead."
+      ],
+      "answer": 1,
+      "reason": "Rule 259: Traffic joining gets its own lane; stay alert for lane changers.",
+      "ruleIds": [
+        "GB.MWY.JOIN",
+        "GB.MWY.KEEP_LEFT"
+      ],
+      "hcRule": "Rule 259"
+    },
+    {
+      "id": "sign_mwy_lane_gain_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Joining slip road becomes a new left-hand lane on the motorway.",
+      "image": "content/countries/gb/signs/mwy_lane_gain.png",
+      "options": [
+        "Motorway lane drop ahead",
+        "Traffic merges from the left",
+        "Slip road merge ahead",
+        "Motorway lane gain ahead"
+      ],
+      "optionImages": [
+        "mwy_lane_drop.png",
+        "merge_from_left.png",
+        "slip_road_merge_sign.png",
+        "mwy_lane_gain.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 259: Motorway lane gain ahead. Traffic joining gets its own lane; stay alert for lane changers.",
+      "ruleIds": [
+        "GB.MWY.JOIN",
+        "GB.MWY.KEEP_LEFT"
+      ],
+      "hcRule": "Rule 259"
+    },
+    {
+      "id": "sign_mwy_lane_drop_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Motorway lane drop ahead) mean?",
+      "image": "content/countries/gb/signs/mwy_lane_drop.png",
+      "options": [
+        "Joining slip road becomes a new left-hand lane on the motorway.",
+        "Blue board showing the next motorway exit and destinations.",
+        "The left-hand lane leaves the motorway at the next junction.",
+        "This lane is closing ahead; move across in the arrow direction."
+      ],
+      "answer": 2,
+      "reason": "Rule 273: Move right if staying on the motorway; keep left to exit.",
+      "ruleIds": [
+        "GB.MWY.LEAVE",
+        "GB.OBS.LANE_CHANGE"
+      ],
+      "hcRule": "Rule 273"
+    },
+    {
+      "id": "sign_mwy_lane_drop_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? The left-hand lane leaves the motorway at the next junction.",
+      "image": "content/countries/gb/signs/mwy_lane_drop.png",
+      "options": [
+        "Motorway lane drop ahead",
+        "Motorway lane gain ahead",
+        "Motorway advance direction sign",
+        "White diagonal arrow: move lane"
+      ],
+      "optionImages": [
+        "mwy_lane_drop.png",
+        "mwy_lane_gain.png",
+        "motorway_advance_blue.png",
+        "lane_move_white_diagonal.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 273: Motorway lane drop ahead. Move right if staying on the motorway; keep left to exit.",
+      "ruleIds": [
+        "GB.MWY.LEAVE",
+        "GB.OBS.LANE_CHANGE"
+      ],
+      "hcRule": "Rule 273"
+    },
+    {
+      "id": "sign_mwy_services_ahead_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Motorway services ahead) mean?",
+      "image": "content/countries/gb/signs/mwy_services_ahead.png",
+      "options": [
+        "Fuel filling station available at the next junction or services.",
+        "Off-road lay-by ahead where you can stop safely off the road.",
+        "Shows distance to the next motorway service area for rest and fuel.",
+        "Orange SOS sign marks a safe bay on an all-lane-running smart motorway."
+      ],
+      "answer": 2,
+      "reason": "Rule 91: Take a break every two hours if you feel tired.",
+      "ruleIds": [
+        "GB.DRV.FATIGUE"
+      ],
+      "hcRule": "Rule 91"
+    },
+    {
+      "id": "sign_mwy_services_ahead_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Shows distance to the next motorway service area for rest and fuel.",
+      "image": "content/countries/gb/signs/mwy_services_ahead.png",
+      "options": [
+        "Motorway services ahead",
+        "Fuel or petrol station ahead",
+        "Lay-by ahead",
+        "Emergency refuge area (SOS)"
+      ],
+      "optionImages": [
+        "mwy_services_ahead.png",
+        "fuel_station_sign.png",
+        "layby_ahead.png",
+        "emergency_refuge_area.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 91: Motorway services ahead. Take a break every two hours if you feel tired.",
+      "ruleIds": [
+        "GB.DRV.FATIGUE"
+      ],
+      "hcRule": "Rule 91"
+    },
+    {
+      "id": "sign_emergency_refuge_area_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Emergency refuge area (SOS)) mean?",
+      "image": "content/countries/gb/signs/emergency_refuge_area.png",
+      "options": [
+        "Points to the nearest emergency roadside telephone.",
+        "Orange SOS sign marks a safe bay on an all-lane-running smart motorway.",
+        "Do not drive or stop on the hard shoulder except in an emergency.",
+        "Off-road lay-by ahead where you can stop safely off the road."
+      ],
+      "answer": 1,
+      "reason": "Rule 270: Use only in an emergency; call Highways England from the SOS phone.",
+      "ruleIds": [
+        "GB.MWY.EMERGENCY_AREA",
+        "GB.BRK.SAFE_PLACE"
+      ],
+      "hcRule": "Rule 270"
+    },
+    {
+      "id": "sign_emergency_refuge_area_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Orange SOS sign marks a safe bay on an all-lane-running smart motorway.",
+      "image": "content/countries/gb/signs/emergency_refuge_area.png",
+      "options": [
+        "Emergency telephone ahead",
+        "Hard shoulder: no stopping except emergency",
+        "Lay-by ahead",
+        "Emergency refuge area (SOS)"
+      ],
+      "optionImages": [
+        "emergency_phone_sign.png",
+        "hard_shoulder_no_stop.png",
+        "layby_ahead.png",
+        "emergency_refuge_area.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 270: Emergency refuge area (SOS). Use only in an emergency; call Highways England from the SOS phone.",
+      "ruleIds": [
+        "GB.MWY.EMERGENCY_AREA",
+        "GB.BRK.SAFE_PLACE"
+      ],
+      "hcRule": "Rule 270"
+    },
+    {
+      "id": "sign_hard_shoulder_no_stop_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Hard shoulder: no stopping except emergency) mean?",
+      "image": "content/countries/gb/signs/hard_shoulder_no_stop.png",
+      "options": [
+        "Orange SOS sign marks a safe bay on an all-lane-running smart motorway.",
+        "Do not drive or stop on the hard shoulder except in an emergency.",
+        "Motorway rules apply from this point: no learners (without ADI), cyclists, or walkers.",
+        "Continuous white line marking the left or right edge of the road."
+      ],
+      "answer": 1,
+      "reason": "Rule 270: Use the hard shoulder only for breakdowns or when signs direct.",
+      "ruleIds": [
+        "GB.MWY.HARD_SHOULDER",
+        "GB.MWY.NO_STOP"
+      ],
+      "hcRule": "Rule 270"
+    },
+    {
+      "id": "sign_hard_shoulder_no_stop_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Do not drive or stop on the hard shoulder except in an emergency.",
+      "image": "content/countries/gb/signs/hard_shoulder_no_stop.png",
+      "options": [
+        "Emergency refuge area (SOS)",
+        "Start of motorway",
+        "Solid white edge line",
+        "Hard shoulder: no stopping except emergency"
+      ],
+      "optionImages": [
+        "emergency_refuge_area.png",
+        "motorway_start.png",
+        "edge_line_solid.png",
+        "hard_shoulder_no_stop.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 270: Hard shoulder: no stopping except emergency. Use the hard shoulder only for breakdowns or when signs direct.",
+      "ruleIds": [
+        "GB.MWY.HARD_SHOULDER",
+        "GB.MWY.NO_STOP"
+      ],
+      "hcRule": "Rule 270"
+    }
+  ]
+}

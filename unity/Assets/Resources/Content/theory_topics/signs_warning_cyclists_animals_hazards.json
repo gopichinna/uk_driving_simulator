@@ -1,0 +1,517 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "signs_warning_cyclists_animals_hazards",
+  "title": "Signs: Warning triangles: cyclists, animals, and weather",
+  "questions": [
+    {
+      "id": "sign_cycle_route_ahead_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Cycle route ahead) mean?",
+      "image": "content/countries/gb/signs/cycle_route_ahead.png",
+      "options": [
+        "Route reserved strictly for pedal cyclists.",
+        "Pedal cyclists must not ride past this sign.",
+        "Lane reserved for pedal cyclists; a solid white line marks the edge.",
+        "Pedal cyclists may cross or join the road ahead."
+      ],
+      "answer": 3,
+      "reason": "Rule 212: Look out for cyclists and give at least 1.5 metres when passing.",
+      "ruleIds": [
+        "GB.VRU.PASS_CYCLIST",
+        "GB.JCT.H3_CYCLISTS"
+      ],
+      "hcRule": "Rule 212"
+    },
+    {
+      "id": "sign_cycle_route_ahead_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Pedal cyclists may cross or join the road ahead.",
+      "image": "content/countries/gb/signs/cycle_route_ahead.png",
+      "options": [
+        "Route for pedal cycles only",
+        "Cycle route ahead",
+        "No cycling",
+        "Mandatory cycle lane"
+      ],
+      "optionImages": [
+        "cycles_only.png",
+        "cycle_route_ahead.png",
+        "no_cycling.png",
+        "cycle_lane.png"
+      ],
+      "answer": 1,
+      "reason": "Rule 212: Cycle route ahead. Look out for cyclists and give at least 1.5 metres when passing.",
+      "ruleIds": [
+        "GB.VRU.PASS_CYCLIST",
+        "GB.JCT.H3_CYCLISTS"
+      ],
+      "hcRule": "Rule 212"
+    },
+    {
+      "id": "sign_horses_ponies_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Wild horses or ponies) mean?",
+      "image": "content/countries/gb/signs/horses_ponies.png",
+      "options": [
+        "Riders on horseback may be on or crossing the road ahead.",
+        "Unfenced moorland or common ahead with loose horses or ponies.",
+        "Farm cattle may be crossing or walking along the road ahead.",
+        "Deer or other wild animals may cross suddenly, especially at dusk."
+      ],
+      "answer": 1,
+      "reason": "Rule 214: Slow down and pass horses slowly with plenty of room.",
+      "ruleIds": [
+        "GB.VRU.PASS_HORSE"
+      ],
+      "hcRule": "Rule 214"
+    },
+    {
+      "id": "sign_horses_ponies_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Unfenced moorland or common ahead with loose horses or ponies.",
+      "image": "content/countries/gb/signs/horses_ponies.png",
+      "options": [
+        "Accompanied horses or ponies",
+        "Cattle crossing ahead",
+        "Wild animals (deer) ahead",
+        "Wild horses or ponies"
+      ],
+      "optionImages": [
+        "accompanied_horses.png",
+        "cattle_crossing.png",
+        "wild_animals.png",
+        "horses_ponies.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 214: Wild horses or ponies. Slow down and pass horses slowly with plenty of room.",
+      "ruleIds": [
+        "GB.VRU.PASS_HORSE"
+      ],
+      "hcRule": "Rule 214"
+    },
+    {
+      "id": "sign_accompanied_horses_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Accompanied horses or ponies) mean?",
+      "image": "content/countries/gb/signs/accompanied_horses.png",
+      "options": [
+        "Riders on horseback may be on or crossing the road ahead.",
+        "Unfenced moorland or common ahead with loose horses or ponies.",
+        "Horse-drawn vehicles are banned from this road.",
+        "Signal-controlled crossing with high push-buttons for horse riders."
+      ],
+      "answer": 0,
+      "reason": "Rule 215: Pass wide and slow (under 10 mph) and do not rev.",
+      "ruleIds": [
+        "GB.VRU.PASS_HORSE"
+      ],
+      "hcRule": "Rule 215"
+    },
+    {
+      "id": "sign_accompanied_horses_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Riders on horseback may be on or crossing the road ahead.",
+      "image": "content/countries/gb/signs/accompanied_horses.png",
+      "options": [
+        "Wild horses or ponies",
+        "No horse-drawn vehicles",
+        "Accompanied horses or ponies",
+        "Pegasus crossing (horses)"
+      ],
+      "optionImages": [
+        "horses_ponies.png",
+        "no_horse_drawn.png",
+        "accompanied_horses.png",
+        "pegasus_crossing_sign.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 215: Accompanied horses or ponies. Pass wide and slow (under 10 mph) and do not rev.",
+      "ruleIds": [
+        "GB.VRU.PASS_HORSE"
+      ],
+      "hcRule": "Rule 215"
+    },
+    {
+      "id": "sign_cattle_crossing_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Cattle crossing ahead) mean?",
+      "image": "content/countries/gb/signs/cattle_crossing.png",
+      "options": [
+        "Sheep may wander onto the road on unfenced moorland or hills.",
+        "Deer or other wild animals may cross suddenly, especially at dusk.",
+        "Unfenced moorland or common ahead with loose horses or ponies.",
+        "Farm cattle may be crossing or walking along the road ahead."
+      ],
+      "answer": 3,
+      "reason": "Rule 214: Slow down and stop if cattle are in the road.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Rule 214"
+    },
+    {
+      "id": "sign_cattle_crossing_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Farm cattle may be crossing or walking along the road ahead.",
+      "image": "content/countries/gb/signs/cattle_crossing.png",
+      "options": [
+        "Sheep on unfenced road ahead",
+        "Cattle crossing ahead",
+        "Wild animals (deer) ahead",
+        "Wild horses or ponies"
+      ],
+      "optionImages": [
+        "sheep_crossing.png",
+        "cattle_crossing.png",
+        "wild_animals.png",
+        "horses_ponies.png"
+      ],
+      "answer": 1,
+      "reason": "Rule 214: Cattle crossing ahead. Slow down and stop if cattle are in the road.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Rule 214"
+    },
+    {
+      "id": "sign_sheep_crossing_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Sheep on unfenced road ahead) mean?",
+      "image": "content/countries/gb/signs/sheep_crossing.png",
+      "options": [
+        "Farm cattle may be crossing or walking along the road ahead.",
+        "Deer or other wild animals may cross suddenly, especially at dusk.",
+        "Unfenced moorland or common ahead with loose horses or ponies.",
+        "Sheep may wander onto the road on unfenced moorland or hills."
+      ],
+      "answer": 3,
+      "reason": "Rule 214: Drive slowly and be ready to stop for sheep.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Rule 214"
+    },
+    {
+      "id": "sign_sheep_crossing_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Sheep may wander onto the road on unfenced moorland or hills.",
+      "image": "content/countries/gb/signs/sheep_crossing.png",
+      "options": [
+        "Cattle crossing ahead",
+        "Sheep on unfenced road ahead",
+        "Wild animals (deer) ahead",
+        "Wild horses or ponies"
+      ],
+      "optionImages": [
+        "cattle_crossing.png",
+        "sheep_crossing.png",
+        "wild_animals.png",
+        "horses_ponies.png"
+      ],
+      "answer": 1,
+      "reason": "Rule 214: Sheep on unfenced road ahead. Drive slowly and be ready to stop for sheep.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Rule 214"
+    },
+    {
+      "id": "sign_wild_animals_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Wild animals (deer) ahead) mean?",
+      "image": "content/countries/gb/signs/wild_animals.png",
+      "options": [
+        "Deer or other wild animals may cross suddenly, especially at dusk.",
+        "Farm cattle may be crossing or walking along the road ahead.",
+        "Ducks, geese, or swans may cross the road near water.",
+        "Unfenced moorland or common ahead with loose horses or ponies."
+      ],
+      "answer": 0,
+      "reason": "Rule 214: Slow down and scan the verges in woodland areas.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Rule 214"
+    },
+    {
+      "id": "sign_wild_animals_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Deer or other wild animals may cross suddenly, especially at dusk.",
+      "image": "content/countries/gb/signs/wild_animals.png",
+      "options": [
+        "Cattle crossing ahead",
+        "Migratory or wild fowl crossing",
+        "Wild animals (deer) ahead",
+        "Wild horses or ponies"
+      ],
+      "optionImages": [
+        "cattle_crossing.png",
+        "wild_fowl.png",
+        "wild_animals.png",
+        "horses_ponies.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 214: Wild animals (deer) ahead. Slow down and scan the verges in woodland areas.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Rule 214"
+    },
+    {
+      "id": "sign_wild_fowl_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Migratory or wild fowl crossing) mean?",
+      "image": "content/countries/gb/signs/wild_fowl.png",
+      "options": [
+        "Deer or other wild animals may cross suddenly, especially at dusk.",
+        "Ducks, geese, or swans may cross the road near water.",
+        "The road runs beside open water with no barrier.",
+        "Water flows across the road ahead."
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Slow down and give birds time to clear the road.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_wild_fowl_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Ducks, geese, or swans may cross the road near water.",
+      "image": "content/countries/gb/signs/wild_fowl.png",
+      "options": [
+        "Wild animals (deer) ahead",
+        "Quayside or unfenced river bank",
+        "Ford or water across road ahead",
+        "Migratory or wild fowl crossing"
+      ],
+      "optionImages": [
+        "wild_animals.png",
+        "quayside_river_bank.png",
+        "ford_ahead.png",
+        "wild_fowl.png"
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Migratory or wild fowl crossing. Slow down and give birds time to clear the road.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_slippery_road_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Slippery road ahead) mean?",
+      "image": "content/countries/gb/signs/slippery_road.png",
+      "options": [
+        "Icy patches or snowdrifts are likely on the road ahead.",
+        "Freshly laid loose stones can cause skids or chip windscreens.",
+        "Series of bends ahead, starting with a bend to the left.",
+        "The road surface may be slippery, especially when wet or icy."
+      ],
+      "answer": 3,
+      "reason": "Rule 227: Slow down, avoid harsh braking, and leave a bigger gap.",
+      "ruleIds": [
+        "GB.GAP.WET_ICY",
+        "GB.WX.WET_GAP"
+      ],
+      "hcRule": "Rule 227"
+    },
+    {
+      "id": "sign_slippery_road_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? The road surface may be slippery, especially when wet or icy.",
+      "image": "content/countries/gb/signs/slippery_road.png",
+      "options": [
+        "Risk of ice or snowdrifts",
+        "Slippery road ahead",
+        "Loose chippings on road",
+        "Double bend first to the left"
+      ],
+      "optionImages": [
+        "ice_snowdrift.png",
+        "slippery_road.png",
+        "loose_chippings.png",
+        "double_bend_left.png"
+      ],
+      "answer": 1,
+      "reason": "Rule 227: Slippery road ahead. Slow down, avoid harsh braking, and leave a bigger gap.",
+      "ruleIds": [
+        "GB.GAP.WET_ICY",
+        "GB.WX.WET_GAP"
+      ],
+      "hcRule": "Rule 227"
+    },
+    {
+      "id": "sign_falling_rocks_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Falling or fallen rocks ahead) mean?",
+      "image": "content/countries/gb/signs/falling_rocks.png",
+      "options": [
+        "Rocks or stones may fall onto the road from cliffs or cuttings.",
+        "Freshly laid loose stones can cause skids or chip windscreens.",
+        "The road surface ahead is bumpy or dips sharply.",
+        "A hazard ahead is described on the plate underneath."
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: Watch the road surface ahead and do not stop under cliffs.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_falling_rocks_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Rocks or stones may fall onto the road from cliffs or cuttings.",
+      "image": "content/countries/gb/signs/falling_rocks.png",
+      "options": [
+        "Loose chippings on road",
+        "Uneven road ahead",
+        "Falling or fallen rocks ahead",
+        "Other danger ahead (see plate)"
+      ],
+      "optionImages": [
+        "loose_chippings.png",
+        "uneven_road.png",
+        "falling_rocks.png",
+        "other_danger.png"
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: Falling or fallen rocks ahead. Watch the road surface ahead and do not stop under cliffs.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_side_winds_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Strong side winds likely) mean?",
+      "image": "content/countries/gb/signs/side_winds.png",
+      "options": [
+        "Aircraft fly low near an airfield and may startle drivers.",
+        "The road runs beside open water with no barrier.",
+        "Strong crosswinds may blow your vehicle sideways on exposed bridges or hills.",
+        "The road surface may be slippery, especially when wet or icy."
+      ],
+      "answer": 2,
+      "reason": "Rule 232: Hold the steering steady and leave extra room near high vehicles.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Rule 232"
+    },
+    {
+      "id": "sign_side_winds_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Strong crosswinds may blow your vehicle sideways on exposed bridges or hills.",
+      "image": "content/countries/gb/signs/side_winds.png",
+      "options": [
+        "Strong side winds likely",
+        "Low-flying aircraft or sudden noise",
+        "Quayside or unfenced river bank",
+        "Slippery road ahead"
+      ],
+      "optionImages": [
+        "side_winds.png",
+        "low_flying_aircraft.png",
+        "quayside_river_bank.png",
+        "slippery_road.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 232: Strong side winds likely. Hold the steering steady and leave extra room near high vehicles.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Rule 232"
+    },
+    {
+      "id": "sign_low_flying_aircraft_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Low-flying aircraft or sudden noise) mean?",
+      "image": "content/countries/gb/signs/low_flying_aircraft.png",
+      "options": [
+        "Aircraft fly low near an airfield and may startle drivers.",
+        "Strong crosswinds may blow your vehicle sideways on exposed bridges or hills.",
+        "Aircraft symbol directing traffic to the airport.",
+        "A hazard ahead is described on the plate underneath."
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: Keep your eyes on the road and do not stop suddenly.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_low_flying_aircraft_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Aircraft fly low near an airfield and may startle drivers.",
+      "image": "content/countries/gb/signs/low_flying_aircraft.png",
+      "options": [
+        "Strong side winds likely",
+        "Airport direction sign",
+        "Low-flying aircraft or sudden noise",
+        "Other danger ahead (see plate)"
+      ],
+      "optionImages": [
+        "side_winds.png",
+        "airport_sign.png",
+        "low_flying_aircraft.png",
+        "other_danger.png"
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: Low-flying aircraft or sudden noise. Keep your eyes on the road and do not stop suddenly.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_quayside_river_bank_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Quayside or unfenced river bank) mean?",
+      "image": "content/countries/gb/signs/quayside_river_bank.png",
+      "options": [
+        "Water flows across the road ahead.",
+        "A bridge ahead lifts or swings open for boats.",
+        "The road runs beside open water with no barrier.",
+        "Ducks, geese, or swans may cross the road near water."
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: Slow down, especially at night or in fog.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE",
+        "GB.WX.LOW_VISIBILITY"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_quayside_river_bank_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? The road runs beside open water with no barrier.",
+      "image": "content/countries/gb/signs/quayside_river_bank.png",
+      "options": [
+        "Quayside or unfenced river bank",
+        "Ford or water across road ahead",
+        "Opening or swing bridge ahead",
+        "Migratory or wild fowl crossing"
+      ],
+      "optionImages": [
+        "quayside_river_bank.png",
+        "ford_ahead.png",
+        "opening_bridge.png",
+        "wild_fowl.png"
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: Quayside or unfenced river bank. Slow down, especially at night or in fog.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE",
+        "GB.WX.LOW_VISIBILITY"
+      ],
+      "hcRule": "Traffic signs"
+    }
+  ]
+}

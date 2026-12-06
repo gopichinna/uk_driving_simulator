@@ -1,0 +1,445 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "signs_speed_limits",
+  "title": "Signs: Speed limit signs",
+  "questions": [
+    {
+      "id": "sign_speed_20_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (20 mph speed limit) mean?",
+      "image": "content/countries/gb/signs/speed_20.png",
+      "options": [
+        "You are entering a 20 mph speed limit zone with traffic calming.",
+        "You must not drive faster than 30 mph.",
+        "You must not drive faster than 20 mph.",
+        "You must drive at least 30 mph unless road conditions prevent it."
+      ],
+      "answer": 2,
+      "reason": "Rule 124: Keep your speed at or below 20 mph.",
+      "ruleIds": [
+        "GB.SPD.OVER_LIMIT",
+        "GB.SPD.BUILT_UP"
+      ],
+      "hcRule": "Rule 124"
+    },
+    {
+      "id": "sign_speed_20_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? You must not drive faster than 20 mph.",
+      "image": "content/countries/gb/signs/speed_20.png",
+      "options": [
+        "20 mph speed limit",
+        "20 mph zone entry",
+        "30 mph speed limit",
+        "Minimum speed 30 mph"
+      ],
+      "optionImages": [
+        "speed_20.png",
+        "zone_20.png",
+        "speed_30.png",
+        "min_speed_30.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 124: 20 mph speed limit. Keep your speed at or below 20 mph.",
+      "ruleIds": [
+        "GB.SPD.OVER_LIMIT",
+        "GB.SPD.BUILT_UP"
+      ],
+      "hcRule": "Rule 124"
+    },
+    {
+      "id": "sign_speed_30_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (30 mph speed limit) mean?",
+      "image": "content/countries/gb/signs/speed_30.png",
+      "options": [
+        "You must not drive faster than 20 mph.",
+        "You must not drive faster than 40 mph.",
+        "You must not drive faster than 30 mph.",
+        "You must drive at least 30 mph unless road conditions prevent it."
+      ],
+      "answer": 2,
+      "reason": "Rule 124: Keep your speed at or below 30 mph.",
+      "ruleIds": [
+        "GB.SPD.OVER_LIMIT",
+        "GB.SPD.BUILT_UP"
+      ],
+      "hcRule": "Rule 124"
+    },
+    {
+      "id": "sign_speed_30_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? You must not drive faster than 30 mph.",
+      "image": "content/countries/gb/signs/speed_30.png",
+      "options": [
+        "30 mph speed limit",
+        "20 mph speed limit",
+        "40 mph speed limit",
+        "Minimum speed 30 mph"
+      ],
+      "optionImages": [
+        "speed_30.png",
+        "speed_20.png",
+        "speed_40.png",
+        "min_speed_30.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 124: 30 mph speed limit. Keep your speed at or below 30 mph.",
+      "ruleIds": [
+        "GB.SPD.OVER_LIMIT",
+        "GB.SPD.BUILT_UP"
+      ],
+      "hcRule": "Rule 124"
+    },
+    {
+      "id": "sign_speed_40_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (40 mph speed limit) mean?",
+      "image": "content/countries/gb/signs/speed_40.png",
+      "options": [
+        "You must not drive faster than 40 mph.",
+        "You must not drive faster than 30 mph.",
+        "You must not drive faster than 50 mph.",
+        "You must not drive faster than 60 mph."
+      ],
+      "answer": 0,
+      "reason": "Rule 124: Keep your speed at or below 40 mph.",
+      "ruleIds": [
+        "GB.SPD.OVER_LIMIT",
+        "GB.SPD.ZONE_CHANGE"
+      ],
+      "hcRule": "Rule 124"
+    },
+    {
+      "id": "sign_speed_40_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? You must not drive faster than 40 mph.",
+      "image": "content/countries/gb/signs/speed_40.png",
+      "options": [
+        "30 mph speed limit",
+        "50 mph speed limit",
+        "40 mph speed limit",
+        "60 mph speed limit"
+      ],
+      "optionImages": [
+        "speed_30.png",
+        "speed_50.png",
+        "speed_40.png",
+        "speed_60.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 124: 40 mph speed limit. Keep your speed at or below 40 mph.",
+      "ruleIds": [
+        "GB.SPD.OVER_LIMIT",
+        "GB.SPD.ZONE_CHANGE"
+      ],
+      "hcRule": "Rule 124"
+    },
+    {
+      "id": "sign_speed_50_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (50 mph speed limit) mean?",
+      "image": "content/countries/gb/signs/speed_50.png",
+      "options": [
+        "You must not drive faster than 50 mph.",
+        "You must not drive faster than 40 mph.",
+        "You must not drive faster than 60 mph.",
+        "Temporary speed limit or advisory speed through road works."
+      ],
+      "answer": 0,
+      "reason": "Rule 124: Keep your speed at or below 50 mph.",
+      "ruleIds": [
+        "GB.SPD.OVER_LIMIT",
+        "GB.SPD.ZONE_CHANGE"
+      ],
+      "hcRule": "Rule 124"
+    },
+    {
+      "id": "sign_speed_50_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? You must not drive faster than 50 mph.",
+      "image": "content/countries/gb/signs/speed_50.png",
+      "options": [
+        "40 mph speed limit",
+        "60 mph speed limit",
+        "50 mph speed limit",
+        "Temporary maximum speed advisory"
+      ],
+      "optionImages": [
+        "speed_40.png",
+        "speed_60.png",
+        "speed_50.png",
+        "temp_max_speed.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 124: 50 mph speed limit. Keep your speed at or below 50 mph.",
+      "ruleIds": [
+        "GB.SPD.OVER_LIMIT",
+        "GB.SPD.ZONE_CHANGE"
+      ],
+      "hcRule": "Rule 124"
+    },
+    {
+      "id": "sign_speed_60_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (60 mph speed limit) mean?",
+      "image": "content/countries/gb/signs/speed_60.png",
+      "options": [
+        "You must not drive faster than 50 mph.",
+        "You must not drive faster than 70 mph.",
+        "National speed limit applies: 60 mph single road, 70 mph divided highway.",
+        "You must not drive faster than 60 mph."
+      ],
+      "answer": 3,
+      "reason": "Rule 124: Keep your speed at or below 60 mph.",
+      "ruleIds": [
+        "GB.SPD.OVER_LIMIT",
+        "GB.SPD.ZONE_CHANGE"
+      ],
+      "hcRule": "Rule 124"
+    },
+    {
+      "id": "sign_speed_60_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? You must not drive faster than 60 mph.",
+      "image": "content/countries/gb/signs/speed_60.png",
+      "options": [
+        "50 mph speed limit",
+        "60 mph speed limit",
+        "70 mph speed limit",
+        "National speed limit"
+      ],
+      "optionImages": [
+        "speed_50.png",
+        "speed_60.png",
+        "speed_70.png",
+        "national_speed_limit.png"
+      ],
+      "answer": 1,
+      "reason": "Rule 124: 60 mph speed limit. Keep your speed at or below 60 mph.",
+      "ruleIds": [
+        "GB.SPD.OVER_LIMIT",
+        "GB.SPD.ZONE_CHANGE"
+      ],
+      "hcRule": "Rule 124"
+    },
+    {
+      "id": "sign_speed_70_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (70 mph speed limit) mean?",
+      "image": "content/countries/gb/signs/speed_70.png",
+      "options": [
+        "You must not drive faster than 60 mph.",
+        "National speed limit applies: 60 mph single road, 70 mph divided highway.",
+        "Number inside a red ring is a legally enforced motorway speed limit.",
+        "You must not drive faster than 70 mph."
+      ],
+      "answer": 3,
+      "reason": "Rule 124: Keep your speed at or below 70 mph.",
+      "ruleIds": [
+        "GB.SPD.OVER_LIMIT",
+        "GB.MWY.RIGHT_LANE_LIMITS"
+      ],
+      "hcRule": "Rule 124"
+    },
+    {
+      "id": "sign_speed_70_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? You must not drive faster than 70 mph.",
+      "image": "content/countries/gb/signs/speed_70.png",
+      "options": [
+        "60 mph speed limit",
+        "70 mph speed limit",
+        "National speed limit",
+        "Mandatory variable speed limit"
+      ],
+      "optionImages": [
+        "speed_60.png",
+        "speed_70.png",
+        "national_speed_limit.png",
+        "smart_mwy_variable.png"
+      ],
+      "answer": 1,
+      "reason": "Rule 124: 70 mph speed limit. Keep your speed at or below 70 mph.",
+      "ruleIds": [
+        "GB.SPD.OVER_LIMIT",
+        "GB.MWY.RIGHT_LANE_LIMITS"
+      ],
+      "hcRule": "Rule 124"
+    },
+    {
+      "id": "sign_national_speed_limit_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (National speed limit) mean?",
+      "image": "content/countries/gb/signs/national_speed_limit.png",
+      "options": [
+        "The no-overtaking restriction ends here.",
+        "National speed limit applies: 60 mph single road, 70 mph divided highway.",
+        "The 20 mph zone ends here and a higher limit starts.",
+        "You must not drive faster than 60 mph."
+      ],
+      "answer": 1,
+      "reason": "Rule 124: Check the road type and stay within the national limit.",
+      "ruleIds": [
+        "GB.SPD.NATIONAL_LIMIT",
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "hcRule": "Rule 124"
+    },
+    {
+      "id": "sign_national_speed_limit_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? National speed limit applies: 60 mph single road, 70 mph divided highway.",
+      "image": "content/countries/gb/signs/national_speed_limit.png",
+      "options": [
+        "End of no overtaking zone",
+        "End of 20 mph zone",
+        "60 mph speed limit",
+        "National speed limit"
+      ],
+      "optionImages": [
+        "end_no_overtaking.png",
+        "zone_20_end.png",
+        "speed_60.png",
+        "national_speed_limit.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 124: National speed limit. Check the road type and stay within the national limit.",
+      "ruleIds": [
+        "GB.SPD.NATIONAL_LIMIT",
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "hcRule": "Rule 124"
+    },
+    {
+      "id": "sign_zone_20_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (20 mph zone entry) mean?",
+      "image": "content/countries/gb/signs/zone_20.png",
+      "options": [
+        "You must not drive faster than 20 mph.",
+        "The 20 mph zone ends here and a higher limit starts.",
+        "You are entering a 20 mph speed limit zone with traffic calming.",
+        "Residential street designed for people walking, playing, and cycling."
+      ],
+      "answer": 2,
+      "reason": "Rule 124: Drive at 20 mph or less and watch for humps and people.",
+      "ruleIds": [
+        "GB.SPD.OVER_LIMIT",
+        "GB.SCH.SLOW"
+      ],
+      "hcRule": "Rule 124"
+    },
+    {
+      "id": "sign_zone_20_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? You are entering a 20 mph speed limit zone with traffic calming.",
+      "image": "content/countries/gb/signs/zone_20.png",
+      "options": [
+        "20 mph zone entry",
+        "20 mph speed limit",
+        "End of 20 mph zone",
+        "Home zone entry"
+      ],
+      "optionImages": [
+        "zone_20.png",
+        "speed_20.png",
+        "zone_20_end.png",
+        "home_zone_entry.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 124: 20 mph zone entry. Drive at 20 mph or less and watch for humps and people.",
+      "ruleIds": [
+        "GB.SPD.OVER_LIMIT",
+        "GB.SCH.SLOW"
+      ],
+      "hcRule": "Rule 124"
+    },
+    {
+      "id": "sign_zone_20_end_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (End of 20 mph zone) mean?",
+      "image": "content/countries/gb/signs/zone_20_end.png",
+      "options": [
+        "You are entering a 20 mph speed limit zone with traffic calming.",
+        "National speed limit applies: 60 mph single road, 70 mph divided highway.",
+        "You must not drive faster than 30 mph.",
+        "The 20 mph zone ends here and a higher limit starts."
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Check the new speed limit sign before speeding up.",
+      "ruleIds": [
+        "GB.SPD.ZONE_CHANGE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_zone_20_end_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? The 20 mph zone ends here and a higher limit starts.",
+      "image": "content/countries/gb/signs/zone_20_end.png",
+      "options": [
+        "20 mph zone entry",
+        "End of 20 mph zone",
+        "National speed limit",
+        "30 mph speed limit"
+      ],
+      "optionImages": [
+        "zone_20.png",
+        "zone_20_end.png",
+        "national_speed_limit.png",
+        "speed_30.png"
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: End of 20 mph zone. Check the new speed limit sign before speeding up.",
+      "ruleIds": [
+        "GB.SPD.ZONE_CHANGE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_min_speed_30_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Minimum speed 30 mph) mean?",
+      "image": "content/countries/gb/signs/min_speed_30.png",
+      "options": [
+        "You must not drive faster than 30 mph.",
+        "You must drive at least 30 mph unless road conditions prevent it.",
+        "You must drive straight ahead only.",
+        "The no-overtaking restriction ends here."
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Maintain at least 30 mph when it is safe to do so.",
+      "ruleIds": [
+        "GB.SPD.PROGRESS",
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_min_speed_30_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? You must drive at least 30 mph unless road conditions prevent it.",
+      "image": "content/countries/gb/signs/min_speed_30.png",
+      "options": [
+        "30 mph speed limit",
+        "Ahead only",
+        "End of no overtaking zone",
+        "Minimum speed 30 mph"
+      ],
+      "optionImages": [
+        "speed_30.png",
+        "ahead_only.png",
+        "end_no_overtaking.png",
+        "min_speed_30.png"
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Minimum speed 30 mph. Maintain at least 30 mph when it is safe to do so.",
+      "ruleIds": [
+        "GB.SPD.PROGRESS",
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Traffic signs"
+    }
+  ]
+}

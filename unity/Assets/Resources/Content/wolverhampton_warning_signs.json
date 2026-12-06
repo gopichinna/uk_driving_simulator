@@ -19,9 +19,15 @@
       "school": "Diagram 545 (Children going to or from school) + Diagram 546 (School plate)",
       "road_humps": "Diagram 557.1 (Road humps)",
       "road_narrows": "Diagram 516 / 517 (Road narrows)",
-      "pedestrians_in_road": "Diagram 544 (Pedestrians in road ahead)",
+      "pedestrians_in_road": "Diagram 544.1 (Pedestrians in road ahead)",
       "queues_likely": "Diagram 584 (Traffic queues likely ahead)",
-      "bend_ahead": "Diagram 512 (Bend ahead)"
+      "bend_ahead": "Diagram 512 (Bend ahead)",
+      "give_way": "Diagram 602 (Give way)",
+      "roundabout_ahead": "Diagram 510 (Roundabout ahead)",
+      "traffic_signals_ahead": "Diagram 543 (Traffic signals ahead)",
+      "cycle_route_ahead": "Diagram 950 (Cycle route ahead)",
+      "one_way": "Diagram 652 (One-way traffic)",
+      "dual_carriageway_ends": "Diagram 520 (Dual carriageway ends ahead)"
     }
   },
   "warningSigns": [
@@ -94,22 +100,4819 @@
       "advanceWarningOnly": true
     },
     {
-      "id": "ws_005",
+      "id": "ws_0005",
+      "kind": "pedestrians_in_road",
+      "x": 177.48,
+      "z": -133.623,
+      "heading": 346.75,
+      "linkId": "l_109182581_0",
+      "diagramRef": "Diagram 544.1 (Pedestrians in road ahead)"
+    },
+    {
+      "id": "ws_0006",
+      "kind": "one_way",
+      "x": -301.902,
+      "z": -396.836,
+      "heading": 78.41,
+      "linkId": "l_1092260458_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0007",
+      "kind": "one_way",
+      "x": 222.011,
+      "z": -182.231,
+      "heading": 348.09,
+      "linkId": "l_118446711_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0008",
+      "kind": "bend_ahead",
+      "x": -104.422,
+      "z": -229.329,
+      "heading": 205.76,
+      "linkId": "l_118496186_0",
+      "diagramRef": "Diagram 512 (Bend ahead)"
+    },
+    {
+      "id": "ws_0009",
+      "kind": "one_way",
+      "x": -182.922,
+      "z": -283.513,
+      "heading": 279.09,
+      "linkId": "l_118496186_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0010",
+      "kind": "one_way",
+      "x": -479.644,
+      "z": -172.339,
+      "heading": 257.23,
+      "linkId": "l_1267207109_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0011",
       "kind": "road_narrows",
-      "x": -193.976,
-      "z": 278.601,
-      "heading": 63.71,
-      "linkId": "l_37852781_2",
+      "x": -94.457,
+      "z": -194.908,
+      "heading": 194.0,
+      "linkId": "l_132617789_0",
       "diagramRef": "Diagram 516 / 517 (Road narrows)"
     },
     {
-      "id": "ws_006",
-      "kind": "road_humps",
-      "x": -237.443,
-      "z": -4.531,
-      "heading": 348.72,
+      "id": "ws_0012",
+      "kind": "give_way",
+      "x": 434.889,
+      "z": 162.123,
+      "heading": 225.69,
+      "linkId": "l_133822045_1",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0013",
+      "kind": "one_way",
+      "x": 426.729,
+      "z": 151.021,
+      "heading": 208.2,
+      "linkId": "l_133822045_2",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0014",
+      "kind": "traffic_signals_ahead",
+      "x": 494.225,
+      "z": -173.506,
+      "heading": 4.12,
+      "linkId": "l_133822331_0",
+      "diagramRef": "Diagram 543 (Traffic signals ahead)"
+    },
+    {
+      "id": "ws_0015",
+      "kind": "one_way",
+      "x": 490.586,
+      "z": -218.048,
+      "heading": 356.75,
+      "linkId": "l_133822331_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0016",
+      "kind": "one_way",
+      "x": 483.416,
+      "z": -127.884,
+      "heading": 311.71,
+      "linkId": "l_133822331_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0017",
+      "kind": "one_way",
+      "x": 388.101,
+      "z": 197.688,
+      "heading": 111.0,
+      "linkId": "l_135964084_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0018",
+      "kind": "one_way",
+      "x": 496.349,
+      "z": -99.089,
+      "heading": 179.63,
+      "linkId": "l_140385473_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0019",
+      "kind": "traffic_signals_ahead",
+      "x": 387.534,
+      "z": -13.861,
+      "heading": 350.9,
+      "linkId": "l_140385476_1",
+      "diagramRef": "Diagram 543 (Traffic signals ahead)"
+    },
+    {
+      "id": "ws_0020",
+      "kind": "give_way",
+      "x": 484.004,
+      "z": 2.568,
+      "heading": 345.38,
+      "linkId": "l_140385478_0",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0021",
+      "kind": "road_narrows",
+      "x": 446.69,
+      "z": -131.707,
+      "heading": 263.85,
+      "linkId": "l_140385480_0",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0022",
+      "kind": "road_narrows",
+      "x": 234.493,
+      "z": 63.982,
+      "heading": 266.78,
+      "linkId": "l_140653958_1",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0023",
+      "kind": "give_way",
+      "x": 309.623,
+      "z": 336.831,
+      "heading": 181.71,
+      "linkId": "l_1427538812_0",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0024",
+      "kind": "one_way",
+      "x": 311.45,
+      "z": 349.697,
+      "heading": 214.17,
+      "linkId": "l_1427538812_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0025",
+      "kind": "one_way",
+      "x": 251.561,
+      "z": 386.455,
+      "heading": 233.73,
+      "linkId": "l_1427538813_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0026",
+      "kind": "give_way",
+      "x": 231.89,
+      "z": 390.481,
+      "heading": 48.88,
+      "linkId": "l_1427538814_0",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0027",
+      "kind": "one_way",
+      "x": -164.56,
+      "z": -489.114,
+      "heading": 205.5,
+      "linkId": "l_146803784_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0028",
+      "kind": "traffic_signals_ahead",
+      "x": -499.591,
+      "z": -155.113,
+      "heading": 78.83,
+      "linkId": "l_148866535_0",
+      "diagramRef": "Diagram 543 (Traffic signals ahead)"
+    },
+    {
+      "id": "ws_0029",
+      "kind": "queues_likely",
+      "x": -528.185,
+      "z": -158.795,
+      "heading": 88.93,
+      "linkId": "l_148866535_0",
+      "diagramRef": "Diagram 584 (Traffic queues likely ahead)"
+    },
+    {
+      "id": "ws_0030",
+      "kind": "one_way",
+      "x": -533.964,
+      "z": -158.796,
+      "heading": 98.66,
+      "linkId": "l_148866535_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0031",
+      "kind": "road_narrows",
+      "x": -458.527,
+      "z": -143.159,
+      "heading": 44.18,
+      "linkId": "l_148866535_1",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0032",
+      "kind": "one_way",
+      "x": -454.594,
+      "z": -139.111,
+      "heading": 44.18,
+      "linkId": "l_148866535_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0033",
+      "kind": "one_way",
+      "x": 133.331,
+      "z": 419.687,
+      "heading": 3.05,
+      "linkId": "l_148868368_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0034",
+      "kind": "road_narrows",
+      "x": 161.413,
+      "z": 431.741,
+      "heading": 186.01,
+      "linkId": "l_148868369_0",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0035",
+      "kind": "one_way",
+      "x": 163.548,
+      "z": 451.447,
+      "heading": 186.27,
+      "linkId": "l_148868369_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0036",
+      "kind": "one_way",
+      "x": 163.125,
+      "z": 367.791,
+      "heading": 143.13,
+      "linkId": "l_148868372_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0037",
+      "kind": "one_way",
+      "x": 167.236,
+      "z": 362.669,
+      "heading": 136.21,
+      "linkId": "l_148868372_2",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0038",
+      "kind": "one_way",
+      "x": 172.452,
+      "z": 357.872,
+      "heading": 125.73,
+      "linkId": "l_148868372_3",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0039",
+      "kind": "traffic_signals_ahead",
+      "x": 492.183,
+      "z": -45.95,
+      "heading": 174.24,
+      "linkId": "l_148994809_0",
+      "diagramRef": "Diagram 543 (Traffic signals ahead)"
+    },
+    {
+      "id": "ws_0040",
+      "kind": "one_way",
+      "x": 429.45,
+      "z": 141.433,
+      "heading": 152.81,
+      "linkId": "l_148994809_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0041",
+      "kind": "one_way",
+      "x": 434.176,
+      "z": 268.836,
+      "heading": 68.12,
+      "linkId": "l_149038892_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0042",
+      "kind": "traffic_signals_ahead",
+      "x": -444.642,
+      "z": -484.82,
+      "heading": 245.58,
+      "linkId": "l_149125994_2",
+      "diagramRef": "Diagram 543 (Traffic signals ahead)"
+    },
+    {
+      "id": "ws_0043",
+      "kind": "one_way",
+      "x": -343.21,
+      "z": -484.645,
+      "heading": 328.66,
+      "linkId": "l_149125995_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0044",
+      "kind": "one_way",
+      "x": -358.883,
+      "z": -471.717,
+      "heading": 281.66,
+      "linkId": "l_149125995_2",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0045",
+      "kind": "one_way",
+      "x": -323.947,
+      "z": -258.657,
+      "heading": 54.42,
+      "linkId": "l_149160142_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0046",
+      "kind": "one_way",
+      "x": -303.606,
+      "z": -231.504,
+      "heading": 56.28,
+      "linkId": "l_149160142_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0047",
+      "kind": "one_way",
+      "x": -285.767,
+      "z": -224.115,
+      "heading": 79.4,
+      "linkId": "l_149160142_2",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0048",
+      "kind": "one_way",
+      "x": -249.754,
+      "z": -228.613,
+      "heading": 101.07,
+      "linkId": "l_149160142_4",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0049",
+      "kind": "one_way",
+      "x": -237.102,
+      "z": -230.826,
+      "heading": 99.21,
+      "linkId": "l_149160142_5",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0050",
+      "kind": "one_way",
+      "x": 282.253,
+      "z": 501.342,
+      "heading": 342.5,
+      "linkId": "l_149172600_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0051",
+      "kind": "bend_ahead",
+      "x": 230.827,
+      "z": 365.075,
+      "heading": 272.64,
+      "linkId": "l_149283018_0",
+      "diagramRef": "Diagram 512 (Bend ahead)"
+    },
+    {
+      "id": "ws_0052",
+      "kind": "one_way",
+      "x": 29.25,
+      "z": 120.27,
+      "heading": 279.47,
+      "linkId": "l_15132985_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0053",
+      "kind": "one_way",
+      "x": 4.191,
+      "z": 134.802,
+      "heading": 324.0,
+      "linkId": "l_15132985_2",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0054",
+      "kind": "one_way",
+      "x": 11.372,
+      "z": 162.261,
+      "heading": 68.79,
+      "linkId": "l_15132985_4",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0055",
+      "kind": "one_way",
+      "x": 26.773,
+      "z": 159.168,
+      "heading": 128.68,
+      "linkId": "l_15132985_5",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0056",
+      "kind": "one_way",
+      "x": 36.896,
+      "z": 137.103,
+      "heading": 165.47,
+      "linkId": "l_15132985_6",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0057",
+      "kind": "road_narrows",
+      "x": 358.616,
+      "z": 234.479,
+      "heading": 318.49,
+      "linkId": "l_153700206_0",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0058",
+      "kind": "one_way",
+      "x": 355.623,
+      "z": 237.861,
+      "heading": 318.49,
+      "linkId": "l_153700206_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0059",
+      "kind": "road_narrows",
+      "x": -254.72,
+      "z": 85.73,
+      "heading": 350.11,
       "linkId": "l_15520106_2",
-      "diagramRef": "Diagram 557.1 (Road humps)"
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0060",
+      "kind": "one_way",
+      "x": -44.18,
+      "z": -61.154,
+      "heading": 259.15,
+      "linkId": "l_15534450_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0061",
+      "kind": "traffic_signals_ahead",
+      "x": -51.257,
+      "z": -62.588,
+      "heading": 256.89,
+      "linkId": "l_15534450_1",
+      "diagramRef": "Diagram 543 (Traffic signals ahead)"
+    },
+    {
+      "id": "ws_0062",
+      "kind": "one_way",
+      "x": -63.03,
+      "z": -65.261,
+      "heading": 257.37,
+      "linkId": "l_15534450_2",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0063",
+      "kind": "road_narrows",
+      "x": -28.701,
+      "z": -58.09,
+      "heading": 258.44,
+      "linkId": "l_15534580_1",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0064",
+      "kind": "one_way",
+      "x": -27.735,
+      "z": 148.021,
+      "heading": 255.63,
+      "linkId": "l_156364120_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0065",
+      "kind": "give_way",
+      "x": -303.91,
+      "z": -478.449,
+      "heading": 180.35,
+      "linkId": "l_177230202_0",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0066",
+      "kind": "one_way",
+      "x": -290.094,
+      "z": -457.556,
+      "heading": 321.31,
+      "linkId": "l_177230202_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0067",
+      "kind": "traffic_signals_ahead",
+      "x": -200.714,
+      "z": -97.19,
+      "heading": 256.26,
+      "linkId": "l_183926041_1",
+      "diagramRef": "Diagram 543 (Traffic signals ahead)"
+    },
+    {
+      "id": "ws_0068",
+      "kind": "traffic_signals_ahead",
+      "x": 395.186,
+      "z": 198.504,
+      "heading": 300.9,
+      "linkId": "l_19205886_0",
+      "diagramRef": "Diagram 543 (Traffic signals ahead)"
+    },
+    {
+      "id": "ws_0069",
+      "kind": "one_way",
+      "x": 390.874,
+      "z": 201.076,
+      "heading": 289.13,
+      "linkId": "l_19205886_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0070",
+      "kind": "one_way",
+      "x": 383.121,
+      "z": 202.331,
+      "heading": 259.79,
+      "linkId": "l_19205886_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0071",
+      "kind": "one_way",
+      "x": 371.425,
+      "z": 199.239,
+      "heading": 252.55,
+      "linkId": "l_19205886_2",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0072",
+      "kind": "one_way",
+      "x": -377.031,
+      "z": -462.052,
+      "heading": 69.17,
+      "linkId": "l_19210752_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0073",
+      "kind": "one_way",
+      "x": -357.882,
+      "z": -454.867,
+      "heading": 54.31,
+      "linkId": "l_19210752_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0074",
+      "kind": "give_way",
+      "x": -351.967,
+      "z": -443.073,
+      "heading": 358.2,
+      "linkId": "l_19210752_2",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0075",
+      "kind": "one_way",
+      "x": -352.196,
+      "z": -447.512,
+      "heading": 21.31,
+      "linkId": "l_19210752_2",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0076",
+      "kind": "road_narrows",
+      "x": -260.808,
+      "z": 310.105,
+      "heading": 317.43,
+      "linkId": "l_19366135_0",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0077",
+      "kind": "give_way",
+      "x": -327.271,
+      "z": 380.946,
+      "heading": 60.46,
+      "linkId": "l_19366136_1",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0078",
+      "kind": "road_narrows",
+      "x": -521.568,
+      "z": 57.232,
+      "heading": 63.64,
+      "linkId": "l_19366138_0",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0079",
+      "kind": "one_way",
+      "x": -491.798,
+      "z": 71.046,
+      "heading": 60.68,
+      "linkId": "l_19366139_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0080",
+      "kind": "one_way",
+      "x": 253.783,
+      "z": 125.768,
+      "heading": 157.25,
+      "linkId": "l_19373421_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0081",
+      "kind": "one_way",
+      "x": 268.235,
+      "z": 104.539,
+      "heading": 81.64,
+      "linkId": "l_19373421_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0082",
+      "kind": "one_way",
+      "x": 279.926,
+      "z": 108.02,
+      "heading": 68.35,
+      "linkId": "l_19373421_2",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0083",
+      "kind": "one_way",
+      "x": 372.751,
+      "z": -228.287,
+      "heading": 60.37,
+      "linkId": "l_19373954_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0084",
+      "kind": "one_way",
+      "x": 384.87,
+      "z": -214.395,
+      "heading": 29.82,
+      "linkId": "l_19373954_2",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0085",
+      "kind": "one_way",
+      "x": 209.215,
+      "z": -75.764,
+      "heading": 74.58,
+      "linkId": "l_19373955_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0086",
+      "kind": "traffic_signals_ahead",
+      "x": 330.216,
+      "z": -44.868,
+      "heading": 75.94,
+      "linkId": "l_19373955_1",
+      "diagramRef": "Diagram 543 (Traffic signals ahead)"
+    },
+    {
+      "id": "ws_0087",
+      "kind": "one_way",
+      "x": 221.765,
+      "z": -72.03,
+      "heading": 75.94,
+      "linkId": "l_19373955_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0088",
+      "kind": "one_way",
+      "x": 381.383,
+      "z": -31.754,
+      "heading": 73.83,
+      "linkId": "l_19373955_2",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0089",
+      "kind": "traffic_signals_ahead",
+      "x": -136.37,
+      "z": -374.726,
+      "heading": 7.96,
+      "linkId": "l_19422216_0",
+      "diagramRef": "Diagram 543 (Traffic signals ahead)"
+    },
+    {
+      "id": "ws_0090",
+      "kind": "one_way",
+      "x": -145.332,
+      "z": -417.611,
+      "heading": 71.51,
+      "linkId": "l_19422216_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0091",
+      "kind": "bend_ahead",
+      "x": -11.021,
+      "z": 546.153,
+      "heading": 121.26,
+      "linkId": "l_209875613_0",
+      "diagramRef": "Diagram 512 (Bend ahead)"
+    },
+    {
+      "id": "ws_0092",
+      "kind": "give_way",
+      "x": 99.986,
+      "z": -433.758,
+      "heading": 179.74,
+      "linkId": "l_209878852_2",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0093",
+      "kind": "give_way",
+      "x": 168.651,
+      "z": -516.731,
+      "heading": 355.71,
+      "linkId": "l_209878855_0",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0094",
+      "kind": "give_way",
+      "x": 139.515,
+      "z": -484.356,
+      "heading": 91.09,
+      "linkId": "l_209878858_0",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0095",
+      "kind": "road_narrows",
+      "x": -24.069,
+      "z": -422.017,
+      "heading": 185.84,
+      "linkId": "l_22757678_3",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0096",
+      "kind": "road_narrows",
+      "x": -255.182,
+      "z": -47.721,
+      "heading": 256.89,
+      "linkId": "l_22757715_1",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0097",
+      "kind": "one_way",
+      "x": -350.635,
+      "z": -56.843,
+      "heading": 346.34,
+      "linkId": "l_22757716_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0098",
+      "kind": "one_way",
+      "x": -363.918,
+      "z": -2.312,
+      "heading": 345.62,
+      "linkId": "l_22757716_2",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0099",
+      "kind": "road_narrows",
+      "x": -368.286,
+      "z": 14.874,
+      "heading": 345.78,
+      "linkId": "l_22757716_3",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0100",
+      "kind": "one_way",
+      "x": -367.01,
+      "z": 9.839,
+      "heading": 345.78,
+      "linkId": "l_22757716_3",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0101",
+      "kind": "road_narrows",
+      "x": -332.135,
+      "z": 54.429,
+      "heading": 76.19,
+      "linkId": "l_22757717_0",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0102",
+      "kind": "one_way",
+      "x": -363.189,
+      "z": 46.797,
+      "heading": 76.19,
+      "linkId": "l_22757717_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0103",
+      "kind": "road_narrows",
+      "x": -302.944,
+      "z": 60.008,
+      "heading": 164.89,
+      "linkId": "l_22757718_1",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0104",
+      "kind": "road_narrows",
+      "x": 301.541,
+      "z": 231.379,
+      "heading": 68.74,
+      "linkId": "l_22757736_1",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0105",
+      "kind": "one_way",
+      "x": -167.019,
+      "z": -75.938,
+      "heading": 346.62,
+      "linkId": "l_22757739_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0106",
+      "kind": "one_way",
+      "x": -173.706,
+      "z": -49.585,
+      "heading": 343.66,
+      "linkId": "l_22757739_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0107",
+      "kind": "one_way",
+      "x": -182.512,
+      "z": -20.481,
+      "heading": 341.76,
+      "linkId": "l_22757739_2",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0108",
+      "kind": "one_way",
+      "x": -196.08,
+      "z": 133.126,
+      "heading": 75.92,
+      "linkId": "l_22757740_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0109",
+      "kind": "road_narrows",
+      "x": -141.458,
+      "z": 144.922,
+      "heading": 79.47,
+      "linkId": "l_22757740_1",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0110",
+      "kind": "one_way",
+      "x": -162.781,
+      "z": 140.96,
+      "heading": 79.47,
+      "linkId": "l_22757740_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0111",
+      "kind": "one_way",
+      "x": -94.709,
+      "z": 73.581,
+      "heading": 162.57,
+      "linkId": "l_22757741_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0112",
+      "kind": "road_narrows",
+      "x": -125.92,
+      "z": 78.201,
+      "heading": 73.54,
+      "linkId": "l_22757742_0",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0113",
+      "kind": "one_way",
+      "x": -189.976,
+      "z": 59.356,
+      "heading": 78.77,
+      "linkId": "l_22757742_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0114",
+      "kind": "give_way",
+      "x": -63.507,
+      "z": -0.352,
+      "heading": 247.75,
+      "linkId": "l_22757753_0",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0115",
+      "kind": "one_way",
+      "x": 25.22,
+      "z": -16.921,
+      "heading": 323.98,
+      "linkId": "l_22757754_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0116",
+      "kind": "one_way",
+      "x": 157.313,
+      "z": 343.974,
+      "heading": 173.51,
+      "linkId": "l_22757760_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0117",
+      "kind": "one_way",
+      "x": -241.447,
+      "z": -471.632,
+      "heading": 79.31,
+      "linkId": "l_22757766_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0118",
+      "kind": "one_way",
+      "x": -321.414,
+      "z": -290.283,
+      "heading": 201.87,
+      "linkId": "l_22757767_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0119",
+      "kind": "one_way",
+      "x": -322.789,
+      "z": -299.234,
+      "heading": 185.87,
+      "linkId": "l_22757767_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0120",
+      "kind": "one_way",
+      "x": -322.263,
+      "z": -310.628,
+      "heading": 172.77,
+      "linkId": "l_22757767_2",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0121",
+      "kind": "traffic_signals_ahead",
+      "x": -297.456,
+      "z": -431.892,
+      "heading": 143.45,
+      "linkId": "l_22757767_5",
+      "diagramRef": "Diagram 543 (Traffic signals ahead)"
+    },
+    {
+      "id": "ws_0122",
+      "kind": "one_way",
+      "x": -301.644,
+      "z": -413.041,
+      "heading": 167.22,
+      "linkId": "l_22757767_5",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0123",
+      "kind": "traffic_signals_ahead",
+      "x": -177.172,
+      "z": -304.957,
+      "heading": 99.42,
+      "linkId": "l_22757916_0",
+      "diagramRef": "Diagram 543 (Traffic signals ahead)"
+    },
+    {
+      "id": "ws_0124",
+      "kind": "one_way",
+      "x": -216.849,
+      "z": -297.823,
+      "heading": 100.39,
+      "linkId": "l_22757916_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0125",
+      "kind": "road_narrows",
+      "x": -130.803,
+      "z": -312.65,
+      "heading": 99.44,
+      "linkId": "l_22757916_1",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0126",
+      "kind": "one_way",
+      "x": -126.266,
+      "z": -313.405,
+      "heading": 99.44,
+      "linkId": "l_22757916_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0127",
+      "kind": "one_way",
+      "x": -274.341,
+      "z": -279.928,
+      "heading": 17.82,
+      "linkId": "l_22757917_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0128",
+      "kind": "one_way",
+      "x": -235.552,
+      "z": -427.371,
+      "heading": 78.65,
+      "linkId": "l_22758209_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0129",
+      "kind": "one_way",
+      "x": -172.145,
+      "z": -419.661,
+      "heading": 85.58,
+      "linkId": "l_22758209_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0130",
+      "kind": "one_way",
+      "x": -159.091,
+      "z": -418.793,
+      "heading": 86.58,
+      "linkId": "l_22758209_2",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0131",
+      "kind": "one_way",
+      "x": 397.255,
+      "z": -94.534,
+      "heading": 276.81,
+      "linkId": "l_22766042_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0132",
+      "kind": "one_way",
+      "x": 236.397,
+      "z": -129.305,
+      "heading": 257.49,
+      "linkId": "l_22766042_2",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0133",
+      "kind": "one_way",
+      "x": 374.973,
+      "z": -171.041,
+      "heading": 261.1,
+      "linkId": "l_22766048_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0134",
+      "kind": "one_way",
+      "x": 348.649,
+      "z": -175.256,
+      "heading": 260.43,
+      "linkId": "l_22766048_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0135",
+      "kind": "one_way",
+      "x": 306.401,
+      "z": -182.226,
+      "heading": 261.49,
+      "linkId": "l_22766048_2",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0136",
+      "kind": "one_way",
+      "x": 251.576,
+      "z": -190.422,
+      "heading": 261.54,
+      "linkId": "l_22766048_3",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0137",
+      "kind": "one_way",
+      "x": 385.551,
+      "z": -22.355,
+      "heading": 278.13,
+      "linkId": "l_22766059_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0138",
+      "kind": "pedestrians_in_road",
+      "x": 441.208,
+      "z": -289.728,
+      "heading": 325.13,
+      "linkId": "l_22779027_0",
+      "diagramRef": "Diagram 544.1 (Pedestrians in road ahead)"
+    },
+    {
+      "id": "ws_0139",
+      "kind": "one_way",
+      "x": 449.79,
+      "z": -302.495,
+      "heading": 326.16,
+      "linkId": "l_22779027_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0140",
+      "kind": "one_way",
+      "x": 357.204,
+      "z": -360.025,
+      "heading": 182.91,
+      "linkId": "l_22779028_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0141",
+      "kind": "one_way",
+      "x": 340.239,
+      "z": -390.837,
+      "heading": 233.49,
+      "linkId": "l_22779028_2",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0142",
+      "kind": "one_way",
+      "x": 308.15,
+      "z": -402.949,
+      "heading": 264.62,
+      "linkId": "l_22779028_4",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0143",
+      "kind": "one_way",
+      "x": 248.784,
+      "z": -382.214,
+      "heading": 293.48,
+      "linkId": "l_22779028_5",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0144",
+      "kind": "one_way",
+      "x": 223.386,
+      "z": -371.015,
+      "heading": 293.49,
+      "linkId": "l_22779028_6",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0145",
+      "kind": "road_narrows",
+      "x": 217.064,
+      "z": -368.325,
+      "heading": 291.93,
+      "linkId": "l_22779028_7",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0146",
+      "kind": "one_way",
+      "x": 211.498,
+      "z": -366.084,
+      "heading": 291.93,
+      "linkId": "l_22779028_7",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0147",
+      "kind": "one_way",
+      "x": -113.595,
+      "z": -317.448,
+      "heading": 101.46,
+      "linkId": "l_22779029_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0148",
+      "kind": "one_way",
+      "x": -54.766,
+      "z": -329.702,
+      "heading": 105.13,
+      "linkId": "l_22779029_3",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0149",
+      "kind": "traffic_signals_ahead",
+      "x": 341.542,
+      "z": 133.618,
+      "heading": 343.41,
+      "linkId": "l_22779053_5",
+      "diagramRef": "Diagram 543 (Traffic signals ahead)"
+    },
+    {
+      "id": "ws_0150",
+      "kind": "one_way",
+      "x": 186.724,
+      "z": -446.693,
+      "heading": 268.25,
+      "linkId": "l_22779135_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0151",
+      "kind": "one_way",
+      "x": 161.219,
+      "z": -447.475,
+      "heading": 268.22,
+      "linkId": "l_22779135_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0152",
+      "kind": "one_way",
+      "x": -9.232,
+      "z": -449.849,
+      "heading": 269.76,
+      "linkId": "l_22779135_10",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0153",
+      "kind": "one_way",
+      "x": 154.217,
+      "z": -447.69,
+      "heading": 268.29,
+      "linkId": "l_22779135_2",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0154",
+      "kind": "one_way",
+      "x": 142.653,
+      "z": -447.935,
+      "heading": 269.13,
+      "linkId": "l_22779135_3",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0155",
+      "kind": "one_way",
+      "x": 129.708,
+      "z": -448.246,
+      "heading": 268.31,
+      "linkId": "l_22779135_4",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0156",
+      "kind": "one_way",
+      "x": 108.696,
+      "z": -449.028,
+      "heading": 267.16,
+      "linkId": "l_22779135_5",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0157",
+      "kind": "one_way",
+      "x": 87.302,
+      "z": -449.308,
+      "heading": 269.8,
+      "linkId": "l_22779135_6",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0158",
+      "kind": "one_way",
+      "x": 32.998,
+      "z": -449.506,
+      "heading": 269.74,
+      "linkId": "l_22779135_7",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0159",
+      "kind": "one_way",
+      "x": 18.05,
+      "z": -449.748,
+      "heading": 268.48,
+      "linkId": "l_22779135_8",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0160",
+      "kind": "one_way",
+      "x": 3.69,
+      "z": -449.904,
+      "heading": 271.02,
+      "linkId": "l_22779135_9",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0161",
+      "kind": "one_way",
+      "x": -69.687,
+      "z": -235.802,
+      "heading": 112.82,
+      "linkId": "l_22779198_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0162",
+      "kind": "one_way",
+      "x": -57.761,
+      "z": -240.483,
+      "heading": 110.57,
+      "linkId": "l_22779198_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0163",
+      "kind": "pedestrians_in_road",
+      "x": -55.179,
+      "z": -276.371,
+      "heading": 193.85,
+      "linkId": "l_22779199_0",
+      "diagramRef": "Diagram 544.1 (Pedestrians in road ahead)"
+    },
+    {
+      "id": "ws_0164",
+      "kind": "pedestrians_in_road",
+      "x": -63.663,
+      "z": -312.146,
+      "heading": 193.08,
+      "linkId": "l_22779199_1",
+      "diagramRef": "Diagram 544.1 (Pedestrians in road ahead)"
+    },
+    {
+      "id": "ws_0165",
+      "kind": "give_way",
+      "x": -392.273,
+      "z": 474.261,
+      "heading": 60.97,
+      "linkId": "l_23151708_2",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0166",
+      "kind": "one_way",
+      "x": -291.553,
+      "z": -56.278,
+      "heading": 256.48,
+      "linkId": "l_233524862_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0167",
+      "kind": "one_way",
+      "x": -303.064,
+      "z": -59.016,
+      "heading": 256.84,
+      "linkId": "l_233524862_2",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0168",
+      "kind": "one_way",
+      "x": -315.765,
+      "z": -61.931,
+      "heading": 257.22,
+      "linkId": "l_233524862_3",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0169",
+      "kind": "one_way",
+      "x": -351.768,
+      "z": 2.081,
+      "heading": 77.49,
+      "linkId": "l_233524874_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0170",
+      "kind": "one_way",
+      "x": -322.862,
+      "z": 1.022,
+      "heading": 214.98,
+      "linkId": "l_233524875_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0171",
+      "kind": "give_way",
+      "x": -345.359,
+      "z": -7.818,
+      "heading": 256.76,
+      "linkId": "l_233524875_1",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0172",
+      "kind": "one_way",
+      "x": -336.278,
+      "z": -5.593,
+      "heading": 255.4,
+      "linkId": "l_233524875_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0173",
+      "kind": "road_narrows",
+      "x": -357.95,
+      "z": -236.346,
+      "heading": 151.31,
+      "linkId": "l_23991405_0",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0174",
+      "kind": "one_way",
+      "x": -336.948,
+      "z": -256.494,
+      "heading": 116.36,
+      "linkId": "l_23991405_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0175",
+      "kind": "road_narrows",
+      "x": -293.608,
+      "z": -272.727,
+      "heading": 114.2,
+      "linkId": "l_23991405_2",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0176",
+      "kind": "one_way",
+      "x": -491.566,
+      "z": -189.433,
+      "heading": 144.65,
+      "linkId": "l_24630821_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0177",
+      "kind": "traffic_signals_ahead",
+      "x": 409.026,
+      "z": -196.36,
+      "heading": 195.05,
+      "linkId": "l_24930290_0",
+      "diagramRef": "Diagram 543 (Traffic signals ahead)"
+    },
+    {
+      "id": "ws_0178",
+      "kind": "one_way",
+      "x": 407.469,
+      "z": -202.154,
+      "heading": 195.03,
+      "linkId": "l_24930290_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0179",
+      "kind": "one_way",
+      "x": 402.454,
+      "z": -222.207,
+      "heading": 190.62,
+      "linkId": "l_24930290_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0180",
+      "kind": "one_way",
+      "x": 404.493,
+      "z": -231.771,
+      "heading": 153.16,
+      "linkId": "l_24930290_2",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0181",
+      "kind": "road_narrows",
+      "x": 424.358,
+      "z": -275.091,
+      "heading": 303.66,
+      "linkId": "l_24930294_0",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0182",
+      "kind": "pedestrians_in_road",
+      "x": 420.196,
+      "z": -272.32,
+      "heading": 303.66,
+      "linkId": "l_24930294_0",
+      "diagramRef": "Diagram 544.1 (Pedestrians in road ahead)"
+    },
+    {
+      "id": "ws_0183",
+      "kind": "pedestrians_in_road",
+      "x": 382.306,
+      "z": -261.888,
+      "heading": 270.59,
+      "linkId": "l_24930295_0",
+      "diagramRef": "Diagram 544.1 (Pedestrians in road ahead)"
+    },
+    {
+      "id": "ws_0184",
+      "kind": "one_way",
+      "x": 396.98,
+      "z": -262.299,
+      "heading": 278.06,
+      "linkId": "l_24930295_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0185",
+      "kind": "pedestrians_in_road",
+      "x": 361.266,
+      "z": -261.911,
+      "heading": 259.38,
+      "linkId": "l_24930295_1",
+      "diagramRef": "Diagram 544.1 (Pedestrians in road ahead)"
+    },
+    {
+      "id": "ws_0186",
+      "kind": "one_way",
+      "x": 399.738,
+      "z": 265.239,
+      "heading": 130.12,
+      "linkId": "l_25689327_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0187",
+      "kind": "one_way",
+      "x": 417.476,
+      "z": 259.639,
+      "heading": 75.39,
+      "linkId": "l_25689327_2",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0188",
+      "kind": "one_way",
+      "x": 459.621,
+      "z": 259.238,
+      "heading": 242.87,
+      "linkId": "l_25689656_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0189",
+      "kind": "give_way",
+      "x": -380.49,
+      "z": 495.398,
+      "heading": 228.11,
+      "linkId": "l_25695780_0",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0190",
+      "kind": "one_way",
+      "x": -271.147,
+      "z": 190.82,
+      "heading": 356.84,
+      "linkId": "l_25696127_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0191",
+      "kind": "one_way",
+      "x": -271.206,
+      "z": 209.742,
+      "heading": 3.66,
+      "linkId": "l_25696127_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0192",
+      "kind": "one_way",
+      "x": 141.762,
+      "z": 313.899,
+      "heading": 267.74,
+      "linkId": "l_25696172_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0193",
+      "kind": "one_way",
+      "x": -270.83,
+      "z": 145.414,
+      "heading": 253.24,
+      "linkId": "l_25696174_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0194",
+      "kind": "one_way",
+      "x": -283.537,
+      "z": 140.675,
+      "heading": 246.75,
+      "linkId": "l_25696174_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0195",
+      "kind": "traffic_signals_ahead",
+      "x": -392.437,
+      "z": -42.382,
+      "heading": 171.3,
+      "linkId": "l_25696174_2",
+      "diagramRef": "Diagram 543 (Traffic signals ahead)"
+    },
+    {
+      "id": "ws_0196",
+      "kind": "queues_likely",
+      "x": -395.962,
+      "z": -13.349,
+      "heading": 179.65,
+      "linkId": "l_25696174_2",
+      "diagramRef": "Diagram 584 (Traffic queues likely ahead)"
+    },
+    {
+      "id": "ws_0197",
+      "kind": "one_way",
+      "x": -381.988,
+      "z": -95.749,
+      "heading": 158.02,
+      "linkId": "l_25696174_4",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0198",
+      "kind": "give_way",
+      "x": 164.639,
+      "z": 469.735,
+      "heading": 204.54,
+      "linkId": "l_25730738_0",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0199",
+      "kind": "one_way",
+      "x": 254.539,
+      "z": 561.596,
+      "heading": 252.09,
+      "linkId": "l_25730738_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0200",
+      "kind": "one_way",
+      "x": -110.735,
+      "z": 137.86,
+      "heading": 166.46,
+      "linkId": "l_26996042_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0201",
+      "kind": "traffic_signals_ahead",
+      "x": -463.086,
+      "z": -544.266,
+      "heading": 345.26,
+      "linkId": "l_28423411_1",
+      "diagramRef": "Diagram 543 (Traffic signals ahead)"
+    },
+    {
+      "id": "ws_0202",
+      "kind": "traffic_signals_ahead",
+      "x": 411.742,
+      "z": -237.497,
+      "heading": 110.63,
+      "linkId": "l_290002936_0",
+      "diagramRef": "Diagram 543 (Traffic signals ahead)"
+    },
+    {
+      "id": "ws_0203",
+      "kind": "give_way",
+      "x": 459.702,
+      "z": -255.852,
+      "heading": 96.53,
+      "linkId": "l_290002936_1",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0204",
+      "kind": "give_way",
+      "x": -437.283,
+      "z": -259.869,
+      "heading": 73.78,
+      "linkId": "l_292033478_8",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0205",
+      "kind": "road_narrows",
+      "x": -481.031,
+      "z": -479.133,
+      "heading": 342.34,
+      "linkId": "l_292033479_1",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0206",
+      "kind": "bend_ahead",
+      "x": -489.57,
+      "z": -453.377,
+      "heading": 340.47,
+      "linkId": "l_292033479_2",
+      "diagramRef": "Diagram 512 (Bend ahead)"
+    },
+    {
+      "id": "ws_0207",
+      "kind": "one_way",
+      "x": -497.611,
+      "z": -200.052,
+      "heading": 304.13,
+      "linkId": "l_294037858_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0208",
+      "kind": "one_way",
+      "x": -474.552,
+      "z": -463.206,
+      "heading": 140.2,
+      "linkId": "l_294040786_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0209",
+      "kind": "give_way",
+      "x": -456.614,
+      "z": -475.625,
+      "heading": 92.61,
+      "linkId": "l_294040786_1",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0210",
+      "kind": "one_way",
+      "x": -461.989,
+      "z": -474.187,
+      "heading": 119.31,
+      "linkId": "l_294040786_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0211",
+      "kind": "road_narrows",
+      "x": 238.797,
+      "z": 307.774,
+      "heading": 282.7,
+      "linkId": "l_295111882_0",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0212",
+      "kind": "one_way",
+      "x": 348.09,
+      "z": 247.544,
+      "heading": 312.12,
+      "linkId": "l_295111882_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0213",
+      "kind": "road_narrows",
+      "x": 388.358,
+      "z": 280.846,
+      "heading": 138.84,
+      "linkId": "l_295111883_0",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0214",
+      "kind": "one_way",
+      "x": 392.307,
+      "z": 276.329,
+      "heading": 138.84,
+      "linkId": "l_295111883_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0215",
+      "kind": "one_way",
+      "x": 409.7,
+      "z": 249.16,
+      "heading": 145.45,
+      "linkId": "l_295111884_2",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0216",
+      "kind": "one_way",
+      "x": 453.089,
+      "z": 182.018,
+      "heading": 153.25,
+      "linkId": "l_295111886_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0217",
+      "kind": "road_narrows",
+      "x": 216.146,
+      "z": 38.88,
+      "heading": 334.99,
+      "linkId": "l_311799312_1",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0218",
+      "kind": "one_way",
+      "x": 224.111,
+      "z": 20.104,
+      "heading": 346.37,
+      "linkId": "l_311799312_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0219",
+      "kind": "road_narrows",
+      "x": 532.49,
+      "z": -346.304,
+      "heading": 258.83,
+      "linkId": "l_311810292_0",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0220",
+      "kind": "one_way",
+      "x": 528.016,
+      "z": -347.187,
+      "heading": 258.83,
+      "linkId": "l_311810292_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0221",
+      "kind": "traffic_signals_ahead",
+      "x": 515.971,
+      "z": -347.908,
+      "heading": 274.43,
+      "linkId": "l_311810292_1",
+      "diagramRef": "Diagram 543 (Traffic signals ahead)"
+    },
+    {
+      "id": "ws_0222",
+      "kind": "one_way",
+      "x": 452.011,
+      "z": -313.371,
+      "heading": 342.02,
+      "linkId": "l_311810292_3",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0223",
+      "kind": "one_way",
+      "x": 207.65,
+      "z": 314.377,
+      "heading": 270.78,
+      "linkId": "l_324026349_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0224",
+      "kind": "road_narrows",
+      "x": 165.104,
+      "z": 314.953,
+      "heading": 273.78,
+      "linkId": "l_324026349_2",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0225",
+      "kind": "one_way",
+      "x": 159.646,
+      "z": 315.314,
+      "heading": 273.78,
+      "linkId": "l_324026349_2",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0226",
+      "kind": "road_narrows",
+      "x": 429.791,
+      "z": 221.799,
+      "heading": 148.61,
+      "linkId": "l_34019939_0",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0227",
+      "kind": "one_way",
+      "x": 227.956,
+      "z": -597.542,
+      "heading": 84.95,
+      "linkId": "l_34106032_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0228",
+      "kind": "traffic_signals_ahead",
+      "x": 378.811,
+      "z": -487.067,
+      "heading": 38.33,
+      "linkId": "l_34106032_1",
+      "diagramRef": "Diagram 543 (Traffic signals ahead)"
+    },
+    {
+      "id": "ws_0229",
+      "kind": "queues_likely",
+      "x": 360.206,
+      "z": -510.601,
+      "heading": 38.33,
+      "linkId": "l_34106032_1",
+      "diagramRef": "Diagram 584 (Traffic queues likely ahead)"
+    },
+    {
+      "id": "ws_0230",
+      "kind": "one_way",
+      "x": 247.449,
+      "z": -595.611,
+      "heading": 83.45,
+      "linkId": "l_34106032_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0231",
+      "kind": "one_way",
+      "x": 410.615,
+      "z": -441.746,
+      "heading": 31.3,
+      "linkId": "l_34106032_3",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0232",
+      "kind": "road_narrows",
+      "x": -89.675,
+      "z": -244.89,
+      "heading": 29.43,
+      "linkId": "l_35406700_2",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0233",
+      "kind": "road_narrows",
+      "x": -83.469,
+      "z": -233.383,
+      "heading": 19.55,
+      "linkId": "l_35406700_3",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0234",
+      "kind": "traffic_signals_ahead",
+      "x": 16.092,
+      "z": -40.537,
+      "heading": 240.01,
+      "linkId": "l_35406701_0",
+      "diagramRef": "Diagram 543 (Traffic signals ahead)"
+    },
+    {
+      "id": "ws_0235",
+      "kind": "one_way",
+      "x": 30.733,
+      "z": -29.393,
+      "heading": 229.73,
+      "linkId": "l_35406701_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0236",
+      "kind": "one_way",
+      "x": 284.396,
+      "z": 211.103,
+      "heading": 157.86,
+      "linkId": "l_36799795_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0237",
+      "kind": "give_way",
+      "x": -339.536,
+      "z": 439.022,
+      "heading": 232.98,
+      "linkId": "l_37851951_0",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0238",
+      "kind": "road_narrows",
+      "x": 0.135,
+      "z": -338.73,
+      "heading": 101.14,
+      "linkId": "l_38791083_1",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0239",
+      "kind": "traffic_signals_ahead",
+      "x": 137.076,
+      "z": -353.483,
+      "heading": 88.76,
+      "linkId": "l_38791084_1",
+      "diagramRef": "Diagram 543 (Traffic signals ahead)"
+    },
+    {
+      "id": "ws_0240",
+      "kind": "one_way",
+      "x": 114.876,
+      "z": -353.965,
+      "heading": 88.76,
+      "linkId": "l_38791084_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0241",
+      "kind": "one_way",
+      "x": 183.832,
+      "z": -350.562,
+      "heading": 86.28,
+      "linkId": "l_38791084_2",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0242",
+      "kind": "one_way",
+      "x": 195.808,
+      "z": -350.998,
+      "heading": 94.72,
+      "linkId": "l_38791084_3",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0243",
+      "kind": "one_way",
+      "x": -201.73,
+      "z": 61.091,
+      "heading": 359.42,
+      "linkId": "l_38791085_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0244",
+      "kind": "roundabout_ahead",
+      "x": 158.302,
+      "z": 104.276,
+      "heading": 90.93,
+      "linkId": "l_38791087_1",
+      "diagramRef": "Diagram 510 (Roundabout ahead)"
+    },
+    {
+      "id": "ws_0245",
+      "kind": "road_narrows",
+      "x": 166.641,
+      "z": 106.607,
+      "heading": 74.75,
+      "linkId": "l_38791087_1",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0246",
+      "kind": "one_way",
+      "x": -43.773,
+      "z": -245.686,
+      "heading": 110.26,
+      "linkId": "l_38791088_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0247",
+      "kind": "road_narrows",
+      "x": -2.707,
+      "z": -260.843,
+      "heading": 110.26,
+      "linkId": "l_38791088_1",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0248",
+      "kind": "one_way",
+      "x": -30.99,
+      "z": -250.404,
+      "heading": 110.26,
+      "linkId": "l_38791088_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0249",
+      "kind": "one_way",
+      "x": 440.671,
+      "z": 246.682,
+      "heading": 236.02,
+      "linkId": "l_43158989_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0250",
+      "kind": "traffic_signals_ahead",
+      "x": -309.593,
+      "z": -121.91,
+      "heading": 236.62,
+      "linkId": "l_43159704_0",
+      "diagramRef": "Diagram 543 (Traffic signals ahead)"
+    },
+    {
+      "id": "ws_0251",
+      "kind": "one_way",
+      "x": -314.604,
+      "z": -125.211,
+      "heading": 236.62,
+      "linkId": "l_43159704_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0252",
+      "kind": "give_way",
+      "x": -346.729,
+      "z": -137.144,
+      "heading": 234.58,
+      "linkId": "l_43159704_1",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0253",
+      "kind": "road_narrows",
+      "x": -326.872,
+      "z": -376.756,
+      "heading": 347.01,
+      "linkId": "l_43655272_0",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0254",
+      "kind": "traffic_signals_ahead",
+      "x": 448.6,
+      "z": -360.837,
+      "heading": 16.15,
+      "linkId": "l_438845248_0",
+      "diagramRef": "Diagram 543 (Traffic signals ahead)"
+    },
+    {
+      "id": "ws_0255",
+      "kind": "one_way",
+      "x": 450.27,
+      "z": -355.074,
+      "heading": 16.15,
+      "linkId": "l_438845248_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0256",
+      "kind": "one_way",
+      "x": 453.12,
+      "z": -326.243,
+      "heading": 356.17,
+      "linkId": "l_438845248_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0257",
+      "kind": "road_narrows",
+      "x": -424.464,
+      "z": -188.64,
+      "heading": 305.21,
+      "linkId": "l_438851182_0",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0258",
+      "kind": "road_narrows",
+      "x": 171.591,
+      "z": 173.126,
+      "heading": 350.18,
+      "linkId": "l_491066193_0",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0259",
+      "kind": "one_way",
+      "x": 54.846,
+      "z": -10.477,
+      "heading": 243.91,
+      "linkId": "l_491066196_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0260",
+      "kind": "one_way",
+      "x": 229.388,
+      "z": -243.76,
+      "heading": 4.06,
+      "linkId": "l_491066197_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0261",
+      "kind": "road_narrows",
+      "x": -255.145,
+      "z": -431.753,
+      "heading": 76.54,
+      "linkId": "l_491066198_2",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0262",
+      "kind": "one_way",
+      "x": -249.31,
+      "z": -430.357,
+      "heading": 76.54,
+      "linkId": "l_491066198_2",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0263",
+      "kind": "road_narrows",
+      "x": -114.776,
+      "z": -453.258,
+      "heading": 264.52,
+      "linkId": "l_534429536_3",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0264",
+      "kind": "one_way",
+      "x": -140.273,
+      "z": -441.899,
+      "heading": 129.66,
+      "linkId": "l_534429537_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0265",
+      "kind": "traffic_signals_ahead",
+      "x": -38.992,
+      "z": -79.295,
+      "heading": 352.08,
+      "linkId": "l_534432395_0",
+      "diagramRef": "Diagram 543 (Traffic signals ahead)"
+    },
+    {
+      "id": "ws_0266",
+      "kind": "road_narrows",
+      "x": -40.329,
+      "z": -69.345,
+      "heading": 353.37,
+      "linkId": "l_534432395_1",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0267",
+      "kind": "one_way",
+      "x": 226.809,
+      "z": -208.795,
+      "heading": 350.46,
+      "linkId": "l_534446325_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0268",
+      "kind": "give_way",
+      "x": 335.469,
+      "z": -220.785,
+      "heading": 175.9,
+      "linkId": "l_546116272_2",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0269",
+      "kind": "give_way",
+      "x": 273.667,
+      "z": -465.078,
+      "heading": 268.46,
+      "linkId": "l_546120384_0",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0270",
+      "kind": "give_way",
+      "x": 310.367,
+      "z": -408.395,
+      "heading": 12.04,
+      "linkId": "l_546120388_0",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0271",
+      "kind": "road_narrows",
+      "x": 354.216,
+      "z": -429.248,
+      "heading": 221.19,
+      "linkId": "l_546120389_2",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0272",
+      "kind": "road_narrows",
+      "x": 346.207,
+      "z": -438.753,
+      "heading": 218.83,
+      "linkId": "l_546120389_3",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0273",
+      "kind": "road_narrows",
+      "x": 329.278,
+      "z": -459.788,
+      "heading": 218.84,
+      "linkId": "l_546120389_4",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0274",
+      "kind": "road_narrows",
+      "x": 316.119,
+      "z": -476.134,
+      "heading": 218.8,
+      "linkId": "l_546120389_5",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0275",
+      "kind": "one_way",
+      "x": 325.95,
+      "z": -446.564,
+      "heading": 17.84,
+      "linkId": "l_546120398_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0276",
+      "kind": "one_way",
+      "x": 303.392,
+      "z": -487.321,
+      "heading": 266.99,
+      "linkId": "l_546120401_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0277",
+      "kind": "road_narrows",
+      "x": 405.039,
+      "z": -417.61,
+      "heading": 340.63,
+      "linkId": "l_546120405_1",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0278",
+      "kind": "one_way",
+      "x": 395.762,
+      "z": -413.025,
+      "heading": 271.16,
+      "linkId": "l_546120408_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0279",
+      "kind": "one_way",
+      "x": 379.952,
+      "z": -412.904,
+      "heading": 269.73,
+      "linkId": "l_546120408_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0280",
+      "kind": "one_way",
+      "x": 396.291,
+      "z": -372.16,
+      "heading": 90.08,
+      "linkId": "l_546120408_2",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0281",
+      "kind": "one_way",
+      "x": 411.894,
+      "z": -372.137,
+      "heading": 89.76,
+      "linkId": "l_546120408_3",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0282",
+      "kind": "one_way",
+      "x": 384.519,
+      "z": -401.331,
+      "heading": 0.59,
+      "linkId": "l_546120412_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0283",
+      "kind": "one_way",
+      "x": 400.349,
+      "z": -401.68,
+      "heading": 0.13,
+      "linkId": "l_546120415_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0284",
+      "kind": "one_way",
+      "x": -291.555,
+      "z": -391.424,
+      "heading": 100.99,
+      "linkId": "l_546203837_2",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0285",
+      "kind": "road_narrows",
+      "x": -287.0,
+      "z": -220.101,
+      "heading": 259.75,
+      "linkId": "l_546203838_2",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0286",
+      "kind": "bend_ahead",
+      "x": -192.513,
+      "z": 262.359,
+      "heading": 73.57,
+      "linkId": "l_547307098_2",
+      "diagramRef": "Diagram 512 (Bend ahead)"
+    },
+    {
+      "id": "ws_0287",
+      "kind": "one_way",
+      "x": 22.173,
+      "z": -432.073,
+      "heading": 359.11,
+      "linkId": "l_612851564_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0288",
+      "kind": "one_way",
+      "x": 22.011,
+      "z": -420.581,
+      "heading": 359.26,
+      "linkId": "l_612851564_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0289",
+      "kind": "one_way",
+      "x": 32.775,
+      "z": -411.976,
+      "heading": 89.54,
+      "linkId": "l_612851564_2",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0290",
+      "kind": "one_way",
+      "x": 45.782,
+      "z": -411.887,
+      "heading": 89.65,
+      "linkId": "l_612851564_3",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0291",
+      "kind": "one_way",
+      "x": 60.524,
+      "z": -411.828,
+      "heading": 89.87,
+      "linkId": "l_612851564_4",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0292",
+      "kind": "one_way",
+      "x": 73.109,
+      "z": -418.79,
+      "heading": 179.03,
+      "linkId": "l_612851564_5",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0293",
+      "kind": "one_way",
+      "x": 61.771,
+      "z": -433.803,
+      "heading": 269.76,
+      "linkId": "l_612851564_7",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0294",
+      "kind": "one_way",
+      "x": 31.171,
+      "z": -434.406,
+      "heading": 230.22,
+      "linkId": "l_612851564_8",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0295",
+      "kind": "pedestrians_in_road",
+      "x": 378.035,
+      "z": -233.794,
+      "heading": 2.05,
+      "linkId": "l_612858583_0",
+      "diagramRef": "Diagram 544.1 (Pedestrians in road ahead)"
+    },
+    {
+      "id": "ws_0296",
+      "kind": "one_way",
+      "x": 405.924,
+      "z": -165.827,
+      "heading": 260.21,
+      "linkId": "l_612932995_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0297",
+      "kind": "road_narrows",
+      "x": 466.694,
+      "z": -251.04,
+      "heading": 46.05,
+      "linkId": "l_627857124_0",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0298",
+      "kind": "one_way",
+      "x": -76.982,
+      "z": 15.116,
+      "heading": 164.97,
+      "linkId": "l_627988061_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0299",
+      "kind": "one_way",
+      "x": -70.565,
+      "z": -6.17,
+      "heading": 149.05,
+      "linkId": "l_627988061_2",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0300",
+      "kind": "one_way",
+      "x": -59.116,
+      "z": -19.043,
+      "heading": 133.86,
+      "linkId": "l_627988061_3",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0301",
+      "kind": "one_way",
+      "x": -35.344,
+      "z": -49.174,
+      "heading": 162.88,
+      "linkId": "l_627988061_5",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0302",
+      "kind": "traffic_signals_ahead",
+      "x": 474.983,
+      "z": -245.388,
+      "heading": 72.02,
+      "linkId": "l_631060503_0",
+      "diagramRef": "Diagram 543 (Traffic signals ahead)"
+    },
+    {
+      "id": "ws_0303",
+      "kind": "one_way",
+      "x": 525.489,
+      "z": -238.78,
+      "heading": 93.8,
+      "linkId": "l_631060503_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0304",
+      "kind": "road_narrows",
+      "x": 470.022,
+      "z": -128.597,
+      "heading": 260.61,
+      "linkId": "l_636402733_0",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0305",
+      "kind": "one_way",
+      "x": 406.362,
+      "z": 183.61,
+      "heading": 324.36,
+      "linkId": "l_636402735_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0306",
+      "kind": "traffic_signals_ahead",
+      "x": 453.852,
+      "z": 97.602,
+      "heading": 337.17,
+      "linkId": "l_636402736_0",
+      "diagramRef": "Diagram 543 (Traffic signals ahead)"
+    },
+    {
+      "id": "ws_0307",
+      "kind": "one_way",
+      "x": 483.288,
+      "z": 21.378,
+      "heading": 343.11,
+      "linkId": "l_636402736_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0308",
+      "kind": "one_way",
+      "x": 419.163,
+      "z": 164.006,
+      "heading": 328.09,
+      "linkId": "l_636402736_2",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0309",
+      "kind": "traffic_signals_ahead",
+      "x": 204.472,
+      "z": -370.369,
+      "heading": 211.55,
+      "linkId": "l_638785947_1",
+      "diagramRef": "Diagram 543 (Traffic signals ahead)"
+    },
+    {
+      "id": "ws_0310",
+      "kind": "road_narrows",
+      "x": 197.744,
+      "z": -417.697,
+      "heading": 176.31,
+      "linkId": "l_638785947_2",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0311",
+      "kind": "give_way",
+      "x": 423.405,
+      "z": -133.69,
+      "heading": 261.37,
+      "linkId": "l_641671160_0",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0312",
+      "kind": "one_way",
+      "x": 430.077,
+      "z": -132.644,
+      "heading": 260.94,
+      "linkId": "l_641671160_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0313",
+      "kind": "one_way",
+      "x": 374.048,
+      "z": 223.677,
+      "heading": 314.42,
+      "linkId": "l_641675310_2",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0314",
+      "kind": "traffic_signals_ahead",
+      "x": 147.752,
+      "z": 290.333,
+      "heading": 348.68,
+      "linkId": "l_643170777_0",
+      "diagramRef": "Diagram 543 (Traffic signals ahead)"
+    },
+    {
+      "id": "ws_0315",
+      "kind": "one_way",
+      "x": 108.906,
+      "z": 312.882,
+      "heading": 269.66,
+      "linkId": "l_643170786_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0316",
+      "kind": "road_narrows",
+      "x": -110.279,
+      "z": 195.711,
+      "heading": 246.29,
+      "linkId": "l_643170786_1",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0317",
+      "kind": "one_way",
+      "x": -78.807,
+      "z": 210.168,
+      "heading": 244.81,
+      "linkId": "l_643170786_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0318",
+      "kind": "traffic_signals_ahead",
+      "x": -200.089,
+      "z": 164.741,
+      "heading": 252.08,
+      "linkId": "l_643170789_0",
+      "diagramRef": "Diagram 543 (Traffic signals ahead)"
+    },
+    {
+      "id": "ws_0319",
+      "kind": "queues_likely",
+      "x": -171.545,
+      "z": 173.974,
+      "heading": 252.08,
+      "linkId": "l_643170789_0",
+      "diagramRef": "Diagram 584 (Traffic queues likely ahead)"
+    },
+    {
+      "id": "ws_0320",
+      "kind": "one_way",
+      "x": -141.66,
+      "z": 183.641,
+      "heading": 252.08,
+      "linkId": "l_643170789_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0321",
+      "kind": "one_way",
+      "x": -245.446,
+      "z": 151.61,
+      "heading": 254.25,
+      "linkId": "l_643170789_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0322",
+      "kind": "road_narrows",
+      "x": -250.211,
+      "z": 150.098,
+      "heading": 248.73,
+      "linkId": "l_643170789_2",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0323",
+      "kind": "one_way",
+      "x": 145.4,
+      "z": 293.936,
+      "heading": 325.67,
+      "linkId": "l_643170792_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0324",
+      "kind": "give_way",
+      "x": 125.229,
+      "z": 310.186,
+      "heading": 303.15,
+      "linkId": "l_643170792_2",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0325",
+      "kind": "one_way",
+      "x": -249.189,
+      "z": 205.006,
+      "heading": 148.09,
+      "linkId": "l_643170801_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0326",
+      "kind": "one_way",
+      "x": -225.375,
+      "z": 201.667,
+      "heading": 73.53,
+      "linkId": "l_643170804_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0327",
+      "kind": "road_narrows",
+      "x": 32.949,
+      "z": 330.687,
+      "heading": 61.45,
+      "linkId": "l_643170804_1",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0328",
+      "kind": "one_way",
+      "x": -71.448,
+      "z": 265.221,
+      "heading": 56.99,
+      "linkId": "l_643170804_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0329",
+      "kind": "give_way",
+      "x": -252.551,
+      "z": 194.384,
+      "heading": 180.22,
+      "linkId": "l_643170821_2",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0330",
+      "kind": "traffic_signals_ahead",
+      "x": -215.907,
+      "z": -104.356,
+      "heading": 348.45,
+      "linkId": "l_645715020_2",
+      "diagramRef": "Diagram 543 (Traffic signals ahead)"
+    },
+    {
+      "id": "ws_0331",
+      "kind": "traffic_signals_ahead",
+      "x": -341.123,
+      "z": -488.698,
+      "heading": 347.89,
+      "linkId": "l_645732306_0",
+      "diagramRef": "Diagram 543 (Traffic signals ahead)"
+    },
+    {
+      "id": "ws_0332",
+      "kind": "one_way",
+      "x": -347.216,
+      "z": -460.498,
+      "heading": 347.6,
+      "linkId": "l_645732306_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0333",
+      "kind": "road_narrows",
+      "x": 443.629,
+      "z": 199.477,
+      "heading": 142.09,
+      "linkId": "l_649691003_0",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0334",
+      "kind": "one_way",
+      "x": 447.204,
+      "z": 194.886,
+      "heading": 142.09,
+      "linkId": "l_649691003_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0335",
+      "kind": "one_way",
+      "x": 413.489,
+      "z": 173.123,
+      "heading": 328.14,
+      "linkId": "l_649691012_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0336",
+      "kind": "one_way",
+      "x": 156.414,
+      "z": 399.14,
+      "heading": 185.52,
+      "linkId": "l_649691038_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0337",
+      "kind": "road_narrows",
+      "x": 157.395,
+      "z": 360.498,
+      "heading": 175.7,
+      "linkId": "l_649691038_2",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0338",
+      "kind": "one_way",
+      "x": 182.535,
+      "z": 358.401,
+      "heading": 90.61,
+      "linkId": "l_649691042_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0339",
+      "kind": "one_way",
+      "x": 251.892,
+      "z": 352.262,
+      "heading": 100.43,
+      "linkId": "l_649691042_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0340",
+      "kind": "traffic_signals_ahead",
+      "x": 332.114,
+      "z": 320.683,
+      "heading": 122.63,
+      "linkId": "l_649691042_2",
+      "diagramRef": "Diagram 543 (Traffic signals ahead)"
+    },
+    {
+      "id": "ws_0341",
+      "kind": "queues_likely",
+      "x": 314.309,
+      "z": 330.334,
+      "heading": 117.31,
+      "linkId": "l_649691042_2",
+      "diagramRef": "Diagram 584 (Traffic queues likely ahead)"
+    },
+    {
+      "id": "ws_0342",
+      "kind": "one_way",
+      "x": 319.64,
+      "z": 327.582,
+      "heading": 117.31,
+      "linkId": "l_649691042_2",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0343",
+      "kind": "road_narrows",
+      "x": 371.691,
+      "z": 294.639,
+      "heading": 126.05,
+      "linkId": "l_649691042_3",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0344",
+      "kind": "one_way",
+      "x": 376.542,
+      "z": 291.108,
+      "heading": 126.05,
+      "linkId": "l_649691042_3",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0345",
+      "kind": "bend_ahead",
+      "x": 111.022,
+      "z": 452.485,
+      "heading": 256.3,
+      "linkId": "l_669947458_0",
+      "diagramRef": "Diagram 512 (Bend ahead)"
+    },
+    {
+      "id": "ws_0346",
+      "kind": "bend_ahead",
+      "x": 67.179,
+      "z": 431.646,
+      "heading": 250.1,
+      "linkId": "l_669947458_1",
+      "diagramRef": "Diagram 512 (Bend ahead)"
+    },
+    {
+      "id": "ws_0347",
+      "kind": "one_way",
+      "x": 417.041,
+      "z": 238.385,
+      "heading": 145.91,
+      "linkId": "l_684848393_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0348",
+      "kind": "bend_ahead",
+      "x": 402.43,
+      "z": 446.406,
+      "heading": 332.6,
+      "linkId": "l_685156316_0",
+      "diagramRef": "Diagram 512 (Bend ahead)"
+    },
+    {
+      "id": "ws_0349",
+      "kind": "road_narrows",
+      "x": 392.16,
+      "z": 466.221,
+      "heading": 332.6,
+      "linkId": "l_685156316_0",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0350",
+      "kind": "bend_ahead",
+      "x": 290.674,
+      "z": 609.303,
+      "heading": 349.47,
+      "linkId": "l_702172540_2",
+      "diagramRef": "Diagram 512 (Bend ahead)"
+    },
+    {
+      "id": "ws_0351",
+      "kind": "roundabout_ahead",
+      "x": -19.394,
+      "z": 158.34,
+      "heading": 83.62,
+      "linkId": "l_705005031_0",
+      "diagramRef": "Diagram 510 (Roundabout ahead)"
+    },
+    {
+      "id": "ws_0352",
+      "kind": "bend_ahead",
+      "x": -528.367,
+      "z": -338.975,
+      "heading": 256.71,
+      "linkId": "l_719433526_0",
+      "diagramRef": "Diagram 512 (Bend ahead)"
+    },
+    {
+      "id": "ws_0353",
+      "kind": "one_way",
+      "x": 516.007,
+      "z": 444.047,
+      "heading": 297.54,
+      "linkId": "l_73578821_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0354",
+      "kind": "one_way",
+      "x": 491.2,
+      "z": 503.993,
+      "heading": 16.57,
+      "linkId": "l_73578821_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0355",
+      "kind": "give_way",
+      "x": -310.437,
+      "z": -227.907,
+      "heading": 151.48,
+      "linkId": "l_753179410_0",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0356",
+      "kind": "bend_ahead",
+      "x": -358.229,
+      "z": -222.123,
+      "heading": 346.15,
+      "linkId": "l_753179410_0",
+      "diagramRef": "Diagram 512 (Bend ahead)"
+    },
+    {
+      "id": "ws_0357",
+      "kind": "bend_ahead",
+      "x": 443.149,
+      "z": -141.64,
+      "heading": 89.11,
+      "linkId": "l_759545884_1",
+      "diagramRef": "Diagram 512 (Bend ahead)"
+    },
+    {
+      "id": "ws_0358",
+      "kind": "one_way",
+      "x": -355.332,
+      "z": -424.297,
+      "heading": 346.52,
+      "linkId": "l_775826348_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0359",
+      "kind": "one_way",
+      "x": -367.651,
+      "z": -372.439,
+      "heading": 347.32,
+      "linkId": "l_775826348_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0360",
+      "kind": "give_way",
+      "x": -295.589,
+      "z": -407.329,
+      "heading": 258.5,
+      "linkId": "l_775826355_0",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0361",
+      "kind": "one_way",
+      "x": -300.913,
+      "z": -408.411,
+      "heading": 258.5,
+      "linkId": "l_775826355_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0362",
+      "kind": "give_way",
+      "x": -166.761,
+      "z": -202.504,
+      "heading": 186.98,
+      "linkId": "l_775826357_0",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0363",
+      "kind": "give_way",
+      "x": -133.993,
+      "z": -143.24,
+      "heading": 195.54,
+      "linkId": "l_775826363_0",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0364",
+      "kind": "road_narrows",
+      "x": -165.75,
+      "z": -257.413,
+      "heading": 189.28,
+      "linkId": "l_775826367_0",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0365",
+      "kind": "give_way",
+      "x": 3.246,
+      "z": -458.183,
+      "heading": 3.48,
+      "linkId": "l_775830465_0",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0366",
+      "kind": "one_way",
+      "x": -244.148,
+      "z": -509.42,
+      "heading": 346.13,
+      "linkId": "l_775832920_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0367",
+      "kind": "traffic_signals_ahead",
+      "x": -252.476,
+      "z": -475.26,
+      "heading": 349.0,
+      "linkId": "l_775832920_1",
+      "diagramRef": "Diagram 543 (Traffic signals ahead)"
+    },
+    {
+      "id": "ws_0368",
+      "kind": "one_way",
+      "x": -253.621,
+      "z": -469.37,
+      "heading": 349.0,
+      "linkId": "l_775832920_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0369",
+      "kind": "road_narrows",
+      "x": 78.575,
+      "z": -419.155,
+      "heading": 90.37,
+      "linkId": "l_776095312_0",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0370",
+      "kind": "road_narrows",
+      "x": 30.242,
+      "z": -404.392,
+      "heading": 180.24,
+      "linkId": "l_776095313_0",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0371",
+      "kind": "road_narrows",
+      "x": 71.856,
+      "z": -404.744,
+      "heading": 180.73,
+      "linkId": "l_776095314_0",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0372",
+      "kind": "road_narrows",
+      "x": 57.441,
+      "z": -404.631,
+      "heading": 180.85,
+      "linkId": "l_776095315_0",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0373",
+      "kind": "road_narrows",
+      "x": 42.576,
+      "z": -404.604,
+      "heading": 180.12,
+      "linkId": "l_776095316_0",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0374",
+      "kind": "give_way",
+      "x": -39.023,
+      "z": -402.59,
+      "heading": 94.56,
+      "linkId": "l_776099128_0",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0375",
+      "kind": "give_way",
+      "x": -37.738,
+      "z": -386.987,
+      "heading": 91.88,
+      "linkId": "l_776099129_0",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0376",
+      "kind": "give_way",
+      "x": -70.2,
+      "z": -343.365,
+      "heading": 8.5,
+      "linkId": "l_776099133_5",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0377",
+      "kind": "bend_ahead",
+      "x": -74.351,
+      "z": -336.987,
+      "heading": 186.09,
+      "linkId": "l_776099135_0",
+      "diagramRef": "Diagram 512 (Bend ahead)"
+    },
+    {
+      "id": "ws_0378",
+      "kind": "give_way",
+      "x": 244.848,
+      "z": -407.62,
+      "heading": 87.36,
+      "linkId": "l_776351313_0",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0379",
+      "kind": "give_way",
+      "x": 247.223,
+      "z": -435.675,
+      "heading": 86.83,
+      "linkId": "l_776351314_0",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0380",
+      "kind": "bend_ahead",
+      "x": 297.472,
+      "z": -500.023,
+      "heading": 177.74,
+      "linkId": "l_776369386_0",
+      "diagramRef": "Diagram 512 (Bend ahead)"
+    },
+    {
+      "id": "ws_0381",
+      "kind": "give_way",
+      "x": 341.048,
+      "z": -260.388,
+      "heading": 91.62,
+      "linkId": "l_776623227_0",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0382",
+      "kind": "one_way",
+      "x": 360.1,
+      "z": -135.922,
+      "heading": 80.55,
+      "linkId": "l_776640944_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0383",
+      "kind": "one_way",
+      "x": 357.16,
+      "z": -122.048,
+      "heading": 78.81,
+      "linkId": "l_776640952_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0384",
+      "kind": "one_way",
+      "x": 347.752,
+      "z": -133.551,
+      "heading": 348.44,
+      "linkId": "l_776640953_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0385",
+      "kind": "bend_ahead",
+      "x": 346.549,
+      "z": -127.668,
+      "heading": 349.57,
+      "linkId": "l_776640953_1",
+      "diagramRef": "Diagram 512 (Bend ahead)"
+    },
+    {
+      "id": "ws_0386",
+      "kind": "one_way",
+      "x": 345.101,
+      "z": -119.8,
+      "heading": 349.57,
+      "linkId": "l_776640953_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0387",
+      "kind": "one_way",
+      "x": 393.245,
+      "z": -126.714,
+      "heading": 170.41,
+      "linkId": "l_776640953_2",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0388",
+      "kind": "bend_ahead",
+      "x": 394.434,
+      "z": -133.753,
+      "heading": 170.31,
+      "linkId": "l_776640953_3",
+      "diagramRef": "Diagram 512 (Bend ahead)"
+    },
+    {
+      "id": "ws_0389",
+      "kind": "one_way",
+      "x": 395.78,
+      "z": -141.639,
+      "heading": 170.31,
+      "linkId": "l_776640953_3",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0390",
+      "kind": "one_way",
+      "x": 373.007,
+      "z": -156.337,
+      "heading": 260.79,
+      "linkId": "l_776640953_4",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0391",
+      "kind": "one_way",
+      "x": 417.303,
+      "z": -520.438,
+      "heading": 9.62,
+      "linkId": "l_776880594_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0392",
+      "kind": "give_way",
+      "x": 485.113,
+      "z": -478.487,
+      "heading": 20.0,
+      "linkId": "l_776880595_0",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0393",
+      "kind": "give_way",
+      "x": -301.609,
+      "z": -66.055,
+      "heading": 347.61,
+      "linkId": "l_776883979_0",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0394",
+      "kind": "bend_ahead",
+      "x": -319.103,
+      "z": -74.507,
+      "heading": 77.36,
+      "linkId": "l_776883980_0",
+      "diagramRef": "Diagram 512 (Bend ahead)"
+    },
+    {
+      "id": "ws_0395",
+      "kind": "give_way",
+      "x": -287.244,
+      "z": -62.478,
+      "heading": 348.93,
+      "linkId": "l_776883981_0",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0396",
+      "kind": "bend_ahead",
+      "x": -251.897,
+      "z": -78.227,
+      "heading": 256.7,
+      "linkId": "l_776883981_0",
+      "diagramRef": "Diagram 512 (Bend ahead)"
+    },
+    {
+      "id": "ws_0397",
+      "kind": "bend_ahead",
+      "x": -301.179,
+      "z": 7.439,
+      "heading": 167.6,
+      "linkId": "l_776883997_0",
+      "diagramRef": "Diagram 512 (Bend ahead)"
+    },
+    {
+      "id": "ws_0398",
+      "kind": "one_way",
+      "x": 229.067,
+      "z": -226.61,
+      "heading": 354.56,
+      "linkId": "l_78044200_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0399",
+      "kind": "give_way",
+      "x": 428.93,
+      "z": 234.032,
+      "heading": 203.17,
+      "linkId": "l_7982408_0",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0400",
+      "kind": "one_way",
+      "x": 209.813,
+      "z": -125.609,
+      "heading": 347.62,
+      "linkId": "l_7984133_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0401",
+      "kind": "traffic_signals_ahead",
+      "x": 202.193,
+      "z": -87.994,
+      "heading": 349.64,
+      "linkId": "l_7984133_1",
+      "diagramRef": "Diagram 543 (Traffic signals ahead)"
+    },
+    {
+      "id": "ws_0402",
+      "kind": "one_way",
+      "x": 258.884,
+      "z": -222.932,
+      "heading": 80.31,
+      "linkId": "l_7984136_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0403",
+      "kind": "one_way",
+      "x": 208.782,
+      "z": -350.236,
+      "heading": 36.5,
+      "linkId": "l_7984137_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0404",
+      "kind": "traffic_signals_ahead",
+      "x": 226.619,
+      "z": -296.308,
+      "heading": 4.26,
+      "linkId": "l_7984137_1",
+      "diagramRef": "Diagram 543 (Traffic signals ahead)"
+    },
+    {
+      "id": "ws_0405",
+      "kind": "one_way",
+      "x": 218.418,
+      "z": -335.395,
+      "heading": 28.39,
+      "linkId": "l_7984137_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0406",
+      "kind": "traffic_signals_ahead",
+      "x": 469.145,
+      "z": -414.127,
+      "heading": 208.76,
+      "linkId": "l_7984140_0",
+      "diagramRef": "Diagram 543 (Traffic signals ahead)"
+    },
+    {
+      "id": "ws_0407",
+      "kind": "queues_likely",
+      "x": 482.396,
+      "z": -386.85,
+      "heading": 204.64,
+      "linkId": "l_7984140_0",
+      "diagramRef": "Diagram 584 (Traffic queues likely ahead)"
+    },
+    {
+      "id": "ws_0408",
+      "kind": "one_way",
+      "x": 446.308,
+      "z": -455.5,
+      "heading": 211.9,
+      "linkId": "l_7984140_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0409",
+      "kind": "one_way",
+      "x": 439.459,
+      "z": -466.242,
+      "heading": 212.89,
+      "linkId": "l_7984140_2",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0410",
+      "kind": "road_narrows",
+      "x": 190.662,
+      "z": -452.269,
+      "heading": 354.98,
+      "linkId": "l_7984142_1",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0411",
+      "kind": "one_way",
+      "x": -286.835,
+      "z": -606.578,
+      "heading": 331.84,
+      "linkId": "l_7984147_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0412",
+      "kind": "one_way",
+      "x": -369.754,
+      "z": -180.482,
+      "heading": 189.26,
+      "linkId": "l_7984148_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0413",
+      "kind": "one_way",
+      "x": -365.014,
+      "z": -216.404,
+      "heading": 166.3,
+      "linkId": "l_7984148_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0414",
+      "kind": "one_way",
+      "x": -440.249,
+      "z": -114.025,
+      "heading": 1.06,
+      "linkId": "l_7984151_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0415",
+      "kind": "one_way",
+      "x": -454.767,
+      "z": 15.776,
+      "heading": 6.7,
+      "linkId": "l_7984151_2",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0416",
+      "kind": "road_narrows",
+      "x": -333.374,
+      "z": 168.791,
+      "heading": 72.67,
+      "linkId": "l_7984151_3",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0417",
+      "kind": "one_way",
+      "x": -432.991,
+      "z": 86.926,
+      "heading": 31.8,
+      "linkId": "l_7984151_3",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0418",
+      "kind": "one_way",
+      "x": -301.651,
+      "z": 178.469,
+      "heading": 74.18,
+      "linkId": "l_7984151_4",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0419",
+      "kind": "road_narrows",
+      "x": -276.417,
+      "z": 185.795,
+      "heading": 68.3,
+      "linkId": "l_7984151_5",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0420",
+      "kind": "one_way",
+      "x": 137.707,
+      "z": 358.168,
+      "heading": 353.77,
+      "linkId": "l_7984179_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0421",
+      "kind": "road_narrows",
+      "x": 135.949,
+      "z": 386.458,
+      "heading": 359.56,
+      "linkId": "l_7984179_1",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0422",
+      "kind": "one_way",
+      "x": 136.055,
+      "z": 381.325,
+      "heading": 357.76,
+      "linkId": "l_7984179_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0423",
+      "kind": "traffic_signals_ahead",
+      "x": 357.442,
+      "z": 192.726,
+      "heading": 223.7,
+      "linkId": "l_7984310_0",
+      "diagramRef": "Diagram 543 (Traffic signals ahead)"
+    },
+    {
+      "id": "ws_0424",
+      "kind": "traffic_signals_ahead",
+      "x": 353.092,
+      "z": 202.067,
+      "heading": 40.69,
+      "linkId": "l_7984419_0",
+      "diagramRef": "Diagram 543 (Traffic signals ahead)"
+    },
+    {
+      "id": "ws_0425",
+      "kind": "one_way",
+      "x": 357.004,
+      "z": 206.617,
+      "heading": 40.69,
+      "linkId": "l_7984419_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0426",
+      "kind": "give_way",
+      "x": 363.363,
+      "z": 226.263,
+      "heading": 356.94,
+      "linkId": "l_7984419_2",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0427",
+      "kind": "one_way",
+      "x": -143.472,
+      "z": -427.323,
+      "heading": 152.23,
+      "linkId": "l_7984738_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0428",
+      "kind": "one_way",
+      "x": -146.17,
+      "z": -446.452,
+      "heading": 202.0,
+      "linkId": "l_7984738_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0429",
+      "kind": "one_way",
+      "x": -152.323,
+      "z": -460.156,
+      "heading": 206.03,
+      "linkId": "l_7984738_2",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0430",
+      "kind": "one_way",
+      "x": -449.276,
+      "z": -170.042,
+      "heading": 286.04,
+      "linkId": "l_8128800_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0431",
+      "kind": "give_way",
+      "x": 85.887,
+      "z": -281.121,
+      "heading": 198.3,
+      "linkId": "l_813955365_1",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0432",
+      "kind": "give_way",
+      "x": -423.873,
+      "z": 465.213,
+      "heading": 148.8,
+      "linkId": "l_848476265_0",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0433",
+      "kind": "bend_ahead",
+      "x": -238.609,
+      "z": -166.055,
+      "heading": 345.9,
+      "linkId": "l_850409858_0",
+      "diagramRef": "Diagram 512 (Bend ahead)"
+    },
+    {
+      "id": "ws_0434",
+      "kind": "one_way",
+      "x": 341.099,
+      "z": -228.801,
+      "heading": 94.44,
+      "linkId": "l_852018215_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0435",
+      "kind": "one_way",
+      "x": 353.064,
+      "z": -229.763,
+      "heading": 94.85,
+      "linkId": "l_852018215_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0436",
+      "kind": "road_narrows",
+      "x": 359.819,
+      "z": -230.245,
+      "heading": 92.12,
+      "linkId": "l_852018215_2",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0437",
+      "kind": "one_way",
+      "x": 357.513,
+      "z": -273.56,
+      "heading": 181.04,
+      "linkId": "l_852018219_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0438",
+      "kind": "one_way",
+      "x": 357.415,
+      "z": -282.314,
+      "heading": 179.25,
+      "linkId": "l_852018219_2",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0439",
+      "kind": "one_way",
+      "x": 357.473,
+      "z": -294.55,
+      "heading": 179.98,
+      "linkId": "l_852018219_3",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0440",
+      "kind": "one_way",
+      "x": 17.562,
+      "z": -343.334,
+      "heading": 100.41,
+      "linkId": "l_852047641_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0441",
+      "kind": "one_way",
+      "x": 203.558,
+      "z": 56.721,
+      "heading": 253.52,
+      "linkId": "l_853035674_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0442",
+      "kind": "one_way",
+      "x": 240.765,
+      "z": -227.196,
+      "heading": 72.57,
+      "linkId": "l_854584202_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0443",
+      "kind": "roundabout_ahead",
+      "x": 226.292,
+      "z": 117.464,
+      "heading": 246.62,
+      "linkId": "l_85548593_2",
+      "diagramRef": "Diagram 510 (Roundabout ahead)"
+    },
+    {
+      "id": "ws_0444",
+      "kind": "road_narrows",
+      "x": 217.113,
+      "z": 113.495,
+      "heading": 246.62,
+      "linkId": "l_85548593_2",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0445",
+      "kind": "roundabout_ahead",
+      "x": 199.329,
+      "z": 73.599,
+      "heading": 327.5,
+      "linkId": "l_85550386_0",
+      "diagramRef": "Diagram 510 (Roundabout ahead)"
+    },
+    {
+      "id": "ws_0446",
+      "kind": "one_way",
+      "x": 202.633,
+      "z": 68.411,
+      "heading": 327.5,
+      "linkId": "l_85550386_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0447",
+      "kind": "one_way",
+      "x": 164.932,
+      "z": 326.076,
+      "heading": 308.3,
+      "linkId": "l_85550387_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0448",
+      "kind": "traffic_signals_ahead",
+      "x": 85.369,
+      "z": 351.154,
+      "heading": 66.55,
+      "linkId": "l_85550388_0",
+      "diagramRef": "Diagram 543 (Traffic signals ahead)"
+    },
+    {
+      "id": "ws_0449",
+      "kind": "one_way",
+      "x": 121.934,
+      "z": 376.276,
+      "heading": 36.22,
+      "linkId": "l_85550388_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0450",
+      "kind": "one_way",
+      "x": 127.935,
+      "z": 386.456,
+      "heading": 24.17,
+      "linkId": "l_85550388_2",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0451",
+      "kind": "one_way",
+      "x": 117.56,
+      "z": 23.098,
+      "heading": 238.04,
+      "linkId": "l_85550390_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0452",
+      "kind": "road_narrows",
+      "x": 154.712,
+      "z": 277.404,
+      "heading": 327.67,
+      "linkId": "l_85550391_0",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0453",
+      "kind": "one_way",
+      "x": 151.503,
+      "z": 282.474,
+      "heading": 327.67,
+      "linkId": "l_85550391_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0454",
+      "kind": "one_way",
+      "x": 161.406,
+      "z": 304.804,
+      "heading": 173.19,
+      "linkId": "l_85550392_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0455",
+      "kind": "one_way",
+      "x": -258.458,
+      "z": 149.019,
+      "heading": 254.59,
+      "linkId": "l_85550726_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0456",
+      "kind": "one_way",
+      "x": -252.022,
+      "z": 140.255,
+      "heading": 175.5,
+      "linkId": "l_85550727_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0457",
+      "kind": "one_way",
+      "x": -259.896,
+      "z": 117.907,
+      "heading": 344.08,
+      "linkId": "l_85550728_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0458",
+      "kind": "give_way",
+      "x": -266.327,
+      "z": 140.893,
+      "heading": 345.23,
+      "linkId": "l_85550728_2",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0459",
+      "kind": "one_way",
+      "x": -243.581,
+      "z": 293.961,
+      "heading": 182.94,
+      "linkId": "l_85550730_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0460",
+      "kind": "road_narrows",
+      "x": -249.199,
+      "z": 235.145,
+      "heading": 182.93,
+      "linkId": "l_85550730_1",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0461",
+      "kind": "one_way",
+      "x": -246.608,
+      "z": 254.457,
+      "heading": 189.51,
+      "linkId": "l_85550730_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0462",
+      "kind": "one_way",
+      "x": -390.601,
+      "z": -263.254,
+      "heading": 341.32,
+      "linkId": "l_85551215_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0463",
+      "kind": "one_way",
+      "x": -404.62,
+      "z": -210.493,
+      "heading": 347.32,
+      "linkId": "l_85551215_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0464",
+      "kind": "road_narrows",
+      "x": -285.098,
+      "z": -116.168,
+      "heading": 257.72,
+      "linkId": "l_85551216_1",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0465",
+      "kind": "one_way",
+      "x": -359.15,
+      "z": -111.746,
+      "heading": 106.25,
+      "linkId": "l_85551218_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0466",
+      "kind": "one_way",
+      "x": -269.773,
+      "z": 157.125,
+      "heading": 354.58,
+      "linkId": "l_85580973_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0467",
+      "kind": "one_way",
+      "x": -300.877,
+      "z": 49.045,
+      "heading": 165.51,
+      "linkId": "l_85580974_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0468",
+      "kind": "road_narrows",
+      "x": -354.288,
+      "z": -153.573,
+      "heading": 208.21,
+      "linkId": "l_85580975_0",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0469",
+      "kind": "give_way",
+      "x": -393.216,
+      "z": 6.946,
+      "heading": 200.94,
+      "linkId": "l_85580979_0",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0470",
+      "kind": "one_way",
+      "x": -377.048,
+      "z": 35.368,
+      "heading": 259.44,
+      "linkId": "l_85580979_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0471",
+      "kind": "one_way",
+      "x": -301.263,
+      "z": -497.347,
+      "heading": 168.75,
+      "linkId": "l_85580980_2",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0472",
+      "kind": "one_way",
+      "x": -281.802,
+      "z": -291.189,
+      "heading": 276.49,
+      "linkId": "l_85580986_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0473",
+      "kind": "one_way",
+      "x": -369.683,
+      "z": -104.987,
+      "heading": 114.74,
+      "linkId": "l_85580987_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0474",
+      "kind": "one_way",
+      "x": -134.987,
+      "z": -457.439,
+      "heading": 242.9,
+      "linkId": "l_85581313_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0475",
+      "kind": "one_way",
+      "x": -148.273,
+      "z": -466.33,
+      "heading": 219.25,
+      "linkId": "l_85581313_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0476",
+      "kind": "queues_likely",
+      "x": 58.791,
+      "z": 342.394,
+      "heading": 74.49,
+      "linkId": "l_86140128_0",
+      "diagramRef": "Diagram 584 (Traffic queues likely ahead)"
+    },
+    {
+      "id": "ws_0477",
+      "kind": "one_way",
+      "x": 64.573,
+      "z": 343.998,
+      "heading": 74.49,
+      "linkId": "l_86140128_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0478",
+      "kind": "one_way",
+      "x": -447.158,
+      "z": -129.757,
+      "heading": 35.07,
+      "linkId": "l_86140139_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0479",
+      "kind": "one_way",
+      "x": -265.752,
+      "z": 333.848,
+      "heading": 99.58,
+      "linkId": "l_86336507_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0480",
+      "kind": "one_way",
+      "x": -249.619,
+      "z": 333.698,
+      "heading": 70.01,
+      "linkId": "l_86336507_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0481",
+      "kind": "one_way",
+      "x": 459.73,
+      "z": 272.021,
+      "heading": 91.83,
+      "linkId": "l_86628388_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0482",
+      "kind": "one_way",
+      "x": 400.491,
+      "z": 238.062,
+      "heading": 16.79,
+      "linkId": "l_86628390_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0483",
+      "kind": "one_way",
+      "x": 314.839,
+      "z": 253.139,
+      "heading": 70.3,
+      "linkId": "l_866481294_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0484",
+      "kind": "one_way",
+      "x": 308.543,
+      "z": 237.56,
+      "heading": 338.26,
+      "linkId": "l_866481294_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0485",
+      "kind": "one_way",
+      "x": 302.185,
+      "z": 241.103,
+      "heading": 249.82,
+      "linkId": "l_866481295_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0486",
+      "kind": "one_way",
+      "x": 280.86,
+      "z": 274.017,
+      "heading": 94.04,
+      "linkId": "l_866481296_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0487",
+      "kind": "one_way",
+      "x": 256.203,
+      "z": 283.425,
+      "heading": 166.03,
+      "linkId": "l_866481297_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0488",
+      "kind": "give_way",
+      "x": 329.302,
+      "z": -401.347,
+      "heading": 283.23,
+      "linkId": "l_866493672_1",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0489",
+      "kind": "one_way",
+      "x": 341.75,
+      "z": -415.045,
+      "heading": 327.64,
+      "linkId": "l_866493672_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0490",
+      "kind": "one_way",
+      "x": 346.106,
+      "z": -389.734,
+      "heading": 184.07,
+      "linkId": "l_866493673_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0491",
+      "kind": "one_way",
+      "x": 359.342,
+      "z": -415.39,
+      "heading": 149.46,
+      "linkId": "l_866493673_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0492",
+      "kind": "give_way",
+      "x": -4.421,
+      "z": 474.59,
+      "heading": 79.93,
+      "linkId": "l_866634684_0",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0493",
+      "kind": "road_narrows",
+      "x": -33.978,
+      "z": 325.122,
+      "heading": 224.7,
+      "linkId": "l_866634689_0",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0494",
+      "kind": "one_way",
+      "x": -52.276,
+      "z": 315.651,
+      "heading": 201.38,
+      "linkId": "l_866634690_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0495",
+      "kind": "give_way",
+      "x": -58.303,
+      "z": 358.905,
+      "heading": 79.35,
+      "linkId": "l_866634696_0",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0496",
+      "kind": "bend_ahead",
+      "x": -197.423,
+      "z": 281.22,
+      "heading": 229.72,
+      "linkId": "l_866640292_0",
+      "diagramRef": "Diagram 512 (Bend ahead)"
+    },
+    {
+      "id": "ws_0497",
+      "kind": "road_narrows",
+      "x": -299.471,
+      "z": -460.942,
+      "heading": 78.75,
+      "linkId": "l_866798125_0",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0498",
+      "kind": "road_narrows",
+      "x": -284.862,
+      "z": -488.419,
+      "heading": 348.15,
+      "linkId": "l_866798126_1",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0499",
+      "kind": "one_way",
+      "x": -320.711,
+      "z": -473.274,
+      "heading": 134.17,
+      "linkId": "l_866798128_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0500",
+      "kind": "one_way",
+      "x": -331.191,
+      "z": -492.313,
+      "heading": 308.17,
+      "linkId": "l_866798128_2",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0501",
+      "kind": "give_way",
+      "x": -340.629,
+      "z": -294.619,
+      "heading": 51.92,
+      "linkId": "l_866798132_0",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0502",
+      "kind": "one_way",
+      "x": -334.677,
+      "z": -345.867,
+      "heading": 332.34,
+      "linkId": "l_866798132_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0503",
+      "kind": "road_narrows",
+      "x": -251.787,
+      "z": -204.314,
+      "heading": 193.77,
+      "linkId": "l_866798133_1",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0504",
+      "kind": "one_way",
+      "x": -295.399,
+      "z": -223.032,
+      "heading": 358.04,
+      "linkId": "l_866798134_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0505",
+      "kind": "give_way",
+      "x": -256.591,
+      "z": -219.938,
+      "heading": 191.2,
+      "linkId": "l_866798135_0",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0506",
+      "kind": "give_way",
+      "x": 155.319,
+      "z": 237.545,
+      "heading": 80.08,
+      "linkId": "l_866802483_0",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0507",
+      "kind": "give_way",
+      "x": 120.011,
+      "z": -433.095,
+      "heading": 179.34,
+      "linkId": "l_867987642_0",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0508",
+      "kind": "one_way",
+      "x": 133.852,
+      "z": -436.625,
+      "heading": 358.2,
+      "linkId": "l_867987642_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0509",
+      "kind": "one_way",
+      "x": 200.591,
+      "z": 106.388,
+      "heading": 130.08,
+      "linkId": "l_868384401_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0510",
+      "kind": "one_way",
+      "x": -29.021,
+      "z": -451.357,
+      "heading": 0.95,
+      "linkId": "l_868431851_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0511",
+      "kind": "bend_ahead",
+      "x": -39.041,
+      "z": -487.608,
+      "heading": 269.16,
+      "linkId": "l_868431853_1",
+      "diagramRef": "Diagram 512 (Bend ahead)"
+    },
+    {
+      "id": "ws_0512",
+      "kind": "one_way",
+      "x": -190.99,
+      "z": 6.086,
+      "heading": 343.64,
+      "linkId": "l_868591197_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0513",
+      "kind": "one_way",
+      "x": -114.073,
+      "z": -220.526,
+      "heading": 285.05,
+      "linkId": "l_86882780_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0514",
+      "kind": "one_way",
+      "x": -159.581,
+      "z": -213.688,
+      "heading": 277.95,
+      "linkId": "l_86882780_2",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0515",
+      "kind": "one_way",
+      "x": -180.646,
+      "z": -210.854,
+      "heading": 277.19,
+      "linkId": "l_86882780_3",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0516",
+      "kind": "traffic_signals_ahead",
+      "x": -195.49,
+      "z": -208.863,
+      "heading": 280.31,
+      "linkId": "l_86882780_4",
+      "diagramRef": "Diagram 543 (Traffic signals ahead)"
+    },
+    {
+      "id": "ws_0517",
+      "kind": "give_way",
+      "x": -440.703,
+      "z": 455.155,
+      "heading": 149.43,
+      "linkId": "l_870467174_0",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0518",
+      "kind": "bend_ahead",
+      "x": -173.29,
+      "z": 153.84,
+      "heading": 75.6,
+      "linkId": "l_871187625_1",
+      "diagramRef": "Diagram 512 (Bend ahead)"
+    },
+    {
+      "id": "ws_0519",
+      "kind": "bend_ahead",
+      "x": -51.939,
+      "z": 199.435,
+      "heading": 56.44,
+      "linkId": "l_871187630_0",
+      "diagramRef": "Diagram 512 (Bend ahead)"
+    },
+    {
+      "id": "ws_0520",
+      "kind": "one_way",
+      "x": -45.272,
+      "z": 203.857,
+      "heading": 56.44,
+      "linkId": "l_871187630_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0521",
+      "kind": "one_way",
+      "x": -22.47,
+      "z": 191.304,
+      "heading": 236.45,
+      "linkId": "l_871187630_1",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0522",
+      "kind": "roundabout_ahead",
+      "x": -5.823,
+      "z": 189.847,
+      "heading": 145.15,
+      "linkId": "l_871187631_0",
+      "diagramRef": "Diagram 510 (Roundabout ahead)"
+    },
+    {
+      "id": "ws_0523",
+      "kind": "bend_ahead",
+      "x": -494.042,
+      "z": -126.916,
+      "heading": 187.47,
+      "linkId": "l_875462670_1",
+      "diagramRef": "Diagram 512 (Bend ahead)"
+    },
+    {
+      "id": "ws_0524",
+      "kind": "one_way",
+      "x": 365.092,
+      "z": 462.576,
+      "heading": 161.72,
+      "linkId": "l_878059592_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0525",
+      "kind": "give_way",
+      "x": -48.851,
+      "z": -261.613,
+      "heading": 20.85,
+      "linkId": "l_879046571_0",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0526",
+      "kind": "one_way",
+      "x": -143.969,
+      "z": -505.02,
+      "heading": 186.28,
+      "linkId": "l_879693683_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0527",
+      "kind": "give_way",
+      "x": -215.572,
+      "z": 127.241,
+      "heading": 71.38,
+      "linkId": "l_879693697_0",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0528",
+      "kind": "give_way",
+      "x": -270.477,
+      "z": 171.003,
+      "heading": 358.88,
+      "linkId": "l_879699933_0",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0529",
+      "kind": "one_way",
+      "x": -253.07,
+      "z": 170.047,
+      "heading": 182.28,
+      "linkId": "l_879699935_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0530",
+      "kind": "give_way",
+      "x": -253.077,
+      "z": 163.244,
+      "heading": 177.6,
+      "linkId": "l_879699935_1",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0531",
+      "kind": "give_way",
+      "x": -370.411,
+      "z": -5.936,
+      "heading": 76.95,
+      "linkId": "l_880133475_0",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0532",
+      "kind": "road_narrows",
+      "x": -380.245,
+      "z": -8.215,
+      "heading": 76.95,
+      "linkId": "l_880133475_0",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0533",
+      "kind": "bend_ahead",
+      "x": -364.116,
+      "z": 175.445,
+      "heading": 69.61,
+      "linkId": "l_882171633_0",
+      "diagramRef": "Diagram 512 (Bend ahead)"
+    },
+    {
+      "id": "ws_0534",
+      "kind": "give_way",
+      "x": -455.022,
+      "z": -224.189,
+      "heading": 18.09,
+      "linkId": "l_886042564_0",
+      "diagramRef": "Diagram 602 (Give way)"
+    },
+    {
+      "id": "ws_0535",
+      "kind": "one_way",
+      "x": 139.441,
+      "z": 339.203,
+      "heading": 355.5,
+      "linkId": "l_897791707_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0536",
+      "kind": "one_way",
+      "x": 158.825,
+      "z": 329.65,
+      "heading": 174.34,
+      "linkId": "l_897791710_0",
+      "diagramRef": "Diagram 652 (One-way traffic)"
+    },
+    {
+      "id": "ws_0537",
+      "kind": "road_narrows",
+      "x": 233.791,
+      "z": 297.574,
+      "heading": 64.99,
+      "linkId": "l_933358150_0",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+    },
+    {
+      "id": "ws_0538",
+      "kind": "bend_ahead",
+      "x": 252.447,
+      "z": 294.826,
+      "heading": 109.31,
+      "linkId": "l_933358150_1",
+      "diagramRef": "Diagram 512 (Bend ahead)"
+    },
+    {
+      "id": "ws_0539",
+      "kind": "road_narrows",
+      "x": 260.223,
+      "z": 292.102,
+      "heading": 109.31,
+      "linkId": "l_933358150_1",
+      "diagramRef": "Diagram 516 / 517 (Road narrows)"
     }
   ]
 }

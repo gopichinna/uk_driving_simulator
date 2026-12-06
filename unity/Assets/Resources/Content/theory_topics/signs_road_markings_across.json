@@ -1,0 +1,437 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "signs_road_markings_across",
+  "title": "Signs: Road markings across the road",
+  "questions": [
+    {
+      "id": "sign_stop_line_lights_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Solid white stop line (traffic lights)) mean?",
+      "image": "content/countries/gb/signs/stop_line_lights.png",
+      "options": [
+        "A thick solid white line across the lane at a Stop sign.",
+        "Cycle box between two white stop lines at traffic lights.",
+        "Solid white line across your lane at traffic lights or crossings.",
+        "Two broken white lines across your lane at a junction or roundabout."
+      ],
+      "answer": 2,
+      "reason": "Rule 175: Stop behind this line whenever red or amber lights show.",
+      "ruleIds": [
+        "GB.TL.RED",
+        "GB.TL.ASL"
+      ],
+      "hcRule": "Rule 175"
+    },
+    {
+      "id": "sign_stop_line_lights_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Solid white line across your lane at traffic lights or crossings.",
+      "image": "content/countries/gb/signs/stop_line_lights.png",
+      "options": [
+        "Solid white stop line (traffic lights)",
+        "Solid white stop line (Stop sign)",
+        "Advanced stop line (cycle box)",
+        "Double broken white give way line"
+      ],
+      "optionImages": [
+        "stop_line_lights.png",
+        "stop_line_solid.png",
+        "asl_cycle_box.png",
+        "give_way_line_broken.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 175: Solid white stop line (traffic lights). Stop behind this line whenever red or amber lights show.",
+      "ruleIds": [
+        "GB.TL.RED",
+        "GB.TL.ASL"
+      ],
+      "hcRule": "Rule 175"
+    },
+    {
+      "id": "sign_zebra_stripes_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Zebra crossing black and white stripes) mean?",
+      "image": "content/countries/gb/signs/zebra_stripes.png",
+      "options": [
+        "White zig-zag lines before and after a pedestrian crossing.",
+        "A zebra crossing lies ahead.",
+        "Yellow zig-zag lines outside a school entrance.",
+        "Black and white stripes with flashing Belisha beacons on each side."
+      ],
+      "answer": 3,
+      "reason": "Rule 195: Give way to anyone waiting to cross or already on the stripes.",
+      "ruleIds": [
+        "GB.XNG.ZEBRA",
+        "GB.VRU.HIERARCHY"
+      ],
+      "hcRule": "Rule 195"
+    },
+    {
+      "id": "sign_zebra_stripes_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Black and white stripes with flashing Belisha beacons on each side.",
+      "image": "content/countries/gb/signs/zebra_stripes.png",
+      "options": [
+        "White zig-zag lines at crossing",
+        "Zebra crossing black and white stripes",
+        "Zebra crossing ahead",
+        "School keep clear yellow zig-zags"
+      ],
+      "optionImages": [
+        "ped_crossing_zigzag.png",
+        "zebra_stripes.png",
+        "pedestrian_crossing_ahead.png",
+        "school_keep_clear_zigzag.png"
+      ],
+      "answer": 1,
+      "reason": "Rule 195: Zebra crossing black and white stripes. Give way to anyone waiting to cross or already on the stripes.",
+      "ruleIds": [
+        "GB.XNG.ZEBRA",
+        "GB.VRU.HIERARCHY"
+      ],
+      "hcRule": "Rule 195"
+    },
+    {
+      "id": "sign_ped_crossing_zigzag_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (White zig-zag lines at crossing) mean?",
+      "image": "content/countries/gb/signs/ped_crossing_zigzag.png",
+      "options": [
+        "Yellow zig-zag lines outside a school entrance.",
+        "Black and white stripes with flashing Belisha beacons on each side.",
+        "White zig-zag lines before and after a pedestrian crossing.",
+        "No waiting or parking at any time, day or night."
+      ],
+      "answer": 2,
+      "reason": "Rule 191: Never park or overtake within the zig-zag zone.",
+      "ruleIds": [
+        "GB.XNG.ZIGZAG_OVERTAKE",
+        "GB.PARK.ZIGZAG"
+      ],
+      "hcRule": "Rule 191"
+    },
+    {
+      "id": "sign_ped_crossing_zigzag_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? White zig-zag lines before and after a pedestrian crossing.",
+      "image": "content/countries/gb/signs/ped_crossing_zigzag.png",
+      "options": [
+        "White zig-zag lines at crossing",
+        "School keep clear yellow zig-zags",
+        "Zebra crossing black and white stripes",
+        "Double yellow lines"
+      ],
+      "optionImages": [
+        "ped_crossing_zigzag.png",
+        "school_keep_clear_zigzag.png",
+        "zebra_stripes.png",
+        "double_yellow_lines.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 191: White zig-zag lines at crossing. Never park or overtake within the zig-zag zone.",
+      "ruleIds": [
+        "GB.XNG.ZIGZAG_OVERTAKE",
+        "GB.PARK.ZIGZAG"
+      ],
+      "hcRule": "Rule 191"
+    },
+    {
+      "id": "sign_school_keep_clear_zigzag_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (School keep clear yellow zig-zags) mean?",
+      "image": "content/countries/gb/signs/school_keep_clear_zigzag.png",
+      "options": [
+        "White zig-zag lines before and after a pedestrian crossing.",
+        "Yellow zig-zag lines outside a school entrance.",
+        "White lines and 'Keep Clear' painted across a side-road mouth or entrance.",
+        "No waiting or parking at any time, day or night."
+      ],
+      "answer": 1,
+      "reason": "Rule 238: Keep the area clear; do not stop or park here.",
+      "ruleIds": [
+        "GB.SCH.KEEP_CLEAR",
+        "GB.SCH.ENTRANCE_PARK"
+      ],
+      "hcRule": "Rule 238"
+    },
+    {
+      "id": "sign_school_keep_clear_zigzag_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Yellow zig-zag lines outside a school entrance.",
+      "image": "content/countries/gb/signs/school_keep_clear_zigzag.png",
+      "options": [
+        "White zig-zag lines at crossing",
+        "White Keep Clear road marking",
+        "Double yellow lines",
+        "School keep clear yellow zig-zags"
+      ],
+      "optionImages": [
+        "ped_crossing_zigzag.png",
+        "keep_clear_white.png",
+        "double_yellow_lines.png",
+        "school_keep_clear_zigzag.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 238: School keep clear yellow zig-zags. Keep the area clear; do not stop or park here.",
+      "ruleIds": [
+        "GB.SCH.KEEP_CLEAR",
+        "GB.SCH.ENTRANCE_PARK"
+      ],
+      "hcRule": "Rule 238"
+    },
+    {
+      "id": "sign_box_junction_yellow_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Box junction yellow criss-cross) mean?",
+      "image": "content/countries/gb/signs/box_junction_yellow.png",
+      "options": [
+        "Yellow criss-cross box across railway tracks.",
+        "White lines and 'Keep Clear' painted across a side-road mouth or entrance.",
+        "No waiting or parking at any time, day or night.",
+        "Yellow criss-cross grid painted across a busy junction."
+      ],
+      "answer": 3,
+      "reason": "Rule 174: Do not enter until your exit road is clear, unless turning right.",
+      "ruleIds": [
+        "GB.JCT.BOX"
+      ],
+      "hcRule": "Rule 174"
+    },
+    {
+      "id": "sign_box_junction_yellow_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Yellow criss-cross grid painted across a busy junction.",
+      "image": "content/countries/gb/signs/box_junction_yellow.png",
+      "options": [
+        "Level crossing yellow box marking",
+        "Box junction yellow criss-cross",
+        "White Keep Clear road marking",
+        "Double yellow lines"
+      ],
+      "optionImages": [
+        "lc_keep_clear_box.png",
+        "box_junction_yellow.png",
+        "keep_clear_white.png",
+        "double_yellow_lines.png"
+      ],
+      "answer": 1,
+      "reason": "Rule 174: Box junction yellow criss-cross. Do not enter until your exit road is clear, unless turning right.",
+      "ruleIds": [
+        "GB.JCT.BOX"
+      ],
+      "hcRule": "Rule 174"
+    },
+    {
+      "id": "sign_keep_clear_white_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (White Keep Clear road marking) mean?",
+      "image": "content/countries/gb/signs/keep_clear_white.png",
+      "options": [
+        "Yellow criss-cross grid painted across a busy junction.",
+        "White lines and 'Keep Clear' painted across a side-road mouth or entrance.",
+        "Yellow zig-zag lines outside a school entrance.",
+        "Two broken white lines across your lane at a junction or roundabout."
+      ],
+      "answer": 1,
+      "reason": "Rule 174: Do not stop on the marking if traffic queues ahead.",
+      "ruleIds": [
+        "GB.XNG.KEEP_CLEAR"
+      ],
+      "hcRule": "Rule 174"
+    },
+    {
+      "id": "sign_keep_clear_white_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? White lines and 'Keep Clear' painted across a side-road mouth or entrance.",
+      "image": "content/countries/gb/signs/keep_clear_white.png",
+      "options": [
+        "Box junction yellow criss-cross",
+        "School keep clear yellow zig-zags",
+        "Double broken white give way line",
+        "White Keep Clear road marking"
+      ],
+      "optionImages": [
+        "box_junction_yellow.png",
+        "school_keep_clear_zigzag.png",
+        "give_way_line_broken.png",
+        "keep_clear_white.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 174: White Keep Clear road marking. Do not stop on the marking if traffic queues ahead.",
+      "ruleIds": [
+        "GB.XNG.KEEP_CLEAR"
+      ],
+      "hcRule": "Rule 174"
+    },
+    {
+      "id": "sign_asl_cycle_box_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Advanced stop line (cycle box)) mean?",
+      "image": "content/countries/gb/signs/asl_cycle_box.png",
+      "options": [
+        "Solid white line across your lane at traffic lights or crossings.",
+        "Solid white line marking a mandatory cycle lane.",
+        "Cycle box between two white stop lines at traffic lights.",
+        "Dedicated red, amber, and green cycle-shaped lights for cyclists."
+      ],
+      "answer": 2,
+      "reason": "Rule 178: Stop at the first line if red; never stop inside the cycle box.",
+      "ruleIds": [
+        "GB.TL.ASL"
+      ],
+      "hcRule": "Rule 178"
+    },
+    {
+      "id": "sign_asl_cycle_box_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Cycle box between two white stop lines at traffic lights.",
+      "image": "content/countries/gb/signs/asl_cycle_box.png",
+      "options": [
+        "Advanced stop line (cycle box)",
+        "Solid white stop line (traffic lights)",
+        "Solid white cycle lane line",
+        "Cycle traffic light aspect"
+      ],
+      "optionImages": [
+        "asl_cycle_box.png",
+        "stop_line_lights.png",
+        "cycle_lane_solid_line.png",
+        "cycle_traffic_light.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 178: Advanced stop line (cycle box). Stop at the first line if red; never stop inside the cycle box.",
+      "ruleIds": [
+        "GB.TL.ASL"
+      ],
+      "hcRule": "Rule 178"
+    },
+    {
+      "id": "sign_give_way_cycle_track_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Give way to cyclists across side road) mean?",
+      "image": "content/countries/gb/signs/give_way_cycle_track.png",
+      "options": [
+        "Two broken white lines across your lane at a junction or roundabout.",
+        "Cycle box between two white stop lines at traffic lights.",
+        "Black and white stripes with flashing Belisha beacons on each side.",
+        "Broken white lines across a cycle track or parallel crossing."
+      ],
+      "answer": 3,
+      "reason": "Rule H3: Give way to cyclists and pedestrians crossing the junction.",
+      "ruleIds": [
+        "GB.JCT.H3_CYCLISTS",
+        "GB.XNG.PARALLEL"
+      ],
+      "hcRule": "Rule H3"
+    },
+    {
+      "id": "sign_give_way_cycle_track_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Broken white lines across a cycle track or parallel crossing.",
+      "image": "content/countries/gb/signs/give_way_cycle_track.png",
+      "options": [
+        "Double broken white give way line",
+        "Give way to cyclists across side road",
+        "Advanced stop line (cycle box)",
+        "Zebra crossing black and white stripes"
+      ],
+      "optionImages": [
+        "give_way_line_broken.png",
+        "give_way_cycle_track.png",
+        "asl_cycle_box.png",
+        "zebra_stripes.png"
+      ],
+      "answer": 1,
+      "reason": "Rule H3: Give way to cyclists across side road. Give way to cyclists and pedestrians crossing the junction.",
+      "ruleIds": [
+        "GB.JCT.H3_CYCLISTS",
+        "GB.XNG.PARALLEL"
+      ],
+      "hcRule": "Rule H3"
+    },
+    {
+      "id": "sign_speed_camera_marking_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Speed camera calibration marks) mean?",
+      "image": "content/countries/gb/signs/speed_camera_marking.png",
+      "options": [
+        "Warns that speed enforcement cameras operate along this road.",
+        "Raised strips across the road that create noise to alert drivers.",
+        "White spaced ticks across a lane used to verify speed camera readings.",
+        "Speed limit number painted inside a white circle on the tarmac."
+      ],
+      "answer": 2,
+      "reason": "Rule 124: Always drive within the speed limit for the road.",
+      "ruleIds": [
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "hcRule": "Rule 124"
+    },
+    {
+      "id": "sign_speed_camera_marking_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? White spaced ticks across a lane used to verify speed camera readings.",
+      "image": "content/countries/gb/signs/speed_camera_marking.png",
+      "options": [
+        "Speed camera calibration marks",
+        "Speed camera ahead",
+        "Yellow or white rumble strips",
+        "Painted speed limit roundel on road"
+      ],
+      "optionImages": [
+        "speed_camera_marking.png",
+        "speed_camera_sign.png",
+        "rumble_strips.png",
+        "road_speed_roundel.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 124: Speed camera calibration marks. Always drive within the speed limit for the road.",
+      "ruleIds": [
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "hcRule": "Rule 124"
+    },
+    {
+      "id": "sign_stop_word_marking_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Painted STOP marking on road) mean?",
+      "image": "content/countries/gb/signs/stop_word_marking.png",
+      "options": [
+        "A thick solid white line across the lane at a Stop sign.",
+        "Large white 'STOP' painted before a solid white stop line.",
+        "A hollow white triangle painted ahead of a give way line.",
+        "Large white 'SLOW' painted ahead of sharp bends, schools, or junctions."
+      ],
+      "answer": 1,
+      "reason": "Rule 171: Bring your vehicle to a full stop at the solid line ahead.",
+      "ruleIds": [
+        "GB.JCT.STOP_SIGN"
+      ],
+      "hcRule": "Rule 171"
+    },
+    {
+      "id": "sign_stop_word_marking_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Large white 'STOP' painted before a solid white stop line.",
+      "image": "content/countries/gb/signs/stop_word_marking.png",
+      "options": [
+        "Solid white stop line (Stop sign)",
+        "Give way triangle on road",
+        "Painted SLOW road marking",
+        "Painted STOP marking on road"
+      ],
+      "optionImages": [
+        "stop_line_solid.png",
+        "give_way_triangle_marking.png",
+        "road_slow_text.png",
+        "stop_word_marking.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 171: Painted STOP marking on road. Bring your vehicle to a full stop at the solid line ahead.",
+      "ruleIds": [
+        "GB.JCT.STOP_SIGN"
+      ],
+      "hcRule": "Rule 171"
+    }
+  ]
+}
