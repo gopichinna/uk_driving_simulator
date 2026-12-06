@@ -9,7 +9,7 @@
       "question": "What does this traffic sign or marking (Stop and give way) mean?",
       "image": "content/countries/gb/signs/stop.png",
       "options": [
-        "You must give way to traffic on the main road ahead.",
+        "You must give way to traffic on the major road ahead.",
         "You must not enter this road or lane.",
         "You must stop completely at the solid white line and give way.",
         "A thick solid white line across the lane at a Stop sign."
@@ -19,7 +19,9 @@
       "ruleIds": [
         "GB.JCT.STOP_SIGN"
       ],
-      "hcRule": "Rule 171"
+      "hcRule": "Rule 171",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_stop_m2p",
@@ -43,7 +45,9 @@
       "ruleIds": [
         "GB.JCT.STOP_SIGN"
       ],
-      "hcRule": "Rule 171"
+      "hcRule": "Rule 171",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_give_way_p2m",
@@ -53,7 +57,7 @@
       "options": [
         "You must stop completely at the solid white line and give way.",
         "You must give way to vehicles coming towards you on a narrow road.",
-        "You must give way to traffic on the main road ahead.",
+        "You must give way to traffic on the major road ahead.",
         "Two broken white lines across your lane at a junction or roundabout."
       ],
       "answer": 2,
@@ -62,12 +66,14 @@
         "GB.JCT.GIVE_WAY",
         "GB.RBT.GIVE_WAY_RIGHT"
       ],
-      "hcRule": "Rule 172"
+      "hcRule": "Rule 172",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_give_way_m2p",
       "kind": "meaning_to_picture",
-      "question": "Which sign matches this? You must give way to traffic on the main road ahead.",
+      "question": "Which sign matches this? You must give way to traffic on the major road ahead.",
       "image": "content/countries/gb/signs/give_way.png",
       "options": [
         "Give way",
@@ -87,7 +93,9 @@
         "GB.JCT.GIVE_WAY",
         "GB.RBT.GIVE_WAY_RIGHT"
       ],
-      "hcRule": "Rule 172"
+      "hcRule": "Rule 172",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_give_way_oncoming_p2m",
@@ -97,7 +105,7 @@
       "options": [
         "Oncoming traffic should give way to you on the narrow section ahead.",
         "A one-way street ends and two-way traffic begins ahead.",
-        "You must give way to traffic on the main road ahead.",
+        "You must give way to traffic on the major road ahead.",
         "You must give way to vehicles coming towards you on a narrow road."
       ],
       "answer": 3,
@@ -106,7 +114,9 @@
         "GB.JCT.GIVE_WAY",
         "GB.RUR.SINGLE_TRACK"
       ],
-      "hcRule": "Rule 163"
+      "hcRule": "Rule 163",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_give_way_oncoming_m2p",
@@ -131,7 +141,9 @@
         "GB.JCT.GIVE_WAY",
         "GB.RUR.SINGLE_TRACK"
       ],
-      "hcRule": "Rule 163"
+      "hcRule": "Rule 163",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_priority_oncoming_p2m",
@@ -149,7 +161,9 @@
       "ruleIds": [
         "GB.RUR.SINGLE_TRACK"
       ],
-      "hcRule": "Traffic signs"
+      "hcRule": "Traffic signs",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_priority_oncoming_m2p",
@@ -173,7 +187,9 @@
       "ruleIds": [
         "GB.RUR.SINGLE_TRACK"
       ],
-      "hcRule": "Traffic signs"
+      "hcRule": "Traffic signs",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_stop_line_solid_p2m",
@@ -191,7 +207,9 @@
       "ruleIds": [
         "GB.JCT.STOP_SIGN"
       ],
-      "hcRule": "Rule 171"
+      "hcRule": "Rule 171",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_stop_line_solid_m2p",
@@ -215,7 +233,9 @@
       "ruleIds": [
         "GB.JCT.STOP_SIGN"
       ],
-      "hcRule": "Rule 171"
+      "hcRule": "Rule 171",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_give_way_line_broken_p2m",
@@ -234,7 +254,9 @@
         "GB.JCT.GIVE_WAY",
         "GB.RBT.GIVE_WAY_RIGHT"
       ],
-      "hcRule": "Rule 172"
+      "hcRule": "Rule 172",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_give_way_line_broken_m2p",
@@ -259,7 +281,9 @@
         "GB.JCT.GIVE_WAY",
         "GB.RBT.GIVE_WAY_RIGHT"
       ],
-      "hcRule": "Rule 172"
+      "hcRule": "Rule 172",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_give_way_triangle_marking_p2m",
@@ -269,7 +293,7 @@
       "options": [
         "A hollow white triangle painted ahead of a give way line.",
         "Two broken white lines across your lane at a junction or roundabout.",
-        "You must give way to traffic on the main road ahead.",
+        "You must give way to traffic on the major road ahead.",
         "Large white 'STOP' painted before a solid white stop line."
       ],
       "answer": 0,
@@ -277,7 +301,9 @@
       "ruleIds": [
         "GB.JCT.GIVE_WAY"
       ],
-      "hcRule": "Rule 172"
+      "hcRule": "Rule 172",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_give_way_triangle_marking_m2p",
@@ -301,7 +327,9 @@
       "ruleIds": [
         "GB.JCT.GIVE_WAY"
       ],
-      "hcRule": "Rule 172"
+      "hcRule": "Rule 172",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_school_patrol_stop_p2m",
@@ -320,7 +348,9 @@
         "GB.XNG.SCHOOL_PATROL",
         "GB.SCH.SLOW"
       ],
-      "hcRule": "Rule 210"
+      "hcRule": "Rule 210",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_school_patrol_stop_m2p",
@@ -345,7 +375,9 @@
         "GB.XNG.SCHOOL_PATROL",
         "GB.SCH.SLOW"
       ],
-      "hcRule": "Rule 210"
+      "hcRule": "Rule 210",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     }
   ]
 }

@@ -20,7 +20,9 @@
         "GB.SPD.WORKS_TEMP",
         "GB.WRK.WORKS_VEHICLE"
       ],
-      "hcRule": "Rule 288"
+      "hcRule": "Rule 288",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_road_works_ahead_m2p",
@@ -45,7 +47,9 @@
         "GB.SPD.WORKS_TEMP",
         "GB.WRK.WORKS_VEHICLE"
       ],
-      "hcRule": "Rule 288"
+      "hcRule": "Rule 288",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_loose_chippings_p2m",
@@ -64,7 +68,9 @@
         "GB.SPD.WORKS_TEMP",
         "GB.GAP.TWO_SECOND"
       ],
-      "hcRule": "Rule 288"
+      "hcRule": "Rule 288",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_loose_chippings_m2p",
@@ -89,7 +95,9 @@
         "GB.SPD.WORKS_TEMP",
         "GB.GAP.TWO_SECOND"
       ],
-      "hcRule": "Rule 288"
+      "hcRule": "Rule 288",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_temp_lane_closure_p2m",
@@ -100,7 +108,7 @@
         "White-on-red or black-on-white T-bar shows one lane ends ahead.",
         "The road narrows on the right-hand side ahead.",
         "One or more lanes close ahead due to road works.",
-        "Traffic crosses over to share the opposite road ahead."
+        "Traffic crosses over to share the opposite carriageway ahead."
       ],
       "answer": 2,
       "reason": "Rule 134: Use all lanes up to the merge point, then merge in turn.",
@@ -108,7 +116,9 @@
         "GB.WRK.MERGE_IN_TURN",
         "GB.WRK.NO_LANE_JUMP"
       ],
-      "hcRule": "Rule 134"
+      "hcRule": "Rule 134",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_temp_lane_closure_m2p",
@@ -133,7 +143,9 @@
         "GB.WRK.MERGE_IN_TURN",
         "GB.WRK.NO_LANE_JUMP"
       ],
-      "hcRule": "Rule 134"
+      "hcRule": "Rule 134",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_contraflow_ahead_p2m",
@@ -142,7 +154,7 @@
       "image": "content/countries/gb/signs/contraflow_ahead.png",
       "options": [
         "A one-way street ends and two-way traffic begins ahead.",
-        "Traffic crosses over to share the opposite road ahead.",
+        "Traffic crosses over to share the opposite carriageway ahead.",
         "One or more lanes close ahead due to road works.",
         "People are working on or beside the road ahead."
       ],
@@ -152,12 +164,14 @@
         "GB.WRK.CONTRAFLOW",
         "GB.SPD.WORKS_TEMP"
       ],
-      "hcRule": "Rule 288"
+      "hcRule": "Rule 288",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_contraflow_ahead_m2p",
       "kind": "meaning_to_picture",
-      "question": "Which sign matches this? Traffic crosses over to share the opposite road ahead.",
+      "question": "Which sign matches this? Traffic crosses over to share the opposite carriageway ahead.",
       "image": "content/countries/gb/signs/contraflow_ahead.png",
       "options": [
         "Two-way traffic straight ahead",
@@ -177,7 +191,9 @@
         "GB.WRK.CONTRAFLOW",
         "GB.SPD.WORKS_TEMP"
       ],
-      "hcRule": "Rule 288"
+      "hcRule": "Rule 288",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_road_closed_ahead_p2m",
@@ -195,7 +211,9 @@
       "ruleIds": [
         "GB.SPD.WORKS_TEMP"
       ],
-      "hcRule": "Rule 288"
+      "hcRule": "Rule 288",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_road_closed_ahead_m2p",
@@ -219,7 +237,9 @@
       "ruleIds": [
         "GB.SPD.WORKS_TEMP"
       ],
-      "hcRule": "Rule 288"
+      "hcRule": "Rule 288",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_temp_max_speed_p2m",
@@ -237,7 +257,9 @@
       "ruleIds": [
         "GB.SPD.WORKS_TEMP"
       ],
-      "hcRule": "Rule 288"
+      "hcRule": "Rule 288",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_temp_max_speed_m2p",
@@ -261,7 +283,9 @@
       "ruleIds": [
         "GB.SPD.WORKS_TEMP"
       ],
-      "hcRule": "Rule 288"
+      "hcRule": "Rule 288",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_temp_uneven_surface_p2m",
@@ -279,7 +303,9 @@
       "ruleIds": [
         "GB.SPD.WORKS_TEMP"
       ],
-      "hcRule": "Rule 288"
+      "hcRule": "Rule 288",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_temp_uneven_surface_m2p",
@@ -303,7 +329,9 @@
       "ruleIds": [
         "GB.SPD.WORKS_TEMP"
       ],
-      "hcRule": "Rule 288"
+      "hcRule": "Rule 288",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_temp_ramp_ahead_p2m",
@@ -321,7 +349,9 @@
       "ruleIds": [
         "GB.SPD.WORKS_TEMP"
       ],
-      "hcRule": "Rule 288"
+      "hcRule": "Rule 288",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_temp_ramp_ahead_m2p",
@@ -345,7 +375,9 @@
       "ruleIds": [
         "GB.SPD.WORKS_TEMP"
       ],
-      "hcRule": "Rule 288"
+      "hcRule": "Rule 288",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_works_traffic_exit_p2m",
@@ -363,7 +395,9 @@
       "ruleIds": [
         "GB.WRK.WORKS_VEHICLE"
       ],
-      "hcRule": "Rule 288"
+      "hcRule": "Rule 288",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_works_traffic_exit_m2p",
@@ -387,7 +421,9 @@
       "ruleIds": [
         "GB.WRK.WORKS_VEHICLE"
       ],
-      "hcRule": "Rule 288"
+      "hcRule": "Rule 288",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_convoy_no_overtaking_p2m",
@@ -406,7 +442,9 @@
         "GB.OVT.NO_OVERTAKING",
         "GB.SPD.WORKS_TEMP"
       ],
-      "hcRule": "Rule 288"
+      "hcRule": "Rule 288",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_convoy_no_overtaking_m2p",
@@ -431,7 +469,9 @@
         "GB.OVT.NO_OVERTAKING",
         "GB.SPD.WORKS_TEMP"
       ],
-      "hcRule": "Rule 288"
+      "hcRule": "Rule 288",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_diversion_arrow_p2m",
@@ -449,7 +489,9 @@
       "ruleIds": [
         "GB.POS.LANE_FOR_ROUTE"
       ],
-      "hcRule": "Traffic signs"
+      "hcRule": "Traffic signs",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_diversion_arrow_m2p",
@@ -473,7 +515,9 @@
       "ruleIds": [
         "GB.POS.LANE_FOR_ROUTE"
       ],
-      "hcRule": "Traffic signs"
+      "hcRule": "Traffic signs",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_temp_keep_right_chevron_p2m",
@@ -491,7 +535,9 @@
       "ruleIds": [
         "GB.SPD.WORKS_TEMP"
       ],
-      "hcRule": "Rule 288"
+      "hcRule": "Rule 288",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_temp_keep_right_chevron_m2p",
@@ -515,7 +561,9 @@
       "ruleIds": [
         "GB.SPD.WORKS_TEMP"
       ],
-      "hcRule": "Rule 288"
+      "hcRule": "Rule 288",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     }
   ]
 }

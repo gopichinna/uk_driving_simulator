@@ -20,7 +20,9 @@
         "GB.RBT.APPROACH_LANE",
         "GB.RBT.SIGNAL_APPROACH"
       ],
-      "hcRule": "Rule 186"
+      "hcRule": "Rule 186",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_roundabout_map_green_m2p",
@@ -45,7 +47,9 @@
         "GB.RBT.APPROACH_LANE",
         "GB.RBT.SIGNAL_APPROACH"
       ],
-      "hcRule": "Rule 186"
+      "hcRule": "Rule 186",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_roundabout_map_white_p2m",
@@ -64,7 +68,9 @@
         "GB.RBT.APPROACH_LANE",
         "GB.RBT.SIGNAL_APPROACH"
       ],
-      "hcRule": "Rule 186"
+      "hcRule": "Rule 186",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_roundabout_map_white_m2p",
@@ -89,7 +95,9 @@
         "GB.RBT.APPROACH_LANE",
         "GB.RBT.SIGNAL_APPROACH"
       ],
-      "hcRule": "Rule 186"
+      "hcRule": "Rule 186",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_mini_roundabout_warning_p2m",
@@ -108,7 +116,9 @@
         "GB.RBT.MINI",
         "GB.RBT.GIVE_WAY_RIGHT"
       ],
-      "hcRule": "Rule 188"
+      "hcRule": "Rule 188",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_mini_roundabout_warning_m2p",
@@ -133,7 +143,9 @@
         "GB.RBT.MINI",
         "GB.RBT.GIVE_WAY_RIGHT"
       ],
-      "hcRule": "Rule 188"
+      "hcRule": "Rule 188",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_sharp_deviation_chevron_p2m",
@@ -152,7 +164,9 @@
         "GB.RUR.COUNTRY_BENDS",
         "GB.SPD.APPROPRIATE"
       ],
-      "hcRule": "Traffic signs"
+      "hcRule": "Traffic signs",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_sharp_deviation_chevron_m2p",
@@ -177,7 +191,9 @@
         "GB.RUR.COUNTRY_BENDS",
         "GB.SPD.APPROPRIATE"
       ],
-      "hcRule": "Traffic signs"
+      "hcRule": "Traffic signs",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_staggered_left_right_p2m",
@@ -196,7 +212,9 @@
         "GB.HAZ.SIDE_ROAD_PULL_OUT",
         "GB.JCT.GIVE_WAY"
       ],
-      "hcRule": "Rule 170"
+      "hcRule": "Rule 170",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_staggered_left_right_m2p",
@@ -221,7 +239,9 @@
         "GB.HAZ.SIDE_ROAD_PULL_OUT",
         "GB.JCT.GIVE_WAY"
       ],
-      "hcRule": "Rule 170"
+      "hcRule": "Rule 170",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_junction_on_bend_p2m",
@@ -240,7 +260,9 @@
         "GB.RUR.COUNTRY_BENDS",
         "GB.HAZ.SIDE_ROAD_PULL_OUT"
       ],
-      "hcRule": "Rule 170"
+      "hcRule": "Rule 170",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_junction_on_bend_m2p",
@@ -265,7 +287,9 @@
         "GB.RUR.COUNTRY_BENDS",
         "GB.HAZ.SIDE_ROAD_PULL_OUT"
       ],
-      "hcRule": "Rule 170"
+      "hcRule": "Rule 170",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_mwy_queues_matrix_p2m",
@@ -284,7 +308,9 @@
         "GB.MWY.AMBER_FLASH",
         "GB.GAP.TWO_SECOND"
       ],
-      "hcRule": "Rule 257"
+      "hcRule": "Rule 257",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_mwy_queues_matrix_m2p",
@@ -309,7 +335,9 @@
         "GB.MWY.AMBER_FLASH",
         "GB.GAP.TWO_SECOND"
       ],
-      "hcRule": "Rule 257"
+      "hcRule": "Rule 257",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_slip_road_merge_sign_p2m",
@@ -317,7 +345,7 @@
       "question": "What does this traffic sign or marking (Slip road merge ahead) mean?",
       "image": "content/countries/gb/signs/slip_road_merge_sign.png",
       "options": [
-        "Traffic from a slip road joins your road from the left.",
+        "Traffic from a slip road joins your carriageway from the left.",
         "Slip road traffic joins the main road from the left ahead.",
         "You are on a slip road merging onto a busy main road.",
         "Joining slip road becomes a new left-hand lane on the motorway."
@@ -327,7 +355,9 @@
       "ruleIds": [
         "GB.MWY.JOIN"
       ],
-      "hcRule": "Rule 259"
+      "hcRule": "Rule 259",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_slip_road_merge_sign_m2p",
@@ -336,7 +366,7 @@
       "image": "content/countries/gb/signs/slip_road_merge_sign.png",
       "options": [
         "Traffic merges from the left",
-        "Your lane merges into main road",
+        "Your lane merges into main carriageway",
         "Motorway lane gain ahead",
         "Slip road merge ahead"
       ],
@@ -351,7 +381,9 @@
       "ruleIds": [
         "GB.MWY.JOIN"
       ],
-      "hcRule": "Rule 259"
+      "hcRule": "Rule 259",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_lane_closed_t_bar_p2m",
@@ -369,7 +401,9 @@
       "ruleIds": [
         "GB.WRK.MERGE_IN_TURN"
       ],
-      "hcRule": "Rule 288"
+      "hcRule": "Rule 288",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_lane_closed_t_bar_m2p",
@@ -393,7 +427,9 @@
       "ruleIds": [
         "GB.WRK.MERGE_IN_TURN"
       ],
-      "hcRule": "Rule 288"
+      "hcRule": "Rule 288",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_no_vehicles_except_access_p2m",
@@ -411,7 +447,9 @@
       "ruleIds": [
         "GB.POS.LANE_FOR_ROUTE"
       ],
-      "hcRule": "Traffic signs"
+      "hcRule": "Traffic signs",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_no_vehicles_except_access_m2p",
@@ -435,7 +473,9 @@
       "ruleIds": [
         "GB.POS.LANE_FOR_ROUTE"
       ],
-      "hcRule": "Traffic signs"
+      "hcRule": "Traffic signs",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     }
   ]
 }

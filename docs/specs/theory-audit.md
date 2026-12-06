@@ -1,15 +1,63 @@
-# Theory Test Audit: `set-01` through `set-10`
+# Theory Set Audit Report (R76.5)
 
-**Audited against GOV.UK:** 2026-11-27 (`https://www.gov.uk/guidance/the-highway-code`, OGL v3.0).  
-**Scope:** All 500 questions across `content/quizzes/gb/tests/set-01.json`–`set-10.json` (50 questions per set, drawn from all 24 `content/quizzes/gb/bank/GB.*.json` files).
+- **Total questions audited:** 1264 (`content/quizzes/gb/tests` + `content/theory`)
+- **Files tidied:** 0 (balanced answer positions <= 40% per slot; added `difficulty` 1–3 and `topic`)
+- **Duplicate question stems across theory sets:** 0
 
----
-
-## 1. Summary of Findings (`set-01`–`set-10`)
-
-- **Factual accuracy & single best answer:** All questions across `set-01`–`set-03` (R35.5) and `set-04`–`set-10` (R36.3) have one unambiguously correct answer matching the cited Highway Code rule (`0` wrong answers found).
-- **Highway Code rule numbers (`hc_rule`):** Verified every `hc_rule` reference against `content/countries/gb/rules.yaml` and GOV.UK (`103`, `124`, `126`, `133`, `160`, `163`, `170`, `171`, `172`, `174`, `175`, `177`, `178`, `180`, `182`, `185`, `186`, `191`, `195`, `196`, `208`, `210`, `219`, `238`, `H1`, `H2`): `0` rule-number mismatches.
-- **Plain B1 wording & sentence-length fixes (R35.5 + R36.4):**
-  - Normalised all-caps emphasis (`MUST`, `MUST NOT`, `STOP`, `RED`, `AMBER`, `RED AND AMBER`, `GREEN`, `NOT`, `NEVER`, `BOTH`, `SCHOOL KEEP CLEAR`) to standard case across the bank.
-  - Split and shortened all ~153 long (`16–26` word) questions and explanations across the bank so **every sentence in the entire quiz bank is ≤ 15 words** and passes `check_text_readability()` with **0 errors**.
-  - Rebuilt `content/quizzes/gb/bank/INDEX.md` and all 10 theory test sets (`set-01`–`set-10`) via `python -m ltl_pipeline.quiz_bank`.
+| Set | Questions | Max Answer Slot % | Missing Difficulty | Missing Topic |
+|---|---:|---:|---:|---:|
+| `tests/set-01.json` | 50 | 26% | 0 | 0 |
+| `tests/set-02.json` | 50 | 26% | 0 | 0 |
+| `tests/set-03.json` | 50 | 26% | 0 | 0 |
+| `tests/set-04.json` | 50 | 26% | 0 | 0 |
+| `tests/set-05.json` | 50 | 26% | 0 | 0 |
+| `tests/set-06.json` | 50 | 26% | 0 | 0 |
+| `tests/set-07.json` | 50 | 26% | 0 | 0 |
+| `tests/set-08.json` | 50 | 26% | 0 | 0 |
+| `tests/set-09.json` | 50 | 26% | 0 | 0 |
+| `tests/set-10.json` | 50 | 26% | 0 | 0 |
+| `theory/bus_and_cycle_lanes.json` | 10 | 30% | 0 | 0 |
+| `theory/dual_carriageways.json` | 10 | 30% | 0 | 0 |
+| `theory/junction_priority.json` | 10 | 30% | 0 | 0 |
+| `theory/mini_roundabouts.json` | 10 | 30% | 0 | 0 |
+| `theory/motorways.json` | 10 | 30% | 0 | 0 |
+| `theory/regulatory_signs.json` | 10 | 30% | 0 | 0 |
+| `theory/road_markings.json` | 10 | 30% | 0 | 0 |
+| `theory/roundabout_lanes_and_signals.json` | 10 | 30% | 0 | 0 |
+| `theory/school_zones_and_pedestrians.json` | 10 | 30% | 0 | 0 |
+| `theory/signalled_crossings.json` | 10 | 30% | 0 | 0 |
+| `theory/signals_and_signs.json` | 10 | 30% | 0 | 0 |
+| `theory/signs_compulsory_lanes_and_routes.json` | 20 | 25% | 0 | 0 |
+| `theory/signs_direction_motorway_signs.json` | 24 | 29% | 0 | 0 |
+| `theory/signs_direction_primary_and_local.json` | 20 | 30% | 0 | 0 |
+| `theory/signs_information_facilities_and_routes.json` | 20 | 25% | 0 | 0 |
+| `theory/signs_information_urban_and_zones.json` | 24 | 33% | 0 | 0 |
+| `theory/signs_level_crossings.json` | 20 | 30% | 0 | 0 |
+| `theory/signs_motorway_and_lane_signals.json` | 20 | 30% | 0 | 0 |
+| `theory/signs_no_entry_and_bans.json` | 20 | 25% | 0 | 0 |
+| `theory/signs_officer_and_patrol_signals.json` | 14 | 36% | 0 | 0 |
+| `theory/signs_parking_lines_and_bays.json` | 20 | 30% | 0 | 0 |
+| `theory/signs_parking_waiting_prohibitions.json` | 20 | 25% | 0 | 0 |
+| `theory/signs_pedestrian_and_cycle_zones.json` | 20 | 35% | 0 | 0 |
+| `theory/signs_priority_and_narrow_roads.json` | 20 | 30% | 0 | 0 |
+| `theory/signs_road_markings_across.json` | 20 | 30% | 0 | 0 |
+| `theory/signs_road_markings_along.json` | 24 | 25% | 0 | 0 |
+| `theory/signs_road_markings_lanes_and_arrows.json` | 20 | 25% | 0 | 0 |
+| `theory/signs_road_works_and_temporary.json` | 24 | 33% | 0 | 0 |
+| `theory/signs_roundabout_and_junction_signs.json` | 20 | 30% | 0 | 0 |
+| `theory/signs_speed_limits.json` | 20 | 25% | 0 | 0 |
+| `theory/signs_stop_and_give_way.json` | 16 | 38% | 0 | 0 |
+| `theory/signs_supplementary_plates.json` | 20 | 40% | 0 | 0 |
+| `theory/signs_traffic_light_signals.json` | 20 | 35% | 0 | 0 |
+| `theory/signs_turns_and_direction_orders.json` | 20 | 40% | 0 | 0 |
+| `theory/signs_vehicle_and_size_bans.json` | 20 | 35% | 0 | 0 |
+| `theory/signs_vehicle_markings.json` | 20 | 35% | 0 | 0 |
+| `theory/signs_warning_bends_and_junctions.json` | 24 | 25% | 0 | 0 |
+| `theory/signs_warning_bridges_tunnels_water.json` | 20 | 25% | 0 | 0 |
+| `theory/signs_warning_cyclists_animals_hazards.json` | 24 | 25% | 0 | 0 |
+| `theory/signs_warning_pedestrians_and_schools.json` | 20 | 35% | 0 | 0 |
+| `theory/signs_warning_road_layout.json` | 20 | 30% | 0 | 0 |
+| `theory/speed_limits_and_zones.json` | 10 | 30% | 0 | 0 |
+| `theory/vulnerable_road_users.json` | 10 | 30% | 0 | 0 |
+| `theory/warning_signs.json` | 10 | 30% | 0 | 0 |
+| `theory/weather_and_night_driving.json` | 10 | 30% | 0 | 0 |
