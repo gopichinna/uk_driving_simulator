@@ -1,0 +1,439 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "signs_compulsory_lanes_and_routes",
+  "title": "[S\u00edgns: B\u00fas, cycl\u00e9, \u00e1nd tr\u00e1m l\u00e1n\u00e9s ~~~~~~~~~~~~~~]",
+  "questions": [
+    {
+      "id": "sign_bus_lane_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (W\u00edth-fl\u00f3w b\u00fas l\u00e1n\u00e9) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/bus_lane.png",
+      "options": [
+        "[B\u00fas\u00e9s tr\u00e1v\u00e9l \u00edn th\u00e9 \u00f3pp\u00f3s\u00edt\u00e9 d\u00edr\u00e9ct\u00ed\u00f3n t\u00f3 g\u00e9n\u00e9r\u00e1l tr\u00e1ff\u00edc \u00edn th\u00eds l\u00e1n\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Th\u00e9 b\u00fas l\u00e1n\u00e9 \u00e9nds h\u00e9r\u00e9 \u00e1nd \u00e1ll tr\u00e1ff\u00edc m\u00e1y \u00fas\u00e9 th\u00e9 l\u00e9ft l\u00e1n\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[\u00d3nly b\u00fas\u00e9s \u00e1nd p\u00e9d\u00e1l cycl\u00e9s m\u00e1y \u00e9nt\u00e9r th\u00eds str\u00e9\u00e9t \u00f3r g\u00e1t\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[L\u00e1n\u00e9 r\u00e9s\u00e9rv\u00e9d f\u00f3r b\u00fas\u00e9s, cycl\u00e9s, \u00e1nd t\u00e1x\u00eds d\u00far\u00edng th\u00e9 t\u00edm\u00e9s sh\u00f3wn. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 3,
+      "reason": "[R\u00fal\u00e9 141: Ch\u00e9ck th\u00e9 t\u00edm\u00e9s \u00f3n th\u00e9 s\u00edgn \u00e1nd k\u00e9\u00e9p \u00f3\u00fat wh\u00e9n \u00e1ct\u00edv\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.BUS.LANE_HOURS",
+        "GB.BUS.ONLY_ROADS"
+      ],
+      "hcRule": "Rule 141"
+    },
+    {
+      "id": "sign_bus_lane_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? L\u00e1n\u00e9 r\u00e9s\u00e9rv\u00e9d f\u00f3r b\u00fas\u00e9s, cycl\u00e9s, \u00e1nd t\u00e1x\u00eds d\u00far\u00edng th\u00e9 t\u00edm\u00e9s sh\u00f3wn. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/bus_lane.png",
+      "options": [
+        "[C\u00f3ntr\u00e1fl\u00f3w b\u00fas l\u00e1n\u00e9 ~~~~~~~~]",
+        "[W\u00edth-fl\u00f3w b\u00fas l\u00e1n\u00e9 ~~~~~~~~]",
+        "[\u00c9nd \u00f3f b\u00fas l\u00e1n\u00e9 ~~~~~~]",
+        "[B\u00fas\u00e9s \u00e1nd cycl\u00e9s \u00f3nly ~~~~~~~~~]"
+      ],
+      "optionImages": [
+        "contraflow_bus_lane.png",
+        "bus_lane.png",
+        "end_bus_lane.png",
+        "buses_cycles_only.png"
+      ],
+      "answer": 1,
+      "reason": "[R\u00fal\u00e9 141: W\u00edth-fl\u00f3w b\u00fas l\u00e1n\u00e9. Ch\u00e9ck th\u00e9 t\u00edm\u00e9s \u00f3n th\u00e9 s\u00edgn \u00e1nd k\u00e9\u00e9p \u00f3\u00fat wh\u00e9n \u00e1ct\u00edv\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.BUS.LANE_HOURS",
+        "GB.BUS.ONLY_ROADS"
+      ],
+      "hcRule": "Rule 141"
+    },
+    {
+      "id": "sign_contraflow_bus_lane_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (C\u00f3ntr\u00e1fl\u00f3w b\u00fas l\u00e1n\u00e9) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/contraflow_bus_lane.png",
+      "options": [
+        "[B\u00fas\u00e9s tr\u00e1v\u00e9l \u00edn th\u00e9 \u00f3pp\u00f3s\u00edt\u00e9 d\u00edr\u00e9ct\u00ed\u00f3n t\u00f3 g\u00e9n\u00e9r\u00e1l tr\u00e1ff\u00edc \u00edn th\u00eds l\u00e1n\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[L\u00e1n\u00e9 r\u00e9s\u00e9rv\u00e9d f\u00f3r b\u00fas\u00e9s, cycl\u00e9s, \u00e1nd t\u00e1x\u00eds d\u00far\u00edng th\u00e9 t\u00edm\u00e9s sh\u00f3wn. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[\u00c1 \u00f3n\u00e9-w\u00e1y str\u00e9\u00e9t \u00e9nds \u00e1nd tw\u00f3-w\u00e1y tr\u00e1ff\u00edc b\u00e9g\u00edns \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Tr\u00e1ff\u00edc \u00f3n th\u00eds str\u00e9\u00e9t tr\u00e1v\u00e9ls \u00f3nly \u00edn th\u00e9 d\u00edr\u00e9ct\u00ed\u00f3n \u00f3f th\u00e9 \u00e1rr\u00f3w. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[R\u00fal\u00e9 141: N\u00e9v\u00e9r \u00e9nt\u00e9r \u00e1 c\u00f3ntr\u00e1fl\u00f3w b\u00fas l\u00e1n\u00e9; w\u00e1tch f\u00f3r \u00f3nc\u00f3m\u00edng b\u00fas\u00e9s. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.BUS.ONLY_ROADS",
+        "GB.POS.KEEP_LEFT"
+      ],
+      "hcRule": "Rule 141"
+    },
+    {
+      "id": "sign_contraflow_bus_lane_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? B\u00fas\u00e9s tr\u00e1v\u00e9l \u00edn th\u00e9 \u00f3pp\u00f3s\u00edt\u00e9 d\u00edr\u00e9ct\u00ed\u00f3n t\u00f3 g\u00e9n\u00e9r\u00e1l tr\u00e1ff\u00edc \u00edn th\u00eds l\u00e1n\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/contraflow_bus_lane.png",
+      "options": [
+        "[W\u00edth-fl\u00f3w b\u00fas l\u00e1n\u00e9 ~~~~~~~~]",
+        "[Tw\u00f3-w\u00e1y tr\u00e1ff\u00edc str\u00e1\u00edght \u00e1h\u00e9\u00e1d ~~~~~~~~~~~~]",
+        "[C\u00f3ntr\u00e1fl\u00f3w b\u00fas l\u00e1n\u00e9 ~~~~~~~~]",
+        "[\u00d3n\u00e9-w\u00e1y tr\u00e1ff\u00edc ~~~~~~]"
+      ],
+      "optionImages": [
+        "bus_lane.png",
+        "two_way_traffic_ahead.png",
+        "contraflow_bus_lane.png",
+        "one_way.png"
+      ],
+      "answer": 2,
+      "reason": "[R\u00fal\u00e9 141: C\u00f3ntr\u00e1fl\u00f3w b\u00fas l\u00e1n\u00e9. N\u00e9v\u00e9r \u00e9nt\u00e9r \u00e1 c\u00f3ntr\u00e1fl\u00f3w b\u00fas l\u00e1n\u00e9; w\u00e1tch f\u00f3r \u00f3nc\u00f3m\u00edng b\u00fas\u00e9s. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.BUS.ONLY_ROADS",
+        "GB.POS.KEEP_LEFT"
+      ],
+      "hcRule": "Rule 141"
+    },
+    {
+      "id": "sign_cycle_lane_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (M\u00e1nd\u00e1t\u00f3ry cycl\u00e9 l\u00e1n\u00e9) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/cycle_lane.png",
+      "options": [
+        "[R\u00f3\u00fat\u00e9 r\u00e9s\u00e9rv\u00e9d str\u00edctly f\u00f3r p\u00e9d\u00e1l cycl\u00edsts. ~~~~~~~~~~~~~~~~~~]",
+        "[Sh\u00e1r\u00e9d p\u00e1th \u00fas\u00e9d by b\u00f3th p\u00e9d\u00e1l cycl\u00edsts \u00e1nd p\u00e9d\u00e9str\u00ed\u00e1ns. ~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[S\u00f3l\u00edd wh\u00edt\u00e9 l\u00edn\u00e9 m\u00e1rk\u00edng \u00e1 m\u00e1nd\u00e1t\u00f3ry cycl\u00e9 l\u00e1n\u00e9. ~~~~~~~~~~~~~~~~~~~~]",
+        "[L\u00e1n\u00e9 r\u00e9s\u00e9rv\u00e9d f\u00f3r p\u00e9d\u00e1l cycl\u00edsts; \u00e1 s\u00f3l\u00edd wh\u00edt\u00e9 l\u00edn\u00e9 m\u00e1rks th\u00e9 \u00e9dg\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 3,
+      "reason": "[R\u00fal\u00e9 140: D\u00f3 n\u00f3t dr\u00edv\u00e9 \u00f3r p\u00e1rk \u00edn \u00e1 m\u00e1nd\u00e1t\u00f3ry cycl\u00e9 l\u00e1n\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.VRU.CYCLE_LANE_SOLID",
+        "GB.VRU.CYCLE_LANE_BROKEN"
+      ],
+      "hcRule": "Rule 140"
+    },
+    {
+      "id": "sign_cycle_lane_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? L\u00e1n\u00e9 r\u00e9s\u00e9rv\u00e9d f\u00f3r p\u00e9d\u00e1l cycl\u00edsts; \u00e1 s\u00f3l\u00edd wh\u00edt\u00e9 l\u00edn\u00e9 m\u00e1rks th\u00e9 \u00e9dg\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/cycle_lane.png",
+      "options": [
+        "[R\u00f3\u00fat\u00e9 f\u00f3r p\u00e9d\u00e1l cycl\u00e9s \u00f3nly ~~~~~~~~~~~]",
+        "[M\u00e1nd\u00e1t\u00f3ry cycl\u00e9 l\u00e1n\u00e9 ~~~~~~~~]",
+        "[Sh\u00e1r\u00e9d cycl\u00e9 \u00e1nd p\u00e9d\u00e9str\u00ed\u00e1n r\u00f3\u00fat\u00e9 ~~~~~~~~~~~~~~]",
+        "[S\u00f3l\u00edd wh\u00edt\u00e9 cycl\u00e9 l\u00e1n\u00e9 l\u00edn\u00e9 ~~~~~~~~~~~]"
+      ],
+      "optionImages": [
+        "cycles_only.png",
+        "cycle_lane.png",
+        "shared_cycle_ped.png",
+        "cycle_lane_solid_line.png"
+      ],
+      "answer": 1,
+      "reason": "[R\u00fal\u00e9 140: M\u00e1nd\u00e1t\u00f3ry cycl\u00e9 l\u00e1n\u00e9. D\u00f3 n\u00f3t dr\u00edv\u00e9 \u00f3r p\u00e1rk \u00edn \u00e1 m\u00e1nd\u00e1t\u00f3ry cycl\u00e9 l\u00e1n\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.VRU.CYCLE_LANE_SOLID",
+        "GB.VRU.CYCLE_LANE_BROKEN"
+      ],
+      "hcRule": "Rule 140"
+    },
+    {
+      "id": "sign_cycles_only_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (R\u00f3\u00fat\u00e9 f\u00f3r p\u00e9d\u00e1l cycl\u00e9s \u00f3nly) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/cycles_only.png",
+      "options": [
+        "[P\u00e9d\u00e1l cycl\u00edsts m\u00fast n\u00f3t r\u00edd\u00e9 p\u00e1st th\u00eds s\u00edgn. ~~~~~~~~~~~~~~~~~~]",
+        "[R\u00f3\u00fat\u00e9 spl\u00edt \u00ednt\u00f3 s\u00e9p\u00e1r\u00e1t\u00e9 s\u00edd\u00e9s f\u00f3r p\u00e9d\u00e1l cycl\u00edsts \u00e1nd p\u00e9d\u00e9str\u00ed\u00e1ns. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Sh\u00e1r\u00e9d p\u00e1th \u00fas\u00e9d by b\u00f3th p\u00e9d\u00e1l cycl\u00edsts \u00e1nd p\u00e9d\u00e9str\u00ed\u00e1ns. ~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[R\u00f3\u00fat\u00e9 r\u00e9s\u00e9rv\u00e9d str\u00edctly f\u00f3r p\u00e9d\u00e1l cycl\u00edsts. ~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 3,
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: D\u00f3 n\u00f3t dr\u00edv\u00e9 m\u00f3t\u00f3r v\u00e9h\u00edcl\u00e9s \u00f3nt\u00f3 \u00e1 cycl\u00e9s-\u00f3nly p\u00e1th. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.VRU.CYCLE_LANE_SOLID"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_cycles_only_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? R\u00f3\u00fat\u00e9 r\u00e9s\u00e9rv\u00e9d str\u00edctly f\u00f3r p\u00e9d\u00e1l cycl\u00edsts. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/cycles_only.png",
+      "options": [
+        "[N\u00f3 cycl\u00edng ~~~~]",
+        "[R\u00f3\u00fat\u00e9 f\u00f3r p\u00e9d\u00e1l cycl\u00e9s \u00f3nly ~~~~~~~~~~~]",
+        "[S\u00e9gr\u00e9g\u00e1t\u00e9d cycl\u00e9 \u00e1nd p\u00e9d\u00e9str\u00ed\u00e1n r\u00f3\u00fat\u00e9 ~~~~~~~~~~~~~~~]",
+        "[Sh\u00e1r\u00e9d cycl\u00e9 \u00e1nd p\u00e9d\u00e9str\u00ed\u00e1n r\u00f3\u00fat\u00e9 ~~~~~~~~~~~~~~]"
+      ],
+      "optionImages": [
+        "no_cycling.png",
+        "cycles_only.png",
+        "segregated_cycle_ped.png",
+        "shared_cycle_ped.png"
+      ],
+      "answer": 1,
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: R\u00f3\u00fat\u00e9 f\u00f3r p\u00e9d\u00e1l cycl\u00e9s \u00f3nly. D\u00f3 n\u00f3t dr\u00edv\u00e9 m\u00f3t\u00f3r v\u00e9h\u00edcl\u00e9s \u00f3nt\u00f3 \u00e1 cycl\u00e9s-\u00f3nly p\u00e1th. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.VRU.CYCLE_LANE_SOLID"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_segregated_cycle_ped_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (S\u00e9gr\u00e9g\u00e1t\u00e9d cycl\u00e9 \u00e1nd p\u00e9d\u00e9str\u00ed\u00e1n r\u00f3\u00fat\u00e9) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/segregated_cycle_ped.png",
+      "options": [
+        "[Sh\u00e1r\u00e9d p\u00e1th \u00fas\u00e9d by b\u00f3th p\u00e9d\u00e1l cycl\u00edsts \u00e1nd p\u00e9d\u00e9str\u00ed\u00e1ns. ~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[R\u00f3\u00fat\u00e9 r\u00e9s\u00e9rv\u00e9d str\u00edctly f\u00f3r p\u00e9d\u00e1l cycl\u00edsts. ~~~~~~~~~~~~~~~~~~]",
+        "[Th\u00e9 d\u00e9d\u00edc\u00e1t\u00e9d cycl\u00e9 l\u00e1n\u00e9 \u00f3r p\u00e1th \u00e9nds \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~]",
+        "[R\u00f3\u00fat\u00e9 spl\u00edt \u00ednt\u00f3 s\u00e9p\u00e1r\u00e1t\u00e9 s\u00edd\u00e9s f\u00f3r p\u00e9d\u00e1l cycl\u00edsts \u00e1nd p\u00e9d\u00e9str\u00ed\u00e1ns. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 3,
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: Cycl\u00edsts \u00e1nd w\u00e1lk\u00e9rs m\u00fast k\u00e9\u00e9p t\u00f3 th\u00e9\u00edr m\u00e1rk\u00e9d s\u00edd\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.VRU.HIERARCHY",
+        "GB.VRU.PASS_PEDESTRIAN"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_segregated_cycle_ped_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? R\u00f3\u00fat\u00e9 spl\u00edt \u00ednt\u00f3 s\u00e9p\u00e1r\u00e1t\u00e9 s\u00edd\u00e9s f\u00f3r p\u00e9d\u00e1l cycl\u00edsts \u00e1nd p\u00e9d\u00e9str\u00ed\u00e1ns. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/segregated_cycle_ped.png",
+      "options": [
+        "[Sh\u00e1r\u00e9d cycl\u00e9 \u00e1nd p\u00e9d\u00e9str\u00ed\u00e1n r\u00f3\u00fat\u00e9 ~~~~~~~~~~~~~~]",
+        "[S\u00e9gr\u00e9g\u00e1t\u00e9d cycl\u00e9 \u00e1nd p\u00e9d\u00e9str\u00ed\u00e1n r\u00f3\u00fat\u00e9 ~~~~~~~~~~~~~~~]",
+        "[R\u00f3\u00fat\u00e9 f\u00f3r p\u00e9d\u00e1l cycl\u00e9s \u00f3nly ~~~~~~~~~~~]",
+        "[\u00c9nd \u00f3f cycl\u00e9 r\u00f3\u00fat\u00e9 ~~~~~~~~]"
+      ],
+      "optionImages": [
+        "shared_cycle_ped.png",
+        "segregated_cycle_ped.png",
+        "cycles_only.png",
+        "end_cycle_route.png"
+      ],
+      "answer": 1,
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: S\u00e9gr\u00e9g\u00e1t\u00e9d cycl\u00e9 \u00e1nd p\u00e9d\u00e9str\u00ed\u00e1n r\u00f3\u00fat\u00e9. Cycl\u00edsts \u00e1nd w\u00e1lk\u00e9rs m\u00fast k\u00e9\u00e9p t\u00f3 th\u00e9\u00edr m\u00e1rk\u00e9d s\u00edd\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.VRU.HIERARCHY",
+        "GB.VRU.PASS_PEDESTRIAN"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_shared_cycle_ped_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (Sh\u00e1r\u00e9d cycl\u00e9 \u00e1nd p\u00e9d\u00e9str\u00ed\u00e1n r\u00f3\u00fat\u00e9) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/shared_cycle_ped.png",
+      "options": [
+        "[R\u00f3\u00fat\u00e9 spl\u00edt \u00ednt\u00f3 s\u00e9p\u00e1r\u00e1t\u00e9 s\u00edd\u00e9s f\u00f3r p\u00e9d\u00e1l cycl\u00edsts \u00e1nd p\u00e9d\u00e9str\u00ed\u00e1ns. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[R\u00f3\u00fat\u00e9 r\u00e9s\u00e9rv\u00e9d str\u00edctly f\u00f3r p\u00e9d\u00e1l cycl\u00edsts. ~~~~~~~~~~~~~~~~~~]",
+        "[Sh\u00e1r\u00e9d p\u00e1th \u00fas\u00e9d by b\u00f3th p\u00e9d\u00e1l cycl\u00edsts \u00e1nd p\u00e9d\u00e9str\u00ed\u00e1ns. ~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Th\u00e9 d\u00e9d\u00edc\u00e1t\u00e9d cycl\u00e9 l\u00e1n\u00e9 \u00f3r p\u00e1th \u00e9nds \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 2,
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: Cycl\u00edsts m\u00fast g\u00edv\u00e9 sp\u00e1c\u00e9 \u00e1nd p\u00e1ss w\u00e1lk\u00e9rs sl\u00f3wly. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.VRU.HIERARCHY",
+        "GB.VRU.PASS_PEDESTRIAN"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_shared_cycle_ped_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? Sh\u00e1r\u00e9d p\u00e1th \u00fas\u00e9d by b\u00f3th p\u00e9d\u00e1l cycl\u00edsts \u00e1nd p\u00e9d\u00e9str\u00ed\u00e1ns. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/shared_cycle_ped.png",
+      "options": [
+        "[Sh\u00e1r\u00e9d cycl\u00e9 \u00e1nd p\u00e9d\u00e9str\u00ed\u00e1n r\u00f3\u00fat\u00e9 ~~~~~~~~~~~~~~]",
+        "[S\u00e9gr\u00e9g\u00e1t\u00e9d cycl\u00e9 \u00e1nd p\u00e9d\u00e9str\u00ed\u00e1n r\u00f3\u00fat\u00e9 ~~~~~~~~~~~~~~~]",
+        "[R\u00f3\u00fat\u00e9 f\u00f3r p\u00e9d\u00e1l cycl\u00e9s \u00f3nly ~~~~~~~~~~~]",
+        "[\u00c9nd \u00f3f cycl\u00e9 r\u00f3\u00fat\u00e9 ~~~~~~~~]"
+      ],
+      "optionImages": [
+        "shared_cycle_ped.png",
+        "segregated_cycle_ped.png",
+        "cycles_only.png",
+        "end_cycle_route.png"
+      ],
+      "answer": 0,
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: Sh\u00e1r\u00e9d cycl\u00e9 \u00e1nd p\u00e9d\u00e9str\u00ed\u00e1n r\u00f3\u00fat\u00e9. Cycl\u00edsts m\u00fast g\u00edv\u00e9 sp\u00e1c\u00e9 \u00e1nd p\u00e1ss w\u00e1lk\u00e9rs sl\u00f3wly. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.VRU.HIERARCHY",
+        "GB.VRU.PASS_PEDESTRIAN"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_trams_only_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (Tr\u00e1ms \u00f3nly) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/trams_only.png",
+      "options": [
+        "[Tr\u00e1ms cr\u00f3ss \u00f3r sh\u00e1r\u00e9 th\u00e9 r\u00f3\u00e1d \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~]",
+        "[\u00d3nly b\u00fas\u00e9s \u00e1nd p\u00e9d\u00e1l cycl\u00e9s m\u00e1y \u00e9nt\u00e9r th\u00eds str\u00e9\u00e9t \u00f3r g\u00e1t\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[L\u00e1n\u00e9 r\u00e9s\u00e9rv\u00e9d f\u00f3r b\u00fas\u00e9s, cycl\u00e9s, \u00e1nd t\u00e1x\u00eds d\u00far\u00edng th\u00e9 t\u00edm\u00e9s sh\u00f3wn. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[R\u00f3\u00fat\u00e9 \u00f3r l\u00e1n\u00e9 r\u00e9s\u00e9rv\u00e9d str\u00edctly f\u00f3r tr\u00e1ms. ~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 3,
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: N\u00e9v\u00e9r dr\u00edv\u00e9 \u00ednt\u00f3 \u00e1 tr\u00e1ms-\u00f3nly l\u00e1n\u00e9 \u00f3r tr\u00e1ck. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.BUS.ONLY_ROADS"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_trams_only_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? R\u00f3\u00fat\u00e9 \u00f3r l\u00e1n\u00e9 r\u00e9s\u00e9rv\u00e9d str\u00edctly f\u00f3r tr\u00e1ms. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/trams_only.png",
+      "options": [
+        "[Tr\u00e1mw\u00e1y cr\u00f3ss\u00edng \u00e1h\u00e9\u00e1d ~~~~~~~~~]",
+        "[Tr\u00e1ms \u00f3nly ~~~~]",
+        "[B\u00fas\u00e9s \u00e1nd cycl\u00e9s \u00f3nly ~~~~~~~~~]",
+        "[W\u00edth-fl\u00f3w b\u00fas l\u00e1n\u00e9 ~~~~~~~~]"
+      ],
+      "optionImages": [
+        "tramway_crossing.png",
+        "trams_only.png",
+        "buses_cycles_only.png",
+        "bus_lane.png"
+      ],
+      "answer": 1,
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: Tr\u00e1ms \u00f3nly. N\u00e9v\u00e9r dr\u00edv\u00e9 \u00ednt\u00f3 \u00e1 tr\u00e1ms-\u00f3nly l\u00e1n\u00e9 \u00f3r tr\u00e1ck. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.BUS.ONLY_ROADS"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_buses_cycles_only_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (B\u00fas\u00e9s \u00e1nd cycl\u00e9s \u00f3nly) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/buses_cycles_only.png",
+      "options": [
+        "[\u00d3nly b\u00fas\u00e9s \u00e1nd p\u00e9d\u00e1l cycl\u00e9s m\u00e1y \u00e9nt\u00e9r th\u00eds str\u00e9\u00e9t \u00f3r g\u00e1t\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[L\u00e1n\u00e9 r\u00e9s\u00e9rv\u00e9d f\u00f3r b\u00fas\u00e9s, cycl\u00e9s, \u00e1nd t\u00e1x\u00eds d\u00far\u00edng th\u00e9 t\u00edm\u00e9s sh\u00f3wn. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[C\u00e1rs, v\u00e1ns, l\u00f3rr\u00ed\u00e9s, \u00e1nd m\u00f3t\u00f3rcycl\u00e9s m\u00fast n\u00f3t \u00e9nt\u00e9r. ~~~~~~~~~~~~~~~~~~~~~]",
+        "[R\u00f3\u00fat\u00e9 \u00f3r l\u00e1n\u00e9 r\u00e9s\u00e9rv\u00e9d str\u00edctly f\u00f3r tr\u00e1ms. ~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[R\u00fal\u00e9 141: D\u00f3 n\u00f3t dr\u00edv\u00e9 \u00e1 c\u00e1r p\u00e1st th\u00eds s\u00edgn. ~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.BUS.ONLY_ROADS"
+      ],
+      "hcRule": "Rule 141"
+    },
+    {
+      "id": "sign_buses_cycles_only_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? \u00d3nly b\u00fas\u00e9s \u00e1nd p\u00e9d\u00e1l cycl\u00e9s m\u00e1y \u00e9nt\u00e9r th\u00eds str\u00e9\u00e9t \u00f3r g\u00e1t\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/buses_cycles_only.png",
+      "options": [
+        "[W\u00edth-fl\u00f3w b\u00fas l\u00e1n\u00e9 ~~~~~~~~]",
+        "[N\u00f3 m\u00f3t\u00f3r v\u00e9h\u00edcl\u00e9s ~~~~~~~]",
+        "[B\u00fas\u00e9s \u00e1nd cycl\u00e9s \u00f3nly ~~~~~~~~~]",
+        "[Tr\u00e1ms \u00f3nly ~~~~]"
+      ],
+      "optionImages": [
+        "bus_lane.png",
+        "no_motor_vehicles.png",
+        "buses_cycles_only.png",
+        "trams_only.png"
+      ],
+      "answer": 2,
+      "reason": "[R\u00fal\u00e9 141: B\u00fas\u00e9s \u00e1nd cycl\u00e9s \u00f3nly. D\u00f3 n\u00f3t dr\u00edv\u00e9 \u00e1 c\u00e1r p\u00e1st th\u00eds s\u00edgn. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.BUS.ONLY_ROADS"
+      ],
+      "hcRule": "Rule 141"
+    },
+    {
+      "id": "sign_end_bus_lane_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (\u00c9nd \u00f3f b\u00fas l\u00e1n\u00e9) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/end_bus_lane.png",
+      "options": [
+        "[L\u00e1n\u00e9 r\u00e9s\u00e9rv\u00e9d f\u00f3r b\u00fas\u00e9s, cycl\u00e9s, \u00e1nd t\u00e1x\u00eds d\u00far\u00edng th\u00e9 t\u00edm\u00e9s sh\u00f3wn. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Th\u00e9 d\u00e9d\u00edc\u00e1t\u00e9d cycl\u00e9 l\u00e1n\u00e9 \u00f3r p\u00e1th \u00e9nds \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~]",
+        "[Th\u00e9 b\u00fas l\u00e1n\u00e9 \u00e9nds h\u00e9r\u00e9 \u00e1nd \u00e1ll tr\u00e1ff\u00edc m\u00e1y \u00fas\u00e9 th\u00e9 l\u00e9ft l\u00e1n\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Th\u00e9 20 mph z\u00f3n\u00e9 \u00e9nds h\u00e9r\u00e9 \u00e1nd \u00e1 h\u00edgh\u00e9r l\u00edm\u00edt st\u00e1rts. ~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 2,
+      "reason": "[R\u00fal\u00e9 141: Ch\u00e9ck m\u00edrr\u00f3rs \u00e1nd m\u00f3v\u00e9 l\u00e9ft wh\u00e9n s\u00e1f\u00e9 t\u00f3 k\u00e9\u00e9p l\u00e9ft. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.POS.KEEP_LEFT",
+        "GB.BUS.LANE_HOURS"
+      ],
+      "hcRule": "Rule 141"
+    },
+    {
+      "id": "sign_end_bus_lane_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? Th\u00e9 b\u00fas l\u00e1n\u00e9 \u00e9nds h\u00e9r\u00e9 \u00e1nd \u00e1ll tr\u00e1ff\u00edc m\u00e1y \u00fas\u00e9 th\u00e9 l\u00e9ft l\u00e1n\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/end_bus_lane.png",
+      "options": [
+        "[\u00c9nd \u00f3f b\u00fas l\u00e1n\u00e9 ~~~~~~]",
+        "[W\u00edth-fl\u00f3w b\u00fas l\u00e1n\u00e9 ~~~~~~~~]",
+        "[\u00c9nd \u00f3f cycl\u00e9 r\u00f3\u00fat\u00e9 ~~~~~~~~]",
+        "[\u00c9nd \u00f3f 20 mph z\u00f3n\u00e9 ~~~~~~~~]"
+      ],
+      "optionImages": [
+        "end_bus_lane.png",
+        "bus_lane.png",
+        "end_cycle_route.png",
+        "zone_20_end.png"
+      ],
+      "answer": 0,
+      "reason": "[R\u00fal\u00e9 141: \u00c9nd \u00f3f b\u00fas l\u00e1n\u00e9. Ch\u00e9ck m\u00edrr\u00f3rs \u00e1nd m\u00f3v\u00e9 l\u00e9ft wh\u00e9n s\u00e1f\u00e9 t\u00f3 k\u00e9\u00e9p l\u00e9ft. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.POS.KEEP_LEFT",
+        "GB.BUS.LANE_HOURS"
+      ],
+      "hcRule": "Rule 141"
+    },
+    {
+      "id": "sign_end_cycle_route_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (\u00c9nd \u00f3f cycl\u00e9 r\u00f3\u00fat\u00e9) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/end_cycle_route.png",
+      "options": [
+        "[L\u00e1n\u00e9 r\u00e9s\u00e9rv\u00e9d f\u00f3r p\u00e9d\u00e1l cycl\u00edsts; \u00e1 s\u00f3l\u00edd wh\u00edt\u00e9 l\u00edn\u00e9 m\u00e1rks th\u00e9 \u00e9dg\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Th\u00e9 b\u00fas l\u00e1n\u00e9 \u00e9nds h\u00e9r\u00e9 \u00e1nd \u00e1ll tr\u00e1ff\u00edc m\u00e1y \u00fas\u00e9 th\u00e9 l\u00e9ft l\u00e1n\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Th\u00e9 d\u00e9d\u00edc\u00e1t\u00e9d cycl\u00e9 l\u00e1n\u00e9 \u00f3r p\u00e1th \u00e9nds \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~]",
+        "[R\u00f3\u00fat\u00e9 r\u00e9s\u00e9rv\u00e9d str\u00edctly f\u00f3r p\u00e9d\u00e1l cycl\u00edsts. ~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 2,
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: Cycl\u00edsts sh\u00f3\u00fald ch\u00e9ck b\u00e9h\u00ednd b\u00e9f\u00f3r\u00e9 j\u00f3\u00edn\u00edng th\u00e9 m\u00e1\u00edn r\u00f3\u00e1d. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.VRU.PASS_CYCLIST"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_end_cycle_route_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? Th\u00e9 d\u00e9d\u00edc\u00e1t\u00e9d cycl\u00e9 l\u00e1n\u00e9 \u00f3r p\u00e1th \u00e9nds \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/end_cycle_route.png",
+      "options": [
+        "[\u00c9nd \u00f3f cycl\u00e9 r\u00f3\u00fat\u00e9 ~~~~~~~~]",
+        "[M\u00e1nd\u00e1t\u00f3ry cycl\u00e9 l\u00e1n\u00e9 ~~~~~~~~]",
+        "[\u00c9nd \u00f3f b\u00fas l\u00e1n\u00e9 ~~~~~~]",
+        "[R\u00f3\u00fat\u00e9 f\u00f3r p\u00e9d\u00e1l cycl\u00e9s \u00f3nly ~~~~~~~~~~~]"
+      ],
+      "optionImages": [
+        "end_cycle_route.png",
+        "cycle_lane.png",
+        "end_bus_lane.png",
+        "cycles_only.png"
+      ],
+      "answer": 0,
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: \u00c9nd \u00f3f cycl\u00e9 r\u00f3\u00fat\u00e9. Cycl\u00edsts sh\u00f3\u00fald ch\u00e9ck b\u00e9h\u00ednd b\u00e9f\u00f3r\u00e9 j\u00f3\u00edn\u00edng th\u00e9 m\u00e1\u00edn r\u00f3\u00e1d. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.VRU.PASS_CYCLIST"
+      ],
+      "hcRule": "Traffic signs"
+    }
+  ]
+}

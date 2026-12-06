@@ -1,0 +1,521 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "signs_road_works_and_temporary",
+  "title": "Signs: Road works and temporary signs",
+  "questions": [
+    {
+      "id": "sign_road_works_ahead_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Road works ahead) mean?",
+      "image": "content/countries/gb/signs/road_works_ahead.png",
+      "options": [
+        "Freshly laid loose stones can cause skids or chip windscreens.",
+        "People are working on or beside the road ahead.",
+        "One or more lanes close ahead due to road works.",
+        "People may be walking in the road because there is no pavement."
+      ],
+      "answer": 1,
+      "reason": "Rule 288: Slow down, obey temporary signs, and watch for workers.",
+      "ruleIds": [
+        "GB.SPD.WORKS_TEMP",
+        "GB.WRK.WORKS_VEHICLE"
+      ],
+      "hcRule": "Rule 288"
+    },
+    {
+      "id": "sign_road_works_ahead_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? People are working on or beside the road ahead.",
+      "image": "content/countries/gb/signs/road_works_ahead.png",
+      "options": [
+        "Loose chippings on road",
+        "Temporary lane closure ahead",
+        "Pedestrians in road ahead",
+        "Road works ahead"
+      ],
+      "optionImages": [
+        "loose_chippings.png",
+        "temp_lane_closure.png",
+        "pedestrians_in_road.png",
+        "road_works_ahead.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 288: Road works ahead. Slow down, obey temporary signs, and watch for workers.",
+      "ruleIds": [
+        "GB.SPD.WORKS_TEMP",
+        "GB.WRK.WORKS_VEHICLE"
+      ],
+      "hcRule": "Rule 288"
+    },
+    {
+      "id": "sign_loose_chippings_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Loose chippings on road) mean?",
+      "image": "content/countries/gb/signs/loose_chippings.png",
+      "options": [
+        "The road surface may be slippery, especially when wet or icy.",
+        "People are working on or beside the road ahead.",
+        "Freshly laid loose stones can cause skids or chip windscreens.",
+        "Road surface has been planed off and is rough ahead."
+      ],
+      "answer": 2,
+      "reason": "Rule 288: Slow down and leave extra space behind the vehicle ahead.",
+      "ruleIds": [
+        "GB.SPD.WORKS_TEMP",
+        "GB.GAP.TWO_SECOND"
+      ],
+      "hcRule": "Rule 288"
+    },
+    {
+      "id": "sign_loose_chippings_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Freshly laid loose stones can cause skids or chip windscreens.",
+      "image": "content/countries/gb/signs/loose_chippings.png",
+      "options": [
+        "Loose chippings on road",
+        "Slippery road ahead",
+        "Road works ahead",
+        "Temporary uneven road surface"
+      ],
+      "optionImages": [
+        "loose_chippings.png",
+        "slippery_road.png",
+        "road_works_ahead.png",
+        "temp_uneven_surface.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 288: Loose chippings on road. Slow down and leave extra space behind the vehicle ahead.",
+      "ruleIds": [
+        "GB.SPD.WORKS_TEMP",
+        "GB.GAP.TWO_SECOND"
+      ],
+      "hcRule": "Rule 288"
+    },
+    {
+      "id": "sign_temp_lane_closure_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Temporary lane closure ahead) mean?",
+      "image": "content/countries/gb/signs/temp_lane_closure.png",
+      "options": [
+        "White-on-red or black-on-white T-bar shows one lane ends ahead.",
+        "The road narrows on the right-hand side ahead.",
+        "One or more lanes close ahead due to road works.",
+        "Traffic crosses over to share the opposite road ahead."
+      ],
+      "answer": 2,
+      "reason": "Rule 134: Use all lanes up to the merge point, then merge in turn.",
+      "ruleIds": [
+        "GB.WRK.MERGE_IN_TURN",
+        "GB.WRK.NO_LANE_JUMP"
+      ],
+      "hcRule": "Rule 134"
+    },
+    {
+      "id": "sign_temp_lane_closure_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? One or more lanes close ahead due to road works.",
+      "image": "content/countries/gb/signs/temp_lane_closure.png",
+      "options": [
+        "Temporary lane closure ahead",
+        "Lane closed ahead (red T-bar)",
+        "Road narrows on the right",
+        "Contraflow ahead"
+      ],
+      "optionImages": [
+        "temp_lane_closure.png",
+        "lane_closed_t_bar.png",
+        "road_narrows_right.png",
+        "contraflow_ahead.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 134: Temporary lane closure ahead. Use all lanes up to the merge point, then merge in turn.",
+      "ruleIds": [
+        "GB.WRK.MERGE_IN_TURN",
+        "GB.WRK.NO_LANE_JUMP"
+      ],
+      "hcRule": "Rule 134"
+    },
+    {
+      "id": "sign_contraflow_ahead_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Contraflow ahead) mean?",
+      "image": "content/countries/gb/signs/contraflow_ahead.png",
+      "options": [
+        "A one-way street ends and two-way traffic begins ahead.",
+        "Traffic crosses over to share the opposite road ahead.",
+        "One or more lanes close ahead due to road works.",
+        "People are working on or beside the road ahead."
+      ],
+      "answer": 1,
+      "reason": "Rule 288: Stay in your lane and keep to the temporary speed limit.",
+      "ruleIds": [
+        "GB.WRK.CONTRAFLOW",
+        "GB.SPD.WORKS_TEMP"
+      ],
+      "hcRule": "Rule 288"
+    },
+    {
+      "id": "sign_contraflow_ahead_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Traffic crosses over to share the opposite road ahead.",
+      "image": "content/countries/gb/signs/contraflow_ahead.png",
+      "options": [
+        "Two-way traffic straight ahead",
+        "Temporary lane closure ahead",
+        "Road works ahead",
+        "Contraflow ahead"
+      ],
+      "optionImages": [
+        "two_way_traffic_ahead.png",
+        "temp_lane_closure.png",
+        "road_works_ahead.png",
+        "contraflow_ahead.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 288: Contraflow ahead. Stay in your lane and keep to the temporary speed limit.",
+      "ruleIds": [
+        "GB.WRK.CONTRAFLOW",
+        "GB.SPD.WORKS_TEMP"
+      ],
+      "hcRule": "Rule 288"
+    },
+    {
+      "id": "sign_road_closed_ahead_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Road ahead closed) mean?",
+      "image": "content/countries/gb/signs/road_closed_ahead.png",
+      "options": [
+        "The road ahead is closed to traffic.",
+        "You must not enter this road or lane.",
+        "Shows the temporary diversion route around closed roads.",
+        "One or more lanes close ahead due to road works."
+      ],
+      "answer": 0,
+      "reason": "Rule 288: Follow the diversion signs and do not drive past barriers.",
+      "ruleIds": [
+        "GB.SPD.WORKS_TEMP"
+      ],
+      "hcRule": "Rule 288"
+    },
+    {
+      "id": "sign_road_closed_ahead_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? The road ahead is closed to traffic.",
+      "image": "content/countries/gb/signs/road_closed_ahead.png",
+      "options": [
+        "No entry",
+        "Diversion route direction arrow",
+        "Road ahead closed",
+        "Temporary lane closure ahead"
+      ],
+      "optionImages": [
+        "no_entry.png",
+        "diversion_arrow.png",
+        "road_closed_ahead.png",
+        "temp_lane_closure.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 288: Road ahead closed. Follow the diversion signs and do not drive past barriers.",
+      "ruleIds": [
+        "GB.SPD.WORKS_TEMP"
+      ],
+      "hcRule": "Rule 288"
+    },
+    {
+      "id": "sign_temp_max_speed_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Temporary maximum speed advisory) mean?",
+      "image": "content/countries/gb/signs/temp_max_speed.png",
+      "options": [
+        "Temporary speed limit or advisory speed through road works.",
+        "You must not drive faster than 50 mph.",
+        "Advises the maximum safe speed (without a red ring) due to a hazard.",
+        "People are working on or beside the road ahead."
+      ],
+      "answer": 0,
+      "reason": "Rule 288: Keep your speed down through the works area.",
+      "ruleIds": [
+        "GB.SPD.WORKS_TEMP"
+      ],
+      "hcRule": "Rule 288"
+    },
+    {
+      "id": "sign_temp_max_speed_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Temporary speed limit or advisory speed through road works.",
+      "image": "content/countries/gb/signs/temp_max_speed.png",
+      "options": [
+        "50 mph speed limit",
+        "Matrix advisory speed limit",
+        "Temporary maximum speed advisory",
+        "Road works ahead"
+      ],
+      "optionImages": [
+        "speed_50.png",
+        "mwy_matrix_speed.png",
+        "temp_max_speed.png",
+        "road_works_ahead.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 288: Temporary maximum speed advisory. Keep your speed down through the works area.",
+      "ruleIds": [
+        "GB.SPD.WORKS_TEMP"
+      ],
+      "hcRule": "Rule 288"
+    },
+    {
+      "id": "sign_temp_uneven_surface_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Temporary uneven road surface) mean?",
+      "image": "content/countries/gb/signs/temp_uneven_surface.png",
+      "options": [
+        "The road surface ahead is bumpy or dips sharply.",
+        "A sudden step or ramp in the road surface lies ahead.",
+        "Road surface has been planed off and is rough ahead.",
+        "Freshly laid loose stones can cause skids or chip windscreens."
+      ],
+      "answer": 2,
+      "reason": "Rule 288: Slow down, especially on motorcycles or near raised ironwork.",
+      "ruleIds": [
+        "GB.SPD.WORKS_TEMP"
+      ],
+      "hcRule": "Rule 288"
+    },
+    {
+      "id": "sign_temp_uneven_surface_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Road surface has been planed off and is rough ahead.",
+      "image": "content/countries/gb/signs/temp_uneven_surface.png",
+      "options": [
+        "Temporary uneven road surface",
+        "Uneven road ahead",
+        "Temporary ramp ahead",
+        "Loose chippings on road"
+      ],
+      "optionImages": [
+        "temp_uneven_surface.png",
+        "uneven_road.png",
+        "temp_ramp_ahead.png",
+        "loose_chippings.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 288: Temporary uneven road surface. Slow down, especially on motorcycles or near raised ironwork.",
+      "ruleIds": [
+        "GB.SPD.WORKS_TEMP"
+      ],
+      "hcRule": "Rule 288"
+    },
+    {
+      "id": "sign_temp_ramp_ahead_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Temporary ramp ahead) mean?",
+      "image": "content/countries/gb/signs/temp_ramp_ahead.png",
+      "options": [
+        "Speed humps or raised tables lie across the road ahead.",
+        "Road surface has been planed off and is rough ahead.",
+        "A sudden step or ramp in the road surface lies ahead.",
+        "The road surface ahead is bumpy or dips sharply."
+      ],
+      "answer": 2,
+      "reason": "Rule 288: Slow right down before driving over the ramp.",
+      "ruleIds": [
+        "GB.SPD.WORKS_TEMP"
+      ],
+      "hcRule": "Rule 288"
+    },
+    {
+      "id": "sign_temp_ramp_ahead_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? A sudden step or ramp in the road surface lies ahead.",
+      "image": "content/countries/gb/signs/temp_ramp_ahead.png",
+      "options": [
+        "Temporary ramp ahead",
+        "Road hump or humps ahead",
+        "Temporary uneven road surface",
+        "Uneven road ahead"
+      ],
+      "optionImages": [
+        "temp_ramp_ahead.png",
+        "road_hump.png",
+        "temp_uneven_surface.png",
+        "uneven_road.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 288: Temporary ramp ahead. Slow right down before driving over the ramp.",
+      "ruleIds": [
+        "GB.SPD.WORKS_TEMP"
+      ],
+      "hcRule": "Rule 288"
+    },
+    {
+      "id": "sign_works_traffic_exit_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Works traffic crossing or exiting) mean?",
+      "image": "content/countries/gb/signs/works_traffic_exit.png",
+      "options": [
+        "People are working on or beside the road ahead.",
+        "A convoy escort vehicle leads traffic through the road works.",
+        "Slow-moving works lorries may join or leave the road ahead.",
+        "A side road joins from the left ahead."
+      ],
+      "answer": 2,
+      "reason": "Rule 288: Expect heavy vehicles pulling out slowly.",
+      "ruleIds": [
+        "GB.WRK.WORKS_VEHICLE"
+      ],
+      "hcRule": "Rule 288"
+    },
+    {
+      "id": "sign_works_traffic_exit_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Slow-moving works lorries may join or leave the road ahead.",
+      "image": "content/countries/gb/signs/works_traffic_exit.png",
+      "options": [
+        "Works traffic crossing or exiting",
+        "Road works ahead",
+        "Convoy vehicle: do not overtake",
+        "Side road on the left ahead"
+      ],
+      "optionImages": [
+        "works_traffic_exit.png",
+        "road_works_ahead.png",
+        "convoy_no_overtaking.png",
+        "side_road_left.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 288: Works traffic crossing or exiting. Expect heavy vehicles pulling out slowly.",
+      "ruleIds": [
+        "GB.WRK.WORKS_VEHICLE"
+      ],
+      "hcRule": "Rule 288"
+    },
+    {
+      "id": "sign_convoy_no_overtaking_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Convoy vehicle: do not overtake) mean?",
+      "image": "content/countries/gb/signs/convoy_no_overtaking.png",
+      "options": [
+        "You must not overtake moving motor vehicles past this sign.",
+        "A convoy escort vehicle leads traffic through the road works.",
+        "Slow-moving works lorries may join or leave the road ahead.",
+        "People are working on or beside the road ahead."
+      ],
+      "answer": 1,
+      "reason": "Rule 288: Follow behind the convoy vehicle and never overtake it.",
+      "ruleIds": [
+        "GB.OVT.NO_OVERTAKING",
+        "GB.SPD.WORKS_TEMP"
+      ],
+      "hcRule": "Rule 288"
+    },
+    {
+      "id": "sign_convoy_no_overtaking_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? A convoy escort vehicle leads traffic through the road works.",
+      "image": "content/countries/gb/signs/convoy_no_overtaking.png",
+      "options": [
+        "No overtaking",
+        "Works traffic crossing or exiting",
+        "Road works ahead",
+        "Convoy vehicle: do not overtake"
+      ],
+      "optionImages": [
+        "no_overtaking.png",
+        "works_traffic_exit.png",
+        "road_works_ahead.png",
+        "convoy_no_overtaking.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 288: Convoy vehicle: do not overtake. Follow behind the convoy vehicle and never overtake it.",
+      "ruleIds": [
+        "GB.OVT.NO_OVERTAKING",
+        "GB.SPD.WORKS_TEMP"
+      ],
+      "hcRule": "Rule 288"
+    },
+    {
+      "id": "sign_diversion_arrow_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Diversion route direction arrow) mean?",
+      "image": "content/countries/gb/signs/diversion_arrow.png",
+      "options": [
+        "Shows the temporary diversion route around closed roads.",
+        "Black geometric symbol on yellow patch marking an emergency diversion.",
+        "The road ahead is closed to traffic.",
+        "Green background with white lettering marks a primary A-road route."
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: Follow the yellow diversion signs until the main route resumes.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_diversion_arrow_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Shows the temporary diversion route around closed roads.",
+      "image": "content/countries/gb/signs/diversion_arrow.png",
+      "options": [
+        "Emergency diversion route symbol",
+        "Road ahead closed",
+        "Diversion route direction arrow",
+        "Primary route direction sign (green)"
+      ],
+      "optionImages": [
+        "diversion_symbol.png",
+        "road_closed_ahead.png",
+        "diversion_arrow.png",
+        "primary_route_green.png"
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: Diversion route direction arrow. Follow the yellow diversion signs until the main route resumes.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_temp_keep_right_chevron_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Temporary keep right / left chevron) mean?",
+      "image": "content/countries/gb/signs/temp_keep_right_chevron.png",
+      "options": [
+        "You must pass to the right of this bollard or roadworks.",
+        "Reflective red-and-white chevron barrier guiding traffic around works.",
+        "Black-and-white chevrons on the outside of a sharp bend or roundabout.",
+        "People are working on or beside the road ahead."
+      ],
+      "answer": 1,
+      "reason": "Rule 288: Steer smoothly in the direction the chevrons point.",
+      "ruleIds": [
+        "GB.SPD.WORKS_TEMP"
+      ],
+      "hcRule": "Rule 288"
+    },
+    {
+      "id": "sign_temp_keep_right_chevron_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Reflective red-and-white chevron barrier guiding traffic around works.",
+      "image": "content/countries/gb/signs/temp_keep_right_chevron.png",
+      "options": [
+        "Keep right",
+        "Sharp deviation of route chevron",
+        "Road works ahead",
+        "Temporary keep right / left chevron"
+      ],
+      "optionImages": [
+        "keep_right.png",
+        "sharp_deviation_chevron.png",
+        "road_works_ahead.png",
+        "temp_keep_right_chevron.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 288: Temporary keep right / left chevron. Steer smoothly in the direction the chevrons point.",
+      "ruleIds": [
+        "GB.SPD.WORKS_TEMP"
+      ],
+      "hcRule": "Rule 288"
+    }
+  ]
+}

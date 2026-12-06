@@ -1,0 +1,439 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "signs_compulsory_lanes_and_routes",
+  "title": "Signs: Bus, cycle, and tram lanes",
+  "questions": [
+    {
+      "id": "sign_bus_lane_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (With-flow bus lane) mean?",
+      "image": "content/countries/gb/signs/bus_lane.png",
+      "options": [
+        "Buses travel in the opposite direction to general traffic in this lane.",
+        "The bus lane ends here and all traffic may use the left lane.",
+        "Only buses and pedal cycles may enter this street or gate.",
+        "Lane reserved for buses, cycles, and taxis during the times shown."
+      ],
+      "answer": 3,
+      "reason": "Rule 141: Check the times on the sign and keep out when active.",
+      "ruleIds": [
+        "GB.BUS.LANE_HOURS",
+        "GB.BUS.ONLY_ROADS"
+      ],
+      "hcRule": "Rule 141"
+    },
+    {
+      "id": "sign_bus_lane_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Lane reserved for buses, cycles, and taxis during the times shown.",
+      "image": "content/countries/gb/signs/bus_lane.png",
+      "options": [
+        "Contraflow bus lane",
+        "With-flow bus lane",
+        "End of bus lane",
+        "Buses and cycles only"
+      ],
+      "optionImages": [
+        "contraflow_bus_lane.png",
+        "bus_lane.png",
+        "end_bus_lane.png",
+        "buses_cycles_only.png"
+      ],
+      "answer": 1,
+      "reason": "Rule 141: With-flow bus lane. Check the times on the sign and keep out when active.",
+      "ruleIds": [
+        "GB.BUS.LANE_HOURS",
+        "GB.BUS.ONLY_ROADS"
+      ],
+      "hcRule": "Rule 141"
+    },
+    {
+      "id": "sign_contraflow_bus_lane_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Contraflow bus lane) mean?",
+      "image": "content/countries/gb/signs/contraflow_bus_lane.png",
+      "options": [
+        "Buses travel in the opposite direction to general traffic in this lane.",
+        "Lane reserved for buses, cycles, and taxis during the times shown.",
+        "A one-way street ends and two-way traffic begins ahead.",
+        "Traffic on this street travels only in the direction of the arrow."
+      ],
+      "answer": 0,
+      "reason": "Rule 141: Never enter a contraflow bus lane; watch for oncoming buses.",
+      "ruleIds": [
+        "GB.BUS.ONLY_ROADS",
+        "GB.POS.KEEP_LEFT"
+      ],
+      "hcRule": "Rule 141"
+    },
+    {
+      "id": "sign_contraflow_bus_lane_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Buses travel in the opposite direction to general traffic in this lane.",
+      "image": "content/countries/gb/signs/contraflow_bus_lane.png",
+      "options": [
+        "With-flow bus lane",
+        "Two-way traffic straight ahead",
+        "Contraflow bus lane",
+        "One-way traffic"
+      ],
+      "optionImages": [
+        "bus_lane.png",
+        "two_way_traffic_ahead.png",
+        "contraflow_bus_lane.png",
+        "one_way.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 141: Contraflow bus lane. Never enter a contraflow bus lane; watch for oncoming buses.",
+      "ruleIds": [
+        "GB.BUS.ONLY_ROADS",
+        "GB.POS.KEEP_LEFT"
+      ],
+      "hcRule": "Rule 141"
+    },
+    {
+      "id": "sign_cycle_lane_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Mandatory cycle lane) mean?",
+      "image": "content/countries/gb/signs/cycle_lane.png",
+      "options": [
+        "Route reserved strictly for pedal cyclists.",
+        "Shared path used by both pedal cyclists and pedestrians.",
+        "Solid white line marking a mandatory cycle lane.",
+        "Lane reserved for pedal cyclists; a solid white line marks the edge."
+      ],
+      "answer": 3,
+      "reason": "Rule 140: Do not drive or park in a mandatory cycle lane.",
+      "ruleIds": [
+        "GB.VRU.CYCLE_LANE_SOLID",
+        "GB.VRU.CYCLE_LANE_BROKEN"
+      ],
+      "hcRule": "Rule 140"
+    },
+    {
+      "id": "sign_cycle_lane_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Lane reserved for pedal cyclists; a solid white line marks the edge.",
+      "image": "content/countries/gb/signs/cycle_lane.png",
+      "options": [
+        "Route for pedal cycles only",
+        "Mandatory cycle lane",
+        "Shared cycle and pedestrian route",
+        "Solid white cycle lane line"
+      ],
+      "optionImages": [
+        "cycles_only.png",
+        "cycle_lane.png",
+        "shared_cycle_ped.png",
+        "cycle_lane_solid_line.png"
+      ],
+      "answer": 1,
+      "reason": "Rule 140: Mandatory cycle lane. Do not drive or park in a mandatory cycle lane.",
+      "ruleIds": [
+        "GB.VRU.CYCLE_LANE_SOLID",
+        "GB.VRU.CYCLE_LANE_BROKEN"
+      ],
+      "hcRule": "Rule 140"
+    },
+    {
+      "id": "sign_cycles_only_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Route for pedal cycles only) mean?",
+      "image": "content/countries/gb/signs/cycles_only.png",
+      "options": [
+        "Pedal cyclists must not ride past this sign.",
+        "Route split into separate sides for pedal cyclists and pedestrians.",
+        "Shared path used by both pedal cyclists and pedestrians.",
+        "Route reserved strictly for pedal cyclists."
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Do not drive motor vehicles onto a cycles-only path.",
+      "ruleIds": [
+        "GB.VRU.CYCLE_LANE_SOLID"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_cycles_only_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Route reserved strictly for pedal cyclists.",
+      "image": "content/countries/gb/signs/cycles_only.png",
+      "options": [
+        "No cycling",
+        "Route for pedal cycles only",
+        "Segregated cycle and pedestrian route",
+        "Shared cycle and pedestrian route"
+      ],
+      "optionImages": [
+        "no_cycling.png",
+        "cycles_only.png",
+        "segregated_cycle_ped.png",
+        "shared_cycle_ped.png"
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Route for pedal cycles only. Do not drive motor vehicles onto a cycles-only path.",
+      "ruleIds": [
+        "GB.VRU.CYCLE_LANE_SOLID"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_segregated_cycle_ped_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Segregated cycle and pedestrian route) mean?",
+      "image": "content/countries/gb/signs/segregated_cycle_ped.png",
+      "options": [
+        "Shared path used by both pedal cyclists and pedestrians.",
+        "Route reserved strictly for pedal cyclists.",
+        "The dedicated cycle lane or path ends ahead.",
+        "Route split into separate sides for pedal cyclists and pedestrians."
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Cyclists and walkers must keep to their marked side.",
+      "ruleIds": [
+        "GB.VRU.HIERARCHY",
+        "GB.VRU.PASS_PEDESTRIAN"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_segregated_cycle_ped_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Route split into separate sides for pedal cyclists and pedestrians.",
+      "image": "content/countries/gb/signs/segregated_cycle_ped.png",
+      "options": [
+        "Shared cycle and pedestrian route",
+        "Segregated cycle and pedestrian route",
+        "Route for pedal cycles only",
+        "End of cycle route"
+      ],
+      "optionImages": [
+        "shared_cycle_ped.png",
+        "segregated_cycle_ped.png",
+        "cycles_only.png",
+        "end_cycle_route.png"
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Segregated cycle and pedestrian route. Cyclists and walkers must keep to their marked side.",
+      "ruleIds": [
+        "GB.VRU.HIERARCHY",
+        "GB.VRU.PASS_PEDESTRIAN"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_shared_cycle_ped_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Shared cycle and pedestrian route) mean?",
+      "image": "content/countries/gb/signs/shared_cycle_ped.png",
+      "options": [
+        "Route split into separate sides for pedal cyclists and pedestrians.",
+        "Route reserved strictly for pedal cyclists.",
+        "Shared path used by both pedal cyclists and pedestrians.",
+        "The dedicated cycle lane or path ends ahead."
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: Cyclists must give space and pass walkers slowly.",
+      "ruleIds": [
+        "GB.VRU.HIERARCHY",
+        "GB.VRU.PASS_PEDESTRIAN"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_shared_cycle_ped_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Shared path used by both pedal cyclists and pedestrians.",
+      "image": "content/countries/gb/signs/shared_cycle_ped.png",
+      "options": [
+        "Shared cycle and pedestrian route",
+        "Segregated cycle and pedestrian route",
+        "Route for pedal cycles only",
+        "End of cycle route"
+      ],
+      "optionImages": [
+        "shared_cycle_ped.png",
+        "segregated_cycle_ped.png",
+        "cycles_only.png",
+        "end_cycle_route.png"
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: Shared cycle and pedestrian route. Cyclists must give space and pass walkers slowly.",
+      "ruleIds": [
+        "GB.VRU.HIERARCHY",
+        "GB.VRU.PASS_PEDESTRIAN"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_trams_only_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Trams only) mean?",
+      "image": "content/countries/gb/signs/trams_only.png",
+      "options": [
+        "Trams cross or share the road ahead.",
+        "Only buses and pedal cycles may enter this street or gate.",
+        "Lane reserved for buses, cycles, and taxis during the times shown.",
+        "Route or lane reserved strictly for trams."
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Never drive into a trams-only lane or track.",
+      "ruleIds": [
+        "GB.BUS.ONLY_ROADS"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_trams_only_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Route or lane reserved strictly for trams.",
+      "image": "content/countries/gb/signs/trams_only.png",
+      "options": [
+        "Tramway crossing ahead",
+        "Trams only",
+        "Buses and cycles only",
+        "With-flow bus lane"
+      ],
+      "optionImages": [
+        "tramway_crossing.png",
+        "trams_only.png",
+        "buses_cycles_only.png",
+        "bus_lane.png"
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Trams only. Never drive into a trams-only lane or track.",
+      "ruleIds": [
+        "GB.BUS.ONLY_ROADS"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_buses_cycles_only_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Buses and cycles only) mean?",
+      "image": "content/countries/gb/signs/buses_cycles_only.png",
+      "options": [
+        "Only buses and pedal cycles may enter this street or gate.",
+        "Lane reserved for buses, cycles, and taxis during the times shown.",
+        "Cars, vans, lorries, and motorcycles must not enter.",
+        "Route or lane reserved strictly for trams."
+      ],
+      "answer": 0,
+      "reason": "Rule 141: Do not drive a car past this sign.",
+      "ruleIds": [
+        "GB.BUS.ONLY_ROADS"
+      ],
+      "hcRule": "Rule 141"
+    },
+    {
+      "id": "sign_buses_cycles_only_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Only buses and pedal cycles may enter this street or gate.",
+      "image": "content/countries/gb/signs/buses_cycles_only.png",
+      "options": [
+        "With-flow bus lane",
+        "No motor vehicles",
+        "Buses and cycles only",
+        "Trams only"
+      ],
+      "optionImages": [
+        "bus_lane.png",
+        "no_motor_vehicles.png",
+        "buses_cycles_only.png",
+        "trams_only.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 141: Buses and cycles only. Do not drive a car past this sign.",
+      "ruleIds": [
+        "GB.BUS.ONLY_ROADS"
+      ],
+      "hcRule": "Rule 141"
+    },
+    {
+      "id": "sign_end_bus_lane_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (End of bus lane) mean?",
+      "image": "content/countries/gb/signs/end_bus_lane.png",
+      "options": [
+        "Lane reserved for buses, cycles, and taxis during the times shown.",
+        "The dedicated cycle lane or path ends ahead.",
+        "The bus lane ends here and all traffic may use the left lane.",
+        "The 20 mph zone ends here and a higher limit starts."
+      ],
+      "answer": 2,
+      "reason": "Rule 141: Check mirrors and move left when safe to keep left.",
+      "ruleIds": [
+        "GB.POS.KEEP_LEFT",
+        "GB.BUS.LANE_HOURS"
+      ],
+      "hcRule": "Rule 141"
+    },
+    {
+      "id": "sign_end_bus_lane_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? The bus lane ends here and all traffic may use the left lane.",
+      "image": "content/countries/gb/signs/end_bus_lane.png",
+      "options": [
+        "End of bus lane",
+        "With-flow bus lane",
+        "End of cycle route",
+        "End of 20 mph zone"
+      ],
+      "optionImages": [
+        "end_bus_lane.png",
+        "bus_lane.png",
+        "end_cycle_route.png",
+        "zone_20_end.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 141: End of bus lane. Check mirrors and move left when safe to keep left.",
+      "ruleIds": [
+        "GB.POS.KEEP_LEFT",
+        "GB.BUS.LANE_HOURS"
+      ],
+      "hcRule": "Rule 141"
+    },
+    {
+      "id": "sign_end_cycle_route_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (End of cycle route) mean?",
+      "image": "content/countries/gb/signs/end_cycle_route.png",
+      "options": [
+        "Lane reserved for pedal cyclists; a solid white line marks the edge.",
+        "The bus lane ends here and all traffic may use the left lane.",
+        "The dedicated cycle lane or path ends ahead.",
+        "Route reserved strictly for pedal cyclists."
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: Cyclists should check behind before joining the main road.",
+      "ruleIds": [
+        "GB.VRU.PASS_CYCLIST"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_end_cycle_route_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? The dedicated cycle lane or path ends ahead.",
+      "image": "content/countries/gb/signs/end_cycle_route.png",
+      "options": [
+        "End of cycle route",
+        "Mandatory cycle lane",
+        "End of bus lane",
+        "Route for pedal cycles only"
+      ],
+      "optionImages": [
+        "end_cycle_route.png",
+        "cycle_lane.png",
+        "end_bus_lane.png",
+        "cycles_only.png"
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: End of cycle route. Cyclists should check behind before joining the main road.",
+      "ruleIds": [
+        "GB.VRU.PASS_CYCLIST"
+      ],
+      "hcRule": "Traffic signs"
+    }
+  ]
+}

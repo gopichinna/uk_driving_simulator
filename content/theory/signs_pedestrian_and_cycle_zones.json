@@ -1,0 +1,439 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "signs_pedestrian_and_cycle_zones",
+  "title": "Signs: Pedestrian zones, school streets, and crossings",
+  "questions": [
+    {
+      "id": "sign_pedestrian_zone_entry_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Pedestrian zone entry) mean?",
+      "image": "content/countries/gb/signs/pedestrian_zone_entry.png",
+      "options": [
+        "The pedestrian zone restrictions end here.",
+        "Motor vehicles are banned outside the school during drop-off and pick-up times.",
+        "No vehicles are allowed except pedal cycles being pushed.",
+        "Motor vehicles are banned from this pedestrianised street."
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Do not enter unless loading is allowed at the times shown.",
+      "ruleIds": [
+        "GB.VRU.PASS_PEDESTRIAN",
+        "GB.BUS.ONLY_ROADS"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_pedestrian_zone_entry_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Motor vehicles are banned from this pedestrianised street.",
+      "image": "content/countries/gb/signs/pedestrian_zone_entry.png",
+      "options": [
+        "Pedestrian zone ends",
+        "Pedestrian zone entry",
+        "School Street: no motor vehicles",
+        "No vehicles"
+      ],
+      "optionImages": [
+        "pedestrian_zone_end.png",
+        "pedestrian_zone_entry.png",
+        "school_street_sign.png",
+        "no_vehicles.png"
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Pedestrian zone entry. Do not enter unless loading is allowed at the times shown.",
+      "ruleIds": [
+        "GB.VRU.PASS_PEDESTRIAN",
+        "GB.BUS.ONLY_ROADS"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_pedestrian_zone_end_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Pedestrian zone ends) mean?",
+      "image": "content/countries/gb/signs/pedestrian_zone_end.png",
+      "options": [
+        "Motor vehicles are banned from this pedestrianised street.",
+        "The pedestrian zone restrictions end here.",
+        "The controlled parking zone rules end at this sign.",
+        "You are leaving the residential home zone."
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Normal traffic rules apply beyond this sign.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_pedestrian_zone_end_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? The pedestrian zone restrictions end here.",
+      "image": "content/countries/gb/signs/pedestrian_zone_end.png",
+      "options": [
+        "Pedestrian zone entry",
+        "Controlled parking zone ends",
+        "Home zone ends",
+        "Pedestrian zone ends"
+      ],
+      "optionImages": [
+        "pedestrian_zone_entry.png",
+        "cpz_end.png",
+        "home_zone_end.png",
+        "pedestrian_zone_end.png"
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Pedestrian zone ends. Normal traffic rules apply beyond this sign.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_school_street_sign_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (School Street: no motor vehicles) mean?",
+      "image": "content/countries/gb/signs/school_street_sign.png",
+      "options": [
+        "Motor vehicles are banned outside the school during drop-off and pick-up times.",
+        "Motor vehicles are banned from this pedestrianised street.",
+        "Vehicles banned during play times except for local access.",
+        "Cars, vans, lorries, and motorcycles must not enter."
+      ],
+      "answer": 0,
+      "reason": "Rule 208: Do not drive into a School Street during the times shown.",
+      "ruleIds": [
+        "GB.SCH.SLOW",
+        "GB.SCH.ENTRANCE_PARK"
+      ],
+      "hcRule": "Rule 208"
+    },
+    {
+      "id": "sign_school_street_sign_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Motor vehicles are banned outside the school during drop-off and pick-up times.",
+      "image": "content/countries/gb/signs/school_street_sign.png",
+      "options": [
+        "Pedestrian zone entry",
+        "Play street: access only",
+        "School Street: no motor vehicles",
+        "No motor vehicles"
+      ],
+      "optionImages": [
+        "pedestrian_zone_entry.png",
+        "play_street_sign.png",
+        "school_street_sign.png",
+        "no_motor_vehicles.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 208: School Street: no motor vehicles. Do not drive into a School Street during the times shown.",
+      "ruleIds": [
+        "GB.SCH.SLOW",
+        "GB.SCH.ENTRANCE_PARK"
+      ],
+      "hcRule": "Rule 208"
+    },
+    {
+      "id": "sign_play_street_sign_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Play street: access only) mean?",
+      "image": "content/countries/gb/signs/play_street_sign.png",
+      "options": [
+        "Motor vehicles are banned outside the school during drop-off and pick-up times.",
+        "Residential street designed for people walking, playing, and cycling.",
+        "Vehicles banned during play times except for local access.",
+        "No vehicles are allowed except pedal cycles being pushed."
+      ],
+      "answer": 2,
+      "reason": "Rule 206: Keep out during play times; drive slowly if you live there.",
+      "ruleIds": [
+        "GB.VRU.CHILDREN"
+      ],
+      "hcRule": "Rule 206"
+    },
+    {
+      "id": "sign_play_street_sign_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Vehicles banned during play times except for local access.",
+      "image": "content/countries/gb/signs/play_street_sign.png",
+      "options": [
+        "Play street: access only",
+        "School Street: no motor vehicles",
+        "Home zone entry",
+        "No vehicles"
+      ],
+      "optionImages": [
+        "play_street_sign.png",
+        "school_street_sign.png",
+        "home_zone_entry.png",
+        "no_vehicles.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 206: Play street: access only. Keep out during play times; drive slowly if you live there.",
+      "ruleIds": [
+        "GB.VRU.CHILDREN"
+      ],
+      "hcRule": "Rule 206"
+    },
+    {
+      "id": "sign_quiet_lane_sign_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Quiet lane) mean?",
+      "image": "content/countries/gb/signs/quiet_lane_sign.png",
+      "options": [
+        "Residential street designed for people walking, playing, and cycling.",
+        "Single-track road with passing places ahead.",
+        "Minor rural lane shared with walkers, cyclists, and horse riders.",
+        "People may be walking in the road because there is no pavement."
+      ],
+      "answer": 2,
+      "reason": "Rule 206: Drive slowly and expect people around every blind bend.",
+      "ruleIds": [
+        "GB.VRU.HIERARCHY",
+        "GB.RUR.COUNTRY_BENDS"
+      ],
+      "hcRule": "Rule 206"
+    },
+    {
+      "id": "sign_quiet_lane_sign_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Minor rural lane shared with walkers, cyclists, and horse riders.",
+      "image": "content/countries/gb/signs/quiet_lane_sign.png",
+      "options": [
+        "Quiet lane",
+        "Home zone entry",
+        "Single-track road ahead",
+        "Pedestrians in road ahead"
+      ],
+      "optionImages": [
+        "quiet_lane_sign.png",
+        "home_zone_entry.png",
+        "single_track_road.png",
+        "pedestrians_in_road.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 206: Quiet lane. Drive slowly and expect people around every blind bend.",
+      "ruleIds": [
+        "GB.VRU.HIERARCHY",
+        "GB.RUR.COUNTRY_BENDS"
+      ],
+      "hcRule": "Rule 206"
+    },
+    {
+      "id": "sign_toucan_crossing_sign_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Toucan crossing (pedestrians and cyclists)) mean?",
+      "image": "content/countries/gb/signs/toucan_crossing_sign.png",
+      "options": [
+        "Signal-controlled crossing shared by both pedestrians and cyclists.",
+        "Crossing with kerb sensors that holds red until people finish crossing.",
+        "Signal-controlled crossing with high push-buttons for horse riders.",
+        "Pedestrians may cross, after checking that traffic has stopped."
+      ],
+      "answer": 0,
+      "reason": "Rule 198: Wait for both walkers and cyclists to finish crossing.",
+      "ruleIds": [
+        "GB.XNG.LIGHT_CROSSINGS",
+        "GB.VRU.PASS_CYCLIST"
+      ],
+      "hcRule": "Rule 198"
+    },
+    {
+      "id": "sign_toucan_crossing_sign_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Signal-controlled crossing shared by both pedestrians and cyclists.",
+      "image": "content/countries/gb/signs/toucan_crossing_sign.png",
+      "options": [
+        "Puffin crossing (sensor controlled)",
+        "Pegasus crossing (horses)",
+        "Toucan crossing (pedestrians and cyclists)",
+        "Pedestrian signal: green walking figure"
+      ],
+      "optionImages": [
+        "puffin_crossing_sign.png",
+        "pegasus_crossing_sign.png",
+        "toucan_crossing_sign.png",
+        "ped_green_man.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 198: Toucan crossing (pedestrians and cyclists). Wait for both walkers and cyclists to finish crossing.",
+      "ruleIds": [
+        "GB.XNG.LIGHT_CROSSINGS",
+        "GB.VRU.PASS_CYCLIST"
+      ],
+      "hcRule": "Rule 198"
+    },
+    {
+      "id": "sign_pegasus_crossing_sign_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Pegasus crossing (horses)) mean?",
+      "image": "content/countries/gb/signs/pegasus_crossing_sign.png",
+      "options": [
+        "Signal-controlled crossing shared by both pedestrians and cyclists.",
+        "Riders on horseback may be on or crossing the road ahead.",
+        "Signal-controlled crossing with high push-buttons for horse riders.",
+        "Crossing with kerb sensors that holds red until people finish crossing."
+      ],
+      "answer": 2,
+      "reason": "Rule 198: Stop well back and never rev your engine near horses.",
+      "ruleIds": [
+        "GB.XNG.LIGHT_CROSSINGS",
+        "GB.VRU.PASS_HORSE"
+      ],
+      "hcRule": "Rule 198"
+    },
+    {
+      "id": "sign_pegasus_crossing_sign_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Signal-controlled crossing with high push-buttons for horse riders.",
+      "image": "content/countries/gb/signs/pegasus_crossing_sign.png",
+      "options": [
+        "Pegasus crossing (horses)",
+        "Toucan crossing (pedestrians and cyclists)",
+        "Accompanied horses or ponies",
+        "Puffin crossing (sensor controlled)"
+      ],
+      "optionImages": [
+        "pegasus_crossing_sign.png",
+        "toucan_crossing_sign.png",
+        "accompanied_horses.png",
+        "puffin_crossing_sign.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 198: Pegasus crossing (horses). Stop well back and never rev your engine near horses.",
+      "ruleIds": [
+        "GB.XNG.LIGHT_CROSSINGS",
+        "GB.VRU.PASS_HORSE"
+      ],
+      "hcRule": "Rule 198"
+    },
+    {
+      "id": "sign_puffin_crossing_sign_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Puffin crossing (sensor controlled)) mean?",
+      "image": "content/countries/gb/signs/puffin_crossing_sign.png",
+      "options": [
+        "Puffin and toucan crossings show the red/green man on the near-side box.",
+        "Signal-controlled crossing shared by both pedestrians and cyclists.",
+        "Crossing with kerb sensors that holds red until people finish crossing.",
+        "Black and white stripes with flashing Belisha beacons on each side."
+      ],
+      "answer": 2,
+      "reason": "Rule 197: Stop on red and wait until everyone is safely across.",
+      "ruleIds": [
+        "GB.XNG.LIGHT_CROSSINGS"
+      ],
+      "hcRule": "Rule 197"
+    },
+    {
+      "id": "sign_puffin_crossing_sign_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Crossing with kerb sensors that holds red until people finish crossing.",
+      "image": "content/countries/gb/signs/puffin_crossing_sign.png",
+      "options": [
+        "Puffin crossing (sensor controlled)",
+        "Puffin or toucan crossing WAIT box",
+        "Toucan crossing (pedestrians and cyclists)",
+        "Zebra crossing black and white stripes"
+      ],
+      "optionImages": [
+        "puffin_crossing_sign.png",
+        "puffin_wait_box.png",
+        "toucan_crossing_sign.png",
+        "zebra_stripes.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 197: Puffin crossing (sensor controlled). Stop on red and wait until everyone is safely across.",
+      "ruleIds": [
+        "GB.XNG.LIGHT_CROSSINGS"
+      ],
+      "hcRule": "Rule 197"
+    },
+    {
+      "id": "sign_cycle_contraflow_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Contraflow cycle lane in one-way street) mean?",
+      "image": "content/countries/gb/signs/cycle_contraflow.png",
+      "options": [
+        "Cyclists ride towards you in a dedicated lane on a one-way street.",
+        "Buses travel in the opposite direction to general traffic in this lane.",
+        "Traffic on this street travels only in the direction of the arrow.",
+        "Lane reserved for pedal cyclists; a solid white line marks the edge."
+      ],
+      "answer": 0,
+      "reason": "Rule 140: Watch for oncoming cyclists and keep out of their lane.",
+      "ruleIds": [
+        "GB.VRU.CYCLE_LANE_SOLID",
+        "GB.VRU.PASS_CYCLIST"
+      ],
+      "hcRule": "Rule 140"
+    },
+    {
+      "id": "sign_cycle_contraflow_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Cyclists ride towards you in a dedicated lane on a one-way street.",
+      "image": "content/countries/gb/signs/cycle_contraflow.png",
+      "options": [
+        "Contraflow bus lane",
+        "One-way traffic",
+        "Contraflow cycle lane in one-way street",
+        "Mandatory cycle lane"
+      ],
+      "optionImages": [
+        "contraflow_bus_lane.png",
+        "one_way.png",
+        "cycle_contraflow.png",
+        "cycle_lane.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 140: Contraflow cycle lane in one-way street. Watch for oncoming cyclists and keep out of their lane.",
+      "ruleIds": [
+        "GB.VRU.CYCLE_LANE_SOLID",
+        "GB.VRU.PASS_CYCLIST"
+      ],
+      "hcRule": "Rule 140"
+    },
+    {
+      "id": "sign_no_motorcycles_bus_lane_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Bus lane: no motorcycles) mean?",
+      "image": "content/countries/gb/signs/no_motorcycles_bus_lane.png",
+      "options": [
+        "Lane reserved for buses, cycles, and taxis during the times shown.",
+        "Bus lane sign without a motorcycle symbol means motorcycles are banned.",
+        "Solo motorcycles are not allowed past this sign.",
+        "Only buses and pedal cycles may enter this street or gate."
+      ],
+      "answer": 1,
+      "reason": "Rule 141: Check the symbols on the blue sign before entering a bus lane.",
+      "ruleIds": [
+        "GB.BUS.ONLY_ROADS"
+      ],
+      "hcRule": "Rule 141"
+    },
+    {
+      "id": "sign_no_motorcycles_bus_lane_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Bus lane sign without a motorcycle symbol means motorcycles are banned.",
+      "image": "content/countries/gb/signs/no_motorcycles_bus_lane.png",
+      "options": [
+        "With-flow bus lane",
+        "No motorcycles",
+        "Buses and cycles only",
+        "Bus lane: no motorcycles"
+      ],
+      "optionImages": [
+        "bus_lane.png",
+        "no_motorcycles.png",
+        "buses_cycles_only.png",
+        "no_motorcycles_bus_lane.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 141: Bus lane: no motorcycles. Check the symbols on the blue sign before entering a bus lane.",
+      "ruleIds": [
+        "GB.BUS.ONLY_ROADS"
+      ],
+      "hcRule": "Rule 141"
+    }
+  ]
+}

@@ -1,0 +1,429 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "signs_priority_and_narrow_roads",
+  "title": "Signs: Narrow roads, weight limits, and single tracks",
+  "questions": [
+    {
+      "id": "sign_weak_bridge_weight_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Weak bridge weight limit) mean?",
+      "image": "content/countries/gb/signs/weak_bridge_weight.png",
+      "options": [
+        "Vehicles heavier than the limit shown must not cross this weak bridge.",
+        "Vehicles over 7.5 tonnes maximum gross weight are banned.",
+        "Vehicles with an axle weight above the limit shown must not enter.",
+        "Goods vehicles heavier than the weight shown must not enter."
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: Check your vehicle weight before crossing the bridge.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_weak_bridge_weight_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Vehicles heavier than the limit shown must not cross this weak bridge.",
+      "image": "content/countries/gb/signs/weak_bridge_weight.png",
+      "options": [
+        "Maximum gross weight 7.5 tonnes",
+        "Axle weight limit",
+        "Weak bridge weight limit",
+        "No goods vehicles over weight shown"
+      ],
+      "optionImages": [
+        "weight_limit.png",
+        "axle_weight_limit.png",
+        "weak_bridge_weight.png",
+        "no_hgv_over_weight.png"
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: Weak bridge weight limit. Check your vehicle weight before crossing the bridge.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_axle_weight_limit_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Axle weight limit) mean?",
+      "image": "content/countries/gb/signs/axle_weight_limit.png",
+      "options": [
+        "Vehicles over 7.5 tonnes maximum gross weight are banned.",
+        "Vehicles with an axle weight above the limit shown must not enter.",
+        "Vehicles heavier than the limit shown must not cross this weak bridge.",
+        "Vehicles or combinations longer than shown must not enter."
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Heavy goods drivers must check axle weights before entering.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_axle_weight_limit_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Vehicles with an axle weight above the limit shown must not enter.",
+      "image": "content/countries/gb/signs/axle_weight_limit.png",
+      "options": [
+        "Maximum gross weight 7.5 tonnes",
+        "Weak bridge weight limit",
+        "Vehicle length limit",
+        "Axle weight limit"
+      ],
+      "optionImages": [
+        "weight_limit.png",
+        "weak_bridge_weight.png",
+        "length_limit.png",
+        "axle_weight_limit.png"
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Axle weight limit. Heavy goods drivers must check axle weights before entering.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_length_limit_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Vehicle length limit) mean?",
+      "image": "content/countries/gb/signs/length_limit.png",
+      "options": [
+        "Vehicles wider than 6 feet 6 inches (including mirrors) must not enter.",
+        "Vehicles taller than the height shown must not pass under.",
+        "Vehicles or combinations longer than shown must not enter.",
+        "Vehicles towing any trailer are banned past this sign."
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: Long vans, lorries, or towed trailers must take another route.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_length_limit_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Vehicles or combinations longer than shown must not enter.",
+      "image": "content/countries/gb/signs/length_limit.png",
+      "options": [
+        "Vehicle length limit",
+        "Width limit 6 ft 6 in",
+        "Height limit 14 ft 6 in",
+        "No towed trailers"
+      ],
+      "optionImages": [
+        "length_limit.png",
+        "width_limit.png",
+        "height_limit.png",
+        "no_trailers.png"
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: Vehicle length limit. Long vans, lorries, or towed trailers must take another route.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_no_trailers_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (No towed trailers) mean?",
+      "image": "content/countries/gb/signs/no_trailers.png",
+      "options": [
+        "Vehicles towing a caravan are not allowed past this sign.",
+        "Vehicles or combinations longer than shown must not enter.",
+        "Goods vehicles heavier than the weight shown must not enter.",
+        "Vehicles towing any trailer are banned past this sign."
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Uncouple or take an alternative route if towing a trailer.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_no_trailers_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Vehicles towing any trailer are banned past this sign.",
+      "image": "content/countries/gb/signs/no_trailers.png",
+      "options": [
+        "No towed caravans",
+        "No towed trailers",
+        "Vehicle length limit",
+        "No goods vehicles over weight shown"
+      ],
+      "optionImages": [
+        "no_caravans.png",
+        "no_trailers.png",
+        "length_limit.png",
+        "no_hgv_over_weight.png"
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: No towed trailers. Uncouple or take an alternative route if towing a trailer.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_speed_10_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (10 mph speed limit) mean?",
+      "image": "content/countries/gb/signs/speed_10.png",
+      "options": [
+        "You must not drive faster than 10 mph.",
+        "You must not drive faster than 20 mph.",
+        "You must drive at least 30 mph unless road conditions prevent it.",
+        "Residential street designed for people walking, playing, and cycling."
+      ],
+      "answer": 0,
+      "reason": "Rule 124: Keep very slow, usually near docks, car parks, or shared zones.",
+      "ruleIds": [
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "hcRule": "Rule 124"
+    },
+    {
+      "id": "sign_speed_10_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? You must not drive faster than 10 mph.",
+      "image": "content/countries/gb/signs/speed_10.png",
+      "options": [
+        "20 mph speed limit",
+        "Minimum speed 30 mph",
+        "10 mph speed limit",
+        "Home zone entry"
+      ],
+      "optionImages": [
+        "speed_20.png",
+        "min_speed_30.png",
+        "speed_10.png",
+        "home_zone_entry.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 124: 10 mph speed limit. Keep very slow, usually near docks, car parks, or shared zones.",
+      "ruleIds": [
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "hcRule": "Rule 124"
+    },
+    {
+      "id": "sign_single_track_road_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Single-track road ahead) mean?",
+      "image": "content/countries/gb/signs/single_track_road.png",
+      "options": [
+        "Shows a passing place where you can pull in or wait for oncoming traffic.",
+        "Single-track road with passing places ahead.",
+        "Widened bay on a narrow single-track road for vehicles to pass.",
+        "The road becomes narrower on both sides ahead."
+      ],
+      "answer": 1,
+      "reason": "Rule 156: Drive slowly so you can stop before a passing place.",
+      "ruleIds": [
+        "GB.RUR.SINGLE_TRACK"
+      ],
+      "hcRule": "Rule 156"
+    },
+    {
+      "id": "sign_single_track_road_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Single-track road with passing places ahead.",
+      "image": "content/countries/gb/signs/single_track_road.png",
+      "options": [
+        "Passing place on single-track road",
+        "Passing place on single-track road",
+        "Road narrows on both sides",
+        "Single-track road ahead"
+      ],
+      "optionImages": [
+        "passing_place_ahead.png",
+        "passing_place_white.png",
+        "road_narrows_both.png",
+        "single_track_road.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 156: Single-track road ahead. Drive slowly so you can stop before a passing place.",
+      "ruleIds": [
+        "GB.RUR.SINGLE_TRACK"
+      ],
+      "hcRule": "Rule 156"
+    },
+    {
+      "id": "sign_passing_place_ahead_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Passing place on single-track road) mean?",
+      "image": "content/countries/gb/signs/passing_place_ahead.png",
+      "options": [
+        "Widened bay on a narrow single-track road for vehicles to pass.",
+        "Shows a passing place where you can pull in or wait for oncoming traffic.",
+        "Single-track road with passing places ahead.",
+        "Off-road lay-by ahead where you can stop safely off the road."
+      ],
+      "answer": 1,
+      "reason": "Rule 156: Never park in a passing place; use it only to let traffic pass.",
+      "ruleIds": [
+        "GB.RUR.SINGLE_TRACK"
+      ],
+      "hcRule": "Rule 156"
+    },
+    {
+      "id": "sign_passing_place_ahead_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Shows a passing place where you can pull in or wait for oncoming traffic.",
+      "image": "content/countries/gb/signs/passing_place_ahead.png",
+      "options": [
+        "Passing place on single-track road",
+        "Single-track road ahead",
+        "Lay-by ahead",
+        "Passing place on single-track road"
+      ],
+      "optionImages": [
+        "passing_place_white.png",
+        "single_track_road.png",
+        "layby_ahead.png",
+        "passing_place_ahead.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 156: Passing place on single-track road. Never park in a passing place; use it only to let traffic pass.",
+      "ruleIds": [
+        "GB.RUR.SINGLE_TRACK"
+      ],
+      "hcRule": "Rule 156"
+    },
+    {
+      "id": "sign_unsuitable_for_hgv_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Unsuitable for heavy goods vehicles) mean?",
+      "image": "content/countries/gb/signs/unsuitable_for_hgv.png",
+      "options": [
+        "Advisory sign warning that the road is too narrow or weak for HGVs.",
+        "Heavy goods vehicles cannot get through this route.",
+        "Goods vehicles heavier than the weight shown must not enter.",
+        "Single-track road with passing places ahead."
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: Large vehicles should choose a better route.",
+      "ruleIds": [
+        "GB.RUR.SINGLE_TRACK"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_unsuitable_for_hgv_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Advisory sign warning that the road is too narrow or weak for HGVs.",
+      "image": "content/countries/gb/signs/unsuitable_for_hgv.png",
+      "options": [
+        "No through route for goods vehicles",
+        "No goods vehicles over weight shown",
+        "Unsuitable for heavy goods vehicles",
+        "Single-track road ahead"
+      ],
+      "optionImages": [
+        "no_through_for_hgv.png",
+        "no_hgv_over_weight.png",
+        "unsuitable_for_hgv.png",
+        "single_track_road.png"
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: Unsuitable for heavy goods vehicles. Large vehicles should choose a better route.",
+      "ruleIds": [
+        "GB.RUR.SINGLE_TRACK"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_no_through_for_hgv_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (No through route for goods vehicles) mean?",
+      "image": "content/countries/gb/signs/no_through_for_hgv.png",
+      "options": [
+        "Advisory sign warning that the road is too narrow or weak for HGVs.",
+        "Heavy goods vehicles cannot get through this route.",
+        "The road ahead is a dead end with no way through for vehicles.",
+        "Goods vehicles heavier than the weight shown must not enter."
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Goods drivers must turn back unless delivering locally.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_no_through_for_hgv_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Heavy goods vehicles cannot get through this route.",
+      "image": "content/countries/gb/signs/no_through_for_hgv.png",
+      "options": [
+        "Unsuitable for heavy goods vehicles",
+        "No through road (dead end)",
+        "No goods vehicles over weight shown",
+        "No through route for goods vehicles"
+      ],
+      "optionImages": [
+        "unsuitable_for_hgv.png",
+        "no_through_road.png",
+        "no_hgv_over_weight.png",
+        "no_through_for_hgv.png"
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: No through route for goods vehicles. Goods drivers must turn back unless delivering locally.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_end_dual_road_order_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (End of divided highway (single ahead)) mean?",
+      "image": "content/countries/gb/signs/end_dual_road_order.png",
+      "options": [
+        "The central reservation ends and two-way single-road traffic starts.",
+        "Divided highway merges back into single two-way road ahead.",
+        "A one-way street ends and two-way traffic begins ahead.",
+        "The road becomes narrower on both sides ahead."
+      ],
+      "answer": 1,
+      "reason": "Rule 137: Slow down and keep left as oncoming traffic will be beside you.",
+      "ruleIds": [
+        "GB.POS.KEEP_LEFT",
+        "GB.SPD.NATIONAL_LIMIT"
+      ],
+      "hcRule": "Rule 137"
+    },
+    {
+      "id": "sign_end_dual_road_order_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Divided highway merges back into single two-way road ahead.",
+      "image": "content/countries/gb/signs/end_dual_road_order.png",
+      "options": [
+        "Divided highway ends ahead",
+        "Two-way traffic straight ahead",
+        "Road narrows on both sides",
+        "End of divided highway (single ahead)"
+      ],
+      "optionImages": [
+        "dual_road_ends.png",
+        "two_way_traffic_ahead.png",
+        "road_narrows_both.png",
+        "end_dual_road_order.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 137: End of divided highway (single ahead). Slow down and keep left as oncoming traffic will be beside you.",
+      "ruleIds": [
+        "GB.POS.KEEP_LEFT",
+        "GB.SPD.NATIONAL_LIMIT"
+      ],
+      "hcRule": "Rule 137"
+    }
+  ]
+}

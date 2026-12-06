@@ -1,0 +1,429 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "signs_priority_and_narrow_roads",
+  "title": "[S\u00edgns: N\u00e1rr\u00f3w r\u00f3\u00e1ds, w\u00e9\u00edght l\u00edm\u00edts, \u00e1nd s\u00edngl\u00e9 tr\u00e1cks ~~~~~~~~~~~~~~~~~~~~~~]",
+  "questions": [
+    {
+      "id": "sign_weak_bridge_weight_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (W\u00e9\u00e1k br\u00eddg\u00e9 w\u00e9\u00edght l\u00edm\u00edt) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/weak_bridge_weight.png",
+      "options": [
+        "[V\u00e9h\u00edcl\u00e9s h\u00e9\u00e1v\u00ed\u00e9r th\u00e1n th\u00e9 l\u00edm\u00edt sh\u00f3wn m\u00fast n\u00f3t cr\u00f3ss th\u00eds w\u00e9\u00e1k br\u00eddg\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[V\u00e9h\u00edcl\u00e9s \u00f3v\u00e9r 7.5 t\u00f3nn\u00e9s m\u00e1x\u00edm\u00fam gr\u00f3ss w\u00e9\u00edght \u00e1r\u00e9 b\u00e1nn\u00e9d. ~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[V\u00e9h\u00edcl\u00e9s w\u00edth \u00e1n \u00e1xl\u00e9 w\u00e9\u00edght \u00e1b\u00f3v\u00e9 th\u00e9 l\u00edm\u00edt sh\u00f3wn m\u00fast n\u00f3t \u00e9nt\u00e9r. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[G\u00f3\u00f3ds v\u00e9h\u00edcl\u00e9s h\u00e9\u00e1v\u00ed\u00e9r th\u00e1n th\u00e9 w\u00e9\u00edght sh\u00f3wn m\u00fast n\u00f3t \u00e9nt\u00e9r. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: Ch\u00e9ck y\u00f3\u00far v\u00e9h\u00edcl\u00e9 w\u00e9\u00edght b\u00e9f\u00f3r\u00e9 cr\u00f3ss\u00edng th\u00e9 br\u00eddg\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_weak_bridge_weight_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? V\u00e9h\u00edcl\u00e9s h\u00e9\u00e1v\u00ed\u00e9r th\u00e1n th\u00e9 l\u00edm\u00edt sh\u00f3wn m\u00fast n\u00f3t cr\u00f3ss th\u00eds w\u00e9\u00e1k br\u00eddg\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/weak_bridge_weight.png",
+      "options": [
+        "[M\u00e1x\u00edm\u00fam gr\u00f3ss w\u00e9\u00edght 7.5 t\u00f3nn\u00e9s ~~~~~~~~~~~~~]",
+        "[\u00c1xl\u00e9 w\u00e9\u00edght l\u00edm\u00edt ~~~~~~~]",
+        "[W\u00e9\u00e1k br\u00eddg\u00e9 w\u00e9\u00edght l\u00edm\u00edt ~~~~~~~~~~]",
+        "[N\u00f3 g\u00f3\u00f3ds v\u00e9h\u00edcl\u00e9s \u00f3v\u00e9r w\u00e9\u00edght sh\u00f3wn ~~~~~~~~~~~~~~]"
+      ],
+      "optionImages": [
+        "weight_limit.png",
+        "axle_weight_limit.png",
+        "weak_bridge_weight.png",
+        "no_hgv_over_weight.png"
+      ],
+      "answer": 2,
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: W\u00e9\u00e1k br\u00eddg\u00e9 w\u00e9\u00edght l\u00edm\u00edt. Ch\u00e9ck y\u00f3\u00far v\u00e9h\u00edcl\u00e9 w\u00e9\u00edght b\u00e9f\u00f3r\u00e9 cr\u00f3ss\u00edng th\u00e9 br\u00eddg\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_axle_weight_limit_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (\u00c1xl\u00e9 w\u00e9\u00edght l\u00edm\u00edt) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/axle_weight_limit.png",
+      "options": [
+        "[V\u00e9h\u00edcl\u00e9s \u00f3v\u00e9r 7.5 t\u00f3nn\u00e9s m\u00e1x\u00edm\u00fam gr\u00f3ss w\u00e9\u00edght \u00e1r\u00e9 b\u00e1nn\u00e9d. ~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[V\u00e9h\u00edcl\u00e9s w\u00edth \u00e1n \u00e1xl\u00e9 w\u00e9\u00edght \u00e1b\u00f3v\u00e9 th\u00e9 l\u00edm\u00edt sh\u00f3wn m\u00fast n\u00f3t \u00e9nt\u00e9r. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[V\u00e9h\u00edcl\u00e9s h\u00e9\u00e1v\u00ed\u00e9r th\u00e1n th\u00e9 l\u00edm\u00edt sh\u00f3wn m\u00fast n\u00f3t cr\u00f3ss th\u00eds w\u00e9\u00e1k br\u00eddg\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[V\u00e9h\u00edcl\u00e9s \u00f3r c\u00f3mb\u00edn\u00e1t\u00ed\u00f3ns l\u00f3ng\u00e9r th\u00e1n sh\u00f3wn m\u00fast n\u00f3t \u00e9nt\u00e9r. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 1,
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: H\u00e9\u00e1vy g\u00f3\u00f3ds dr\u00edv\u00e9rs m\u00fast ch\u00e9ck \u00e1xl\u00e9 w\u00e9\u00edghts b\u00e9f\u00f3r\u00e9 \u00e9nt\u00e9r\u00edng. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_axle_weight_limit_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? V\u00e9h\u00edcl\u00e9s w\u00edth \u00e1n \u00e1xl\u00e9 w\u00e9\u00edght \u00e1b\u00f3v\u00e9 th\u00e9 l\u00edm\u00edt sh\u00f3wn m\u00fast n\u00f3t \u00e9nt\u00e9r. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/axle_weight_limit.png",
+      "options": [
+        "[M\u00e1x\u00edm\u00fam gr\u00f3ss w\u00e9\u00edght 7.5 t\u00f3nn\u00e9s ~~~~~~~~~~~~~]",
+        "[W\u00e9\u00e1k br\u00eddg\u00e9 w\u00e9\u00edght l\u00edm\u00edt ~~~~~~~~~~]",
+        "[V\u00e9h\u00edcl\u00e9 l\u00e9ngth l\u00edm\u00edt ~~~~~~~~]",
+        "[\u00c1xl\u00e9 w\u00e9\u00edght l\u00edm\u00edt ~~~~~~~]"
+      ],
+      "optionImages": [
+        "weight_limit.png",
+        "weak_bridge_weight.png",
+        "length_limit.png",
+        "axle_weight_limit.png"
+      ],
+      "answer": 3,
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: \u00c1xl\u00e9 w\u00e9\u00edght l\u00edm\u00edt. H\u00e9\u00e1vy g\u00f3\u00f3ds dr\u00edv\u00e9rs m\u00fast ch\u00e9ck \u00e1xl\u00e9 w\u00e9\u00edghts b\u00e9f\u00f3r\u00e9 \u00e9nt\u00e9r\u00edng. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_length_limit_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (V\u00e9h\u00edcl\u00e9 l\u00e9ngth l\u00edm\u00edt) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/length_limit.png",
+      "options": [
+        "[V\u00e9h\u00edcl\u00e9s w\u00edd\u00e9r th\u00e1n 6 f\u00e9\u00e9t 6 \u00ednch\u00e9s (\u00edncl\u00fad\u00edng m\u00edrr\u00f3rs) m\u00fast n\u00f3t \u00e9nt\u00e9r. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[V\u00e9h\u00edcl\u00e9s t\u00e1ll\u00e9r th\u00e1n th\u00e9 h\u00e9\u00edght sh\u00f3wn m\u00fast n\u00f3t p\u00e1ss \u00fand\u00e9r. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[V\u00e9h\u00edcl\u00e9s \u00f3r c\u00f3mb\u00edn\u00e1t\u00ed\u00f3ns l\u00f3ng\u00e9r th\u00e1n sh\u00f3wn m\u00fast n\u00f3t \u00e9nt\u00e9r. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[V\u00e9h\u00edcl\u00e9s t\u00f3w\u00edng \u00e1ny tr\u00e1\u00edl\u00e9r \u00e1r\u00e9 b\u00e1nn\u00e9d p\u00e1st th\u00eds s\u00edgn. ~~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 2,
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: L\u00f3ng v\u00e1ns, l\u00f3rr\u00ed\u00e9s, \u00f3r t\u00f3w\u00e9d tr\u00e1\u00edl\u00e9rs m\u00fast t\u00e1k\u00e9 \u00e1n\u00f3th\u00e9r r\u00f3\u00fat\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_length_limit_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? V\u00e9h\u00edcl\u00e9s \u00f3r c\u00f3mb\u00edn\u00e1t\u00ed\u00f3ns l\u00f3ng\u00e9r th\u00e1n sh\u00f3wn m\u00fast n\u00f3t \u00e9nt\u00e9r. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/length_limit.png",
+      "options": [
+        "[V\u00e9h\u00edcl\u00e9 l\u00e9ngth l\u00edm\u00edt ~~~~~~~~]",
+        "[W\u00eddth l\u00edm\u00edt 6 ft 6 \u00edn ~~~~~~~~~]",
+        "[H\u00e9\u00edght l\u00edm\u00edt 14 ft 6 \u00edn ~~~~~~~~~~]",
+        "[N\u00f3 t\u00f3w\u00e9d tr\u00e1\u00edl\u00e9rs ~~~~~~~]"
+      ],
+      "optionImages": [
+        "length_limit.png",
+        "width_limit.png",
+        "height_limit.png",
+        "no_trailers.png"
+      ],
+      "answer": 0,
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: V\u00e9h\u00edcl\u00e9 l\u00e9ngth l\u00edm\u00edt. L\u00f3ng v\u00e1ns, l\u00f3rr\u00ed\u00e9s, \u00f3r t\u00f3w\u00e9d tr\u00e1\u00edl\u00e9rs m\u00fast t\u00e1k\u00e9 \u00e1n\u00f3th\u00e9r r\u00f3\u00fat\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_no_trailers_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (N\u00f3 t\u00f3w\u00e9d tr\u00e1\u00edl\u00e9rs) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/no_trailers.png",
+      "options": [
+        "[V\u00e9h\u00edcl\u00e9s t\u00f3w\u00edng \u00e1 c\u00e1r\u00e1v\u00e1n \u00e1r\u00e9 n\u00f3t \u00e1ll\u00f3w\u00e9d p\u00e1st th\u00eds s\u00edgn. ~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[V\u00e9h\u00edcl\u00e9s \u00f3r c\u00f3mb\u00edn\u00e1t\u00ed\u00f3ns l\u00f3ng\u00e9r th\u00e1n sh\u00f3wn m\u00fast n\u00f3t \u00e9nt\u00e9r. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[G\u00f3\u00f3ds v\u00e9h\u00edcl\u00e9s h\u00e9\u00e1v\u00ed\u00e9r th\u00e1n th\u00e9 w\u00e9\u00edght sh\u00f3wn m\u00fast n\u00f3t \u00e9nt\u00e9r. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[V\u00e9h\u00edcl\u00e9s t\u00f3w\u00edng \u00e1ny tr\u00e1\u00edl\u00e9r \u00e1r\u00e9 b\u00e1nn\u00e9d p\u00e1st th\u00eds s\u00edgn. ~~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 3,
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: \u00danc\u00f3\u00fapl\u00e9 \u00f3r t\u00e1k\u00e9 \u00e1n \u00e1lt\u00e9rn\u00e1t\u00edv\u00e9 r\u00f3\u00fat\u00e9 \u00edf t\u00f3w\u00edng \u00e1 tr\u00e1\u00edl\u00e9r. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_no_trailers_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? V\u00e9h\u00edcl\u00e9s t\u00f3w\u00edng \u00e1ny tr\u00e1\u00edl\u00e9r \u00e1r\u00e9 b\u00e1nn\u00e9d p\u00e1st th\u00eds s\u00edgn. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/no_trailers.png",
+      "options": [
+        "[N\u00f3 t\u00f3w\u00e9d c\u00e1r\u00e1v\u00e1ns ~~~~~~~]",
+        "[N\u00f3 t\u00f3w\u00e9d tr\u00e1\u00edl\u00e9rs ~~~~~~~]",
+        "[V\u00e9h\u00edcl\u00e9 l\u00e9ngth l\u00edm\u00edt ~~~~~~~~]",
+        "[N\u00f3 g\u00f3\u00f3ds v\u00e9h\u00edcl\u00e9s \u00f3v\u00e9r w\u00e9\u00edght sh\u00f3wn ~~~~~~~~~~~~~~]"
+      ],
+      "optionImages": [
+        "no_caravans.png",
+        "no_trailers.png",
+        "length_limit.png",
+        "no_hgv_over_weight.png"
+      ],
+      "answer": 1,
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: N\u00f3 t\u00f3w\u00e9d tr\u00e1\u00edl\u00e9rs. \u00danc\u00f3\u00fapl\u00e9 \u00f3r t\u00e1k\u00e9 \u00e1n \u00e1lt\u00e9rn\u00e1t\u00edv\u00e9 r\u00f3\u00fat\u00e9 \u00edf t\u00f3w\u00edng \u00e1 tr\u00e1\u00edl\u00e9r. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_speed_10_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (10 mph sp\u00e9\u00e9d l\u00edm\u00edt) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/speed_10.png",
+      "options": [
+        "[Y\u00f3\u00fa m\u00fast n\u00f3t dr\u00edv\u00e9 f\u00e1st\u00e9r th\u00e1n 10 mph. ~~~~~~~~~~~~~~~~]",
+        "[Y\u00f3\u00fa m\u00fast n\u00f3t dr\u00edv\u00e9 f\u00e1st\u00e9r th\u00e1n 20 mph. ~~~~~~~~~~~~~~~~]",
+        "[Y\u00f3\u00fa m\u00fast dr\u00edv\u00e9 \u00e1t l\u00e9\u00e1st 30 mph \u00fanl\u00e9ss r\u00f3\u00e1d c\u00f3nd\u00edt\u00ed\u00f3ns pr\u00e9v\u00e9nt \u00edt. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[R\u00e9s\u00edd\u00e9nt\u00ed\u00e1l str\u00e9\u00e9t d\u00e9s\u00edgn\u00e9d f\u00f3r p\u00e9\u00f3pl\u00e9 w\u00e1lk\u00edng, pl\u00e1y\u00edng, \u00e1nd cycl\u00edng. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[R\u00fal\u00e9 124: K\u00e9\u00e9p v\u00e9ry sl\u00f3w, \u00fas\u00fa\u00e1lly n\u00e9\u00e1r d\u00f3cks, c\u00e1r p\u00e1rks, \u00f3r sh\u00e1r\u00e9d z\u00f3n\u00e9s. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "hcRule": "Rule 124"
+    },
+    {
+      "id": "sign_speed_10_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? Y\u00f3\u00fa m\u00fast n\u00f3t dr\u00edv\u00e9 f\u00e1st\u00e9r th\u00e1n 10 mph. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/speed_10.png",
+      "options": [
+        "[20 mph sp\u00e9\u00e9d l\u00edm\u00edt ~~~~~~~~]",
+        "[M\u00edn\u00edm\u00fam sp\u00e9\u00e9d 30 mph ~~~~~~~~]",
+        "[10 mph sp\u00e9\u00e9d l\u00edm\u00edt ~~~~~~~~]",
+        "[H\u00f3m\u00e9 z\u00f3n\u00e9 \u00e9ntry ~~~~~~]"
+      ],
+      "optionImages": [
+        "speed_20.png",
+        "min_speed_30.png",
+        "speed_10.png",
+        "home_zone_entry.png"
+      ],
+      "answer": 2,
+      "reason": "[R\u00fal\u00e9 124: 10 mph sp\u00e9\u00e9d l\u00edm\u00edt. K\u00e9\u00e9p v\u00e9ry sl\u00f3w, \u00fas\u00fa\u00e1lly n\u00e9\u00e1r d\u00f3cks, c\u00e1r p\u00e1rks, \u00f3r sh\u00e1r\u00e9d z\u00f3n\u00e9s. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "hcRule": "Rule 124"
+    },
+    {
+      "id": "sign_single_track_road_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (S\u00edngl\u00e9-tr\u00e1ck r\u00f3\u00e1d \u00e1h\u00e9\u00e1d) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/single_track_road.png",
+      "options": [
+        "[Sh\u00f3ws \u00e1 p\u00e1ss\u00edng pl\u00e1c\u00e9 wh\u00e9r\u00e9 y\u00f3\u00fa c\u00e1n p\u00fall \u00edn \u00f3r w\u00e1\u00edt f\u00f3r \u00f3nc\u00f3m\u00edng tr\u00e1ff\u00edc. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[S\u00edngl\u00e9-tr\u00e1ck r\u00f3\u00e1d w\u00edth p\u00e1ss\u00edng pl\u00e1c\u00e9s \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~]",
+        "[W\u00edd\u00e9n\u00e9d b\u00e1y \u00f3n \u00e1 n\u00e1rr\u00f3w s\u00edngl\u00e9-tr\u00e1ck r\u00f3\u00e1d f\u00f3r v\u00e9h\u00edcl\u00e9s t\u00f3 p\u00e1ss. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Th\u00e9 r\u00f3\u00e1d b\u00e9c\u00f3m\u00e9s n\u00e1rr\u00f3w\u00e9r \u00f3n b\u00f3th s\u00edd\u00e9s \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 1,
+      "reason": "[R\u00fal\u00e9 156: Dr\u00edv\u00e9 sl\u00f3wly s\u00f3 y\u00f3\u00fa c\u00e1n st\u00f3p b\u00e9f\u00f3r\u00e9 \u00e1 p\u00e1ss\u00edng pl\u00e1c\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.RUR.SINGLE_TRACK"
+      ],
+      "hcRule": "Rule 156"
+    },
+    {
+      "id": "sign_single_track_road_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? S\u00edngl\u00e9-tr\u00e1ck r\u00f3\u00e1d w\u00edth p\u00e1ss\u00edng pl\u00e1c\u00e9s \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/single_track_road.png",
+      "options": [
+        "[P\u00e1ss\u00edng pl\u00e1c\u00e9 \u00f3n s\u00edngl\u00e9-tr\u00e1ck r\u00f3\u00e1d ~~~~~~~~~~~~~~]",
+        "[P\u00e1ss\u00edng pl\u00e1c\u00e9 \u00f3n s\u00edngl\u00e9-tr\u00e1ck r\u00f3\u00e1d ~~~~~~~~~~~~~~]",
+        "[R\u00f3\u00e1d n\u00e1rr\u00f3ws \u00f3n b\u00f3th s\u00edd\u00e9s ~~~~~~~~~~~]",
+        "[S\u00edngl\u00e9-tr\u00e1ck r\u00f3\u00e1d \u00e1h\u00e9\u00e1d ~~~~~~~~~~]"
+      ],
+      "optionImages": [
+        "passing_place_ahead.png",
+        "passing_place_white.png",
+        "road_narrows_both.png",
+        "single_track_road.png"
+      ],
+      "answer": 3,
+      "reason": "[R\u00fal\u00e9 156: S\u00edngl\u00e9-tr\u00e1ck r\u00f3\u00e1d \u00e1h\u00e9\u00e1d. Dr\u00edv\u00e9 sl\u00f3wly s\u00f3 y\u00f3\u00fa c\u00e1n st\u00f3p b\u00e9f\u00f3r\u00e9 \u00e1 p\u00e1ss\u00edng pl\u00e1c\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.RUR.SINGLE_TRACK"
+      ],
+      "hcRule": "Rule 156"
+    },
+    {
+      "id": "sign_passing_place_ahead_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (P\u00e1ss\u00edng pl\u00e1c\u00e9 \u00f3n s\u00edngl\u00e9-tr\u00e1ck r\u00f3\u00e1d) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/passing_place_ahead.png",
+      "options": [
+        "[W\u00edd\u00e9n\u00e9d b\u00e1y \u00f3n \u00e1 n\u00e1rr\u00f3w s\u00edngl\u00e9-tr\u00e1ck r\u00f3\u00e1d f\u00f3r v\u00e9h\u00edcl\u00e9s t\u00f3 p\u00e1ss. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Sh\u00f3ws \u00e1 p\u00e1ss\u00edng pl\u00e1c\u00e9 wh\u00e9r\u00e9 y\u00f3\u00fa c\u00e1n p\u00fall \u00edn \u00f3r w\u00e1\u00edt f\u00f3r \u00f3nc\u00f3m\u00edng tr\u00e1ff\u00edc. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[S\u00edngl\u00e9-tr\u00e1ck r\u00f3\u00e1d w\u00edth p\u00e1ss\u00edng pl\u00e1c\u00e9s \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~]",
+        "[\u00d3ff-r\u00f3\u00e1d l\u00e1y-by \u00e1h\u00e9\u00e1d wh\u00e9r\u00e9 y\u00f3\u00fa c\u00e1n st\u00f3p s\u00e1f\u00e9ly \u00f3ff th\u00e9 r\u00f3\u00e1d. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 1,
+      "reason": "[R\u00fal\u00e9 156: N\u00e9v\u00e9r p\u00e1rk \u00edn \u00e1 p\u00e1ss\u00edng pl\u00e1c\u00e9; \u00fas\u00e9 \u00edt \u00f3nly t\u00f3 l\u00e9t tr\u00e1ff\u00edc p\u00e1ss. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.RUR.SINGLE_TRACK"
+      ],
+      "hcRule": "Rule 156"
+    },
+    {
+      "id": "sign_passing_place_ahead_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? Sh\u00f3ws \u00e1 p\u00e1ss\u00edng pl\u00e1c\u00e9 wh\u00e9r\u00e9 y\u00f3\u00fa c\u00e1n p\u00fall \u00edn \u00f3r w\u00e1\u00edt f\u00f3r \u00f3nc\u00f3m\u00edng tr\u00e1ff\u00edc. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/passing_place_ahead.png",
+      "options": [
+        "[P\u00e1ss\u00edng pl\u00e1c\u00e9 \u00f3n s\u00edngl\u00e9-tr\u00e1ck r\u00f3\u00e1d ~~~~~~~~~~~~~~]",
+        "[S\u00edngl\u00e9-tr\u00e1ck r\u00f3\u00e1d \u00e1h\u00e9\u00e1d ~~~~~~~~~~]",
+        "[L\u00e1y-by \u00e1h\u00e9\u00e1d ~~~~~]",
+        "[P\u00e1ss\u00edng pl\u00e1c\u00e9 \u00f3n s\u00edngl\u00e9-tr\u00e1ck r\u00f3\u00e1d ~~~~~~~~~~~~~~]"
+      ],
+      "optionImages": [
+        "passing_place_white.png",
+        "single_track_road.png",
+        "layby_ahead.png",
+        "passing_place_ahead.png"
+      ],
+      "answer": 3,
+      "reason": "[R\u00fal\u00e9 156: P\u00e1ss\u00edng pl\u00e1c\u00e9 \u00f3n s\u00edngl\u00e9-tr\u00e1ck r\u00f3\u00e1d. N\u00e9v\u00e9r p\u00e1rk \u00edn \u00e1 p\u00e1ss\u00edng pl\u00e1c\u00e9; \u00fas\u00e9 \u00edt \u00f3nly t\u00f3 l\u00e9t tr\u00e1ff\u00edc p\u00e1ss. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.RUR.SINGLE_TRACK"
+      ],
+      "hcRule": "Rule 156"
+    },
+    {
+      "id": "sign_unsuitable_for_hgv_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (\u00dans\u00fa\u00edt\u00e1bl\u00e9 f\u00f3r h\u00e9\u00e1vy g\u00f3\u00f3ds v\u00e9h\u00edcl\u00e9s) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/unsuitable_for_hgv.png",
+      "options": [
+        "[\u00c1dv\u00eds\u00f3ry s\u00edgn w\u00e1rn\u00edng th\u00e1t th\u00e9 r\u00f3\u00e1d \u00eds t\u00f3\u00f3 n\u00e1rr\u00f3w \u00f3r w\u00e9\u00e1k f\u00f3r HGVs. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[H\u00e9\u00e1vy g\u00f3\u00f3ds v\u00e9h\u00edcl\u00e9s c\u00e1nn\u00f3t g\u00e9t thr\u00f3\u00fagh th\u00eds r\u00f3\u00fat\u00e9. ~~~~~~~~~~~~~~~~~~~~~]",
+        "[G\u00f3\u00f3ds v\u00e9h\u00edcl\u00e9s h\u00e9\u00e1v\u00ed\u00e9r th\u00e1n th\u00e9 w\u00e9\u00edght sh\u00f3wn m\u00fast n\u00f3t \u00e9nt\u00e9r. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[S\u00edngl\u00e9-tr\u00e1ck r\u00f3\u00e1d w\u00edth p\u00e1ss\u00edng pl\u00e1c\u00e9s \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: L\u00e1rg\u00e9 v\u00e9h\u00edcl\u00e9s sh\u00f3\u00fald ch\u00f3\u00f3s\u00e9 \u00e1 b\u00e9tt\u00e9r r\u00f3\u00fat\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.RUR.SINGLE_TRACK"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_unsuitable_for_hgv_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? \u00c1dv\u00eds\u00f3ry s\u00edgn w\u00e1rn\u00edng th\u00e1t th\u00e9 r\u00f3\u00e1d \u00eds t\u00f3\u00f3 n\u00e1rr\u00f3w \u00f3r w\u00e9\u00e1k f\u00f3r HGVs. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/unsuitable_for_hgv.png",
+      "options": [
+        "[N\u00f3 thr\u00f3\u00fagh r\u00f3\u00fat\u00e9 f\u00f3r g\u00f3\u00f3ds v\u00e9h\u00edcl\u00e9s ~~~~~~~~~~~~~~]",
+        "[N\u00f3 g\u00f3\u00f3ds v\u00e9h\u00edcl\u00e9s \u00f3v\u00e9r w\u00e9\u00edght sh\u00f3wn ~~~~~~~~~~~~~~]",
+        "[\u00dans\u00fa\u00edt\u00e1bl\u00e9 f\u00f3r h\u00e9\u00e1vy g\u00f3\u00f3ds v\u00e9h\u00edcl\u00e9s ~~~~~~~~~~~~~~]",
+        "[S\u00edngl\u00e9-tr\u00e1ck r\u00f3\u00e1d \u00e1h\u00e9\u00e1d ~~~~~~~~~~]"
+      ],
+      "optionImages": [
+        "no_through_for_hgv.png",
+        "no_hgv_over_weight.png",
+        "unsuitable_for_hgv.png",
+        "single_track_road.png"
+      ],
+      "answer": 2,
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: \u00dans\u00fa\u00edt\u00e1bl\u00e9 f\u00f3r h\u00e9\u00e1vy g\u00f3\u00f3ds v\u00e9h\u00edcl\u00e9s. L\u00e1rg\u00e9 v\u00e9h\u00edcl\u00e9s sh\u00f3\u00fald ch\u00f3\u00f3s\u00e9 \u00e1 b\u00e9tt\u00e9r r\u00f3\u00fat\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.RUR.SINGLE_TRACK"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_no_through_for_hgv_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (N\u00f3 thr\u00f3\u00fagh r\u00f3\u00fat\u00e9 f\u00f3r g\u00f3\u00f3ds v\u00e9h\u00edcl\u00e9s) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/no_through_for_hgv.png",
+      "options": [
+        "[\u00c1dv\u00eds\u00f3ry s\u00edgn w\u00e1rn\u00edng th\u00e1t th\u00e9 r\u00f3\u00e1d \u00eds t\u00f3\u00f3 n\u00e1rr\u00f3w \u00f3r w\u00e9\u00e1k f\u00f3r HGVs. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[H\u00e9\u00e1vy g\u00f3\u00f3ds v\u00e9h\u00edcl\u00e9s c\u00e1nn\u00f3t g\u00e9t thr\u00f3\u00fagh th\u00eds r\u00f3\u00fat\u00e9. ~~~~~~~~~~~~~~~~~~~~~]",
+        "[Th\u00e9 r\u00f3\u00e1d \u00e1h\u00e9\u00e1d \u00eds \u00e1 d\u00e9\u00e1d \u00e9nd w\u00edth n\u00f3 w\u00e1y thr\u00f3\u00fagh f\u00f3r v\u00e9h\u00edcl\u00e9s. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[G\u00f3\u00f3ds v\u00e9h\u00edcl\u00e9s h\u00e9\u00e1v\u00ed\u00e9r th\u00e1n th\u00e9 w\u00e9\u00edght sh\u00f3wn m\u00fast n\u00f3t \u00e9nt\u00e9r. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 1,
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: G\u00f3\u00f3ds dr\u00edv\u00e9rs m\u00fast t\u00farn b\u00e1ck \u00fanl\u00e9ss d\u00e9l\u00edv\u00e9r\u00edng l\u00f3c\u00e1lly. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_no_through_for_hgv_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? H\u00e9\u00e1vy g\u00f3\u00f3ds v\u00e9h\u00edcl\u00e9s c\u00e1nn\u00f3t g\u00e9t thr\u00f3\u00fagh th\u00eds r\u00f3\u00fat\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/no_through_for_hgv.png",
+      "options": [
+        "[\u00dans\u00fa\u00edt\u00e1bl\u00e9 f\u00f3r h\u00e9\u00e1vy g\u00f3\u00f3ds v\u00e9h\u00edcl\u00e9s ~~~~~~~~~~~~~~]",
+        "[N\u00f3 thr\u00f3\u00fagh r\u00f3\u00e1d (d\u00e9\u00e1d \u00e9nd) ~~~~~~~~~~~]",
+        "[N\u00f3 g\u00f3\u00f3ds v\u00e9h\u00edcl\u00e9s \u00f3v\u00e9r w\u00e9\u00edght sh\u00f3wn ~~~~~~~~~~~~~~]",
+        "[N\u00f3 thr\u00f3\u00fagh r\u00f3\u00fat\u00e9 f\u00f3r g\u00f3\u00f3ds v\u00e9h\u00edcl\u00e9s ~~~~~~~~~~~~~~]"
+      ],
+      "optionImages": [
+        "unsuitable_for_hgv.png",
+        "no_through_road.png",
+        "no_hgv_over_weight.png",
+        "no_through_for_hgv.png"
+      ],
+      "answer": 3,
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: N\u00f3 thr\u00f3\u00fagh r\u00f3\u00fat\u00e9 f\u00f3r g\u00f3\u00f3ds v\u00e9h\u00edcl\u00e9s. G\u00f3\u00f3ds dr\u00edv\u00e9rs m\u00fast t\u00farn b\u00e1ck \u00fanl\u00e9ss d\u00e9l\u00edv\u00e9r\u00edng l\u00f3c\u00e1lly. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_end_dual_road_order_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (\u00c9nd \u00f3f d\u00edv\u00edd\u00e9d h\u00edghw\u00e1y (s\u00edngl\u00e9 \u00e1h\u00e9\u00e1d)) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/end_dual_road_order.png",
+      "options": [
+        "[Th\u00e9 c\u00e9ntr\u00e1l r\u00e9s\u00e9rv\u00e1t\u00ed\u00f3n \u00e9nds \u00e1nd tw\u00f3-w\u00e1y s\u00edngl\u00e9-r\u00f3\u00e1d tr\u00e1ff\u00edc st\u00e1rts. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[D\u00edv\u00edd\u00e9d h\u00edghw\u00e1y m\u00e9rg\u00e9s b\u00e1ck \u00ednt\u00f3 s\u00edngl\u00e9 tw\u00f3-w\u00e1y r\u00f3\u00e1d \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[\u00c1 \u00f3n\u00e9-w\u00e1y str\u00e9\u00e9t \u00e9nds \u00e1nd tw\u00f3-w\u00e1y tr\u00e1ff\u00edc b\u00e9g\u00edns \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Th\u00e9 r\u00f3\u00e1d b\u00e9c\u00f3m\u00e9s n\u00e1rr\u00f3w\u00e9r \u00f3n b\u00f3th s\u00edd\u00e9s \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 1,
+      "reason": "[R\u00fal\u00e9 137: Sl\u00f3w d\u00f3wn \u00e1nd k\u00e9\u00e9p l\u00e9ft \u00e1s \u00f3nc\u00f3m\u00edng tr\u00e1ff\u00edc w\u00edll b\u00e9 b\u00e9s\u00edd\u00e9 y\u00f3\u00fa. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.POS.KEEP_LEFT",
+        "GB.SPD.NATIONAL_LIMIT"
+      ],
+      "hcRule": "Rule 137"
+    },
+    {
+      "id": "sign_end_dual_road_order_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? D\u00edv\u00edd\u00e9d h\u00edghw\u00e1y m\u00e9rg\u00e9s b\u00e1ck \u00ednt\u00f3 s\u00edngl\u00e9 tw\u00f3-w\u00e1y r\u00f3\u00e1d \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/end_dual_road_order.png",
+      "options": [
+        "[D\u00edv\u00edd\u00e9d h\u00edghw\u00e1y \u00e9nds \u00e1h\u00e9\u00e1d ~~~~~~~~~~~]",
+        "[Tw\u00f3-w\u00e1y tr\u00e1ff\u00edc str\u00e1\u00edght \u00e1h\u00e9\u00e1d ~~~~~~~~~~~~]",
+        "[R\u00f3\u00e1d n\u00e1rr\u00f3ws \u00f3n b\u00f3th s\u00edd\u00e9s ~~~~~~~~~~~]",
+        "[\u00c9nd \u00f3f d\u00edv\u00edd\u00e9d h\u00edghw\u00e1y (s\u00edngl\u00e9 \u00e1h\u00e9\u00e1d) ~~~~~~~~~~~~~~~]"
+      ],
+      "optionImages": [
+        "dual_road_ends.png",
+        "two_way_traffic_ahead.png",
+        "road_narrows_both.png",
+        "end_dual_road_order.png"
+      ],
+      "answer": 3,
+      "reason": "[R\u00fal\u00e9 137: \u00c9nd \u00f3f d\u00edv\u00edd\u00e9d h\u00edghw\u00e1y (s\u00edngl\u00e9 \u00e1h\u00e9\u00e1d). Sl\u00f3w d\u00f3wn \u00e1nd k\u00e9\u00e9p l\u00e9ft \u00e1s \u00f3nc\u00f3m\u00edng tr\u00e1ff\u00edc w\u00edll b\u00e9 b\u00e9s\u00edd\u00e9 y\u00f3\u00fa. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.POS.KEEP_LEFT",
+        "GB.SPD.NATIONAL_LIMIT"
+      ],
+      "hcRule": "Rule 137"
+    }
+  ]
+}

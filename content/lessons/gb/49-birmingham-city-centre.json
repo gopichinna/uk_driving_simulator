@@ -7,7 +7,7 @@
   "titleKey": "lesson.gb-s4-49-birmingham-city-centre.title",
   "difficulty": 2,
   "estimatedMinutes": 8,
-  "summary": "Handle bus lanes, cycle lanes, crossings, and ring-road sections in Birmingham.",
+  "summary": "Handle bus lanes, cycle lanes, crossings, and ring-road sections in Coventry.",
   "freeTier": false,
   "learnCard": {
     "blocks": [
@@ -33,9 +33,9 @@
   "scenarios": [
     {
       "id": "s4_49_bham_bus_cycle",
-      "course": "birmingham-centre",
+      "course": "coventry",
       "anchor": "start",
-      "goal": "Keep out of active bus lanes and solid cycle lanes in Birmingham.",
+      "goal": "Keep out of active bus lanes and solid cycle lanes in Coventry.",
       "rulesJudged": [
         "GB.BUS.LANE_HOURS",
         "GB.VRU.CYCLE_LANE_SOLID",
@@ -57,8 +57,8 @@
     },
     {
       "id": "s4_49_bham_crossings",
-      "course": "birmingham-centre",
-      "anchor": "join",
+      "course": "coventry",
+      "anchor": "start",
       "goal": "Stop cleanly at red crossing lights and give way at zebra crossings.",
       "rulesJudged": [
         "GB.XNG.LIGHT_CROSSINGS",
@@ -81,9 +81,9 @@
     },
     {
       "id": "s4_49_bham_city_loop",
-      "course": "birmingham-centre",
+      "course": "coventry",
       "anchor": "start",
-      "goal": "Keep left on Birmingham ring-road sections and hold your roundabout lane.",
+      "goal": "Keep left on Coventry ring-road sections and hold your roundabout lane.",
       "rulesJudged": [
         "GB.POS.DUAL_KEEP_LEFT",
         "GB.RBT.STAY_IN_LANE",

@@ -1,0 +1,435 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "signs_traffic_light_signals",
+  "title": "Signs: Traffic lights and crossing signals",
+  "questions": [
+    {
+      "id": "sign_light_red_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Traffic light: steady red) mean?",
+      "image": "content/countries/gb/signs/light_red.png",
+      "options": [
+        "Red and amber together also mean stop; green will show next.",
+        "Amber means stop unless you are too close to stop safely.",
+        "Red means stop and wait behind the white stop line.",
+        "A red cross above a lane means the lane is closed."
+      ],
+      "answer": 2,
+      "reason": "Rule 175: Stop behind the line and wait for green.",
+      "ruleIds": [
+        "GB.TL.RED",
+        "GB.TL.NO_TURN_ON_RED"
+      ],
+      "hcRule": "Rule 175"
+    },
+    {
+      "id": "sign_light_red_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Red means stop and wait behind the white stop line.",
+      "image": "content/countries/gb/signs/light_red.png",
+      "options": [
+        "Traffic light: steady red",
+        "Traffic light: red and amber together",
+        "Traffic light: steady amber",
+        "Motorway Red X: lane closed"
+      ],
+      "optionImages": [
+        "light_red.png",
+        "light_red_amber.png",
+        "light_amber.png",
+        "mwy_red_x.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 175: Traffic light: steady red. Stop behind the line and wait for green.",
+      "ruleIds": [
+        "GB.TL.RED",
+        "GB.TL.NO_TURN_ON_RED"
+      ],
+      "hcRule": "Rule 175"
+    },
+    {
+      "id": "sign_light_red_amber_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Traffic light: red and amber together) mean?",
+      "image": "content/countries/gb/signs/light_red_amber.png",
+      "options": [
+        "Red means stop and wait behind the white stop line.",
+        "Amber means stop unless you are too close to stop safely.",
+        "Red and amber together also mean stop; green will show next.",
+        "Green means you may go on if the way is clear."
+      ],
+      "answer": 2,
+      "reason": "Rule 175: Wait behind the line until the green light shows.",
+      "ruleIds": [
+        "GB.TL.RED_AMBER"
+      ],
+      "hcRule": "Rule 175"
+    },
+    {
+      "id": "sign_light_red_amber_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Red and amber together also mean stop; green will show next.",
+      "image": "content/countries/gb/signs/light_red_amber.png",
+      "options": [
+        "Traffic light: red and amber together",
+        "Traffic light: steady red",
+        "Traffic light: steady amber",
+        "Traffic light: steady green"
+      ],
+      "optionImages": [
+        "light_red_amber.png",
+        "light_red.png",
+        "light_amber.png",
+        "light_green.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 175: Traffic light: red and amber together. Wait behind the line until the green light shows.",
+      "ruleIds": [
+        "GB.TL.RED_AMBER"
+      ],
+      "hcRule": "Rule 175"
+    },
+    {
+      "id": "sign_light_green_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Traffic light: steady green) mean?",
+      "image": "content/countries/gb/signs/light_green.png",
+      "options": [
+        "You may go in the direction of the green arrow even if red shows.",
+        "Green means you may go on if the way is clear.",
+        "Red and amber together also mean stop; green will show next.",
+        "Amber means stop unless you are too close to stop safely."
+      ],
+      "answer": 1,
+      "reason": "Rule 175: Check the junction is clear and watch for pedestrians before going.",
+      "ruleIds": [
+        "GB.TL.CLEAR_JUNCTION",
+        "GB.JCT.H2_PEDESTRIANS"
+      ],
+      "hcRule": "Rule 175"
+    },
+    {
+      "id": "sign_light_green_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Green means you may go on if the way is clear.",
+      "image": "content/countries/gb/signs/light_green.png",
+      "options": [
+        "Green filter arrow",
+        "Traffic light: red and amber together",
+        "Traffic light: steady amber",
+        "Traffic light: steady green"
+      ],
+      "optionImages": [
+        "light_green_arrow.png",
+        "light_red_amber.png",
+        "light_amber.png",
+        "light_green.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 175: Traffic light: steady green. Check the junction is clear and watch for pedestrians before going.",
+      "ruleIds": [
+        "GB.TL.CLEAR_JUNCTION",
+        "GB.JCT.H2_PEDESTRIANS"
+      ],
+      "hcRule": "Rule 175"
+    },
+    {
+      "id": "sign_light_amber_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Traffic light: steady amber) mean?",
+      "image": "content/countries/gb/signs/light_amber.png",
+      "options": [
+        "Amber means stop unless you are too close to stop safely.",
+        "Red and amber together also mean stop; green will show next.",
+        "Red means stop and wait behind the white stop line.",
+        "Warns of a hazard or slow traffic ahead on the motorway."
+      ],
+      "answer": 0,
+      "reason": "Rule 175: Stop smoothly unless stopping would cause a crash.",
+      "ruleIds": [
+        "GB.TL.AMBER"
+      ],
+      "hcRule": "Rule 175"
+    },
+    {
+      "id": "sign_light_amber_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Amber means stop unless you are too close to stop safely.",
+      "image": "content/countries/gb/signs/light_amber.png",
+      "options": [
+        "Traffic light: red and amber together",
+        "Traffic light: steady red",
+        "Traffic light: steady amber",
+        "Flashing amber lights on motorway"
+      ],
+      "optionImages": [
+        "light_red_amber.png",
+        "light_red.png",
+        "light_amber.png",
+        "mwy_amber_flash.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 175: Traffic light: steady amber. Stop smoothly unless stopping would cause a crash.",
+      "ruleIds": [
+        "GB.TL.AMBER"
+      ],
+      "hcRule": "Rule 175"
+    },
+    {
+      "id": "sign_light_green_arrow_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Green filter arrow) mean?",
+      "image": "content/countries/gb/signs/light_green_arrow.png",
+      "options": [
+        "You may go in the direction of the green arrow even if red shows.",
+        "Green means you may go on if the way is clear.",
+        "You must turn left in the direction of the arrow.",
+        "The lane beneath this green arrow is open to traffic."
+      ],
+      "answer": 0,
+      "reason": "Rule 177: Check the lane is clear and follow the arrow direction only.",
+      "ruleIds": [
+        "GB.TL.FILTER_ARROW"
+      ],
+      "hcRule": "Rule 177"
+    },
+    {
+      "id": "sign_light_green_arrow_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? You may go in the direction of the green arrow even if red shows.",
+      "image": "content/countries/gb/signs/light_green_arrow.png",
+      "options": [
+        "Traffic light: steady green",
+        "Turn left only",
+        "Green filter arrow",
+        "Green downward arrow: lane open"
+      ],
+      "optionImages": [
+        "light_green.png",
+        "turn_left_only.png",
+        "light_green_arrow.png",
+        "lane_open_green_arrow.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 177: Green filter arrow. Check the lane is clear and follow the arrow direction only.",
+      "ruleIds": [
+        "GB.TL.FILTER_ARROW"
+      ],
+      "hcRule": "Rule 177"
+    },
+    {
+      "id": "sign_ped_red_man_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Pedestrian signal: red standing figure) mean?",
+      "image": "content/countries/gb/signs/ped_red_man.png",
+      "options": [
+        "Pedestrians may cross, after checking that traffic has stopped.",
+        "Puffin and toucan crossings show the red/green man on the near-side box.",
+        "Pedestrians must not start crossing the road.",
+        "Red means stop and wait behind the white stop line."
+      ],
+      "answer": 2,
+      "reason": "Rule 18: Wait on the pavement until the green figure lights up.",
+      "ruleIds": [
+        "GB.XNG.LIGHT_CROSSINGS"
+      ],
+      "hcRule": "Rule 18"
+    },
+    {
+      "id": "sign_ped_red_man_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Pedestrians must not start crossing the road.",
+      "image": "content/countries/gb/signs/ped_red_man.png",
+      "options": [
+        "Pedestrian signal: red standing figure",
+        "Pedestrian signal: green walking figure",
+        "Puffin or toucan crossing WAIT box",
+        "Traffic light: steady red"
+      ],
+      "optionImages": [
+        "ped_red_man.png",
+        "ped_green_man.png",
+        "puffin_wait_box.png",
+        "light_red.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 18: Pedestrian signal: red standing figure. Wait on the pavement until the green figure lights up.",
+      "ruleIds": [
+        "GB.XNG.LIGHT_CROSSINGS"
+      ],
+      "hcRule": "Rule 18"
+    },
+    {
+      "id": "sign_ped_green_man_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Pedestrian signal: green walking figure) mean?",
+      "image": "content/countries/gb/signs/ped_green_man.png",
+      "options": [
+        "Pedestrians must not start crossing the road.",
+        "Puffin and toucan crossings show the red/green man on the near-side box.",
+        "Pedestrians may cross, after checking that traffic has stopped.",
+        "Green means you may go on if the way is clear."
+      ],
+      "answer": 2,
+      "reason": "Rule 19: Look both ways to confirm vehicles have stopped before crossing.",
+      "ruleIds": [
+        "GB.XNG.LIGHT_CROSSINGS",
+        "GB.VRU.HIERARCHY"
+      ],
+      "hcRule": "Rule 19"
+    },
+    {
+      "id": "sign_ped_green_man_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Pedestrians may cross, after checking that traffic has stopped.",
+      "image": "content/countries/gb/signs/ped_green_man.png",
+      "options": [
+        "Pedestrian signal: green walking figure",
+        "Pedestrian signal: red standing figure",
+        "Puffin or toucan crossing WAIT box",
+        "Traffic light: steady green"
+      ],
+      "optionImages": [
+        "ped_green_man.png",
+        "ped_red_man.png",
+        "puffin_wait_box.png",
+        "light_green.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 19: Pedestrian signal: green walking figure. Look both ways to confirm vehicles have stopped before crossing.",
+      "ruleIds": [
+        "GB.XNG.LIGHT_CROSSINGS",
+        "GB.VRU.HIERARCHY"
+      ],
+      "hcRule": "Rule 19"
+    },
+    {
+      "id": "sign_puffin_wait_box_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Puffin or toucan crossing WAIT box) mean?",
+      "image": "content/countries/gb/signs/puffin_wait_box.png",
+      "options": [
+        "Pedestrians must not start crossing the road.",
+        "Puffin and toucan crossings show the red/green man on the near-side box.",
+        "Pedestrians may cross, after checking that traffic has stopped.",
+        "Crossing with kerb sensors that holds red until people finish crossing."
+      ],
+      "answer": 1,
+      "reason": "Rule 24: Press the button, watch the near-side box, and wait for green.",
+      "ruleIds": [
+        "GB.XNG.LIGHT_CROSSINGS"
+      ],
+      "hcRule": "Rule 24"
+    },
+    {
+      "id": "sign_puffin_wait_box_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Puffin and toucan crossings show the red/green man on the near-side box.",
+      "image": "content/countries/gb/signs/puffin_wait_box.png",
+      "options": [
+        "Pedestrian signal: red standing figure",
+        "Pedestrian signal: green walking figure",
+        "Puffin crossing (sensor controlled)",
+        "Puffin or toucan crossing WAIT box"
+      ],
+      "optionImages": [
+        "ped_red_man.png",
+        "ped_green_man.png",
+        "puffin_crossing_sign.png",
+        "puffin_wait_box.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 24: Puffin or toucan crossing WAIT box. Press the button, watch the near-side box, and wait for green.",
+      "ruleIds": [
+        "GB.XNG.LIGHT_CROSSINGS"
+      ],
+      "hcRule": "Rule 24"
+    },
+    {
+      "id": "sign_cycle_traffic_light_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Cycle traffic light aspect) mean?",
+      "image": "content/countries/gb/signs/cycle_traffic_light.png",
+      "options": [
+        "Dedicated red, amber, and green cycle-shaped lights for cyclists.",
+        "You may go in the direction of the green arrow even if red shows.",
+        "Route reserved strictly for pedal cyclists.",
+        "White vertical bar lets buses go; horizontal bar means buses must stop."
+      ],
+      "answer": 0,
+      "reason": "Rule 175: Cyclists obey the cycle lights; motor drivers obey main lights.",
+      "ruleIds": [
+        "GB.TL.ASL",
+        "GB.VRU.PASS_CYCLIST"
+      ],
+      "hcRule": "Rule 175"
+    },
+    {
+      "id": "sign_cycle_traffic_light_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Dedicated red, amber, and green cycle-shaped lights for cyclists.",
+      "image": "content/countries/gb/signs/cycle_traffic_light.png",
+      "options": [
+        "Green filter arrow",
+        "Route for pedal cycles only",
+        "Cycle traffic light aspect",
+        "Bus priority white bar signal"
+      ],
+      "optionImages": [
+        "light_green_arrow.png",
+        "cycles_only.png",
+        "cycle_traffic_light.png",
+        "bus_signal_bar.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 175: Cycle traffic light aspect. Cyclists obey the cycle lights; motor drivers obey main lights.",
+      "ruleIds": [
+        "GB.TL.ASL",
+        "GB.VRU.PASS_CYCLIST"
+      ],
+      "hcRule": "Rule 175"
+    },
+    {
+      "id": "sign_bus_signal_bar_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Bus priority white bar signal) mean?",
+      "image": "content/countries/gb/signs/bus_signal_bar.png",
+      "options": [
+        "Lane reserved for buses, cycles, and taxis during the times shown.",
+        "White vertical bar lets buses go; horizontal bar means buses must stop.",
+        "Dedicated red, amber, and green cycle-shaped lights for cyclists.",
+        "Red means stop and wait behind the white stop line."
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Car drivers obey the normal traffic lights, not the bus bar.",
+      "ruleIds": [
+        "GB.BUS.ONLY_ROADS"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_bus_signal_bar_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? White vertical bar lets buses go; horizontal bar means buses must stop.",
+      "image": "content/countries/gb/signs/bus_signal_bar.png",
+      "options": [
+        "With-flow bus lane",
+        "Cycle traffic light aspect",
+        "Traffic light: steady red",
+        "Bus priority white bar signal"
+      ],
+      "optionImages": [
+        "bus_lane.png",
+        "cycle_traffic_light.png",
+        "light_red.png",
+        "bus_signal_bar.png"
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Bus priority white bar signal. Car drivers obey the normal traffic lights, not the bus bar.",
+      "ruleIds": [
+        "GB.BUS.ONLY_ROADS"
+      ],
+      "hcRule": "Traffic signs"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ltolocal.app/schemas/signgroups.v0.schema.json",
+  "title": "L to Local Sign Groups v0",
+  "description": "Themed sign groups in teaching order for the in-app Signs screen.",
+  "type": "object",
+  "required": ["signGroupsFormatVersion", "country", "groups"],
+  "additionalProperties": false,
+  "properties": {
+    "signGroupsFormatVersion": { "const": "0.1" },
+    "country": { "type": "string", "pattern": "^[A-Z]{2}$" },
+    "groups": {
+      "type": "array",
+      "minItems": 20,
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "summary", "difficulty", "signs"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+          "title": { "type": "string", "minLength": 1 },
+          "summary": { "type": "string", "minLength": 1 },
+          "difficulty": { "type": "integer", "minimum": 1, "maximum": 3 },
+          "signs": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 16,
+            "items": { "type": "string", "pattern": "^GB\\.SIGN\\.[A-Z0-9_]+$" }
+          }
+        }
+      }
+    }
+  }
+}
+

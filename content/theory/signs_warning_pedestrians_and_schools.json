@@ -1,0 +1,443 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "signs_warning_pedestrians_and_schools",
+  "title": "Signs: Warning triangles: people and crossings",
+  "questions": [
+    {
+      "id": "sign_pedestrian_crossing_ahead_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Zebra crossing ahead) mean?",
+      "image": "content/countries/gb/signs/pedestrian_crossing_ahead.png",
+      "options": [
+        "A zebra crossing lies ahead.",
+        "People may be walking in the road because there is no pavement.",
+        "School children may be crossing or walking near the road ahead.",
+        "Black and white stripes with flashing Belisha beacons on each side."
+      ],
+      "answer": 0,
+      "reason": "Rule 195: Slow down and be ready to stop for anyone waiting.",
+      "ruleIds": [
+        "GB.XNG.ZEBRA",
+        "GB.VRU.HIERARCHY"
+      ],
+      "hcRule": "Rule 195"
+    },
+    {
+      "id": "sign_pedestrian_crossing_ahead_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? A zebra crossing lies ahead.",
+      "image": "content/countries/gb/signs/pedestrian_crossing_ahead.png",
+      "options": [
+        "Pedestrians in road ahead",
+        "Children going to or from school",
+        "Zebra crossing ahead",
+        "Zebra crossing black and white stripes"
+      ],
+      "optionImages": [
+        "pedestrians_in_road.png",
+        "school_children.png",
+        "pedestrian_crossing_ahead.png",
+        "zebra_stripes.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 195: Zebra crossing ahead. Slow down and be ready to stop for anyone waiting.",
+      "ruleIds": [
+        "GB.XNG.ZEBRA",
+        "GB.VRU.HIERARCHY"
+      ],
+      "hcRule": "Rule 195"
+    },
+    {
+      "id": "sign_school_children_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Children going to or from school) mean?",
+      "image": "content/countries/gb/signs/school_children.png",
+      "options": [
+        "School children may be crossing or walking near the road ahead.",
+        "People may be walking in the road because there is no pavement.",
+        "A playground or park entrance is ahead where children may run out.",
+        "A school crossing patrol operates ahead during school times."
+      ],
+      "answer": 0,
+      "reason": "Rule 208: Slow down and watch the kerb for children.",
+      "ruleIds": [
+        "GB.SCH.SLOW",
+        "GB.SCH.CHILD_STEPS_OUT"
+      ],
+      "hcRule": "Rule 208"
+    },
+    {
+      "id": "sign_school_children_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? School children may be crossing or walking near the road ahead.",
+      "image": "content/countries/gb/signs/school_children.png",
+      "options": [
+        "Pedestrians in road ahead",
+        "Playground ahead",
+        "Children going to or from school",
+        "School crossing patrol ahead"
+      ],
+      "optionImages": [
+        "pedestrians_in_road.png",
+        "playground_ahead.png",
+        "school_children.png",
+        "school_patrol_ahead.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 208: Children going to or from school. Slow down and watch the kerb for children.",
+      "ruleIds": [
+        "GB.SCH.SLOW",
+        "GB.SCH.CHILD_STEPS_OUT"
+      ],
+      "hcRule": "Rule 208"
+    },
+    {
+      "id": "sign_pedestrians_in_road_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Pedestrians in road ahead) mean?",
+      "image": "content/countries/gb/signs/pedestrians_in_road.png",
+      "options": [
+        "People may be walking in the road because there is no pavement.",
+        "A zebra crossing lies ahead.",
+        "School children may be crossing or walking near the road ahead.",
+        "Older or frail people may cross slowly near a care home or centre."
+      ],
+      "answer": 0,
+      "reason": "Rule 206: Slow down and leave plenty of room when passing.",
+      "ruleIds": [
+        "GB.VRU.PASS_PEDESTRIAN",
+        "GB.VRU.HIERARCHY"
+      ],
+      "hcRule": "Rule 206"
+    },
+    {
+      "id": "sign_pedestrians_in_road_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? People may be walking in the road because there is no pavement.",
+      "image": "content/countries/gb/signs/pedestrians_in_road.png",
+      "options": [
+        "Zebra crossing ahead",
+        "Children going to or from school",
+        "Pedestrians in road ahead",
+        "Frail or elderly pedestrians likely"
+      ],
+      "optionImages": [
+        "pedestrian_crossing_ahead.png",
+        "school_children.png",
+        "pedestrians_in_road.png",
+        "elderly_pedestrians.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 206: Pedestrians in road ahead. Slow down and leave plenty of room when passing.",
+      "ruleIds": [
+        "GB.VRU.PASS_PEDESTRIAN",
+        "GB.VRU.HIERARCHY"
+      ],
+      "hcRule": "Rule 206"
+    },
+    {
+      "id": "sign_elderly_pedestrians_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Frail or elderly pedestrians likely) mean?",
+      "image": "content/countries/gb/signs/elderly_pedestrians.png",
+      "options": [
+        "Blind or disabled people may be crossing the road ahead.",
+        "People may be walking in the road because there is no pavement.",
+        "Older or frail people may cross slowly near a care home or centre.",
+        "A zebra crossing lies ahead."
+      ],
+      "answer": 2,
+      "reason": "Rule 206: Give extra time and space for people to cross.",
+      "ruleIds": [
+        "GB.VRU.PASS_PEDESTRIAN",
+        "GB.VRU.HIERARCHY"
+      ],
+      "hcRule": "Rule 206"
+    },
+    {
+      "id": "sign_elderly_pedestrians_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Older or frail people may cross slowly near a care home or centre.",
+      "image": "content/countries/gb/signs/elderly_pedestrians.png",
+      "options": [
+        "Frail or elderly pedestrians likely",
+        "Disabled people likely to cross",
+        "Pedestrians in road ahead",
+        "Zebra crossing ahead"
+      ],
+      "optionImages": [
+        "elderly_pedestrians.png",
+        "disabled_pedestrians.png",
+        "pedestrians_in_road.png",
+        "pedestrian_crossing_ahead.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 206: Frail or elderly pedestrians likely. Give extra time and space for people to cross.",
+      "ruleIds": [
+        "GB.VRU.PASS_PEDESTRIAN",
+        "GB.VRU.HIERARCHY"
+      ],
+      "hcRule": "Rule 206"
+    },
+    {
+      "id": "sign_disabled_pedestrians_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Disabled people likely to cross) mean?",
+      "image": "content/countries/gb/signs/disabled_pedestrians.png",
+      "options": [
+        "Older or frail people may cross slowly near a care home or centre.",
+        "People may be walking in the road because there is no pavement.",
+        "Blind or disabled people may be crossing the road ahead.",
+        "Parking bay reserved for vehicles displaying a valid Blue Badge."
+      ],
+      "answer": 2,
+      "reason": "Rule 206: Slow down and be patient if someone needs extra time.",
+      "ruleIds": [
+        "GB.VRU.PASS_PEDESTRIAN",
+        "GB.VRU.HIERARCHY"
+      ],
+      "hcRule": "Rule 206"
+    },
+    {
+      "id": "sign_disabled_pedestrians_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Blind or disabled people may be crossing the road ahead.",
+      "image": "content/countries/gb/signs/disabled_pedestrians.png",
+      "options": [
+        "Disabled people likely to cross",
+        "Frail or elderly pedestrians likely",
+        "Pedestrians in road ahead",
+        "Disabled badge holders only"
+      ],
+      "optionImages": [
+        "disabled_pedestrians.png",
+        "elderly_pedestrians.png",
+        "pedestrians_in_road.png",
+        "disabled_bay_sign.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 206: Disabled people likely to cross. Slow down and be patient if someone needs extra time.",
+      "ruleIds": [
+        "GB.VRU.PASS_PEDESTRIAN",
+        "GB.VRU.HIERARCHY"
+      ],
+      "hcRule": "Rule 206"
+    },
+    {
+      "id": "sign_playground_ahead_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Playground ahead) mean?",
+      "image": "content/countries/gb/signs/playground_ahead.png",
+      "options": [
+        "School children may be crossing or walking near the road ahead.",
+        "People may be walking in the road because there is no pavement.",
+        "Residential street designed for people walking, playing, and cycling.",
+        "A playground or park entrance is ahead where children may run out."
+      ],
+      "answer": 3,
+      "reason": "Rule 208: Drive slowly and watch between parked cars.",
+      "ruleIds": [
+        "GB.VRU.CHILDREN",
+        "GB.SCH.CHILD_STEPS_OUT"
+      ],
+      "hcRule": "Rule 208"
+    },
+    {
+      "id": "sign_playground_ahead_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? A playground or park entrance is ahead where children may run out.",
+      "image": "content/countries/gb/signs/playground_ahead.png",
+      "options": [
+        "Children going to or from school",
+        "Playground ahead",
+        "Pedestrians in road ahead",
+        "Home zone entry"
+      ],
+      "optionImages": [
+        "school_children.png",
+        "playground_ahead.png",
+        "pedestrians_in_road.png",
+        "home_zone_entry.png"
+      ],
+      "answer": 1,
+      "reason": "Rule 208: Playground ahead. Drive slowly and watch between parked cars.",
+      "ruleIds": [
+        "GB.VRU.CHILDREN",
+        "GB.SCH.CHILD_STEPS_OUT"
+      ],
+      "hcRule": "Rule 208"
+    },
+    {
+      "id": "sign_traffic_signals_ahead_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Traffic signals ahead) mean?",
+      "image": "content/countries/gb/signs/traffic_signals_ahead.png",
+      "options": [
+        "Traffic lights are ahead, often around a bend or over a crest.",
+        "The traffic lights ahead are switched off or faulty.",
+        "Red means stop and wait behind the white stop line.",
+        "You are approaching a roundabout."
+      ],
+      "answer": 0,
+      "reason": "Rule 175: Slow down and be ready to stop at the lights.",
+      "ruleIds": [
+        "GB.TL.RED",
+        "GB.TL.AMBER"
+      ],
+      "hcRule": "Rule 175"
+    },
+    {
+      "id": "sign_traffic_signals_ahead_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Traffic lights are ahead, often around a bend or over a crest.",
+      "image": "content/countries/gb/signs/traffic_signals_ahead.png",
+      "options": [
+        "Traffic signals not in use",
+        "Traffic light: steady red",
+        "Traffic signals ahead",
+        "Roundabout ahead"
+      ],
+      "optionImages": [
+        "signals_not_in_use.png",
+        "light_red.png",
+        "traffic_signals_ahead.png",
+        "roundabout_ahead.png"
+      ],
+      "answer": 2,
+      "reason": "Rule 175: Traffic signals ahead. Slow down and be ready to stop at the lights.",
+      "ruleIds": [
+        "GB.TL.RED",
+        "GB.TL.AMBER"
+      ],
+      "hcRule": "Rule 175"
+    },
+    {
+      "id": "sign_signals_not_in_use_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Traffic signals not in use) mean?",
+      "image": "content/countries/gb/signs/signals_not_in_use.png",
+      "options": [
+        "Traffic lights are ahead, often around a bend or over a crest.",
+        "Amber means stop unless you are too close to stop safely.",
+        "A hazard ahead is described on the plate underneath.",
+        "The traffic lights ahead are switched off or faulty."
+      ],
+      "answer": 3,
+      "reason": "Rule 176: Treat the junction as unmarked and give way carefully.",
+      "ruleIds": [
+        "GB.JCT.UNMARKED"
+      ],
+      "hcRule": "Rule 176"
+    },
+    {
+      "id": "sign_signals_not_in_use_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? The traffic lights ahead are switched off or faulty.",
+      "image": "content/countries/gb/signs/signals_not_in_use.png",
+      "options": [
+        "Traffic signals ahead",
+        "Traffic signals not in use",
+        "Traffic light: steady amber",
+        "Other danger ahead (see plate)"
+      ],
+      "optionImages": [
+        "traffic_signals_ahead.png",
+        "signals_not_in_use.png",
+        "light_amber.png",
+        "other_danger.png"
+      ],
+      "answer": 1,
+      "reason": "Rule 176: Traffic signals not in use. Treat the junction as unmarked and give way carefully.",
+      "ruleIds": [
+        "GB.JCT.UNMARKED"
+      ],
+      "hcRule": "Rule 176"
+    },
+    {
+      "id": "sign_worded_slow_ahead_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Worded warning: SLOW) mean?",
+      "image": "content/countries/gb/signs/worded_slow_ahead.png",
+      "options": [
+        "Used with a hazard triangle to warn drivers to reduce speed.",
+        "Large white 'SLOW' painted ahead of sharp bends, schools, or junctions.",
+        "A hazard ahead is described on the plate underneath.",
+        "Stationary or slow-moving traffic queues often form ahead."
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: Reduce your speed early for the hazard ahead.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_worded_slow_ahead_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Used with a hazard triangle to warn drivers to reduce speed.",
+      "image": "content/countries/gb/signs/worded_slow_ahead.png",
+      "options": [
+        "Painted SLOW road marking",
+        "Other danger ahead (see plate)",
+        "Worded warning: SLOW",
+        "Traffic queues likely ahead"
+      ],
+      "optionImages": [
+        "road_slow_text.png",
+        "other_danger.png",
+        "worded_slow_ahead.png",
+        "queues_likely.png"
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: Worded warning: SLOW. Reduce your speed early for the hazard ahead.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_school_patrol_ahead_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (School crossing patrol ahead) mean?",
+      "image": "content/countries/gb/signs/school_patrol_ahead.png",
+      "options": [
+        "School children may be crossing or walking near the road ahead.",
+        "A school crossing patrol is holding up a Stop sign.",
+        "Patrol officer holding a circular red-and-yellow Stop sign.",
+        "A school crossing patrol operates ahead during school times."
+      ],
+      "answer": 3,
+      "reason": "Rule 210: Watch for flashing amber lights and be ready to stop.",
+      "ruleIds": [
+        "GB.XNG.SCHOOL_PATROL",
+        "GB.SCH.SLOW"
+      ],
+      "hcRule": "Rule 210"
+    },
+    {
+      "id": "sign_school_patrol_ahead_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? A school crossing patrol operates ahead during school times.",
+      "image": "content/countries/gb/signs/school_patrol_ahead.png",
+      "options": [
+        "Children going to or from school",
+        "School crossing patrol ahead",
+        "Stop for school crossing patrol",
+        "School crossing patrol stop sign"
+      ],
+      "optionImages": [
+        "school_children.png",
+        "school_patrol_ahead.png",
+        "school_patrol_stop.png",
+        "patrol_stop_lollipop.png"
+      ],
+      "answer": 1,
+      "reason": "Rule 210: School crossing patrol ahead. Watch for flashing amber lights and be ready to stop.",
+      "ruleIds": [
+        "GB.XNG.SCHOOL_PATROL",
+        "GB.SCH.SLOW"
+      ],
+      "hcRule": "Rule 210"
+    }
+  ]
+}

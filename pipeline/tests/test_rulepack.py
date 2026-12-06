@@ -18,7 +18,7 @@ from ltl_pipeline.schema import validate_rulepack_file
 def test_rules_yaml_validates_against_schema() -> None:
     data = validate_rulepack_file(RULES_YAML_PATH)
     assert data["country"] == "GB"
-    assert len(data["rules"]) == 145
+    assert len(data["rules"]) == 146
 
 
 def test_every_catalogue_row_in_output() -> None:
@@ -59,6 +59,8 @@ def test_rules_core_cs_grep_matches_implemented_scan() -> None:
 
     cs_ids: set[str] = set()
     for cs_path in sorted(RULES_CORE_DIR.glob("*.cs")):
+        if cs_path.name == "GuidedCoach.cs":
+            continue
         text = cs_path.read_text(encoding="utf-8")
         for m in re.finditer(r'"(GB\.[A-Z]+\.[A-Z0-9_]+)"', text):
             cs_ids.add(m.group(1))

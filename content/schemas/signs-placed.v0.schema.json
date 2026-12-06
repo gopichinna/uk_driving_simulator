@@ -161,7 +161,24 @@
         "id": { "type": "string", "minLength": 1 },
         "kind": {
           "type": "string",
-          "enum": ["school", "road_humps", "road_narrows", "pedestrians_in_road", "queues_likely", "bend_ahead"]
+          "enum": [
+            "school",
+            "road_humps",
+            "road_narrows",
+            "pedestrians_in_road",
+            "queues_likely",
+            "bend_ahead",
+            "give_way",
+            "stop",
+            "roundabout_ahead",
+            "traffic_signals_ahead",
+            "cycle_route_ahead",
+            "one_way",
+            "dual_carriageway_ends",
+            "level_crossing",
+            "low_bridge",
+            "no_entry"
+          ]
         },
         "x": { "type": "number" },
         "z": { "type": "number" },

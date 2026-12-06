@@ -1,0 +1,439 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "signs_pedestrian_and_cycle_zones",
+  "title": "[S\u00edgns: P\u00e9d\u00e9str\u00ed\u00e1n z\u00f3n\u00e9s, sch\u00f3\u00f3l str\u00e9\u00e9ts, \u00e1nd cr\u00f3ss\u00edngs ~~~~~~~~~~~~~~~~~~~~~~]",
+  "questions": [
+    {
+      "id": "sign_pedestrian_zone_entry_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (P\u00e9d\u00e9str\u00ed\u00e1n z\u00f3n\u00e9 \u00e9ntry) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/pedestrian_zone_entry.png",
+      "options": [
+        "[Th\u00e9 p\u00e9d\u00e9str\u00ed\u00e1n z\u00f3n\u00e9 r\u00e9str\u00edct\u00ed\u00f3ns \u00e9nd h\u00e9r\u00e9. ~~~~~~~~~~~~~~~~~]",
+        "[M\u00f3t\u00f3r v\u00e9h\u00edcl\u00e9s \u00e1r\u00e9 b\u00e1nn\u00e9d \u00f3\u00fats\u00edd\u00e9 th\u00e9 sch\u00f3\u00f3l d\u00far\u00edng dr\u00f3p-\u00f3ff \u00e1nd p\u00edck-\u00fap t\u00edm\u00e9s. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[N\u00f3 v\u00e9h\u00edcl\u00e9s \u00e1r\u00e9 \u00e1ll\u00f3w\u00e9d \u00e9xc\u00e9pt p\u00e9d\u00e1l cycl\u00e9s b\u00e9\u00edng p\u00fash\u00e9d. ~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[M\u00f3t\u00f3r v\u00e9h\u00edcl\u00e9s \u00e1r\u00e9 b\u00e1nn\u00e9d fr\u00f3m th\u00eds p\u00e9d\u00e9str\u00ed\u00e1n\u00eds\u00e9d str\u00e9\u00e9t. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 3,
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: D\u00f3 n\u00f3t \u00e9nt\u00e9r \u00fanl\u00e9ss l\u00f3\u00e1d\u00edng \u00eds \u00e1ll\u00f3w\u00e9d \u00e1t th\u00e9 t\u00edm\u00e9s sh\u00f3wn. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.VRU.PASS_PEDESTRIAN",
+        "GB.BUS.ONLY_ROADS"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_pedestrian_zone_entry_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? M\u00f3t\u00f3r v\u00e9h\u00edcl\u00e9s \u00e1r\u00e9 b\u00e1nn\u00e9d fr\u00f3m th\u00eds p\u00e9d\u00e9str\u00ed\u00e1n\u00eds\u00e9d str\u00e9\u00e9t. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/pedestrian_zone_entry.png",
+      "options": [
+        "[P\u00e9d\u00e9str\u00ed\u00e1n z\u00f3n\u00e9 \u00e9nds ~~~~~~~~]",
+        "[P\u00e9d\u00e9str\u00ed\u00e1n z\u00f3n\u00e9 \u00e9ntry ~~~~~~~~~]",
+        "[Sch\u00f3\u00f3l Str\u00e9\u00e9t: n\u00f3 m\u00f3t\u00f3r v\u00e9h\u00edcl\u00e9s ~~~~~~~~~~~~~]",
+        "[N\u00f3 v\u00e9h\u00edcl\u00e9s ~~~~~]"
+      ],
+      "optionImages": [
+        "pedestrian_zone_end.png",
+        "pedestrian_zone_entry.png",
+        "school_street_sign.png",
+        "no_vehicles.png"
+      ],
+      "answer": 1,
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: P\u00e9d\u00e9str\u00ed\u00e1n z\u00f3n\u00e9 \u00e9ntry. D\u00f3 n\u00f3t \u00e9nt\u00e9r \u00fanl\u00e9ss l\u00f3\u00e1d\u00edng \u00eds \u00e1ll\u00f3w\u00e9d \u00e1t th\u00e9 t\u00edm\u00e9s sh\u00f3wn. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.VRU.PASS_PEDESTRIAN",
+        "GB.BUS.ONLY_ROADS"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_pedestrian_zone_end_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (P\u00e9d\u00e9str\u00ed\u00e1n z\u00f3n\u00e9 \u00e9nds) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/pedestrian_zone_end.png",
+      "options": [
+        "[M\u00f3t\u00f3r v\u00e9h\u00edcl\u00e9s \u00e1r\u00e9 b\u00e1nn\u00e9d fr\u00f3m th\u00eds p\u00e9d\u00e9str\u00ed\u00e1n\u00eds\u00e9d str\u00e9\u00e9t. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Th\u00e9 p\u00e9d\u00e9str\u00ed\u00e1n z\u00f3n\u00e9 r\u00e9str\u00edct\u00ed\u00f3ns \u00e9nd h\u00e9r\u00e9. ~~~~~~~~~~~~~~~~~]",
+        "[Th\u00e9 c\u00f3ntr\u00f3ll\u00e9d p\u00e1rk\u00edng z\u00f3n\u00e9 r\u00fal\u00e9s \u00e9nd \u00e1t th\u00eds s\u00edgn. ~~~~~~~~~~~~~~~~~~~~~]",
+        "[Y\u00f3\u00fa \u00e1r\u00e9 l\u00e9\u00e1v\u00edng th\u00e9 r\u00e9s\u00edd\u00e9nt\u00ed\u00e1l h\u00f3m\u00e9 z\u00f3n\u00e9. ~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 1,
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: N\u00f3rm\u00e1l tr\u00e1ff\u00edc r\u00fal\u00e9s \u00e1pply b\u00e9y\u00f3nd th\u00eds s\u00edgn. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_pedestrian_zone_end_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? Th\u00e9 p\u00e9d\u00e9str\u00ed\u00e1n z\u00f3n\u00e9 r\u00e9str\u00edct\u00ed\u00f3ns \u00e9nd h\u00e9r\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/pedestrian_zone_end.png",
+      "options": [
+        "[P\u00e9d\u00e9str\u00ed\u00e1n z\u00f3n\u00e9 \u00e9ntry ~~~~~~~~~]",
+        "[C\u00f3ntr\u00f3ll\u00e9d p\u00e1rk\u00edng z\u00f3n\u00e9 \u00e9nds ~~~~~~~~~~~~]",
+        "[H\u00f3m\u00e9 z\u00f3n\u00e9 \u00e9nds ~~~~~~]",
+        "[P\u00e9d\u00e9str\u00ed\u00e1n z\u00f3n\u00e9 \u00e9nds ~~~~~~~~]"
+      ],
+      "optionImages": [
+        "pedestrian_zone_entry.png",
+        "cpz_end.png",
+        "home_zone_end.png",
+        "pedestrian_zone_end.png"
+      ],
+      "answer": 3,
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: P\u00e9d\u00e9str\u00ed\u00e1n z\u00f3n\u00e9 \u00e9nds. N\u00f3rm\u00e1l tr\u00e1ff\u00edc r\u00fal\u00e9s \u00e1pply b\u00e9y\u00f3nd th\u00eds s\u00edgn. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_school_street_sign_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (Sch\u00f3\u00f3l Str\u00e9\u00e9t: n\u00f3 m\u00f3t\u00f3r v\u00e9h\u00edcl\u00e9s) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/school_street_sign.png",
+      "options": [
+        "[M\u00f3t\u00f3r v\u00e9h\u00edcl\u00e9s \u00e1r\u00e9 b\u00e1nn\u00e9d \u00f3\u00fats\u00edd\u00e9 th\u00e9 sch\u00f3\u00f3l d\u00far\u00edng dr\u00f3p-\u00f3ff \u00e1nd p\u00edck-\u00fap t\u00edm\u00e9s. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[M\u00f3t\u00f3r v\u00e9h\u00edcl\u00e9s \u00e1r\u00e9 b\u00e1nn\u00e9d fr\u00f3m th\u00eds p\u00e9d\u00e9str\u00ed\u00e1n\u00eds\u00e9d str\u00e9\u00e9t. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[V\u00e9h\u00edcl\u00e9s b\u00e1nn\u00e9d d\u00far\u00edng pl\u00e1y t\u00edm\u00e9s \u00e9xc\u00e9pt f\u00f3r l\u00f3c\u00e1l \u00e1cc\u00e9ss. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[C\u00e1rs, v\u00e1ns, l\u00f3rr\u00ed\u00e9s, \u00e1nd m\u00f3t\u00f3rcycl\u00e9s m\u00fast n\u00f3t \u00e9nt\u00e9r. ~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[R\u00fal\u00e9 208: D\u00f3 n\u00f3t dr\u00edv\u00e9 \u00ednt\u00f3 \u00e1 Sch\u00f3\u00f3l Str\u00e9\u00e9t d\u00far\u00edng th\u00e9 t\u00edm\u00e9s sh\u00f3wn. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.SCH.SLOW",
+        "GB.SCH.ENTRANCE_PARK"
+      ],
+      "hcRule": "Rule 208"
+    },
+    {
+      "id": "sign_school_street_sign_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? M\u00f3t\u00f3r v\u00e9h\u00edcl\u00e9s \u00e1r\u00e9 b\u00e1nn\u00e9d \u00f3\u00fats\u00edd\u00e9 th\u00e9 sch\u00f3\u00f3l d\u00far\u00edng dr\u00f3p-\u00f3ff \u00e1nd p\u00edck-\u00fap t\u00edm\u00e9s. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/school_street_sign.png",
+      "options": [
+        "[P\u00e9d\u00e9str\u00ed\u00e1n z\u00f3n\u00e9 \u00e9ntry ~~~~~~~~~]",
+        "[Pl\u00e1y str\u00e9\u00e9t: \u00e1cc\u00e9ss \u00f3nly ~~~~~~~~~~]",
+        "[Sch\u00f3\u00f3l Str\u00e9\u00e9t: n\u00f3 m\u00f3t\u00f3r v\u00e9h\u00edcl\u00e9s ~~~~~~~~~~~~~]",
+        "[N\u00f3 m\u00f3t\u00f3r v\u00e9h\u00edcl\u00e9s ~~~~~~~]"
+      ],
+      "optionImages": [
+        "pedestrian_zone_entry.png",
+        "play_street_sign.png",
+        "school_street_sign.png",
+        "no_motor_vehicles.png"
+      ],
+      "answer": 2,
+      "reason": "[R\u00fal\u00e9 208: Sch\u00f3\u00f3l Str\u00e9\u00e9t: n\u00f3 m\u00f3t\u00f3r v\u00e9h\u00edcl\u00e9s. D\u00f3 n\u00f3t dr\u00edv\u00e9 \u00ednt\u00f3 \u00e1 Sch\u00f3\u00f3l Str\u00e9\u00e9t d\u00far\u00edng th\u00e9 t\u00edm\u00e9s sh\u00f3wn. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.SCH.SLOW",
+        "GB.SCH.ENTRANCE_PARK"
+      ],
+      "hcRule": "Rule 208"
+    },
+    {
+      "id": "sign_play_street_sign_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (Pl\u00e1y str\u00e9\u00e9t: \u00e1cc\u00e9ss \u00f3nly) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/play_street_sign.png",
+      "options": [
+        "[M\u00f3t\u00f3r v\u00e9h\u00edcl\u00e9s \u00e1r\u00e9 b\u00e1nn\u00e9d \u00f3\u00fats\u00edd\u00e9 th\u00e9 sch\u00f3\u00f3l d\u00far\u00edng dr\u00f3p-\u00f3ff \u00e1nd p\u00edck-\u00fap t\u00edm\u00e9s. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[R\u00e9s\u00edd\u00e9nt\u00ed\u00e1l str\u00e9\u00e9t d\u00e9s\u00edgn\u00e9d f\u00f3r p\u00e9\u00f3pl\u00e9 w\u00e1lk\u00edng, pl\u00e1y\u00edng, \u00e1nd cycl\u00edng. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[V\u00e9h\u00edcl\u00e9s b\u00e1nn\u00e9d d\u00far\u00edng pl\u00e1y t\u00edm\u00e9s \u00e9xc\u00e9pt f\u00f3r l\u00f3c\u00e1l \u00e1cc\u00e9ss. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[N\u00f3 v\u00e9h\u00edcl\u00e9s \u00e1r\u00e9 \u00e1ll\u00f3w\u00e9d \u00e9xc\u00e9pt p\u00e9d\u00e1l cycl\u00e9s b\u00e9\u00edng p\u00fash\u00e9d. ~~~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 2,
+      "reason": "[R\u00fal\u00e9 206: K\u00e9\u00e9p \u00f3\u00fat d\u00far\u00edng pl\u00e1y t\u00edm\u00e9s; dr\u00edv\u00e9 sl\u00f3wly \u00edf y\u00f3\u00fa l\u00edv\u00e9 th\u00e9r\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.VRU.CHILDREN"
+      ],
+      "hcRule": "Rule 206"
+    },
+    {
+      "id": "sign_play_street_sign_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? V\u00e9h\u00edcl\u00e9s b\u00e1nn\u00e9d d\u00far\u00edng pl\u00e1y t\u00edm\u00e9s \u00e9xc\u00e9pt f\u00f3r l\u00f3c\u00e1l \u00e1cc\u00e9ss. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/play_street_sign.png",
+      "options": [
+        "[Pl\u00e1y str\u00e9\u00e9t: \u00e1cc\u00e9ss \u00f3nly ~~~~~~~~~~]",
+        "[Sch\u00f3\u00f3l Str\u00e9\u00e9t: n\u00f3 m\u00f3t\u00f3r v\u00e9h\u00edcl\u00e9s ~~~~~~~~~~~~~]",
+        "[H\u00f3m\u00e9 z\u00f3n\u00e9 \u00e9ntry ~~~~~~]",
+        "[N\u00f3 v\u00e9h\u00edcl\u00e9s ~~~~~]"
+      ],
+      "optionImages": [
+        "play_street_sign.png",
+        "school_street_sign.png",
+        "home_zone_entry.png",
+        "no_vehicles.png"
+      ],
+      "answer": 0,
+      "reason": "[R\u00fal\u00e9 206: Pl\u00e1y str\u00e9\u00e9t: \u00e1cc\u00e9ss \u00f3nly. K\u00e9\u00e9p \u00f3\u00fat d\u00far\u00edng pl\u00e1y t\u00edm\u00e9s; dr\u00edv\u00e9 sl\u00f3wly \u00edf y\u00f3\u00fa l\u00edv\u00e9 th\u00e9r\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.VRU.CHILDREN"
+      ],
+      "hcRule": "Rule 206"
+    },
+    {
+      "id": "sign_quiet_lane_sign_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (Q\u00fa\u00ed\u00e9t l\u00e1n\u00e9) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/quiet_lane_sign.png",
+      "options": [
+        "[R\u00e9s\u00edd\u00e9nt\u00ed\u00e1l str\u00e9\u00e9t d\u00e9s\u00edgn\u00e9d f\u00f3r p\u00e9\u00f3pl\u00e9 w\u00e1lk\u00edng, pl\u00e1y\u00edng, \u00e1nd cycl\u00edng. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[S\u00edngl\u00e9-tr\u00e1ck r\u00f3\u00e1d w\u00edth p\u00e1ss\u00edng pl\u00e1c\u00e9s \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~]",
+        "[M\u00edn\u00f3r r\u00far\u00e1l l\u00e1n\u00e9 sh\u00e1r\u00e9d w\u00edth w\u00e1lk\u00e9rs, cycl\u00edsts, \u00e1nd h\u00f3rs\u00e9 r\u00edd\u00e9rs. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[P\u00e9\u00f3pl\u00e9 m\u00e1y b\u00e9 w\u00e1lk\u00edng \u00edn th\u00e9 r\u00f3\u00e1d b\u00e9c\u00e1\u00fas\u00e9 th\u00e9r\u00e9 \u00eds n\u00f3 p\u00e1v\u00e9m\u00e9nt. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 2,
+      "reason": "[R\u00fal\u00e9 206: Dr\u00edv\u00e9 sl\u00f3wly \u00e1nd \u00e9xp\u00e9ct p\u00e9\u00f3pl\u00e9 \u00e1r\u00f3\u00fand \u00e9v\u00e9ry bl\u00ednd b\u00e9nd. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.VRU.HIERARCHY",
+        "GB.RUR.COUNTRY_BENDS"
+      ],
+      "hcRule": "Rule 206"
+    },
+    {
+      "id": "sign_quiet_lane_sign_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? M\u00edn\u00f3r r\u00far\u00e1l l\u00e1n\u00e9 sh\u00e1r\u00e9d w\u00edth w\u00e1lk\u00e9rs, cycl\u00edsts, \u00e1nd h\u00f3rs\u00e9 r\u00edd\u00e9rs. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/quiet_lane_sign.png",
+      "options": [
+        "[Q\u00fa\u00ed\u00e9t l\u00e1n\u00e9 ~~~~]",
+        "[H\u00f3m\u00e9 z\u00f3n\u00e9 \u00e9ntry ~~~~~~]",
+        "[S\u00edngl\u00e9-tr\u00e1ck r\u00f3\u00e1d \u00e1h\u00e9\u00e1d ~~~~~~~~~~]",
+        "[P\u00e9d\u00e9str\u00ed\u00e1ns \u00edn r\u00f3\u00e1d \u00e1h\u00e9\u00e1d ~~~~~~~~~~]"
+      ],
+      "optionImages": [
+        "quiet_lane_sign.png",
+        "home_zone_entry.png",
+        "single_track_road.png",
+        "pedestrians_in_road.png"
+      ],
+      "answer": 0,
+      "reason": "[R\u00fal\u00e9 206: Q\u00fa\u00ed\u00e9t l\u00e1n\u00e9. Dr\u00edv\u00e9 sl\u00f3wly \u00e1nd \u00e9xp\u00e9ct p\u00e9\u00f3pl\u00e9 \u00e1r\u00f3\u00fand \u00e9v\u00e9ry bl\u00ednd b\u00e9nd. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.VRU.HIERARCHY",
+        "GB.RUR.COUNTRY_BENDS"
+      ],
+      "hcRule": "Rule 206"
+    },
+    {
+      "id": "sign_toucan_crossing_sign_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (T\u00f3\u00fac\u00e1n cr\u00f3ss\u00edng (p\u00e9d\u00e9str\u00ed\u00e1ns \u00e1nd cycl\u00edsts)) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/toucan_crossing_sign.png",
+      "options": [
+        "[S\u00edgn\u00e1l-c\u00f3ntr\u00f3ll\u00e9d cr\u00f3ss\u00edng sh\u00e1r\u00e9d by b\u00f3th p\u00e9d\u00e9str\u00ed\u00e1ns \u00e1nd cycl\u00edsts. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Cr\u00f3ss\u00edng w\u00edth k\u00e9rb s\u00e9ns\u00f3rs th\u00e1t h\u00f3lds r\u00e9d \u00fant\u00edl p\u00e9\u00f3pl\u00e9 f\u00edn\u00edsh cr\u00f3ss\u00edng. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[S\u00edgn\u00e1l-c\u00f3ntr\u00f3ll\u00e9d cr\u00f3ss\u00edng w\u00edth h\u00edgh p\u00fash-b\u00fatt\u00f3ns f\u00f3r h\u00f3rs\u00e9 r\u00edd\u00e9rs. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[P\u00e9d\u00e9str\u00ed\u00e1ns m\u00e1y cr\u00f3ss, \u00e1ft\u00e9r ch\u00e9ck\u00edng th\u00e1t tr\u00e1ff\u00edc h\u00e1s st\u00f3pp\u00e9d. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[R\u00fal\u00e9 198: W\u00e1\u00edt f\u00f3r b\u00f3th w\u00e1lk\u00e9rs \u00e1nd cycl\u00edsts t\u00f3 f\u00edn\u00edsh cr\u00f3ss\u00edng. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.XNG.LIGHT_CROSSINGS",
+        "GB.VRU.PASS_CYCLIST"
+      ],
+      "hcRule": "Rule 198"
+    },
+    {
+      "id": "sign_toucan_crossing_sign_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? S\u00edgn\u00e1l-c\u00f3ntr\u00f3ll\u00e9d cr\u00f3ss\u00edng sh\u00e1r\u00e9d by b\u00f3th p\u00e9d\u00e9str\u00ed\u00e1ns \u00e1nd cycl\u00edsts. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/toucan_crossing_sign.png",
+      "options": [
+        "[P\u00faff\u00edn cr\u00f3ss\u00edng (s\u00e9ns\u00f3r c\u00f3ntr\u00f3ll\u00e9d) ~~~~~~~~~~~~~~]",
+        "[P\u00e9g\u00e1s\u00fas cr\u00f3ss\u00edng (h\u00f3rs\u00e9s) ~~~~~~~~~~]",
+        "[T\u00f3\u00fac\u00e1n cr\u00f3ss\u00edng (p\u00e9d\u00e9str\u00ed\u00e1ns \u00e1nd cycl\u00edsts) ~~~~~~~~~~~~~~~~~]",
+        "[P\u00e9d\u00e9str\u00ed\u00e1n s\u00edgn\u00e1l: gr\u00e9\u00e9n w\u00e1lk\u00edng f\u00edg\u00far\u00e9 ~~~~~~~~~~~~~~~~]"
+      ],
+      "optionImages": [
+        "puffin_crossing_sign.png",
+        "pegasus_crossing_sign.png",
+        "toucan_crossing_sign.png",
+        "ped_green_man.png"
+      ],
+      "answer": 2,
+      "reason": "[R\u00fal\u00e9 198: T\u00f3\u00fac\u00e1n cr\u00f3ss\u00edng (p\u00e9d\u00e9str\u00ed\u00e1ns \u00e1nd cycl\u00edsts). W\u00e1\u00edt f\u00f3r b\u00f3th w\u00e1lk\u00e9rs \u00e1nd cycl\u00edsts t\u00f3 f\u00edn\u00edsh cr\u00f3ss\u00edng. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.XNG.LIGHT_CROSSINGS",
+        "GB.VRU.PASS_CYCLIST"
+      ],
+      "hcRule": "Rule 198"
+    },
+    {
+      "id": "sign_pegasus_crossing_sign_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (P\u00e9g\u00e1s\u00fas cr\u00f3ss\u00edng (h\u00f3rs\u00e9s)) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/pegasus_crossing_sign.png",
+      "options": [
+        "[S\u00edgn\u00e1l-c\u00f3ntr\u00f3ll\u00e9d cr\u00f3ss\u00edng sh\u00e1r\u00e9d by b\u00f3th p\u00e9d\u00e9str\u00ed\u00e1ns \u00e1nd cycl\u00edsts. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[R\u00edd\u00e9rs \u00f3n h\u00f3rs\u00e9b\u00e1ck m\u00e1y b\u00e9 \u00f3n \u00f3r cr\u00f3ss\u00edng th\u00e9 r\u00f3\u00e1d \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[S\u00edgn\u00e1l-c\u00f3ntr\u00f3ll\u00e9d cr\u00f3ss\u00edng w\u00edth h\u00edgh p\u00fash-b\u00fatt\u00f3ns f\u00f3r h\u00f3rs\u00e9 r\u00edd\u00e9rs. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Cr\u00f3ss\u00edng w\u00edth k\u00e9rb s\u00e9ns\u00f3rs th\u00e1t h\u00f3lds r\u00e9d \u00fant\u00edl p\u00e9\u00f3pl\u00e9 f\u00edn\u00edsh cr\u00f3ss\u00edng. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 2,
+      "reason": "[R\u00fal\u00e9 198: St\u00f3p w\u00e9ll b\u00e1ck \u00e1nd n\u00e9v\u00e9r r\u00e9v y\u00f3\u00far \u00e9ng\u00edn\u00e9 n\u00e9\u00e1r h\u00f3rs\u00e9s. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.XNG.LIGHT_CROSSINGS",
+        "GB.VRU.PASS_HORSE"
+      ],
+      "hcRule": "Rule 198"
+    },
+    {
+      "id": "sign_pegasus_crossing_sign_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? S\u00edgn\u00e1l-c\u00f3ntr\u00f3ll\u00e9d cr\u00f3ss\u00edng w\u00edth h\u00edgh p\u00fash-b\u00fatt\u00f3ns f\u00f3r h\u00f3rs\u00e9 r\u00edd\u00e9rs. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/pegasus_crossing_sign.png",
+      "options": [
+        "[P\u00e9g\u00e1s\u00fas cr\u00f3ss\u00edng (h\u00f3rs\u00e9s) ~~~~~~~~~~]",
+        "[T\u00f3\u00fac\u00e1n cr\u00f3ss\u00edng (p\u00e9d\u00e9str\u00ed\u00e1ns \u00e1nd cycl\u00edsts) ~~~~~~~~~~~~~~~~~]",
+        "[\u00c1cc\u00f3mp\u00e1n\u00ed\u00e9d h\u00f3rs\u00e9s \u00f3r p\u00f3n\u00ed\u00e9s ~~~~~~~~~~~~]",
+        "[P\u00faff\u00edn cr\u00f3ss\u00edng (s\u00e9ns\u00f3r c\u00f3ntr\u00f3ll\u00e9d) ~~~~~~~~~~~~~~]"
+      ],
+      "optionImages": [
+        "pegasus_crossing_sign.png",
+        "toucan_crossing_sign.png",
+        "accompanied_horses.png",
+        "puffin_crossing_sign.png"
+      ],
+      "answer": 0,
+      "reason": "[R\u00fal\u00e9 198: P\u00e9g\u00e1s\u00fas cr\u00f3ss\u00edng (h\u00f3rs\u00e9s). St\u00f3p w\u00e9ll b\u00e1ck \u00e1nd n\u00e9v\u00e9r r\u00e9v y\u00f3\u00far \u00e9ng\u00edn\u00e9 n\u00e9\u00e1r h\u00f3rs\u00e9s. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.XNG.LIGHT_CROSSINGS",
+        "GB.VRU.PASS_HORSE"
+      ],
+      "hcRule": "Rule 198"
+    },
+    {
+      "id": "sign_puffin_crossing_sign_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (P\u00faff\u00edn cr\u00f3ss\u00edng (s\u00e9ns\u00f3r c\u00f3ntr\u00f3ll\u00e9d)) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/puffin_crossing_sign.png",
+      "options": [
+        "[P\u00faff\u00edn \u00e1nd t\u00f3\u00fac\u00e1n cr\u00f3ss\u00edngs sh\u00f3w th\u00e9 r\u00e9d/gr\u00e9\u00e9n m\u00e1n \u00f3n th\u00e9 n\u00e9\u00e1r-s\u00edd\u00e9 b\u00f3x. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[S\u00edgn\u00e1l-c\u00f3ntr\u00f3ll\u00e9d cr\u00f3ss\u00edng sh\u00e1r\u00e9d by b\u00f3th p\u00e9d\u00e9str\u00ed\u00e1ns \u00e1nd cycl\u00edsts. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Cr\u00f3ss\u00edng w\u00edth k\u00e9rb s\u00e9ns\u00f3rs th\u00e1t h\u00f3lds r\u00e9d \u00fant\u00edl p\u00e9\u00f3pl\u00e9 f\u00edn\u00edsh cr\u00f3ss\u00edng. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Bl\u00e1ck \u00e1nd wh\u00edt\u00e9 str\u00edp\u00e9s w\u00edth fl\u00e1sh\u00edng B\u00e9l\u00edsh\u00e1 b\u00e9\u00e1c\u00f3ns \u00f3n \u00e9\u00e1ch s\u00edd\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 2,
+      "reason": "[R\u00fal\u00e9 197: St\u00f3p \u00f3n r\u00e9d \u00e1nd w\u00e1\u00edt \u00fant\u00edl \u00e9v\u00e9ry\u00f3n\u00e9 \u00eds s\u00e1f\u00e9ly \u00e1cr\u00f3ss. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.XNG.LIGHT_CROSSINGS"
+      ],
+      "hcRule": "Rule 197"
+    },
+    {
+      "id": "sign_puffin_crossing_sign_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? Cr\u00f3ss\u00edng w\u00edth k\u00e9rb s\u00e9ns\u00f3rs th\u00e1t h\u00f3lds r\u00e9d \u00fant\u00edl p\u00e9\u00f3pl\u00e9 f\u00edn\u00edsh cr\u00f3ss\u00edng. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/puffin_crossing_sign.png",
+      "options": [
+        "[P\u00faff\u00edn cr\u00f3ss\u00edng (s\u00e9ns\u00f3r c\u00f3ntr\u00f3ll\u00e9d) ~~~~~~~~~~~~~~]",
+        "[P\u00faff\u00edn \u00f3r t\u00f3\u00fac\u00e1n cr\u00f3ss\u00edng W\u00c1\u00cdT b\u00f3x ~~~~~~~~~~~~~~]",
+        "[T\u00f3\u00fac\u00e1n cr\u00f3ss\u00edng (p\u00e9d\u00e9str\u00ed\u00e1ns \u00e1nd cycl\u00edsts) ~~~~~~~~~~~~~~~~~]",
+        "[Z\u00e9br\u00e1 cr\u00f3ss\u00edng bl\u00e1ck \u00e1nd wh\u00edt\u00e9 str\u00edp\u00e9s ~~~~~~~~~~~~~~~~]"
+      ],
+      "optionImages": [
+        "puffin_crossing_sign.png",
+        "puffin_wait_box.png",
+        "toucan_crossing_sign.png",
+        "zebra_stripes.png"
+      ],
+      "answer": 0,
+      "reason": "[R\u00fal\u00e9 197: P\u00faff\u00edn cr\u00f3ss\u00edng (s\u00e9ns\u00f3r c\u00f3ntr\u00f3ll\u00e9d). St\u00f3p \u00f3n r\u00e9d \u00e1nd w\u00e1\u00edt \u00fant\u00edl \u00e9v\u00e9ry\u00f3n\u00e9 \u00eds s\u00e1f\u00e9ly \u00e1cr\u00f3ss. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.XNG.LIGHT_CROSSINGS"
+      ],
+      "hcRule": "Rule 197"
+    },
+    {
+      "id": "sign_cycle_contraflow_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (C\u00f3ntr\u00e1fl\u00f3w cycl\u00e9 l\u00e1n\u00e9 \u00edn \u00f3n\u00e9-w\u00e1y str\u00e9\u00e9t) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/cycle_contraflow.png",
+      "options": [
+        "[Cycl\u00edsts r\u00edd\u00e9 t\u00f3w\u00e1rds y\u00f3\u00fa \u00edn \u00e1 d\u00e9d\u00edc\u00e1t\u00e9d l\u00e1n\u00e9 \u00f3n \u00e1 \u00f3n\u00e9-w\u00e1y str\u00e9\u00e9t. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[B\u00fas\u00e9s tr\u00e1v\u00e9l \u00edn th\u00e9 \u00f3pp\u00f3s\u00edt\u00e9 d\u00edr\u00e9ct\u00ed\u00f3n t\u00f3 g\u00e9n\u00e9r\u00e1l tr\u00e1ff\u00edc \u00edn th\u00eds l\u00e1n\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Tr\u00e1ff\u00edc \u00f3n th\u00eds str\u00e9\u00e9t tr\u00e1v\u00e9ls \u00f3nly \u00edn th\u00e9 d\u00edr\u00e9ct\u00ed\u00f3n \u00f3f th\u00e9 \u00e1rr\u00f3w. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[L\u00e1n\u00e9 r\u00e9s\u00e9rv\u00e9d f\u00f3r p\u00e9d\u00e1l cycl\u00edsts; \u00e1 s\u00f3l\u00edd wh\u00edt\u00e9 l\u00edn\u00e9 m\u00e1rks th\u00e9 \u00e9dg\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "reason": "[R\u00fal\u00e9 140: W\u00e1tch f\u00f3r \u00f3nc\u00f3m\u00edng cycl\u00edsts \u00e1nd k\u00e9\u00e9p \u00f3\u00fat \u00f3f th\u00e9\u00edr l\u00e1n\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.VRU.CYCLE_LANE_SOLID",
+        "GB.VRU.PASS_CYCLIST"
+      ],
+      "hcRule": "Rule 140"
+    },
+    {
+      "id": "sign_cycle_contraflow_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? Cycl\u00edsts r\u00edd\u00e9 t\u00f3w\u00e1rds y\u00f3\u00fa \u00edn \u00e1 d\u00e9d\u00edc\u00e1t\u00e9d l\u00e1n\u00e9 \u00f3n \u00e1 \u00f3n\u00e9-w\u00e1y str\u00e9\u00e9t. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/cycle_contraflow.png",
+      "options": [
+        "[C\u00f3ntr\u00e1fl\u00f3w b\u00fas l\u00e1n\u00e9 ~~~~~~~~]",
+        "[\u00d3n\u00e9-w\u00e1y tr\u00e1ff\u00edc ~~~~~~]",
+        "[C\u00f3ntr\u00e1fl\u00f3w cycl\u00e9 l\u00e1n\u00e9 \u00edn \u00f3n\u00e9-w\u00e1y str\u00e9\u00e9t ~~~~~~~~~~~~~~~~]",
+        "[M\u00e1nd\u00e1t\u00f3ry cycl\u00e9 l\u00e1n\u00e9 ~~~~~~~~]"
+      ],
+      "optionImages": [
+        "contraflow_bus_lane.png",
+        "one_way.png",
+        "cycle_contraflow.png",
+        "cycle_lane.png"
+      ],
+      "answer": 2,
+      "reason": "[R\u00fal\u00e9 140: C\u00f3ntr\u00e1fl\u00f3w cycl\u00e9 l\u00e1n\u00e9 \u00edn \u00f3n\u00e9-w\u00e1y str\u00e9\u00e9t. W\u00e1tch f\u00f3r \u00f3nc\u00f3m\u00edng cycl\u00edsts \u00e1nd k\u00e9\u00e9p \u00f3\u00fat \u00f3f th\u00e9\u00edr l\u00e1n\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.VRU.CYCLE_LANE_SOLID",
+        "GB.VRU.PASS_CYCLIST"
+      ],
+      "hcRule": "Rule 140"
+    },
+    {
+      "id": "sign_no_motorcycles_bus_lane_p2m",
+      "kind": "picture_to_meaning",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (B\u00fas l\u00e1n\u00e9: n\u00f3 m\u00f3t\u00f3rcycl\u00e9s) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/no_motorcycles_bus_lane.png",
+      "options": [
+        "[L\u00e1n\u00e9 r\u00e9s\u00e9rv\u00e9d f\u00f3r b\u00fas\u00e9s, cycl\u00e9s, \u00e1nd t\u00e1x\u00eds d\u00far\u00edng th\u00e9 t\u00edm\u00e9s sh\u00f3wn. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[B\u00fas l\u00e1n\u00e9 s\u00edgn w\u00edth\u00f3\u00fat \u00e1 m\u00f3t\u00f3rcycl\u00e9 symb\u00f3l m\u00e9\u00e1ns m\u00f3t\u00f3rcycl\u00e9s \u00e1r\u00e9 b\u00e1nn\u00e9d. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[S\u00f3l\u00f3 m\u00f3t\u00f3rcycl\u00e9s \u00e1r\u00e9 n\u00f3t \u00e1ll\u00f3w\u00e9d p\u00e1st th\u00eds s\u00edgn. ~~~~~~~~~~~~~~~~~~~~]",
+        "[\u00d3nly b\u00fas\u00e9s \u00e1nd p\u00e9d\u00e1l cycl\u00e9s m\u00e1y \u00e9nt\u00e9r th\u00eds str\u00e9\u00e9t \u00f3r g\u00e1t\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 1,
+      "reason": "[R\u00fal\u00e9 141: Ch\u00e9ck th\u00e9 symb\u00f3ls \u00f3n th\u00e9 bl\u00fa\u00e9 s\u00edgn b\u00e9f\u00f3r\u00e9 \u00e9nt\u00e9r\u00edng \u00e1 b\u00fas l\u00e1n\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.BUS.ONLY_ROADS"
+      ],
+      "hcRule": "Rule 141"
+    },
+    {
+      "id": "sign_no_motorcycles_bus_lane_m2p",
+      "kind": "meaning_to_picture",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? B\u00fas l\u00e1n\u00e9 s\u00edgn w\u00edth\u00f3\u00fat \u00e1 m\u00f3t\u00f3rcycl\u00e9 symb\u00f3l m\u00e9\u00e1ns m\u00f3t\u00f3rcycl\u00e9s \u00e1r\u00e9 b\u00e1nn\u00e9d. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/no_motorcycles_bus_lane.png",
+      "options": [
+        "[W\u00edth-fl\u00f3w b\u00fas l\u00e1n\u00e9 ~~~~~~~~]",
+        "[N\u00f3 m\u00f3t\u00f3rcycl\u00e9s ~~~~~~]",
+        "[B\u00fas\u00e9s \u00e1nd cycl\u00e9s \u00f3nly ~~~~~~~~~]",
+        "[B\u00fas l\u00e1n\u00e9: n\u00f3 m\u00f3t\u00f3rcycl\u00e9s ~~~~~~~~~~]"
+      ],
+      "optionImages": [
+        "bus_lane.png",
+        "no_motorcycles.png",
+        "buses_cycles_only.png",
+        "no_motorcycles_bus_lane.png"
+      ],
+      "answer": 3,
+      "reason": "[R\u00fal\u00e9 141: B\u00fas l\u00e1n\u00e9: n\u00f3 m\u00f3t\u00f3rcycl\u00e9s. Ch\u00e9ck th\u00e9 symb\u00f3ls \u00f3n th\u00e9 bl\u00fa\u00e9 s\u00edgn b\u00e9f\u00f3r\u00e9 \u00e9nt\u00e9r\u00edng \u00e1 b\u00fas l\u00e1n\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.BUS.ONLY_ROADS"
+      ],
+      "hcRule": "Rule 141"
+    }
+  ]
+}

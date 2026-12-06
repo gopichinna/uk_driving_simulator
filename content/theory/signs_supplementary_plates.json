@@ -1,0 +1,431 @@
+{
+  "theoryTopicFormatVersion": "0.1",
+  "id": "signs_supplementary_plates",
+  "title": "Signs: Supplementary plates under signs",
+  "questions": [
+    {
+      "id": "sign_plate_distance_200yds_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Distance to hazard: 200 yds) mean?",
+      "image": "content/countries/gb/signs/plate_distance_200yds.png",
+      "options": [
+        "Arrows show the hazard continues for the distance written.",
+        "Shows how far ahead the hazard on the sign above begins.",
+        "Placed under a Give Way triangle to warn of the line 100 yards ahead.",
+        "Placed under a warning triangle to warn of a Stop sign 100 yards ahead."
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Prepare early as the hazard is 200 yards ahead.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_plate_distance_200yds_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Shows how far ahead the hazard on the sign above begins.",
+      "image": "content/countries/gb/signs/plate_distance_200yds.png",
+      "options": [
+        "Distance hazard extends: For 2 miles",
+        "Give way 100 yds plate",
+        "Stop 100 yds plate",
+        "Distance to hazard: 200 yds"
+      ],
+      "optionImages": [
+        "plate_for_2_miles.png",
+        "plate_give_way_100yds.png",
+        "plate_stop_100yds.png",
+        "plate_distance_200yds.png"
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Distance to hazard: 200 yds. Prepare early as the hazard is 200 yards ahead.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_plate_for_2_miles_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Distance hazard extends: For 2 miles) mean?",
+      "image": "content/countries/gb/signs/plate_for_2_miles.png",
+      "options": [
+        "Shows how far ahead the hazard on the sign above begins.",
+        "Arrows show the hazard continues for the distance written.",
+        "Warns that road humps continue along the road for one mile.",
+        "Snowflake plate under a warning sign warns of ice on the road."
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Stay alert for the whole length shown on the plate.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_plate_for_2_miles_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Arrows show the hazard continues for the distance written.",
+      "image": "content/countries/gb/signs/plate_for_2_miles.png",
+      "options": [
+        "Distance to hazard: 200 yds",
+        "Humps for 1 mile plate",
+        "Supplementary plate: Ice",
+        "Distance hazard extends: For 2 miles"
+      ],
+      "optionImages": [
+        "plate_distance_200yds.png",
+        "plate_humps_1_mile.png",
+        "plate_ice_snowflake.png",
+        "plate_for_2_miles.png"
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Distance hazard extends: For 2 miles. Stay alert for the whole length shown on the plate.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_plate_ice_snowflake_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Supplementary plate: Ice) mean?",
+      "image": "content/countries/gb/signs/plate_ice_snowflake.png",
+      "options": [
+        "Icy patches or snowdrifts are likely on the road ahead.",
+        "The road surface may be slippery, especially when wet or icy.",
+        "Arrows show the hazard continues for the distance written.",
+        "Snowflake plate under a warning sign warns of ice on the road."
+      ],
+      "answer": 3,
+      "reason": "Rule 228: Slow down gently and avoid sudden steering or braking.",
+      "ruleIds": [
+        "GB.GAP.WET_ICY",
+        "GB.WX.WET_GAP"
+      ],
+      "hcRule": "Rule 228"
+    },
+    {
+      "id": "sign_plate_ice_snowflake_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Snowflake plate under a warning sign warns of ice on the road.",
+      "image": "content/countries/gb/signs/plate_ice_snowflake.png",
+      "options": [
+        "Risk of ice or snowdrifts",
+        "Supplementary plate: Ice",
+        "Slippery road ahead",
+        "Distance hazard extends: For 2 miles"
+      ],
+      "optionImages": [
+        "ice_snowdrift.png",
+        "plate_ice_snowflake.png",
+        "slippery_road.png",
+        "plate_for_2_miles.png"
+      ],
+      "answer": 1,
+      "reason": "Rule 228: Supplementary plate: Ice. Slow down gently and avoid sudden steering or braking.",
+      "ruleIds": [
+        "GB.GAP.WET_ICY",
+        "GB.WX.WET_GAP"
+      ],
+      "hcRule": "Rule 228"
+    },
+    {
+      "id": "sign_plate_humps_1_mile_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Humps for 1 mile plate) mean?",
+      "image": "content/countries/gb/signs/plate_humps_1_mile.png",
+      "options": [
+        "Speed humps or raised tables lie across the road ahead.",
+        "Warns that road humps continue along the road for one mile.",
+        "Arrows show the hazard continues for the distance written.",
+        "Shows how far ahead the hazard on the sign above begins."
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Keep your speed low throughout the traffic-calmed stretch.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_plate_humps_1_mile_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Warns that road humps continue along the road for one mile.",
+      "image": "content/countries/gb/signs/plate_humps_1_mile.png",
+      "options": [
+        "Road hump or humps ahead",
+        "Distance hazard extends: For 2 miles",
+        "Distance to hazard: 200 yds",
+        "Humps for 1 mile plate"
+      ],
+      "optionImages": [
+        "road_hump.png",
+        "plate_for_2_miles.png",
+        "plate_distance_200yds.png",
+        "plate_humps_1_mile.png"
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Humps for 1 mile plate. Keep your speed low throughout the traffic-calmed stretch.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_plate_give_way_100yds_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Give way 100 yds plate) mean?",
+      "image": "content/countries/gb/signs/plate_give_way_100yds.png",
+      "options": [
+        "Placed under a warning triangle to warn of a Stop sign 100 yards ahead.",
+        "You must give way to traffic on the main road ahead.",
+        "Placed under a Give Way triangle to warn of the line 100 yards ahead.",
+        "Shows how far ahead the hazard on the sign above begins."
+      ],
+      "answer": 2,
+      "reason": "Rule 172: Start slowing down early before reaching the junction.",
+      "ruleIds": [
+        "GB.JCT.GIVE_WAY"
+      ],
+      "hcRule": "Rule 172"
+    },
+    {
+      "id": "sign_plate_give_way_100yds_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Placed under a Give Way triangle to warn of the line 100 yards ahead.",
+      "image": "content/countries/gb/signs/plate_give_way_100yds.png",
+      "options": [
+        "Give way 100 yds plate",
+        "Stop 100 yds plate",
+        "Give way",
+        "Distance to hazard: 200 yds"
+      ],
+      "optionImages": [
+        "plate_give_way_100yds.png",
+        "plate_stop_100yds.png",
+        "give_way.png",
+        "plate_distance_200yds.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 172: Give way 100 yds plate. Start slowing down early before reaching the junction.",
+      "ruleIds": [
+        "GB.JCT.GIVE_WAY"
+      ],
+      "hcRule": "Rule 172"
+    },
+    {
+      "id": "sign_plate_stop_100yds_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Stop 100 yds plate) mean?",
+      "image": "content/countries/gb/signs/plate_stop_100yds.png",
+      "options": [
+        "Placed under a Give Way triangle to warn of the line 100 yards ahead.",
+        "You must stop completely at the solid white line and give way.",
+        "Shows how far ahead the hazard on the sign above begins.",
+        "Placed under a warning triangle to warn of a Stop sign 100 yards ahead."
+      ],
+      "answer": 3,
+      "reason": "Rule 171: Slow down early so you can stop cleanly at the Stop line.",
+      "ruleIds": [
+        "GB.JCT.STOP_SIGN"
+      ],
+      "hcRule": "Rule 171"
+    },
+    {
+      "id": "sign_plate_stop_100yds_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Placed under a warning triangle to warn of a Stop sign 100 yards ahead.",
+      "image": "content/countries/gb/signs/plate_stop_100yds.png",
+      "options": [
+        "Give way 100 yds plate",
+        "Stop 100 yds plate",
+        "Stop and give way",
+        "Distance to hazard: 200 yds"
+      ],
+      "optionImages": [
+        "plate_give_way_100yds.png",
+        "plate_stop_100yds.png",
+        "stop.png",
+        "plate_distance_200yds.png"
+      ],
+      "answer": 1,
+      "reason": "Rule 171: Stop 100 yds plate. Slow down early so you can stop cleanly at the Stop line.",
+      "ruleIds": [
+        "GB.JCT.STOP_SIGN"
+      ],
+      "hcRule": "Rule 171"
+    },
+    {
+      "id": "sign_plate_except_buses_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Exemption plate: Except buses) mean?",
+      "image": "content/countries/gb/signs/plate_except_buses.png",
+      "options": [
+        "Pedal cycles are exempt from the restriction above.",
+        "Only buses and pedal cycles may enter this street or gate.",
+        "Shows the exact days and hours when waiting or loading is banned.",
+        "The restriction above does not apply to buses."
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Do not follow a bus through unless your vehicle is also exempt.",
+      "ruleIds": [
+        "GB.BUS.ONLY_ROADS"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_plate_except_buses_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? The restriction above does not apply to buses.",
+      "image": "content/countries/gb/signs/plate_except_buses.png",
+      "options": [
+        "Exemption plate: Except cycles",
+        "Exemption plate: Except buses",
+        "Buses and cycles only",
+        "Time-restricted parking plate"
+      ],
+      "optionImages": [
+        "plate_except_cycles.png",
+        "plate_except_buses.png",
+        "buses_cycles_only.png",
+        "plate_time_window.png"
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Exemption plate: Except buses. Do not follow a bus through unless your vehicle is also exempt.",
+      "ruleIds": [
+        "GB.BUS.ONLY_ROADS"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_plate_except_cycles_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Exemption plate: Except cycles) mean?",
+      "image": "content/countries/gb/signs/plate_except_cycles.png",
+      "options": [
+        "The restriction above does not apply to buses.",
+        "Cyclists ride towards you in a dedicated lane on a one-way street.",
+        "Cars, vans, lorries, and motorcycles must not enter.",
+        "Pedal cycles are exempt from the restriction above."
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Expect cyclists riding through even where motor vehicles cannot.",
+      "ruleIds": [
+        "GB.VRU.PASS_CYCLIST"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_plate_except_cycles_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Pedal cycles are exempt from the restriction above.",
+      "image": "content/countries/gb/signs/plate_except_cycles.png",
+      "options": [
+        "Exemption plate: Except buses",
+        "Exemption plate: Except cycles",
+        "Contraflow cycle lane in one-way street",
+        "No motor vehicles"
+      ],
+      "optionImages": [
+        "plate_except_buses.png",
+        "plate_except_cycles.png",
+        "cycle_contraflow.png",
+        "no_motor_vehicles.png"
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Exemption plate: Except cycles. Expect cyclists riding through even where motor vehicles cannot.",
+      "ruleIds": [
+        "GB.VRU.PASS_CYCLIST"
+      ],
+      "hcRule": "Traffic signs"
+    },
+    {
+      "id": "sign_plate_at_any_time_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Plate: At any time) mean?",
+      "image": "content/countries/gb/signs/plate_at_any_time.png",
+      "options": [
+        "Shows the exact days and hours when waiting or loading is banned.",
+        "No waiting or parking at any time, day or night.",
+        "The waiting or loading ban applies 24 hours a day, every day.",
+        "Waiting or parking is banned at the times shown on the plate."
+      ],
+      "answer": 2,
+      "reason": "Rule 238: Never stop or park here at any time.",
+      "ruleIds": [
+        "GB.PRK.YELLOW_LINES"
+      ],
+      "hcRule": "Rule 238"
+    },
+    {
+      "id": "sign_plate_at_any_time_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? The waiting or loading ban applies 24 hours a day, every day.",
+      "image": "content/countries/gb/signs/plate_at_any_time.png",
+      "options": [
+        "Plate: At any time",
+        "Time-restricted parking plate",
+        "Double yellow lines",
+        "No waiting"
+      ],
+      "optionImages": [
+        "plate_at_any_time.png",
+        "plate_time_window.png",
+        "double_yellow_lines.png",
+        "no_waiting.png"
+      ],
+      "answer": 0,
+      "reason": "Rule 238: Plate: At any time. Never stop or park here at any time.",
+      "ruleIds": [
+        "GB.PRK.YELLOW_LINES"
+      ],
+      "hcRule": "Rule 238"
+    },
+    {
+      "id": "sign_plate_time_window_p2m",
+      "kind": "picture_to_meaning",
+      "question": "What does this traffic sign or marking (Time-restricted parking plate) mean?",
+      "image": "content/countries/gb/signs/plate_time_window.png",
+      "options": [
+        "The waiting or loading ban applies 24 hours a day, every day.",
+        "Shows the exact days and hours when waiting or loading is banned.",
+        "No waiting or parking during the times shown on nearby signs.",
+        "Waiting or parking is banned at the times shown on the plate."
+      ],
+      "answer": 1,
+      "reason": "Rule 238: Read the days and hours carefully before parking.",
+      "ruleIds": [
+        "GB.PRK.YELLOW_LINES",
+        "GB.BUS.LANE_HOURS"
+      ],
+      "hcRule": "Rule 238"
+    },
+    {
+      "id": "sign_plate_time_window_m2p",
+      "kind": "meaning_to_picture",
+      "question": "Which sign matches this? Shows the exact days and hours when waiting or loading is banned.",
+      "image": "content/countries/gb/signs/plate_time_window.png",
+      "options": [
+        "Plate: At any time",
+        "Single yellow line",
+        "No waiting",
+        "Time-restricted parking plate"
+      ],
+      "optionImages": [
+        "plate_at_any_time.png",
+        "single_yellow_line.png",
+        "no_waiting.png",
+        "plate_time_window.png"
+      ],
+      "answer": 3,
+      "reason": "Rule 238: Time-restricted parking plate. Read the days and hours carefully before parking.",
+      "ruleIds": [
+        "GB.PRK.YELLOW_LINES",
+        "GB.BUS.LANE_HOURS"
+      ],
+      "hcRule": "Rule 238"
+    }
+  ]
+}
