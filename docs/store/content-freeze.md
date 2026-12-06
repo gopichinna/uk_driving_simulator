@@ -1,0 +1,28 @@
+# Content Freeze Checklist (R89.1)
+
+**Date:** 2026-12-06  
+**Unverified rules in `rules.yaml`:** `0` / `146`  
+**Assumptions in `rules.yaml`:** `0` / `146`
+
+## 1. Content Areas & Verification Gate (Ordered by Risk)
+
+| Risk | Content Area | Count / Scope | Required Checks & Tests | Last Result (2026-12-06) |
+|---|---|---|---|---|
+| High | Rules (`rules.yaml`, `docs/02-rules-catalogue.md`) | `146` GB rules, `38` judged in `Rules.Core` | `test_rules_yaml_valid`, `ltl_pipeline.thresholds_check`, `ltl_pipeline.release_check`, `dotnet test` | PASS (`0` unverified) |
+| High | Highway Code (`hc_rules.json`) | `307` rules, `8` annexes | `test_hc_catalogue.py`, GOV.UK summary audit (`hc-summary-review.md`) | PASS (`0` numeric errors) |
+| High | Theory (`content/theory/*.json`) | `1,031` English questions + `en-XA` | `ltl_pipeline.theory_lint`, `test_theory_audit.py`, `test_theory_lint_r86.py` | PASS (`0` issues) |
+| Medium | Virtual Test (`content/virtual_test/`) | `18` routes, `15` SMTM diagrams, `24` DL25 categories | `test_virtual_routes_r82.py`, `VirtualRouteTests` (4/4), `test_virtual_test_and_coach.py` | PASS |
+| Medium | Signs (`signs.yaml`, `sign_groups.json`, `sign_drives.json`) | `307` signs, `30` groups, `13` sign drives | `test_sign_groups.py`, `test_sign_questions.py`, `test_world_signs_r87.py` | PASS |
+| Medium | Hazard Clips (`content/hazard/`) | `14` clips (`32`–`42` s) | `test_hazard_clips.py`, `test_hazard_clips_r86.py` | PASS |
+| Low | Lessons, Quizzes & Scenarios (`content/lessons/gb/`, `content/scenarios/gb/`) | `53` lessons (+ `8` stage tests queued in PR #91), `238` scenarios | `test_lessons.py`, `test_quizzes.py`, `test_scenarios.py`, `test_difficulty.py` | PASS |
+| Low | Voice & SFX (`content/audio/`) | `374+` voice WAVs, `25+` SFX WAVs | `test_audio.py` | PASS |
+| Low | Diagrams & Badges | `53+` SVG+PNG diagrams & badges, `30` achievement icons, `9` car icons | `test_diagrams.py`, `test_art_assets.py` | PASS |
+| Low | Strings & Readability (`content/countries/gb/strings/`) | `en` + `en-XA` parity | `ltl_pipeline.readability`, `test_pseudolocale.py` | PASS (`0` errors) |
+
+## 2. One-Page Instructor Review Before Launch (`docs/adi-review/`)
+
+An Approved Driving Instructor (ADI) should sign off on the four files in `docs/adi-review/` before public launch:
+1. **`docs/adi-review/review-sheet.md`** — Check every `Rules.Core` timing and clearance threshold (`2.0 s` following gap, `1.5 m` cyclist clearance up to `30 mph`, `10 mph` / `2.0 m` horse clearance, `15` driving faults / `0` serious or dangerous).
+2. **`docs/adi-review/thresholds.md`** — Confirm minor vs serious/dangerous escalation boundaries match real DL25 examiner expectations.
+3. **`docs/adi-review/scenarios-to-watch.md`** — Drive-check the priority junction, roundabout, zebra, and motorway scenarios in Unity.
+4. **`docs/adi-review/questions.md`** — Review the open ADI judgement questions and sign off any borderline tolerances.

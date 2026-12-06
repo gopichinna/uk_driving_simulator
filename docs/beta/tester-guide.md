@@ -28,7 +28,8 @@ Please try these steps in order and note what you expect to see:
 4. **Signs & sign quizzes (5 mins):** Open **Signs**, browse a sign group (e.g. Warning or Speed limits), and complete one **Sign quiz**. Expect crisp sign images, plain-English meanings, and immediate right/wrong feedback.
 5. **Theory test, picture questions & Review due (6 mins):** Open **Theory test**, try **Quick 10** or a 50-question mock test (including a picture question), miss at least one question, then open **Review due**. Expect missed items queued for spaced-repetition review.
 6. **Hazard awareness practice (4 mins):** Open **Hazard awareness**, play 2 clips (including a dusk or rain clip), and tap once when a hazard starts to develop. Expect 5-to-1 point scoring and clear explanation notes.
-7. **Settings & bug report (2 mins):** Open **Settings**, switch steering mode or coach level (`Full` / `Light` / `Off`), and tap **Copy bug report** to verify clipboard copy works.
+7. **Highway Code, Flash-cards & Today plan (3 mins):** Browse a rule in **Highway Code**, flip a few **Flash-cards**, and check your **Today** plan and **Achievements**.
+8. **Settings & bug report (2 mins):** Open **Settings**, switch steering mode or coach level (`Full` / `Light` / `Off`), and tap **Copy bug report** to verify clipboard copy works.
 
 ---
 

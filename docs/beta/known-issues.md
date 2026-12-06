@@ -1,13 +1,14 @@
-# Known Issues for Beta Testers (R77.2)
+# Known Issues for Beta Testers (R89.2)
 
 Plain-English summary of known rough edges from `docs/BUGS.md` and `docs/OWNER_TEST_LIST.md` so beta testers know what is already tracked and what feedback helps most.
 
 ## 1. Known Issues (Do Not Re-Report Unless Worse)
-- **Mini-roundabout guide lines (`B2`):** On Coventry, Ring Road, and Tettenhall, AI cars and lane guides currently cut too close to the painted centre disc. Curved connectors and `GB.RBT.MINI` judging are pending.
-- **Emergency stop & manoeuvres:** Reversing, parallel parking, and bay parking are **not** in v1 (planned for v1.1). Emergency stop (`GB.TEST.EMERGENCY_STOP`) is wired with placeholder thresholds pending instructor review.
+- **Mini-roundabout guide lines (`B2`):** On Coventry, Ring Road, and Tettenhall, AI cars and lane guides currently cut too close to the painted centre disc.
+- **Emergency stop & manoeuvres:** Reversing, parallel parking, and bay parking are **not** in v1 (planned for v1.1). Emergency stop (`GB.TEST.EMERGENCY_STOP`) is wired for mock tests pending instructor sign-off.
 - **Crossing zig-zags on one side:** On some Coventry zebra crossings, white zig-zag lines stop slightly short on one kerb due to short OSM road segments.
 - **Heaviest city maps:** Coventry and the Ring Road have dense buildings and traffic; if you see stutter, toggle **Settings > Mirrors: Off** and paste **Settings > Copy bug report**.
 - **Leeds & Birmingham maps:** Removed from the v1 app build to keep download size and focus tight (lessons 49–51 now run on Coventry).
+- **Stage tests & route events:** Eight end-of-stage check drives and map-wide virtual test route events are queued for final Unity integration.
 
 ## 2. Rules to Challenge / Give Feedback On
 Please tell us if any of these feel too strict, too lenient, or trigger at the wrong time:

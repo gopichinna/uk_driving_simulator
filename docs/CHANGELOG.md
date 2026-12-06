@@ -2,6 +2,14 @@
 
 Plain-English summary of what changed in each build, newest first.
 
+## 2026-12-06
+- Added all 307 UK road signs in 30 themed groups with 614 picture/meaning quiz questions and 13 sign drives.
+- Added the complete Highway Code browser (307 rules and 8 annexes), 32 knowledge cards, and 111 flash-cards.
+- Added 14 hazard awareness clips, 15 Show Me / Tell Me safety diagrams, and 18 connected virtual driving test routes.
+- Added the Today adaptive daily plan (5/15/30 min), 30 achievements, car controls panel icons, and fault-to-study debrief links.
+- Audited all 307 Highway Code summaries, 1,031 theory questions, 14 hazard clips, and thinned city packs for mobile performance.
+- **What to try:** Open **Signs**, try **Hazard awareness**, check **Highway Code**, or drive a **Mock driving test**.
+
 ## 2026-12-04
 - Added mini-roundabout, dual carriageway keep-left, and roundabout stay-in-lane rules and lessons.
 - Added in-app Rules screen grouped by topic, How to Play help pages, and judging cards.
