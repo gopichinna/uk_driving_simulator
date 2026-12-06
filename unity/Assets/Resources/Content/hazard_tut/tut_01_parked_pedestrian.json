@@ -1,0 +1,138 @@
+{
+  "hazardClipFormatVersion": "0.1",
+  "id": "tut_01_parked_pedestrian",
+  "kind": "tutorial",
+  "title": "Tutorial: Person stepping out between parked vehicles",
+  "course": "suburb_practice",
+  "introText": "Watch for: Feet or movement visible under parked vehicles.",
+  "durationS": 10,
+  "player": [
+    {
+      "t": 0.0,
+      "x": 1709.151,
+      "z": 143.772,
+      "headingDeg": -154.96,
+      "speedMps": 8.5,
+      "indicator": "none"
+    },
+    {
+      "t": 1.0,
+      "x": 1705.553,
+      "z": 136.071,
+      "headingDeg": -154.96,
+      "speedMps": 8.5,
+      "indicator": "none"
+    },
+    {
+      "t": 2.0,
+      "x": 1701.955,
+      "z": 128.37,
+      "headingDeg": -154.96,
+      "speedMps": 8.5,
+      "indicator": "none"
+    },
+    {
+      "t": 3.0,
+      "x": 1698.358,
+      "z": 120.668,
+      "headingDeg": -154.96,
+      "speedMps": 8.5,
+      "indicator": "none"
+    },
+    {
+      "t": 4.0,
+      "x": 1694.76,
+      "z": 112.967,
+      "headingDeg": -154.96,
+      "speedMps": 8.5,
+      "indicator": "none"
+    },
+    {
+      "t": 5.0,
+      "x": 1691.163,
+      "z": 105.266,
+      "headingDeg": -154.96,
+      "speedMps": 8.5,
+      "indicator": "none"
+    },
+    {
+      "t": 6.0,
+      "x": 1686.21,
+      "z": 97.963,
+      "headingDeg": -141.49,
+      "speedMps": 8.5,
+      "indicator": "none"
+    },
+    {
+      "t": 7.0,
+      "x": 1680.918,
+      "z": 91.311,
+      "headingDeg": -141.49,
+      "speedMps": 8.5,
+      "indicator": "none"
+    },
+    {
+      "t": 8.0,
+      "x": 1675.626,
+      "z": 84.66,
+      "headingDeg": -141.49,
+      "speedMps": 8.5,
+      "indicator": "none"
+    },
+    {
+      "t": 9.0,
+      "x": 1670.165,
+      "z": 78.088,
+      "headingDeg": -139.86,
+      "speedMps": 8.5,
+      "indicator": "none"
+    },
+    {
+      "t": 10.0,
+      "x": 1664.685,
+      "z": 71.59,
+      "headingDeg": -139.86,
+      "speedMps": 8.5,
+      "indicator": "none"
+    }
+  ],
+  "actors": [
+    {
+      "id": "hazard_actor_1",
+      "kind": "pedestrian",
+      "keyframes": [
+        {
+          "t": 2.0,
+          "x": 1694.334,
+          "z": 103.785,
+          "headingDeg": -154.96,
+          "speedMps": 1.2
+        },
+        {
+          "t": 5.0,
+          "x": 1692.25,
+          "z": 104.758,
+          "headingDeg": -154.96,
+          "speedMps": 1.4
+        },
+        {
+          "t": 9.0,
+          "x": 1691.163,
+          "z": 105.266,
+          "headingDeg": -154.96,
+          "speedMps": 0.5
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "id": "h_tut_01_parked_pedestrian",
+      "windowStartS": 3.0,
+      "windowEndS": 7.5,
+      "actorId": "hazard_actor_1",
+      "hint": "Feet or movement visible under parked vehicles.",
+      "explanation": "Ease off the accelerator early."
+    }
+  ]
+}

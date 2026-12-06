@@ -158,6 +158,7 @@ namespace LToLocal.Game
             if (_nav != null)
             {
                 _nav.Update(_curr, _clock.SimTime);
+                if (_director == null) ShowMeStep();
                 if (_nav.Arrived && _routeGuide == null) _nav.SetDestination(_plan.NextDestination(new Vec2(_curr.X, _curr.Z)), _curr);
                 if (_director == null) MockExaminer();
                 else if (_routeGuide != null) RouteExaminer();   // a lesson mock test with a fixed route

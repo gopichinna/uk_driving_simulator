@@ -4,56 +4,125 @@
   "questions": [
     {
       "id": "q_st0_1",
-      "question": "When may you drive in a bus lane marked with operating hours?",
+      "question": "Which lane should you normally use on a two-way street in Great Britain?",
       "options": [
-        "Outside the hours shown on the blue sign",
-        "Whenever traffic is slow",
-        "At any time if under 20 mph"
+        "The left-hand lane",
+        "The right-hand lane",
+        "Either lane if clear"
       ],
       "answerIndex": 0,
-      "explanation": "Rule 141: Bus lanes are open to other traffic outside their signed hours.",
-      "ruleId": "GB.SPD.OVER_LIMIT",
-      "topic": "road_and_traffic_signs"
+      "explanation": "Rule 160 says to keep left unless overtaking or turning right.",
+      "ruleId": "GB.POS.KEEP_LEFT",
+      "difficulty": 1,
+      "hcRule": "160",
+      "topic": "rules_of_the_road",
+      "diagram": "content/lessons/gb/diagrams/gb-s0-01-keep-left-controls.png"
     },
     {
       "id": "q_st0_2",
-      "question": "A bus lane sign shows no times on it. When does it apply?",
+      "question": "Before signalling to pull away from the kerb, what should you check?",
       "options": [
-        "Only in winter",
-        "At all times, 24 hours a day",
-        "Only at rush hour"
+        "Interior and right mirrors plus blind spot",
+        "Only the left door mirror",
+        "Only the speedometer"
       ],
-      "answerIndex": 1,
-      "explanation": "Rule 141: A bus lane sign with no times applies 24 hours a day.",
-      "ruleId": "GB.SPD.OVER_LIMIT",
-      "topic": "road_and_traffic_signs"
+      "answerIndex": 0,
+      "explanation": "Check your mirrors and blind spot before you signal to pull away.",
+      "ruleId": "GB.OBS.MOVE_OFF_CHECKS",
+      "difficulty": 1,
+      "hcRule": "159",
+      "topic": "alertness",
+      "diagram": "content/lessons/gb/diagrams/gb-s0-02-moving-off-msm.png"
     },
     {
       "id": "q_st0_3",
-      "question": "What does a solid white line beside a cycle lane mean?",
+      "question": "What is the normal speed limit in a street-lit town road with no signs?",
       "options": [
-        "Use it to overtake cars",
-        "Only lorries must stay out",
-        "Do not drive or park in it during its hours"
+        "30 mph",
+        "40 mph",
+        "20 mph"
       ],
-      "answerIndex": 2,
-      "explanation": "Rule 140: Do not drive or park in a solid-line cycle lane.",
-      "ruleId": "GB.SPD.OVER_LIMIT",
+      "answerIndex": 0,
+      "explanation": "Street lights usually mean a 30 mph limit unless signs show otherwise.",
+      "ruleId": "GB.SPD.STREET_LIGHTING",
+      "difficulty": 1,
+      "hcRule": "124",
       "topic": "rules_of_the_road"
     },
     {
       "id": "q_st0_4",
-      "question": "What does a broken white line beside a cycle lane mean?",
+      "question": "When should you press the brake smoothly before steering into a gentle bend?",
       "options": [
-        "Drive in it freely",
-        "Park there anytime",
-        "Use it as a fast lane",
-        "Do not enter unless unavoidable and it is safe"
+        "Before you start steering into the bend",
+        "Halfway round the sharpest part",
+        "After you finish turning"
       ],
-      "answerIndex": 3,
-      "explanation": "Rule 140: Keep out of broken-line cycle lanes unless unavoidable.",
+      "answerIndex": 0,
+      "explanation": "Slow down in a straight line before steering so the car stays balanced.",
+      "ruleId": "GB.SPD.APPROPRIATE",
+      "difficulty": 1,
+      "hcRule": "125",
+      "topic": "vehicle_handling"
+    },
+    {
+      "id": "q_st0_5",
+      "question": "When pulling away from the kerb, what must you do if traffic is close behind?",
+      "options": [
+        "Wait until the road is clear",
+        "Signal and pull out quickly",
+        "Flash your headlights to warn them"
+      ],
+      "answerIndex": 0,
+      "explanation": "Wait for a safe gap so other road users do not need to brake.",
+      "ruleId": "GB.OBS.MOVE_OFF_CHECKS",
+      "difficulty": 2,
+      "hcRule": "159",
+      "topic": "alertness"
+    },
+    {
+      "id": "q_st0_6",
+      "question": "When entering a 20 mph zone, where must your speed be down to 20 mph?",
+      "options": [
+        "Before you pass the 20 mph sign",
+        "Halfway down the street",
+        "Only near schools"
+      ],
+      "answerIndex": 0,
+      "explanation": "Reach the lower speed limit before passing the sign.",
       "ruleId": "GB.SPD.OVER_LIMIT",
+      "difficulty": 1,
+      "hcRule": "124",
       "topic": "rules_of_the_road"
+    },
+    {
+      "id": "q_st0_7",
+      "question": "Why should you cancel your signal promptly after pulling away?",
+      "options": [
+        "So other drivers are not misled",
+        "To save battery power",
+        "Because signals stop working above 20 mph"
+      ],
+      "answerIndex": 0,
+      "explanation": "Cancel your signal promptly so others do not think you are turning.",
+      "ruleId": "GB.SIG.TIMELY",
+      "difficulty": 2,
+      "hcRule": "103",
+      "topic": "alertness"
+    },
+    {
+      "id": "q_st0_8",
+      "question": "Which foot operates both the accelerator and the brake pedal in a standard car?",
+      "options": [
+        "Your right foot",
+        "Your left foot",
+        "Either foot depending on speed"
+      ],
+      "answerIndex": 0,
+      "explanation": "Use your right foot for brake and accelerator for smooth pedal control.",
+      "ruleId": "GB.POS.KEEP_LEFT",
+      "difficulty": 1,
+      "hcRule": "97",
+      "topic": "vehicle_handling"
     }
   ]
 }

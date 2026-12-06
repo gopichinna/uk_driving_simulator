@@ -649,6 +649,646 @@
       "answerIndex": 0,
       "hcRule": "187",
       "reason": "Watch for cyclists continuing round the outside lane and never cut across their path."
+    },
+    {
+      "id": "wgf_21",
+      "layout": "side_road",
+      "prompt": "A blue car turns right into a side road while a pedestrian waits on the kerb to cross that side road.",
+      "actors": [
+        {
+          "id": "blue_car",
+          "type": "car",
+          "arm": "south",
+          "lane": "right",
+          "travel": "right",
+          "signal": "right"
+        },
+        {
+          "id": "pedestrian",
+          "type": "pedestrian",
+          "arm": "east",
+          "lane": "pavement",
+          "travel": "cross",
+          "signal": "none"
+        }
+      ],
+      "question": "Who goes first?",
+      "options": [
+        "The pedestrian crossing the side road",
+        "The blue car turning right",
+        "Whoever accelerates first"
+      ],
+      "answerIndex": 0,
+      "hcRule": "H2",
+      "reason": "Give way to pedestrians crossing or waiting to cross a road you are turning into."
+    },
+    {
+      "id": "wgf_22",
+      "layout": "t_junction",
+      "prompt": "A red bus signals right to pull out from a marked bus stop while a grey car approaches from behind.",
+      "actors": [
+        {
+          "id": "red_bus",
+          "type": "bus",
+          "arm": "south",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "right"
+        },
+        {
+          "id": "grey_car",
+          "type": "car",
+          "arm": "south",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "none"
+        }
+      ],
+      "question": "Who should be given priority if safe?",
+      "options": [
+        "The red bus pulling out from the stop",
+        "The grey car speeding past",
+        "Neither vehicle slows down"
+      ],
+      "answerIndex": 0,
+      "hcRule": "223",
+      "reason": "Rule 223 says give way to buses signalling to pull away from stops when safe."
+    },
+    {
+      "id": "wgf_23",
+      "layout": "crossroads",
+      "prompt": "An ambulance with flashing blue lights approaches a crossroads from the east while a blue car has a green light from the south.",
+      "actors": [
+        {
+          "id": "ambulance",
+          "type": "van",
+          "arm": "east",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "flashing"
+        },
+        {
+          "id": "blue_car",
+          "type": "car",
+          "arm": "south",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "none"
+        }
+      ],
+      "question": "Who goes first?",
+      "options": [
+        "The ambulance with flashing lights",
+        "The blue car on green",
+        "Both enter the centre together"
+      ],
+      "answerIndex": 0,
+      "hcRule": "219",
+      "reason": "Rule 219 says look, listen, and give way safely to emergency vehicles with flashing lights."
+    },
+    {
+      "id": "wgf_24",
+      "layout": "crossroads",
+      "prompt": "A blue car from the south and a grey car from the north both signal right at a wide crossroads.",
+      "actors": [
+        {
+          "id": "blue_car",
+          "type": "car",
+          "arm": "south",
+          "lane": "right",
+          "travel": "right",
+          "signal": "right"
+        },
+        {
+          "id": "grey_car",
+          "type": "car",
+          "arm": "north",
+          "lane": "right",
+          "travel": "right",
+          "signal": "right"
+        }
+      ],
+      "question": "How should they pass each other?",
+      "options": [
+        "Turn right in front of each other (offside to offside)",
+        "Wait for one to reverse",
+        "Drive round behind each other first"
+      ],
+      "answerIndex": 0,
+      "hcRule": "181",
+      "reason": "At wide junctions, turning right offside-to-offside keeps both drivers' views clear."
+    },
+    {
+      "id": "wgf_25",
+      "layout": "roundabout",
+      "prompt": "A cyclist is already circling a roundabout in the left lane as a blue car arrives at the south Give Way line.",
+      "actors": [
+        {
+          "id": "cyclist",
+          "type": "cyclist",
+          "arm": "west",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "none"
+        },
+        {
+          "id": "blue_car",
+          "type": "car",
+          "arm": "south",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "none"
+        }
+      ],
+      "question": "Who goes first?",
+      "options": [
+        "The cyclist approaching from the right",
+        "The blue car entering quickly",
+        "Both share the same space"
+      ],
+      "answerIndex": 0,
+      "hcRule": "185",
+      "reason": "Give way to all traffic, including cyclists, approaching from your right on a roundabout."
+    },
+    {
+      "id": "wgf_26",
+      "layout": "narrow_road_parked_cars",
+      "prompt": "Parked cars line both sides of a narrow street. A blue car from the south has already entered the gap before a grey car from the north arrives.",
+      "actors": [
+        {
+          "id": "blue_car",
+          "type": "car",
+          "arm": "south",
+          "lane": "middle",
+          "travel": "ahead",
+          "signal": "none"
+        },
+        {
+          "id": "grey_car",
+          "type": "car",
+          "arm": "north",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "none"
+        }
+      ],
+      "question": "Who goes first?",
+      "options": [
+        "The blue car already in the narrow gap",
+        "The grey car forcing its way in",
+        "Both drive onto the pavement"
+      ],
+      "answerIndex": 0,
+      "hcRule": "163",
+      "reason": "Let the vehicle already committed to a single-lane gap clear it before entering."
+    },
+    {
+      "id": "wgf_27",
+      "layout": "crossroads",
+      "prompt": "A blue car from the south has a green right-turn filter arrow while oncoming traffic from the north is held on red.",
+      "actors": [
+        {
+          "id": "blue_car",
+          "type": "car",
+          "arm": "south",
+          "lane": "right",
+          "travel": "right",
+          "signal": "right"
+        },
+        {
+          "id": "grey_car",
+          "type": "car",
+          "arm": "north",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "none"
+        }
+      ],
+      "question": "Who goes first?",
+      "options": [
+        "The blue car with the green filter arrow",
+        "The grey car waiting on red",
+        "Neither until all lights flash"
+      ],
+      "answerIndex": 0,
+      "hcRule": "177",
+      "reason": "A green filter arrow lets you turn in that direction while conflicting traffic stops."
+    },
+    {
+      "id": "wgf_28",
+      "layout": "t_junction",
+      "prompt": "A blue car waits behind a solid white Stop line on the south side road while a grey car approaches from the west.",
+      "actors": [
+        {
+          "id": "blue_car",
+          "type": "car",
+          "arm": "south",
+          "lane": "left",
+          "travel": "left",
+          "signal": "left"
+        },
+        {
+          "id": "grey_car",
+          "type": "car",
+          "arm": "west",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "none"
+        }
+      ],
+      "question": "Who goes first?",
+      "options": [
+        "The grey car on the main road",
+        "The blue car rolling past the Stop line",
+        "Whoever sounds their horn first"
+      ],
+      "answerIndex": 0,
+      "hcRule": "171",
+      "reason": "At a Stop sign you must stop completely and give way to main-road traffic."
+    },
+    {
+      "id": "wgf_29",
+      "layout": "zebra",
+      "prompt": "A pedestrian steps onto a zebra crossing from the west kerb while a blue car approaches from the south.",
+      "actors": [
+        {
+          "id": "pedestrian",
+          "type": "pedestrian",
+          "arm": "west",
+          "lane": "pavement",
+          "travel": "cross",
+          "signal": "none"
+        },
+        {
+          "id": "blue_car",
+          "type": "car",
+          "arm": "south",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "none"
+        }
+      ],
+      "question": "Who goes first?",
+      "options": [
+        "The pedestrian on the zebra crossing",
+        "The blue car before they reach the middle",
+        "Both cross together"
+      ],
+      "answerIndex": 0,
+      "hcRule": "195",
+      "reason": "You must give way when anyone has stepped onto a zebra crossing."
+    },
+    {
+      "id": "wgf_30",
+      "layout": "mini_roundabout",
+      "prompt": "A blue car from the south and a grey car from the west both arrive at a mini-roundabout at the same time.",
+      "actors": [
+        {
+          "id": "blue_car",
+          "type": "car",
+          "arm": "south",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "none"
+        },
+        {
+          "id": "grey_car",
+          "type": "car",
+          "arm": "west",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "none"
+        }
+      ],
+      "question": "Who goes first?",
+      "options": [
+        "The blue car (it is to the grey car's right)",
+        "The grey car from the west",
+        "Both enter at the same time"
+      ],
+      "answerIndex": 0,
+      "hcRule": "185",
+      "reason": "Give way to traffic from your right; the south car is to the west car's right."
+    },
+    {
+      "id": "wgf_31",
+      "layout": "t_junction",
+      "prompt": "A blue car from the south turns right off the main road into a side road while a grey car comes straight from the north.",
+      "actors": [
+        {
+          "id": "blue_car",
+          "type": "car",
+          "arm": "south",
+          "lane": "right",
+          "travel": "right",
+          "signal": "right"
+        },
+        {
+          "id": "grey_car",
+          "type": "car",
+          "arm": "north",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "none"
+        }
+      ],
+      "question": "Who goes first?",
+      "options": [
+        "The grey car going straight ahead",
+        "The blue car cutting across",
+        "Both turn together"
+      ],
+      "answerIndex": 0,
+      "hcRule": "179",
+      "reason": "Wait and give way to oncoming traffic before turning right across its path."
+    },
+    {
+      "id": "wgf_32",
+      "layout": "side_road",
+      "prompt": "A blue car on the main road waits to turn left into a side road where a cyclist is riding ahead on the left.",
+      "actors": [
+        {
+          "id": "blue_car",
+          "type": "car",
+          "arm": "south",
+          "lane": "left",
+          "travel": "left",
+          "signal": "left"
+        },
+        {
+          "id": "cyclist",
+          "type": "cyclist",
+          "arm": "south",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "none"
+        }
+      ],
+      "question": "Who goes first?",
+      "options": [
+        "The cyclist going straight ahead",
+        "The blue car turning left across them",
+        "Whoever is faster"
+      ],
+      "answerIndex": 0,
+      "hcRule": "H3",
+      "reason": "Rule H3 says do not cut across cyclists going straight ahead when turning."
+    },
+    {
+      "id": "wgf_33",
+      "layout": "lights_out_of_order",
+      "prompt": "Traffic lights at a crossroads are switched off. A blue car from the south and a grey car from the east meet.",
+      "actors": [
+        {
+          "id": "blue_car",
+          "type": "car",
+          "arm": "south",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "none"
+        },
+        {
+          "id": "grey_car",
+          "type": "car",
+          "arm": "east",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "none"
+        }
+      ],
+      "question": "What should both drivers do?",
+      "options": [
+        "Treat it as an unmarked junction and proceed with extreme care",
+        "Drive straight through at 30 mph",
+        "Only traffic from the north stops"
+      ],
+      "answerIndex": 0,
+      "hcRule": "176",
+      "reason": "When lights are out, nobody has priority; approach slowly and be ready to stop."
+    },
+    {
+      "id": "wgf_34",
+      "layout": "narrow_road_parked_cars",
+      "prompt": "Parked vans block the left side of the road ahead of a blue car going north while a grey car approaches from the north.",
+      "actors": [
+        {
+          "id": "blue_car",
+          "type": "car",
+          "arm": "south",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "none"
+        },
+        {
+          "id": "grey_car",
+          "type": "car",
+          "arm": "north",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "none"
+        }
+      ],
+      "question": "Who goes first?",
+      "options": [
+        "The grey car with a clear lane",
+        "The blue car moving into the oncoming lane",
+        "Both stop forever"
+      ],
+      "answerIndex": 0,
+      "hcRule": "163",
+      "reason": "Give way to oncoming traffic when parked vehicles obstruct your side of the road."
+    },
+    {
+      "id": "wgf_35",
+      "layout": "roundabout",
+      "prompt": "A blue car from the south wants to go straight ahead (second exit) at a two-lane roundabout while a grey car enters from the north going straight.",
+      "actors": [
+        {
+          "id": "blue_car",
+          "type": "car",
+          "arm": "south",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "none"
+        },
+        {
+          "id": "grey_car",
+          "type": "car",
+          "arm": "north",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "none"
+        }
+      ],
+      "question": "Can both cars enter safely?",
+      "options": [
+        "Yes, neither crosses the other's path on entry",
+        "No, the north car must reverse",
+        "Only one car may be on a roundabout"
+      ],
+      "answerIndex": 0,
+      "hcRule": "185",
+      "reason": "Traffic on opposite arms going straight ahead stays on opposite sides of the island."
+    },
+    {
+      "id": "wgf_36",
+      "layout": "crossroads",
+      "prompt": "A blue car from the south waits on green to turn right while a pedestrian crosses the east exit road on a green man.",
+      "actors": [
+        {
+          "id": "blue_car",
+          "type": "car",
+          "arm": "south",
+          "lane": "right",
+          "travel": "right",
+          "signal": "right"
+        },
+        {
+          "id": "pedestrian",
+          "type": "pedestrian",
+          "arm": "east",
+          "lane": "pavement",
+          "travel": "cross",
+          "signal": "none"
+        }
+      ],
+      "question": "Who goes first?",
+      "options": [
+        "The pedestrian crossing on the green signal",
+        "The blue car turning right",
+        "Both move at the same time"
+      ],
+      "answerIndex": 0,
+      "hcRule": "H2",
+      "reason": "Give way to pedestrians crossing the road you are turning into."
+    },
+    {
+      "id": "wgf_37",
+      "layout": "t_junction",
+      "prompt": "A blue car emerges from a minor road on the south turning right while a cyclist approaches on the main road from the east.",
+      "actors": [
+        {
+          "id": "blue_car",
+          "type": "car",
+          "arm": "south",
+          "lane": "right",
+          "travel": "right",
+          "signal": "right"
+        },
+        {
+          "id": "cyclist",
+          "type": "cyclist",
+          "arm": "east",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "none"
+        }
+      ],
+      "question": "Who goes first?",
+      "options": [
+        "The cyclist on the main road",
+        "The blue car turning right",
+        "Whoever is heavier"
+      ],
+      "answerIndex": 0,
+      "hcRule": "172",
+      "reason": "Give way to all main-road users, including cyclists, before emerging from a side road."
+    },
+    {
+      "id": "wgf_38",
+      "layout": "crossroads",
+      "prompt": "A fire engine with flashing blue lights approaches from the west while a blue car waits in the right-turn pocket from the south.",
+      "actors": [
+        {
+          "id": "fire_engine",
+          "type": "bus",
+          "arm": "west",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "flashing"
+        },
+        {
+          "id": "blue_car",
+          "type": "car",
+          "arm": "south",
+          "lane": "right",
+          "travel": "right",
+          "signal": "right"
+        }
+      ],
+      "question": "Who goes first?",
+      "options": [
+        "The fire engine with flashing lights",
+        "The blue car turning right",
+        "Both cross together"
+      ],
+      "answerIndex": 0,
+      "hcRule": "219",
+      "reason": "Hold position safely and let the emergency vehicle pass."
+    },
+    {
+      "id": "wgf_39",
+      "layout": "mini_roundabout",
+      "prompt": "A blue car signals right at a mini-roundabout from the south while a grey car approaches from the east going straight.",
+      "actors": [
+        {
+          "id": "blue_car",
+          "type": "car",
+          "arm": "south",
+          "lane": "right",
+          "travel": "right",
+          "signal": "right"
+        },
+        {
+          "id": "grey_car",
+          "type": "car",
+          "arm": "east",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "none"
+        }
+      ],
+      "question": "Who goes first?",
+      "options": [
+        "The grey car approaching from the right (east)",
+        "The blue car from the south",
+        "Both accelerate together"
+      ],
+      "answerIndex": 0,
+      "hcRule": "188",
+      "reason": "At a mini-roundabout, give way to traffic approaching from your right."
+    },
+    {
+      "id": "wgf_40",
+      "layout": "zebra",
+      "prompt": "A grey car stops at a zebra crossing for a pedestrian while a blue car approaches behind the grey car.",
+      "actors": [
+        {
+          "id": "grey_car",
+          "type": "car",
+          "arm": "south",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "none"
+        },
+        {
+          "id": "blue_car",
+          "type": "car",
+          "arm": "south",
+          "lane": "left",
+          "travel": "ahead",
+          "signal": "none"
+        }
+      ],
+      "question": "What must the blue car do?",
+      "options": [
+        "Stop behind the grey car and never overtake at the crossing",
+        "Overtake the grey car on the right",
+        "Sound the horn to hurry the pedestrian"
+      ],
+      "answerIndex": 0,
+      "hcRule": "191",
+      "reason": "Rule 191 forbids overtaking the leading vehicle approaching or stopped at a crossing."
     }
   ]
 }

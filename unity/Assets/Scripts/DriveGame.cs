@@ -303,6 +303,7 @@ namespace LToLocal.Game
             bw = W * 0.072f; gap = bw * 1.06f;
             Rect Slot(int i) => new Rect(W * 0.5f + (i - 2.5f) * gap - bw / 2, by, bw, bh);
             TouchControls.HudBarRect = new Rect(Slot(0).x - bw * 0.2f, by - bh * 0.2f, Slot(5).xMax - Slot(0).x + bw * 0.4f, bh * 1.5f);
+            DrawDashPanel(W, H, Slot(5), by, bh);
             if (GUI.Button(Slot(0), s_view == View.Chase ? Ui.Get("hud.view_seat", "Seat") : Ui.Get("hud.view_chase", "Chase"), _buttonStyle))
                 s_view = s_view == View.Chase ? View.Cockpit : View.Chase;
             if (GUI.Button(Slot(1), Ui.Get("hud.reset", "Reset"), _buttonStyle))

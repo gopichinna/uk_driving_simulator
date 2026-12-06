@@ -4,56 +4,125 @@
   "questions": [
     {
       "id": "q_st4_1",
-      "question": "How much room should you leave when overtaking a cyclist at up to 30 mph?",
+      "question": "How much space should you leave when passing a cyclist up to 30 mph?",
       "options": [
-        "At least 1.5 metres (5 feet)",
+        "At least 1.5 metres",
         "At least 0.5 metres",
-        "Just enough to clear their handlebars"
+        "Just enough to avoid touching"
       ],
       "answerIndex": 0,
-      "explanation": "Rule 163: Leave at least 1.5 metres when passing cyclists at up to 30 mph.",
+      "explanation": "Rule 163 says to leave at least 1.5 metres at speeds up to 30 mph.",
       "ruleId": "GB.VRU.PASS_CYCLIST",
-      "topic": "vulnerable_road_users"
+      "difficulty": 1,
+      "hcRule": "163",
+      "topic": "vulnerable_road_users",
+      "diagram": "content/lessons/gb/diagrams/gb-s4-15-overtaking-cyclists.png"
     },
     {
       "id": "q_st4_2",
-      "question": "What should you do when passing a horse rider on a country road?",
+      "question": "When may you drive in a bus lane during its active hours?",
       "options": [
-        "Sound your horn to warn the horse",
-        "Slow down to at most 10 mph and pass with at least 2 metres space",
-        "Rev your engine so they hear you coming"
+        "You must stay out unless directed by police",
+        "Whenever the main lane is slow",
+        "When turning left 200 metres ahead"
       ],
-      "answerIndex": 1,
-      "explanation": "Rule 215: Pass horses slowly (under 10 mph) and leave at least 2 metres.",
-      "ruleId": "GB.VRU.PASS_CYCLIST",
-      "topic": "vulnerable_road_users"
+      "answerIndex": 0,
+      "explanation": "Keep out of active bus lanes during the times shown on the sign.",
+      "ruleId": "GB.BUS.LANE_HOURS",
+      "difficulty": 2,
+      "hcRule": "141",
+      "topic": "road_and_traffic_signs",
+      "diagram": "content/lessons/gb/diagrams/gb-s4-43-bus-and-cycle-lanes.png"
     },
     {
       "id": "q_st4_3",
-      "question": "A pedestrian is waiting on the kerb at a zebra crossing. What should you do?",
+      "question": "What does a solid white line along a cycle lane mean for cars?",
       "options": [
-        "Wave them across while still moving",
-        "Flash your headlights to tell them to wait",
-        "Slow down and be ready to stop to let them cross"
+        "Do not drive or park inside it",
+        "Use it to overtake slow vans",
+        "Only avoid it when cyclists are present"
       ],
-      "answerIndex": 2,
-      "explanation": "Rule 195: Be ready to stop when someone waits at a zebra crossing.",
-      "ruleId": "GB.VRU.PASS_CYCLIST",
-      "topic": "vulnerable_road_users"
+      "answerIndex": 0,
+      "explanation": "A mandatory cycle lane has a solid white line; keep out of it.",
+      "ruleId": "GB.BUS.LANE_HOURS",
+      "difficulty": 1,
+      "hcRule": "140",
+      "topic": "rules_of_the_road"
     },
     {
       "id": "q_st4_4",
-      "question": "Why should you leave extra space behind a motorcyclist in wet weather?",
+      "question": "When amber lights flash beneath a School warning sign, what should you do?",
       "options": [
-        "Motorcycles cannot use their brake lights in rain",
-        "They are required to stop at every junction",
-        "They always ride in the middle of the lane",
-        "They can brake or slip suddenly on wet drains and road markings"
+        "Slow down and watch for children",
+        "Keep at 30 mph until you see someone",
+        "Flash your headlights back"
       ],
-      "answerIndex": 3,
-      "explanation": "Rule 211: Motorcyclists are vulnerable to slippery surfaces and sudden stops.",
-      "ruleId": "GB.VRU.PASS_CYCLIST",
-      "topic": "vulnerable_road_users"
+      "answerIndex": 0,
+      "explanation": "Flashing school lights warn that children may be crossing ahead.",
+      "ruleId": "GB.SPD.ZONE_CHANGE",
+      "difficulty": 1,
+      "hcRule": "208",
+      "topic": "hazard_awareness"
+    },
+    {
+      "id": "q_st4_5",
+      "question": "A bus ahead signals right to pull away from a town bus stop. What should you do?",
+      "options": [
+        "Slow down and let the bus pull out safely",
+        "Speed up to pass the bus first",
+        "Sound your horn to claim priority"
+      ],
+      "answerIndex": 0,
+      "explanation": "Rule 223 says to give way to buses leaving stops when safe to do so.",
+      "ruleId": "GB.BUS.PULLING_OUT",
+      "difficulty": 2,
+      "hcRule": "223",
+      "topic": "attitude"
+    },
+    {
+      "id": "q_st4_6",
+      "question": "How close to a junction corner must you avoid parking?",
+      "options": [
+        "Within 10 metres of the junction",
+        "Within 2 metres of the junction",
+        "Only on the right side"
+      ],
+      "answerIndex": 0,
+      "explanation": "Rule 243 forbids parking opposite or within 10 metres of a junction.",
+      "ruleId": "GB.PRK.JUNCTION_10M",
+      "difficulty": 2,
+      "hcRule": "243",
+      "topic": "rules_of_the_road"
+    },
+    {
+      "id": "q_st4_7",
+      "question": "What does a double yellow line beside the kerb mean?",
+      "options": [
+        "No waiting at any time",
+        "Free parking after 6 pm",
+        "Loading only for taxis"
+      ],
+      "answerIndex": 0,
+      "explanation": "Double yellow lines mean no waiting at any time unless signs say otherwise.",
+      "ruleId": "GB.PRK.YELLOW_LINES",
+      "difficulty": 1,
+      "hcRule": "238",
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "q_st4_8",
+      "question": "Why should you leave extra room when passing a row of parked cars in town?",
+      "options": [
+        "A door may open or someone may step out",
+        "To warm up the tyres",
+        "So oncoming cars move onto the pavement"
+      ],
+      "answerIndex": 0,
+      "explanation": "Leave a door's width past parked cars in case someone opens a door.",
+      "ruleId": "GB.HAZ.CAR_DOOR_OPENS",
+      "difficulty": 1,
+      "hcRule": "239",
+      "topic": "hazard_awareness"
     }
   ]
 }

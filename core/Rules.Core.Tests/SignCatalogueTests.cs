@@ -291,3 +291,38 @@ namespace LToLocal.Rules.Tests
         }
     }
 }
+
+namespace LToLocal.Rules.Tests
+{
+    public class DashControlsTests
+    {
+        [Test]
+        public void ShowMeQuestionsMapToControls()
+        {
+            Assert.That(DashControls.ForShowMeQuestion("smtm_13_show_wash_wipe"), Is.EqualTo(DashControl.WashWipe));
+            Assert.That(DashControls.ForShowMeQuestion("smtm_14_show_dipped_headlights"), Is.EqualTo(DashControl.DippedHeadlights));
+            Assert.That(DashControls.ForShowMeQuestion("smtm_01_tell_me_brakes"), Is.Null);
+        }
+
+        [Test]
+        public void DippedAndMainBeamAreOneLeverAndSwitchesToggle()
+        {
+            var p = new DashPanel();
+            p.Press(DashControl.DippedHeadlights); Assert.That(p.IsOn(DashControl.DippedHeadlights), Is.True);
+            p.Press(DashControl.MainBeam); Assert.That(p.IsOn(DashControl.MainBeam), Is.True); Assert.That(p.IsOn(DashControl.DippedHeadlights), Is.False);
+            p.Press(DashControl.MainBeam); Assert.That(p.IsOn(DashControl.MainBeam), Is.False);
+            p.Press(DashControl.Horn); Assert.That(p.IsOn(DashControl.Horn), Is.False, "a horn does not stay on");
+        }
+
+        [Test]
+        public void ShowMeIsPassedByTheRightControlInTimeAndMissedOtherwise()
+        {
+            var ok = new ShowMeCheck(DashControl.RearDemister, "q", 100);
+            ok.Press(DashControl.Horn, 102); Assert.That(ok.Active, Is.True); Assert.That(ok.WrongPressed, Is.EqualTo(DashControl.Horn));
+            ok.Press(DashControl.RearDemister, 105); Assert.That(ok.Outcome, Is.EqualTo(ShowMeCheck.Result.Passed));
+            var late = new ShowMeCheck(DashControl.Horn, "q", 100);
+            late.Update(100 + ShowMeCheck.WindowS + 0.5); Assert.That(late.Outcome, Is.EqualTo(ShowMeCheck.Result.Missed));
+            late.Press(DashControl.Horn, 120); Assert.That(late.Outcome, Is.EqualTo(ShowMeCheck.Result.Missed), "pressing after the time is up does not undo it");
+        }
+    }
+}

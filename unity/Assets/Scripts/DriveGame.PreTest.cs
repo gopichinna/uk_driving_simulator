@@ -23,6 +23,7 @@ namespace LToLocal.Game
         {
             _preStep = 0;
             _preKnew = true;
+            _showMe = null; _showMeDone = false; _dashOpen = false;   // a fresh test: the examiner will ask for one control
             _preQuestion = SafetyQuestions.Pick(true, (int)(System.DateTime.Now.Ticks & 0x7fffffff));
             _mockSay.RemoveAll(s => s.key == "examiner.welcome");
             SetMode(Mode.PreTest);
