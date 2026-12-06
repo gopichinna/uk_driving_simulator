@@ -293,6 +293,7 @@ namespace LToLocal.Game
                 line = $"Mock test · independent driving · {(int)left / 60}:{(int)left % 60:00} left\n{SatNav.Describe(what, dist)}";
             }
             if (line == null) return;
+            if (Time.time < _stopBannerUntil) return;   // one message at a time: an emergency stop outranks the lesson line
             Styles(H);
             bool big = _nav != null || (_director != null && _director.IsIndependentDriving);
             float w = W * 0.62f, h = H * (big ? 0.13f : 0.09f);

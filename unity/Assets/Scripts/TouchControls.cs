@@ -33,6 +33,14 @@ namespace LToLocal.Game
             set { PlayerPrefs.SetInt("steer_buttons", value ? 1 : 0); PlayerPrefs.Save(); }
         }
 
+        /// <summary>Left-handed layout (as GRID's Mirrored Mode): steering on the right, pedals and indicators on the left.</summary>
+        public static bool LeftHanded
+        {
+            get => PlayerPrefs.GetInt("left_handed", 0) == 1;
+            set { PlayerPrefs.SetInt("left_handed", value ? 1 : 0); PlayerPrefs.Save(); }
+        }
+        private static Rect Flip(Rect r) => LeftHanded ? new Rect(Screen.width - r.xMax, r.y, r.width, r.height) : r;
+
         [Tooltip("With the steering buttons: how fast the wheel turns while a button is held (full lock per second).")]
         public float buttonSteerRate = 1.7f;
 
@@ -70,20 +78,22 @@ namespace LToLocal.Game
         public static Rect LookRightRect => new Rect(Screen.width * 0.815f, MirrorBottom + Screen.height * 0.025f, Screen.width * 0.17f, Screen.height * 0.11f);
 
         // The wheel never moves: lower left, a little in from the edge. The left indicator sits right above it.
-        public static Vector2 WheelCentre => new Vector2(Screen.width * 0.20f, Screen.height * 0.79f);  // GUI coordinates (y down)
+        public static Vector2 WheelCentre => new Vector2(LeftHanded ? Screen.width * 0.80f : Screen.width * 0.20f, Screen.height * 0.79f);  // GUI coordinates (y down)
         public static float WheelRadius => Screen.height * 0.15f;
         // Both indicators sit above the brake, side by side, where the right thumb already is.
-        public static Rect IndicatorLeftRect => new Rect(Screen.width * 0.70f, Screen.height * 0.47f, Screen.width * 0.07f, Screen.height * 0.13f);
+        public static Rect IndicatorLeftRect => LeftHanded ? Flip(new Rect(Screen.width * 0.775f, Screen.height * 0.47f, Screen.width * 0.07f, Screen.height * 0.13f)) : new Rect(Screen.width * 0.70f, Screen.height * 0.47f, Screen.width * 0.07f, Screen.height * 0.13f);
 
         // Steering buttons (bottom left, where the wheel was): hold to steer, let go to centre.
-        public static Rect SteerLeftRect => new Rect(Screen.width * 0.03f, Screen.height * 0.805f, Screen.width * 0.07f, Screen.height * 0.145f);
-        public static Rect SteerRightRect => new Rect(Screen.width * 0.112f, Screen.height * 0.805f, Screen.width * 0.07f, Screen.height * 0.145f);
+        // At least 56 dp wide (Android asks for 48 dp), about 8.5% of the screen on a normal phone.
+        private static float SteerW => Mathf.Max(Screen.width * 0.085f, UiScale.Dp(56f));
+        public static Rect SteerLeftRect => Flip(new Rect(Screen.width * 0.03f, Screen.height * 0.805f, SteerW, Screen.height * 0.145f));
+        public static Rect SteerRightRect => Flip(new Rect(Screen.width * 0.03f + SteerW + UiScale.Dp(4f), Screen.height * 0.805f, SteerW, Screen.height * 0.145f));
 
         // Pedals, like a real car: the wide brake on the left, the tall gas on the right, a gap between them.
         // The right indicator sits right above the brake.
-        private static Rect GasRect => new Rect(Screen.width * 0.87f, Screen.height * 0.50f, Screen.width * 0.11f, Screen.height * 0.45f);
-        private static Rect BrakeRect => new Rect(Screen.width * 0.72f, Screen.height * 0.68f, Screen.width * 0.12f, Screen.height * 0.27f);
-        public static Rect IndicatorRightRect => new Rect(Screen.width * 0.775f, Screen.height * 0.47f, Screen.width * 0.07f, Screen.height * 0.13f);
+        private static Rect GasRect => Flip(new Rect(Screen.width * 0.87f, Screen.height * 0.50f, Screen.width * 0.11f, Screen.height * 0.45f));
+        private static Rect BrakeRect => Flip(new Rect(Screen.width * 0.72f, Screen.height * 0.68f, Screen.width * 0.12f, Screen.height * 0.27f));
+        public static Rect IndicatorRightRect => LeftHanded ? Flip(new Rect(Screen.width * 0.70f, Screen.height * 0.47f, Screen.width * 0.07f, Screen.height * 0.13f)) : new Rect(Screen.width * 0.775f, Screen.height * 0.47f, Screen.width * 0.07f, Screen.height * 0.13f);
 
         private int _indicatorTap;
         /// <summary>A tap on an indicator button since last asked: -1 left, +1 right, 0 none. Read from the raw touches so a tap works while the other thumb is steering.</summary>
@@ -235,7 +245,7 @@ namespace LToLocal.Game
                 _tagStyle.fontSize = Mathf.RoundToInt(Screen.height * 0.034f);
                 var tag = _tagStyle;
                 GUI.color = new Color(0.4f, 1f, 0.5f, 0.35f + 0.65f * glow);
-                GUI.Box(SteerWithButtons ? new Rect(Screen.width * 0.03f, Screen.height * 0.745f, Screen.width * 0.1f, Screen.height * 0.05f) : new Rect(c.x - r - Screen.width * 0.115f, c.y - Screen.height * 0.03f, Screen.width * 0.1f, Screen.height * 0.06f), "ASSIST", tag);
+                GUI.Box(SteerWithButtons ? Flip(new Rect(Screen.width * 0.03f, Screen.height * 0.745f, Screen.width * 0.1f, Screen.height * 0.05f)) : new Rect(c.x - r - Screen.width * 0.115f, c.y - Screen.height * 0.03f, Screen.width * 0.1f, Screen.height * 0.06f), "ASSIST", tag);
             }
             GUI.color = Color.white;
         }

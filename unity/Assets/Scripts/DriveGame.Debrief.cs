@@ -391,7 +391,8 @@ namespace LToLocal.Game
             }
             if (GUI.Button(new Rect(colX(2), row2, colW, bh * 0.9f), MirrorRig.MirrorsOn ? "Mirrors: on" : "Mirrors: off", _buttonStyle)) MirrorRig.MirrorsOn = !MirrorRig.MirrorsOn;
             if (GUI.Button(new Rect(colX(0), row2 + bh * 0.9f + H * 0.015f, colW, bh * 0.9f), "Text size: " + UiScale.LevelName, _buttonStyle)) UiScale.Cycle();
-            if (_bugReportStatus.Length > 0) GUI.Label(new Rect(colX(1), row2 + bh * 0.9f + H * 0.015f, w * 0.6f, bh * 0.9f), _bugReportStatus, _smallStyle);
+            if (GUI.Button(new Rect(colX(1), row2 + bh * 0.9f + H * 0.015f, colW, bh * 0.9f), TouchControls.LeftHanded ? "Controls: left-handed" : "Controls: right-handed", _buttonStyle)) TouchControls.LeftHanded = !TouchControls.LeftHanded;
+            if (_bugReportStatus.Length > 0) GUI.Label(new Rect(colX(2), row2 + bh * 0.9f + H * 0.015f, colW, bh * 0.9f), _bugReportStatus, _smallStyle);
 
             // Close is a cross at the top right, clear of the rows of buttons.
             var closeStyle = new GUIStyle(_buttonStyle) { fontSize = Mathf.RoundToInt(H * 0.06f) };
