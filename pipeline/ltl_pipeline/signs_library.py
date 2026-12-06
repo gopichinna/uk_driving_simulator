@@ -22,6 +22,7 @@ from ltl_pipeline.signs_defs_part2 import SIGNS_PART_2
 ALL_SIGNS: list[SignDef] = SIGNS_PART_1 + SIGNS_PART_2
 SIGNS_DIR = REPO_ROOT / "content" / "countries" / "gb" / "signs"
 SIGNS_YAML = REPO_ROOT / "content" / "countries" / "gb" / "signs.yaml"
+SIGNS_JSON = REPO_ROOT / "content" / "countries" / "gb" / "signs.json"
 SIGN_GROUPS_JSON = REPO_ROOT / "content" / "countries" / "gb" / "sign_groups.json"
 THEORY_DIR = REPO_ROOT / "content" / "theory"
 THEORY_XA_DIR = THEORY_DIR / "en-XA"
@@ -222,7 +223,7 @@ def render_pngs_from_svgs(svg_paths: list[Path]) -> None:
         for i in range(0, len(svg_paths), chunk_size):
             chunk = svg_paths[i : i + chunk_size]
             subprocess.run(
-                ["qlmanage", "-t", "-s", "512", "-o", str(tmp), *[str(p) for p in chunk]],
+                ["qlmanage", "-t", "-s", "256", "-o", str(tmp), *[str(p) for p in chunk]],
                 check=True,
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.DEVNULL,
@@ -299,17 +300,17 @@ def _build_question_bank(by_id: dict[str, SignDef]) -> list[tuple[str, dict[str,
                 }
             )
 
-            # 2. Meaning to picture (4 sign IDs, 3 from confusedWith)
-            opts_m2p = list(confused[:3])
-            opts_m2p.insert(ans_m2p, sid)
+            # 2. Meaning to picture (4 short names + optionImages from confusedWith)
+            opts_m2p_ids = list(confused[:3])
+            opts_m2p_ids.insert(ans_m2p, sid)
             questions.append(
                 {
                     "id": f"sign_{slug}_m2p",
                     "kind": "meaning_to_picture",
                     "question": f"Which sign matches this? {meaning}",
                     "image": img_path,
-                    "options": opts_m2p,
-                    "optionImages": [f"content/countries/gb/signs/{by_id[o][1]}.png" for o in opts_m2p],
+                    "options": [by_id[o][2] for o in opts_m2p_ids],
+                    "optionImages": [f"{by_id[o][1]}.png" for o in opts_m2p_ids],
                     "answer": ans_m2p,
                     "reason": f"{hc_rule}: {name}. {s[12]}",
                     "ruleIds": rel_rules,
@@ -387,6 +388,10 @@ def build_all() -> None:
     }
     SIGNS_YAML.write_text(yaml.safe_dump(yaml_doc, sort_keys=False, allow_unicode=True), encoding="utf-8")
 
+    # R78.1b: Game data contract signs.json with filename-only image field
+    json_signs = [{**row, "image": Path(row["image"]).name} for row in signs_yaml_rows]
+    SIGNS_JSON.write_text(json.dumps({"signs": json_signs}, indent=2) + "\n", encoding="utf-8")
+
     groups_doc = {
         "signGroupsFormatVersion": "0.1",
         "country": "GB",
@@ -413,11 +418,7 @@ def build_all() -> None:
                 {
                     **q,
                     "question": pseudolocalise(q["question"]),
-                    "options": (
-                        q["options"]
-                        if q["kind"] == "meaning_to_picture"
-                        else [pseudolocalise(o) for o in q["options"]]
-                    ),
+                    "options": [pseudolocalise(o) for o in q["options"]],
                     "reason": pseudolocalise(q["reason"]),
                 }
                 for q in doc["questions"]

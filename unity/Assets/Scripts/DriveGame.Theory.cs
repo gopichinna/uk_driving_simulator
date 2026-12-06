@@ -58,6 +58,69 @@ namespace LToLocal.Game
             GUI.color = Color.white;
         }
 
+        private readonly Dictionary<string, Texture2D> _signTextures = new Dictionary<string, Texture2D>();
+
+        /// <summary>A sign picture from the signs folder (Resources/Content/signs/&lt;name&gt;), or null if there is none.</summary>
+        private Texture2D SignTexture(string file)
+        {
+            if (string.IsNullOrEmpty(file)) return null;
+            if (_signTextures.TryGetValue(file, out var t)) return t;
+            t = Resources.Load<Texture2D>("Content/signs/" + System.IO.Path.GetFileNameWithoutExtension(file));
+            _signTextures[file] = t;
+            return t;
+        }
+
+        private const string ReviewKey = "theory_review";
+        private QuestionReview _qReview;
+        private Dictionary<string, TheorySetDef.Question> _questionPool;
+
+        private QuestionReview QReview => _qReview ??= QuestionReview.Parse(PlayerPrefs.GetString(ReviewKey, ""));
+
+        /// <summary>Every question in the numbered tests and the topic tests, by id, so a question that is due for review can be found again.</summary>
+        private Dictionary<string, TheorySetDef.Question> QuestionPool
+        {
+            get
+            {
+                if (_questionPool != null) return _questionPool;
+                _questionPool = new Dictionary<string, TheorySetDef.Question>();
+                for (int n = 1; n <= TheorySetCount; n++)
+                {
+                    var a = Resources.Load<TextAsset>($"Content/theory/set-{n:00}");
+                    if (a != null) foreach (var q in TheorySetDef.FromJson(a.text).Questions) _questionPool[q.Id] = q;
+                }
+                foreach (var set in TopicSets) foreach (var q in set.Questions) _questionPool[q.Id] = q;
+                return _questionPool;
+            }
+        }
+
+        private int ReviewDueCount()
+        {
+            int n = 0;
+            foreach (var id in QReview.Due(LessonSession.Today, 1000)) if (QuestionPool.ContainsKey(id)) n++;
+            return n;
+        }
+
+        /// <summary>A session of the questions that are due: the ones you got wrong, coming back at growing gaps (tomorrow, 3, 7, 14, 30 days).</summary>
+        private void StartReviewDue()
+        {
+            var questions = new List<TheorySetDef.Question>();
+            foreach (var id in QReview.Due(LessonSession.Today, 20)) if (QuestionPool.TryGetValue(id, out var q)) questions.Add(q);
+            if (questions.Count == 0) return;
+            _theorySetNumber = 0;
+            _theoryIsCustom = true;
+            _theory = new TheoryTestSession(TheorySetDef.FromQuestions("review-due", (int)System.Math.Ceiling(questions.Count * 0.9), System.Math.Max(5, questions.Count), questions), System.Environment.TickCount);
+            _theoryConfirmFinish = _theoryConfirmExit = false;
+            SetMode(Mode.Theory);
+        }
+
+        private void RecordTheoryForReview()
+        {
+            for (int i = 0; i < _theory.Count; i++)
+                if (_theory.Answers[i] != TheoryTestSession.NoAnswer) QReview.Record(_theory.Set.Questions[i].Id, _theory.IsCorrect(i), LessonSession.Today);
+            PlayerPrefs.SetString(ReviewKey, QReview.Serialize());
+            PlayerPrefs.Save();
+        }
+
         private const int QuickCount = 10;
         private List<TheorySetDef> _topicSets;
 
@@ -133,6 +196,7 @@ namespace LToLocal.Game
         private void FinishTheory()
         {
             _theory.Finish();
+            RecordTheoryForReview();
             if (!_theoryIsCustom && _theory.Score > TheoryBest(_theorySetNumber))
             {
                 PlayerPrefs.SetInt(BestKey(_theorySetNumber), _theory.Score);
@@ -181,6 +245,10 @@ namespace LToLocal.Game
             float bw = W * 0.22f, bh = H * 0.09f;
             if (GUI.Button(new Rect(W * 0.5f - bw / 2, H - bh - H * 0.03f, bw, bh), Ui.Get("nav.back", "Back"), _buttonStyle)) OpenLessonMenu();
             if (GUI.Button(new Rect(W * 0.9f - bw * 1.4f, H - bh - H * 0.03f, bw * 1.4f, bh), Ui.Get("theory.quick_10", "Quick 10"), _buttonStyle)) StartQuick();
+            int due = ReviewDueCount();
+            GUI.enabled = due > 0;
+            if (GUI.Button(new Rect(W * 0.1f, H - bh - H * 0.03f, bw * 1.2f, bh), due > 0 ? $"Review due ({due})" : "Review: none due", _buttonStyle)) StartReviewDue();
+            GUI.enabled = true;
         }
 
         private void DrawTheory(float W, float H)
@@ -203,7 +271,34 @@ namespace LToLocal.Game
             GUI.Label(new Rect(x, y, w, qh), q.Text, _textStyle);
             y += qh + H * 0.03f;
 
+            // A picture with the question (a sign), when it has one.
+            var qTex = SignTexture(q.Image);
+            if (qTex != null)
+            {
+                float ih = H * 0.2f;
+                GUI.DrawTexture(new Rect(x + w / 2 - ih / 2, y, ih, ih), qTex, ScaleMode.ScaleToFit);
+                y += ih + H * 0.015f;
+            }
+
             var shown = t.ShownOptions(t.Index);
+            var shownImages = t.ShownOptionImages(t.Index);
+            if (shownImages.Count == shown.Count && shown.Count > 0)
+            {
+                // The answers are pictures: a grid, two across.
+                float cw = (w - W * 0.02f) / 2f, chh = H * 0.2f;
+                for (int i = 0; i < shown.Count; i++)
+                {
+                    var cell = new Rect(x + (i % 2) * (cw + W * 0.02f), y + (i / 2) * (chh + H * 0.015f), cw, chh);
+                    bool chosen = t.Answers[t.Index] == i;
+                    GUI.color = chosen ? new Color(0.55f, 0.8f, 1f) : Color.white;
+                    if (GUI.Button(cell, GUIContent.none, _rowStyle)) t.Choose(i);
+                    var tex = SignTexture(shownImages[i]);
+                    GUI.color = Color.white;
+                    if (tex != null) GUI.DrawTexture(new Rect(cell.x + cell.width * 0.2f, cell.y + cell.height * 0.05f, cell.width * 0.6f, cell.height * 0.9f), tex, ScaleMode.ScaleToFit);
+                    GUI.Label(new Rect(cell.x + 6, cell.y + 2, 60, 40), ((char)('A' + i)).ToString(), _textStyle);
+                }
+            }
+            else
             for (int i = 0; i < shown.Count; i++)
             {
                 bool chosen = t.Answers[t.Index] == i;

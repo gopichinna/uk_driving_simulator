@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import struct
 
 import yaml
@@ -9,6 +10,7 @@ import yaml
 from ltl_pipeline.schema import REPO_ROOT, validate_signs_file
 
 SIGNS_YAML = REPO_ROOT / "content" / "countries" / "gb" / "signs.yaml"
+SIGNS_JSON = REPO_ROOT / "content" / "countries" / "gb" / "signs.json"
 RULES_YAML = REPO_ROOT / "content" / "countries" / "gb" / "rules.yaml"
 
 
@@ -39,4 +41,12 @@ def test_signs_related_rules_confused_with_and_512px_pngs() -> None:
         hdr = png_path.read_bytes()[:29]
         assert hdr[:8] == b"\x89PNG\r\n\x1a\n"
         w, h, _bd, color_type = struct.unpack(">IIBB", hdr[16:26])
-        assert w == 512 and h == 512 and color_type == 6, f"{png_path} not 512x512 RGBA"
+        assert w == 256 and h == 256 and color_type == 6, f"{png_path} not 256x256 RGBA"
+
+    json_doc = json.loads(SIGNS_JSON.read_text(encoding="utf-8"))
+    assert len(json_doc["signs"]) == len(signs_data["signs"])
+    for row in json_doc["signs"]:
+        assert "/" not in row["image"]
+    signs_dir = REPO_ROOT / "content" / "countries" / "gb" / "signs"
+    total_bytes = sum(p.stat().st_size for p in signs_dir.glob("*.png"))
+    assert total_bytes < 8 * 1024 * 1024, f"Sign PNGs exceed 8 MB: {total_bytes}"

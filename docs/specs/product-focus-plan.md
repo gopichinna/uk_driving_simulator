@@ -38,7 +38,7 @@ In the app: Wolverhampton (home city), Coventry (large city route), M54 motorway
 | M2 | **Theory completeness** | Picture questions in the mock tests; topic weighting like the real test; **hazard awareness mode** (original scripted drives, tap when you see a developing hazard, scored); spaced repetition for wrong questions | Hydrogen: hazard scripts, weights, question tagging. Claude: modes | Large |
 | M3 | **Guided coach** | Coach mode (prompts before junctions, roundabouts, crossings, lane changes, fading with skill) and test mode (silent except instructions); switch per drive | Hydrogen: prompt script and voice. Claude: triggers and settings | Medium |
 | M4 | **Virtual test flow** | Pre-test (eyesight not possible: skip; show me, tell me), examiner instructions by voice, 40-minute structure with independent driving, result sheet like the real one, emergency stop | Hydrogen: scripts, questions, voice. Claude: flow and screens | Medium |
-| M5 | **Manoeuvres (decision)** | Reverse gear, parallel park, bay park, pull up on the right: needs vehicle model, camera, bay data, marking rules | Owner decides: v1 or v1.1. Recommendation: v1.1 | Very large |
+| M5 | **Manoeuvres** | **Decided 2026-12-06: reversing exercises (parallel park, bay park, pull up on the right) are version 1.1.** The **emergency stop is in version 1** (rule, examiner instruction, 3 scenarios). | Hydrogen: R79.7, R79.8. Claude: rule and flow | Small now, very large later |
 | M6 | **Quality** | Controls, smoothness on the heaviest maps, fair rule feedback, bug fixes from your testing | Claude, owner testing | Continuous |
 | M7 | **Release** | Store paperwork, privacy URL, accounts, signing, beta test | Owner and Hydrogen | Medium |
 

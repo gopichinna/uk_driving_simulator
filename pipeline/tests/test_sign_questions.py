@@ -16,6 +16,7 @@ THEORY_XA_DIR = THEORY_DIR / "en-XA"
 def test_every_sign_has_both_question_kinds_and_xa() -> None:
     signs_data = yaml.safe_load(SIGNS_YAML.read_text(encoding="utf-8"))
     sign_ids = {s["id"] for s in signs_data["signs"]}
+    sign_names = {s["name"] for s in signs_data["signs"]}
 
     files = sorted(THEORY_DIR.glob("signs_*.json"))
     assert len(files) >= 25
@@ -43,8 +44,12 @@ def test_every_sign_has_both_question_kinds_and_xa() -> None:
                 seen_p2m.add(sid)
             elif q["kind"] == "meaning_to_picture":
                 seen_m2p.add(sid)
-                for opt_id in q["options"]:
-                    assert opt_id in sign_ids
+                assert len(q["optionImages"]) == 4
+                for opt_name in q["options"]:
+                    assert opt_name in sign_names
+                for opt_img in q["optionImages"]:
+                    img_p = REPO_ROOT / "content" / "countries" / "gb" / "signs" / opt_img
+                    assert img_p.is_file()
             else:
                 raise AssertionError(f"Unknown question kind: {q['kind']}")
 

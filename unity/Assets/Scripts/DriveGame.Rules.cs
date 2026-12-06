@@ -85,6 +85,7 @@ namespace LToLocal.Game
                     if (GUI.Button(new Rect(0, cy, w - 30, rowH), string.IsNullOrEmpty(title) ? id : title, _rowStyle) && !_scrollBlock)
                     {
                         _openRuleId = id;
+                        _ruleCardReturn = Mode.RulesList;
                         SetMode(Mode.RuleCard);
                     }
                     cy += rowH + 4;
@@ -99,7 +100,7 @@ namespace LToLocal.Game
         private void DrawRuleCard(float W, float H)
         {
             var card = Explainers.For(_openRuleId);
-            if (card == null) { SetMode(Mode.RulesList); return; }
+            if (card == null) { SetMode(_ruleCardReturn); return; }
             Fill(new Rect(0, 0, W, H), new Color(0.05f, 0.06f, 0.08f, 0.95f));
             float x = W * 0.1f, w = W * 0.8f, y = H * 0.04f;
             string title = Rules.For(_openRuleId)?.Title;
@@ -123,7 +124,7 @@ namespace LToLocal.Game
             if (!string.IsNullOrEmpty(card.HighwayCode)) GUI.Label(new Rect(x, y, w, H * 0.06f), "Highway Code " + card.HighwayCode, _smallStyle);
 
             float bwid = W * 0.22f, bhei = H * 0.09f;
-            if (GUI.Button(new Rect(W * 0.5f - bwid / 2, H - bhei - H * 0.03f, bwid, bhei), Ui.Get("nav.back", "Back"), _buttonStyle)) SetMode(Mode.RulesList);
+            if (GUI.Button(new Rect(W * 0.5f - bwid / 2, H - bhei - H * 0.03f, bwid, bhei), Ui.Get("nav.back", "Back"), _buttonStyle)) SetMode(_ruleCardReturn);
         }
     }
 }

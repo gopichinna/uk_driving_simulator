@@ -25,7 +25,8 @@ namespace LToLocal.Rules.Tests
         {
             var lessons = Lessons();
             Assert.That(lessons.Count, Is.GreaterThanOrEqualTo(18));
-            Assert.That(lessons.Count(l => l.FreeTier), Is.EqualTo(3));
+            // The first three lessons are free; the "try the controls" tutorial (lesson 0) is free as well and does not count as one of them.
+            Assert.That(lessons.Count(l => l.FreeTier && l.Order > 0 && !l.Id.Contains("try-the-controls")), Is.EqualTo(3));
             foreach (var l in lessons)
             {
                 Assert.That(l.LearnBlocks, Is.Not.Empty, l.Id);

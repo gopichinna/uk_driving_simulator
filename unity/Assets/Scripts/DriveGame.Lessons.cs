@@ -297,10 +297,11 @@ namespace LToLocal.Game
             }
             GUI.EndScrollView();
 
-            float bw = W * 0.22f, bh = H * 0.09f;
-            if (GUI.Button(new Rect(W * 0.1f, H - bh - H * 0.03f, bw, bh), Ui.Get("menu.theory_test", "Theory test"), _buttonStyle)) OpenTheoryMenu();
-            if (GUI.Button(new Rect(W * 0.9f - bw, H - bh - H * 0.03f, bw, bh), Ui.Get("menu.rules", "Rules"), _buttonStyle)) OpenRulesList();
-            if (GUI.Button(new Rect(W * 0.5f - bw / 2, H - bh - H * 0.03f, bw, bh), Ui.Get("menu.free_drive", "Free drive"), _buttonStyle))
+            float bw = W * 0.19f, bh = H * 0.09f;
+            if (GUI.Button(new Rect(W * 0.08f, H - bh - H * 0.03f, bw, bh), Ui.Get("menu.theory_test", "Theory test"), _buttonStyle)) OpenTheoryMenu();
+            if (GUI.Button(new Rect(W * 0.30f, H - bh - H * 0.03f, bw, bh), "Signs", _buttonStyle)) OpenSigns();
+            if (GUI.Button(new Rect(W * 0.52f, H - bh - H * 0.03f, bw, bh), Ui.Get("menu.rules", "Rules"), _buttonStyle)) OpenRulesList();
+            if (GUI.Button(new Rect(W * 0.74f, H - bh - H * 0.03f, bw, bh), Ui.Get("menu.free_drive", "Free drive"), _buttonStyle))
             {
                 LessonSession.End();
                 _director = null;
