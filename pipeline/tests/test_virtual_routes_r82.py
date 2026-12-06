@@ -39,6 +39,10 @@ def test_virtual_routes_valid_connected_and_8_to_15_minutes() -> None:
             )
             assert 8.0 <= vr["estimatedMinutes"] <= 15.0
             assert not verify_lap_connectivity(rp, {"links": vr["links"]})
+            for st in vr["links"]:
+                assert links_by_id[st["linkId"]].get("inMainNetwork", True), (
+                    f"{p.name} uses non-main-network link {st['linkId']}"
+                )
             assert vr["emergencyStop"]["linkId"] in links_by_id
             for inst in vr["instructions"]:
                 valid_set = examiner_keys if inst["source"] == "examiner" else satnav_keys

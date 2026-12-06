@@ -159,11 +159,11 @@
         "They may block the adjacent live lane"
       ],
       "answer": 0,
-      "reason": "Rule 246: Follow loading bay signs and time limits.",
+      "reason": "Rule 247: Follow loading bay signs and time limits.",
       "ruleIds": [
-        "GB.HC.RULE_246"
+        "GB.HC.RULE_247"
       ],
-      "hcRule": "246",
+      "hcRule": "247",
       "difficulty": 1,
       "topic": "rules_of_the_road"
     },
@@ -177,7 +177,43 @@
         "Yes, on weekdays"
       ],
       "answer": 1,
-      "reason": "Rule 246: Do not park in goods loading bays unless permitted.",
+      "reason": "Rule 247: Do not park in goods loading bays unless permitted.",
+      "ruleIds": [
+        "GB.HC.RULE_247"
+      ],
+      "hcRule": "247",
+      "difficulty": 2,
+      "topic": "rules_of_the_road"
+    },
+    {
+      "id": "hc_waiting_and_parking_q23",
+      "question": "Where must goods vehicles over 7.5 tonnes not park without police permission?",
+      "options": [
+        "On a verge, pavement, or land between carriageways",
+        "In a designated lorry park",
+        "In a motorway service area",
+        "In a private depot"
+      ],
+      "answer": 0,
+      "reason": "Rule 246: Goods vehicles over 7.5 tonnes must not park on a verge, pavement, or central reservation without police permission.",
+      "ruleIds": [
+        "GB.HC.RULE_246"
+      ],
+      "hcRule": "246",
+      "difficulty": 1,
+      "topic": "rules_of_the_road"
+    },
+    {
+      "id": "hc_waiting_and_parking_q24",
+      "question": "What is the only exception allowing a goods vehicle over 7.5 tonnes to stop briefly on a verge without police permission?",
+      "options": [
+        "When essential for loading or unloading, and never left unattended",
+        "When taking an overnight rest break",
+        "When traffic is heavy",
+        "At weekends"
+      ],
+      "answer": 0,
+      "reason": "Rule 246: Stopping is only allowed when essential for loading or unloading, and the vehicle must not be left unattended.",
       "ruleIds": [
         "GB.HC.RULE_246"
       ],

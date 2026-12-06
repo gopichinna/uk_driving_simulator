@@ -7,20 +7,20 @@ Maps all 307 numbered Highway Code rules (`content/countries/gb/hc_rules.json`) 
 | Section | Rules | Driven | Taught | Theory only | None | Cards | Signs | Theory Qs (Before -> After R80.3) | Priority |
 |---|---:|---:|---:|---:|---:|---:|---:|---|---|
 | Rules for pedestrians (1 to 35) | 35 | 0 | 6 | 1 | 28 | 0 | 3 | 58 -> 68 | low |
-| Rules for users of powered wheelchairs and mobility scooters (36 to 46) | 11 | 0 | 0 | 1 | 10 | 0 | 0 | 0 -> 2 | low |
-| Rules about animals (47 to 58) | 12 | 0 | 1 | 0 | 11 | 1 | 0 | 0 -> 2 | low |
+| Rules for users of powered wheelchairs and mobility scooters (36 to 46) | 11 | 0 | 0 | 2 | 9 | 0 | 0 | 0 -> 4 | low |
+| Rules about animals (47 to 58) | 12 | 0 | 1 | 1 | 10 | 1 | 0 | 0 -> 4 | low |
 | Rules for cyclists (59 to 82) | 24 | 0 | 0 | 7 | 17 | 0 | 0 | 0 -> 14 | low |
 | Rules for motorcyclists (83 to 88) | 6 | 0 | 0 | 0 | 6 | 0 | 0 | 0 -> 0 | low |
 | Rules for drivers and motorcyclists (89 to 102) | 14 | 0 | 10 | 4 | 0 | 7 | 1 | 2 -> 36 | high |
-| General rules, techniques and advice for all drivers and riders (103 to 158) | 56 | 7 | 23 | 26 | 0 | 12 | 15 | 514 -> 588 | high |
+| General rules, techniques and advice for all drivers and riders (103 to 158) | 56 | 7 | 23 | 26 | 0 | 12 | 15 | 514 -> 590 | high |
 | Using the road (159 to 203) | 45 | 18 | 19 | 8 | 0 | 19 | 18 | 431 -> 471 | high |
 | Road users requiring extra care (204 to 225) | 22 | 1 | 14 | 7 | 0 | 5 | 11 | 102 -> 118 | high |
 | Driving in adverse weather conditions (226 to 237) | 12 | 0 | 11 | 1 | 0 | 5 | 5 | 43 -> 49 | high |
-| Waiting and parking (238 to 252) | 15 | 1 | 6 | 8 | 0 | 6 | 3 | 54 -> 84 | low |
-| Motorways (253 to 274) | 22 | 0 | 15 | 7 | 0 | 0 | 7 | 102 -> 122 | high |
+| Waiting and parking (238 to 252) | 15 | 1 | 6 | 8 | 0 | 6 | 3 | 54 -> 86 | low |
+| Motorways (253 to 274) | 22 | 0 | 15 | 7 | 0 | 0 | 7 | 102 -> 124 | high |
 | Breakdowns and incidents (275 to 287) | 13 | 0 | 8 | 5 | 0 | 5 | 1 | 9 -> 33 | high |
 | Road works, level crossings and tramways (288 to 307) | 20 | 0 | 10 | 10 | 0 | 5 | 6 | 78 -> 102 | high |
-| **Total** | **307** | **27** | **123** | **85** | **72** | **65** | **70** | **1393 -> 1689** | — |
+| **Total** | **307** | **27** | **123** | **87** | **70** | **65** | **70** | **1393 -> 1699** | — |
 
 ## Rules that cannot be taught by driving in this game
 
@@ -78,14 +78,14 @@ The 3D driving simulator judges live road-craft (speed, lane choice, signals, fo
 | 38 | none | vulnerable_road_users | — | — | — | — | — | 0 -> 0 |
 | 39 | none | vulnerable_road_users | — | — | — | — | — | 0 -> 0 |
 | 40 | none | vulnerable_road_users | — | — | — | — | — | 0 -> 0 |
-| 41 | theory_only | motorway_rules | — | — | — | — | — | 0 -> 2 |
+| 41 | theory_only | vulnerable_road_users | — | — | — | — | — | 0 -> 2 |
 | 42 | none | vulnerable_road_users | — | — | — | — | — | 0 -> 0 |
 | 43 | none | vulnerable_road_users | — | — | — | — | — | 0 -> 0 |
 | 44 | none | vulnerable_road_users | — | — | — | — | — | 0 -> 0 |
 | 45 | none | vulnerable_road_users | — | — | — | — | — | 0 -> 0 |
-| 46 | none | vulnerable_road_users | — | — | — | — | — | 0 -> 0 |
+| 46 | theory_only | motorway_rules | — | — | — | — | — | 0 -> 2 |
 | 47 | taught | other_types_of_vehicle | — | — | — | kc_load_animals_in_car | — | 0 -> 2 |
-| 48 | none | vulnerable_road_users | — | — | — | — | — | 0 -> 0 |
+| 48 | none | other_types_of_vehicle | — | — | — | — | — | 0 -> 0 |
 | 49 | none | vulnerable_road_users | — | — | — | — | — | 0 -> 0 |
 | 50 | none | vulnerable_road_users | — | — | — | — | — | 0 -> 0 |
 | 51 | none | vulnerable_road_users | — | — | — | — | — | 0 -> 0 |
@@ -94,7 +94,7 @@ The 3D driving simulator judges live road-craft (speed, lane choice, signals, fo
 | 54 | none | vulnerable_road_users | — | — | — | — | — | 0 -> 0 |
 | 55 | none | vulnerable_road_users | — | — | — | — | — | 0 -> 0 |
 | 56 | none | vulnerable_road_users | — | — | — | — | — | 0 -> 0 |
-| 57 | none | vulnerable_road_users | — | — | — | — | — | 0 -> 0 |
+| 57 | theory_only | safety_and_your_vehicle | — | — | — | — | — | 0 -> 2 |
 | 58 | none | vulnerable_road_users | — | — | — | — | — | 0 -> 0 |
 | 59 | none | vulnerable_road_users | — | — | — | — | — | 0 -> 0 |
 | 60 | none | vulnerable_road_users | — | — | — | — | — | 0 -> 0 |
@@ -172,7 +172,7 @@ The 3D driving simulator judges live road-craft (speed, lane choice, signals, fo
 | 132 | theory_only | road_and_traffic_signs | — | — | — | — | — | 0 -> 2 |
 | 133 | driven | rules_of_the_road | GB.OBS.LANE_CHANGE, GB.POS.LANE_FOR_ROUTE | — | — | GB.OBS.LANE_CHANGE | GB.SIGN.LANE_ARROW_AHEAD, GB.SIGN.LANE_ARROW_TURN, GB.SIGN.LANE_DROP_ARROW... | 101 -> 101 |
 | 134 | taught | rules_of_the_road | GB.POS.LANE_FOR_ROUTE, GB.WRK.MERGE_IN_TURN | — | — | — | GB.SIGN.TEMP_LANE_CLOSURE | 92 -> 92 |
-| 135 | taught | rules_of_the_road | GB.POS.THREE_LANE_SINGLE | — | — | — | — | 0 -> 2 |
+| 135 | taught | rules_of_the_road | GB.POS.THREE_LANE_SINGLE | — | — | — | — | 0 -> 4 |
 | 136 | theory_only | rules_of_the_road | — | — | — | — | — | 0 -> 2 |
 | 137 | driven | rules_of_the_road | GB.POS.DUAL_KEEP_LEFT | — | — | GB.POS.DUAL_KEEP_LEFT | GB.SIGN.END_DUAL_CARRIAGEWAY_ORDER | 12 -> 12 |
 | 138 | theory_only | rules_of_the_road | — | — | — | — | — | 0 -> 2 |
@@ -194,8 +194,8 @@ The 3D driving simulator judges live road-craft (speed, lane choice, signals, fo
 | 154 | taught | hazard_awareness | GB.RUR.COUNTRY_BENDS | — | — | — | — | 17 -> 17 |
 | 155 | taught | rules_of_the_road | GB.RUR.SINGLE_TRACK | — | — | — | GB.SIGN.STEEP_HILL_DOWN, GB.SIGN.STEEP_HILL_UP | 20 -> 20 |
 | 156 | taught | rules_of_the_road | GB.RUR.SINGLE_TRACK | — | — | — | GB.SIGN.PASSING_PLACE_AHEAD, GB.SIGN.PASSING_PLACE_WHITE, GB.SIGN.SINGLE_TRACK_ROAD | 16 -> 16 |
-| 157 | theory_only | vehicle_handling | — | — | — | — | — | 0 -> 2 |
-| 158 | theory_only | rules_of_the_road | — | — | — | — | — | 0 -> 2 |
+| 157 | theory_only | other_types_of_vehicle | — | — | — | — | — | 0 -> 2 |
+| 158 | theory_only | other_types_of_vehicle | — | — | — | — | — | 0 -> 2 |
 | 159 | taught | alertness | GB.OBS.MOVE_OFF_CHECKS | — | — | — | — | 0 -> 2 |
 | 160 | driven | rules_of_the_road | GB.POS.AFTER_TURN, GB.POS.KEEP_LEFT | — | — | GB.POS.KEEP_LEFT | GB.SIGN.KEEP_LEFT | 24 -> 24 |
 | 161 | taught | alertness | GB.OBS.MSM | — | — | — | — | 0 -> 2 |
@@ -284,7 +284,7 @@ The 3D driving simulator judges live road-craft (speed, lane choice, signals, fo
 | 244 | taught | rules_of_the_road | GB.PARK.PAVEMENT, GB.PRK.SCOTLAND_PAVEMENT | — | — | GB.PARK.PAVEMENT, kc_park_pavements_and_hills | — | 0 -> 6 |
 | 245 | theory_only | rules_of_the_road | — | — | — | — | — | 0 -> 2 |
 | 246 | theory_only | rules_of_the_road | — | — | — | — | — | 0 -> 2 |
-| 247 | theory_only | rules_of_the_road | — | — | — | — | — | 0 -> 2 |
+| 247 | theory_only | rules_of_the_road | — | — | — | — | — | 0 -> 4 |
 | 248 | taught | safety_and_your_vehicle | GB.PRK.NIGHT_FACING | — | — | kc_park_night_lights | — | 0 -> 2 |
 | 249 | theory_only | safety_and_your_vehicle | — | — | — | — | — | 0 -> 2 |
 | 250 | theory_only | safety_and_your_vehicle | — | — | — | — | — | 0 -> 2 |
@@ -298,7 +298,7 @@ The 3D driving simulator judges live road-craft (speed, lane choice, signals, fo
 | 258 | taught | motorway_rules | GB.MWY.RED_X, GB.MWY.SMART_TYPES | — | — | — | GB.SIGN.LANE_MOVE_WHITE_DIAGONAL, GB.SIGN.LANE_OPEN_GREEN_ARROW, GB.SIGN.MWY_RED_X | 11 -> 11 |
 | 259 | taught | motorway_rules | GB.MWY.JOIN | — | — | — | GB.SIGN.MERGE_FROM_LEFT, GB.SIGN.MERGE_INTO_MAIN, GB.SIGN.MWY_LANE_GAIN... | 11 -> 11 |
 | 260 | theory_only | motorway_rules | — | — | — | — | — | 0 -> 2 |
-| 261 | taught | motorway_rules | GB.MWY.SMART_TYPES, GB.SPD.VARIABLE | — | — | — | GB.SIGN.SMART_MWY_VARIABLE | 7 -> 7 |
+| 261 | taught | motorway_rules | GB.MWY.SMART_TYPES, GB.SPD.VARIABLE | — | — | — | GB.SIGN.SMART_MWY_VARIABLE | 7 -> 9 |
 | 262 | theory_only | motorway_rules | — | — | — | — | — | 0 -> 2 |
 | 263 | taught | motorway_rules | GB.MWY.NO_REVERSE | — | — | — | — | 0 -> 2 |
 | 264 | taught | motorway_rules | GB.MWY.KEEP_LEFT | — | — | — | — | 6 -> 6 |

@@ -8,11 +8,22 @@ import math
 from pathlib import Path
 from typing import Any
 
-from shapely.geometry import LineString, MultiLineString, Polygon
+from shapely.geometry import LineString, MultiLineString, Point, Polygon
 
 from ltl_pipeline.schema import REPO_ROOT
 
 CITIES_DIR = REPO_ROOT / "content" / "cities"
+
+
+def _load_sign_points(city_dir: Path) -> list[Point]:
+    pts: list[Point] = []
+    for fname, key in (("warning_signs.json", "warningSigns"), ("traffic_signs.json", "signs")):
+        fp = city_dir / fname
+        if fp.is_file():
+            data = json.loads(fp.read_text(encoding="utf-8"))
+            for row in data.get(key, []):
+                pts.append(Point(float(row["x"]), float(row["z"])))
+    return pts
 
 
 def _road_union(roadpack: dict[str, Any]) -> MultiLineString:
@@ -52,6 +63,7 @@ def thin_buildings(
     drop_far_buildings: bool = False,
     max_distance_m: float = 65.0,
     simplify_tolerance_m: float = 0.0,
+    sign_points: list[Point] | None = None,
 ) -> dict[str, Any]:
     """Optionally drop buildings far from roads and/or simplify footprint polygons."""
     roads = _road_union(roadpack) if drop_far_buildings else None
@@ -69,7 +81,16 @@ def thin_buildings(
             simp = poly.simplify(simplify_tolerance_m, preserve_topology=True)
             coords = list(simp.exterior.coords)[:-1]
             if len(coords) >= 3:
-                nb["footprint"] = [[round(float(x), 2), round(float(z), 2)] for x, z in coords]
+                covers_sign = False
+                if sign_points:
+                    minx, miny, maxx, maxy = simp.bounds
+                    for pt in sign_points:
+                        if minx <= pt.x <= maxx and miny <= pt.y <= maxy and simp.covers(pt):
+                            if not poly.covers(pt):
+                                covers_sign = True
+                                break
+                if not covers_sign:
+                    nb["footprint"] = [[round(float(x), 2), round(float(z), 2)] for x, z in coords]
         new_blds.append(nb)
     out = dict(buildings_doc)
     out["buildings"] = new_blds
@@ -82,8 +103,9 @@ def apply_budget_options(
     enable_thin_trees: bool = False,
     enable_drop_far_buildings: bool = False,
     enable_simplify_buildings: bool = False,
+    write: bool = False,
 ) -> dict[str, int]:
-    """Measure counts before and after optional thinning without mutating disk by default."""
+    """Measure counts before and after optional thinning; write if requested."""
     rp = json.loads((city_dir / "roadpack.json").read_text(encoding="utf-8"))
     bpath = city_dir / "buildings.json"
     tpath = city_dir / "trees.json"
@@ -96,14 +118,22 @@ def apply_budget_options(
     t_before = len(t_doc.get("trees", []))
 
     if enable_drop_far_buildings or enable_simplify_buildings:
+        sign_pts = _load_sign_points(city_dir) if enable_simplify_buildings else None
         b_doc = thin_buildings(
             b_doc,
             rp,
             drop_far_buildings=enable_drop_far_buildings,
             simplify_tolerance_m=1.2 if enable_simplify_buildings else 0.0,
+            sign_points=sign_pts,
         )
     if enable_thin_trees:
         t_doc = thin_trees(t_doc, rp)
+
+    if write:
+        if (enable_drop_far_buildings or enable_simplify_buildings) and bpath.is_file():
+            bpath.write_text(json.dumps(b_doc, indent=2) + "\n", encoding="utf-8")
+        if enable_thin_trees and tpath.is_file():
+            tpath.write_text(json.dumps(t_doc, indent=2) + "\n", encoding="utf-8")
 
     return {
         "buildings_before": b_before,
@@ -120,6 +150,7 @@ def main() -> None:
     parser.add_argument("--thin-trees", action="store_true")
     parser.add_argument("--drop-far-buildings", action="store_true")
     parser.add_argument("--simplify-buildings", action="store_true")
+    parser.add_argument("--write", action="store_true")
     args = parser.parse_args()
     for cdir in sorted(p for p in CITIES_DIR.iterdir() if p.is_dir()):
         res = apply_budget_options(
@@ -127,6 +158,7 @@ def main() -> None:
             enable_thin_trees=args.thin_trees,
             enable_drop_far_buildings=args.drop_far_buildings,
             enable_simplify_buildings=args.simplify_buildings,
+            write=args.write,
         )
         print(f"{cdir.name}: {res}")
 

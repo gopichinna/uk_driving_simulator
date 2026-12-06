@@ -92,6 +92,6 @@
 - Vehicles placed: **1098**
 ## Virtual Test Routes (R82.1)
 
-- `wolverhampton_1` (mixed): **8.20 min** (3789 m, 103 links, E-stop `l_22757767_2`)
-- `wolverhampton_2` (mixed): **8.20 min** (3789 m, 103 links, E-stop `l_22757767_2`)
-- `wolverhampton_3` (signs): **8.20 min** (3826 m, 104 links, E-stop `l_22757767_2`)
+- `wolverhampton_1` (mixed): **9.07 min** (4676 m, 116 links, E-stop `l_15534450_2`)
+- `wolverhampton_2` (mixed): **9.34 min** (4823 m, 128 links, E-stop `l_85551218_0`)
+- `wolverhampton_3` (signs): **9.00 min** (4535 m, 120 links, E-stop `l_15520106_1`)

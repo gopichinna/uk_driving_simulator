@@ -18,6 +18,6 @@
 - Vehicles placed: **1372**
 ## Virtual Test Routes (R82.1)
 
-- `rural_practice_1` (mixed): **8.20 min** (4661 m, 42 links, E-stop `l_1078268659_0`)
-- `rural_practice_2` (mixed): **9.16 min** (6222 m, 53 links, E-stop `l_917479116_2`)
-- `rural_practice_3` (signs): **9.16 min** (6222 m, 53 links, E-stop `l_917479116_2`)
+- `rural_practice_1` (mixed): **9.13 min** (6073 m, 82 links, E-stop `l_41987465_2`)
+- `rural_practice_2` (mixed): **9.02 min** (6216 m, 76 links, E-stop `l_4020606_0`)
+- `rural_practice_3` (signs): **9.04 min** (6838 m, 87 links, E-stop `l_4017321_3`)
