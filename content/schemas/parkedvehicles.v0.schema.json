@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ltolocal.app/schemas/parkedvehicles.v0.schema.json",
+  "title": "L to Local Parked Vehicles v0",
+  "description": "Inferred kerbside parked cars and vans per city RoadPack, clear of double yellows, crossings, and junctions.",
+  "type": "object",
+  "required": ["parkedVehiclesFormatVersion", "packId", "vehicles"],
+  "additionalProperties": false,
+  "properties": {
+    "parkedVehiclesFormatVersion": { "const": "0.1" },
+    "packId": { "type": "string", "minLength": 1 },
+    "vehicles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "linkId", "x", "z", "headingDeg", "side", "kind"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "linkId": { "type": "string", "minLength": 1 },
+          "x": { "type": "number" },
+          "z": { "type": "number" },
+          "headingDeg": { "type": "number", "minimum": 0, "maximum": 360 },
+          "side": { "enum": ["nearside", "offside"] },
+          "kind": { "enum": ["car", "van"] }
+        }
+      }
+    }
+  }
+}

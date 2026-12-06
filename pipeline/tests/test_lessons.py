@@ -44,7 +44,7 @@ ALLOWED_COURSE_ANCHORS: dict[str, set[str]] = {
 
 def test_lessons_validate_and_match_constraints() -> None:
     lesson_files = sorted(LESSONS_DIR.glob("[0-9][0-9]-*.json"))
-    assert len(lesson_files) == 52
+    assert len(lesson_files) == 53
 
     rules_data = yaml.safe_load(RULES_YAML.read_text(encoding="utf-8"))
     valid_rule_ids = {r["id"] for r in rules_data["rules"]}
@@ -89,8 +89,8 @@ def test_lessons_validate_and_match_constraints() -> None:
             for rid in sc["rulesJudged"]:
                 assert rid in valid_rule_ids, f"{lf.name}/{sc['id']}: unknown rule {rid}"
 
-    assert sorted(all_orders) == list(range(1, 53))
-    assert sorted(free_orders) == [1, 2, 3]
+    assert sorted(all_orders) == list(range(0, 53))
+    assert sorted(free_orders) == [0, 1, 2, 3]
 
 
 def test_every_lesson_has_short_learn_card() -> None:
