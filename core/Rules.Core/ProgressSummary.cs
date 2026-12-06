@@ -14,6 +14,8 @@ namespace LToLocal.Rules
         public int SignsKnown, SignsLearning, SignsTotal;
         public int TheorySetsTried, TheorySetsPassed, TheorySets, PassMark = 43, QuestionsPerTest = 50, DueReviews;
         public int BestHazardPoints, HazardPointsPossible, HazardClipsTried;
+        /// <summary>The last mock driving tests, newest first.</summary>
+        public List<MockTestHistory.Entry> MockTests = new List<MockTestHistory.Entry>();
     }
 
     public static class ProgressSummary
@@ -40,6 +42,11 @@ namespace LToLocal.Rules
             sb.AppendLine($"  Mock theory tests passed (at least {d.PassMark} of {d.QuestionsPerTest}): {d.TheorySetsPassed} of {d.TheorySets} (tried {d.TheorySetsTried})");
             sb.AppendLine($"  Questions due for review: {d.DueReviews}");
             sb.AppendLine(d.HazardClipsTried == 0 ? "  Hazard clips: none tried yet" : $"  Hazard clips tried: {d.HazardClipsTried}   ·   best single clip: {d.BestHazardPoints} of {d.HazardPointsPossible}");
+            sb.AppendLine();
+            sb.AppendLine("Mock driving tests (latest first)");
+            if (d.MockTests.Count == 0) sb.AppendLine("  None taken yet.");
+            foreach (var t in d.MockTests)
+                sb.AppendLine($"  {t.Date}: {(t.Passed ? "Pass" : "Not yet")}, {t.Driving} driving faults (15 allowed), {t.Serious} serious, {t.Dangerous} dangerous" + (t.Categories.Count > 0 ? $". Marked: {string.Join(", ", t.Categories)}" : ""));
             sb.AppendLine();
             sb.AppendLine("Made on this phone. Nothing was sent anywhere.");
             return sb.ToString();

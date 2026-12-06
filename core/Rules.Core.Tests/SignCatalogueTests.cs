@@ -262,3 +262,32 @@ namespace LToLocal.Rules.Tests
         }
     }
 }
+
+namespace LToLocal.Rules.Tests
+{
+    public class MockTestHistoryTests
+    {
+        [Test]
+        public void KeepsTheLastTenAndSurvivesSaving()
+        {
+            var h = new MockTestHistory();
+            for (int i = 0; i < 12; i++) h.Add(new MockTestHistory.Entry { Date = $"d{i}", Passed = i % 2 == 0, Driving = i, Serious = 0, Dangerous = i == 11 ? 1 : 0, Categories = { "Use of speed", "Junctions: turning right" } });
+            Assert.That(h.Entries.Count, Is.EqualTo(10));
+            var back = MockTestHistory.Parse(h.Serialize());
+            Assert.That(back.Entries.Count, Is.EqualTo(10));
+            var latest = back.Latest(3);
+            Assert.That(latest.Select(e => e.Date), Is.EqualTo(new[] { "d11", "d10", "d9" }));
+            Assert.That(latest[0].Dangerous, Is.EqualTo(1)); Assert.That(latest[1].Passed, Is.True); Assert.That(latest[0].Categories.Count, Is.EqualTo(2));
+        }
+
+        [Test]
+        public void TheSummaryListsTheLastTests()
+        {
+            var d = new ProgressData { Date = "d" };
+            d.MockTests.Add(new MockTestHistory.Entry { Date = "6 Dec", Passed = false, Driving = 17, Serious = 1, Categories = { "Use of speed" } });
+            var text = ProgressSummary.Build(d);
+            Assert.That(text, Does.Contain("6 Dec: Not yet, 17 driving faults (15 allowed), 1 serious")); Assert.That(text, Does.Contain("Marked: Use of speed"));
+            Assert.That(ProgressSummary.Build(new ProgressData()), Does.Contain("None taken yet."));
+        }
+    }
+}

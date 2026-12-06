@@ -43,6 +43,7 @@ namespace LToLocal.Game
                 d.HazardClipsTried++;
                 if (best > d.BestHazardPoints) { d.BestHazardPoints = best; d.HazardPointsPossible = c.Hazards.Count * HazardScoring.MaxPoints; }
             }
+            d.MockTests = MockHistory.Latest(3);
             if (d.HazardPointsPossible == 0) d.HazardPointsPossible = HazardScoring.MaxPoints;
             return ProgressSummary.Build(d);
         }

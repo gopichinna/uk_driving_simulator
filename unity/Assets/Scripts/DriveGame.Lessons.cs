@@ -75,6 +75,7 @@ namespace LToLocal.Game
                 _routeGuide = StartMockRoute(wolv);
                 if (_routeGuide == null) _nav.SetDestination(_plan.NextDestination(new Vec2(_curr.X, _curr.Z)), _curr);   // no route for this map: the sat-nav picks places as before
                 _mockStart = _clock.SimTime;
+                _mockDebrief = false;   // a fresh test: its result is recorded when it ends
                 // The examiner opens the test, and in about one test in three asks for an emergency stop part-way through (warned about first).
                 _mockSay.Clear();
                 _mockSay.Add((0.5, "examiner.welcome")); _mockSay.Add((9, "examiner.brief.route"));
@@ -255,11 +256,27 @@ namespace LToLocal.Game
             }
         }
 
+        private const string MockHistoryKey = "mock_history";
+        private MockTestHistory _mockHistory;
+        private MockTestHistory MockHistory => _mockHistory ??= MockTestHistory.Parse(PlayerPrefs.GetString(MockHistoryKey, ""));
+
+        private void RecordMockTest()
+        {
+            var sheet = ResultSheet.From(_summary, Marking);
+            var e = new MockTestHistory.Entry { Date = System.DateTime.Now.ToString("d MMM"), Passed = _summary.Passed, Driving = _summary.Driving, Serious = _summary.Serious, Dangerous = _summary.Dangerous };
+            foreach (var row in sheet.Rows) if (row.Any) e.Categories.Add(row.Label);
+            MockHistory.Add(e);
+            PlayerPrefs.SetString(MockHistoryKey, MockHistory.Serialize());
+            PlayerPrefs.Save();
+        }
+
         private void EndMockTest()
         {
             _nav = null;
+            bool firstEnd = !_mockDebrief;      // keep one history entry per test even if the end is reached twice
             _mockDebrief = true;
             OpenDebrief();
+            if (firstEnd) RecordMockTest();
             if (_summary.Passed) LessonSession.AwardLicence();
             PlayVoiceKey(_summary.Passed ? "examiner.result.pass" : "examiner.result.fail");
         }
