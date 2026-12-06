@@ -351,7 +351,7 @@ namespace LToLocal.Game
                 y += H * 0.1f;
             }
 
-            var lessons = LessonSession.Lessons;
+            var lessons = LessonsByStage();
             float rowH = H * 0.085f, headH = H * 0.06f;
             int stages = 0, last = -1;
             foreach (var l in lessons) if (l.Stage != last) { stages++; last = l.Stage; }
@@ -361,6 +361,7 @@ namespace LToLocal.Game
             _menuScroll = GUI.BeginScrollView(view, _menuScroll, new Rect(0, 0, w - 30, content));
             float cy = 0;
             last = -1;
+            int number = 0;
             foreach (var l in lessons)
             {
                 if (l.Stage != last)
@@ -377,7 +378,7 @@ namespace LToLocal.Game
                 bool playable = LessonSession.Playable(l);
                 bool open = playable && (LessonSession.UnlockAll || LessonSession.Progress.Unlocked(l, lessons, LessonSession.Progression, LessonSession.StagePlayable));
                 int stars = LessonSession.Progress.StarsFor(l.Id);
-                string label = $"{l.Order}. {l.Title}{(l.FreeTier ? "  (free)" : "")}   {new string('★', stars)}{new string('☆', 3 - stars)}   {LessonSession.DifficultyWord(LessonSession.Difficulty(l))}{(l.EstimatedMinutes > 0 ? $" · {l.EstimatedMinutes} min" : "")}{(!playable ? "   Coming soon" : open ? "" : "   Locked")}";
+                string label = $"{number++}. {l.Title}{(l.FreeTier ? "  (free)" : "")}   {new string('★', stars)}{new string('☆', 3 - stars)}   {LessonSession.DifficultyWord(LessonSession.Difficulty(l))}{(l.EstimatedMinutes > 0 ? $" · {l.EstimatedMinutes} min" : "")}{(!playable ? "   Coming soon" : open ? "" : "   Locked")}";
                 GUI.enabled = open;
                 if (GUI.Button(new Rect(0, cy, w - 30, rowH), label, _rowStyle) && !_scrollBlock)
                 {
@@ -403,6 +404,22 @@ namespace LToLocal.Game
                 _nav = null;
                 SetMode(Mode.Driving);
             }
+        }
+
+        private System.Collections.Generic.List<LessonDef> _byStage;
+        private int _byStageCount = -1;
+
+        /// <summary>All lessons grouped by stage (each stage once, in order), and by lesson order within a stage. The lesson files are numbered in the order they were written, so the raw order jumps between stages.</summary>
+        private System.Collections.Generic.List<LessonDef> LessonsByStage()
+        {
+            var all = LessonSession.Lessons;
+            if (_byStage == null || _byStageCount != all.Count)
+            {
+                _byStage = new System.Collections.Generic.List<LessonDef>(all);
+                _byStage.Sort((a, b) => a.Stage != b.Stage ? a.Stage.CompareTo(b.Stage) : a.Order.CompareTo(b.Order));
+                _byStageCount = all.Count;
+            }
+            return _byStage;
         }
 
         private static string StageName(int stage) => stage switch
