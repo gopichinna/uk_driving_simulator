@@ -554,7 +554,7 @@ SIGNS_PART_2: list[SignDef] = [
      "Single-track road with passing places ahead.",
      "Drive slowly so you can stop before a passing place.",
      ["GB.RUR.SINGLE_TRACK"], ["GB.SIGN.PASSING_PLACE_AHEAD", "GB.SIGN.PASSING_PLACE_WHITE", "GB.SIGN.ROAD_NARROWS_BOTH"], "tri", "1 TRACK"),
-    ("GB.SIGN.PASSING_PLACE_AHEAD", "passing_place_ahead", "Passing place on single-track road", "821", "information", "urban", "rectangle", "white_black", 2, "Rule 156", HC_TRAFFIC_SIGNS,
+    ("GB.SIGN.PASSING_PLACE_AHEAD", "passing_place_ahead", "Passing place sign ahead", "821", "information", "urban", "rectangle", "white_black", 2, "Rule 156", HC_TRAFFIC_SIGNS,
      "Shows a passing place where you can pull in or wait for oncoming traffic.",
      "Never park in a passing place; use it only to let traffic pass.",
      ["GB.RUR.SINGLE_TRACK"], ["GB.SIGN.PASSING_PLACE_WHITE", "GB.SIGN.SINGLE_TRACK_ROAD", "GB.SIGN.LAYBY_AHEAD"], "rect_white", "PASS PLACE"),

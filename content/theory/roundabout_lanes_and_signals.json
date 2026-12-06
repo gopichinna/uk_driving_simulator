@@ -14,50 +14,66 @@
       ],
       "answer": 0,
       "reason": "Rule 185: Always go clockwise around roundabouts in the UK.",
-      "ruleIds": ["GB.RBT.WRONG_WAY"],
-      "hcRule": "185"
+      "ruleIds": [
+        "GB.RBT.WRONG_WAY"
+      ],
+      "hcRule": "185",
+      "difficulty": 1,
+      "topic": "roundabout_lanes_and_signals"
     },
     {
       "id": "tc_rl_2",
       "question": "Who must you give way to when entering a roundabout?",
       "options": [
+        "Vehicles behind you",
         "Traffic approaching from your right",
         "Traffic approaching from your left",
-        "Only buses and lorries",
-        "Vehicles behind you"
+        "Only buses and lorries"
       ],
-      "answer": 0,
+      "answer": 1,
       "reason": "Rule 185: Give priority to traffic approaching from your right.",
-      "ruleIds": ["GB.RBT.GIVE_WAY"],
-      "hcRule": "185"
+      "ruleIds": [
+        "GB.RBT.GIVE_WAY"
+      ],
+      "hcRule": "185",
+      "difficulty": 2,
+      "topic": "roundabout_lanes_and_signals"
     },
     {
       "id": "tc_rl_3",
       "question": "Which lane and signal should you use to take the first exit left?",
       "options": [
-        "Left lane with a left signal on approach",
-        "Right lane with a right signal",
         "Left lane with no signal at all",
-        "Middle lane with hazard lights"
+        "Middle lane with hazard lights",
+        "Left lane with a left signal on approach",
+        "Right lane with a right signal"
       ],
-      "answer": 0,
+      "answer": 2,
       "reason": "Rule 186: Approach in the left lane and signal left.",
-      "ruleIds": ["GB.RBT.LANE_CHOICE"],
-      "hcRule": "186"
+      "ruleIds": [
+        "GB.RBT.LANE_CHOICE"
+      ],
+      "hcRule": "186",
+      "difficulty": 3,
+      "topic": "roundabout_lanes_and_signals"
     },
     {
       "id": "tc_rl_4",
       "question": "When going straight ahead at a two-lane roundabout, when do you signal left?",
       "options": [
-        "Just after passing the exit before yours",
         "Before entering the roundabout",
         "Never when going straight ahead",
-        "Only after leaving the roundabout"
+        "Only after leaving the roundabout",
+        "Just after passing the exit before yours"
       ],
-      "answer": 0,
+      "answer": 3,
       "reason": "Rule 186: Signal left after passing the exit before the one you want.",
-      "ruleIds": ["GB.RBT.EXIT_SIGNAL"],
-      "hcRule": "186"
+      "ruleIds": [
+        "GB.RBT.EXIT_SIGNAL"
+      ],
+      "hcRule": "186",
+      "difficulty": 1,
+      "topic": "roundabout_lanes_and_signals"
     },
     {
       "id": "tc_rl_5",
@@ -70,50 +86,66 @@
       ],
       "answer": 0,
       "reason": "Rule 186: Use the right-hand lane when turning right.",
-      "ruleIds": ["GB.RBT.LANE_CHOICE"],
-      "hcRule": "186"
+      "ruleIds": [
+        "GB.RBT.LANE_CHOICE"
+      ],
+      "hcRule": "186",
+      "difficulty": 2,
+      "topic": "roundabout_lanes_and_signals"
     },
     {
       "id": "tc_rl_6",
       "question": "On a multi-lane roundabout, what should you do between lanes?",
       "options": [
+        "Stop in the middle to read signs",
         "Keep within your marked lane",
         "Straddle two lanes for comfort",
-        "Cut across lanes without checking",
-        "Stop in the middle to read signs"
+        "Cut across lanes without checking"
       ],
-      "answer": 0,
+      "answer": 1,
       "reason": "Rule 186: Stay in your lane unless moving left safely to exit.",
-      "ruleIds": ["GB.RBT.STAY_IN_LANE"],
-      "hcRule": "186"
+      "ruleIds": [
+        "GB.RBT.STAY_IN_LANE"
+      ],
+      "hcRule": "186",
+      "difficulty": 3,
+      "topic": "roundabout_lanes_and_signals"
     },
     {
       "id": "tc_rl_7",
       "question": "How should you treat a painted mini-roundabout?",
       "options": [
-        "Drive around the white centre circle clockwise",
-        "Drive straight over the painted circle",
         "Make a U-turn before the circle",
-        "Ignore give-way lines"
+        "Ignore give-way lines",
+        "Drive around the white centre circle clockwise",
+        "Drive straight over the painted circle"
       ],
-      "answer": 0,
+      "answer": 2,
       "reason": "Rule 188: Pass around the central markings of a mini-roundabout.",
-      "ruleIds": ["GB.RBT.MINI"],
-      "hcRule": "188"
+      "ruleIds": [
+        "GB.RBT.MINI"
+      ],
+      "hcRule": "188",
+      "difficulty": 1,
+      "topic": "roundabout_lanes_and_signals"
     },
     {
       "id": "tc_rl_8",
       "question": "Why should you avoid signalling right before going straight ahead at a roundabout?",
       "options": [
-        "It misleads waiting drivers into thinking you are turning right",
         "It uses too much battery",
         "Right signals are banned on roundabouts",
-        "It blocks your mirrors"
+        "It blocks your mirrors",
+        "It misleads waiting drivers into thinking you are turning right"
       ],
-      "answer": 0,
+      "answer": 3,
       "reason": "Rule 186: Do not signal right when going straight ahead.",
-      "ruleIds": ["GB.SIG.MISLEADING"],
-      "hcRule": "186"
+      "ruleIds": [
+        "GB.SIG.MISLEADING"
+      ],
+      "hcRule": "186",
+      "difficulty": 2,
+      "topic": "roundabout_lanes_and_signals"
     },
     {
       "id": "tc_rl_9",
@@ -126,22 +158,30 @@
       ],
       "answer": 0,
       "reason": "Rule 188: Avoid U-turns at mini-roundabouts.",
-      "ruleIds": ["GB.RBT.MINI"],
-      "hcRule": "188"
+      "ruleIds": [
+        "GB.RBT.MINI"
+      ],
+      "hcRule": "188",
+      "difficulty": 3,
+      "topic": "roundabout_lanes_and_signals"
     },
     {
       "id": "tc_rl_10",
       "question": "Before moving from an inner roundabout lane towards your exit, what must you check?",
       "options": [
+        "Only the right door mirror",
         "Mirrors and your left blind spot",
         "Only the windscreen ahead",
-        "Nothing if you signalled",
-        "Only the right door mirror"
+        "Nothing if you signalled"
       ],
-      "answer": 0,
+      "answer": 1,
       "reason": "Rule 186: Watch out for traffic on your left before moving over.",
-      "ruleIds": ["GB.RBT.STAY_IN_LANE"],
-      "hcRule": "186"
+      "ruleIds": [
+        "GB.RBT.STAY_IN_LANE"
+      ],
+      "hcRule": "186",
+      "difficulty": 1,
+      "topic": "roundabout_lanes_and_signals"
     }
   ]
 }

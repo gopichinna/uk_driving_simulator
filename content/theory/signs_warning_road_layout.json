@@ -12,7 +12,7 @@
         "The road narrows on the right-hand side ahead.",
         "The road narrows on the left-hand side ahead.",
         "The road becomes narrower on both sides ahead.",
-        "The central reservation ends and two-way single-road traffic starts."
+        "The central reservation ends and two-way single-carriageway traffic starts."
       ],
       "answer": 2,
       "reason": "Traffic signs: Slow down and check width before passing oncoming traffic.",
@@ -20,7 +20,9 @@
         "GB.SPD.APPROPRIATE",
         "GB.RUR.SINGLE_TRACK"
       ],
-      "hcRule": "Traffic signs"
+      "hcRule": "Traffic signs",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_road_narrows_both_m2p",
@@ -31,13 +33,13 @@
         "Road narrows on both sides",
         "Road narrows on the right",
         "Road narrows on the left",
-        "Divided highway ends ahead"
+        "Dual carriageway ends ahead"
       ],
       "optionImages": [
         "road_narrows_both.png",
         "road_narrows_right.png",
         "road_narrows_left.png",
-        "dual_road_ends.png"
+        "dual_carriageway_ends.png"
       ],
       "answer": 0,
       "reason": "Traffic signs: Road narrows on both sides. Slow down and check width before passing oncoming traffic.",
@@ -45,7 +47,9 @@
         "GB.SPD.APPROPRIATE",
         "GB.RUR.SINGLE_TRACK"
       ],
-      "hcRule": "Traffic signs"
+      "hcRule": "Traffic signs",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_road_narrows_right_p2m",
@@ -64,7 +68,9 @@
         "GB.POS.KEEP_LEFT",
         "GB.OVT.INTO_LANE"
       ],
-      "hcRule": "Traffic signs"
+      "hcRule": "Traffic signs",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_road_narrows_right_m2p",
@@ -89,7 +95,9 @@
         "GB.POS.KEEP_LEFT",
         "GB.OVT.INTO_LANE"
       ],
-      "hcRule": "Traffic signs"
+      "hcRule": "Traffic signs",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_road_narrows_left_p2m",
@@ -107,7 +115,9 @@
       "ruleIds": [
         "GB.OBS.LANE_CHANGE"
       ],
-      "hcRule": "Traffic signs"
+      "hcRule": "Traffic signs",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_road_narrows_left_m2p",
@@ -131,15 +141,17 @@
       "ruleIds": [
         "GB.OBS.LANE_CHANGE"
       ],
-      "hcRule": "Traffic signs"
+      "hcRule": "Traffic signs",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
-      "id": "sign_dual_road_ends_p2m",
+      "id": "sign_dual_carriageway_ends_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Divided highway ends ahead) mean?",
-      "image": "content/countries/gb/signs/dual_road_ends.png",
+      "question": "What does this traffic sign or marking (Dual carriageway ends ahead) mean?",
+      "image": "content/countries/gb/signs/dual_carriageway_ends.png",
       "options": [
-        "The central reservation ends and two-way single-road traffic starts.",
+        "The central reservation ends and two-way single-carriageway traffic starts.",
         "A one-way street ends and two-way traffic begins ahead.",
         "The road becomes narrower on both sides ahead.",
         "Divided highway merges back into single two-way road ahead."
@@ -150,32 +162,36 @@
         "GB.POS.KEEP_LEFT",
         "GB.SPD.NATIONAL_LIMIT"
       ],
-      "hcRule": "Traffic signs"
+      "hcRule": "Traffic signs",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
-      "id": "sign_dual_road_ends_m2p",
+      "id": "sign_dual_carriageway_ends_m2p",
       "kind": "meaning_to_picture",
-      "question": "Which sign matches this? The central reservation ends and two-way single-road traffic starts.",
-      "image": "content/countries/gb/signs/dual_road_ends.png",
+      "question": "Which sign matches this? The central reservation ends and two-way single-carriageway traffic starts.",
+      "image": "content/countries/gb/signs/dual_carriageway_ends.png",
       "options": [
         "Two-way traffic straight ahead",
         "Road narrows on both sides",
-        "Divided highway ends ahead",
+        "Dual carriageway ends ahead",
         "End of divided highway (single ahead)"
       ],
       "optionImages": [
         "two_way_traffic_ahead.png",
         "road_narrows_both.png",
-        "dual_road_ends.png",
+        "dual_carriageway_ends.png",
         "end_dual_road_order.png"
       ],
       "answer": 2,
-      "reason": "Traffic signs: Divided highway ends ahead. Slow down and keep left as oncoming traffic will share the road.",
+      "reason": "Traffic signs: Dual carriageway ends ahead. Slow down and keep left as oncoming traffic will share the road.",
       "ruleIds": [
         "GB.POS.KEEP_LEFT",
         "GB.SPD.NATIONAL_LIMIT"
       ],
-      "hcRule": "Traffic signs"
+      "hcRule": "Traffic signs",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_two_way_traffic_ahead_p2m",
@@ -184,7 +200,7 @@
       "image": "content/countries/gb/signs/two_way_traffic_ahead.png",
       "options": [
         "The road crossing ahead carries traffic in both directions.",
-        "The central reservation ends and two-way single-road traffic starts.",
+        "The central reservation ends and two-way single-carriageway traffic starts.",
         "You must give way to vehicles coming towards you on a narrow road.",
         "A one-way street ends and two-way traffic begins ahead."
       ],
@@ -193,7 +209,9 @@
       "ruleIds": [
         "GB.POS.KEEP_LEFT"
       ],
-      "hcRule": "Traffic signs"
+      "hcRule": "Traffic signs",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_two_way_traffic_ahead_m2p",
@@ -203,13 +221,13 @@
       "options": [
         "Two-way traffic crosses one-way road",
         "Two-way traffic straight ahead",
-        "Divided highway ends ahead",
+        "Dual carriageway ends ahead",
         "Give way to oncoming vehicles"
       ],
       "optionImages": [
         "two_way_crosses_one_way.png",
         "two_way_traffic_ahead.png",
-        "dual_road_ends.png",
+        "dual_carriageway_ends.png",
         "give_way_oncoming.png"
       ],
       "answer": 1,
@@ -217,7 +235,9 @@
       "ruleIds": [
         "GB.POS.KEEP_LEFT"
       ],
-      "hcRule": "Traffic signs"
+      "hcRule": "Traffic signs",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_two_way_crosses_one_way_p2m",
@@ -235,7 +255,9 @@
       "ruleIds": [
         "GB.JCT.EMERGE_LOOK"
       ],
-      "hcRule": "Traffic signs"
+      "hcRule": "Traffic signs",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_two_way_crosses_one_way_m2p",
@@ -259,7 +281,9 @@
       "ruleIds": [
         "GB.JCT.EMERGE_LOOK"
       ],
-      "hcRule": "Traffic signs"
+      "hcRule": "Traffic signs",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_steep_hill_down_p2m",
@@ -277,7 +301,9 @@
       "ruleIds": [
         "GB.SPD.APPROPRIATE"
       ],
-      "hcRule": "Rule 155"
+      "hcRule": "Rule 155",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_steep_hill_down_m2p",
@@ -301,7 +327,9 @@
       "ruleIds": [
         "GB.SPD.APPROPRIATE"
       ],
-      "hcRule": "Rule 155"
+      "hcRule": "Rule 155",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_steep_hill_up_p2m",
@@ -319,7 +347,9 @@
       "ruleIds": [
         "GB.SPD.APPROPRIATE"
       ],
-      "hcRule": "Rule 155"
+      "hcRule": "Rule 155",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_steep_hill_up_m2p",
@@ -343,7 +373,9 @@
       "ruleIds": [
         "GB.SPD.APPROPRIATE"
       ],
-      "hcRule": "Rule 155"
+      "hcRule": "Rule 155",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_uneven_road_p2m",
@@ -361,7 +393,9 @@
       "ruleIds": [
         "GB.SPD.APPROPRIATE"
       ],
-      "hcRule": "Traffic signs"
+      "hcRule": "Traffic signs",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_uneven_road_m2p",
@@ -385,7 +419,9 @@
       "ruleIds": [
         "GB.SPD.APPROPRIATE"
       ],
-      "hcRule": "Traffic signs"
+      "hcRule": "Traffic signs",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_road_hump_p2m",
@@ -404,7 +440,9 @@
         "GB.SPD.APPROPRIATE",
         "GB.SCH.SLOW"
       ],
-      "hcRule": "Traffic signs"
+      "hcRule": "Traffic signs",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_road_hump_m2p",
@@ -429,7 +467,9 @@
         "GB.SPD.APPROPRIATE",
         "GB.SCH.SLOW"
       ],
-      "hcRule": "Traffic signs"
+      "hcRule": "Traffic signs",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     }
   ]
 }

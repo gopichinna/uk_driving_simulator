@@ -17,55 +17,63 @@
       "ruleIds": [
         "GB.XNG.LIGHT_CROSSINGS"
       ],
-      "hcRule": "196"
+      "hcRule": "196",
+      "difficulty": 1,
+      "topic": "signalled_crossings"
     },
     {
       "id": "tc_sc_2",
       "question": "What does a flashing amber light mean at a pelican crossing?",
       "options": [
+        "Never move until green shows",
         "Give way to anyone on the crossing, then go if clear",
         "Stop for one full minute",
-        "Speed up before red returns",
-        "Never move until green shows"
+        "Speed up before red returns"
       ],
-      "answer": 0,
+      "answer": 1,
       "reason": "Rule 196: On flashing amber, give way to pedestrians on the crossing.",
       "ruleIds": [
         "GB.XNG.LIGHT_CROSSINGS"
       ],
-      "hcRule": "196"
+      "hcRule": "196",
+      "difficulty": 2,
+      "topic": "signalled_crossings"
     },
     {
       "id": "tc_sc_3",
       "question": "Who may use a toucan crossing?",
       "options": [
-        "Both pedestrians and cyclists",
-        "Only buses and taxis",
         "Only pedestrians",
-        "Only motorcycles"
+        "Only motorcycles",
+        "Both pedestrians and cyclists",
+        "Only buses and taxis"
       ],
-      "answer": 0,
+      "answer": 2,
       "reason": "Rule 198: Toucan crossings are shared by pedestrians and cyclists.",
       "ruleIds": [
         "GB.XNG.LIGHT_CROSSINGS"
       ],
-      "hcRule": "198"
+      "hcRule": "198",
+      "difficulty": 3,
+      "topic": "signalled_crossings"
     },
     {
       "id": "tc_sc_4",
       "question": "Why should you never stop on a signalled crossing in queued traffic?",
       "options": [
-        "It blocks pedestrians and cyclists from crossing safely",
         "It wastes fuel only",
         "It dims the beacons",
-        "It triggers speed cameras"
+        "It triggers speed cameras",
+        "It blocks pedestrians and cyclists from crossing safely"
       ],
-      "answer": 0,
+      "answer": 3,
       "reason": "Rule 196: Keep the crossing clear so people can cross.",
       "ruleIds": [
         "GB.XNG.LIGHT_CROSSINGS"
       ],
-      "hcRule": "196"
+      "hcRule": "196",
+      "difficulty": 1,
+      "topic": "signalled_crossings"
     },
     {
       "id": "tc_sc_5",
@@ -81,55 +89,63 @@
       "ruleIds": [
         "GB.XNG.LIGHT_CROSSINGS"
       ],
-      "hcRule": "196"
+      "hcRule": "196",
+      "difficulty": 2,
+      "topic": "signalled_crossings"
     },
     {
       "id": "tc_sc_6",
       "question": "Why does a puffin crossing have no flashing amber phase?",
       "options": [
+        "Pedestrians have no button",
         "Sensors detect pedestrians and hold red until they finish crossing",
         "It is broken",
-        "It only works at night",
-        "Pedestrians have no button"
+        "It only works at night"
       ],
-      "answer": 0,
+      "answer": 1,
       "reason": "Rule 197: Puffin sensors keep traffic stopped until the crossing clears.",
       "ruleIds": [
         "GB.XNG.LIGHT_CROSSINGS"
       ],
-      "hcRule": "197"
+      "hcRule": "197",
+      "difficulty": 3,
+      "topic": "signalled_crossings"
     },
     {
       "id": "tc_sc_7",
       "question": "A pedestrian is still walking across on flashing amber. What must you do?",
       "options": [
-        "Wait patiently until they reach the kerb",
-        "Edge onto the stripes",
         "Sound your horn",
-        "Drive behind them closely"
+        "Drive behind them closely",
+        "Wait patiently until they reach the kerb",
+        "Edge onto the stripes"
       ],
-      "answer": 0,
+      "answer": 2,
       "reason": "Rule 196: Pedestrians on the crossing have priority on flashing amber.",
       "ruleIds": [
         "GB.XNG.LIGHT_CROSSINGS"
       ],
-      "hcRule": "196"
+      "hcRule": "196",
+      "difficulty": 1,
+      "topic": "signalled_crossings"
     },
     {
       "id": "tc_sc_8",
       "question": "May you overtake a car stopped at a signalled crossing?",
       "options": [
-        "No, never overtake inside the zig-zag zone",
         "Yes, on the left",
         "Yes, if you signal",
-        "Yes, at night"
+        "Yes, at night",
+        "No, never overtake inside the zig-zag zone"
       ],
-      "answer": 0,
+      "answer": 3,
       "reason": "Rule 191: Never overtake inside crossing zig-zag lines.",
       "ruleIds": [
         "GB.XNG.ZIGZAG_OVERTAKE"
       ],
-      "hcRule": "191"
+      "hcRule": "191",
+      "difficulty": 2,
+      "topic": "signalled_crossings"
     },
     {
       "id": "tc_sc_9",
@@ -145,23 +161,27 @@
       "ruleIds": [
         "GB.XNG.LIGHT_CROSSINGS"
       ],
-      "hcRule": "197"
+      "hcRule": "197",
+      "difficulty": 3,
+      "topic": "signalled_crossings"
     },
     {
       "id": "tc_sc_10",
       "question": "Where should you look before moving off when crossing lights turn green?",
       "options": [
+        "Only your speedometer",
         "Check that no late walker or cyclist is still crossing",
         "Only your rear mirror",
-        "Only the kerb behind",
-        "Only your speedometer"
+        "Only the kerb behind"
       ],
-      "answer": 0,
+      "answer": 1,
       "reason": "Rule 196: Always check the crossing is clear before moving on green.",
       "ruleIds": [
         "GB.XNG.LIGHT_CROSSINGS"
       ],
-      "hcRule": "196"
+      "hcRule": "196",
+      "difficulty": 1,
+      "topic": "signalled_crossings"
     }
   ]
 }

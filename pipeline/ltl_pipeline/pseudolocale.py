@@ -103,6 +103,14 @@ def transform_strings_doc(data: dict[str, Any]) -> dict[str, Any]:
             item["a11yDescription"] = pseudolocalise(card["a11yDescription"])
             new_cards.append(item)
         result["cards"] = new_cards
+    elif kind == "flashcards":
+        new_fc: list[dict[str, Any]] = []
+        for card in data["cards"]:
+            item = dict(card)
+            item["front"] = pseudolocalise(card["front"])
+            item["back"] = pseudolocalise(card["back"])
+            new_fc.append(item)
+        result["cards"] = new_fc
 
     return result
 
