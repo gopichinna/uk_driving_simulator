@@ -50,6 +50,40 @@ DIAGRAM_REFS = {
     "cycle_route_ahead": "Diagram 950 (Cycle route ahead)",
     "one_way": "Diagram 652 (One-way traffic)",
     "dual_carriageway_ends": "Diagram 520 (Dual carriageway ends ahead)",
+    "mini_roundabout": "Diagram 611.1 (Mini-roundabout)",
+    "no_entry": "Diagram 616 (No entry)",
+    "ahead_only": "Diagram 606 (Ahead only)",
+    "keep_left": "Diagram 610 (Keep left)",
+    "pedestrian_crossing_ahead": "Diagram 544 (Pedestrian crossing ahead)",
+    "crossroads_ahead": "Diagram 504 (Crossroads ahead)",
+    "t_junction_ahead": "Diagram 505 (T-junction ahead)",
+    "side_road_right": "Diagram 506.1 (Side road on right ahead)",
+    "side_road_left": "Diagram 506.1 (Side road on left ahead)",
+    "stop": "Diagram 601.1 (Stop and give way)",
+}
+
+SIGN_IDS = {
+    "school": "GB.SIGN.SCHOOL_CHILDREN",
+    "road_humps": "GB.SIGN.ROAD_HUMP",
+    "road_narrows": "GB.SIGN.ROAD_NARROWS_BOTH",
+    "pedestrians_in_road": "GB.SIGN.PEDESTRIANS_IN_ROAD",
+    "queues_likely": "GB.SIGN.QUEUES_LIKELY",
+    "give_way": "GB.SIGN.GIVE_WAY",
+    "roundabout_ahead": "GB.SIGN.ROUNDABOUT_AHEAD",
+    "traffic_signals_ahead": "GB.SIGN.TRAFFIC_SIGNALS_AHEAD",
+    "cycle_route_ahead": "GB.SIGN.CYCLE_ROUTE_AHEAD",
+    "one_way": "GB.SIGN.ONE_WAY",
+    "dual_carriageway_ends": "GB.SIGN.DUAL_CARRIAGEWAY_ENDS",
+    "mini_roundabout": "GB.SIGN.MINI_ROUNDABOUT_ORDER",
+    "no_entry": "GB.SIGN.NO_ENTRY",
+    "ahead_only": "GB.SIGN.AHEAD_ONLY",
+    "keep_left": "GB.SIGN.KEEP_LEFT",
+    "pedestrian_crossing_ahead": "GB.SIGN.PEDESTRIAN_CROSSING_AHEAD",
+    "crossroads_ahead": "GB.SIGN.CROSSROADS_AHEAD",
+    "t_junction_ahead": "GB.SIGN.T_JUNCTION_PRIORITY",
+    "side_road_right": "GB.SIGN.SIDE_ROAD_RIGHT",
+    "side_road_left": "GB.SIGN.SIDE_ROAD_LEFT",
+    "stop": "GB.SIGN.STOP",
 }
 
 
@@ -116,8 +150,13 @@ def _place_for_pack(city_dir: Path) -> Counter[str]:
                     b_polys.append(poly)
     b_tree = STRtree(b_polys) if b_polys else None
 
-    # Preserve existing school signs untouched
-    kept = [w for w in ws_doc.get("warningSigns", []) if w.get("kind") == "school"]
+    # Preserve existing school signs untouched, ensuring signId is set
+    kept = []
+    for w in ws_doc.get("warningSigns", []):
+        if w.get("kind") == "school":
+            nw = dict(w)
+            nw.setdefault("signId", SIGN_IDS["school"])
+            kept.append(nw)
     placed_keys: set[tuple[str, str]] = {(w["kind"], w.get("linkId", "")) for w in kept}
     placed_pts: list[tuple[float, float]] = [(float(w["x"]), float(w["z"])) for w in kept]
     added: list[dict[str, Any]] = []
@@ -127,7 +166,17 @@ def _place_for_pack(city_dir: Path) -> Counter[str]:
         adj_links[lk["from"]].append(lk)
         adj_links[lk["to"]].append(lk)
 
-    def add_sign(kind: str, link_id: str, pt: tuple[float, float, float] | None) -> None:
+    zebra_links: set[str] = set()
+    for cr in rp.get("crossings", []):
+        if cr.get("type") == "zebra" and cr.get("linkId"):
+            zebra_links.add(cr["linkId"])
+
+    def add_sign(
+        kind: str,
+        link_id: str,
+        pt: tuple[float, float, float] | None,
+        extra: dict[str, Any] | None = None,
+    ) -> None:
         if pt is None or (kind, link_id) in placed_keys:
             return
         ox, oz, hdg = _offset_left(pt[0], pt[1], pt[2], link_widths.get(link_id, 7.0))
@@ -144,17 +193,20 @@ def _place_for_pack(city_dir: Path) -> Counter[str]:
             return
         placed_keys.add((kind, link_id))
         placed_pts.append((ox, oz))
-        added.append(
-            {
-                "id": f"ws_{len(kept) + len(added) + 1:04d}",
-                "kind": kind,
-                "x": ox,
-                "z": oz,
-                "heading": hdg,
-                "linkId": link_id,
-                "diagramRef": DIAGRAM_REFS[kind],
-            }
-        )
+        row: dict[str, Any] = {
+            "id": f"ws_{len(kept) + len(added) + 1:04d}",
+            "kind": kind,
+            "x": ox,
+            "z": oz,
+            "heading": hdg,
+            "linkId": link_id,
+            "diagramRef": DIAGRAM_REFS[kind],
+        }
+        if extra:
+            row.update(extra)
+        if "signId" not in row and kind in SIGN_IDS:
+            row["signId"] = SIGN_IDS[kind]
+        added.append(row)
 
     for lk in links:
         lid = lk["id"]
@@ -166,8 +218,10 @@ def _place_for_pack(city_dir: Path) -> Counter[str]:
         to_node = nodes.get(lk["to"], {})
         from_node = nodes.get(lk["from"], {})
 
-        # 1. roundabout_ahead
-        if to_node.get("kind") in ("roundabout", "mini_roundabout") and from_node.get("kind") not in ("roundabout", "mini_roundabout"):
+        # 1. roundabout_ahead & 11. mini_roundabout
+        if to_node.get("kind") == "mini_roundabout" and from_node.get("kind") != "mini_roundabout":
+            add_sign("mini_roundabout", lid, _point_along(geom, 14.0))
+        elif to_node.get("kind") == "roundabout" and from_node.get("kind") != "roundabout":
             add_sign("roundabout_ahead", lid, _point_along(geom, 35.0))
 
         # 2. traffic_signals_ahead & 3. queues_likely
@@ -176,20 +230,41 @@ def _place_for_pack(city_dir: Path) -> Counter[str]:
             if rank >= 4:
                 add_sign("queues_likely", lid, _point_along(geom, 75.0))
 
-        # 4. give_way (minor link entering higher-class junction without signals)
+        # 4. give_way & 12. stop (minor link entering higher-class junction without signals)
         if to_node.get("kind") == "junction" and not to_node.get("trafficSignals"):
             other_ranks = [ROAD_RANK.get(o.get("roadClass", "unclassified"), 1) for o in adj_links[lk["to"]] if o["id"] != lid]
             if other_ranks and max(other_ranks) > rank:
-                add_sign("give_way", lid, _point_along(geom, 12.0))
+                if max(other_ranks) >= 4 and rank <= 1:
+                    add_sign("stop", lid, _point_along(geom, 10.0))
+                else:
+                    add_sign("give_way", lid, _point_along(geom, 12.0))
 
-        # 5. bend_ahead (sharp angle >= 45 deg inside link)
+        # 5. bend_ahead (sharp angle >= 45 deg inside link, with side + double)
         if len(geom) >= 3:
-            for a, b, c in zip(geom, geom[1:], geom[2:]):
+            for idx, (a, b, c) in enumerate(zip(geom, geom[1:], geom[2:])):
                 h1 = _heading_deg(a, b)
                 h2 = _heading_deg(b, c)
-                diff = abs((h2 - h1 + 180.0) % 360.0 - 180.0)
-                if diff >= 45.0 and math.hypot(b[0] - a[0], b[1] - a[1]) >= 15.0:
-                    add_sign("bend_ahead", lid, (round(a[0], 3), round(a[1], 3), h1))
+                sdiff = (h2 - h1 + 180.0) % 360.0 - 180.0
+                if abs(sdiff) >= 45.0 and math.hypot(b[0] - a[0], b[1] - a[1]) >= 15.0:
+                    side = "right" if sdiff > 0 else "left"
+                    is_double = False
+                    for a2, b2, c2 in zip(geom[idx + 1 :], geom[idx + 2 :], geom[idx + 3 :]):
+                        nh1 = _heading_deg(a2, b2)
+                        nh2 = _heading_deg(b2, c2)
+                        ndiff = (nh2 - nh1 + 180.0) % 360.0 - 180.0
+                        if abs(ndiff) >= 35.0 and ndiff * sdiff < 0:
+                            is_double = True
+                            break
+                    if is_double:
+                        bsig = "GB.SIGN.DOUBLE_BEND_RIGHT" if side == "right" else "GB.SIGN.DOUBLE_BEND_LEFT"
+                    else:
+                        bsig = "GB.SIGN.BEND_RIGHT" if side == "right" else "GB.SIGN.BEND_LEFT"
+                    add_sign(
+                        "bend_ahead",
+                        lid,
+                        (round(a[0], 3), round(a[1], 3), h1),
+                        {"side": side, "double": is_double, "signId": bsig},
+                    )
                     break
 
         # 6. road_narrows (same class, width drops >= 2.0m at to_node)
@@ -216,6 +291,50 @@ def _place_for_pack(city_dir: Path) -> Counter[str]:
                 if o["id"] != lid and not o.get("oneway") and o.get("roadClass") == rc:
                     add_sign("dual_carriageway_ends", lid, _point_along(geom, 40.0))
                     break
+
+        # 13. no_entry (exit end of a oneway street facing wrong-way entry)
+        if lk.get("oneway") and rc not in ("motorway", "motorway_link"):
+            end_pt = _point_along(geom, 6.0)
+            if end_pt is not None:
+                add_sign("no_entry", lid, (end_pt[0], end_pt[1], (end_pt[2] + 180.0) % 360.0))
+
+        # 14. ahead_only (junction with single straight-ahead oneway continuation)
+        outgoing = [o for o in adj_links[lk["to"]] if o["id"] != lid and o["from"] == lk["to"]]
+        if len(outgoing) == 1 and outgoing[0].get("oneway") and rc not in ("motorway", "motorway_link"):
+            add_sign("ahead_only", lid, _point_along(geom, 16.0))
+
+        # 15. keep_left (start of a oneway divided carriageway from two-way link)
+        if lk.get("oneway") and rc in ("primary", "trunk", "secondary"):
+            if any(not o.get("oneway") for o in adj_links[lk["from"]] if o["id"] != lid):
+                total_len = sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(geom, geom[1:]))
+                add_sign("keep_left", lid, _point_along(geom, max(5.0, total_len - 5.0)))
+
+        # 16. pedestrian_crossing_ahead (approaching zebra crossing)
+        if lid in zebra_links:
+            add_sign("pedestrian_crossing_ahead", lid, _point_along(geom, 30.0))
+
+        # 17-20. crossroads_ahead, t_junction_ahead, side_road_left, side_road_right
+        if to_node.get("kind") == "junction" and not to_node.get("trafficSignals"):
+            others = [o for o in adj_links[lk["to"]] if o["id"] != lid]
+            if len(others) >= 3:
+                add_sign("crossroads_ahead", lid, _point_along(geom, 28.0))
+            elif len(others) == 2:
+                app_hdg = _heading_deg(geom[-2], geom[-1])
+                other_diffs = []
+                for o in others:
+                    og = o.get("geometry", [])
+                    if len(og) >= 2:
+                        oh = _heading_deg(og[0], og[1]) if o["from"] == lk["to"] else _heading_deg(og[-1], og[-2])
+                        other_diffs.append((oh - app_hdg + 180.0) % 360.0 - 180.0)
+                if rank <= 2 and all(abs(d) > 40.0 for d in other_diffs):
+                    add_sign("t_junction_ahead", lid, _point_along(geom, 24.0))
+                elif rank >= 2 and any(abs(d) < 30.0 for d in other_diffs):
+                    side_diffs = [d for d in other_diffs if abs(d) >= 40.0]
+                    if side_diffs:
+                        if side_diffs[0] > 0:
+                            add_sign("side_road_right", lid, _point_along(geom, 28.0))
+                        else:
+                            add_sign("side_road_left", lid, _point_along(geom, 28.0))
 
     all_ws = kept + added
     ws_doc["warningSigns"] = all_ws
