@@ -348,7 +348,8 @@ namespace LToLocal.Game
             y += H * 0.1f;
 
             GUI.color = new Color(0.5f, 0.85f, 1f);
-            if (GUI.Button(new Rect(x, y, w, H * 0.085f), "Today: a short plan for 5, 15 or 30 minutes", _rowStyle)) OpenToday();
+            if (GUI.Button(new Rect(x, y, w * 0.64f, H * 0.085f), "Today: a short plan for 5, 15 or 30 minutes", _rowStyle)) OpenToday();
+            if (GUI.Button(new Rect(x + w * 0.66f, y, w * 0.34f, H * 0.085f), "How I am doing", _rowStyle)) OpenMyProgress();
             GUI.color = Color.white;
             y += H * 0.1f;
 

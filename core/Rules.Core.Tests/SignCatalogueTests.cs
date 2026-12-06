@@ -241,3 +241,24 @@ namespace LToLocal.Rules.Tests
         }
     }
 }
+
+namespace LToLocal.Rules.Tests
+{
+    public class ProgressSummaryTests
+    {
+        [Test]
+        public void TheSummaryHasEverySectionAndNoPersonalDetails()
+        {
+            var text = ProgressSummary.Build(new ProgressData { Date = "6 Dec 2026", LessonsDone = 12, LessonsTotal = 53, ThreeStarLessons = 4, StageUnlocked = 2, SignsKnown = 20, SignsLearning = 15, SignsTotal = 307, TheorySets = 20, TheorySetsTried = 3, TheorySetsPassed = 1, DueReviews = 7, HazardClipsTried = 2, BestHazardPoints = 4, HazardPointsPossible = 5, WeakRules = { "Give way at roundabouts: 3 faults" } });
+            foreach (var part in new[] { "Driving lessons", "Rules to work on", "Signs and markings", "Theory and hazard awareness", "12 of 53", "20 of 307", "1 of 20", "best single clip: 4 of 5", "Give way at roundabouts", "Nothing was sent" }) Assert.That(text, Does.Contain(part), part);
+            Assert.That(text, Does.Not.Contain("@"));
+        }
+
+        [Test]
+        public void NothingTriedYetStillReadsWell()
+        {
+            var text = ProgressSummary.Build(new ProgressData { Date = "d", LessonsTotal = 53, SignsTotal = 307, TheorySets = 20 });
+            Assert.That(text, Does.Contain("Nothing flagged right now.")); Assert.That(text, Does.Contain("none tried yet"));
+        }
+    }
+}
