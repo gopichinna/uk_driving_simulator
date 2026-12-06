@@ -13,15 +13,15 @@ Audited `unity/Assets/Editor/ProjectSetup.Wolverhampton.cs`, `ProjectSetup.cs`, 
 
 | Pack | school | roundabout_ahead | traffic_signals_ahead | give_way | bend_ahead | road_narrows | pedestrians_in_road | cycle_route_ahead | one_way | dual_carriageway_ends | queues_likely | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `birmingham-centre` | 52 | 24 | 117 | 145 | 25 | 137 | 8 | 0 | 841 | 0 | 11 | 1360 |
-| `coventry` | 65 | 33 | 32 | 166 | 71 | 111 | 22 | 0 | 623 | 3 | 3 | 1129 |
-| `leeds-centre` | 0 | 7 | 196 | 229 | 47 | 188 | 15 | 0 | 1059 | 4 | 16 | 1761 |
-| `queslett_roundabout` | 0 | 3 | 2 | 4 | 1 | 3 | 0 | 0 | 30 | 3 | 1 | 47 |
-| `ring_road_practice` | 14 | 8 | 68 | 110 | 52 | 135 | 14 | 0 | 517 | 3 | 19 | 940 |
-| `rural_practice` | 3 | 9 | 0 | 26 | 10 | 6 | 0 | 0 | 34 | 0 | 0 | 88 |
-| `suburb_practice` | 17 | 2 | 1 | 41 | 10 | 2 | 0 | 0 | 11 | 0 | 0 | 84 |
-| `wolverhampton` | 4 | 5 | 40 | 60 | 27 | 80 | 8 | 0 | 308 | 0 | 7 | 539 |
-| `wolverhampton-test-area` | 26 | 10 | 16 | 64 | 13 | 24 | 0 | 0 | 154 | 11 | 6 | 324 |
+| `birmingham-centre` | 52 | 13 | 117 | 131 | 25 | 136 | 8 | 0 | 828 | 0 | 11 | 2727 |
+| `coventry` | 65 | 27 | 32 | 151 | 71 | 111 | 22 | 0 | 604 | 3 | 3 | 2331 |
+| `leeds-centre` | 0 | 4 | 196 | 192 | 47 | 188 | 16 | 0 | 1020 | 4 | 16 | 3554 |
+| `queslett_roundabout` | 0 | 3 | 2 | 2 | 1 | 3 | 0 | 0 | 28 | 3 | 1 | 111 |
+| `ring_road_practice` | 14 | 4 | 68 | 85 | 52 | 134 | 13 | 0 | 505 | 3 | 19 | 1934 |
+| `rural_practice` | 3 | 9 | 0 | 25 | 9 | 6 | 0 | 0 | 33 | 0 | 0 | 210 |
+| `suburb_practice` | 17 | 0 | 1 | 36 | 10 | 2 | 0 | 0 | 11 | 0 | 0 | 255 |
+| `wolverhampton` | 4 | 2 | 40 | 47 | 27 | 79 | 7 | 0 | 303 | 0 | 7 | 1081 |
+| `wolverhampton-test-area` | 26 | 10 | 16 | 34 | 13 | 24 | 0 | 0 | 151 | 11 | 6 | 780 |
 
 ## 3. Proposals to teach signs where the learner meets them
 1. **Render the 10 new `warning_signs.json` kinds in Unity:** `WolverhamptonCourse` / `ProjectSetup` already loads `warning_signs.json`; mapping `kind` to the corresponding 512px PNG texture from `content/countries/gb/signs/` puts real UK signs at every junction, bend, roundabout, and one-way street.
@@ -120,12 +120,12 @@ Audited `unity/Assets/Editor/ProjectSetup.Wolverhampton.cs`, `ProjectSetup.cs`, 
 | `GB.SIGN.STAGGERED_JUNCTION` | Staggered junction ahead | warning | yes with assumptions | `traffic_sign=GB:*`, `traffic_calming`, `hazard`, `maxheight`, `maxweight`, `maxwidth`, `amenity=hospital/parking` |
 | `GB.SIGN.T_JUNCTION_PRIORITY` | T-junction with priority over right | warning | yes with assumptions | `traffic_sign=GB:*`, `traffic_calming`, `hazard`, `maxheight`, `maxweight`, `maxwidth`, `amenity=hospital/parking` |
 | `GB.SIGN.MERGE_FROM_LEFT` | Traffic merges from the left | warning | yes with assumptions | `traffic_sign=GB:*`, `traffic_calming`, `hazard`, `maxheight`, `maxweight`, `maxwidth`, `amenity=hospital/parking` |
-| `GB.SIGN.MERGE_INTO_MAIN` | Your lane merges into main road | warning | yes with assumptions | `traffic_sign=GB:*`, `traffic_calming`, `hazard`, `maxheight`, `maxweight`, `maxwidth`, `amenity=hospital/parking` |
+| `GB.SIGN.MERGE_INTO_MAIN` | Your lane merges into main carriageway | warning | yes with assumptions | `traffic_sign=GB:*`, `traffic_calming`, `hazard`, `maxheight`, `maxweight`, `maxwidth`, `amenity=hospital/parking` |
 | `GB.SIGN.ROUNDABOUT_AHEAD` | Roundabout ahead | warning | yes | `highway=give_way/stop/traffic_signals`, `junction=roundabout`, `oneway=yes`, `busway`, `cycleway`, `amenity=school` |
 | `GB.SIGN.ROAD_NARROWS_BOTH` | Road narrows on both sides | warning | yes with assumptions | `traffic_sign=GB:*`, `traffic_calming`, `hazard`, `maxheight`, `maxweight`, `maxwidth`, `amenity=hospital/parking` |
 | `GB.SIGN.ROAD_NARROWS_RIGHT` | Road narrows on the right | warning | yes with assumptions | `traffic_sign=GB:*`, `traffic_calming`, `hazard`, `maxheight`, `maxweight`, `maxwidth`, `amenity=hospital/parking` |
 | `GB.SIGN.ROAD_NARROWS_LEFT` | Road narrows on the left | warning | yes with assumptions | `traffic_sign=GB:*`, `traffic_calming`, `hazard`, `maxheight`, `maxweight`, `maxwidth`, `amenity=hospital/parking` |
-| `GB.SIGN.DUAL_CARRIAGEWAY_ENDS` | Divided highway ends ahead | warning | yes with assumptions | `traffic_sign=GB:*`, `traffic_calming`, `hazard`, `maxheight`, `maxweight`, `maxwidth`, `amenity=hospital/parking` |
+| `GB.SIGN.DUAL_CARRIAGEWAY_ENDS` | Dual carriageway ends ahead | warning | yes with assumptions | `traffic_sign=GB:*`, `traffic_calming`, `hazard`, `maxheight`, `maxweight`, `maxwidth`, `amenity=hospital/parking` |
 | `GB.SIGN.TWO_WAY_TRAFFIC_AHEAD` | Two-way traffic straight ahead | warning | yes with assumptions | `traffic_sign=GB:*`, `traffic_calming`, `hazard`, `maxheight`, `maxweight`, `maxwidth`, `amenity=hospital/parking` |
 | `GB.SIGN.TWO_WAY_CROSSES_ONE_WAY` | Two-way traffic crosses one-way road | warning | yes with assumptions | `traffic_sign=GB:*`, `traffic_calming`, `hazard`, `maxheight`, `maxweight`, `maxwidth`, `amenity=hospital/parking` |
 | `GB.SIGN.STEEP_HILL_DOWN` | Steep hill downwards | warning | yes with assumptions | `traffic_sign=GB:*`, `traffic_calming`, `hazard`, `maxheight`, `maxweight`, `maxwidth`, `amenity=hospital/parking` |
@@ -315,7 +315,7 @@ Audited `unity/Assets/Editor/ProjectSetup.Wolverhampton.cs`, `ProjectSetup.cs`, 
 | `GB.SIGN.NO_TRAILERS` | No towed trailers | regulatory | no | `traffic_sign=GB:*`, `traffic_calming`, `hazard`, `maxheight`, `maxweight`, `maxwidth`, `amenity=hospital/parking` |
 | `GB.SIGN.SPEED_10` | 10 mph speed limit | regulatory | yes with assumptions | `traffic_sign=GB:*`, `traffic_calming`, `hazard`, `maxheight`, `maxweight`, `maxwidth`, `amenity=hospital/parking` |
 | `GB.SIGN.SINGLE_TRACK_ROAD` | Single-track road ahead | warning | yes with assumptions | `traffic_sign=GB:*`, `traffic_calming`, `hazard`, `maxheight`, `maxweight`, `maxwidth`, `amenity=hospital/parking` |
-| `GB.SIGN.PASSING_PLACE_AHEAD` | Passing place on single-track road | information | yes with assumptions | `traffic_sign=GB:*`, `traffic_calming`, `hazard`, `maxheight`, `maxweight`, `maxwidth`, `amenity=hospital/parking` |
+| `GB.SIGN.PASSING_PLACE_AHEAD` | Passing place sign ahead | information | yes with assumptions | `traffic_sign=GB:*`, `traffic_calming`, `hazard`, `maxheight`, `maxweight`, `maxwidth`, `amenity=hospital/parking` |
 | `GB.SIGN.UNSUITABLE_FOR_HGV` | Unsuitable for heavy goods vehicles | information | yes with assumptions | `traffic_sign=GB:*`, `traffic_calming`, `hazard`, `maxheight`, `maxweight`, `maxwidth`, `amenity=hospital/parking` |
 | `GB.SIGN.NO_THROUGH_FOR_HGV` | No through route for goods vehicles | information | yes with assumptions | `traffic_sign=GB:*`, `traffic_calming`, `hazard`, `maxheight`, `maxweight`, `maxwidth`, `amenity=hospital/parking` |
 | `GB.SIGN.END_DUAL_CARRIAGEWAY_ORDER` | End of divided highway (single ahead) | warning | yes with assumptions | `traffic_sign=GB:*`, `traffic_calming`, `hazard`, `maxheight`, `maxweight`, `maxwidth`, `amenity=hospital/parking` |
