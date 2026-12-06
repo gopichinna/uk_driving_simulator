@@ -4,184 +4,184 @@
   "questionCount": 10,
   "questions": [
     {
-      "id": "tc_bc_1",
-      "question": "When may you drive in a bus lane marked with operating hours?",
+      "id": "tc_rl_1",
+      "question": "In Great Britain, which way do you travel around a roundabout?",
       "options": [
-        "Outside the hours shown on the blue sign",
-        "Whenever traffic is slow",
-        "At any time if under 20 mph",
-        "Never under any rule"
+        "Clockwise",
+        "Anticlockwise",
+        "Either way on quiet roads",
+        "Straight over the centre"
       ],
       "answer": 0,
-      "reason": "Rule 141: Bus lanes are open to other traffic outside their signed hours.",
+      "reason": "Rule 185: Always go clockwise around roundabouts in the UK.",
       "ruleIds": [
-        "GB.BUS.LANE_HOURS"
+        "GB.RBT.WRONG_WAY"
       ],
-      "hcRule": "141",
+      "hcRule": "185",
       "difficulty": 1,
-      "topic": "bus_and_cycle_lanes"
+      "topic": "rules_of_the_road"
     },
     {
-      "id": "tc_bc_2",
-      "question": "A bus lane sign shows no times on it. When does it apply?",
+      "id": "tc_rl_2",
+      "question": "Who must you give way to when entering a roundabout?",
       "options": [
-        "Only in winter",
-        "At all times, 24 hours a day",
-        "Only at rush hour",
-        "Only on weekdays"
+        "Vehicles behind you",
+        "Traffic approaching from your right",
+        "Traffic approaching from your left",
+        "Only buses and lorries"
       ],
       "answer": 1,
-      "reason": "Rule 141: A bus lane sign with no times applies 24 hours a day.",
+      "reason": "Rule 185: Give priority to traffic approaching from your right.",
       "ruleIds": [
-        "GB.BUS.LANE_HOURS"
+        "GB.RBT.GIVE_WAY"
       ],
-      "hcRule": "141",
+      "hcRule": "185",
       "difficulty": 2,
-      "topic": "bus_and_cycle_lanes"
+      "topic": "rules_of_the_road"
     },
     {
-      "id": "tc_bc_3",
-      "question": "What does a solid white line beside a cycle lane mean?",
+      "id": "tc_rl_3",
+      "question": "Which lane and signal should you use to take the first exit left?",
       "options": [
-        "Use it to overtake cars",
-        "Only lorries must stay out",
-        "Do not drive or park in it during its hours",
-        "Park there for five minutes"
+        "Left lane with no signal at all",
+        "Middle lane with hazard lights",
+        "Left lane with a left signal on approach",
+        "Right lane with a right signal"
       ],
       "answer": 2,
-      "reason": "Rule 140: Do not drive or park in a solid-line cycle lane.",
+      "reason": "Rule 186: Approach in the left lane and signal left.",
       "ruleIds": [
-        "GB.VRU.CYCLE_LANE_SOLID"
+        "GB.RBT.LANE_CHOICE"
       ],
-      "hcRule": "140",
+      "hcRule": "186",
       "difficulty": 3,
-      "topic": "bus_and_cycle_lanes"
+      "topic": "rules_of_the_road"
     },
     {
-      "id": "tc_bc_4",
-      "question": "What does a broken white line beside a cycle lane mean?",
+      "id": "tc_rl_4",
+      "question": "When going straight ahead at a two-lane roundabout, when do you signal left?",
       "options": [
-        "Drive in it freely",
-        "Park there anytime",
-        "Use it as a fast lane",
-        "Do not enter unless unavoidable and it is safe"
+        "Before entering the roundabout",
+        "Never when going straight ahead",
+        "Only after leaving the roundabout",
+        "Just after passing the exit before yours"
       ],
       "answer": 3,
-      "reason": "Rule 140: Keep out of broken-line cycle lanes unless unavoidable.",
+      "reason": "Rule 186: Signal left after passing the exit before the one you want.",
       "ruleIds": [
-        "GB.VRU.CYCLE_LANE_BROKEN"
+        "GB.RBT.EXIT_SIGNAL"
       ],
-      "hcRule": "140",
+      "hcRule": "186",
       "difficulty": 1,
-      "topic": "bus_and_cycle_lanes"
+      "topic": "rules_of_the_road"
     },
     {
-      "id": "tc_bc_5",
-      "question": "You need to turn left across a bus lane during its active hours. Where should you cross?",
+      "id": "tc_rl_5",
+      "question": "Which lane should you normally choose to turn right at a roundabout?",
       "options": [
-        "Where the dashed white line marks the turn zone",
-        "Half a mile early",
-        "Over the kerb",
-        "Never"
+        "The right-hand lane, unless signs or markings say otherwise",
+        "Always the left-hand lane",
+        "Any lane you reach first",
+        "The cycle lane"
       ],
       "answer": 0,
-      "reason": "Rule 141: Cross only where dashed markings allow turning traffic.",
+      "reason": "Rule 186: Use the right-hand lane when turning right.",
       "ruleIds": [
-        "GB.BUS.LANE_HOURS"
+        "GB.RBT.LANE_CHOICE"
       ],
-      "hcRule": "141",
+      "hcRule": "186",
       "difficulty": 2,
-      "topic": "bus_and_cycle_lanes"
+      "topic": "rules_of_the_road"
     },
     {
-      "id": "tc_bc_6",
-      "question": "Who has priority when you turn left across an active cycle lane?",
+      "id": "tc_rl_6",
+      "question": "On a multi-lane roundabout, what should you do between lanes?",
       "options": [
-        "Whoever signals first",
-        "Cyclists riding straight ahead in the cycle lane",
-        "Turning cars",
-        "Delivery vans"
+        "Stop in the middle to read signs",
+        "Keep within your marked lane",
+        "Straddle two lanes for comfort",
+        "Cut across lanes without checking"
       ],
       "answer": 1,
-      "reason": "Rule 182: Give way to cyclists going straight ahead.",
+      "reason": "Rule 186: Stay in your lane unless moving left safely to exit.",
       "ruleIds": [
-        "GB.JCT.TURN_NEAR"
+        "GB.RBT.STAY_IN_LANE"
       ],
-      "hcRule": "182",
+      "hcRule": "186",
       "difficulty": 3,
-      "topic": "bus_and_cycle_lanes"
+      "topic": "rules_of_the_road"
     },
     {
-      "id": "tc_bc_7",
-      "question": "What is a contra-flow bus lane?",
+      "id": "tc_rl_7",
+      "question": "How should you treat a painted mini-roundabout?",
       "options": [
-        "A motorway hard shoulder",
-        "A parking bay",
-        "A lane where buses travel against the main traffic direction",
-        "A lane for bicycles only"
+        "Make a U-turn before the circle",
+        "Ignore give-way lines",
+        "Drive around the white centre circle clockwise",
+        "Drive straight over the painted circle"
       ],
       "answer": 2,
-      "reason": "Rule 141: Never enter a contra-flow bus lane.",
+      "reason": "Rule 188: Pass around the central markings of a mini-roundabout.",
       "ruleIds": [
-        "GB.BUS.LANE_HOURS"
+        "GB.RBT.MINI"
       ],
-      "hcRule": "141",
+      "hcRule": "188",
       "difficulty": 1,
-      "topic": "bus_and_cycle_lanes"
+      "topic": "rules_of_the_road"
     },
     {
-      "id": "tc_bc_8",
-      "question": "Why should you leave the left feeder lane clear approaching red lights?",
+      "id": "tc_rl_8",
+      "question": "Why should you avoid signalling right before going straight ahead at a roundabout?",
       "options": [
-        "To save tarmac",
-        "To let cars undertake",
-        "To test mirrors",
-        "So cyclists can reach the advance stop box safely"
+        "It uses too much battery",
+        "Right signals are banned on roundabouts",
+        "It blocks your mirrors",
+        "It misleads waiting drivers into thinking you are turning right"
       ],
       "answer": 3,
-      "reason": "Rule 178: Keep cycle feeder lanes clear for cyclists reaching the box.",
+      "reason": "Rule 186: Do not signal right when going straight ahead.",
       "ruleIds": [
-        "GB.TL.ASL"
+        "GB.SIG.MISLEADING"
       ],
-      "hcRule": "178",
+      "hcRule": "186",
       "difficulty": 2,
-      "topic": "bus_and_cycle_lanes"
+      "topic": "rules_of_the_road"
     },
     {
-      "id": "tc_bc_9",
-      "question": "How much side room should you leave passing a cyclist up to 30 mph?",
+      "id": "tc_rl_9",
+      "question": "When turning right at a mini-roundabout, where is it safe to make a U-turn?",
       "options": [
-        "At least 1.5 metres",
-        "0.5 metres",
-        "0.8 metres",
-        "Just enough not to touch"
+        "Avoid U-turns at mini-roundabouts because space is tight",
+        "Always make U-turns at full speed",
+        "U-turns have priority over all traffic",
+        "Reverse around the circle"
       ],
       "answer": 0,
-      "reason": "Rule 163: Leave at least 1.5 metres up to 30 mph.",
+      "reason": "Rule 188: Avoid U-turns at mini-roundabouts.",
       "ruleIds": [
-        "GB.VRU.PASS_CYCLIST"
+        "GB.RBT.MINI"
       ],
-      "hcRule": "163",
+      "hcRule": "188",
       "difficulty": 3,
-      "topic": "bus_and_cycle_lanes"
+      "topic": "rules_of_the_road"
     },
     {
-      "id": "tc_bc_10",
-      "question": "Where should you check before crossing a dashed cycle lane to turn left?",
+      "id": "tc_rl_10",
+      "question": "Before moving from an inner roundabout lane towards your exit, what must you check?",
       "options": [
-        "Nowhere if you signal",
-        "Your left mirror and blind spot for approaching cyclists",
-        "Only ahead",
-        "Only your right mirror"
+        "Only the right door mirror",
+        "Mirrors and your left blind spot",
+        "Only the windscreen ahead",
+        "Nothing if you signalled"
       ],
       "answer": 1,
-      "reason": "Rule 140: Always check mirrors and blind spot before crossing a cycle lane.",
+      "reason": "Rule 186: Watch out for traffic on your left before moving over.",
       "ruleIds": [
-        "GB.VRU.CYCLE_LANE_SOLID"
+        "GB.RBT.STAY_IN_LANE"
       ],
-      "hcRule": "140",
+      "hcRule": "186",
       "difficulty": 1,
-      "topic": "bus_and_cycle_lanes"
+      "topic": "rules_of_the_road"
     }
   ]
 }

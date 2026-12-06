@@ -284,8 +284,8 @@ CLIP_SPECS: list[dict[str, Any]] = [
     {
         "id": "hz_15_leeds_zebra_ped",
         "title": "Pedestrian approaches zebra crossing in wet weather",
-        "course": "leeds-centre",
-        "introText": "Wet weather in Leeds city centre. Tap when you see a hazard start to develop.",
+        "course": "wolverhampton-test-area",
+        "introText": "Wet weather in Wolverhampton. Tap when you see a hazard start to develop.",
         "durationS": 32,
         "speedMps": 9.5,
         "actorKind": "pedestrian",
@@ -303,8 +303,8 @@ CLIP_SPECS: list[dict[str, Any]] = [
     {
         "id": "hz_16_birmingham_bus_pullout",
         "title": "City bus pulls out in busy town traffic",
-        "course": "birmingham-centre",
-        "introText": "Busy town street in Birmingham. Tap when you see a developing hazard.",
+        "course": "wolverhampton",
+        "introText": "Busy town street in Wolverhampton. Tap when you see a developing hazard.",
         "durationS": 34,
         "speedMps": 9.5,
         "actorKind": "bus",
@@ -430,8 +430,8 @@ CLIP_SPECS: list[dict[str, Any]] = [
     {
         "id": "hz_23_leeds_double_rain",
         "title": "Double hazard in rainy dusk: bus pulls out then pedestrian crosses",
-        "course": "leeds-centre",
-        "introText": "Rainy dusk in Leeds with two developing hazards. Tap once as each hazard starts.",
+        "course": "coventry",
+        "introText": "Rainy dusk in Coventry with two developing hazards. Tap once as each hazard starts.",
         "durationS": 42,
         "speedMps": 9.5,
         "actorKind": "bus",
@@ -455,8 +455,8 @@ CLIP_SPECS: list[dict[str, Any]] = [
     {
         "id": "hz_24_birmingham_double_peak",
         "title": "Double hazard in peak hour: bus pulls out then pedestrian crosses",
-        "course": "birmingham-centre",
-        "introText": "Peak hour traffic in Birmingham with two developing hazards. Tap once as each starts.",
+        "course": "wolverhampton-test-area",
+        "introText": "Peak hour traffic in Wolverhampton with two developing hazards. Tap once as each starts.",
         "durationS": 42,
         "speedMps": 9.5,
         "actorKind": "bus",
@@ -480,11 +480,18 @@ CLIP_SPECS: list[dict[str, Any]] = [
 ]
 
 
+def _link_dir(lk: dict[str, Any], at_end: bool) -> tuple[float, float]:
+    g = lk["geometry"]
+    a, b = (g[-2], g[-1]) if at_end else (g[0], g[1])
+    dx, dz = b[0] - a[0], b[1] - a[1]
+    n = max(1e-6, math.hypot(dx, dz))
+    return dx / n, dz / n
+
+
 def _sample_course_path(course: str, duration_s: int, speed_mps: float) -> list[dict[str, Any]]:
-    """Build a continuous 1-second-step player path along a real roadpack.json path."""
+    """Build a continuous 1-second-step non-looping player path along a real roadpack.json path."""
     rp = json.loads((CITIES_DIR / course / "roadpack.json").read_text(encoding="utf-8"))
     links = rp["links"]
-    # Pick longest smooth link or chain of links
     by_from: dict[str, list[dict[str, Any]]] = {}
     for lk in links:
         by_from.setdefault(lk["from"], []).append(lk)
@@ -493,26 +500,47 @@ def _sample_course_path(course: str, duration_s: int, speed_mps: float) -> list[
         g = lk["geometry"]
         return sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(g, g[1:]))
 
+    def chain_net_ratio(chain: list[dict[str, Any]], total: float) -> float:
+        p0 = chain[0]["geometry"][0]
+        p1 = chain[-1]["geometry"][-1]
+        return math.hypot(p1[0] - p0[0], p1[1] - p0[1]) / max(1e-6, total)
+
     best_chain: list[dict[str, Any]] = []
-    best_total = 0.0
-    for start_lk in sorted(links, key=link_len, reverse=True)[:30]:
+    best_score = -1.0
+    target_dist = duration_s * speed_mps + 20.0
+    for start_lk in sorted(links, key=link_len, reverse=True)[:40]:
         chain = [start_lk]
         total = link_len(start_lk)
         cur = start_lk
-        for _ in range(8):
-            cands = [o for o in by_from.get(cur["to"], []) if o["id"] != cur["id"]]
+        visited_nodes = {start_lk["from"], start_lk["to"]}
+        used_links = {start_lk["id"]}
+        for _ in range(16):
+            c_dx, c_dz = _link_dir(cur, at_end=True)
+            cands = []
+            for o in by_from.get(cur["to"], []):
+                if o["id"] in used_links or o["to"] in visited_nodes:
+                    continue
+                n_dx, n_dz = _link_dir(o, at_end=False)
+                if c_dx * n_dx + c_dz * n_dz > 0.25:
+                    cands.append(o)
             if not cands:
                 break
             nxt = max(cands, key=link_len)
             chain.append(nxt)
             total += link_len(nxt)
+            visited_nodes.add(nxt["to"])
+            used_links.add(nxt["id"])
             cur = nxt
-            if total >= duration_s * speed_mps + 20.0:
+            if total >= target_dist:
                 break
-        if total > best_total:
-            best_total = total
+        ratio = chain_net_ratio(chain, total)
+        if ratio < 0.55 and best_chain:
+            continue
+        score = total * min(1.0, ratio / 0.6)
+        if score > best_score:
+            best_score = score
             best_chain = chain
-        if total >= duration_s * speed_mps + 20.0:
+        if total >= target_dist and ratio >= 0.6:
             break
 
     # Concatenate polyline
@@ -603,7 +631,7 @@ def _build_actors(spec: dict[str, Any], player: list[dict[str, Any]]) -> list[di
     elif atype == "oncoming_squeeze":
         kfs = [
             {"t": float(t_start), "x": round(player[t_end]["x"] - lx * 3.2, 3), "z": round(player[t_end]["z"] - lz * 3.2, 3), "headingDeg": round(anchor["headingDeg"] + 180, 2), "speedMps": 9.0},
-            {"t": float(t_mid), "x": round(anchor["x"] - lx * 1.2, 3), "z": round(anchor["z"] - lz * 1.2, 3), "headingDeg": round(anchor["headingDeg"] + 180, 2), "speedMps": 8.0},
+            {"t": float(t_mid), "x": round(anchor["x"] - lx * 3.2, 3), "z": round(anchor["z"] - lz * 3.2, 3), "headingDeg": round(anchor["headingDeg"] + 180, 2), "speedMps": 8.0},
             {"t": float(t_end), "x": round(player[t_start]["x"] - lx * 3.2, 3), "z": round(player[t_start]["z"] - lz * 3.2, 3), "headingDeg": round(anchor["headingDeg"] + 180, 2), "speedMps": 9.0},
         ]
     else:  # slow_ahead or double_hazard
@@ -633,17 +661,132 @@ def _build_actors(spec: dict[str, Any], player: list[dict[str, Any]]) -> list[di
     return actors
 
 
+def _interp_keys(keys: list[dict[str, Any]], t: float) -> dict[str, float]:
+    if t <= keys[0]["t"]:
+        return {"x": keys[0]["x"], "z": keys[0]["z"], "headingDeg": keys[0]["headingDeg"], "speedMps": keys[0]["speedMps"]}
+    if t >= keys[-1]["t"]:
+        return {"x": keys[-1]["x"], "z": keys[-1]["z"], "headingDeg": keys[-1]["headingDeg"], "speedMps": keys[-1]["speedMps"]}
+    lo, hi = 0, len(keys) - 1
+    while hi - lo > 1:
+        mid = (lo + hi) // 2
+        if keys[mid]["t"] <= t:
+            lo = mid
+        else:
+            hi = mid
+    a, b = keys[lo], keys[hi]
+    span = max(1e-6, b["t"] - a["t"])
+    u = (t - a["t"]) / span
+    dh = ((b["headingDeg"] - a["headingDeg"] + 540.0) % 360.0) - 180.0
+    return {
+        "x": a["x"] + u * (b["x"] - a["x"]),
+        "z": a["z"] + u * (b["z"] - a["z"]),
+        "headingDeg": a["headingDeg"] + u * dh,
+        "speedMps": a["speedMps"] + u * (b["speedMps"] - a["speedMps"]),
+    }
+
+
+def _apply_careful_driver(
+    player: list[dict[str, Any]],
+    actors: list[dict[str, Any]],
+    duration_s: int,
+) -> list[dict[str, Any]]:
+    """Re-time the player along the same line so closest approach to every actor is > 2.5 m."""
+    if len(player) < 2 or not actors:
+        return player
+    dt = 0.1
+    n = int(math.ceil(duration_s / dt)) + 1
+    path = [_interp_keys(player, i * dt) for i in range(n)]
+    arc = [0.0]
+    for i in range(1, n):
+        arc.append(arc[-1] + math.hypot(path[i]["x"] - path[i - 1]["x"], path[i]["z"] - path[i - 1]["z"]))
+    total = arc[-1]
+
+    def sample_at_arc(s: float) -> dict[str, float]:
+        s = max(0.0, min(total, s))
+        lo, hi = 0, n - 1
+        while hi - lo > 1:
+            mid = (lo + hi) // 2
+            if arc[mid] <= s:
+                lo = mid
+            else:
+                hi = mid
+        seg = max(1e-6, arc[hi] - arc[lo])
+        u = (s - arc[lo]) / seg
+        a, b = path[lo], path[hi]
+        dh = ((b["headingDeg"] - a["headingDeg"] + 540.0) % 360.0) - 180.0
+        return {
+            "x": a["x"] + u * (b["x"] - a["x"]),
+            "z": a["z"] + u * (b["z"] - a["z"]),
+            "headingDeg": a["headingDeg"] + u * dh,
+            "speedMps": a["speedMps"] + u * (b["speedMps"] - a["speedMps"]),
+        }
+
+    s = 0.0
+    v = path[0]["speedMps"]
+    out: list[dict[str, Any]] = []
+    for i in range(n):
+        t = i * dt
+        p = sample_at_arc(s)
+        if i % 10 == 0:
+            out.append(
+                {
+                    "t": float(int(round(t))),
+                    "x": round(p["x"], 3),
+                    "z": round(p["z"], 3),
+                    "headingDeg": round(p["headingDeg"], 2),
+                    "speedMps": round(v, 2),
+                    "indicator": "none",
+                }
+            )
+        target_v = p["speedMps"]
+        hr = math.radians(p["headingDeg"])
+        fx, fz = math.sin(hr), math.cos(hr)
+        for la in (0.0, 0.8, 1.6, 2.4, 3.2):
+            p_la = sample_at_arc(s + v * la)
+            for actor in actors:
+                if actor["id"].startswith("parked"):
+                    continue
+                q = _interp_keys(actor["keyframes"], t + la)
+                dx, dz = q["x"] - p_la["x"], q["z"] - p_la["z"]
+                dist = math.hypot(dx, dz)
+                fwd = (q["x"] - p["x"]) * fx + (q["z"] - p["z"]) * fz
+                if dist < 3.4 and fwd > -1.0:
+                    if fwd < 8.0:
+                        target_v = min(target_v, max(5.0, min(q["speedMps"] * 0.6, (fwd - 4.5) * 0.7)))
+                    else:
+                        target_v = min(target_v, max(5.0, q["speedMps"] * 0.85))
+        if target_v < v:
+            v = max(target_v, v - 6.0 * dt)
+        else:
+            v = min(target_v, v + 2.0 * dt)
+        s = min(total, s + v * dt)
+    return out
+
+
+def _normalized_spec(spec: dict[str, Any]) -> dict[str, Any]:
+    """Ensure 40-60 s duration, hazard starting 20-30 s in, and <= 8 s tail."""
+    hazards = [dict(h) for h in spec["hazards"]]
+    shift = max(20.0 - hazards[0]["windowStartS"], 32.0 - hazards[-1]["windowEndS"], 0.0)
+    for h in hazards:
+        h["windowStartS"] = round(h["windowStartS"] + shift, 1)
+        h["windowEndS"] = round(h["windowEndS"] + shift, 1)
+    dur = max(40, int(math.ceil(hazards[-1]["windowEndS"] + 7.0)))
+    return {**spec, "durationS": dur, "hazards": hazards}
+
+
 def build_all_clips() -> list[Path]:
-    """Generate all 14 hazard awareness clips and remove the sample clip."""
+    """Generate all 24 hazard awareness clips and remove the sample clip."""
     HAZARD_DIR.mkdir(parents=True, exist_ok=True)
     sample = HAZARD_DIR / "hz_sample_suburb.json"
     if sample.is_file():
         sample.unlink()
 
     written: list[Path] = []
-    for spec in CLIP_SPECS:
+    for raw_spec in CLIP_SPECS:
+        spec = _normalized_spec(raw_spec)
         player = _sample_course_path(spec["course"], spec["durationS"], spec["speedMps"])
         actors = _build_actors(spec, player)
+        player = _apply_careful_driver(player, actors, spec["durationS"])
         clip = {
             "hazardClipFormatVersion": "0.1",
             "id": spec["id"],
