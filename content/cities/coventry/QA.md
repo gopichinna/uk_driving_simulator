@@ -25,6 +25,6 @@
 - Vehicles placed: **3579**
 ## Virtual Test Routes (R82.1)
 
-- `coventry_1` (mixed): **8.20 min** (2464 m, 74 links, E-stop `l_4838367_0`)
-- `coventry_2` (mixed): **9.17 min** (7564 m, 83 links, E-stop `l_41993118_1`)
-- `coventry_3` (signs): **9.17 min** (7564 m, 83 links, E-stop `l_41993118_1`)
+- `coventry_1` (mixed): **9.09 min** (4784 m, 108 links, E-stop `l_25384744_1`)
+- `coventry_2` (mixed): **9.03 min** (6898 m, 90 links, E-stop `l_134921296_0`)
+- `coventry_3` (signs): **9.00 min** (5012 m, 180 links, E-stop `l_275580839_2`)
