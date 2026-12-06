@@ -1,73 +1,47 @@
-# Beta Tester Guide — L to Local ("Keep Left")
+# Beta Tester Guide — L to Local ("Keep Left") (R96.3)
 
-Thank you for testing **L to Local**! You do not need any technical background. Everything you notice helps us make the lessons clearer and fairer for learners.
+Welcome, and thank you for testing **L to Local** (18+, Great Britain road rules).
 
----
+## 1. Install the Beta
+- **Android:** Open the internal test link and tap **Install**. Allow Play Protect if asked.
+- **iOS (TestFlight):** Open the TestFlight link, install TestFlight, then tap **Install**.
 
-## 1. How to Install the Build
+## 2. What is Free & How the Test Purchase Works
+- **Free:** Controls tutorial, first 3 lessons, all 307 signs, Highway Code, flash-cards, stopping distances, Who Goes First puzzles, 2 theory tests, and 3 hazard clips.
+- **Beta switch:** By default **Settings > Unlock all lessons** is ON so you can test everything. To test the paywall, switch **Unlock all lessons: Off**, tap any locked lesson, and tap **Unlock for £14.99** — **no real money is taken in beta**.
 
-- **Android (Google Play Internal / Closed Testing):**
-  1. Open the invite link we sent you and tap **Accept invite**.
-  2. Tap **Download it on Google Play** to install the app.
-- **Android (Direct APK, if sent a file):**
-  1. Download `LToLocal.apk` onto your phone.
-  2. Open it and tap **Allow from this source** if Android asks, then tap **Install**.
-- **iPhone / iPad (TestFlight):**
-  1. Install the free **TestFlight** app from the App Store.
-  2. Open the invite link we sent you and tap **Accept**, then **Install**.
-
----
-
-## 2. Your 30-Minute Beta Test Script
-
-Please try these steps in order and note what you expect to see:
-
-1. **First launch & controls tutorial (3 mins):** Read the welcome screens, tap **I am 18 or older**, and open Stage 0 **Try the controls**. Expect clear on-screen steering buttons, pedals, and swipe free look.
-2. **Steering buttons, free look & coach hints (6 mins):** Drive Lesson 1 (**Keep left**) and Lesson 2 (**Moving off**). Expect the coach strip and calm voice hints before junctions, plus smooth steering buttons and swipe-to-look over your shoulder.
-3. **Result sheet & debrief (4 mins):** Finish a drive (or try a mock test) and open the **Result sheet**. Expect driving, serious, and dangerous faults grouped by official test categories, with bird's-eye replays on tap.
-4. **Signs & sign quizzes (5 mins):** Open **Signs**, browse a sign group (e.g. Warning or Speed limits), and complete one **Sign quiz**. Expect crisp sign images, plain-English meanings, and immediate right/wrong feedback.
-5. **Theory test, picture questions & Review due (6 mins):** Open **Theory test**, try **Quick 10** or a 50-question mock test (including a picture question), miss at least one question, then open **Review due**. Expect missed items queued for spaced-repetition review.
-6. **Hazard awareness practice (4 mins):** Open **Hazard awareness**, play 2 clips (including a dusk or rain clip), and tap once when a hazard starts to develop. Expect 5-to-1 point scoring and clear explanation notes.
-7. **Highway Code, Flash-cards & Today plan (3 mins):** Browse a rule in **Highway Code**, flip a few **Flash-cards**, and check your **Today** plan and **Achievements**.
-8. **Settings & bug report (2 mins):** Open **Settings**, switch steering mode or coach level (`Full` / `Light` / `Off`), and tap **Copy bug report** to verify clipboard copy works.
-
----
-
-## 3. What to Look Out For
-
-- **Confusing words:** Any rule tip, quiz question, or button label that felt hard to read.
-- **Unfair faults:** A fault you got when you felt you did nothing wrong (or a fault you expected to get that did not trigger).
-- **Controls & camera:** Steering feeling too twitchy or too slow, pedals hard to reach, or signs blocked by trees/buildings.
-- **Sound & voice:** Coach voice cutting off, overlapping, or sounding wrong.
-- **Crashes or freezes:** Any screen that stuck, went blank, or closed the app.
-
----
+## 3. 30-Minute Test Route (from `START HERE`)
+1. **Layout & controls (8 min):** Check top bar buttons fit cleanly; cycle **Settings > Text size** (Normal / Large / Extra large); try **Controls: left-handed**; open **Controls** in a drive and test Horn, Wash/Wipe, Hazards, and Dipped/Main beam.
+2. **Hazard practice & Hazard test (8 min):** Open **Hazard guide** (5 intro cards + 1 example clip), play 2 normal clips (check the car slows cleanly for cyclists/pedestrians), and try **Hazard test (14 clips)** briefly.
+3. **Signs, Diagrams & Puzzles (7 min):** Try 1 **Sign drive**, open **Highway Code > Stopping distances**, and try 3 **Who goes first?** puzzles.
+4. **Lessons, Achievements & Today (7 min):** Check **Today** (5/15/30 min), **How I am doing > Achievements**, and drive one **Mock driving test** (try the "Show me" control prompt).
 
 ## 4. How to Send a Bug Report
+Open **Settings > Copy bug report** and paste it into WhatsApp or email with a screenshot of what looked wrong.
 
-If something goes wrong:
-
-1. Open **Settings** in the app and tap **Copy bug report**.
-2. Paste it into your message or email to **gopi.parthiban.uk@gmail.com** (or the beta chat).
-3. Add three short lines at the top:
-   - **Where:** Which lesson, map, or menu you were on.
-   - **What happened:** What you saw or heard.
-   - **What you expected:** What you thought should happen instead.
-4. A screenshot or short screen recording helps a lot if you have one!
+## 5. What We Do NOT Need Feedback On Yet
+- Low-poly graphics style or placeholder building shapes.
+- Missing cities outside Great Britain (v1 is Great Britain only).
+- Real payment receipts (beta uses a test unlock).
 
 ---
 
-## 5. Short Feedback Form (What Felt Confusing?)
+## Invitation Messages
 
-Please reply with quick answers after your 30-minute session:
+### Short (WhatsApp)
+> Hi! Would you like to try the beta of **L to Local ("Keep Left")**, a 3D UK driving rules app (18+)? It takes ~30 minutes to test on your phone (no real money charged). Install link: `[BETA_LINK]`. When you finish, tap **Settings > Copy bug report** and send me any screenshots!
 
-1. **Install & first launch:** Could you install and start the app without help? What felt confusing?
-2. **Steering buttons & pedals:** Were the steering buttons, gas, and brake comfortable on your phone? What felt confusing?
-3. **Free look:** Was swiping to look left/right or over your shoulder easy to use? What felt confusing?
-4. **Coach hints:** Were the coach strip and voice hints clear, timely, and helpful? What felt confusing?
-5. **Result sheet & debrief:** Did the result sheet categories and fault replays make sense? What felt confusing?
-6. **Signs & sign quiz:** Were the 307 signs easy to browse and understand in the sign quiz? What felt confusing?
-7. **Theory test & Review due:** Did picture questions and the **Review due** queue work as expected? What felt confusing?
-8. **Hazard awareness:** Was it clear when to tap in the 3D hazard clips, and did the 5-to-1 score feel fair? What felt confusing?
-9. **Bugs or layout issues:** Did you hit any freezes, awkward roads, or unreadable text?
-10. **Top fix:** What is the one thing you would fix or improve first?
+### Full (Email)
+> Subject: Try the L to Local ("Keep Left") UK Driving Beta (30-min test)
+>
+> Hi `[Name]`,
+>
+> We're testing **L to Local ("Keep Left")**, an offline 3D driving app for Great Britain (18+) that teaches UK road rules with Highway Code feedback, sign drives, hazard clips, and mock theory/driving tests.
+>
+> **How to join:**
+> 1. Install the beta here: `[BETA_LINK]`
+> 2. Follow the 30-minute route: test steering/text size, try 2 hazard clips & the Hazard Guide, try a Sign Drive + Who Goes First puzzles, and run a short Mock Test.
+> 3. Purchases are in beta test mode — no money is charged.
+> 4. If anything looks wrong or confusing, tap **Settings > Copy bug report** and reply with a screenshot.
+>
+> Thank you!
