@@ -29,6 +29,10 @@ namespace LToLocal.Game
         private SchoolSlowRule _school;
         private KeepLeftRule _keepLeft;
         private GuidedCoach _coach;
+        private CoachPrompt _freshCoach;
+
+        /// <summary>A coach prompt that has just appeared (once), so the game can speak it; null if none.</summary>
+        public CoachPrompt TakeFreshCoachPrompt() { var p = _freshCoach; _freshCoach = null; return p; }
         private double _time, _simTime;
         private CarState _lastPlayer;
         private string _attribution = "© OpenStreetMap contributors";
@@ -123,7 +127,8 @@ namespace LToLocal.Game
             _rules = new TownRules(b.Graph, DrivingSide.Left, ringLinks, laneData, id => laneOf.TryGetValue(id, out var v) ? v : ((string, int)?)null, id => pavedLinks.Contains(id), _minis);
             var (schoolCentres, schoolHeadings, schoolExtents) = LoadSchoolZones();
             LoadClimbingLanes();
-            _coach = new GuidedCoach(b.Graph, ringLinks);
+            var coachAsset = Resources.Load<TextAsset>("Content/coach_prompts");
+            _coach = new GuidedCoach(b.Graph, ringLinks, coachAsset != null ? CoachScript.FromJson(coachAsset.text) : null);
             LoadBusLanes(b);
             LoadCycleLanes(b);
             LoadLightCrossings();
@@ -273,7 +278,8 @@ namespace LToLocal.Game
             {
                 // The coach guides in practice; in a mock test it keeps quiet, as an examiner would.
                 _coach.Level = LessonSession.MockTest ? CoachLevel.Off : (CoachLevel)PlayerPrefs.GetInt("coach_level", (int)CoachLevel.Full);
-                _coach.Update(player, simTime);
+                _coach.Update(player, simTime, _users);
+                if (_coach.Fresh && _coach.Current != null) _freshCoach = _coach.Current;
             }
             _peds?.Step(dt, _traffic, player);
             _traffic.Step(dt, player, _time);

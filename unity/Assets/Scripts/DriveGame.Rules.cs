@@ -95,6 +95,7 @@ namespace LToLocal.Game
 
             float bw = W * 0.22f, bh = H * 0.09f;
             if (GUI.Button(new Rect(W * 0.5f - bw / 2, H - bh - H * 0.03f, bw, bh), Ui.Get("nav.back", "Back"), _buttonStyle)) OpenLessonMenu();
+            if (Deck.Cards.Count > 0 && GUI.Button(new Rect(W * 0.9f - bw * 1.3f, H - bh - H * 0.03f, bw * 1.3f, bh), "Flash-cards", _buttonStyle)) StartFlashCards();
         }
 
         private void DrawRuleCard(float W, float H)

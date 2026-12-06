@@ -85,7 +85,8 @@ namespace LToLocal.Game
         {
             PrepareLessonStart();
             ResetDrive();
-            if (HazardSession.Pending != null) { var clip = HazardSession.Pending; HazardSession.Pending = null; BeginHazardClip(clip); }
+            if (LessonSession.MockTest && _nav != null && !HazardPlayPending()) OpenPreTest();
+            else if (HazardSession.Pending != null) { var clip = HazardSession.Pending; HazardSession.Pending = null; BeginHazardClip(clip); }
             else if (LessonSession.OpenMenuOnLoad) { LessonSession.OpenMenuOnLoad = false; OpenLessonMenu(); }
             else if (NeedsFirstRun && !LessonSession.Active) StartFirstRun();
         }
@@ -104,6 +105,7 @@ namespace LToLocal.Game
             _cyclistRule.Reset();
             _gapRule.Reset();
             _wetGapRule.Reset();
+            _emergencyStopRule.Reset();
             _course.ResetCourse();
             if (feedback != null) feedback.ResetTally();
             _chasePos = Vector3.zero;
@@ -140,6 +142,8 @@ namespace LToLocal.Game
                 _course.GetRoadUsers(_roadUsers);
                 _cyclistRule.OnFrame(frame, _roadUsers, _events);
                 (_raining ? _wetGapRule : _gapRule).OnFrame(frame, _roadUsers, _events);
+                _emergencyStopRule.OnFrame(frame, _events);
+                if (_course is WolverhamptonCourse wc) { var cp = wc.TakeFreshCoachPrompt(); if (cp != null && PlayerPrefs.GetInt("coach_level", 2) == 2) PlayVoiceKey(cp.VoiceKey); }
                 if (feedback != null) foreach (var e in _events) feedback.Push(e);
                 foreach (var e in _events) RuleAudio(e);
                 _driveEvents.AddRange(_events);
@@ -255,6 +259,13 @@ namespace LToLocal.Game
             _buttonStyle.fontSize = Mathf.RoundToInt(H * 0.03f);
             _titleStyle.fontSize = Mathf.RoundToInt(H * 0.045f);
             if (_mode != Mode.Driving) { DrawOverlay(W, H); return; }
+
+            if (Time.time < _stopBannerUntil)
+            {
+                var oldc = GUI.color; GUI.color = new Color(1f, 0.25f, 0.2f, 0.95f);
+                GUI.Box(new Rect(W * 0.3f, H * 0.3f, W * 0.4f, H * 0.2f), "STOP!", _hudStyle);
+                GUI.color = oldc;
+            }
 
             // Speed
             GUI.Box(new Rect(W * 0.5f - H * 0.16f, H * 0.84f, H * 0.32f, H * 0.13f), $"{_curr.SpeedMph:0} mph", _hudStyle);

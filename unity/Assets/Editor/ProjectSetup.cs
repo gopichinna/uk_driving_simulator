@@ -97,6 +97,7 @@ namespace LToLocal.EditorTools
                 ("../content/countries/gb/strings/en/explainers.json", "explainers.json"),
                 ("../content/countries/gb/strings/en/rule_topics.json", "rule_topics.json"),
                 ("../content/countries/gb/strings/en/help.json", "help.json"),
+                ("../content/countries/gb/strings/en/flashcards.json", "flashcards.json"),
                 ("../content/countries/gb/strings/en/credits.json", "credits.json"),
                 ("../docs/CHANGELOG.md", "changelog.txt"),
                 ("../content/countries/gb/strings/en/judging.json", "judging.json"),
@@ -219,6 +220,9 @@ namespace LToLocal.EditorTools
             CopyDir("../content/quizzes/gb/tests", $"{dest}/theory", "set-*.json", _ => true); // mock theory test sets
             CopyDir("../content/theory", $"{dest}/theory_topics", "*.json", _ => true);        // short tests by topic
             CopyDir("../content/hazard", $"{dest}/hazard", "*.json", _ => true);                // hazard awareness clips
+            Directory.CreateDirectory(dest);
+            foreach (var (src, name) in new[] { ("../content/virtual_test/show_me_tell_me.json", "show_me_tell_me.json"), ("../content/virtual_test/examiner.json", "examiner.json"), ("../content/coach/prompts.json", "coach_prompts.json") })
+                if (File.Exists(src)) File.Copy(src, $"{dest}/{name}", true);
             CopySigns($"{dest}/signs");                                                         // sign pictures for the signs screens and picture questions
             CopyDir("../content/lessons/gb/diagrams", $"{dest}/diagrams", "*.png", f => !Path.GetFileName(f).StartsWith("_"));
             // Audio arrives as Ogg Opus, which Unity can't import (it only reads Ogg Vorbis), so convert to WAV;

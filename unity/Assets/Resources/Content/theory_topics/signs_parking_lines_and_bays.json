@@ -20,7 +20,9 @@
         "GB.PRK.YELLOW_LINES",
         "GB.PARK.DOUBLE_YELLOW"
       ],
-      "hcRule": "Rule 238"
+      "hcRule": "Rule 238",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_double_yellow_lines_m2p",
@@ -45,7 +47,9 @@
         "GB.PRK.YELLOW_LINES",
         "GB.PARK.DOUBLE_YELLOW"
       ],
-      "hcRule": "Rule 238"
+      "hcRule": "Rule 238",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_single_yellow_line_p2m",
@@ -63,7 +67,9 @@
       "ruleIds": [
         "GB.PRK.YELLOW_LINES"
       ],
-      "hcRule": "Rule 238"
+      "hcRule": "Rule 238",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_single_yellow_line_m2p",
@@ -87,7 +93,9 @@
       "ruleIds": [
         "GB.PRK.YELLOW_LINES"
       ],
-      "hcRule": "Rule 238"
+      "hcRule": "Rule 238",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_double_red_lines_p2m",
@@ -105,7 +113,9 @@
       "ruleIds": [
         "GB.PRK.RED_ROUTE"
       ],
-      "hcRule": "Rule 240"
+      "hcRule": "Rule 240",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_double_red_lines_m2p",
@@ -129,7 +139,9 @@
       "ruleIds": [
         "GB.PRK.RED_ROUTE"
       ],
-      "hcRule": "Rule 240"
+      "hcRule": "Rule 240",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_single_red_line_p2m",
@@ -147,7 +159,9 @@
       "ruleIds": [
         "GB.PRK.RED_ROUTE"
       ],
-      "hcRule": "Rule 240"
+      "hcRule": "Rule 240",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_single_red_line_m2p",
@@ -171,7 +185,9 @@
       "ruleIds": [
         "GB.PRK.RED_ROUTE"
       ],
-      "hcRule": "Rule 240"
+      "hcRule": "Rule 240",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_double_kerb_blips_p2m",
@@ -189,7 +205,9 @@
       "ruleIds": [
         "GB.PRK.YELLOW_LINES"
       ],
-      "hcRule": "Rule 238"
+      "hcRule": "Rule 238",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_double_kerb_blips_m2p",
@@ -213,7 +231,9 @@
       "ruleIds": [
         "GB.PRK.YELLOW_LINES"
       ],
-      "hcRule": "Rule 238"
+      "hcRule": "Rule 238",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_single_kerb_blip_p2m",
@@ -231,7 +251,9 @@
       "ruleIds": [
         "GB.PRK.YELLOW_LINES"
       ],
-      "hcRule": "Rule 238"
+      "hcRule": "Rule 238",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_single_kerb_blip_m2p",
@@ -255,7 +277,9 @@
       "ruleIds": [
         "GB.PRK.YELLOW_LINES"
       ],
-      "hcRule": "Rule 238"
+      "hcRule": "Rule 238",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_white_parking_bay_p2m",
@@ -263,8 +287,8 @@
       "question": "What does this traffic sign or marking (White parking bay marking) mean?",
       "image": "content/countries/gb/signs/white_parking_bay.png",
       "options": [
-        "Bay marked 'Loading Only' for loading and unloading goods.",
-        "Bay marked 'Disabled' for Blue Badge holders only.",
+        "Bay marked 'LOADING ONLY' for loading and unloading goods.",
+        "Bay marked 'DISABLED' for Blue Badge holders only.",
         "Parking bay reserved for residents or valid permit holders.",
         "Marked bay where parking is allowed under local rules."
       ],
@@ -273,7 +297,9 @@
       "ruleIds": [
         "GB.PRK.BAYS"
       ],
-      "hcRule": "Rule 239"
+      "hcRule": "Rule 239",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_white_parking_bay_m2p",
@@ -297,7 +323,9 @@
       "ruleIds": [
         "GB.PRK.BAYS"
       ],
-      "hcRule": "Rule 239"
+      "hcRule": "Rule 239",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_loading_bay_marking_p2m",
@@ -305,22 +333,24 @@
       "question": "What does this traffic sign or marking (Loading bay road marking) mean?",
       "image": "content/countries/gb/signs/loading_bay_marking.png",
       "options": [
-        "Bay marked 'Loading Only' for loading and unloading goods.",
+        "Bay marked 'LOADING ONLY' for loading and unloading goods.",
         "Marked bay where parking is allowed under local rules.",
         "Loading or unloading goods is not allowed during the times shown.",
-        "Bay marked 'Disabled' for Blue Badge holders only."
+        "Bay marked 'DISABLED' for Blue Badge holders only."
       ],
       "answer": 0,
       "reason": "Rule 239: Do not park here if you are not actively loading.",
       "ruleIds": [
         "GB.PRK.BAYS"
       ],
-      "hcRule": "Rule 239"
+      "hcRule": "Rule 239",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_loading_bay_marking_m2p",
       "kind": "meaning_to_picture",
-      "question": "Which sign matches this? Bay marked 'Loading Only' for loading and unloading goods.",
+      "question": "Which sign matches this? Bay marked 'LOADING ONLY' for loading and unloading goods.",
       "image": "content/countries/gb/signs/loading_bay_marking.png",
       "options": [
         "White parking bay marking",
@@ -339,7 +369,9 @@
       "ruleIds": [
         "GB.PRK.BAYS"
       ],
-      "hcRule": "Rule 239"
+      "hcRule": "Rule 239",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_disabled_bay_marking_p2m",
@@ -347,7 +379,7 @@
       "question": "What does this traffic sign or marking (Disabled bay road marking) mean?",
       "image": "content/countries/gb/signs/disabled_bay_marking.png",
       "options": [
-        "Bay marked 'Disabled' for Blue Badge holders only.",
+        "Bay marked 'DISABLED' for Blue Badge holders only.",
         "Parking bay reserved for vehicles displaying a valid Blue Badge.",
         "Marked bay where parking is allowed under local rules.",
         "Bay reserved for electric vehicles while charging."
@@ -357,12 +389,14 @@
       "ruleIds": [
         "GB.PRK.BAYS"
       ],
-      "hcRule": "Rule 239"
+      "hcRule": "Rule 239",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_disabled_bay_marking_m2p",
       "kind": "meaning_to_picture",
-      "question": "Which sign matches this? Bay marked 'Disabled' for Blue Badge holders only.",
+      "question": "Which sign matches this? Bay marked 'DISABLED' for Blue Badge holders only.",
       "image": "content/countries/gb/signs/disabled_bay_marking.png",
       "options": [
         "Disabled badge holders only",
@@ -381,7 +415,9 @@
       "ruleIds": [
         "GB.PRK.BAYS"
       ],
-      "hcRule": "Rule 239"
+      "hcRule": "Rule 239",
+      "difficulty": 1,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_ev_charging_bay_p2m",
@@ -392,14 +428,16 @@
         "Parking area with electric vehicle charging bays ahead.",
         "Marked bay where parking is allowed under local rules.",
         "Bay reserved for electric vehicles while charging.",
-        "Bay marked 'Loading Only' for loading and unloading goods."
+        "Bay marked 'LOADING ONLY' for loading and unloading goods."
       ],
       "answer": 2,
       "reason": "Rule 239: Do not park here unless charging an electric vehicle.",
       "ruleIds": [
         "GB.PRK.BAYS"
       ],
-      "hcRule": "Rule 239"
+      "hcRule": "Rule 239",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     },
     {
       "id": "sign_ev_charging_bay_m2p",
@@ -423,7 +461,9 @@
       "ruleIds": [
         "GB.PRK.BAYS"
       ],
-      "hcRule": "Rule 239"
+      "hcRule": "Rule 239",
+      "difficulty": 2,
+      "topic": "traffic_signs"
     }
   ]
 }

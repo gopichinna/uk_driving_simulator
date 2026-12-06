@@ -76,6 +76,13 @@ namespace LToLocal.Rules
         public bool BrokenDown { get; private set; }
         private double _breakdownAtM = double.NaN, _brokeDownAt;
 
+        /// <summary>Lines the examiner says (keys in virtual_test/examiner.json), queued by "examiner" events; the game plays them and calls <see cref="TakeExaminerLine"/>.</summary>
+        private readonly Queue<string> _examinerSays = new Queue<string>();
+        public string? TakeExaminerLine() => _examinerSays.Count > 0 ? _examinerSays.Dequeue() : null;
+        private bool _emergencyStop;
+        /// <summary>True once, when the examiner gives the "stop" signal of an emergency stop event.</summary>
+        public bool TakeEmergencyStop() { bool b = _emergencyStop; _emergencyStop = false; return b; }
+
         public void Start(IScenarioWorld world, in CarState player)
         {
             _startPos = _lastPos = new Vec2(player.X, player.Z);
@@ -137,6 +144,12 @@ namespace LToLocal.Rules
                         break;
                     case "lights_turn_amber":
                         if (!_fired[i] && Within(world, "crossroads_signals_line", p, e.Num("whenPlayerWithinM", 45)) && world.LightsTurnAmber(player)) _fired[i] = true;
+                        break;
+                    case "examiner":            // { "type": "examiner", "atS": 8, "key": "examiner.estop.brief" }
+                        if (!_fired[i] && _elapsed >= e.Num("atS", 0)) { _examinerSays.Enqueue(e.Str("key")); _fired[i] = true; }
+                        break;
+                    case "emergency_stop":      // { "type": "emergency_stop", "atS": 14 }: the examiner says "Stop!"
+                        if (!_fired[i] && _elapsed >= e.Num("atS", 10)) { _emergencyStop = true; _examinerSays.Enqueue("examiner.estop.signal"); _fired[i] = true; }
                         break;
                     case "finish_at":
                         if (world.TryLocate(e.Str("anchor"), out var a, out _) && _elapsed > 5)

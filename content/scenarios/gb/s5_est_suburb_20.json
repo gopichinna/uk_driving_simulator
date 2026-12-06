@@ -6,7 +6,27 @@
   "durationS": 30,
   "difficulty": 1,
   "events": [
-    { "type": "traffic_density", "value": 0.0 },
-    { "type": "finish_after_s", "seconds": 30 }
+    {
+      "type": "examiner",
+      "atS": 4,
+      "key": "examiner.estop.brief"
+    },
+    {
+      "type": "emergency_stop",
+      "atS": 13
+    },
+    {
+      "type": "examiner",
+      "atS": 24,
+      "key": "examiner.estop.complete"
+    },
+    {
+      "type": "traffic_density",
+      "value": 0.0
+    },
+    {
+      "type": "finish_after_s",
+      "seconds": 30
+    }
   ]
 }
