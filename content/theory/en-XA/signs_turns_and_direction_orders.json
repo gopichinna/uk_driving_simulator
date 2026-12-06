@@ -1,38 +1,38 @@
 {
   "theoryTopicFormatVersion": "0.1",
   "id": "signs_turns_and_direction_orders",
-  "title": "[S\u00edgns: M\u00e1nd\u00e1t\u00f3ry d\u00edr\u00e9ct\u00ed\u00f3n s\u00edgns ~~~~~~~~~~~~~]",
+  "title": "[Sígns: Mándátóry díréctíón sígns ~~~~~~~~~~~~~]",
   "questions": [
     {
       "id": "sign_ahead_only_p2m",
       "kind": "picture_to_meaning",
-      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (\u00c1h\u00e9\u00e1d \u00f3nly) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Whát dóés thís tráffíc sígn ór márkíng (Áhéád ónly) méán? ~~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/ahead_only.png",
       "options": [
-        "[Tr\u00e1ff\u00edc \u00f3n th\u00eds str\u00e9\u00e9t tr\u00e1v\u00e9ls \u00f3nly \u00edn th\u00e9 d\u00edr\u00e9ct\u00ed\u00f3n \u00f3f th\u00e9 \u00e1rr\u00f3w. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Y\u00f3\u00fa m\u00fast t\u00farn l\u00e9ft \u00edn th\u00e9 d\u00edr\u00e9ct\u00ed\u00f3n \u00f3f th\u00e9 \u00e1rr\u00f3w. ~~~~~~~~~~~~~~~~~~~~]",
-        "[Y\u00f3\u00fa m\u00fast t\u00farn r\u00edght \u00edn th\u00e9 d\u00edr\u00e9ct\u00ed\u00f3n \u00f3f th\u00e9 \u00e1rr\u00f3w. ~~~~~~~~~~~~~~~~~~~~]",
-        "[Y\u00f3\u00fa m\u00fast dr\u00edv\u00e9 str\u00e1\u00edght \u00e1h\u00e9\u00e1d \u00f3nly. ~~~~~~~~~~~~~~]"
+        "[Tráffíc ón thís stréét trávéls ónly ín thé díréctíón óf thé árrów. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Yóú múst túrn léft ín thé díréctíón óf thé árrów. ~~~~~~~~~~~~~~~~~~~~]",
+        "[Yóú múst túrn ríght ín thé díréctíón óf thé árrów. ~~~~~~~~~~~~~~~~~~~~]",
+        "[Yóú múst drívé stráíght áhéád ónly. ~~~~~~~~~~~~~~]"
       ],
       "answer": 3,
-      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: C\u00f3nt\u00edn\u00fa\u00e9 str\u00e1\u00edght \u00e1h\u00e9\u00e1d; d\u00f3 n\u00f3t t\u00farn l\u00e9ft \u00f3r r\u00edght. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "reason": "[Tráffíc sígns: Cóntínúé stráíght áhéád; dó nót túrn léft ór ríght. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.POS.LANE_FOR_ROUTE"
       ],
       "hcRule": "Traffic signs",
       "difficulty": 1,
-      "topic": "traffic_signs"
+      "topic": "road_and_traffic_signs"
     },
     {
       "id": "sign_ahead_only_m2p",
       "kind": "meaning_to_picture",
-      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? Y\u00f3\u00fa m\u00fast dr\u00edv\u00e9 str\u00e1\u00edght \u00e1h\u00e9\u00e1d \u00f3nly. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Whích sígn mátchés thís? Yóú múst drívé stráíght áhéád ónly. ~~~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/ahead_only.png",
       "options": [
-        "[\u00d3n\u00e9-w\u00e1y tr\u00e1ff\u00edc ~~~~~~]",
-        "[\u00c1h\u00e9\u00e1d \u00f3nly ~~~~]",
-        "[T\u00farn l\u00e9ft \u00f3nly ~~~~~~]",
-        "[T\u00farn r\u00edght \u00f3nly ~~~~~~]"
+        "[Óné-wáy tráffíc ~~~~~~]",
+        "[Áhéád ónly ~~~~]",
+        "[Túrn léft ónly ~~~~~~]",
+        "[Túrn ríght ónly ~~~~~~]"
       ],
       "optionImages": [
         "one_way.png",
@@ -41,45 +41,45 @@
         "turn_right_only.png"
       ],
       "answer": 1,
-      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: \u00c1h\u00e9\u00e1d \u00f3nly. C\u00f3nt\u00edn\u00fa\u00e9 str\u00e1\u00edght \u00e1h\u00e9\u00e1d; d\u00f3 n\u00f3t t\u00farn l\u00e9ft \u00f3r r\u00edght. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "reason": "[Tráffíc sígns: Áhéád ónly. Cóntínúé stráíght áhéád; dó nót túrn léft ór ríght. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.POS.LANE_FOR_ROUTE"
       ],
       "hcRule": "Traffic signs",
       "difficulty": 1,
-      "topic": "traffic_signs"
+      "topic": "road_and_traffic_signs"
     },
     {
       "id": "sign_turn_left_only_p2m",
       "kind": "picture_to_meaning",
-      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (T\u00farn l\u00e9ft \u00f3nly) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Whát dóés thís tráffíc sígn ór márkíng (Túrn léft ónly) méán? ~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/turn_left_only.png",
       "options": [
-        "[Y\u00f3\u00fa m\u00fast t\u00farn l\u00e9ft \u00e1t th\u00e9 j\u00fanct\u00ed\u00f3n j\u00fast \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~]",
-        "[Y\u00f3\u00fa m\u00fast t\u00farn l\u00e9ft \u00edn th\u00e9 d\u00edr\u00e9ct\u00ed\u00f3n \u00f3f th\u00e9 \u00e1rr\u00f3w. ~~~~~~~~~~~~~~~~~~~~]",
-        "[Y\u00f3\u00fa m\u00fast t\u00farn r\u00edght \u00edn th\u00e9 d\u00edr\u00e9ct\u00ed\u00f3n \u00f3f th\u00e9 \u00e1rr\u00f3w. ~~~~~~~~~~~~~~~~~~~~]",
-        "[Y\u00f3\u00fa m\u00fast p\u00e1ss t\u00f3 th\u00e9 l\u00e9ft \u00f3f th\u00eds b\u00f3ll\u00e1rd \u00f3r tr\u00e1ff\u00edc \u00edsl\u00e1nd. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+        "[Yóú múst túrn léft át thé júnctíón júst áhéád. ~~~~~~~~~~~~~~~~~~~]",
+        "[Yóú múst túrn léft ín thé díréctíón óf thé árrów. ~~~~~~~~~~~~~~~~~~~~]",
+        "[Yóú múst túrn ríght ín thé díréctíón óf thé árrów. ~~~~~~~~~~~~~~~~~~~~]",
+        "[Yóú múst páss tó thé léft óf thís bóllárd ór tráffíc íslánd. ~~~~~~~~~~~~~~~~~~~~~~~~]"
       ],
       "answer": 1,
-      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: S\u00edgn\u00e1l l\u00e9ft \u00e1nd t\u00farn l\u00e9ft \u00e1t th\u00eds j\u00fanct\u00ed\u00f3n. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "reason": "[Tráffíc sígns: Sígnál léft ánd túrn léft át thís júnctíón. ~~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.POS.LANE_FOR_ROUTE",
         "GB.JCT.TURN_NEAR"
       ],
       "hcRule": "Traffic signs",
       "difficulty": 1,
-      "topic": "traffic_signs"
+      "topic": "road_and_traffic_signs"
     },
     {
       "id": "sign_turn_left_only_m2p",
       "kind": "meaning_to_picture",
-      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? Y\u00f3\u00fa m\u00fast t\u00farn l\u00e9ft \u00edn th\u00e9 d\u00edr\u00e9ct\u00ed\u00f3n \u00f3f th\u00e9 \u00e1rr\u00f3w. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Whích sígn mátchés thís? Yóú múst túrn léft ín thé díréctíón óf thé árrów. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/turn_left_only.png",
       "options": [
-        "[T\u00farn l\u00e9ft \u00e1h\u00e9\u00e1d ~~~~~~]",
-        "[T\u00farn r\u00edght \u00f3nly ~~~~~~]",
-        "[K\u00e9\u00e9p l\u00e9ft ~~~~]",
-        "[T\u00farn l\u00e9ft \u00f3nly ~~~~~~]"
+        "[Túrn léft áhéád ~~~~~~]",
+        "[Túrn ríght ónly ~~~~~~]",
+        "[Kéép léft ~~~~]",
+        "[Túrn léft ónly ~~~~~~]"
       ],
       "optionImages": [
         "turn_left_ahead.png",
@@ -88,46 +88,46 @@
         "turn_left_only.png"
       ],
       "answer": 3,
-      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: T\u00farn l\u00e9ft \u00f3nly. S\u00edgn\u00e1l l\u00e9ft \u00e1nd t\u00farn l\u00e9ft \u00e1t th\u00eds j\u00fanct\u00ed\u00f3n. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "reason": "[Tráffíc sígns: Túrn léft ónly. Sígnál léft ánd túrn léft át thís júnctíón. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.POS.LANE_FOR_ROUTE",
         "GB.JCT.TURN_NEAR"
       ],
       "hcRule": "Traffic signs",
       "difficulty": 1,
-      "topic": "traffic_signs"
+      "topic": "road_and_traffic_signs"
     },
     {
       "id": "sign_turn_right_only_p2m",
       "kind": "picture_to_meaning",
-      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (T\u00farn r\u00edght \u00f3nly) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Whát dóés thís tráffíc sígn ór márkíng (Túrn ríght ónly) méán? ~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/turn_right_only.png",
       "options": [
-        "[Y\u00f3\u00fa m\u00fast t\u00farn r\u00edght \u00e1t th\u00e9 j\u00fanct\u00ed\u00f3n j\u00fast \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~]",
-        "[Y\u00f3\u00fa m\u00fast t\u00farn l\u00e9ft \u00edn th\u00e9 d\u00edr\u00e9ct\u00ed\u00f3n \u00f3f th\u00e9 \u00e1rr\u00f3w. ~~~~~~~~~~~~~~~~~~~~]",
-        "[Y\u00f3\u00fa m\u00fast t\u00farn r\u00edght \u00edn th\u00e9 d\u00edr\u00e9ct\u00ed\u00f3n \u00f3f th\u00e9 \u00e1rr\u00f3w. ~~~~~~~~~~~~~~~~~~~~]",
-        "[Y\u00f3\u00fa m\u00fast p\u00e1ss t\u00f3 th\u00e9 r\u00edght \u00f3f th\u00eds b\u00f3ll\u00e1rd \u00f3r r\u00f3\u00e1dw\u00f3rks. ~~~~~~~~~~~~~~~~~~~~~~~]"
+        "[Yóú múst túrn ríght át thé júnctíón júst áhéád. ~~~~~~~~~~~~~~~~~~~]",
+        "[Yóú múst túrn léft ín thé díréctíón óf thé árrów. ~~~~~~~~~~~~~~~~~~~~]",
+        "[Yóú múst túrn ríght ín thé díréctíón óf thé árrów. ~~~~~~~~~~~~~~~~~~~~]",
+        "[Yóú múst páss tó thé ríght óf thís bóllárd ór róádwórks. ~~~~~~~~~~~~~~~~~~~~~~~]"
       ],
       "answer": 2,
-      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: S\u00edgn\u00e1l r\u00edght \u00e1nd t\u00farn r\u00edght \u00e1t th\u00eds j\u00fanct\u00ed\u00f3n. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "reason": "[Tráffíc sígns: Sígnál ríght ánd túrn ríght át thís júnctíón. ~~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.POS.LANE_FOR_ROUTE",
         "GB.JCT.TURN_FAR_POSITION"
       ],
       "hcRule": "Traffic signs",
       "difficulty": 1,
-      "topic": "traffic_signs"
+      "topic": "road_and_traffic_signs"
     },
     {
       "id": "sign_turn_right_only_m2p",
       "kind": "meaning_to_picture",
-      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? Y\u00f3\u00fa m\u00fast t\u00farn r\u00edght \u00edn th\u00e9 d\u00edr\u00e9ct\u00ed\u00f3n \u00f3f th\u00e9 \u00e1rr\u00f3w. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Whích sígn mátchés thís? Yóú múst túrn ríght ín thé díréctíón óf thé árrów. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/turn_right_only.png",
       "options": [
-        "[T\u00farn r\u00edght \u00f3nly ~~~~~~]",
-        "[T\u00farn r\u00edght \u00e1h\u00e9\u00e1d ~~~~~~~]",
-        "[T\u00farn l\u00e9ft \u00f3nly ~~~~~~]",
-        "[K\u00e9\u00e9p r\u00edght ~~~~]"
+        "[Túrn ríght ónly ~~~~~~]",
+        "[Túrn ríght áhéád ~~~~~~~]",
+        "[Túrn léft ónly ~~~~~~]",
+        "[Kéép ríght ~~~~]"
       ],
       "optionImages": [
         "turn_right_only.png",
@@ -136,46 +136,46 @@
         "keep_right.png"
       ],
       "answer": 0,
-      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: T\u00farn r\u00edght \u00f3nly. S\u00edgn\u00e1l r\u00edght \u00e1nd t\u00farn r\u00edght \u00e1t th\u00eds j\u00fanct\u00ed\u00f3n. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "reason": "[Tráffíc sígns: Túrn ríght ónly. Sígnál ríght ánd túrn ríght át thís júnctíón. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.POS.LANE_FOR_ROUTE",
         "GB.JCT.TURN_FAR_POSITION"
       ],
       "hcRule": "Traffic signs",
       "difficulty": 1,
-      "topic": "traffic_signs"
+      "topic": "road_and_traffic_signs"
     },
     {
       "id": "sign_turn_left_ahead_p2m",
       "kind": "picture_to_meaning",
-      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (T\u00farn l\u00e9ft \u00e1h\u00e9\u00e1d) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Whát dóés thís tráffíc sígn ór márkíng (Túrn léft áhéád) méán? ~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/turn_left_ahead.png",
       "options": [
-        "[Y\u00f3\u00fa m\u00fast t\u00farn l\u00e9ft \u00edn th\u00e9 d\u00edr\u00e9ct\u00ed\u00f3n \u00f3f th\u00e9 \u00e1rr\u00f3w. ~~~~~~~~~~~~~~~~~~~~]",
-        "[Y\u00f3\u00fa m\u00fast t\u00farn l\u00e9ft \u00e1t th\u00e9 j\u00fanct\u00ed\u00f3n j\u00fast \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~]",
-        "[Y\u00f3\u00fa m\u00fast n\u00f3t t\u00farn r\u00edght \u00e1t th\u00e9 j\u00fanct\u00ed\u00f3n \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~]",
-        "[Th\u00e9 r\u00f3\u00e1d b\u00e9nds sh\u00e1rply t\u00f3 th\u00e9 l\u00e9ft \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~]"
+        "[Yóú múst túrn léft ín thé díréctíón óf thé árrów. ~~~~~~~~~~~~~~~~~~~~]",
+        "[Yóú múst túrn léft át thé júnctíón júst áhéád. ~~~~~~~~~~~~~~~~~~~]",
+        "[Yóú múst nót túrn ríght át thé júnctíón áhéád. ~~~~~~~~~~~~~~~~~~~]",
+        "[Thé róád bénds shárply tó thé léft áhéád. ~~~~~~~~~~~~~~~~~]"
       ],
       "answer": 1,
-      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: M\u00f3v\u00e9 \u00ednt\u00f3 th\u00e9 l\u00e9ft l\u00e1n\u00e9 \u00e1nd pr\u00e9p\u00e1r\u00e9 t\u00f3 t\u00farn l\u00e9ft. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "reason": "[Tráffíc sígns: Móvé íntó thé léft láné ánd prépáré tó túrn léft. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.POS.LANE_FOR_ROUTE",
         "GB.JCT.TURN_NEAR"
       ],
       "hcRule": "Traffic signs",
       "difficulty": 2,
-      "topic": "traffic_signs"
+      "topic": "road_and_traffic_signs"
     },
     {
       "id": "sign_turn_left_ahead_m2p",
       "kind": "meaning_to_picture",
-      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? Y\u00f3\u00fa m\u00fast t\u00farn l\u00e9ft \u00e1t th\u00e9 j\u00fanct\u00ed\u00f3n j\u00fast \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Whích sígn mátchés thís? Yóú múst túrn léft át thé júnctíón júst áhéád. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/turn_left_ahead.png",
       "options": [
-        "[T\u00farn l\u00e9ft \u00f3nly ~~~~~~]",
-        "[N\u00f3 r\u00edght t\u00farn ~~~~~~]",
-        "[Sh\u00e1rp b\u00e9nd t\u00f3 th\u00e9 l\u00e9ft \u00e1h\u00e9\u00e1d ~~~~~~~~~~~~]",
-        "[T\u00farn l\u00e9ft \u00e1h\u00e9\u00e1d ~~~~~~]"
+        "[Túrn léft ónly ~~~~~~]",
+        "[Nó ríght túrn ~~~~~~]",
+        "[Shárp bénd tó thé léft áhéád ~~~~~~~~~~~~]",
+        "[Túrn léft áhéád ~~~~~~]"
       ],
       "optionImages": [
         "turn_left_only.png",
@@ -184,46 +184,46 @@
         "turn_left_ahead.png"
       ],
       "answer": 3,
-      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: T\u00farn l\u00e9ft \u00e1h\u00e9\u00e1d. M\u00f3v\u00e9 \u00ednt\u00f3 th\u00e9 l\u00e9ft l\u00e1n\u00e9 \u00e1nd pr\u00e9p\u00e1r\u00e9 t\u00f3 t\u00farn l\u00e9ft. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "reason": "[Tráffíc sígns: Túrn léft áhéád. Móvé íntó thé léft láné ánd prépáré tó túrn léft. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.POS.LANE_FOR_ROUTE",
         "GB.JCT.TURN_NEAR"
       ],
       "hcRule": "Traffic signs",
       "difficulty": 2,
-      "topic": "traffic_signs"
+      "topic": "road_and_traffic_signs"
     },
     {
       "id": "sign_turn_right_ahead_p2m",
       "kind": "picture_to_meaning",
-      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (T\u00farn r\u00edght \u00e1h\u00e9\u00e1d) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Whát dóés thís tráffíc sígn ór márkíng (Túrn ríght áhéád) méán? ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/turn_right_ahead.png",
       "options": [
-        "[Y\u00f3\u00fa m\u00fast t\u00farn r\u00edght \u00edn th\u00e9 d\u00edr\u00e9ct\u00ed\u00f3n \u00f3f th\u00e9 \u00e1rr\u00f3w. ~~~~~~~~~~~~~~~~~~~~]",
-        "[Y\u00f3\u00fa m\u00fast n\u00f3t t\u00farn l\u00e9ft \u00e1t th\u00e9 j\u00fanct\u00ed\u00f3n \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~]",
-        "[Y\u00f3\u00fa m\u00fast t\u00farn r\u00edght \u00e1t th\u00e9 j\u00fanct\u00ed\u00f3n j\u00fast \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~]",
-        "[Th\u00e9 r\u00f3\u00e1d b\u00e9nds sh\u00e1rply t\u00f3 th\u00e9 r\u00edght \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~]"
+        "[Yóú múst túrn ríght ín thé díréctíón óf thé árrów. ~~~~~~~~~~~~~~~~~~~~]",
+        "[Yóú múst nót túrn léft át thé júnctíón áhéád. ~~~~~~~~~~~~~~~~~~]",
+        "[Yóú múst túrn ríght át thé júnctíón júst áhéád. ~~~~~~~~~~~~~~~~~~~]",
+        "[Thé róád bénds shárply tó thé ríght áhéád. ~~~~~~~~~~~~~~~~~]"
       ],
       "answer": 2,
-      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: P\u00f3s\u00edt\u00ed\u00f3n r\u00edght \u00e1nd pr\u00e9p\u00e1r\u00e9 t\u00f3 t\u00farn r\u00edght \u00e1t th\u00e9 j\u00fanct\u00ed\u00f3n. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "reason": "[Tráffíc sígns: Pósítíón ríght ánd prépáré tó túrn ríght át thé júnctíón. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.POS.LANE_FOR_ROUTE",
         "GB.JCT.TURN_FAR_POSITION"
       ],
       "hcRule": "Traffic signs",
       "difficulty": 2,
-      "topic": "traffic_signs"
+      "topic": "road_and_traffic_signs"
     },
     {
       "id": "sign_turn_right_ahead_m2p",
       "kind": "meaning_to_picture",
-      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? Y\u00f3\u00fa m\u00fast t\u00farn r\u00edght \u00e1t th\u00e9 j\u00fanct\u00ed\u00f3n j\u00fast \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Whích sígn mátchés thís? Yóú múst túrn ríght át thé júnctíón júst áhéád. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/turn_right_ahead.png",
       "options": [
-        "[T\u00farn r\u00edght \u00e1h\u00e9\u00e1d ~~~~~~~]",
-        "[T\u00farn r\u00edght \u00f3nly ~~~~~~]",
-        "[N\u00f3 l\u00e9ft t\u00farn ~~~~~]",
-        "[Sh\u00e1rp b\u00e9nd t\u00f3 th\u00e9 r\u00edght \u00e1h\u00e9\u00e1d ~~~~~~~~~~~~]"
+        "[Túrn ríght áhéád ~~~~~~~]",
+        "[Túrn ríght ónly ~~~~~~]",
+        "[Nó léft túrn ~~~~~]",
+        "[Shárp bénd tó thé ríght áhéád ~~~~~~~~~~~~]"
       ],
       "optionImages": [
         "turn_right_ahead.png",
@@ -232,45 +232,45 @@
         "bend_right.png"
       ],
       "answer": 0,
-      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: T\u00farn r\u00edght \u00e1h\u00e9\u00e1d. P\u00f3s\u00edt\u00ed\u00f3n r\u00edght \u00e1nd pr\u00e9p\u00e1r\u00e9 t\u00f3 t\u00farn r\u00edght \u00e1t th\u00e9 j\u00fanct\u00ed\u00f3n. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "reason": "[Tráffíc sígns: Túrn ríght áhéád. Pósítíón ríght ánd prépáré tó túrn ríght át thé júnctíón. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.POS.LANE_FOR_ROUTE",
         "GB.JCT.TURN_FAR_POSITION"
       ],
       "hcRule": "Traffic signs",
       "difficulty": 2,
-      "topic": "traffic_signs"
+      "topic": "road_and_traffic_signs"
     },
     {
       "id": "sign_keep_left_p2m",
       "kind": "picture_to_meaning",
-      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (K\u00e9\u00e9p l\u00e9ft) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Whát dóés thís tráffíc sígn ór márkíng (Kéép léft) méán? ~~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/keep_left.png",
       "options": [
-        "[Y\u00f3\u00fa m\u00fast p\u00e1ss t\u00f3 th\u00e9 r\u00edght \u00f3f th\u00eds b\u00f3ll\u00e1rd \u00f3r r\u00f3\u00e1dw\u00f3rks. ~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Tr\u00e1ff\u00edc m\u00e1y p\u00e1ss \u00f3n \u00e9\u00edth\u00e9r s\u00edd\u00e9 t\u00f3 r\u00e9\u00e1ch th\u00e9 s\u00e1m\u00e9 d\u00e9st\u00edn\u00e1t\u00ed\u00f3n. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Y\u00f3\u00fa m\u00fast t\u00farn l\u00e9ft \u00edn th\u00e9 d\u00edr\u00e9ct\u00ed\u00f3n \u00f3f th\u00e9 \u00e1rr\u00f3w. ~~~~~~~~~~~~~~~~~~~~]",
-        "[Y\u00f3\u00fa m\u00fast p\u00e1ss t\u00f3 th\u00e9 l\u00e9ft \u00f3f th\u00eds b\u00f3ll\u00e1rd \u00f3r tr\u00e1ff\u00edc \u00edsl\u00e1nd. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+        "[Yóú múst páss tó thé ríght óf thís bóllárd ór róádwórks. ~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Tráffíc máy páss ón éíthér sídé tó réách thé sámé déstínátíón. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Yóú múst túrn léft ín thé díréctíón óf thé árrów. ~~~~~~~~~~~~~~~~~~~~]",
+        "[Yóú múst páss tó thé léft óf thís bóllárd ór tráffíc íslánd. ~~~~~~~~~~~~~~~~~~~~~~~~]"
       ],
       "answer": 3,
-      "reason": "[R\u00fal\u00e9 160: K\u00e9\u00e9p l\u00e9ft \u00f3f th\u00e9 \u00edsl\u00e1nd \u00f3r \u00f3bstr\u00fact\u00ed\u00f3n \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~~~~]",
+      "reason": "[Rúlé 160: Kéép léft óf thé íslánd ór óbstrúctíón áhéád. ~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.POS.KEEP_LEFT"
       ],
       "hcRule": "Rule 160",
       "difficulty": 1,
-      "topic": "traffic_signs"
+      "topic": "road_and_traffic_signs"
     },
     {
       "id": "sign_keep_left_m2p",
       "kind": "meaning_to_picture",
-      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? Y\u00f3\u00fa m\u00fast p\u00e1ss t\u00f3 th\u00e9 l\u00e9ft \u00f3f th\u00eds b\u00f3ll\u00e1rd \u00f3r tr\u00e1ff\u00edc \u00edsl\u00e1nd. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Whích sígn mátchés thís? Yóú múst páss tó thé léft óf thís bóllárd ór tráffíc íslánd. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/keep_left.png",
       "options": [
-        "[K\u00e9\u00e9p r\u00edght ~~~~]",
-        "[K\u00e9\u00e9p l\u00e9ft ~~~~]",
-        "[P\u00e1ss \u00e9\u00edth\u00e9r s\u00edd\u00e9 ~~~~~~~]",
-        "[T\u00farn l\u00e9ft \u00f3nly ~~~~~~]"
+        "[Kéép ríght ~~~~]",
+        "[Kéép léft ~~~~]",
+        "[Páss éíthér sídé ~~~~~~~]",
+        "[Túrn léft ónly ~~~~~~]"
       ],
       "optionImages": [
         "keep_right.png",
@@ -279,44 +279,44 @@
         "turn_left_only.png"
       ],
       "answer": 1,
-      "reason": "[R\u00fal\u00e9 160: K\u00e9\u00e9p l\u00e9ft. K\u00e9\u00e9p l\u00e9ft \u00f3f th\u00e9 \u00edsl\u00e1nd \u00f3r \u00f3bstr\u00fact\u00ed\u00f3n \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "reason": "[Rúlé 160: Kéép léft. Kéép léft óf thé íslánd ór óbstrúctíón áhéád. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.POS.KEEP_LEFT"
       ],
       "hcRule": "Rule 160",
       "difficulty": 1,
-      "topic": "traffic_signs"
+      "topic": "road_and_traffic_signs"
     },
     {
       "id": "sign_keep_right_p2m",
       "kind": "picture_to_meaning",
-      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (K\u00e9\u00e9p r\u00edght) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Whát dóés thís tráffíc sígn ór márkíng (Kéép ríght) méán? ~~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/keep_right.png",
       "options": [
-        "[Y\u00f3\u00fa m\u00fast p\u00e1ss t\u00f3 th\u00e9 l\u00e9ft \u00f3f th\u00eds b\u00f3ll\u00e1rd \u00f3r tr\u00e1ff\u00edc \u00edsl\u00e1nd. ~~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Y\u00f3\u00fa m\u00fast p\u00e1ss t\u00f3 th\u00e9 r\u00edght \u00f3f th\u00eds b\u00f3ll\u00e1rd \u00f3r r\u00f3\u00e1dw\u00f3rks. ~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Tr\u00e1ff\u00edc m\u00e1y p\u00e1ss \u00f3n \u00e9\u00edth\u00e9r s\u00edd\u00e9 t\u00f3 r\u00e9\u00e1ch th\u00e9 s\u00e1m\u00e9 d\u00e9st\u00edn\u00e1t\u00ed\u00f3n. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[R\u00e9fl\u00e9ct\u00edv\u00e9 r\u00e9d-\u00e1nd-wh\u00edt\u00e9 ch\u00e9vr\u00f3n b\u00e1rr\u00ed\u00e9r g\u00fa\u00edd\u00edng tr\u00e1ff\u00edc \u00e1r\u00f3\u00fand w\u00f3rks. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+        "[Yóú múst páss tó thé léft óf thís bóllárd ór tráffíc íslánd. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Yóú múst páss tó thé ríght óf thís bóllárd ór róádwórks. ~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Tráffíc máy páss ón éíthér sídé tó réách thé sámé déstínátíón. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Réfléctívé réd-ánd-whíté chévrón bárríér gúídíng tráffíc áróúnd wórks. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
       ],
       "answer": 1,
-      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: K\u00e9\u00e9p r\u00edght \u00f3f th\u00e9 \u00edsl\u00e1nd \u00f3r b\u00e1rr\u00ed\u00e9r \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~~~~~]",
+      "reason": "[Tráffíc sígns: Kéép ríght óf thé íslánd ór bárríér áhéád. ~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.POS.LANE_FOR_ROUTE"
       ],
       "hcRule": "Traffic signs",
       "difficulty": 1,
-      "topic": "traffic_signs"
+      "topic": "road_and_traffic_signs"
     },
     {
       "id": "sign_keep_right_m2p",
       "kind": "meaning_to_picture",
-      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? Y\u00f3\u00fa m\u00fast p\u00e1ss t\u00f3 th\u00e9 r\u00edght \u00f3f th\u00eds b\u00f3ll\u00e1rd \u00f3r r\u00f3\u00e1dw\u00f3rks. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Whích sígn mátchés thís? Yóú múst páss tó thé ríght óf thís bóllárd ór róádwórks. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/keep_right.png",
       "options": [
-        "[K\u00e9\u00e9p l\u00e9ft ~~~~]",
-        "[P\u00e1ss \u00e9\u00edth\u00e9r s\u00edd\u00e9 ~~~~~~~]",
-        "[T\u00e9mp\u00f3r\u00e1ry k\u00e9\u00e9p r\u00edght / l\u00e9ft ch\u00e9vr\u00f3n ~~~~~~~~~~~~~~]",
-        "[K\u00e9\u00e9p r\u00edght ~~~~]"
+        "[Kéép léft ~~~~]",
+        "[Páss éíthér sídé ~~~~~~~]",
+        "[Témpóráry kéép ríght / léft chévrón ~~~~~~~~~~~~~~]",
+        "[Kéép ríght ~~~~]"
       ],
       "optionImages": [
         "keep_left.png",
@@ -325,44 +325,44 @@
         "keep_right.png"
       ],
       "answer": 3,
-      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: K\u00e9\u00e9p r\u00edght. K\u00e9\u00e9p r\u00edght \u00f3f th\u00e9 \u00edsl\u00e1nd \u00f3r b\u00e1rr\u00ed\u00e9r \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "reason": "[Tráffíc sígns: Kéép ríght. Kéép ríght óf thé íslánd ór bárríér áhéád. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.POS.LANE_FOR_ROUTE"
       ],
       "hcRule": "Traffic signs",
       "difficulty": 1,
-      "topic": "traffic_signs"
+      "topic": "road_and_traffic_signs"
     },
     {
       "id": "sign_pass_either_side_p2m",
       "kind": "picture_to_meaning",
-      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (P\u00e1ss \u00e9\u00edth\u00e9r s\u00edd\u00e9) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Whát dóés thís tráffíc sígn ór márkíng (Páss éíthér sídé) méán? ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/pass_either_side.png",
       "options": [
-        "[Y\u00f3\u00fa m\u00fast p\u00e1ss t\u00f3 th\u00e9 l\u00e9ft \u00f3f th\u00eds b\u00f3ll\u00e1rd \u00f3r tr\u00e1ff\u00edc \u00edsl\u00e1nd. ~~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Y\u00f3\u00fa m\u00fast p\u00e1ss t\u00f3 th\u00e9 r\u00edght \u00f3f th\u00eds b\u00f3ll\u00e1rd \u00f3r r\u00f3\u00e1dw\u00f3rks. ~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Y\u00f3\u00fa m\u00fast dr\u00edv\u00e9 str\u00e1\u00edght \u00e1h\u00e9\u00e1d \u00f3nly. ~~~~~~~~~~~~~~]",
-        "[Tr\u00e1ff\u00edc m\u00e1y p\u00e1ss \u00f3n \u00e9\u00edth\u00e9r s\u00edd\u00e9 t\u00f3 r\u00e9\u00e1ch th\u00e9 s\u00e1m\u00e9 d\u00e9st\u00edn\u00e1t\u00ed\u00f3n. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+        "[Yóú múst páss tó thé léft óf thís bóllárd ór tráffíc íslánd. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Yóú múst páss tó thé ríght óf thís bóllárd ór róádwórks. ~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Yóú múst drívé stráíght áhéád ónly. ~~~~~~~~~~~~~~]",
+        "[Tráffíc máy páss ón éíthér sídé tó réách thé sámé déstínátíón. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
       ],
       "answer": 3,
-      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: P\u00edck th\u00e9 s\u00e1f\u00e9st l\u00e1n\u00e9 \u00f3n \u00e9\u00edth\u00e9r s\u00edd\u00e9 \u00f3f th\u00e9 \u00edsl\u00e1nd. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "reason": "[Tráffíc sígns: Píck thé sáfést láné ón éíthér sídé óf thé íslánd. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.POS.LANE_FOR_ROUTE"
       ],
       "hcRule": "Traffic signs",
       "difficulty": 2,
-      "topic": "traffic_signs"
+      "topic": "road_and_traffic_signs"
     },
     {
       "id": "sign_pass_either_side_m2p",
       "kind": "meaning_to_picture",
-      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? Tr\u00e1ff\u00edc m\u00e1y p\u00e1ss \u00f3n \u00e9\u00edth\u00e9r s\u00edd\u00e9 t\u00f3 r\u00e9\u00e1ch th\u00e9 s\u00e1m\u00e9 d\u00e9st\u00edn\u00e1t\u00ed\u00f3n. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Whích sígn mátchés thís? Tráffíc máy páss ón éíthér sídé tó réách thé sámé déstínátíón. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/pass_either_side.png",
       "options": [
-        "[K\u00e9\u00e9p l\u00e9ft ~~~~]",
-        "[P\u00e1ss \u00e9\u00edth\u00e9r s\u00edd\u00e9 ~~~~~~~]",
-        "[K\u00e9\u00e9p r\u00edght ~~~~]",
-        "[\u00c1h\u00e9\u00e1d \u00f3nly ~~~~]"
+        "[Kéép léft ~~~~]",
+        "[Páss éíthér sídé ~~~~~~~]",
+        "[Kéép ríght ~~~~]",
+        "[Áhéád ónly ~~~~]"
       ],
       "optionImages": [
         "keep_left.png",
@@ -371,45 +371,45 @@
         "ahead_only.png"
       ],
       "answer": 1,
-      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: P\u00e1ss \u00e9\u00edth\u00e9r s\u00edd\u00e9. P\u00edck th\u00e9 s\u00e1f\u00e9st l\u00e1n\u00e9 \u00f3n \u00e9\u00edth\u00e9r s\u00edd\u00e9 \u00f3f th\u00e9 \u00edsl\u00e1nd. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "reason": "[Tráffíc sígns: Páss éíthér sídé. Píck thé sáfést láné ón éíthér sídé óf thé íslánd. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.POS.LANE_FOR_ROUTE"
       ],
       "hcRule": "Traffic signs",
       "difficulty": 2,
-      "topic": "traffic_signs"
+      "topic": "road_and_traffic_signs"
     },
     {
       "id": "sign_mini_roundabout_order_p2m",
       "kind": "picture_to_meaning",
-      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (M\u00edn\u00ed-r\u00f3\u00fand\u00e1b\u00f3\u00fat) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Whát dóés thís tráffíc sígn ór márkíng (Míní-róúndábóút) méán? ~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/mini_roundabout_order.png",
       "options": [
-        "[Y\u00f3\u00fa \u00e1r\u00e9 \u00e1ppr\u00f3\u00e1ch\u00edng \u00e1 r\u00f3\u00fand\u00e1b\u00f3\u00fat. ~~~~~~~~~~~~~~]",
-        "[W\u00e1rns \u00f3f \u00e1 m\u00edn\u00ed-r\u00f3\u00fand\u00e1b\u00f3\u00fat \u00e1h\u00e9\u00e1d wh\u00e9r\u00e9 sp\u00e1c\u00e9 t\u00f3 t\u00farn \u00eds t\u00edght. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[P\u00e1\u00ednt\u00e9d wh\u00edt\u00e9 d\u00edsc \u00edn th\u00e9 c\u00e9ntr\u00e9 \u00f3f \u00e1 m\u00edn\u00ed-r\u00f3\u00fand\u00e1b\u00f3\u00fat. ~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Y\u00f3\u00fa m\u00fast p\u00e1ss cl\u00f3ckw\u00eds\u00e9 \u00e1r\u00f3\u00fand th\u00e9 c\u00e9ntr\u00e1l m\u00e1rk\u00edng \u00e1nd g\u00edv\u00e9 w\u00e1y r\u00edght. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+        "[Yóú áré áppróáchíng á róúndábóút. ~~~~~~~~~~~~~~]",
+        "[Wárns óf á míní-róúndábóút áhéád whéré spácé tó túrn ís tíght. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Páíntéd whíté dísc ín thé céntré óf á míní-róúndábóút. ~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Yóú múst páss clóckwísé áróúnd thé céntrál márkíng ánd gívé wáy ríght. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
       ],
       "answer": 3,
-      "reason": "[R\u00fal\u00e9 188: Sl\u00f3w d\u00f3wn, g\u00edv\u00e9 w\u00e1y t\u00f3 th\u00e9 r\u00edght, \u00e1nd g\u00f3 r\u00f3\u00fand th\u00e9 c\u00e9ntr\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "reason": "[Rúlé 188: Slów dówn, gívé wáy tó thé ríght, ánd gó róúnd thé céntré. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.RBT.MINI",
         "GB.RBT.GIVE_WAY_RIGHT"
       ],
       "hcRule": "Rule 188",
       "difficulty": 1,
-      "topic": "traffic_signs"
+      "topic": "road_and_traffic_signs"
     },
     {
       "id": "sign_mini_roundabout_order_m2p",
       "kind": "meaning_to_picture",
-      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? Y\u00f3\u00fa m\u00fast p\u00e1ss cl\u00f3ckw\u00eds\u00e9 \u00e1r\u00f3\u00fand th\u00e9 c\u00e9ntr\u00e1l m\u00e1rk\u00edng \u00e1nd g\u00edv\u00e9 w\u00e1y r\u00edght. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Whích sígn mátchés thís? Yóú múst páss clóckwísé áróúnd thé céntrál márkíng ánd gívé wáy ríght. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/mini_roundabout_order.png",
       "options": [
-        "[R\u00f3\u00fand\u00e1b\u00f3\u00fat \u00e1h\u00e9\u00e1d ~~~~~~~]",
-        "[M\u00edn\u00ed-r\u00f3\u00fand\u00e1b\u00f3\u00fat ~~~~~~]",
-        "[M\u00edn\u00ed-r\u00f3\u00fand\u00e1b\u00f3\u00fat \u00e1h\u00e9\u00e1d (w\u00e1rn\u00edng) ~~~~~~~~~~~~~]",
-        "[M\u00edn\u00ed-r\u00f3\u00fand\u00e1b\u00f3\u00fat wh\u00edt\u00e9 c\u00edrcl\u00e9 m\u00e1rk\u00edng ~~~~~~~~~~~~~~~]"
+        "[Róúndábóút áhéád ~~~~~~~]",
+        "[Míní-róúndábóút ~~~~~~]",
+        "[Míní-róúndábóút áhéád (wárníng) ~~~~~~~~~~~~~]",
+        "[Míní-róúndábóút whíté círclé márkíng ~~~~~~~~~~~~~~~]"
       ],
       "optionImages": [
         "roundabout_ahead.png",
@@ -418,45 +418,45 @@
         "mini_roundabout_marking.png"
       ],
       "answer": 1,
-      "reason": "[R\u00fal\u00e9 188: M\u00edn\u00ed-r\u00f3\u00fand\u00e1b\u00f3\u00fat. Sl\u00f3w d\u00f3wn, g\u00edv\u00e9 w\u00e1y t\u00f3 th\u00e9 r\u00edght, \u00e1nd g\u00f3 r\u00f3\u00fand th\u00e9 c\u00e9ntr\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "reason": "[Rúlé 188: Míní-róúndábóút. Slów dówn, gívé wáy tó thé ríght, ánd gó róúnd thé céntré. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.RBT.MINI",
         "GB.RBT.GIVE_WAY_RIGHT"
       ],
       "hcRule": "Rule 188",
       "difficulty": 1,
-      "topic": "traffic_signs"
+      "topic": "road_and_traffic_signs"
     },
     {
       "id": "sign_one_way_p2m",
       "kind": "picture_to_meaning",
-      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds tr\u00e1ff\u00edc s\u00edgn \u00f3r m\u00e1rk\u00edng (\u00d3n\u00e9-w\u00e1y tr\u00e1ff\u00edc) m\u00e9\u00e1n? ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Whát dóés thís tráffíc sígn ór márkíng (Óné-wáy tráffíc) méán? ~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/one_way.png",
       "options": [
-        "[Y\u00f3\u00fa m\u00fast dr\u00edv\u00e9 str\u00e1\u00edght \u00e1h\u00e9\u00e1d \u00f3nly. ~~~~~~~~~~~~~~]",
-        "[\u00d3nc\u00f3m\u00edng tr\u00e1ff\u00edc sh\u00f3\u00fald g\u00edv\u00e9 w\u00e1y t\u00f3 y\u00f3\u00fa \u00f3n th\u00e9 n\u00e1rr\u00f3w s\u00e9ct\u00ed\u00f3n \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Y\u00f3\u00fa m\u00fast n\u00f3t \u00e9nt\u00e9r th\u00eds r\u00f3\u00e1d \u00f3r l\u00e1n\u00e9. ~~~~~~~~~~~~~~~]",
-        "[Tr\u00e1ff\u00edc \u00f3n th\u00eds str\u00e9\u00e9t tr\u00e1v\u00e9ls \u00f3nly \u00edn th\u00e9 d\u00edr\u00e9ct\u00ed\u00f3n \u00f3f th\u00e9 \u00e1rr\u00f3w. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+        "[Yóú múst drívé stráíght áhéád ónly. ~~~~~~~~~~~~~~]",
+        "[Óncómíng tráffíc shóúld gívé wáy tó yóú ón thé nárrów séctíón áhéád. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Yóú múst nót éntér thís róád ór láné. ~~~~~~~~~~~~~~~]",
+        "[Tráffíc ón thís stréét trávéls ónly ín thé díréctíón óf thé árrów. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
       ],
       "answer": 3,
-      "reason": "[R\u00fal\u00e9 143: D\u00f3 n\u00f3t t\u00farn r\u00f3\u00fand \u00f3r dr\u00edv\u00e9 \u00e1g\u00e1\u00ednst th\u00e9 \u00e1rr\u00f3w. ~~~~~~~~~~~~~~~~~~~~~~]",
+      "reason": "[Rúlé 143: Dó nót túrn róúnd ór drívé ágáínst thé árrów. ~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.POS.KEEP_LEFT"
       ],
       "hcRule": "Rule 143",
       "difficulty": 1,
-      "topic": "traffic_signs"
+      "topic": "road_and_traffic_signs"
     },
     {
       "id": "sign_one_way_m2p",
       "kind": "meaning_to_picture",
-      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? Tr\u00e1ff\u00edc \u00f3n th\u00eds str\u00e9\u00e9t tr\u00e1v\u00e9ls \u00f3nly \u00edn th\u00e9 d\u00edr\u00e9ct\u00ed\u00f3n \u00f3f th\u00e9 \u00e1rr\u00f3w. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Whích sígn mátchés thís? Tráffíc ón thís stréét trávéls ónly ín thé díréctíón óf thé árrów. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/one_way.png",
       "options": [
-        "[\u00c1h\u00e9\u00e1d \u00f3nly ~~~~]",
-        "[\u00d3n\u00e9-w\u00e1y tr\u00e1ff\u00edc ~~~~~~]",
-        "[Pr\u00ed\u00f3r\u00edty \u00f3v\u00e9r \u00f3nc\u00f3m\u00edng v\u00e9h\u00edcl\u00e9s ~~~~~~~~~~~~~]",
-        "[N\u00f3 \u00e9ntry ~~~~]"
+        "[Áhéád ónly ~~~~]",
+        "[Óné-wáy tráffíc ~~~~~~]",
+        "[Príóríty óvér óncómíng véhíclés ~~~~~~~~~~~~~]",
+        "[Nó éntry ~~~~]"
       ],
       "optionImages": [
         "ahead_only.png",
@@ -465,13 +465,13 @@
         "no_entry.png"
       ],
       "answer": 1,
-      "reason": "[R\u00fal\u00e9 143: \u00d3n\u00e9-w\u00e1y tr\u00e1ff\u00edc. D\u00f3 n\u00f3t t\u00farn r\u00f3\u00fand \u00f3r dr\u00edv\u00e9 \u00e1g\u00e1\u00ednst th\u00e9 \u00e1rr\u00f3w. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "reason": "[Rúlé 143: Óné-wáy tráffíc. Dó nót túrn róúnd ór drívé ágáínst thé árrów. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.POS.KEEP_LEFT"
       ],
       "hcRule": "Rule 143",
       "difficulty": 1,
-      "topic": "traffic_signs"
+      "topic": "road_and_traffic_signs"
     }
   ]
 }

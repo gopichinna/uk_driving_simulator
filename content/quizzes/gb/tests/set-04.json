@@ -20,7 +20,7 @@
       "explain": "Highway Code Rule 191 forbids parking or waiting on crossing zig-zag lines.",
       "hc_rule": "191",
       "difficulty": 1,
-      "topic": "crossings"
+      "topic": "vulnerable_road_users"
     },
     {
       "id": "qb_blh_4",
@@ -36,7 +36,7 @@
       "explain": "Rule 141: Check the blue sign for permitted vehicles such as cycles and taxis.",
       "hc_rule": "141",
       "difficulty": 1,
-      "topic": "lane_position"
+      "topic": "rules_of_the_road"
     },
     {
       "id": "qb_box_6",
@@ -52,7 +52,7 @@
       "explain": "Rule 174: Your exit must be clear before entering a box junction.",
       "hc_rule": "174",
       "difficulty": 1,
-      "topic": "junctions"
+      "topic": "rules_of_the_road"
     },
     {
       "id": "qb_clb_4",
@@ -68,7 +68,7 @@
       "explain": "Rule 140 advises against driving or parking in advisory cycle lanes.",
       "hc_rule": "140",
       "difficulty": 1,
-      "topic": "vulnerable_users"
+      "topic": "vulnerable_road_users"
     },
     {
       "id": "qb_cls_4",
@@ -84,7 +84,7 @@
       "explain": "Rule 140 bans parking inside active solid-line cycle lanes.",
       "hc_rule": "140",
       "difficulty": 1,
-      "topic": "vulnerable_users"
+      "topic": "vulnerable_road_users"
     },
     {
       "id": "qb_cyc_6",
@@ -100,7 +100,7 @@
       "explain": "Rule 163: Cyclists need space to avoid drains and road hazards.",
       "hc_rule": "163",
       "difficulty": 1,
-      "topic": "vulnerable_users"
+      "topic": "vulnerable_road_users"
     },
     {
       "id": "qb_gap_6",
@@ -116,7 +116,7 @@
       "explain": "Rule 126: At least a two-second gap in dry weather.",
       "hc_rule": "126",
       "difficulty": 1,
-      "topic": "speed_and_space"
+      "topic": "safety_margins"
     },
     {
       "id": "qb_mis_5",
@@ -132,7 +132,7 @@
       "explain": "Rule 103 says to cancel your indicator once you change lanes.",
       "hc_rule": "103",
       "difficulty": 1,
-      "topic": "signals"
+      "topic": "rules_of_the_road"
     },
     {
       "id": "qb_pzz_4",
@@ -148,7 +148,7 @@
       "explain": "Rule 191 keeps zig-zags clear so drivers see people waiting.",
       "hc_rule": "191",
       "difficulty": 1,
-      "topic": "parking"
+      "topic": "rules_of_the_road"
     },
     {
       "id": "qb_sig_6",
@@ -164,7 +164,7 @@
       "explain": "Rule 103: Not to give misleading signals.",
       "hc_rule": "103",
       "difficulty": 1,
-      "topic": "signals"
+      "topic": "rules_of_the_road"
     },
     {
       "id": "qb_spd_6",
@@ -180,7 +180,7 @@
       "explain": "Rule 124: Street-lit roads default to 30 mph unless signed.",
       "hc_rule": "124",
       "difficulty": 1,
-      "topic": "speed_and_space"
+      "topic": "safety_margins"
     },
     {
       "id": "qb_szc_4",
@@ -196,12 +196,12 @@
       "explain": "Rule 124: Rule 208 sets 20 mph when school warning lights flash.",
       "hc_rule": "124",
       "difficulty": 1,
-      "topic": "speed_and_space"
+      "topic": "safety_margins"
     },
     {
       "id": "qb_tn_19",
       "rule": "GB.JCT.TURN_NEAR",
-      "topic": "junctions",
+      "topic": "rules_of_the_road",
       "question": "After completing a left turn, what should you check?",
       "options": [
         "That your left indicator has cancelled",
@@ -228,12 +228,12 @@
       "explain": "Rule 199 explains two-can cross together: pedestrians and cyclists.",
       "hc_rule": "199",
       "difficulty": 1,
-      "topic": "crossings"
+      "topic": "vulnerable_road_users"
     },
     {
       "id": "qb_asl_18",
       "rule": "GB.TL.ASL",
-      "topic": "traffic_lights",
+      "topic": "road_and_traffic_signs",
       "question": "What colour is the tarmac inside many advance stop boxes?",
       "options": [
         "Blue and white checks",
@@ -249,7 +249,7 @@
     {
       "id": "qb_sch_12",
       "rule": "GB.SCH.SLOW",
-      "topic": "vulnerable_users",
+      "topic": "vulnerable_road_users",
       "question": "A school crossing patrol holds up a 'STOP' sign. What must you do?",
       "options": [
         "Drive slowly round them",
@@ -265,7 +265,7 @@
     {
       "id": "qb_tfg_15",
       "rule": "GB.JCT.TURN_FAR_GAP",
-      "topic": "junctions",
+      "topic": "rules_of_the_road",
       "question": "When turning right, should you cut the corner into the side road?",
       "options": [
         "No, pass round the centre point and stay on your own side",
@@ -281,7 +281,7 @@
     {
       "id": "qb_tla_10",
       "rule": "GB.TL.AMBER",
-      "topic": "traffic_lights",
+      "topic": "road_and_traffic_signs",
       "question": "What light follows a steady amber light?",
       "options": [
         "Red and amber",
@@ -297,7 +297,7 @@
     {
       "id": "qb_tlr_10",
       "rule": "GB.TL.RED",
-      "topic": "traffic_lights",
+      "topic": "road_and_traffic_signs",
       "question": "When may you turn left through a red traffic light in the UK?",
       "options": [
         "After stopping for 3 seconds",
@@ -313,7 +313,7 @@
     {
       "id": "qb_tlra_9",
       "rule": "GB.TL.RED_AMBER",
-      "topic": "traffic_lights",
+      "topic": "road_and_traffic_signs",
       "question": "When red and amber are lit together, what must you do?",
       "options": [
         "Accelerate across the line immediately",
@@ -329,7 +329,7 @@
     {
       "id": "qb_gw_16",
       "rule": "GB.JCT.GIVE_WAY",
-      "topic": "junctions",
+      "topic": "rules_of_the_road",
       "question": "Your view at a Give Way line is blocked by parked cars. What should you do?",
       "options": [
         "Ease forward slowly until you can see clearly, ready to stop",
@@ -345,7 +345,7 @@
     {
       "id": "qb_h2_10",
       "rule": "GB.JCT.H2_PEDESTRIANS",
-      "topic": "vulnerable_users",
+      "topic": "vulnerable_road_users",
       "question": "Does Rule H2 apply when you are turning out of a side road too?",
       "options": [
         "Only for large groups",
@@ -361,7 +361,7 @@
     {
       "id": "qb_ped_18",
       "rule": "GB.VRU.PASS_PEDESTRIAN",
-      "topic": "vulnerable_users",
+      "topic": "vulnerable_road_users",
       "question": "A large puddle lies next to pedestrians on a narrow street. What should you do?",
       "options": [
         "Sound your horn",
@@ -377,7 +377,7 @@
     {
       "id": "qb_zeb_15",
       "rule": "GB.XNG.ZEBRA",
-      "topic": "crossings",
+      "topic": "vulnerable_road_users",
       "question": "Why should you never stop on top of the black-and-white stripes in a traffic queue?",
       "options": [
         "It damages your tyres",
@@ -393,7 +393,7 @@
     {
       "id": "qb_stop_14",
       "rule": "GB.JCT.STOP_SIGN",
-      "topic": "junctions",
+      "topic": "rules_of_the_road",
       "question": "You stop at the solid white line, but a wall still blocks your view. What should you do?",
       "options": [
         "Stop first at the line, then creep forward slowly to see",
@@ -420,7 +420,7 @@
       "explain": "Rule 160: Staying on your side leaves a clear path for oncoming drivers and cyclists.",
       "hc_rule": "160",
       "difficulty": 2,
-      "topic": "lane_position"
+      "topic": "rules_of_the_road"
     },
     {
       "id": "qb_rbt_gw_9",
@@ -436,7 +436,7 @@
       "explain": "Highway Code Rule 185 checks both circulating traffic from the right and hazards ahead.",
       "hc_rule": "185",
       "difficulty": 2,
-      "topic": "roundabouts"
+      "topic": "rules_of_the_road"
     },
     {
       "id": "qb_rbt_sa_8",
@@ -452,7 +452,7 @@
       "explain": "Highway Code Rule 186 and Rule 103 require early, clear approach signals.",
       "hc_rule": "186",
       "difficulty": 2,
-      "topic": "roundabouts"
+      "topic": "rules_of_the_road"
     },
     {
       "id": "qb_rbt_se_8",
@@ -468,7 +468,7 @@
       "explain": "Highway Code Rule 186 keeps the left signal on from approach through the first exit.",
       "hc_rule": "186",
       "difficulty": 2,
-      "topic": "roundabouts"
+      "topic": "rules_of_the_road"
     },
     {
       "id": "qb_rbt_ww_9",
@@ -484,7 +484,7 @@
       "explain": "Highway Code Rule 185 prevents head-on collisions by keeping all traffic clockwise.",
       "hc_rule": "185",
       "difficulty": 2,
-      "topic": "roundabouts"
+      "topic": "rules_of_the_road"
     },
     {
       "id": "qb_wx_wet_8",
@@ -500,7 +500,7 @@
       "explain": "Rule 227: light rain after dry weather lifts oil and dirt, making roads slippery.",
       "hc_rule": "227",
       "difficulty": 2,
-      "topic": "weather"
+      "topic": "safety_margins"
     },
     {
       "id": "qb_obs_lc_10",
@@ -516,7 +516,7 @@
       "explain": "Rule 133: To make each lane change carefully with fresh checks.",
       "hc_rule": "133",
       "difficulty": 2,
-      "topic": "lane_position"
+      "topic": "rules_of_the_road"
     },
     {
       "id": "qb_pos_dkl_9",
@@ -532,12 +532,12 @@
       "explain": "Rule 137: Follow overhead signs and road markings when they direct you into a lane.",
       "hc_rule": "137",
       "difficulty": 2,
-      "topic": "lane_position"
+      "topic": "rules_of_the_road"
     },
     {
       "id": "qb_rbt_sl_14",
       "rule": "GB.RBT.STAY_IN_LANE",
-      "topic": "roundabouts",
+      "topic": "rules_of_the_road",
       "question": "What is a spiral roundabout?",
       "options": [
         "A bridge over water",
@@ -564,7 +564,7 @@
       "explain": "Highway Code Rule 186 recommends the left-hand lane for straight ahead unless signs direct otherwise.",
       "hc_rule": "186",
       "difficulty": 2,
-      "topic": "roundabouts"
+      "topic": "rules_of_the_road"
     },
     {
       "id": "qb_rbt_mini_8",
@@ -580,7 +580,7 @@
       "explain": "Rule 188: Approach slowly, look around carefully, and yield if needed to stay safe.",
       "hc_rule": "188",
       "difficulty": 2,
-      "topic": "roundabouts"
+      "topic": "rules_of_the_road"
     },
     {
       "id": "qb_test_estop_9",
@@ -596,12 +596,12 @@
       "explain": "Rule 126: braking distance rises from 6 m at 20 mph to 24 m at 40 mph (four times).",
       "hc_rule": "126",
       "difficulty": 2,
-      "topic": "speed_and_space"
+      "topic": "safety_margins"
     },
     {
       "id": "qb_gw_17",
       "rule": "GB.JCT.GIVE_WAY",
-      "topic": "junctions",
+      "topic": "rules_of_the_road",
       "question": "A car on the main road is signalling left into your side road. What should you do?",
       "options": [
         "Turn right in front of it",
@@ -617,7 +617,7 @@
     {
       "id": "qb_h2_13",
       "rule": "GB.JCT.H2_PEDESTRIANS",
-      "topic": "vulnerable_users",
+      "topic": "vulnerable_road_users",
       "question": "Why should you look into the side road before you start turning?",
       "options": [
         "To read house numbers",
@@ -633,7 +633,7 @@
     {
       "id": "qb_ped_19",
       "rule": "GB.VRU.PASS_PEDESTRIAN",
-      "topic": "vulnerable_users",
+      "topic": "vulnerable_road_users",
       "question": "When passing horse riders in a country lane, what should you do?",
       "options": [
         "Speed past at 40 mph",
@@ -649,7 +649,7 @@
     {
       "id": "qb_box_20",
       "rule": "GB.JCT.BOX",
-      "topic": "junctions",
+      "topic": "rules_of_the_road",
       "question": "You are turning left through a box junction. When may you enter?",
       "options": [
         "Only when your exit road is clear",
@@ -665,7 +665,7 @@
     {
       "id": "qb_cyc_20",
       "rule": "GB.VRU.PASS_CYCLIST",
-      "topic": "vulnerable_users",
+      "topic": "vulnerable_road_users",
       "question": "What extra hazard happens when passing cyclists in strong side winds?",
       "options": [
         "Brakes stop working",
@@ -681,7 +681,7 @@
     {
       "id": "qb_gap_20",
       "rule": "GB.GAP.TWO_SECOND",
-      "topic": "speed_and_space",
+      "topic": "safety_margins",
       "question": "In fast motorway traffic, what is the minimum safe gap in dry conditions?",
       "options": [
         "One car length",
@@ -708,7 +708,7 @@
       "explain": "Highway Code Rule 103 stresses clear, unambiguous signals at all times.",
       "hc_rule": "103",
       "difficulty": 3,
-      "topic": "signals"
+      "topic": "rules_of_the_road"
     },
     {
       "id": "qb_spd_14",
@@ -724,12 +724,12 @@
       "explain": "Highway Code Rule 124 and 258 make red-ring gantry limits legally binding.",
       "hc_rule": "124",
       "difficulty": 3,
-      "topic": "speed_and_space"
+      "topic": "safety_margins"
     },
     {
       "id": "qb_tfg_16",
       "rule": "GB.JCT.TURN_FAR_GAP",
-      "topic": "junctions",
+      "topic": "rules_of_the_road",
       "question": "An oncoming driver flashes headlights at you while you wait to turn right. What does it mean?",
       "options": [
         "Their lights are broken",
@@ -745,7 +745,7 @@
     {
       "id": "qb_tla_16",
       "rule": "GB.TL.AMBER",
-      "topic": "traffic_lights",
+      "topic": "road_and_traffic_signs",
       "question": "You are right at the stop line at 30 mph with a tailgater behind when the light turns amber. What is safest?",
       "options": [
         "Reverse behind the line",
@@ -761,7 +761,7 @@
     {
       "id": "qb_tlr_12",
       "rule": "GB.TL.RED",
-      "topic": "traffic_lights",
+      "topic": "road_and_traffic_signs",
       "question": "An ambulance with flashing blue lights comes up behind you at a red light. Should you drive through the red light?",
       "options": [
         "Always race across the junction at full speed",
@@ -777,7 +777,7 @@
     {
       "id": "qb_zeb_20",
       "rule": "GB.XNG.ZEBRA",
-      "topic": "crossings",
+      "topic": "vulnerable_road_users",
       "question": "Who has priority at a parallel zebra crossing (with a cycle lane beside the stripes)?",
       "options": [
         "Pedestrians and cyclists crossing have priority over turning or approaching drivers",
@@ -804,7 +804,7 @@
       "explain": "Rule 133: Not weaving between lanes or cutting across other drivers.",
       "hc_rule": "133",
       "difficulty": 3,
-      "topic": "lane_position"
+      "topic": "rules_of_the_road"
     }
   ]
 }
