@@ -1,0 +1,44 @@
+# Who Goes First? Drawing Check (R94.5)
+
+One-line visual description of all 40 puzzles (`wgf_01`–`wgf_40`) for checking the box diagrams in the app.
+
+- **`wgf_01` (t_junction):** blue car on south arm (left lane) going left (signal left); grey car on west arm (left lane) going ahead.
+- **`wgf_02` (side_road):** blue car on south arm (left lane) going left (signal left); pedestrian on west arm (pavement lane) going cross.
+- **`wgf_03` (crossroads):** blue car on south arm (right lane) going right (signal right); grey car on north arm (left lane) going ahead.
+- **`wgf_04` (roundabout):** blue car on south arm (left lane) going ahead; bus on east arm (left lane) going right.
+- **`wgf_05` (mini_roundabout):** blue car on south arm (left lane) going ahead; cyclist on east arm (left lane) going right.
+- **`wgf_06` (narrow_road_parked_cars):** blue car on south arm (left lane) going ahead; grey car on north arm (left lane) going ahead.
+- **`wgf_07` (zebra):** blue car on south arm (left lane) going ahead; pedestrian on west arm (pavement lane) going cross.
+- **`wgf_08` (lights_out_of_order):** blue car on south arm (left lane) going ahead; grey car on east arm (left lane) going ahead.
+- **`wgf_09` (crossroads):** blue car on south arm (left lane) going ahead; ambulance on west arm (left lane) going ahead (signal blue_lights).
+- **`wgf_10` (side_road):** blue car on south arm (left lane) going left (signal left); cyclist on south arm (left lane) going ahead.
+- **`wgf_11` (t_junction):** blue car on south arm (right lane) going right (signal right); grey car on west arm (left lane) going right (signal left).
+- **`wgf_12` (roundabout):** blue car on south arm (left lane) going ahead; lorry on north arm (left lane) going left (signal left).
+- **`wgf_13` (narrow_road_parked_cars):** blue car on south arm (left lane) going ahead; lorry on north arm (left lane) going ahead.
+- **`wgf_14` (zebra):** blue car on south arm (left lane) going ahead; pedestrian on east arm (pavement lane) going cross.
+- **`wgf_15` (crossroads):** blue car on south arm (right lane) going right (signal right); grey car on north arm (right lane) going right (signal right).
+- **`wgf_16` (mini_roundabout):** blue car on south arm (left lane) going ahead; grey car on east arm (left lane) going ahead; bus on north arm (left lane) going ahead.
+- **`wgf_17` (side_road):** blue car on south arm (right lane) going right (signal right); pedestrian on east arm (pavement lane) going cross.
+- **`wgf_18` (t_junction):** blue car on south arm (left lane) going ahead; bus on south arm (left lane) going ahead (signal right).
+- **`wgf_19` (lights_out_of_order):** blue car on south arm (left lane) going ahead; pedestrian on west arm (pavement lane) going cross.
+- **`wgf_20` (roundabout):** blue car on south arm (right lane) going left (signal left); cyclist on south arm (left lane) going ahead.
+- **`wgf_21` (side_road):** blue car on south arm (right lane) going right (signal right); pedestrian on east arm (pavement lane) going cross.
+- **`wgf_22` (t_junction):** red bus on south arm (left lane) going ahead (signal right); grey car on south arm (left lane) going ahead.
+- **`wgf_23` (crossroads):** ambulance on east arm (left lane) going ahead (signal flashing); blue car on south arm (left lane) going ahead.
+- **`wgf_24` (crossroads):** blue car on south arm (right lane) going right (signal right); grey car on north arm (right lane) going right (signal right).
+- **`wgf_25` (roundabout):** cyclist on west arm (left lane) going ahead; blue car on south arm (left lane) going ahead.
+- **`wgf_26` (narrow_road_parked_cars):** blue car on south arm (middle lane) going ahead; grey car on north arm (left lane) going ahead.
+- **`wgf_27` (crossroads):** blue car on south arm (right lane) going right (signal right); grey car on north arm (left lane) going ahead.
+- **`wgf_28` (t_junction):** blue car on south arm (left lane) going left (signal left); grey car on west arm (left lane) going ahead.
+- **`wgf_29` (zebra):** pedestrian on west arm (pavement lane) going cross; blue car on south arm (left lane) going ahead.
+- **`wgf_30` (mini_roundabout):** blue car on south arm (left lane) going ahead; grey car on west arm (left lane) going ahead.
+- **`wgf_31` (t_junction):** blue car on south arm (right lane) going right (signal right); grey car on north arm (left lane) going ahead.
+- **`wgf_32` (side_road):** blue car on south arm (left lane) going left (signal left); cyclist on south arm (left lane) going ahead.
+- **`wgf_33` (lights_out_of_order):** blue car on south arm (left lane) going ahead; grey car on east arm (left lane) going ahead.
+- **`wgf_34` (narrow_road_parked_cars):** blue car on south arm (left lane) going ahead; grey car on north arm (left lane) going ahead.
+- **`wgf_35` (roundabout):** blue car on south arm (left lane) going ahead; grey car on north arm (left lane) going ahead.
+- **`wgf_36` (crossroads):** blue car on south arm (right lane) going right (signal right); pedestrian on east arm (pavement lane) going cross.
+- **`wgf_37` (t_junction):** blue car on south arm (right lane) going right (signal right); cyclist on east arm (left lane) going ahead.
+- **`wgf_38` (crossroads):** fire engine on west arm (left lane) going ahead (signal flashing); blue car on south arm (right lane) going right (signal right).
+- **`wgf_39` (mini_roundabout):** blue car on south arm (right lane) going right (signal right); grey car on east arm (left lane) going ahead.
+- **`wgf_40` (zebra):** grey car on south arm (left lane) going ahead; blue car on south arm (left lane) going ahead.

@@ -12,7 +12,7 @@
     "questions": {
       "type": "array",
       "minItems": 2,
-      "maxItems": 4,
+      "maxItems": 8,
       "items": { "$ref": "#/$defs/question" }
     }
   },
@@ -34,6 +34,8 @@
         "explanation": { "type": "string", "minLength": 1 },
         "ruleId": { "type": "string", "pattern": "^GB\\.[A-Z]+\\.[A-Z0-9_]+$" },
         "diagram": { "type": "string", "minLength": 1 },
+        "difficulty": { "type": "integer", "minimum": 1, "maximum": 3 },
+        "hcRule": { "type": "string", "minLength": 1 },
         "topic": {
           "enum": [
             "alertness",

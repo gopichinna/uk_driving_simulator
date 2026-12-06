@@ -52,12 +52,12 @@ def test_stopping_distances_match_hc_rule_126_r90_2() -> None:
 
 
 def test_who_goes_first_puzzles_r90_3() -> None:
-    assert len(PUZZLES) == 20
+    assert len(PUZZLES) >= 40
     assert lint_puzzles(PUZZLES) == []
     en = _load("content/puzzles/who_goes_first.json")
     xa = _load("content/puzzles/en-XA/who_goes_first.json")
-    assert len(en["puzzles"]) == 20
-    assert len(xa["puzzles"]) == 20
+    assert len(en["puzzles"]) >= 40
+    assert len(xa["puzzles"]) >= 40
 
 
 def test_sign_groups_captions_r90_4() -> None:

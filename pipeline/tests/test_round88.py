@@ -54,7 +54,7 @@ def test_eight_stage_tests_and_quizzes_r88_3() -> None:
         qf = LESSONS_DIR / "stage_tests" / f"stage_{s}_quiz.json"
         assert qf.is_file()
         qdoc = json.loads(qf.read_text(encoding="utf-8"))
-        assert len(qdoc["questions"]) == 10
+        assert len(qdoc["questions"]) >= 8
         st_entry = next(x for x in prog["stages"] if x["stage"] == s)
         assert st_entry.get("stageTestId") == f"gb-s{s}-{order}-stage-test"
 

@@ -8,19 +8,13 @@ import shutil
 from typing import Any
 
 from ltl_pipeline.pseudolocale import pseudolocalise
-from ltl_pipeline.readability import (
-    DEFAULT_GLOSSARY,
-    check_text_readability,
-    extract_glossary_abbreviations,
-    load_banned_phrases,
-    load_jargon_phrases,
-)
 from ltl_pipeline.schema import (
     REPO_ROOT,
     validate_lesson_file,
     validate_quiz_file,
     validate_scenario_file,
 )
+from ltl_pipeline.stage_questions_data import STAGE_QUESTIONS
 
 LESSONS_DIR = REPO_ROOT / "content" / "lessons" / "gb"
 SCENARIOS_DIR = REPO_ROOT / "content" / "scenarios" / "gb"
@@ -59,36 +53,6 @@ def _stage_rules(stage: int, prog: dict[str, Any], lesson_by_id: dict[str, dict[
                         seen.add(r)
                         rules.append(r)
     return rules[:6] or ["GB.POS.KEEP_LEFT", "GB.SPD.OVER_LIMIT"]
-
-
-def _pick_10_questions(topic: str) -> list[dict[str, Any]]:
-    candidates: list[dict[str, Any]] = []
-    primary = THEORY_DIR / f"{topic}.json"
-    if primary.is_file():
-        candidates.extend(json.loads(primary.read_text(encoding="utf-8")).get("questions", []))
-    for fp in sorted(THEORY_DIR.glob("*.json")):
-        if fp.name in ("knowledge_cards.json", "sign_order.json", "fault_to_study.json"):
-            continue
-        if len(candidates) >= 60:
-            break
-        candidates.extend(json.loads(fp.read_text(encoding="utf-8")).get("questions", []))
-
-    banned = load_banned_phrases()
-    jargon = load_jargon_phrases()
-    allowed = extract_glossary_abbreviations(json.loads(DEFAULT_GLOSSARY.read_text(encoding="utf-8")))
-
-    clean: list[dict[str, Any]] = []
-    for q in candidates:
-        texts = [q.get("question", ""), q.get("reason", ""), *q.get("options", [])]
-        blob = " ".join(texts)
-        if "ABS" in blob or "major road" in blob.lower() or "caravan" in blob.lower():
-            continue
-        if any(check_text_readability(t, topic, banned, allowed, 15, jargon) for t in texts):
-            continue
-        clean.append(q)
-        if len(clean) >= 10:
-            break
-    return clean[:10]
 
 
 def _write_badge(lesson_id: str, stage: int, ref_lesson_id: str) -> None:
@@ -158,7 +122,14 @@ def generate_stage_tests() -> int:
             sc_path.write_text(json.dumps(sc_doc, indent=2) + "\n", encoding="utf-8")
             validate_scenario_file(sc_path)
 
-        quiz_qs = _pick_10_questions(spec["topic"])
+        quiz_qs = [
+            {
+                "id": f"q_st{stage}_{idx + 1}",
+                **q,
+                "ruleIds": [q["ruleId"]],
+            }
+            for idx, q in enumerate(STAGE_QUESTIONS[stage])
+        ]
         quiz_doc = {
             "stage": stage,
             "lessonId": lesson_id,
@@ -174,15 +145,18 @@ def generate_stage_tests() -> int:
             "lessonId": lesson_id,
             "questions": [
                 {
-                    "id": f"q_st{stage}_{idx + 1}",
+                    "id": q["id"],
                     "question": q["question"],
-                    "options": q["options"][:3] if len(q["options"]) > 3 and q["answer"] < 3 else q["options"],
+                    "options": q["options"],
                     "answerIndex": q["answer"],
                     "explanation": q["reason"],
-                    "ruleId": stage_rules[0],
-                    "topic": spec["quizTopic"],
+                    "ruleId": q["ruleId"],
+                    "difficulty": q["difficulty"],
+                    "hcRule": q["hcRule"],
+                    "topic": q["topic"],
+                    **({"diagram": q["diagram"]} if "diagram" in q else {}),
                 }
-                for idx, q in enumerate(quiz_qs[:4])
+                for q in quiz_qs
             ],
         }
         qpath = QUIZ_DIR / f"{lesson_id}.json"

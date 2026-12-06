@@ -1,187 +1,153 @@
 {
   "stage": 7,
   "lessonId": "gb-s7-60-stage-test",
-  "questionCount": 10,
+  "questionCount": 8,
   "questions": [
     {
-      "id": "tc_wn_1",
-      "question": "How much following distance should you leave in wet weather?",
+      "id": "q_st7_1",
+      "question": "Which lights must you use at night on unlit roads?",
       "options": [
-        "At least four seconds (double the dry gap)",
-        "Two seconds",
-        "One second",
-        "One car length"
-      ],
-      "answer": 0,
-      "reason": "Rule 126: Double your following distance to four seconds in the wet.",
-      "ruleIds": [
-        "GB.DST.TWO_SECONDS"
-      ],
-      "hcRule": "126",
-      "difficulty": 1,
-      "topic": "safety_margins"
-    },
-    {
-      "id": "tc_wn_2",
-      "question": "When must you switch on headlights in reduced visibility?",
-      "options": [
-        "Never in built-up areas",
-        "When visibility drops below 100 metres, or at night",
-        "Only after midnight",
-        "Only on motorways"
-      ],
-      "answer": 1,
-      "reason": "Rule 226: Use headlights when you cannot see for more than 100 metres.",
-      "ruleIds": [
-        "GB.WX.LIGHTS_REDUCED_VIS"
-      ],
-      "hcRule": "226",
-      "difficulty": 2,
-      "topic": "safety_margins"
-    },
-    {
-      "id": "tc_wn_3",
-      "question": "When may you use front or rear fog lights?",
-      "options": [
-        "Every night on country roads",
-        "In queues of slow city traffic",
-        "Only when visibility is seriously reduced below 100 metres",
-        "Whenever it is raining lightly"
-      ],
-      "answer": 2,
-      "reason": "Rule 236: Only use fog lights when visibility is under 100 metres.",
-      "ruleIds": [
-        "GB.WX.FOG_LIGHTS_MISUSE"
-      ],
-      "hcRule": "236",
-      "difficulty": 3,
-      "topic": "safety_margins"
-    },
-    {
-      "id": "tc_wn_4",
-      "question": "What must you do with fog lights as soon as visibility improves?",
-      "options": [
-        "Leave rear fog lights on until home",
-        "Switch to full beam instead",
-        "Keep front fog lights on in town",
-        "Switch them off straight away"
-      ],
-      "answer": 3,
-      "reason": "Rule 236: Switch fog lights off once visibility improves to avoid dazzle.",
-      "ruleIds": [
-        "GB.WX.FOG_LIGHTS_MISUSE"
-      ],
-      "hcRule": "236",
-      "difficulty": 1,
-      "topic": "safety_margins"
-    },
-    {
-      "id": "tc_wn_5",
-      "question": "What should your speed allow you to do in thick fog?",
-      "options": [
-        "Stop well within the distance you can see clearly",
-        "Match the speed of the car behind",
-        "Keep at the posted speed limit",
-        "Follow close to the tail lights ahead"
-      ],
-      "answer": 0,
-      "reason": "Rule 235: Always drive so you can stop within your sight distance.",
-      "ruleIds": [
-        "GB.WX.FOG_STOPPING"
-      ],
-      "hcRule": "235",
-      "difficulty": 2,
-      "topic": "safety_margins"
-    },
-    {
-      "id": "tc_wn_6",
-      "question": "When driving at night with oncoming traffic ahead, which lights should you use?",
-      "options": [
+        "Headlights (dipped when traffic is near)",
         "Sidelights only",
-        "Dipped headlights",
-        "Full-beam headlights",
         "Hazard warning lights"
       ],
-      "answer": 1,
-      "reason": "Rule 114: Dip your headlights so you do not dazzle oncoming drivers.",
-      "ruleIds": [
-        "GB.WX.LIGHTS_REDUCED_VIS"
-      ],
-      "hcRule": "114",
-      "difficulty": 3,
-      "topic": "safety_margins"
-    },
-    {
-      "id": "tc_wn_7",
-      "question": "When following closely behind another vehicle at night, which headlights should you use?",
-      "options": [
-        "Rear fog lights",
-        "No headlights",
-        "Dipped headlights",
-        "Full-beam headlights"
-      ],
-      "answer": 2,
-      "reason": "Rule 114: Use dipped headlights behind another vehicle to avoid dazzle.",
-      "ruleIds": [
-        "GB.WX.LIGHTS_REDUCED_VIS"
-      ],
-      "hcRule": "114",
+      "answer": 0,
+      "reason": "Rule 113 says to use headlights at night; dip them for other road users.",
+      "ruleId": "GB.WX.LIGHTS_REDUCED_VIS",
+      "hcRule": "113",
       "difficulty": 1,
-      "topic": "safety_margins"
-    },
-    {
-      "id": "tc_wn_8",
-      "question": "Why should you not chase the tail lights of the car ahead in fog?",
-      "options": [
-        "Tail lights are only used on motorways",
-        "It uses more fuel",
-        "It dims your headlights",
-        "They give a false sense of speed and distance"
-      ],
-      "answer": 3,
-      "reason": "Rule 235: Do not hang onto tail lights in fog; keep a safe gap.",
+      "topic": "safety_and_your_vehicle",
+      "diagram": "content/lessons/gb/diagrams/gb-s7-21-night-dipped-headlights.png",
       "ruleIds": [
-        "GB.WX.FOG_STOPPING"
-      ],
-      "hcRule": "235",
-      "difficulty": 2,
-      "topic": "safety_margins"
+        "GB.WX.LIGHTS_REDUCED_VIS"
+      ]
     },
     {
-      "id": "tc_wn_9",
-      "question": "How do stopping distances change on icy roads compared with dry roads?",
+      "id": "q_st7_2",
+      "question": "How much following distance should you leave behind the vehicle ahead on a wet road?",
       "options": [
-        "They can be up to ten times longer",
-        "They stay about the same",
-        "They are slightly shorter",
-        "They double at most"
+        "At least four seconds (double the dry gap)",
+        "Two seconds, the same as dry roads",
+        "One second so spray stays behind"
       ],
       "answer": 0,
-      "reason": "Rule 230: Stopping distances can be ten times greater in ice and snow.",
+      "reason": "Rule 126 says to double your following gap to four seconds in wet weather.",
+      "ruleId": "GB.GAP.TWO_SECOND",
+      "hcRule": "126",
+      "difficulty": 1,
+      "topic": "safety_margins",
+      "diagram": "content/lessons/gb/diagrams/gb-s7-22-rain-stopping-distances.png",
       "ruleIds": [
-        "GB.DST.TWO_SECONDS"
-      ],
-      "hcRule": "230",
-      "difficulty": 3,
-      "topic": "safety_margins"
+        "GB.GAP.TWO_SECOND"
+      ]
     },
     {
-      "id": "tc_wn_10",
-      "question": "If you feel the car aquaplaning in heavy surface water, what should you do?",
+      "id": "q_st7_3",
+      "question": "When may you switch on front or rear fog lights?",
       "options": [
-        "Accelerate to clear the water",
-        "Ease off the accelerator and hold the steering steady",
-        "Brake hard immediately",
-        "Turn the wheel sharply left and right"
+        "Only when visibility drops below 100 metres",
+        "In any light rain",
+        "Whenever it is dark"
       ],
-      "answer": 1,
-      "reason": "Rule 227: Ease off the accelerator gently if tyres lose grip in water.",
+      "answer": 0,
+      "reason": "Rule 226 allows fog lights only when visibility is under 100 metres.",
+      "ruleId": "GB.WX.FOG_LIGHTS_MISUSE",
+      "hcRule": "226",
+      "difficulty": 1,
+      "topic": "safety_and_your_vehicle",
       "ruleIds": [
-        "GB.WX.LIGHTS_REDUCED_VIS"
+        "GB.WX.FOG_LIGHTS_MISUSE"
+      ]
+    },
+    {
+      "id": "q_st7_4",
+      "question": "What must you do with fog lights once visibility exceeds 100 metres?",
+      "options": [
+        "Switch them off right away",
+        "Leave rear fog lights on until home",
+        "Switch to main beam"
       ],
+      "answer": 0,
+      "reason": "Turn fog lights off when clear so they do not dazzle drivers behind.",
+      "ruleId": "GB.WX.FOG_LIGHTS_MISUSE",
+      "hcRule": "236",
+      "difficulty": 1,
+      "topic": "attitude",
+      "ruleIds": [
+        "GB.WX.FOG_LIGHTS_MISUSE"
+      ]
+    },
+    {
+      "id": "q_st7_5",
+      "question": "In icy weather, how much longer can your stopping distance be compared with dry roads?",
+      "options": [
+        "Up to ten times longer",
+        "Twice as long",
+        "About the same with modern tyres"
+      ],
+      "answer": 0,
+      "reason": "Rule 230 warns that stopping distances can be ten times longer on ice.",
+      "ruleId": "GB.SPD.APPROPRIATE",
+      "hcRule": "230",
+      "difficulty": 2,
+      "topic": "safety_margins",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE"
+      ]
+    },
+    {
+      "id": "q_st7_6",
+      "question": "When driving in heavy rain during the day, why should you use dipped headlights?",
+      "options": [
+        "So other drivers can see you through spray",
+        "To dry the windscreen faster",
+        "Because main beam is illegal in rain"
+      ],
+      "answer": 0,
+      "reason": "Dipped headlights make your car easier to see in spray and rain.",
+      "ruleId": "GB.WX.LIGHTS_REDUCED_VIS",
       "hcRule": "227",
       "difficulty": 1,
-      "topic": "safety_margins"
+      "topic": "safety_and_your_vehicle",
+      "ruleIds": [
+        "GB.WX.LIGHTS_REDUCED_VIS"
+      ]
+    },
+    {
+      "id": "q_st7_7",
+      "question": "An oncoming driver dazzles you with full-beam headlights. What should you do?",
+      "options": [
+        "Slow down or stop and look toward the left kerb",
+        "Flash full beam back continuously",
+        "Close your eyes until they pass"
+      ],
+      "answer": 0,
+      "reason": "Rule 115 says slow down or stop if dazzled; never stare into bright lights.",
+      "ruleId": "GB.WX.LIGHTS_REDUCED_VIS",
+      "hcRule": "115",
+      "difficulty": 2,
+      "topic": "hazard_awareness",
+      "ruleIds": [
+        "GB.WX.LIGHTS_REDUCED_VIS"
+      ]
+    },
+    {
+      "id": "q_st7_8",
+      "question": "In dense fog, why should you not follow tail lights ahead closely?",
+      "options": [
+        "They may be going too fast or stop suddenly",
+        "Tail lights reflect off wet windscreens",
+        "Fog lights drain your battery"
+      ],
+      "answer": 0,
+      "reason": "Keep a safe gap in fog; never rely on the car ahead's speed.",
+      "ruleId": "GB.GAP.TWO_SECOND",
+      "hcRule": "235",
+      "difficulty": 2,
+      "topic": "safety_margins",
+      "ruleIds": [
+        "GB.GAP.TWO_SECOND"
+      ]
     }
   ]
 }

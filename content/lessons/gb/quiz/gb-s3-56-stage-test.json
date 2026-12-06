@@ -4,56 +4,125 @@
   "questions": [
     {
       "id": "q_st3_1",
-      "question": "In Great Britain, which way do you travel around a roundabout?",
+      "question": "Which way does traffic travel around a roundabout in Great Britain?",
       "options": [
         "Clockwise",
-        "Anticlockwise",
-        "Either way on quiet roads"
+        "Anti-clockwise",
+        "Either way on mini-roundabouts"
       ],
       "answerIndex": 0,
-      "explanation": "Rule 185: Always go clockwise around roundabouts in the UK.",
-      "ruleId": "GB.RBT.MINI",
-      "topic": "rules_of_the_road"
+      "explanation": "Keep left on approach and travel clockwise around every GB roundabout.",
+      "ruleId": "GB.RBT.GIVE_WAY_RIGHT",
+      "difficulty": 1,
+      "hcRule": "185",
+      "topic": "rules_of_the_road",
+      "diagram": "content/lessons/gb/diagrams/gb-s3-11-roundabout-give-way.png"
     },
     {
       "id": "q_st3_2",
-      "question": "Who must you give way to when entering a roundabout?",
+      "question": "Which lane and signal should you use for the first exit left?",
       "options": [
-        "Vehicles behind you",
-        "Traffic approaching from your right",
-        "Traffic approaching from your left"
+        "Left lane and signal left",
+        "Right lane and signal left",
+        "Left lane with no signal"
       ],
-      "answerIndex": 1,
-      "explanation": "Rule 185: Give priority to traffic approaching from your right.",
-      "ruleId": "GB.RBT.MINI",
-      "topic": "rules_of_the_road"
+      "answerIndex": 0,
+      "explanation": "Approach in the left lane and signal left for the first exit.",
+      "ruleId": "GB.RBT.APPROACH_LANE",
+      "difficulty": 1,
+      "hcRule": "186",
+      "topic": "rules_of_the_road",
+      "diagram": "content/lessons/gb/diagrams/gb-s3-12-roundabout-lanes-signals.png"
     },
     {
       "id": "q_st3_3",
-      "question": "Which lane and signal should you use to take the first exit left?",
+      "question": "When going straight ahead at a standard two-lane roundabout, when do you signal left?",
       "options": [
-        "Left lane with no signal at all",
-        "Middle lane with hazard lights",
-        "Left lane with a left signal on approach"
+        "Just after passing the exit before yours",
+        "Before you reach the give-way line",
+        "Only after you leave the roundabout"
       ],
-      "answerIndex": 2,
-      "explanation": "Rule 186: Approach in the left lane and signal left.",
-      "ruleId": "GB.RBT.MINI",
+      "answerIndex": 0,
+      "explanation": "Signal left as you pass the exit before the one you want.",
+      "ruleId": "GB.RBT.SIGNAL_EXIT",
+      "difficulty": 2,
+      "hcRule": "186",
       "topic": "rules_of_the_road"
     },
     {
       "id": "q_st3_4",
-      "question": "When going straight ahead at a two-lane roundabout, when do you signal left?",
+      "question": "Who must you give way to when waiting at a roundabout give-way line?",
       "options": [
-        "Before entering the roundabout",
-        "Never when going straight ahead",
-        "Only after leaving the roundabout",
-        "Just after passing the exit before yours"
+        "Traffic coming from your right",
+        "Traffic waiting on your left",
+        "Only buses and lorries"
       ],
-      "answerIndex": 3,
-      "explanation": "Rule 186: Signal left after passing the exit before the one you want.",
-      "ruleId": "GB.RBT.MINI",
+      "answerIndex": 0,
+      "explanation": "Give way to traffic approaching from your right on the roundabout.",
+      "ruleId": "GB.RBT.GIVE_WAY_RIGHT",
+      "difficulty": 1,
+      "hcRule": "185",
       "topic": "rules_of_the_road"
+    },
+    {
+      "id": "q_st3_5",
+      "question": "How should you drive around a painted mini-roundabout?",
+      "options": [
+        "Drive around the painted circle, not over it",
+        "Drive straight across the paint",
+        "Turn anti-clockwise if turning right"
+      ],
+      "answerIndex": 0,
+      "explanation": "Treat a mini-roundabout like a normal roundabout and avoid driving over the circle.",
+      "ruleId": "GB.RBT.MINI",
+      "difficulty": 2,
+      "hcRule": "188",
+      "topic": "rules_of_the_road"
+    },
+    {
+      "id": "q_st3_6",
+      "question": "A cyclist is in the left lane on a roundabout. What should you do?",
+      "options": [
+        "Hold back and never cut across them",
+        "Speed up to exit in front of them",
+        "Sound your horn to move them left"
+      ],
+      "answerIndex": 0,
+      "explanation": "Give cyclists plenty of room on roundabouts and never cut across their path.",
+      "ruleId": "GB.RBT.CYCLISTS",
+      "difficulty": 2,
+      "hcRule": "187",
+      "topic": "vulnerable_road_users"
+    },
+    {
+      "id": "q_st3_7",
+      "question": "On a two-lane roundabout, you want the third exit to the right. Which lane should you pick?",
+      "options": [
+        "The right-hand lane with a right signal",
+        "The left-hand lane with no signal",
+        "Either lane if moving slowly"
+      ],
+      "answerIndex": 0,
+      "explanation": "Use the right-hand lane and signal right when turning right.",
+      "ruleId": "GB.RBT.STAY_IN_LANE",
+      "difficulty": 2,
+      "hcRule": "186",
+      "topic": "rules_of_the_road"
+    },
+    {
+      "id": "q_st3_8",
+      "question": "Why should you stay in your marked lane while circling a multi-lane roundabout?",
+      "options": [
+        "Drifting across lanes risks hitting traffic beside you",
+        "Because steering is locked on roundabouts",
+        "To save tyre wear"
+      ],
+      "answerIndex": 0,
+      "explanation": "Follow your lane markings and check mirrors before moving out to exit.",
+      "ruleId": "GB.RBT.STAY_IN_LANE",
+      "difficulty": 2,
+      "hcRule": "186",
+      "topic": "alertness"
     }
   ]
 }
