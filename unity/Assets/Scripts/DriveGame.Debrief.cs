@@ -11,7 +11,7 @@ namespace LToLocal.Game
     /// </summary>
     public sealed partial class DriveGame
     {
-        private enum Mode { Driving, Debrief, Replay, Settings, LessonMenu, LearnCard, ScenarioDone, Quiz, LessonDone, TheoryMenu, Theory, TheoryReview, TheoryResult, TheoryWrong, RulesList, RuleCard, Help, TextPage, FirstRun, SignsHome, SignList, SignCard, TestSheet, HazardMenu, HazardPlay, HazardResult, PreTest, Flash, HcHome, HcList, HcRule, KnowledgeList }
+        private enum Mode { Driving, Debrief, Replay, Settings, LessonMenu, LearnCard, ScenarioDone, Quiz, LessonDone, TheoryMenu, Theory, TheoryReview, TheoryResult, TheoryWrong, RulesList, RuleCard, Help, TextPage, FirstRun, SignsHome, SignList, SignCard, TestSheet, HazardMenu, HazardPlay, HazardResult, PreTest, Flash, HcHome, HcList, HcRule, KnowledgeList, PracticeNext }
         private Mode _mode = Mode.Driving;
 
         private readonly DriveRecorder _recorder = new DriveRecorder();
@@ -177,6 +177,7 @@ namespace LToLocal.Game
                 case Mode.HcList: DrawHcList(W, H); break;
                 case Mode.HcRule: DrawHcRule(W, H); break;
                 case Mode.KnowledgeList: DrawKnowledgeList(W, H); break;
+                case Mode.PracticeNext: DrawPracticeNext(W, H); break;
             }
         }
 
@@ -287,6 +288,7 @@ namespace LToLocal.Game
                 if (GUI.Button(new Rect(W * 0.5f - bw / 2, by, bw, bh), Ui.Get("nav.back_to_lessons", "Back to lessons"), _buttonStyle)) { _mockDebrief = false; LessonSession.End(); SetMode(Mode.Driving); ResetDrive(); OpenLessonMenu(); }
                 return;
             }
+            if (_summary.Groups.Count > 0 && GUI.Button(new Rect(W * 0.5f - bw * 2.1f, by, bw, bh), "Practise next", _buttonStyle)) OpenPracticeNext(Mode.Debrief);
             if (GUI.Button(new Rect(W * 0.5f - bw - W * 0.01f, by, bw, bh), Ui.Get("debrief.drive_again", "Drive again"), _buttonStyle)) { SetMode(Mode.Driving); ResetDrive(); }
             if (GUI.Button(new Rect(W * 0.5f + W * 0.01f, by, bw, bh), Ui.Get("debrief.keep_driving", "Keep driving"), _buttonStyle)) SetMode(Mode.Driving);
         }

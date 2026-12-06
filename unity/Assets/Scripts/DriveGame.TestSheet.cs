@@ -7,6 +7,8 @@ namespace LToLocal.Game
     public sealed partial class DriveGame
     {
         private Vector2 _sheetScroll;
+        private ExaminerFeedback _feedback;
+        private ExaminerFeedback Feedback => _feedback ??= Load("Content/feedback_templates", ExaminerFeedback.FromJson, ExaminerFeedback.Empty);
         private Mode _ruleCardReturn = Mode.RulesList;
 
         private void OpenTestSheet()
@@ -38,7 +40,7 @@ namespace LToLocal.Game
             GUI.color = Color.white;
             y += H * 0.055f;
 
-            float rowH = H * 0.075f;
+            float rowH = H * 0.13f;
             var view = new Rect(x, y, w, H * 0.8f - y);
             _touchScrollRect = view;
             if (sheet.Rows.Count == 0)
@@ -60,12 +62,15 @@ namespace LToLocal.Game
                         SetMode(Mode.RuleCard);
                     }
                     float cn = cName - 30;
-                    GUI.Label(new Rect(rect.x + 8, rect.y, cn, rowH), r.Label, _textStyle);
-                    GUI.Label(new Rect(rect.x + cn, rect.y, cD, rowH), r.Driving > 0 ? r.Driving.ToString() : "-", _textStyle);
+                    GUI.Label(new Rect(rect.x + 8, rect.y, cn, rowH * 0.5f), r.Label, _textStyle);
+                    // The examiner's comment on this category, picked for the worst mark in it.
+                    string comment = Feedback.For(r.CategoryId, r.Serious + r.Dangerous > 0 ? Severity.Serious : Severity.Driving, _summary.Groups.Count + i);
+                    if (comment.Length > 0) GUI.Label(new Rect(rect.x + 8, rect.y + rowH * 0.45f, cn, rowH * 0.55f), comment, _smallStyle);
+                    GUI.Label(new Rect(rect.x + cn, rect.y, cD, rowH * 0.5f), r.Driving > 0 ? r.Driving.ToString() : "-", _textStyle);
                     GUI.color = r.Serious > 0 ? new Color(1f, 0.65f, 0.3f) : Color.white;
-                    GUI.Label(new Rect(rect.x + cn + cD, rect.y, cS, rowH), r.Serious > 0 ? r.Serious.ToString() : "-", _textStyle);
+                    GUI.Label(new Rect(rect.x + cn + cD, rect.y, cS, rowH * 0.5f), r.Serious > 0 ? r.Serious.ToString() : "-", _textStyle);
                     GUI.color = r.Dangerous > 0 ? new Color(1f, 0.35f, 0.5f) : Color.white;
-                    GUI.Label(new Rect(rect.x + cn + cD + cS, rect.y, cX, rowH), r.Dangerous > 0 ? r.Dangerous.ToString() : "-", _textStyle);
+                    GUI.Label(new Rect(rect.x + cn + cD + cS, rect.y, cX, rowH * 0.5f), r.Dangerous > 0 ? r.Dangerous.ToString() : "-", _textStyle);
                     GUI.color = Color.white;
                 }
                 GUI.EndScrollView();
@@ -73,7 +78,8 @@ namespace LToLocal.Game
 
             GUI.Label(new Rect(x, H * 0.81f, w, H * 0.06f), $"Total: {sheet.Driving} driving, {sheet.Serious} serious, {sheet.Dangerous} dangerous   ·   tap a row to learn the rule", _smallStyle);
             float bw = W * 0.22f, bh = H * 0.09f;
-            if (GUI.Button(new Rect(W * 0.5f - bw / 2, H - bh - H * 0.03f, bw, bh), Ui.Get("nav.back", "Back"), _buttonStyle)) SetMode(Mode.Debrief);
+            if (GUI.Button(new Rect(W * 0.5f - bw * 1.6f, H - bh - H * 0.03f, bw, bh), Ui.Get("nav.back", "Back"), _buttonStyle)) SetMode(Mode.Debrief);
+            if (GUI.Button(new Rect(W * 0.5f - bw * 0.4f, H - bh - H * 0.03f, bw * 1.8f, bh), "Practise this next", _buttonStyle)) OpenPracticeNext(Mode.TestSheet);
         }
     }
 }
