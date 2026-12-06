@@ -45,7 +45,8 @@
             "type": "array",
             "items": { "type": "string", "minLength": 1 }
           },
-          "status": { "enum": ["driven", "taught", "theory_only", "none"] }
+          "status": { "enum": ["driven", "taught", "theory_only", "none"] },
+          "diagram": { "type": "string", "minLength": 1 }
         }
       }
     },
@@ -64,7 +65,8 @@
           "summary": { "type": "string", "minLength": 5 },
           "topic": { "$ref": "#/$defs/topicEnum" },
           "url": { "type": "string", "pattern": "^https://www\\.gov\\.uk/guidance/the-highway-code/annex-" },
-          "status": { "enum": ["driven", "taught", "theory_only", "none"] }
+          "status": { "enum": ["driven", "taught", "theory_only", "none"] },
+          "diagram": { "type": "string", "minLength": 1 }
         }
       }
     }

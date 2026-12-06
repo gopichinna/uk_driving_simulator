@@ -12,15 +12,15 @@ Maps all 307 numbered Highway Code rules (`content/countries/gb/hc_rules.json`) 
 | Rules for cyclists (59 to 82) | 24 | 0 | 0 | 7 | 17 | 0 | 0 | 0 -> 14 | low |
 | Rules for motorcyclists (83 to 88) | 6 | 0 | 0 | 0 | 6 | 0 | 0 | 0 -> 0 | low |
 | Rules for drivers and motorcyclists (89 to 102) | 14 | 0 | 10 | 4 | 0 | 7 | 1 | 2 -> 36 | high |
-| General rules, techniques and advice for all drivers and riders (103 to 158) | 56 | 7 | 23 | 26 | 0 | 12 | 15 | 514 -> 590 | high |
+| General rules, techniques and advice for all drivers and riders (103 to 158) | 56 | 7 | 23 | 26 | 0 | 12 | 15 | 524 -> 600 | high |
 | Using the road (159 to 203) | 45 | 18 | 19 | 8 | 0 | 19 | 18 | 431 -> 471 | high |
 | Road users requiring extra care (204 to 225) | 22 | 1 | 14 | 7 | 0 | 5 | 11 | 102 -> 118 | high |
-| Driving in adverse weather conditions (226 to 237) | 12 | 0 | 11 | 1 | 0 | 5 | 5 | 43 -> 49 | high |
+| Driving in adverse weather conditions (226 to 237) | 12 | 0 | 11 | 1 | 0 | 5 | 5 | 44 -> 50 | high |
 | Waiting and parking (238 to 252) | 15 | 1 | 6 | 8 | 0 | 6 | 3 | 54 -> 86 | low |
 | Motorways (253 to 274) | 22 | 0 | 15 | 7 | 0 | 0 | 7 | 102 -> 124 | high |
 | Breakdowns and incidents (275 to 287) | 13 | 0 | 8 | 5 | 0 | 5 | 1 | 9 -> 33 | high |
 | Road works, level crossings and tramways (288 to 307) | 20 | 0 | 10 | 10 | 0 | 5 | 6 | 78 -> 102 | high |
-| **Total** | **307** | **27** | **123** | **87** | **70** | **65** | **70** | **1393 -> 1699** | — |
+| **Total** | **307** | **27** | **123** | **87** | **70** | **65** | **70** | **1404 -> 1710** | — |
 
 ## Rules that cannot be taught by driving in this game
 
@@ -163,7 +163,7 @@ The 3D driving simulator judges live road-craft (speed, lane choice, signals, fo
 | 123 | theory_only | safety_and_your_vehicle | — | — | — | — | — | 0 -> 2 |
 | 124 | driven | rules_of_the_road | GB.SPD.BUILT_UP, GB.SPD.NATIONAL_LIMIT, GB.SPD.OVER_LIMIT, GB.SPD.STREET_LIGHTING, GB.SPD.ZONE_CHANGE | — | — | GB.SPD.OVER_LIMIT, GB.SPD.ZONE_CHANGE | GB.SIGN.NATIONAL_SPEED_LIMIT, GB.SIGN.ROAD_SPEED_ROUNDEL, GB.SIGN.SPEED_10... | 51 -> 51 |
 | 125 | taught | safety_margins | GB.SPD.APPROPRIATE | — | — | — | — | 58 -> 58 |
-| 126 | driven | safety_margins | GB.GAP.STOPPING_TABLE, GB.GAP.TWO_SECOND, GB.GAP.WET_ICY, GB.TEST.EMERGENCY_STOP, GB.WX.WET_GAP | — | — | GB.GAP.TWO_SECOND, GB.WX.WET_GAP, GB.TEST.EMERGENCY_STOP | — | 23 -> 23 |
+| 126 | driven | safety_margins | GB.GAP.STOPPING_TABLE, GB.GAP.TWO_SECOND, GB.GAP.WET_ICY, GB.TEST.EMERGENCY_STOP, GB.WX.WET_GAP | — | — | GB.GAP.TWO_SECOND, GB.WX.WET_GAP, GB.TEST.EMERGENCY_STOP | — | 33 -> 33 |
 | 127 | taught | road_and_traffic_signs | — | — | — | — | GB.SIGN.CENTRE_LINE_BROKEN, GB.SIGN.HAZARD_WARNING_LINE | 4 -> 4 |
 | 128 | theory_only | road_and_traffic_signs | — | — | — | — | — | 0 -> 2 |
 | 129 | taught | road_and_traffic_signs | GB.OVT.DOUBLE_WHITE | — | — | — | GB.SIGN.DOUBLE_WHITE_BOTH_SOLID, GB.SIGN.DOUBLE_WHITE_BROKEN_NEAR, GB.SIGN.DOUBLE_WHITE_SOLID_NEAR | 11 -> 11 |
@@ -267,7 +267,7 @@ The 3D driving simulator judges live road-craft (speed, lane choice, signals, fo
 | 227 | taught | safety_margins | GB.GAP.WET_ICY | — | — | — | GB.SIGN.SLIPPERY_ROAD | 10 -> 10 |
 | 228 | taught | vehicle_handling | — | — | — | — | GB.SIGN.ICE_SNOWDRIFT, GB.SIGN.PLATE_ICE_SNOWFLAKE | 4 -> 4 |
 | 229 | taught | safety_and_your_vehicle | — | — | — | kc_veh_snow_ice_clear | — | 0 -> 2 |
-| 230 | taught | vehicle_handling | GB.GAP.WET_ICY | — | — | kc_wx_snow_ice_control | — | 9 -> 9 |
+| 230 | taught | vehicle_handling | GB.GAP.WET_ICY | — | — | kc_wx_snow_ice_control | — | 10 -> 10 |
 | 231 | theory_only | vehicle_handling | — | — | — | — | — | 0 -> 2 |
 | 232 | taught | vehicle_handling | — | — | — | — | GB.SIGN.SIDE_WINDS | 2 -> 2 |
 | 233 | taught | vehicle_handling | — | — | — | kc_wx_high_winds_floods | — | 0 -> 2 |
