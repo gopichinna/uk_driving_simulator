@@ -27,7 +27,17 @@
       "traffic_signals_ahead": "Diagram 543 (Traffic signals ahead)",
       "cycle_route_ahead": "Diagram 950 (Cycle route ahead)",
       "one_way": "Diagram 652 (One-way traffic)",
-      "dual_carriageway_ends": "Diagram 520 (Dual carriageway ends ahead)"
+      "dual_carriageway_ends": "Diagram 520 (Dual carriageway ends ahead)",
+      "mini_roundabout": "Diagram 611.1 (Mini-roundabout)",
+      "no_entry": "Diagram 616 (No entry)",
+      "ahead_only": "Diagram 606 (Ahead only)",
+      "keep_left": "Diagram 610 (Keep left)",
+      "pedestrian_crossing_ahead": "Diagram 544 (Pedestrian crossing ahead)",
+      "crossroads_ahead": "Diagram 504 (Crossroads ahead)",
+      "t_junction_ahead": "Diagram 505 (T-junction ahead)",
+      "side_road_right": "Diagram 506.1 (Side road on right ahead)",
+      "side_road_left": "Diagram 506.1 (Side road on left ahead)",
+      "stop": "Diagram 601.1 (Stop and give way)"
     }
   },
   "warningSigns": [
@@ -46,7 +56,8 @@
       "zoneStartM": 90,
       "zoneEndM": 30,
       "schoolZone20": false,
-      "advanceWarningOnly": false
+      "advanceWarningOnly": false,
+      "signId": "GB.SIGN.SCHOOL_CHILDREN"
     },
     {
       "id": "ws_002",
@@ -63,7 +74,8 @@
       "zoneStartM": 90,
       "zoneEndM": 30,
       "schoolZone20": false,
-      "advanceWarningOnly": false
+      "advanceWarningOnly": false,
+      "signId": "GB.SIGN.SCHOOL_CHILDREN"
     },
     {
       "id": "ws_003",
@@ -80,7 +92,8 @@
       "zoneStartM": 90,
       "zoneEndM": 30,
       "schoolZone20": false,
-      "advanceWarningOnly": false
+      "advanceWarningOnly": false,
+      "signId": "GB.SIGN.SCHOOL_CHILDREN"
     },
     {
       "id": "ws_0004",
@@ -89,763 +102,2086 @@
       "z": -1423.659,
       "heading": 176.64,
       "linkId": "l_1078268656_0",
-      "diagramRef": "Diagram 652 (One-way traffic)"
+      "diagramRef": "Diagram 652 (One-way traffic)",
+      "signId": "GB.SIGN.ONE_WAY"
     },
     {
       "id": "ws_0005",
+      "kind": "no_entry",
+      "x": -1096.795,
+      "z": -1883.414,
+      "heading": 326.47,
+      "linkId": "l_1078268656_0",
+      "diagramRef": "Diagram 616 (No entry)",
+      "signId": "GB.SIGN.NO_ENTRY"
+    },
+    {
+      "id": "ws_0006",
+      "kind": "ahead_only",
+      "x": -1094.399,
+      "z": -1869.829,
+      "heading": 146.47,
+      "linkId": "l_1078268656_0",
+      "diagramRef": "Diagram 606 (Ahead only)",
+      "signId": "GB.SIGN.AHEAD_ONLY"
+    },
+    {
+      "id": "ws_0007",
+      "kind": "no_entry",
+      "x": -1334.892,
+      "z": -1427.482,
+      "heading": 81.17000000000002,
+      "linkId": "l_1078268657_0",
+      "diagramRef": "Diagram 616 (No entry)",
+      "signId": "GB.SIGN.NO_ENTRY"
+    },
+    {
+      "id": "ws_0008",
+      "kind": "ahead_only",
+      "x": -1322.196,
+      "z": -1431.585,
+      "heading": 230.05,
+      "linkId": "l_1078268657_0",
+      "diagramRef": "Diagram 606 (Ahead only)",
+      "signId": "GB.SIGN.AHEAD_ONLY"
+    },
+    {
+      "id": "ws_0009",
       "kind": "one_way",
       "x": -1349.664,
       "z": -1436.004,
       "heading": 291.97,
       "linkId": "l_1078268657_1",
-      "diagramRef": "Diagram 652 (One-way traffic)"
+      "diagramRef": "Diagram 652 (One-way traffic)",
+      "signId": "GB.SIGN.ONE_WAY"
     },
     {
-      "id": "ws_0006",
+      "id": "ws_0010",
+      "kind": "no_entry",
+      "x": -1345.417,
+      "z": -1388.499,
+      "heading": 249.76,
+      "linkId": "l_1078268657_1",
+      "diagramRef": "Diagram 616 (No entry)",
+      "signId": "GB.SIGN.NO_ENTRY"
+    },
+    {
+      "id": "ws_0011",
+      "kind": "ahead_only",
+      "x": -1358.516,
+      "z": -1384.837,
+      "heading": 55.12,
+      "linkId": "l_1078268657_1",
+      "diagramRef": "Diagram 606 (Ahead only)",
+      "signId": "GB.SIGN.AHEAD_ONLY"
+    },
+    {
+      "id": "ws_0012",
       "kind": "one_way",
       "x": -1333.58,
       "z": -1379.152,
       "heading": 106.37,
       "linkId": "l_1078268657_2",
-      "diagramRef": "Diagram 652 (One-way traffic)"
+      "diagramRef": "Diagram 652 (One-way traffic)",
+      "signId": "GB.SIGN.ONE_WAY"
     },
     {
-      "id": "ws_0007",
+      "id": "ws_0013",
+      "kind": "no_entry",
+      "x": -1319.969,
+      "z": -1406.606,
+      "heading": 353.39,
+      "linkId": "l_1078268657_3",
+      "diagramRef": "Diagram 616 (No entry)",
+      "signId": "GB.SIGN.NO_ENTRY"
+    },
+    {
+      "id": "ws_0014",
+      "kind": "ahead_only",
+      "x": -1313.63,
+      "z": -1394.831,
+      "heading": 158.99,
+      "linkId": "l_1078268657_3",
+      "diagramRef": "Diagram 606 (Ahead only)",
+      "signId": "GB.SIGN.AHEAD_ONLY"
+    },
+    {
+      "id": "ws_0015",
       "kind": "one_way",
       "x": -1321.743,
       "z": -1382.66,
       "heading": 97.28,
       "linkId": "l_1078268659_0",
-      "diagramRef": "Diagram 652 (One-way traffic)"
+      "diagramRef": "Diagram 652 (One-way traffic)",
+      "signId": "GB.SIGN.ONE_WAY"
     },
     {
-      "id": "ws_0008",
+      "id": "ws_0016",
       "kind": "roundabout_ahead",
       "x": -1291.574,
       "z": -1389.928,
       "heading": 248.13,
       "linkId": "l_1078268660_0",
-      "diagramRef": "Diagram 510 (Roundabout ahead)"
+      "diagramRef": "Diagram 510 (Roundabout ahead)",
+      "signId": "GB.SIGN.ROUNDABOUT_AHEAD"
     },
     {
-      "id": "ws_0009",
+      "id": "ws_0017",
+      "kind": "ahead_only",
+      "x": -1304.976,
+      "z": -1400.165,
+      "heading": 216.87,
+      "linkId": "l_1078268660_0",
+      "diagramRef": "Diagram 606 (Ahead only)",
+      "signId": "GB.SIGN.AHEAD_ONLY"
+    },
+    {
+      "id": "ws_0018",
       "kind": "give_way",
       "x": 154.184,
       "z": -1844.996,
       "heading": 150.53,
       "linkId": "l_108715700_0",
-      "diagramRef": "Diagram 602 (Give way)"
+      "diagramRef": "Diagram 602 (Give way)",
+      "signId": "GB.SIGN.GIVE_WAY"
     },
     {
-      "id": "ws_0010",
+      "id": "ws_0019",
+      "kind": "t_junction_ahead",
+      "x": 148.948,
+      "z": -1834.506,
+      "heading": 153.83,
+      "linkId": "l_108715700_0",
+      "diagramRef": "Diagram 505 (T-junction ahead)",
+      "signId": "GB.SIGN.T_JUNCTION_PRIORITY"
+    },
+    {
+      "id": "ws_0020",
       "kind": "roundabout_ahead",
       "x": -1362.543,
       "z": -1359.386,
       "heading": 153.85,
       "linkId": "l_1118955861_0",
-      "diagramRef": "Diagram 510 (Roundabout ahead)"
+      "diagramRef": "Diagram 510 (Roundabout ahead)",
+      "signId": "GB.SIGN.ROUNDABOUT_AHEAD"
     },
     {
-      "id": "ws_0011",
+      "id": "ws_0021",
       "kind": "one_way",
       "x": -1381.151,
       "z": -1315.351,
       "heading": 155.62,
       "linkId": "l_1118955861_0",
-      "diagramRef": "Diagram 652 (One-way traffic)"
+      "diagramRef": "Diagram 652 (One-way traffic)",
+      "signId": "GB.SIGN.ONE_WAY"
     },
     {
-      "id": "ws_0012",
+      "id": "ws_0022",
+      "kind": "ahead_only",
+      "x": -1352.775,
+      "z": -1372.836,
+      "heading": 127.34,
+      "linkId": "l_1118955861_0",
+      "diagramRef": "Diagram 606 (Ahead only)",
+      "signId": "GB.SIGN.AHEAD_ONLY"
+    },
+    {
+      "id": "ws_0023",
       "kind": "roundabout_ahead",
       "x": -1084.299,
       "z": -1881.703,
       "heading": 121.44,
       "linkId": "l_1201705532_0",
-      "diagramRef": "Diagram 510 (Roundabout ahead)"
+      "diagramRef": "Diagram 510 (Roundabout ahead)",
+      "signId": "GB.SIGN.ROUNDABOUT_AHEAD"
     },
     {
-      "id": "ws_0013",
+      "id": "ws_0024",
       "kind": "one_way",
       "x": -1079.18,
       "z": -1884.833,
       "heading": 121.44,
       "linkId": "l_1201705532_0",
-      "diagramRef": "Diagram 652 (One-way traffic)"
+      "diagramRef": "Diagram 652 (One-way traffic)",
+      "signId": "GB.SIGN.ONE_WAY"
     },
     {
-      "id": "ws_0014",
+      "id": "ws_0025",
+      "kind": "side_road_right",
+      "x": 1218.635,
+      "z": -406.516,
+      "heading": 73.49,
+      "linkId": "l_120845194_0",
+      "diagramRef": "Diagram 506.1 (Side road on right ahead)",
+      "signId": "GB.SIGN.SIDE_ROAD_RIGHT"
+    },
+    {
+      "id": "ws_0026",
       "kind": "give_way",
       "x": 965.478,
       "z": -499.977,
       "heading": 176.89,
       "linkId": "l_120845196_1",
-      "diagramRef": "Diagram 602 (Give way)"
+      "diagramRef": "Diagram 602 (Give way)",
+      "signId": "GB.SIGN.GIVE_WAY"
     },
     {
-      "id": "ws_0015",
+      "id": "ws_0027",
+      "kind": "side_road_left",
+      "x": 864.376,
+      "z": -1910.302,
+      "heading": 308.56,
+      "linkId": "l_120847075_0",
+      "diagramRef": "Diagram 506.1 (Side road on left ahead)",
+      "signId": "GB.SIGN.SIDE_ROAD_LEFT"
+    },
+    {
+      "id": "ws_0028",
+      "kind": "crossroads_ahead",
+      "x": 460.673,
+      "z": -1565.451,
+      "heading": 303.94,
+      "linkId": "l_120847075_1",
+      "diagramRef": "Diagram 504 (Crossroads ahead)",
+      "signId": "GB.SIGN.CROSSROADS_AHEAD"
+    },
+    {
+      "id": "ws_0029",
+      "kind": "side_road_left",
+      "x": -98.105,
+      "z": 1381.35,
+      "heading": 171.31,
+      "linkId": "l_122683107_0",
+      "diagramRef": "Diagram 506.1 (Side road on left ahead)",
+      "signId": "GB.SIGN.SIDE_ROAD_LEFT"
+    },
+    {
+      "id": "ws_0030",
+      "kind": "side_road_right",
+      "x": 883.413,
+      "z": -546.413,
+      "heading": 63.68,
+      "linkId": "l_123700452_1",
+      "diagramRef": "Diagram 506.1 (Side road on right ahead)",
+      "signId": "GB.SIGN.SIDE_ROAD_RIGHT"
+    },
+    {
+      "id": "ws_0031",
       "kind": "give_way",
       "x": 436.01,
       "z": -1556.661,
       "heading": 0.75,
       "linkId": "l_123700456_1",
-      "diagramRef": "Diagram 602 (Give way)"
+      "diagramRef": "Diagram 602 (Give way)",
+      "signId": "GB.SIGN.GIVE_WAY"
     },
     {
-      "id": "ws_0016",
+      "id": "ws_0032",
+      "kind": "crossroads_ahead",
+      "x": 435.8,
+      "z": -1572.66,
+      "heading": 0.75,
+      "linkId": "l_123700456_1",
+      "diagramRef": "Diagram 504 (Crossroads ahead)",
+      "signId": "GB.SIGN.CROSSROADS_AHEAD"
+    },
+    {
+      "id": "ws_0033",
       "kind": "road_narrows",
       "x": -954.152,
       "z": -1586.47,
       "heading": 222.32,
       "linkId": "l_1251218923_0",
-      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+      "diagramRef": "Diagram 516 / 517 (Road narrows)",
+      "signId": "GB.SIGN.ROAD_NARROWS_BOTH"
     },
     {
-      "id": "ws_0017",
+      "id": "ws_0034",
+      "kind": "ahead_only",
+      "x": -960.211,
+      "z": -1593.125,
+      "heading": 222.32,
+      "linkId": "l_1251218923_0",
+      "diagramRef": "Diagram 606 (Ahead only)",
+      "signId": "GB.SIGN.AHEAD_ONLY"
+    },
+    {
+      "id": "ws_0035",
+      "kind": "t_junction_ahead",
+      "x": -868.331,
+      "z": -1696.435,
+      "heading": 136.94,
+      "linkId": "l_1251794403_0",
+      "diagramRef": "Diagram 505 (T-junction ahead)",
+      "signId": "GB.SIGN.T_JUNCTION_PRIORITY"
+    },
+    {
+      "id": "ws_0036",
       "kind": "one_way",
       "x": -859.152,
       "z": -1728.936,
       "heading": 209.46,
       "linkId": "l_1251794404_0",
-      "diagramRef": "Diagram 652 (One-way traffic)"
+      "diagramRef": "Diagram 652 (One-way traffic)",
+      "signId": "GB.SIGN.ONE_WAY"
     },
     {
-      "id": "ws_0018",
+      "id": "ws_0037",
+      "kind": "side_road_right",
+      "x": 108.401,
+      "z": 1925.12,
+      "heading": 283.05,
+      "linkId": "l_1360921931_0",
+      "diagramRef": "Diagram 506.1 (Side road on right ahead)",
+      "signId": "GB.SIGN.SIDE_ROAD_RIGHT"
+    },
+    {
+      "id": "ws_0038",
       "kind": "give_way",
       "x": 101.585,
       "z": -859.303,
       "heading": 336.78,
       "linkId": "l_1365834202_0",
-      "diagramRef": "Diagram 602 (Give way)"
+      "diagramRef": "Diagram 602 (Give way)",
+      "signId": "GB.SIGN.GIVE_WAY"
     },
     {
-      "id": "ws_0019",
+      "id": "ws_0039",
+      "kind": "t_junction_ahead",
+      "x": 103.813,
+      "z": -864.497,
+      "heading": 336.78,
+      "linkId": "l_1365834202_0",
+      "diagramRef": "Diagram 505 (T-junction ahead)",
+      "signId": "GB.SIGN.T_JUNCTION_PRIORITY"
+    },
+    {
+      "id": "ws_0040",
       "kind": "one_way",
       "x": 1262.342,
       "z": 1933.303,
       "heading": 276.7,
       "linkId": "l_147013728_0",
-      "diagramRef": "Diagram 652 (One-way traffic)"
+      "diagramRef": "Diagram 652 (One-way traffic)",
+      "signId": "GB.SIGN.ONE_WAY"
     },
     {
-      "id": "ws_0020",
+      "id": "ws_0041",
+      "kind": "no_entry",
+      "x": 1215.47,
+      "z": 1945.861,
+      "heading": 96.69999999999999,
+      "linkId": "l_147013728_0",
+      "diagramRef": "Diagram 616 (No entry)",
+      "signId": "GB.SIGN.NO_ENTRY"
+    },
+    {
+      "id": "ws_0042",
+      "kind": "ahead_only",
+      "x": 1224.586,
+      "z": 1937.741,
+      "heading": 276.7,
+      "linkId": "l_147013728_0",
+      "diagramRef": "Diagram 606 (Ahead only)",
+      "signId": "GB.SIGN.AHEAD_ONLY"
+    },
+    {
+      "id": "ws_0043",
+      "kind": "side_road_right",
+      "x": 1236.504,
+      "z": 1936.34,
+      "heading": 276.7,
+      "linkId": "l_147013728_0",
+      "diagramRef": "Diagram 506.1 (Side road on right ahead)",
+      "signId": "GB.SIGN.SIDE_ROAD_RIGHT"
+    },
+    {
+      "id": "ws_0044",
       "kind": "one_way",
       "x": 1263.845,
       "z": 1942.609,
       "heading": 1.52,
       "linkId": "l_147013734_0",
-      "diagramRef": "Diagram 652 (One-way traffic)"
+      "diagramRef": "Diagram 652 (One-way traffic)",
+      "signId": "GB.SIGN.ONE_WAY"
     },
     {
-      "id": "ws_0021",
+      "id": "ws_0045",
+      "kind": "no_entry",
+      "x": 1270.818,
+      "z": 1941.491,
+      "heading": 181.52,
+      "linkId": "l_147013734_0",
+      "diagramRef": "Diagram 616 (No entry)",
+      "signId": "GB.SIGN.NO_ENTRY"
+    },
+    {
+      "id": "ws_0046",
       "kind": "one_way",
       "x": 1276.909,
       "z": 1952.722,
       "heading": 102.59,
       "linkId": "l_147013737_0",
-      "diagramRef": "Diagram 652 (One-way traffic)"
+      "diagramRef": "Diagram 652 (One-way traffic)",
+      "signId": "GB.SIGN.ONE_WAY"
     },
     {
-      "id": "ws_0022",
+      "id": "ws_0047",
+      "kind": "side_road_left",
+      "x": -629.887,
+      "z": -1865.73,
+      "heading": 230.29,
+      "linkId": "l_1489558886_0",
+      "diagramRef": "Diagram 506.1 (Side road on left ahead)",
+      "signId": "GB.SIGN.SIDE_ROAD_LEFT"
+    },
+    {
+      "id": "ws_0048",
       "kind": "roundabout_ahead",
       "x": 1309.865,
       "z": 1927.276,
       "heading": 279.17,
       "linkId": "l_154291434_0",
-      "diagramRef": "Diagram 510 (Roundabout ahead)"
+      "diagramRef": "Diagram 510 (Roundabout ahead)",
+      "signId": "GB.SIGN.ROUNDABOUT_AHEAD"
     },
     {
-      "id": "ws_0023",
+      "id": "ws_0049",
       "kind": "one_way",
       "x": 1326.974,
       "z": 1924.513,
       "heading": 279.17,
       "linkId": "l_154291434_0",
-      "diagramRef": "Diagram 652 (One-way traffic)"
+      "diagramRef": "Diagram 652 (One-way traffic)",
+      "signId": "GB.SIGN.ONE_WAY"
     },
     {
-      "id": "ws_0024",
+      "id": "ws_0050",
+      "kind": "ahead_only",
+      "x": 1291.158,
+      "z": 1929.661,
+      "heading": 276.89,
+      "linkId": "l_154291434_0",
+      "diagramRef": "Diagram 606 (Ahead only)",
+      "signId": "GB.SIGN.AHEAD_ONLY"
+    },
+    {
+      "id": "ws_0051",
+      "kind": "t_junction_ahead",
+      "x": -1214.933,
+      "z": -1834.553,
+      "heading": 214.05,
+      "linkId": "l_1554752470_0",
+      "diagramRef": "Diagram 505 (T-junction ahead)",
+      "signId": "GB.SIGN.T_JUNCTION_PRIORITY"
+    },
+    {
+      "id": "ws_0052",
       "kind": "give_way",
       "x": -1163.086,
       "z": 924.589,
       "heading": 209.61,
       "linkId": "l_155823986_0",
-      "diagramRef": "Diagram 602 (Give way)"
+      "diagramRef": "Diagram 602 (Give way)",
+      "signId": "GB.SIGN.GIVE_WAY"
     },
     {
-      "id": "ws_0025",
-      "kind": "bend_ahead",
-      "x": -95.694,
-      "z": 1379.591,
-      "heading": 65.3,
-      "linkId": "l_162855687_0",
-      "diagramRef": "Diagram 512 (Bend ahead)"
+      "id": "ws_0053",
+      "kind": "t_junction_ahead",
+      "x": -1156.904,
+      "z": 933.438,
+      "heading": 223.21,
+      "linkId": "l_155823986_0",
+      "diagramRef": "Diagram 505 (T-junction ahead)",
+      "signId": "GB.SIGN.T_JUNCTION_PRIORITY"
     },
     {
-      "id": "ws_0026",
+      "id": "ws_0054",
+      "kind": "t_junction_ahead",
+      "x": -864.074,
+      "z": 539.733,
+      "heading": 66.2,
+      "linkId": "l_162855679_0",
+      "diagramRef": "Diagram 505 (T-junction ahead)",
+      "signId": "GB.SIGN.T_JUNCTION_PRIORITY"
+    },
+    {
+      "id": "ws_0055",
       "kind": "road_narrows",
       "x": -40.543,
       "z": 1404.959,
       "heading": 65.3,
       "linkId": "l_162855687_0",
-      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+      "diagramRef": "Diagram 516 / 517 (Road narrows)",
+      "signId": "GB.SIGN.ROAD_NARROWS_BOTH"
     },
     {
-      "id": "ws_0027",
+      "id": "ws_0056",
       "kind": "give_way",
       "x": -117.866,
       "z": 497.86,
       "heading": 254.91,
       "linkId": "l_162872529_7",
-      "diagramRef": "Diagram 602 (Give way)"
+      "diagramRef": "Diagram 602 (Give way)",
+      "signId": "GB.SIGN.GIVE_WAY"
     },
     {
-      "id": "ws_0028",
+      "id": "ws_0057",
       "kind": "give_way",
       "x": 850.706,
       "z": 486.589,
       "heading": 194.5,
       "linkId": "l_162872534_0",
-      "diagramRef": "Diagram 602 (Give way)"
+      "diagramRef": "Diagram 602 (Give way)",
+      "signId": "GB.SIGN.GIVE_WAY"
     },
     {
-      "id": "ws_0029",
+      "id": "ws_0058",
+      "kind": "t_junction_ahead",
+      "x": 853.635,
+      "z": 497.911,
+      "heading": 198.17,
+      "linkId": "l_162872534_0",
+      "diagramRef": "Diagram 505 (T-junction ahead)",
+      "signId": "GB.SIGN.T_JUNCTION_PRIORITY"
+    },
+    {
+      "id": "ws_0059",
+      "kind": "side_road_right",
+      "x": -112.79,
+      "z": -356.646,
+      "heading": 352.18,
+      "linkId": "l_169759981_0",
+      "diagramRef": "Diagram 506.1 (Side road on right ahead)",
+      "signId": "GB.SIGN.SIDE_ROAD_RIGHT"
+    },
+    {
+      "id": "ws_0060",
       "kind": "bend_ahead",
       "x": 76.174,
       "z": 944.518,
       "heading": 56.05,
       "linkId": "l_169824808_2",
-      "diagramRef": "Diagram 512 (Bend ahead)"
+      "diagramRef": "Diagram 512 (Bend ahead)",
+      "side": "left",
+      "double": false,
+      "signId": "GB.SIGN.BEND_LEFT"
     },
     {
-      "id": "ws_0030",
+      "id": "ws_0061",
+      "kind": "side_road_right",
+      "x": 763.259,
+      "z": 1994.493,
+      "heading": 95.61,
+      "linkId": "l_169825792_0",
+      "diagramRef": "Diagram 506.1 (Side road on right ahead)",
+      "signId": "GB.SIGN.SIDE_ROAD_RIGHT"
+    },
+    {
+      "id": "ws_0062",
       "kind": "road_narrows",
       "x": 1184.942,
       "z": 1951.075,
       "heading": 97.54,
       "linkId": "l_169825792_1",
-      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+      "diagramRef": "Diagram 516 / 517 (Road narrows)",
+      "signId": "GB.SIGN.ROAD_NARROWS_BOTH"
     },
     {
-      "id": "ws_0031",
+      "id": "ws_0063",
+      "kind": "ahead_only",
+      "x": 1193.864,
+      "z": 1949.894,
+      "heading": 97.54,
+      "linkId": "l_169825792_1",
+      "diagramRef": "Diagram 606 (Ahead only)",
+      "signId": "GB.SIGN.AHEAD_ONLY"
+    },
+    {
+      "id": "ws_0064",
+      "kind": "t_junction_ahead",
+      "x": -1230.038,
+      "z": -1902.201,
+      "heading": 103.11,
+      "linkId": "l_191002052_2",
+      "diagramRef": "Diagram 505 (T-junction ahead)",
+      "signId": "GB.SIGN.T_JUNCTION_PRIORITY"
+    },
+    {
+      "id": "ws_0065",
       "kind": "bend_ahead",
       "x": -1224.345,
       "z": -1963.324,
       "heading": 201.66,
       "linkId": "l_191002068_0",
-      "diagramRef": "Diagram 512 (Bend ahead)"
+      "diagramRef": "Diagram 512 (Bend ahead)",
+      "side": "right",
+      "double": false,
+      "signId": "GB.SIGN.BEND_RIGHT"
     },
     {
-      "id": "ws_0032",
+      "id": "ws_0066",
       "kind": "bend_ahead",
       "x": 1224.685,
       "z": 575.705,
       "heading": 92.96,
       "linkId": "l_198929198_0",
-      "diagramRef": "Diagram 512 (Bend ahead)"
+      "diagramRef": "Diagram 512 (Bend ahead)",
+      "side": "right",
+      "double": false,
+      "signId": "GB.SIGN.BEND_RIGHT"
     },
     {
-      "id": "ws_0033",
+      "id": "ws_0067",
+      "kind": "t_junction_ahead",
+      "x": 1260.924,
+      "z": 538.808,
+      "heading": 184.63,
+      "linkId": "l_198929198_0",
+      "diagramRef": "Diagram 505 (T-junction ahead)",
+      "signId": "GB.SIGN.T_JUNCTION_PRIORITY"
+    },
+    {
+      "id": "ws_0068",
       "kind": "give_way",
       "x": 1264.195,
       "z": 433.358,
       "heading": 179.55,
       "linkId": "l_198929198_1",
-      "diagramRef": "Diagram 602 (Give way)"
+      "diagramRef": "Diagram 602 (Give way)",
+      "signId": "GB.SIGN.GIVE_WAY"
     },
     {
-      "id": "ws_0034",
+      "id": "ws_0069",
+      "kind": "t_junction_ahead",
+      "x": 1264.1,
+      "z": 445.358,
+      "heading": 179.55,
+      "linkId": "l_198929198_1",
+      "diagramRef": "Diagram 505 (T-junction ahead)",
+      "signId": "GB.SIGN.T_JUNCTION_PRIORITY"
+    },
+    {
+      "id": "ws_0070",
+      "kind": "t_junction_ahead",
+      "x": 1236.019,
+      "z": 524.284,
+      "heading": 109.19,
+      "linkId": "l_198929199_1",
+      "diagramRef": "Diagram 505 (T-junction ahead)",
+      "signId": "GB.SIGN.T_JUNCTION_PRIORITY"
+    },
+    {
+      "id": "ws_0071",
       "kind": "give_way",
       "x": -148.568,
       "z": 1630.798,
       "heading": 282.44,
       "linkId": "l_201126429_2",
-      "diagramRef": "Diagram 602 (Give way)"
+      "diagramRef": "Diagram 602 (Give way)",
+      "signId": "GB.SIGN.GIVE_WAY"
     },
     {
-      "id": "ws_0035",
+      "id": "ws_0072",
+      "kind": "t_junction_ahead",
+      "x": -136.609,
+      "z": 1619.138,
+      "heading": 170.06,
+      "linkId": "l_201126432_0",
+      "diagramRef": "Diagram 505 (T-junction ahead)",
+      "signId": "GB.SIGN.T_JUNCTION_PRIORITY"
+    },
+    {
+      "id": "ws_0073",
       "kind": "give_way",
       "x": -110.499,
       "z": 1747.94,
       "heading": 341.01,
       "linkId": "l_201126434_0",
-      "diagramRef": "Diagram 602 (Give way)"
+      "diagramRef": "Diagram 602 (Give way)",
+      "signId": "GB.SIGN.GIVE_WAY"
     },
     {
-      "id": "ws_0036",
+      "id": "ws_0074",
+      "kind": "t_junction_ahead",
+      "x": -109.341,
+      "z": 1738.212,
+      "heading": 4.69,
+      "linkId": "l_201126434_0",
+      "diagramRef": "Diagram 505 (T-junction ahead)",
+      "signId": "GB.SIGN.T_JUNCTION_PRIORITY"
+    },
+    {
+      "id": "ws_0075",
+      "kind": "t_junction_ahead",
+      "x": -120.389,
+      "z": 1833.481,
+      "heading": 181.8,
+      "linkId": "l_201130099_0",
+      "diagramRef": "Diagram 505 (T-junction ahead)",
+      "signId": "GB.SIGN.T_JUNCTION_PRIORITY"
+    },
+    {
+      "id": "ws_0076",
       "kind": "give_way",
       "x": -120.872,
       "z": 1815.695,
       "heading": 84.5,
       "linkId": "l_201130099_1",
-      "diagramRef": "Diagram 602 (Give way)"
+      "diagramRef": "Diagram 602 (Give way)",
+      "signId": "GB.SIGN.GIVE_WAY"
     },
     {
-      "id": "ws_0037",
+      "id": "ws_0077",
+      "kind": "t_junction_ahead",
+      "x": -209.421,
+      "z": 1738.821,
+      "heading": 332.72,
+      "linkId": "l_201130109_0",
+      "diagramRef": "Diagram 505 (T-junction ahead)",
+      "signId": "GB.SIGN.T_JUNCTION_PRIORITY"
+    },
+    {
+      "id": "ws_0078",
+      "kind": "t_junction_ahead",
+      "x": -322.762,
+      "z": 1774.669,
+      "heading": 352.29,
+      "linkId": "l_201130109_3",
+      "diagramRef": "Diagram 505 (T-junction ahead)",
+      "signId": "GB.SIGN.T_JUNCTION_PRIORITY"
+    },
+    {
+      "id": "ws_0079",
       "kind": "give_way",
       "x": -90.186,
       "z": 647.627,
       "heading": 260.67,
       "linkId": "l_201150373_1",
-      "diagramRef": "Diagram 602 (Give way)"
+      "diagramRef": "Diagram 602 (Give way)",
+      "signId": "GB.SIGN.GIVE_WAY"
     },
     {
-      "id": "ws_0038",
+      "id": "ws_0080",
+      "kind": "t_junction_ahead",
+      "x": -78.345,
+      "z": 649.572,
+      "heading": 260.67,
+      "linkId": "l_201150373_1",
+      "diagramRef": "Diagram 505 (T-junction ahead)",
+      "signId": "GB.SIGN.T_JUNCTION_PRIORITY"
+    },
+    {
+      "id": "ws_0081",
       "kind": "give_way",
       "x": 276.109,
       "z": 437.883,
       "heading": 278.55,
       "linkId": "l_201159132_0",
-      "diagramRef": "Diagram 602 (Give way)"
+      "diagramRef": "Diagram 602 (Give way)",
+      "signId": "GB.SIGN.GIVE_WAY"
     },
     {
-      "id": "ws_0039",
+      "id": "ws_0082",
+      "kind": "t_junction_ahead",
+      "x": 289.494,
+      "z": 437.848,
+      "heading": 260.58,
+      "linkId": "l_201159132_0",
+      "diagramRef": "Diagram 505 (T-junction ahead)",
+      "signId": "GB.SIGN.T_JUNCTION_PRIORITY"
+    },
+    {
+      "id": "ws_0083",
       "kind": "give_way",
       "x": 451.521,
       "z": 441.123,
       "heading": 10.33,
       "linkId": "l_201159135_0",
-      "diagramRef": "Diagram 602 (Give way)"
+      "diagramRef": "Diagram 602 (Give way)",
+      "signId": "GB.SIGN.GIVE_WAY"
     },
     {
-      "id": "ws_0040",
+      "id": "ws_0084",
+      "kind": "t_junction_ahead",
+      "x": 450.643,
+      "z": 429.873,
+      "heading": 3.93,
+      "linkId": "l_201159135_0",
+      "diagramRef": "Diagram 505 (T-junction ahead)",
+      "signId": "GB.SIGN.T_JUNCTION_PRIORITY"
+    },
+    {
+      "id": "ws_0085",
       "kind": "give_way",
       "x": 513.152,
       "z": -740.885,
       "heading": 344.31,
       "linkId": "l_201433280_2",
-      "diagramRef": "Diagram 602 (Give way)"
+      "diagramRef": "Diagram 602 (Give way)",
+      "signId": "GB.SIGN.GIVE_WAY"
     },
     {
-      "id": "ws_0041",
+      "id": "ws_0086",
+      "kind": "t_junction_ahead",
+      "x": 516.815,
+      "z": -752.923,
+      "heading": 337.11,
+      "linkId": "l_201433280_2",
+      "diagramRef": "Diagram 505 (T-junction ahead)",
+      "signId": "GB.SIGN.T_JUNCTION_PRIORITY"
+    },
+    {
+      "id": "ws_0087",
+      "kind": "t_junction_ahead",
+      "x": 606.567,
+      "z": -798.378,
+      "heading": 229.68,
+      "linkId": "l_201433281_0",
+      "diagramRef": "Diagram 505 (T-junction ahead)",
+      "signId": "GB.SIGN.T_JUNCTION_PRIORITY"
+    },
+    {
+      "id": "ws_0088",
       "kind": "give_way",
       "x": 785.456,
       "z": 1751.624,
       "heading": 248.57,
       "linkId": "l_201454866_1",
-      "diagramRef": "Diagram 602 (Give way)"
+      "diagramRef": "Diagram 602 (Give way)",
+      "signId": "GB.SIGN.GIVE_WAY"
     },
     {
-      "id": "ws_0042",
+      "id": "ws_0089",
+      "kind": "t_junction_ahead",
+      "x": 796.885,
+      "z": 1758.207,
+      "heading": 233.23,
+      "linkId": "l_201454866_1",
+      "diagramRef": "Diagram 505 (T-junction ahead)",
+      "signId": "GB.SIGN.T_JUNCTION_PRIORITY"
+    },
+    {
+      "id": "ws_0090",
       "kind": "give_way",
       "x": 307.708,
       "z": 464.282,
       "heading": 194.01,
       "linkId": "l_201466543_0",
-      "diagramRef": "Diagram 602 (Give way)"
+      "diagramRef": "Diagram 602 (Give way)",
+      "signId": "GB.SIGN.GIVE_WAY"
     },
     {
-      "id": "ws_0043",
+      "id": "ws_0091",
+      "kind": "t_junction_ahead",
+      "x": 310.514,
+      "z": 476.02,
+      "heading": 193.18,
+      "linkId": "l_201466543_0",
+      "diagramRef": "Diagram 505 (T-junction ahead)",
+      "signId": "GB.SIGN.T_JUNCTION_PRIORITY"
+    },
+    {
+      "id": "ws_0092",
+      "kind": "t_junction_ahead",
+      "x": 266.381,
+      "z": 509.351,
+      "heading": 9.42,
+      "linkId": "l_201466549_0",
+      "diagramRef": "Diagram 505 (T-junction ahead)",
+      "signId": "GB.SIGN.T_JUNCTION_PRIORITY"
+    },
+    {
+      "id": "ws_0093",
       "kind": "give_way",
       "x": 208.624,
       "z": 454.747,
       "heading": 207.96,
       "linkId": "l_201466564_0",
-      "diagramRef": "Diagram 602 (Give way)"
+      "diagramRef": "Diagram 602 (Give way)",
+      "signId": "GB.SIGN.GIVE_WAY"
     },
     {
-      "id": "ws_0044",
+      "id": "ws_0094",
+      "kind": "t_junction_ahead",
+      "x": 216.079,
+      "z": 463.666,
+      "heading": 211.49,
+      "linkId": "l_201466564_0",
+      "diagramRef": "Diagram 505 (T-junction ahead)",
+      "signId": "GB.SIGN.T_JUNCTION_PRIORITY"
+    },
+    {
+      "id": "ws_0095",
       "kind": "give_way",
       "x": 500.298,
       "z": 1653.549,
       "heading": 205.2,
       "linkId": "l_201644763_0",
-      "diagramRef": "Diagram 602 (Give way)"
+      "diagramRef": "Diagram 602 (Give way)",
+      "signId": "GB.SIGN.GIVE_WAY"
     },
     {
-      "id": "ws_0045",
+      "id": "ws_0096",
+      "kind": "t_junction_ahead",
+      "x": 502.017,
+      "z": 1667.526,
+      "heading": 177.82,
+      "linkId": "l_201644763_0",
+      "diagramRef": "Diagram 505 (T-junction ahead)",
+      "signId": "GB.SIGN.T_JUNCTION_PRIORITY"
+    },
+    {
+      "id": "ws_0097",
       "kind": "roundabout_ahead",
       "x": 1284.078,
       "z": 1959.84,
       "heading": 196.77,
       "linkId": "l_220071197_0",
-      "diagramRef": "Diagram 510 (Roundabout ahead)"
+      "diagramRef": "Diagram 510 (Roundabout ahead)",
+      "signId": "GB.SIGN.ROUNDABOUT_AHEAD"
     },
     {
-      "id": "ws_0046",
+      "id": "ws_0098",
       "kind": "one_way",
       "x": 1282.75,
       "z": 1955.236,
       "heading": 177.33,
       "linkId": "l_220071197_0",
-      "diagramRef": "Diagram 652 (One-way traffic)"
+      "diagramRef": "Diagram 652 (One-way traffic)",
+      "signId": "GB.SIGN.ONE_WAY"
     },
     {
-      "id": "ws_0047",
+      "id": "ws_0099",
+      "kind": "t_junction_ahead",
+      "x": -53.7,
+      "z": -854.837,
+      "heading": 251.36,
+      "linkId": "l_228186303_0",
+      "diagramRef": "Diagram 505 (T-junction ahead)",
+      "signId": "GB.SIGN.T_JUNCTION_PRIORITY"
+    },
+    {
+      "id": "ws_0100",
       "kind": "give_way",
       "x": -51.411,
       "z": -894.66,
       "heading": 180.0,
       "linkId": "l_228186308_1",
-      "diagramRef": "Diagram 602 (Give way)"
+      "diagramRef": "Diagram 602 (Give way)",
+      "signId": "GB.SIGN.GIVE_WAY"
     },
     {
-      "id": "ws_0048",
+      "id": "ws_0101",
       "kind": "give_way",
       "x": -1257.259,
       "z": 415.03,
       "heading": 10.67,
       "linkId": "l_23048146_0",
-      "diagramRef": "Diagram 602 (Give way)"
+      "diagramRef": "Diagram 602 (Give way)",
+      "signId": "GB.SIGN.GIVE_WAY"
     },
     {
-      "id": "ws_0049",
+      "id": "ws_0102",
       "kind": "give_way",
       "x": 452.706,
       "z": -1539.47,
       "heading": 224.38,
       "linkId": "l_258481647_0",
-      "diagramRef": "Diagram 602 (Give way)"
+      "diagramRef": "Diagram 602 (Give way)",
+      "signId": "GB.SIGN.GIVE_WAY"
     },
     {
-      "id": "ws_0050",
+      "id": "ws_0103",
+      "kind": "crossroads_ahead",
+      "x": 464.111,
+      "z": -1527.512,
+      "heading": 217.94,
+      "linkId": "l_258481647_0",
+      "diagramRef": "Diagram 504 (Crossroads ahead)",
+      "signId": "GB.SIGN.CROSSROADS_AHEAD"
+    },
+    {
+      "id": "ws_0104",
+      "kind": "side_road_left",
+      "x": -52.344,
+      "z": 973.711,
+      "heading": 174.15,
+      "linkId": "l_283244181_0",
+      "diagramRef": "Diagram 506.1 (Side road on left ahead)",
+      "signId": "GB.SIGN.SIDE_ROAD_LEFT"
+    },
+    {
+      "id": "ws_0105",
+      "kind": "side_road_left",
+      "x": -67.644,
+      "z": 819.348,
+      "heading": 196.25,
+      "linkId": "l_283244181_1",
+      "diagramRef": "Diagram 506.1 (Side road on left ahead)",
+      "signId": "GB.SIGN.SIDE_ROAD_LEFT"
+    },
+    {
+      "id": "ws_0106",
+      "kind": "side_road_left",
+      "x": -93.564,
+      "z": 678.952,
+      "heading": 189.56,
+      "linkId": "l_283244181_2",
+      "diagramRef": "Diagram 506.1 (Side road on left ahead)",
+      "signId": "GB.SIGN.SIDE_ROAD_LEFT"
+    },
+    {
+      "id": "ws_0107",
+      "kind": "crossroads_ahead",
+      "x": -116.952,
+      "z": 527.846,
+      "heading": 187.74,
+      "linkId": "l_283244181_3",
+      "diagramRef": "Diagram 504 (Crossroads ahead)",
+      "signId": "GB.SIGN.CROSSROADS_AHEAD"
+    },
+    {
+      "id": "ws_0108",
+      "kind": "side_road_right",
+      "x": 50.705,
+      "z": -934.274,
+      "heading": 339.64,
+      "linkId": "l_283270978_0",
+      "diagramRef": "Diagram 506.1 (Side road on right ahead)",
+      "signId": "GB.SIGN.SIDE_ROAD_RIGHT"
+    },
+    {
+      "id": "ws_0109",
+      "kind": "crossroads_ahead",
+      "x": 37.768,
+      "z": -899.423,
+      "heading": 339.62,
+      "linkId": "l_283270978_1",
+      "diagramRef": "Diagram 504 (Crossroads ahead)",
+      "signId": "GB.SIGN.CROSSROADS_AHEAD"
+    },
+    {
+      "id": "ws_0110",
       "kind": "roundabout_ahead",
       "x": -1073.388,
       "z": -1941.854,
       "heading": 342.9,
       "linkId": "l_328607367_1",
-      "diagramRef": "Diagram 510 (Roundabout ahead)"
+      "diagramRef": "Diagram 510 (Roundabout ahead)",
+      "signId": "GB.SIGN.ROUNDABOUT_AHEAD"
     },
     {
-      "id": "ws_0051",
+      "id": "ws_0111",
       "kind": "one_way",
       "x": -1074.928,
       "z": -1936.849,
       "heading": 342.9,
       "linkId": "l_328607367_1",
-      "diagramRef": "Diagram 652 (One-way traffic)"
+      "diagramRef": "Diagram 652 (One-way traffic)",
+      "signId": "GB.SIGN.ONE_WAY"
     },
     {
-      "id": "ws_0052",
+      "id": "ws_0112",
       "kind": "one_way",
       "x": -1011.583,
       "z": -1909.416,
       "heading": 256.89,
       "linkId": "l_328607368_0",
-      "diagramRef": "Diagram 652 (One-way traffic)"
+      "diagramRef": "Diagram 652 (One-way traffic)",
+      "signId": "GB.SIGN.ONE_WAY"
     },
     {
-      "id": "ws_0053",
+      "id": "ws_0113",
+      "kind": "no_entry",
+      "x": -1027.081,
+      "z": -1907.275,
+      "heading": 70.13,
+      "linkId": "l_328607368_0",
+      "diagramRef": "Diagram 616 (No entry)",
+      "signId": "GB.SIGN.NO_ENTRY"
+    },
+    {
+      "id": "ws_0114",
       "kind": "roundabout_ahead",
       "x": -1031.806,
       "z": -1916.773,
       "heading": 245.01,
       "linkId": "l_328607368_1",
-      "diagramRef": "Diagram 510 (Roundabout ahead)"
+      "diagramRef": "Diagram 510 (Roundabout ahead)",
+      "signId": "GB.SIGN.ROUNDABOUT_AHEAD"
     },
     {
-      "id": "ws_0054",
+      "id": "ws_0115",
       "kind": "one_way",
       "x": -1037.244,
       "z": -1919.307,
       "heading": 245.01,
       "linkId": "l_328607368_1",
-      "diagramRef": "Diagram 652 (One-way traffic)"
+      "diagramRef": "Diagram 652 (One-way traffic)",
+      "signId": "GB.SIGN.ONE_WAY"
     },
     {
-      "id": "ws_0055",
+      "id": "ws_0116",
+      "kind": "side_road_left",
+      "x": 45.872,
+      "z": -863.494,
+      "heading": 68.0,
+      "linkId": "l_332654026_1",
+      "diagramRef": "Diagram 506.1 (Side road on left ahead)",
+      "signId": "GB.SIGN.SIDE_ROAD_LEFT"
+    },
+    {
+      "id": "ws_0117",
+      "kind": "side_road_right",
+      "x": 163.974,
+      "z": -816.237,
+      "heading": 68.24,
+      "linkId": "l_332654026_3",
+      "diagramRef": "Diagram 506.1 (Side road on right ahead)",
+      "signId": "GB.SIGN.SIDE_ROAD_RIGHT"
+    },
+    {
+      "id": "ws_0118",
+      "kind": "side_road_right",
+      "x": 486.182,
+      "z": -730.456,
+      "heading": 75.52,
+      "linkId": "l_332654026_4",
+      "diagramRef": "Diagram 506.1 (Side road on right ahead)",
+      "signId": "GB.SIGN.SIDE_ROAD_RIGHT"
+    },
+    {
+      "id": "ws_0119",
+      "kind": "side_road_right",
+      "x": 398.479,
+      "z": -1514.254,
+      "heading": 314.47,
+      "linkId": "l_332654027_0",
+      "diagramRef": "Diagram 506.1 (Side road on right ahead)",
+      "signId": "GB.SIGN.SIDE_ROAD_RIGHT"
+    },
+    {
+      "id": "ws_0120",
+      "kind": "side_road_right",
+      "x": 332.708,
+      "z": -1450.027,
+      "heading": 314.25,
+      "linkId": "l_332654027_1",
+      "diagramRef": "Diagram 506.1 (Side road on right ahead)",
+      "signId": "GB.SIGN.SIDE_ROAD_RIGHT"
+    },
+    {
+      "id": "ws_0121",
       "kind": "road_narrows",
       "x": -980.19,
       "z": -1910.066,
       "heading": 276.85,
       "linkId": "l_360355549_0",
-      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+      "diagramRef": "Diagram 516 / 517 (Road narrows)",
+      "signId": "GB.SIGN.ROAD_NARROWS_BOTH"
     },
     {
-      "id": "ws_0056",
+      "id": "ws_0122",
+      "kind": "ahead_only",
+      "x": -988.757,
+      "z": -1909.49,
+      "heading": 271.97,
+      "linkId": "l_360355549_0",
+      "diagramRef": "Diagram 606 (Ahead only)",
+      "signId": "GB.SIGN.AHEAD_ONLY"
+    },
+    {
+      "id": "ws_0123",
       "kind": "one_way",
       "x": -1090.046,
       "z": -1911.67,
       "heading": 331.14,
       "linkId": "l_36337180_0",
-      "diagramRef": "Diagram 652 (One-way traffic)"
+      "diagramRef": "Diagram 652 (One-way traffic)",
+      "signId": "GB.SIGN.ONE_WAY"
     },
     {
-      "id": "ws_0057",
+      "id": "ws_0124",
+      "kind": "no_entry",
+      "x": -1090.34,
+      "z": -1893.268,
+      "heading": 146.85000000000002,
+      "linkId": "l_36337180_0",
+      "diagramRef": "Diagram 616 (No entry)",
+      "signId": "GB.SIGN.NO_ENTRY"
+    },
+    {
+      "id": "ws_0125",
+      "kind": "ahead_only",
+      "x": -1092.98,
+      "z": -1906.807,
+      "heading": 328.14,
+      "linkId": "l_36337180_0",
+      "diagramRef": "Diagram 606 (Ahead only)",
+      "signId": "GB.SIGN.AHEAD_ONLY"
+    },
+    {
+      "id": "ws_0126",
       "kind": "one_way",
       "x": -1105.931,
       "z": -1886.703,
       "heading": 327.11,
       "linkId": "l_36337180_1",
-      "diagramRef": "Diagram 652 (One-way traffic)"
+      "diagramRef": "Diagram 652 (One-way traffic)",
+      "signId": "GB.SIGN.ONE_WAY"
     },
     {
-      "id": "ws_0058",
+      "id": "ws_0127",
+      "kind": "no_entry",
+      "x": -1167.439,
+      "z": -1775.857,
+      "heading": 147.75,
+      "linkId": "l_36337180_1",
+      "diagramRef": "Diagram 616 (No entry)",
+      "signId": "GB.SIGN.NO_ENTRY"
+    },
+    {
+      "id": "ws_0128",
+      "kind": "side_road_left",
+      "x": -1163.39,
+      "z": -1799.425,
+      "heading": 326.6,
+      "linkId": "l_36337180_1",
+      "diagramRef": "Diagram 506.1 (Side road on left ahead)",
+      "signId": "GB.SIGN.SIDE_ROAD_LEFT"
+    },
+    {
+      "id": "ws_0129",
       "kind": "one_way",
       "x": -1182.946,
       "z": -1769.088,
       "heading": 327.74,
       "linkId": "l_36337180_2",
-      "diagramRef": "Diagram 652 (One-way traffic)"
+      "diagramRef": "Diagram 652 (One-way traffic)",
+      "signId": "GB.SIGN.ONE_WAY"
     },
     {
-      "id": "ws_0059",
+      "id": "ws_0130",
+      "kind": "no_entry",
+      "x": -1259.551,
+      "z": -1613.787,
+      "heading": 156.13,
+      "linkId": "l_36337180_2",
+      "diagramRef": "Diagram 616 (No entry)",
+      "signId": "GB.SIGN.NO_ENTRY"
+    },
+    {
+      "id": "ws_0131",
+      "kind": "ahead_only",
+      "x": -1264.192,
+      "z": -1626.775,
+      "heading": 336.13,
+      "linkId": "l_36337180_2",
+      "diagramRef": "Diagram 606 (Ahead only)",
+      "signId": "GB.SIGN.AHEAD_ONLY"
+    },
+    {
+      "id": "ws_0132",
+      "kind": "side_road_left",
+      "x": -1259.2,
+      "z": -1637.907,
+      "heading": 333.71,
+      "linkId": "l_36337180_2",
+      "diagramRef": "Diagram 506.1 (Side road on left ahead)",
+      "signId": "GB.SIGN.SIDE_ROAD_LEFT"
+    },
+    {
+      "id": "ws_0133",
       "kind": "roundabout_ahead",
       "x": -1324.835,
       "z": -1461.389,
       "heading": 346.96,
       "linkId": "l_36337180_3",
-      "diagramRef": "Diagram 510 (Roundabout ahead)"
+      "diagramRef": "Diagram 510 (Roundabout ahead)",
+      "signId": "GB.SIGN.ROUNDABOUT_AHEAD"
     },
     {
-      "id": "ws_0060",
+      "id": "ws_0134",
       "kind": "one_way",
       "x": -1273.771,
       "z": -1604.646,
       "heading": 337.52,
       "linkId": "l_36337180_3",
-      "diagramRef": "Diagram 652 (One-way traffic)"
+      "diagramRef": "Diagram 652 (One-way traffic)",
+      "signId": "GB.SIGN.ONE_WAY"
     },
     {
-      "id": "ws_0061",
+      "id": "ws_0135",
+      "kind": "ahead_only",
+      "x": -1331.369,
+      "z": -1446.174,
+      "heading": 320.16,
+      "linkId": "l_36337180_3",
+      "diagramRef": "Diagram 606 (Ahead only)",
+      "signId": "GB.SIGN.AHEAD_ONLY"
+    },
+    {
+      "id": "ws_0136",
+      "kind": "side_road_left",
+      "x": -136.838,
+      "z": -155.932,
+      "heading": 356.35,
+      "linkId": "l_37330644_0",
+      "diagramRef": "Diagram 506.1 (Side road on left ahead)",
+      "signId": "GB.SIGN.SIDE_ROAD_LEFT"
+    },
+    {
+      "id": "ws_0137",
+      "kind": "side_road_left",
+      "x": -141.012,
+      "z": -100.753,
+      "heading": 354.79,
+      "linkId": "l_37330644_1",
+      "diagramRef": "Diagram 506.1 (Side road on left ahead)",
+      "signId": "GB.SIGN.SIDE_ROAD_LEFT"
+    },
+    {
+      "id": "ws_0138",
+      "kind": "side_road_left",
+      "x": -148.9,
+      "z": -14.223,
+      "heading": 354.79,
+      "linkId": "l_37330644_2",
+      "diagramRef": "Diagram 506.1 (Side road on left ahead)",
+      "signId": "GB.SIGN.SIDE_ROAD_LEFT"
+    },
+    {
+      "id": "ws_0139",
+      "kind": "crossroads_ahead",
+      "x": -134.622,
+      "z": 473.87,
+      "heading": 9.26,
+      "linkId": "l_37330644_3",
+      "diagramRef": "Diagram 504 (Crossroads ahead)",
+      "signId": "GB.SIGN.CROSSROADS_AHEAD"
+    },
+    {
+      "id": "ws_0140",
+      "kind": "pedestrian_crossing_ahead",
+      "x": 19.046,
+      "z": -851.934,
+      "heading": 339.32,
+      "linkId": "l_4016067_1",
+      "diagramRef": "Diagram 544 (Pedestrian crossing ahead)",
+      "signId": "GB.SIGN.PEDESTRIAN_CROSSING_AHEAD"
+    },
+    {
+      "id": "ws_0141",
+      "kind": "side_road_left",
+      "x": -100.287,
+      "z": -930.626,
+      "heading": 47.46,
+      "linkId": "l_4017321_0",
+      "diagramRef": "Diagram 506.1 (Side road on left ahead)",
+      "signId": "GB.SIGN.SIDE_ROAD_LEFT"
+    },
+    {
+      "id": "ws_0142",
+      "kind": "side_road_left",
+      "x": -85.311,
+      "z": -919.543,
+      "heading": 56.75,
+      "linkId": "l_4017321_1",
+      "diagramRef": "Diagram 506.1 (Side road on left ahead)",
+      "signId": "GB.SIGN.SIDE_ROAD_LEFT"
+    },
+    {
+      "id": "ws_0143",
+      "kind": "side_road_left",
+      "x": -59.569,
+      "z": -903.014,
+      "heading": 64.09,
+      "linkId": "l_4017321_2",
+      "diagramRef": "Diagram 506.1 (Side road on left ahead)",
+      "signId": "GB.SIGN.SIDE_ROAD_LEFT"
+    },
+    {
+      "id": "ws_0144",
+      "kind": "side_road_left",
+      "x": -102.215,
+      "z": 1888.29,
+      "heading": 182.31,
+      "linkId": "l_4020606_0",
+      "diagramRef": "Diagram 506.1 (Side road on left ahead)",
+      "signId": "GB.SIGN.SIDE_ROAD_LEFT"
+    },
+    {
+      "id": "ws_0145",
+      "kind": "side_road_right",
+      "x": -104.171,
+      "z": 1839.908,
+      "heading": 182.32,
+      "linkId": "l_4020606_1",
+      "diagramRef": "Diagram 506.1 (Side road on right ahead)",
+      "signId": "GB.SIGN.SIDE_ROAD_RIGHT"
+    },
+    {
+      "id": "ws_0146",
+      "kind": "side_road_left",
+      "x": -106.106,
+      "z": 1784.334,
+      "heading": 181.72,
+      "linkId": "l_4020606_2",
+      "diagramRef": "Diagram 506.1 (Side road on left ahead)",
+      "signId": "GB.SIGN.SIDE_ROAD_LEFT"
+    },
+    {
+      "id": "ws_0147",
+      "kind": "side_road_right",
+      "x": -147.79,
+      "z": 1666.569,
+      "heading": 205.03,
+      "linkId": "l_4020606_3",
+      "diagramRef": "Diagram 506.1 (Side road on right ahead)",
+      "signId": "GB.SIGN.SIDE_ROAD_RIGHT"
+    },
+    {
+      "id": "ws_0148",
+      "kind": "side_road_left",
+      "x": -150.238,
+      "z": 1605.608,
+      "heading": 162.01,
+      "linkId": "l_4020606_5",
+      "diagramRef": "Diagram 506.1 (Side road on left ahead)",
+      "signId": "GB.SIGN.SIDE_ROAD_LEFT"
+    },
+    {
+      "id": "ws_0149",
       "kind": "bend_ahead",
       "x": 98.819,
       "z": 1980.241,
       "heading": 3.81,
       "linkId": "l_40778805_0",
-      "diagramRef": "Diagram 512 (Bend ahead)"
+      "diagramRef": "Diagram 512 (Bend ahead)",
+      "side": "left",
+      "double": false,
+      "signId": "GB.SIGN.BEND_LEFT"
     },
     {
-      "id": "ws_0062",
+      "id": "ws_0150",
+      "kind": "side_road_left",
+      "x": 289.078,
+      "z": 1930.317,
+      "heading": 249.27,
+      "linkId": "l_41987465_0",
+      "diagramRef": "Diagram 506.1 (Side road on left ahead)",
+      "signId": "GB.SIGN.SIDE_ROAD_LEFT"
+    },
+    {
+      "id": "ws_0151",
+      "kind": "side_road_right",
+      "x": 251.134,
+      "z": 1918.8,
+      "heading": 259.05,
+      "linkId": "l_41987465_1",
+      "diagramRef": "Diagram 506.1 (Side road on right ahead)",
+      "signId": "GB.SIGN.SIDE_ROAD_RIGHT"
+    },
+    {
+      "id": "ws_0152",
       "kind": "roundabout_ahead",
       "x": 1234.887,
       "z": 1946.163,
       "heading": 90.94,
       "linkId": "l_43649610_0",
-      "diagramRef": "Diagram 510 (Roundabout ahead)"
+      "diagramRef": "Diagram 510 (Roundabout ahead)",
+      "signId": "GB.SIGN.ROUNDABOUT_AHEAD"
     },
     {
-      "id": "ws_0063",
-      "kind": "one_way",
-      "x": 1217.159,
-      "z": 1946.454,
-      "heading": 90.94,
+      "id": "ws_0153",
+      "kind": "ahead_only",
+      "x": 1253.237,
+      "z": 1946.154,
+      "heading": 80.71,
       "linkId": "l_43649610_0",
-      "diagramRef": "Diagram 652 (One-way traffic)"
+      "diagramRef": "Diagram 606 (Ahead only)",
+      "signId": "GB.SIGN.AHEAD_ONLY"
     },
     {
-      "id": "ws_0064",
+      "id": "ws_0154",
+      "kind": "no_entry",
+      "x": 1277.306,
+      "z": 1940.15,
+      "heading": 29.25,
+      "linkId": "l_43649621_0",
+      "diagramRef": "Diagram 616 (No entry)",
+      "signId": "GB.SIGN.NO_ENTRY"
+    },
+    {
+      "id": "ws_0155",
       "kind": "one_way",
       "x": 1289.418,
       "z": 1944.011,
       "heading": 116.71,
       "linkId": "l_43649639_0",
-      "diagramRef": "Diagram 652 (One-way traffic)"
+      "diagramRef": "Diagram 652 (One-way traffic)",
+      "signId": "GB.SIGN.ONE_WAY"
     },
     {
-      "id": "ws_0065",
+      "id": "ws_0156",
+      "kind": "side_road_right",
+      "x": 1309.267,
+      "z": 1937.264,
+      "heading": 104.88,
+      "linkId": "l_43649639_0",
+      "diagramRef": "Diagram 506.1 (Side road on right ahead)",
+      "signId": "GB.SIGN.SIDE_ROAD_RIGHT"
+    },
+    {
+      "id": "ws_0157",
       "kind": "one_way",
       "x": 1273.411,
       "z": 1931.734,
       "heading": 274.75,
       "linkId": "l_43649641_0",
-      "diagramRef": "Diagram 652 (One-way traffic)"
+      "diagramRef": "Diagram 652 (One-way traffic)",
+      "signId": "GB.SIGN.ONE_WAY"
     },
     {
-      "id": "ws_0066",
+      "id": "ws_0158",
+      "kind": "side_road_left",
+      "x": 937.698,
+      "z": -529.704,
+      "heading": 242.85,
+      "linkId": "l_50127634_0",
+      "diagramRef": "Diagram 506.1 (Side road on left ahead)",
+      "signId": "GB.SIGN.SIDE_ROAD_LEFT"
+    },
+    {
+      "id": "ws_0159",
       "kind": "bend_ahead",
       "x": -290.295,
       "z": -133.896,
       "heading": 251.02,
       "linkId": "l_54616066_1",
-      "diagramRef": "Diagram 512 (Bend ahead)"
+      "diagramRef": "Diagram 512 (Bend ahead)",
+      "side": "right",
+      "double": false,
+      "signId": "GB.SIGN.BEND_RIGHT"
     },
     {
-      "id": "ws_0067",
+      "id": "ws_0160",
+      "kind": "t_junction_ahead",
+      "x": -406.435,
+      "z": -173.83,
+      "heading": 251.02,
+      "linkId": "l_54616066_1",
+      "diagramRef": "Diagram 505 (T-junction ahead)",
+      "signId": "GB.SIGN.T_JUNCTION_PRIORITY"
+    },
+    {
+      "id": "ws_0161",
+      "kind": "t_junction_ahead",
+      "x": -435.043,
+      "z": -162.258,
+      "heading": 272.37,
+      "linkId": "l_690688650_1",
+      "diagramRef": "Diagram 505 (T-junction ahead)",
+      "signId": "GB.SIGN.T_JUNCTION_PRIORITY"
+    },
+    {
+      "id": "ws_0162",
+      "kind": "t_junction_ahead",
+      "x": 95.602,
+      "z": -888.401,
+      "heading": 79.16,
+      "linkId": "l_691930702_0",
+      "diagramRef": "Diagram 505 (T-junction ahead)",
+      "signId": "GB.SIGN.T_JUNCTION_PRIORITY"
+    },
+    {
+      "id": "ws_0163",
       "kind": "one_way",
       "x": 4.898,
       "z": 1356.51,
       "heading": 243.04,
       "linkId": "l_693462603_0",
-      "diagramRef": "Diagram 652 (One-way traffic)"
+      "diagramRef": "Diagram 652 (One-way traffic)",
+      "signId": "GB.SIGN.ONE_WAY"
     },
     {
-      "id": "ws_0068",
+      "id": "ws_0164",
+      "kind": "no_entry",
+      "x": -13.545,
+      "z": 1382.812,
+      "heading": 155.53999999999996,
+      "linkId": "l_693462603_0",
+      "diagramRef": "Diagram 616 (No entry)",
+      "signId": "GB.SIGN.NO_ENTRY"
+    },
+    {
+      "id": "ws_0165",
       "kind": "one_way",
       "x": 1.913,
       "z": 1388.495,
       "heading": 132.59,
       "linkId": "l_693462604_0",
-      "diagramRef": "Diagram 652 (One-way traffic)"
+      "diagramRef": "Diagram 652 (One-way traffic)",
+      "signId": "GB.SIGN.ONE_WAY"
     },
     {
-      "id": "ws_0069",
+      "id": "ws_0166",
+      "kind": "no_entry",
+      "x": 4.722,
+      "z": 1367.2,
+      "heading": 334.84000000000003,
+      "linkId": "l_693462604_0",
+      "diagramRef": "Diagram 616 (No entry)",
+      "signId": "GB.SIGN.NO_ENTRY"
+    },
+    {
+      "id": "ws_0167",
       "kind": "road_narrows",
       "x": -6.664,
       "z": 1386.188,
       "heading": 250.7,
       "linkId": "l_693462605_0",
-      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+      "diagramRef": "Diagram 516 / 517 (Road narrows)",
+      "signId": "GB.SIGN.ROAD_NARROWS_BOTH"
     },
     {
-      "id": "ws_0070",
+      "id": "ws_0168",
+      "kind": "t_junction_ahead",
+      "x": -304.265,
+      "z": 1832.389,
+      "heading": 165.36,
+      "linkId": "l_722440535_0",
+      "diagramRef": "Diagram 505 (T-junction ahead)",
+      "signId": "GB.SIGN.T_JUNCTION_PRIORITY"
+    },
+    {
+      "id": "ws_0169",
       "kind": "bend_ahead",
       "x": 293.69,
       "z": 1885.531,
       "heading": 166.67,
       "linkId": "l_735718918_0",
-      "diagramRef": "Diagram 512 (Bend ahead)"
+      "diagramRef": "Diagram 512 (Bend ahead)",
+      "side": "left",
+      "double": false,
+      "signId": "GB.SIGN.BEND_LEFT"
     },
     {
-      "id": "ws_0071",
+      "id": "ws_0170",
       "kind": "one_way",
       "x": -1083.69,
       "z": -1925.628,
       "heading": 331.55,
       "linkId": "l_7709128_1",
-      "diagramRef": "Diagram 652 (One-way traffic)"
+      "diagramRef": "Diagram 652 (One-way traffic)",
+      "signId": "GB.SIGN.ONE_WAY"
     },
     {
-      "id": "ws_0072",
+      "id": "ws_0171",
+      "kind": "no_entry",
+      "x": -1069.676,
+      "z": -1902.02,
+      "heading": 246.76999999999998,
+      "linkId": "l_7709128_3",
+      "diagramRef": "Diagram 616 (No entry)",
+      "signId": "GB.SIGN.NO_ENTRY"
+    },
+    {
+      "id": "ws_0172",
+      "kind": "ahead_only",
+      "x": -1082.833,
+      "z": -1901.284,
+      "heading": 36.22,
+      "linkId": "l_7709128_3",
+      "diagramRef": "Diagram 606 (Ahead only)",
+      "signId": "GB.SIGN.AHEAD_ONLY"
+    },
+    {
+      "id": "ws_0173",
       "kind": "one_way",
       "x": -1062.326,
       "z": -1891.165,
       "heading": 89.13,
       "linkId": "l_7709128_4",
-      "diagramRef": "Diagram 652 (One-way traffic)"
+      "diagramRef": "Diagram 652 (One-way traffic)",
+      "signId": "GB.SIGN.ONE_WAY"
     },
     {
-      "id": "ws_0073",
+      "id": "ws_0174",
+      "kind": "no_entry",
+      "x": -1050.062,
+      "z": -1914.546,
+      "heading": 13.879999999999995,
+      "linkId": "l_7709128_5",
+      "diagramRef": "Diagram 616 (No entry)",
+      "signId": "GB.SIGN.NO_ENTRY"
+    },
+    {
+      "id": "ws_0175",
+      "kind": "ahead_only",
+      "x": -1043.278,
+      "z": -1903.486,
+      "heading": 148.27,
+      "linkId": "l_7709128_5",
+      "diagramRef": "Diagram 606 (Ahead only)",
+      "signId": "GB.SIGN.AHEAD_ONLY"
+    },
+    {
+      "id": "ws_0176",
+      "kind": "no_entry",
+      "x": -1065.331,
+      "z": -1927.65,
+      "heading": 99.55000000000001,
+      "linkId": "l_7709128_7",
+      "diagramRef": "Diagram 616 (No entry)",
+      "signId": "GB.SIGN.NO_ENTRY"
+    },
+    {
+      "id": "ws_0177",
       "kind": "one_way",
       "x": -1046.31,
       "z": -1933.923,
       "heading": 194.67,
       "linkId": "l_7709197_0",
-      "diagramRef": "Diagram 652 (One-way traffic)"
+      "diagramRef": "Diagram 652 (One-way traffic)",
+      "signId": "GB.SIGN.ONE_WAY"
     },
     {
-      "id": "ws_0074",
+      "id": "ws_0178",
+      "kind": "no_entry",
+      "x": -1056.611,
+      "z": -1935.803,
+      "heading": 13.569999999999993,
+      "linkId": "l_7709197_0",
+      "diagramRef": "Diagram 616 (No entry)",
+      "signId": "GB.SIGN.NO_ENTRY"
+    },
+    {
+      "id": "ws_0179",
+      "kind": "ahead_only",
+      "x": -1044.875,
+      "z": -1928.445,
+      "heading": 194.67,
+      "linkId": "l_7709197_0",
+      "diagramRef": "Diagram 606 (Ahead only)",
+      "signId": "GB.SIGN.AHEAD_ONLY"
+    },
+    {
+      "id": "ws_0180",
       "kind": "bend_ahead",
       "x": -1048.783,
       "z": -1943.861,
       "heading": 193.51,
       "linkId": "l_7709197_1",
-      "diagramRef": "Diagram 512 (Bend ahead)"
+      "diagramRef": "Diagram 512 (Bend ahead)",
+      "side": "right",
+      "double": false,
+      "signId": "GB.SIGN.BEND_RIGHT"
     },
     {
-      "id": "ws_0075",
+      "id": "ws_0181",
       "kind": "one_way",
       "x": -1050.652,
       "z": -1951.64,
       "heading": 193.51,
       "linkId": "l_7709197_1",
-      "diagramRef": "Diagram 652 (One-way traffic)"
+      "diagramRef": "Diagram 652 (One-way traffic)",
+      "signId": "GB.SIGN.ONE_WAY"
     },
     {
-      "id": "ws_0076",
+      "id": "ws_0182",
+      "kind": "no_entry",
+      "x": -1061.956,
+      "z": -1946.707,
+      "heading": 162.89999999999998,
+      "linkId": "l_7709197_1",
+      "diagramRef": "Diagram 616 (No entry)",
+      "signId": "GB.SIGN.NO_ENTRY"
+    },
+    {
+      "id": "ws_0183",
+      "kind": "ahead_only",
+      "x": -1068.096,
+      "z": -1959.059,
+      "heading": 342.9,
+      "linkId": "l_7709197_1",
+      "diagramRef": "Diagram 606 (Ahead only)",
+      "signId": "GB.SIGN.AHEAD_ONLY"
+    },
+    {
+      "id": "ws_0184",
+      "kind": "t_junction_ahead",
+      "x": -102.129,
+      "z": -920.666,
+      "heading": 342.85,
+      "linkId": "l_8132365_0",
+      "diagramRef": "Diagram 505 (T-junction ahead)",
+      "signId": "GB.SIGN.T_JUNCTION_PRIORITY"
+    },
+    {
+      "id": "ws_0185",
       "kind": "one_way",
       "x": -1090.141,
       "z": -1923.518,
       "heading": 34.49,
       "linkId": "l_853628135_0",
-      "diagramRef": "Diagram 652 (One-way traffic)"
+      "diagramRef": "Diagram 652 (One-way traffic)",
+      "signId": "GB.SIGN.ONE_WAY"
     },
     {
-      "id": "ws_0077",
+      "id": "ws_0186",
       "kind": "one_way",
       "x": -1081.705,
       "z": -1933.514,
       "heading": 262.08,
       "linkId": "l_853628136_0",
-      "diagramRef": "Diagram 652 (One-way traffic)"
+      "diagramRef": "Diagram 652 (One-way traffic)",
+      "signId": "GB.SIGN.ONE_WAY"
     },
     {
-      "id": "ws_0078",
+      "id": "ws_0187",
+      "kind": "t_junction_ahead",
+      "x": -258.043,
+      "z": 1703.563,
+      "heading": 87.01,
+      "linkId": "l_855663572_0",
+      "diagramRef": "Diagram 505 (T-junction ahead)",
+      "signId": "GB.SIGN.T_JUNCTION_PRIORITY"
+    },
+    {
+      "id": "ws_0188",
       "kind": "give_way",
       "x": 672.659,
       "z": 461.827,
       "heading": 34.3,
       "linkId": "l_888210413_0",
-      "diagramRef": "Diagram 602 (Give way)"
+      "diagramRef": "Diagram 602 (Give way)",
+      "signId": "GB.SIGN.GIVE_WAY"
     },
     {
-      "id": "ws_0079",
+      "id": "ws_0189",
+      "kind": "t_junction_ahead",
+      "x": 666.01,
+      "z": 454.877,
+      "heading": 61.29,
+      "linkId": "l_888210413_0",
+      "diagramRef": "Diagram 505 (T-junction ahead)",
+      "signId": "GB.SIGN.T_JUNCTION_PRIORITY"
+    },
+    {
+      "id": "ws_0190",
       "kind": "bend_ahead",
       "x": 149.158,
       "z": -880.189,
       "heading": 157.32,
       "linkId": "l_889249313_2",
-      "diagramRef": "Diagram 512 (Bend ahead)"
+      "diagramRef": "Diagram 512 (Bend ahead)",
+      "side": "right",
+      "double": false,
+      "signId": "GB.SIGN.BEND_RIGHT"
     },
     {
-      "id": "ws_0080",
+      "id": "ws_0191",
       "kind": "give_way",
       "x": 904.362,
       "z": 443.465,
       "heading": 18.23,
       "linkId": "l_890754119_0",
-      "diagramRef": "Diagram 602 (Give way)"
+      "diagramRef": "Diagram 602 (Give way)",
+      "signId": "GB.SIGN.GIVE_WAY"
     },
     {
-      "id": "ws_0081",
+      "id": "ws_0192",
+      "kind": "t_junction_ahead",
+      "x": 900.176,
+      "z": 432.734,
+      "heading": 23.87,
+      "linkId": "l_890754119_0",
+      "diagramRef": "Diagram 505 (T-junction ahead)",
+      "signId": "GB.SIGN.T_JUNCTION_PRIORITY"
+    },
+    {
+      "id": "ws_0193",
       "kind": "one_way",
       "x": -967.647,
       "z": -1602.585,
       "heading": 44.17,
       "linkId": "l_917479116_0",
-      "diagramRef": "Diagram 652 (One-way traffic)"
+      "diagramRef": "Diagram 652 (One-way traffic)",
+      "signId": "GB.SIGN.ONE_WAY"
     },
     {
-      "id": "ws_0082",
+      "id": "ws_0194",
+      "kind": "no_entry",
+      "x": -962.858,
+      "z": -1607.701,
+      "heading": 224.17000000000002,
+      "linkId": "l_917479116_0",
+      "diagramRef": "Diagram 616 (No entry)",
+      "signId": "GB.SIGN.NO_ENTRY"
+    },
+    {
+      "id": "ws_0195",
       "kind": "bend_ahead",
       "x": -951.217,
       "z": -1601.225,
       "heading": 133.57,
       "linkId": "l_917479116_1",
-      "diagramRef": "Diagram 512 (Bend ahead)"
+      "diagramRef": "Diagram 512 (Bend ahead)",
+      "side": "right",
+      "double": false,
+      "signId": "GB.SIGN.BEND_RIGHT"
     },
     {
-      "id": "ws_0083",
+      "id": "ws_0196",
+      "kind": "no_entry",
+      "x": -881.274,
+      "z": -1681.123,
+      "heading": 43.00999999999999,
+      "linkId": "l_917479116_1",
+      "diagramRef": "Diagram 616 (No entry)",
+      "signId": "GB.SIGN.NO_ENTRY"
+    },
+    {
+      "id": "ws_0197",
       "kind": "one_way",
       "x": -890.85,
       "z": -1690.44,
       "heading": 313.2,
       "linkId": "l_917479116_2",
-      "diagramRef": "Diagram 652 (One-way traffic)"
+      "diagramRef": "Diagram 652 (One-way traffic)",
+      "signId": "GB.SIGN.ONE_WAY"
     },
     {
-      "id": "ws_0084",
+      "id": "ws_0198",
+      "kind": "no_entry",
+      "x": -964.271,
+      "z": -1611.879,
+      "heading": 133.2,
+      "linkId": "l_917479116_2",
+      "diagramRef": "Diagram 616 (No entry)",
+      "signId": "GB.SIGN.NO_ENTRY"
+    },
+    {
+      "id": "ws_0199",
+      "kind": "ahead_only",
+      "x": -961.773,
+      "z": -1623.827,
+      "heading": 313.2,
+      "linkId": "l_917479116_2",
+      "diagramRef": "Diagram 606 (Ahead only)",
+      "signId": "GB.SIGN.AHEAD_ONLY"
+    },
+    {
+      "id": "ws_0200",
+      "kind": "t_junction_ahead",
+      "x": -955.942,
+      "z": -1629.304,
+      "heading": 313.2,
+      "linkId": "l_917479116_2",
+      "diagramRef": "Diagram 505 (T-junction ahead)",
+      "signId": "GB.SIGN.T_JUNCTION_PRIORITY"
+    },
+    {
+      "id": "ws_0201",
       "kind": "give_way",
       "x": 1242.869,
       "z": -413.454,
       "heading": 18.64,
       "linkId": "l_954778986_0",
-      "diagramRef": "Diagram 602 (Give way)"
+      "diagramRef": "Diagram 602 (Give way)",
+      "signId": "GB.SIGN.GIVE_WAY"
     },
     {
-      "id": "ws_0085",
-      "kind": "give_way",
-      "x": -1277.488,
-      "z": -1607.549,
+      "id": "ws_0202",
+      "kind": "t_junction_ahead",
+      "x": 1238.862,
+      "z": -421.086,
+      "heading": 54.26,
+      "linkId": "l_954778986_0",
+      "diagramRef": "Diagram 505 (T-junction ahead)",
+      "signId": "GB.SIGN.T_JUNCTION_PRIORITY"
+    },
+    {
+      "id": "ws_0203",
+      "kind": "ahead_only",
+      "x": -1281.466,
+      "z": -1607.134,
       "heading": 95.95,
       "linkId": "l_99346359_0",
-      "diagramRef": "Diagram 602 (Give way)"
+      "diagramRef": "Diagram 606 (Ahead only)",
+      "signId": "GB.SIGN.AHEAD_ONLY"
     },
     {
-      "id": "ws_0086",
+      "id": "ws_0204",
+      "kind": "t_junction_ahead",
+      "x": -1289.423,
+      "z": -1606.304,
+      "heading": 95.95,
+      "linkId": "l_99346359_0",
+      "diagramRef": "Diagram 505 (T-junction ahead)",
+      "signId": "GB.SIGN.T_JUNCTION_PRIORITY"
+    },
+    {
+      "id": "ws_0205",
       "kind": "one_way",
       "x": -1048.81,
       "z": -1895.289,
       "heading": 102.37,
       "linkId": "l_99347189_0",
-      "diagramRef": "Diagram 652 (One-way traffic)"
+      "diagramRef": "Diagram 652 (One-way traffic)",
+      "signId": "GB.SIGN.ONE_WAY"
     },
     {
-      "id": "ws_0087",
+      "id": "ws_0206",
       "kind": "one_way",
       "x": -1025.22,
       "z": -1898.465,
       "heading": 96.11,
       "linkId": "l_99347189_1",
-      "diagramRef": "Diagram 652 (One-way traffic)"
+      "diagramRef": "Diagram 652 (One-way traffic)",
+      "signId": "GB.SIGN.ONE_WAY"
     },
     {
-      "id": "ws_0088",
+      "id": "ws_0207",
+      "kind": "ahead_only",
+      "x": -1020.121,
+      "z": -1899.01,
+      "heading": 96.11,
+      "linkId": "l_99347189_1",
+      "diagramRef": "Diagram 606 (Ahead only)",
+      "signId": "GB.SIGN.AHEAD_ONLY"
+    },
+    {
+      "id": "ws_0208",
+      "kind": "side_road_right",
+      "x": -1031.152,
+      "z": -1897.827,
+      "heading": 96.67,
+      "linkId": "l_99347189_1",
+      "diagramRef": "Diagram 506.1 (Side road on right ahead)",
+      "signId": "GB.SIGN.SIDE_ROAD_RIGHT"
+    },
+    {
+      "id": "ws_0209",
       "kind": "road_narrows",
       "x": -987.397,
       "z": -1595.618,
       "heading": 136.74,
       "linkId": "l_995546671_0",
-      "diagramRef": "Diagram 516 / 517 (Road narrows)"
+      "diagramRef": "Diagram 516 / 517 (Road narrows)",
+      "signId": "GB.SIGN.ROAD_NARROWS_BOTH"
+    },
+    {
+      "id": "ws_0210",
+      "kind": "ahead_only",
+      "x": -981.228,
+      "z": -1602.172,
+      "heading": 136.74,
+      "linkId": "l_995546671_0",
+      "diagramRef": "Diagram 606 (Ahead only)",
+      "signId": "GB.SIGN.AHEAD_ONLY"
     }
   ]
 }

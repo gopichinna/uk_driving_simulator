@@ -177,9 +177,20 @@
             "dual_carriageway_ends",
             "level_crossing",
             "low_bridge",
-            "no_entry"
+            "no_entry",
+            "mini_roundabout",
+            "ahead_only",
+            "keep_left",
+            "pedestrian_crossing_ahead",
+            "crossroads_ahead",
+            "t_junction_ahead",
+            "side_road_right",
+            "side_road_left"
           ]
         },
+        "signId": { "type": "string", "minLength": 1 },
+        "side": { "type": "string", "enum": ["left", "right"] },
+        "double": { "type": "boolean" },
         "x": { "type": "number" },
         "z": { "type": "number" },
         "heading": { "type": "number", "minimum": 0, "maximum": 360 },
