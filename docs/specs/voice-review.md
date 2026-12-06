@@ -1,12 +1,15 @@
-# Coach Voice Review (`2026-12-04`)
+# Coach Voice Review 2 (`R73.4`)
 
-Audited all **248** entries in `content/countries/gb/strings/en/voice.json` (base `fault`/`good`, `.v2`, `.v3`, `.tip`, and UI lines):
+Audit of all **374** entries in `content/countries/gb/strings/en/voice.json` (including all `.fault`, `.v2`, `.v3`, `.good`, and `.tip` lines added since R59).
 
-| Check | Before | Fixed | After |
-|---|---:|---:|---:|
-| Lines over 12 words | 0 | 0 | 0 |
-| Banned jargon (`jargon_phrases.txt`) | 0 | 0 | 0 |
-| Inconsistent terms (`yield` -> `give way`) | 1 (`voice.GB.XNG.ZEBRA.good.v2`) | 1 | 0 |
-| Repeated 2-word openings across base/`.v2`/`.v3` | 1 (`voice.GB.OBS.LANE_CHANGE.fault.v3`) | 1 | 0 |
+---
 
-Regenerated only the 2 changed WAVs (`voice.GB.XNG.ZEBRA.good.v2.wav`, `voice.GB.OBS.LANE_CHANGE.fault.v3.wav`), updated `manifest.json`, and refreshed `en-XA/voice.json`.
+## 1. Automated Checks
+
+- **Total entries:** `374`
+- **Over 12 words:** `0` (all lines are `<= 12` words for crisp spoken delivery).
+- **Readability / jargon:** `0` banned phrases or unglossed jargon terms (`ltl_pipeline.readability`).
+- **Consistent UK terminology:** Uses `left lane`, `give way`, `zebra crossing`, `zig-zag lines`, `dipped headlights`, and `double yellow lines` consistently.
+- **Duplicates found and fixed (2):**
+  1. `voice.GB.WX.WET_GAP.fault.v2`: duplicated `voice.GB.GAP.WET_ICY.fault` (`"Double your following gap on wet roads."`). **Fixed:** `"Leave four seconds behind the car ahead in rain."` (9 words) and regenerated WAV.
+  2. `voice.GB.PARK.ZIGZAG.tip`: duplicated `voice.GB.PARK.ZIGZAG.fault` (`"Never stop or park on crossing zig-zag lines."`). **Fixed:** `"Keep crossing zig-zags clear unless stopping for pedestrians."` (8 words) and regenerated WAV.
