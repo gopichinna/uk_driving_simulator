@@ -17,8 +17,23 @@ namespace LToLocal.Game
         private void StartFirstRun()
         {
             _firstRunStep = 0;
+            _tutorialVoicePlayed = 0;
             _under18 = false;
             SetMode(Mode.FirstRun);
+        }
+
+        private int _tutorialVoicePlayed;
+        private static readonly string[] TutorialVoice = { "", "voice.tutorial.steer", "voice.tutorial.pedals", "voice.tutorial.indicators", "voice.tutorial.look" };
+
+        /// <summary>Reads the card aloud once when it first appears (if the coach voice is on).</summary>
+        private void PlayTutorialVoice(int card)
+        {
+            if (_tutorialVoicePlayed == card || !VoiceOn || _voice == null) return;
+            _tutorialVoicePlayed = card;
+            if (!_voiceClips.TryGetValue(TutorialVoice[card], out var clip)) { clip = Resources.Load<AudioClip>($"Content/audio/voice/{TutorialVoice[card]}"); _voiceClips[TutorialVoice[card]] = clip; }
+            if (clip == null) return;
+            _voice.clip = clip;
+            _voice.Play();
         }
 
         private void DrawFirstRun(float W, float H)
@@ -38,6 +53,15 @@ namespace LToLocal.Game
                     body = _under18 ? Ui.Get("onboarding.age.under_18_notice", "You must be 18 or older to use this app.") : Ui.Get("onboarding.age.body", "This app is for learners aged 18 and over.");
                     button = Ui.Get("onboarding.age.btn_confirm", "I am 18 or older");
                     break;
+                case 2: case 3: case 4: case 5:   // the four "How to drive" cards (docs/specs/drive-tutorial.md)
+                {
+                    int card = _firstRunStep - 1;
+                    title = Ui.Get($"tutorial.card.{card}.title", new[] { "", "Steer with < and >", "Gas and brake", "Indicators", "Swipe to look" }[card]);
+                    body = Ui.Get($"tutorial.card.{card}.body", new[] { "", "Hold < or > on the left to steer. Lane assist helps keep you centred.", "Press the right pedal to go and the left pedal to slow or stop.", "Tap the left or right indicator before turning or changing lanes.", "Swipe the screen to look left or right at junctions and blind spots." }[card]);
+                    button = _firstRunStep < 5 ? Ui.Get("tutorial.btn_next", "Next") : Ui.Get("tutorial.btn_start", "Start driving");
+                    PlayTutorialVoice(card);
+                    break;
+                }
                 default:
                     title = Ui.Get("offer.free.title", "Try 3 lessons free");
                     body = Ui.Get("offer.free.body", "Drive the first three Great Britain lessons free, with no account needed.");
@@ -59,7 +83,7 @@ namespace LToLocal.Game
             {
                 if (GUI.Button(new Rect(W * 0.5f - bw / 2, by, bw, bth), button, _buttonStyle))
                 {
-                    if (_firstRunStep < 2) _firstRunStep++;
+                    if (_firstRunStep < 6) _firstRunStep++;
                     else
                     {
                         PlayerPrefs.SetInt(FirstRunKey, 1);
