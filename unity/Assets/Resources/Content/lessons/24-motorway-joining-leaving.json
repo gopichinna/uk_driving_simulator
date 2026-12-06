@@ -86,5 +86,32 @@
     "GB.SIGN.LIGHT_RED",
     "GB.SIGN.ZEBRA_STRIPES",
     "GB.SIGN.CYCLE_LANE"
+  ],
+  "variants": [
+    {
+      "id": "s6_24_mwy_bridge_b",
+      "label": "Quiet warm-up",
+      "blurb": "Build up to 70 mph smoothly on a quieter slip road first.",
+      "course": "motorway",
+      "anchor": "join",
+      "goal": "Build up to 70 mph smoothly on a quieter slip road first.",
+      "rulesJudged": [
+        "GB.POS.KEEP_LEFT",
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.2,
+          0.3
+        ],
+        "cyclistShare": 0.05,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    }
   ]
 }

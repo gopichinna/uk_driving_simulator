@@ -24,6 +24,7 @@ Tick as you go and send me screenshots of anything that looks wrong. The older i
 - [ ] On the maps: signs for stop, give way, no entry, ahead only, one way, junction ahead, and bends (left bends point left, right bends right) appear and face the right way, without looking like a forest of signs.
 - [ ] Rules > Highway Code > open rule 19 (zebra crossing), 22 (pelican) and a few others: a diagram appears under the summary with a caption. About 50 rules have one.
 - [ ] Highway Code home > "Stopping distances" (last row): slide the speed from 20 to 70 mph; the yellow bar (thinking) and red bar (braking) grow; tap Wet and Ice and the braking part doubles then grows a lot. The total in metres and car lengths matches the Highway Code (30 mph = 23 m).
+- [ ] Highway Code home > "Who goes first?" (last row, new): 10 junction puzzles. A junction is drawn with coloured boxes (arrows show where each road user is heading, an orange bar shows a signal, "P"/"B"/"C" mark a pedestrian, bus or cyclist), a description under the picture, and 3 or 4 answers. After you answer you see the Highway Code rule and a one-line reason. Check: do the pictures match the descriptions (the vehicle comes from the arm the text says, turns the way it says), can you read the text, does the answer buttons fit? Send me a screenshot of any picture that is confusing; this is my first version of the drawing.
 - [ ] Signs groups are no longer empty inside (stop and give way group shows 5 or more signs).
 
 **D. Lessons and tests (20 min)**

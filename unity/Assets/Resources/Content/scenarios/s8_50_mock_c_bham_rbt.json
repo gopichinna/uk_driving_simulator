@@ -3,9 +3,13 @@
   "scenarioId": "s8_50_mock_c_bham_rbt",
   "course": "coventry",
   "anchor": "start",
-  "durationS": 150,
+  "durationS": 540,
   "difficulty": 2,
   "events": [
+    {
+      "type": "route",
+      "routeId": "coventry_3"
+    },
     {
       "type": "traffic_density",
       "value": 0.55
@@ -13,6 +17,15 @@
     {
       "type": "finish_after_s",
       "seconds": 150
+    },
+    {
+      "type": "examiner",
+      "atS": 5,
+      "key": "voice.examiner.follow_signs"
+    },
+    {
+      "type": "emergency_stop",
+      "atS": 240
     }
   ]
 }

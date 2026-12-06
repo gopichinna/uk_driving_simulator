@@ -3,9 +3,13 @@
   "scenarioId": "s8_48_mock_b_ring_lap_b",
   "course": "ring_road_practice",
   "anchor": "start",
-  "durationS": 120,
+  "durationS": 542,
   "difficulty": 2,
   "events": [
+    {
+      "type": "route",
+      "routeId": "ring_road_practice_2"
+    },
     {
       "type": "traffic_density",
       "value": 0.7
@@ -13,6 +17,15 @@
     {
       "type": "finish_after_s",
       "seconds": 120
+    },
+    {
+      "type": "examiner",
+      "atS": 5,
+      "key": "voice.examiner.follow_signs"
+    },
+    {
+      "type": "emergency_stop",
+      "atS": 240
     }
   ]
 }

@@ -101,6 +101,7 @@ namespace LToLocal.EditorTools
                 ("../content/countries/gb/sign_drives.json", "sign_drives.json"),
                 ("../content/diagrams/rules/manifest.json", "diagrams_manifest.json"),
                 ("../content/countries/gb/stopping_distances.json", "stopping_distances.json"),
+                ("../content/puzzles/who_goes_first.json", "who_goes_first.json"),
                 ("../content/virtual_test/feedback_templates.json", "feedback_templates.json"),
                 ("../content/countries/gb/fault_to_study.json", "fault_to_study.json"),
                 ("../content/countries/gb/hc_rules.json", "hc_rules.json"),

@@ -65,7 +65,7 @@ namespace LToLocal.Game
                 y += H * 0.09f;
 
                 var sections = cat.Sections.ToList();
-                int extra = (KnowledgeCards.Count > 0 ? 1 : 0) + 1;   // knowledge cards, and the stopping distances
+                int extra = (KnowledgeCards.Count > 0 ? 1 : 0) + 2;   // knowledge cards, the stopping distances and the who-goes-first puzzles
                 float rowH = H * 0.085f;
                 var view = new Rect(x, y, w, H * 0.86f - y);
                 _touchScrollRect = view;
@@ -79,6 +79,7 @@ namespace LToLocal.Game
                 { _kcScroll = Vector2.zero; SetMode(Mode.KnowledgeList); }
                 int stopRow = sections.Count + (KnowledgeCards.Count > 0 ? 1 : 0);
                 if (GUI.Button(new Rect(0, stopRow * (rowH + 6), w - 30, rowH), "Stopping distances     drag the speed and see how far you need", _rowStyle) && !_scrollBlock) OpenStopping();
+                if (GUI.Button(new Rect(0, (stopRow + 1) * (rowH + 6), w - 30, rowH), $"Who goes first?     {WgfAll.Count} junction puzzles", _rowStyle) && !_scrollBlock) OpenWgf();
                 GUI.EndScrollView();
             }
             float bw = W * 0.22f, bh = H * 0.09f;

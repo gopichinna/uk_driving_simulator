@@ -3,18 +3,31 @@
   "scenarioId": "s8_19_mock_test_signs",
   "course": "wolverhampton",
   "anchor": "start",
-  "durationS": 600,
+  "durationS": 560,
   "events": [
+    {
+      "type": "route",
+      "routeId": "wolverhampton_2"
+    },
     {
       "type": "traffic_density",
       "value": 0.5
     },
     {
       "type": "independent_driving",
-      "minutes": 10,
+      "minutes": 9,
       "mode": "signs",
       "poiId": "poi_city_centre_queen_square",
       "instruction": "Follow the signs to City Centre (Queen Square)."
+    },
+    {
+      "type": "examiner",
+      "atS": 5,
+      "key": "voice.examiner.follow_signs"
+    },
+    {
+      "type": "emergency_stop",
+      "atS": 240
     }
   ],
   "difficulty": 1

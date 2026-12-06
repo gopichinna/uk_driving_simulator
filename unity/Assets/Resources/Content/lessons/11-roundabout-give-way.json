@@ -100,6 +100,30 @@
   ],
   "variants": [
     {
+      "id": "s3_11_rbt_bridge_b",
+      "label": "Quiet warm-up",
+      "blurb": "Practise judging gaps at a multi-lane roundabout in lighter traffic.",
+      "course": "queslett_roundabout",
+      "anchor": "start",
+      "goal": "Practise judging gaps at a multi-lane roundabout in lighter traffic.",
+      "rulesJudged": [
+        "GB.RBT.GIVE_WAY"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.2,
+          0.3
+        ],
+        "cyclistShare": 0.05,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    },
+    {
       "id": "s3_11_single_rbt_give_way_b",
       "course": "roundabout",
       "anchor": "start",

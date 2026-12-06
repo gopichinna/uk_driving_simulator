@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "0.1",
+  "country": "GB",
+  "hcRule": "126",
+  "govUkUrl": "https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158#rule126",
+  "carLengthM": 4.0,
+  "speeds": [
+    { "mph": 20, "thinkingM": 6, "brakingM": 6, "totalM": 12, "carLengths": 3 },
+    { "mph": 30, "thinkingM": 9, "brakingM": 14, "totalM": 23, "carLengths": 6 },
+    { "mph": 40, "thinkingM": 12, "brakingM": 24, "totalM": 36, "carLengths": 9 },
+    { "mph": 50, "thinkingM": 15, "brakingM": 38, "totalM": 53, "carLengths": 13 },
+    { "mph": 60, "thinkingM": 18, "brakingM": 55, "totalM": 73, "carLengths": 18 },
+    { "mph": 70, "thinkingM": 21, "brakingM": 75, "totalM": 96, "carLengths": 24 }
+  ],
+  "weatherMultipliers": {
+    "dry": 1,
+    "wet": 2,
+    "iceAndSnowMax": 10
+  },
+  "thinkingFactors": [
+    "Tiredness slows your reaction time and stretches thinking distance.",
+    "Alcohol, drugs, and distractions delay when you press the brake.",
+    "Higher speed means you travel further before your foot reaches the brake."
+  ],
+  "sliderFacts": [
+    "At 20 mph you travel 12 metres (3 car lengths) before stopping.",
+    "At 30 mph total stopping distance nearly doubles to 23 metres.",
+    "Thinking distance grows by 3 metres for every 10 mph increase.",
+    "Braking distance grows much faster than speed — almost four times from 20 to 40 mph.",
+    "At 70 mph you need 96 metres (24 car lengths) in good dry conditions.",
+    "On wet roads, total stopping distances are at least double the dry figure.",
+    "On ice or snow, stopping distances can be up to ten times longer.",
+    "Leave at least a two-second gap in dry weather and four seconds in rain."
+  ]
+}

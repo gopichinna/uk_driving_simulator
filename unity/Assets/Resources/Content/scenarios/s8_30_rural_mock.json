@@ -3,8 +3,12 @@
   "scenarioId": "s8_30_rural_mock",
   "course": "rural_practice",
   "anchor": "start",
-  "durationS": 540,
+  "durationS": 548,
   "events": [
+    {
+      "type": "route",
+      "routeId": "rural_practice_1"
+    },
     {
       "type": "independent_driving",
       "minutes": 8,
@@ -14,6 +18,15 @@
     {
       "type": "traffic_density",
       "value": 0.35
+    },
+    {
+      "type": "examiner",
+      "atS": 5,
+      "key": "voice.examiner.follow_signs"
+    },
+    {
+      "type": "emergency_stop",
+      "atS": 240
     }
   ],
   "difficulty": 1

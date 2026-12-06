@@ -1,0 +1,108 @@
+{
+  "lessonFormatVersion": "0.1",
+  "id": "gb-s7-60-stage-test",
+  "stage": 7,
+  "order": 60,
+  "title": "Stage 7 test: Conditions",
+  "titleKey": "lesson.gb-s7-60-stage-test.title",
+  "difficulty": 3,
+  "estimatedMinutes": 5,
+  "summary": "Drive five minutes in changing conditions plus ten stage questions.",
+  "freeTier": false,
+  "learnCard": {
+    "blocks": [
+      "Drive a five-minute check covering only Stage 7 rules.",
+      "Answer ten theory questions from this stage after your drive.",
+      "Pass with at most three minor faults and zero serious faults."
+    ],
+    "blockKeys": [
+      "lesson.gb-s7-60-stage-test.card.1",
+      "lesson.gb-s7-60-stage-test.card.2",
+      "lesson.gb-s7-60-stage-test.card.3"
+    ],
+    "ruleIds": [
+      "GB.WX.HEADLIGHTS_NIGHT",
+      "GB.WX.NO_DAZZLE",
+      "GB.GAP.WET_ICY",
+      "GB.SPD.OVER_LIMIT",
+      "GB.WX.LOW_VISIBILITY",
+      "GB.WX.FOG_LIGHTS"
+    ],
+    "govUkUrl": "https://www.gov.uk/guidance/the-highway-code",
+    "diagram": "content/lessons/gb/diagrams/gb-s7-60-stage-test.png"
+  },
+  "scenarios": [
+    {
+      "id": "s7_60_stage_test_a",
+      "course": "rural_practice",
+      "anchor": "start",
+      "goal": "Complete the five-minute Stage 7 check drive smoothly.",
+      "rulesJudged": [
+        "GB.WX.HEADLIGHTS_NIGHT",
+        "GB.WX.NO_DAZZLE",
+        "GB.GAP.WET_ICY",
+        "GB.SPD.OVER_LIMIT",
+        "GB.WX.LOW_VISIBILITY",
+        "GB.WX.FOG_LIGHTS"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.25,
+          0.45
+        ],
+        "cyclistShare": 0.1,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 3,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s7_60_stage_test_b",
+      "course": "rural_practice",
+      "anchor": "start",
+      "goal": "Repeat the Stage 7 check drive in busier traffic.",
+      "rulesJudged": [
+        "GB.WX.HEADLIGHTS_NIGHT",
+        "GB.WX.NO_DAZZLE",
+        "GB.GAP.WET_ICY",
+        "GB.SPD.OVER_LIMIT",
+        "GB.WX.LOW_VISIBILITY",
+        "GB.WX.FOG_LIGHTS"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.45,
+          0.65
+        ],
+        "cyclistShare": 0.15,
+        "pedestrianIntent": "random",
+        "timeOfDay": "day"
+      },
+      "passCriteria": {
+        "maxMinor": 3,
+        "maxSerious": 0
+      }
+    }
+  ],
+  "recap": [
+    "You completed the Stage 7 driving check and ten-question quiz.",
+    "Review any faults before moving to the next stage."
+  ],
+  "signsYouWillMeet": [
+    "GB.SIGN.SCHOOL_CHILDREN",
+    "GB.SIGN.ONE_WAY",
+    "GB.SIGN.NO_ENTRY",
+    "GB.SIGN.AHEAD_ONLY",
+    "GB.SIGN.ROUNDABOUT_AHEAD",
+    "GB.SIGN.GIVE_WAY",
+    "GB.SIGN.T_JUNCTION_PRIORITY",
+    "GB.SIGN.SIDE_ROAD_RIGHT",
+    "GB.SIGN.SIDE_ROAD_LEFT",
+    "GB.SIGN.CROSSROADS_AHEAD",
+    "GB.SIGN.ROAD_NARROWS_BOTH",
+    "GB.SIGN.BEND_LEFT"
+  ]
+}

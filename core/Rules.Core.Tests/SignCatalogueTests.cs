@@ -111,3 +111,39 @@ namespace LToLocal.Rules.Tests
         }
     }
 }
+
+namespace LToLocal.Rules.Tests
+{
+    public class WhoGoesFirstTests
+    {
+        [Test]
+        public void ShufflingKeepsTheRightAnswerWithItsText()
+        {
+            var p = new WgfPuzzle { Id = "x", Options = { "A", "B", "C" }, AnswerIndex = 1 };
+            for (int seed = 0; seed < 20; seed++)
+            {
+                var s = p.Shuffled(new System.Random(seed));
+                Assert.That(s.Options[s.AnswerIndex], Is.EqualTo("B"));
+                Assert.That(s.Options.Count, Is.EqualTo(3));
+            }
+        }
+
+        [Test]
+        public void TheRealPuzzlesAreWellFormed()
+        {
+            var dir = new System.IO.DirectoryInfo(NUnit.Framework.TestContext.CurrentContext.TestDirectory);
+            while (dir != null && !System.IO.Directory.Exists(System.IO.Path.Combine(dir.FullName, "content"))) dir = dir.Parent;
+            string f = System.IO.Path.Combine(dir!.FullName, "content", "puzzles", "who_goes_first.json");
+            if (!System.IO.File.Exists(f)) Assert.Ignore("no puzzles in this branch");
+            var list = WgfPuzzle.ListFromJson(System.IO.File.ReadAllText(f));
+            Assert.That(list.Count, Is.GreaterThanOrEqualTo(20));
+            foreach (var p in list)
+            {
+                Assert.That(p.AnswerIndex, Is.InRange(0, p.Options.Count - 1), p.Id);
+                Assert.That(p.Actors.Count, Is.GreaterThanOrEqualTo(2), p.Id);
+                Assert.That(p.Reason, Is.Not.Empty, p.Id);
+                Assert.That(p.Layout, Is.AnyOf("crossroads", "t_junction", "roundabout", "mini_roundabout", "narrow_road_parked_cars", "zebra", "side_road", "lights_out_of_order"), p.Id);
+            }
+        }
+    }
+}

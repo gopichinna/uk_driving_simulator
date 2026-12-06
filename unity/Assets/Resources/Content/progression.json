@@ -9,9 +9,11 @@
         "gb-s0-00-try-the-controls",
         "gb-s0-01-keep-left-controls",
         "gb-s0-02-moving-off-msm",
-        "gb-s0-03-speed-limits"
+        "gb-s0-03-speed-limits",
+        "gb-s0-53-stage-test"
       ],
-      "unlockAfter": null
+      "unlockAfter": null,
+      "stageTestId": "gb-s0-53-stage-test"
     },
     {
       "stage": 1,
@@ -20,12 +22,15 @@
         "gb-s1-04-give-way-tjunctions",
         "gb-s1-05-pedestrians-h2",
         "gb-s1-06-position-after-turning",
-        "gb-s1-29-turning-left-right"
+        "gb-s1-29-turning-left-right",
+        "gb-s1-54-stage-test"
       ],
       "unlockAfter": {
         "stage": 0,
-        "minStars": 3
-      }
+        "minStars": 3,
+        "stageTestId": "gb-s0-53-stage-test"
+      },
+      "stageTestId": "gb-s1-54-stage-test"
     },
     {
       "stage": 2,
@@ -36,12 +41,15 @@
         "gb-s2-09-zebra-zigzags",
         "gb-s2-45-zebra-crossings",
         "gb-s2-10-box-junctions",
-        "gb-s3-42-lights-and-crossings"
+        "gb-s3-42-lights-and-crossings",
+        "gb-s2-55-stage-test"
       ],
       "unlockAfter": {
         "stage": 1,
-        "minStars": 4
-      }
+        "minStars": 4,
+        "stageTestId": "gb-s1-54-stage-test"
+      },
+      "stageTestId": "gb-s2-55-stage-test"
     },
     {
       "stage": 3,
@@ -52,12 +60,15 @@
         "gb-s3-12-roundabout-lanes-signals",
         "gb-s3-13-roundabout-stay-in-lane",
         "gb-s3-14-roundabout-cyclists",
-        "gb-s4-33-queslett-roundabout"
+        "gb-s4-33-queslett-roundabout",
+        "gb-s3-56-stage-test"
       ],
       "unlockAfter": {
         "stage": 2,
-        "minStars": 5
-      }
+        "minStars": 5,
+        "stageTestId": "gb-s2-55-stage-test"
+      },
+      "stageTestId": "gb-s3-56-stage-test"
     },
     {
       "stage": 4,
@@ -71,12 +82,15 @@
         "gb-s4-43-bus-and-cycle-lanes",
         "gb-s4-32-coventry-ring-road",
         "gb-s4-49-birmingham-city-centre",
-        "gb-s4-51-parking-and-stopping"
+        "gb-s4-51-parking-and-stopping",
+        "gb-s4-57-stage-test"
       ],
       "unlockAfter": {
         "stage": 3,
-        "minStars": 5
-      }
+        "minStars": 5,
+        "stageTestId": "gb-s3-56-stage-test"
+      },
+      "stageTestId": "gb-s4-57-stage-test"
     },
     {
       "stage": 5,
@@ -89,12 +103,15 @@
         "gb-s5-17-dual-carriageway-lanes",
         "gb-s5-40-dual-carriageways",
         "gb-s5-47-dual-carriageway-driving",
-        "gb-s5-18-two-second-rule-speed"
+        "gb-s5-18-two-second-rule-speed",
+        "gb-s5-58-stage-test"
       ],
       "unlockAfter": {
         "stage": 4,
-        "minStars": 3
-      }
+        "minStars": 3,
+        "stageTestId": "gb-s4-57-stage-test"
+      },
+      "stageTestId": "gb-s5-58-stage-test"
     },
     {
       "stage": 6,
@@ -105,12 +122,15 @@
         "gb-s6-26-motorway-red-x-limits",
         "gb-s6-38-motorway-safe-distance",
         "gb-s6-37-motorway-leaving-slip-roads",
-        "gb-s6-27-motorway-breakdowns"
+        "gb-s6-27-motorway-breakdowns",
+        "gb-s6-59-stage-test"
       ],
       "unlockAfter": {
         "stage": 5,
-        "minStars": 3
-      }
+        "minStars": 3,
+        "stageTestId": "gb-s5-58-stage-test"
+      },
+      "stageTestId": "gb-s6-59-stage-test"
     },
     {
       "stage": 7,
@@ -119,12 +139,15 @@
         "gb-s7-21-night-dipped-headlights",
         "gb-s7-22-rain-stopping-distances",
         "gb-s7-23-fog-low-visibility",
-        "gb-s7-52-driving-in-rain-and-dark"
+        "gb-s7-52-driving-in-rain-and-dark",
+        "gb-s7-60-stage-test"
       ],
       "unlockAfter": {
         "stage": 6,
-        "minStars": 5
-      }
+        "minStars": 5,
+        "stageTestId": "gb-s6-59-stage-test"
+      },
+      "stageTestId": "gb-s7-60-stage-test"
     },
     {
       "stage": 8,
@@ -139,7 +162,8 @@
       ],
       "unlockAfter": {
         "stage": 7,
-        "minStars": 4
+        "minStars": 4,
+        "stageTestId": "gb-s7-60-stage-test"
       }
     }
   ],
