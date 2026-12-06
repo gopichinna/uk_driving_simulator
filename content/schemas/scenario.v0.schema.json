@@ -206,6 +206,25 @@
               "type": { "const": "breakdown" },
               "atM": { "type": "number", "minimum": 20 }
             }
+          },
+          {
+            "type": "object",
+            "required": ["type", "atS", "key"],
+            "additionalProperties": false,
+            "properties": {
+              "type": { "const": "examiner" },
+              "atS": { "type": "number", "minimum": 0 },
+              "key": { "type": "string", "minLength": 1 }
+            }
+          },
+          {
+            "type": "object",
+            "required": ["type", "atS"],
+            "additionalProperties": false,
+            "properties": {
+              "type": { "const": "emergency_stop" },
+              "atS": { "type": "number", "minimum": 0 }
+            }
           }
         ]
       }

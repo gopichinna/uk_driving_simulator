@@ -53,3 +53,9 @@ If you want a dedicated small-petrol-hatchback multi-RPM set before launch, thes
 - `horn.wav` and `horn_short.wav` are already shipped from CC0 source `https://freesound.org/people/boedie/sounds/457425/` (long warning horn + short tap).
 - `road_noise_motorway.wav`: verified CC0 candidates `https://freesound.org/people/Agonda/sounds/227568/` (`motorway ambient background.wav`, CC0) and `https://freesound.org/people/qubodup/sounds/861359/` (`Autobahn Bridge`, CC0). Skipped automated download because Freesound full-quality WAV downloads require interactive web login.
 - `brake_squeal_soft.wav`: verified CC0 candidate `https://freesound.org/people/monnie101/packs/2290/` (`Car_Stop_Breaks_Screech_Engine-Rev`, CC0). Skipped automated download because Freesound WAV downloads require interactive web login.
+| `door_close.wav` | Car door close thud | L to Local contributors | `pipeline/ltl_pipeline/audio.py` | CC0 1.0 Universal | 3/5 | −16 LUFS |
+| `handbrake.wav` | Handbrake lever ratchet clicks | L to Local contributors | `pipeline/ltl_pipeline/audio.py` | CC0 1.0 Universal | 3/5 | −16 LUFS |
+| `abs_pulse.wav` | ABS braking pulse | L to Local contributors | `pipeline/ltl_pipeline/audio.py` | CC0 1.0 Universal | 3/5 | −16 LUFS |
+| `tyre_noise_rural.wav` | Coarse chipseal rural tyre noise loop | L to Local contributors | `pipeline/ltl_pipeline/audio.py` | CC0 1.0 Universal | 3/5 | −16 LUFS |
+| `crossing_beep_toucan.wav` | Puffin / toucan crossing fast beep | L to Local contributors | `pipeline/ltl_pipeline/audio.py` | CC0 1.0 Universal | 4/5 | −16 LUFS |
+| `bus_doors.wav` | Pneumatic bus door hiss | L to Local contributors | `pipeline/ltl_pipeline/audio.py` | CC0 1.0 Universal | 3/5 | −16 LUFS |
