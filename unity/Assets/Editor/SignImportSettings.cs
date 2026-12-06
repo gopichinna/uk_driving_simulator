@@ -12,7 +12,7 @@ namespace LToLocal.EditorTools
             t.textureType = TextureImporterType.Default;
             t.mipmapEnabled = false;
             t.maxTextureSize = 256;
-            t.textureCompression = TextureImporterCompression.CompressedLowQuality;
+            t.textureCompression = TextureImporterCompression.CompressedLQ;
             t.alphaIsTransparency = true;
             t.npotScale = TextureImporterNPOTScale.None;
             t.filterMode = UnityEngine.FilterMode.Bilinear;
