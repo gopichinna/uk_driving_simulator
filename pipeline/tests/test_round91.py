@@ -35,7 +35,14 @@ def test_tutorial_clips_and_round3_clips_r91_2_and_r91_4() -> None:
 
     all_hz = sorted((REPO_ROOT / "content" / "hazard").glob("hz_*.json"))
     assert len(all_hz) == 34
-    r3 = [p for p in all_hz if int(p.name.split("_")[1]) >= 25]
+    r3_names = (
+        "night_pedestrian_parked", "rain_side_road_van", "dusk_cyclist_puddle",
+        "night_bus_and_ped", "fog_oncoming_headlights", "rain_tractor_mud",
+        "fog_tailback_slow_build", "night_blind_bend_cyclist", "dusk_horse_rider",
+        "night_rain_double_hazard",
+    )
+    # R91.4 clips: their numbers (15-24) overlap R81's clips, which have other names.
+    r3 = [p for p in all_hz if any(p.stem.endswith(n) for n in r3_names)]
     assert len(r3) == 10
     for p in r3:
         d = json.loads(p.read_text(encoding="utf-8"))
