@@ -34,13 +34,19 @@ Measured scene complexity across all **10** city packs and optional pipeline thi
 
 ---
 
-## 3. Pipeline Thinning Flags & Measured Savings (`ltl_pipeline.thinning`)
+## 3. Pipeline Thinning Flags & Measured Before/After Counts (`ltl_pipeline.thinning --write`)
 
-- `--thin-trees`: keeps trees within `45 m` of any road link, capped at `400`:
-  - `birmingham-centre`: `1,200 -> 400` trees (**−67%**)
-  - `m54-j2`: `1,200 -> 7` trees (**−99%**, most were distant woodland)
-  - `rural_practice`: `202 -> 33` trees (**−84%**)
-- `--simplify-buildings` + `--drop-far-buildings` (`65 m` from roads, `1.2 m` Douglas-Peucker tolerance):
-  - `coventry`: `24,666 -> 22,812` vertices (**−1,854 verts**)
-  - `leeds-centre`: `13,030 -> 11,733` vertices (**−1,297 verts**)
-  - `wolverhampton`: `4,406 -> 3,897` vertices (**−509 verts**)
+Applied `--thin-trees` (`<= 45 m` from road, cap `400`), `--drop-far-buildings` (`<= 65 m`), and `--simplify-buildings` (`1.2 m` Douglas-Peucker tolerance):
+
+| Pack | Buildings (Before -> After) | Building Verts (Before -> After) | Trees (Before -> After) |
+|---|---:|---:|---:|
+| `birmingham-centre` | `1,868 -> 1,867` | `12,318 -> 11,424` | `1,200 -> 400` |
+| `coventry` | `4,496 -> 4,489` | `24,666 -> 22,812` | `227 -> 206` |
+| `leeds-centre` | `1,686 -> 1,660` | `13,030 -> 11,733` | `0 -> 0` |
+| `m54-j2` | `0 -> 0` | `0 -> 0` | `1,200 -> 7` |
+| `queslett_roundabout` | `447 -> 447` | `2,112 -> 1,945` | `109 -> 109` |
+| `ring_road_practice` | `1,192 -> 1,192` | `8,463 -> 7,696` | `387 -> 371` |
+| `rural_practice` | `472 -> 459` | `2,954 -> 2,684` | `202 -> 33` |
+| `suburb_practice` | `2,397 -> 2,396` | `13,328 -> 12,841` | `13 -> 13` |
+| `wolverhampton` | `568 -> 568` | `4,406 -> 3,897` | `212 -> 212` |
+| `wolverhampton-test-area` | `3,233 -> 3,230` | `14,740 -> 14,437` | `40 -> 40` |

@@ -31,6 +31,6 @@
 - Vehicles placed: **1440**
 ## Virtual Test Routes (R82.1)
 
-- `m54-j2_1` (mixed): **8.20 min** (2422 m, 33 links, E-stop `l_142603148_1`)
-- `m54-j2_2` (mixed): **8.20 min** (2422 m, 33 links, E-stop `l_142603148_1`)
-- `m54-j2_3` (signs): **8.20 min** (2422 m, 33 links, E-stop `l_142603148_1`)
+- `m54-j2_1` (mixed): **8.20 min** (6034 m, 99 links, E-stop `l_7983671_0`)
+- `m54-j2_2` (mixed): **8.20 min** (6034 m, 99 links, E-stop `l_7983671_0`)
+- `m54-j2_3` (signs): **8.20 min** (5806 m, 94 links, E-stop `l_7983671_2`)

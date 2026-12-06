@@ -63,7 +63,7 @@ def _walk_legal_route(
     rp: dict[str, Any], seed_idx: int, min_s: float = 540.0, max_s: float = 840.0
 ) -> list[dict[str, str]]:
     """Build a connected, legal-turn, no-U-turn, no-dead-end route of 9-14 minutes."""
-    links = rp["links"]
+    links = [lk for lk in rp["links"] if lk.get("inMainNetwork", True)]
     outgoing: dict[str, list[tuple[dict[str, Any], str]]] = {}
     for lk in links:
         outgoing.setdefault(lk["from"], []).append((lk, "forward"))
@@ -132,7 +132,9 @@ def _build_single_route(
     satnav_keys: set[str],
 ) -> dict[str, Any]:
     links_by_id = {lk["id"]: lk for lk in rp["links"]}
-    if base_route is not None:
+    if base_route is not None and all(
+        links_by_id[s["linkId"]].get("inMainNetwork", True) for s in base_route["links"]
+    ):
         base_steps = base_route["links"]
         first_lk = links_by_id[base_steps[0]["linkId"]]
         last_lk = links_by_id[base_steps[-1]["linkId"]]

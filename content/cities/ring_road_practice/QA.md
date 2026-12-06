@@ -23,6 +23,6 @@
 - Vehicles placed: **2794**
 ## Virtual Test Routes (R82.1)
 
-- `ring_road_practice_1` (mixed): **9.09 min** (4725 m, 104 links, E-stop `l_15520106_2`)
-- `ring_road_practice_2` (mixed): **9.09 min** (4725 m, 104 links, E-stop `l_15520106_2`)
-- `ring_road_practice_3` (signs): **9.09 min** (4725 m, 104 links, E-stop `l_15520106_2`)
+- `ring_road_practice_1` (mixed): **9.01 min** (6013 m, 144 links, E-stop `l_104334756_0`)
+- `ring_road_practice_2` (mixed): **9.03 min** (5677 m, 128 links, E-stop `l_1267207109_0`)
+- `ring_road_practice_3` (signs): **9.14 min** (6492 m, 136 links, E-stop `l_866467807_0`)
