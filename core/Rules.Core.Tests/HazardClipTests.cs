@@ -67,5 +67,17 @@ namespace LToLocal.Rules.Tests
                 }
             }
         }
+
+        [Test]
+        public void ThePlayStopsShortlyAfterTheLastHazardAndThePointedAtActorIsTheOneThatMoves()
+        {
+            var clip = HazardClip.FromJson(Json);
+            Assert.That(clip.PlayUntilS(), Is.EqualTo(9.5).Within(1e-9), "hazard window ends at 6 s, plus 3.5 s, inside the 10 s clip");
+            Assert.That(clip.PlayUntilS(10), Is.EqualTo(10).Within(1e-9), "never longer than the clip");
+            int pose = clip.HazardPoseId(clip.Hazards[0]);
+            Assert.That(clip.Actors[pose - 1].Id, Is.EqualTo("kid"), "the parked van does not move, the child does");
+            clip.Hazards[0].ActorId = "van";
+            Assert.That(clip.Actors[clip.HazardPoseId(clip.Hazards[0]) - 1].Id, Is.EqualTo("van"), "a named actor wins");
+        }
     }
 }

@@ -10,6 +10,10 @@ namespace LToLocal.Rules
         public string Id = "";
         public double WindowStartS, WindowEndS;
         public string Explanation = "";
+        /// <summary>Optional: a short tip shown if the learner asks for a hint ("Watch the pavement behind the parked van").</summary>
+        public string Hint = "";
+        /// <summary>Optional: the id of the actor that is the hazard, so the game can point at it. When empty the game picks the road user that moves most during the window.</summary>
+        public string ActorId = "";
     }
 
     /// <summary>The result for one hazard.</summary>

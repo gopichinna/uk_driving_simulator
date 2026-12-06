@@ -39,7 +39,7 @@ namespace LToLocal.Rules
                     if (a is Dictionary<string, object?> ad) c.Actors.Add(new Actor { Id = S(ad, "id"), Kind = S(ad, "kind").Length > 0 ? S(ad, "kind") : "car", Keys = Keys(ad.Get("keyframes")) });
             if (o.Get("hazards") is List<object?> hl)
                 foreach (var h in hl)
-                    if (h is Dictionary<string, object?> hd) c.Hazards.Add(new HazardWindow { Id = S(hd, "id"), WindowStartS = N(hd, "windowStartS"), WindowEndS = N(hd, "windowEndS"), Explanation = S(hd, "explanation") });
+                    if (h is Dictionary<string, object?> hd) c.Hazards.Add(new HazardWindow { Id = S(hd, "id"), WindowStartS = N(hd, "windowStartS"), WindowEndS = N(hd, "windowEndS"), Explanation = S(hd, "explanation"), Hint = S(hd, "hint"), ActorId = S(hd, "actorId") });
             if (c.DurationS <= 0 && c.Player.Count > 0) c.DurationS = c.Player[c.Player.Count - 1].T;
             return c;
         }
@@ -95,6 +95,33 @@ namespace LToLocal.Rules
                 list.Add(new ActorPose { Id = i + 1, Kind = a.PoseKind, X = (float)k.X, Z = (float)k.Z, Heading = (float)k.HeadingRad, Indicator = (sbyte)k.Indicator, Colour = (byte)(Math.Abs(a.Id.GetHashCode()) % 6) });
             }
             return list;
+        }
+
+        /// <summary>
+        /// When the clip should stop: a few seconds after the last hazard has played out, not at the end of the scripted path (which can run on for a long time).
+        /// </summary>
+        public double PlayUntilS(double afterLastHazardS = 3.5) => Hazards.Count == 0 ? DurationS : Math.Min(DurationS, Hazards.Max(h => h.WindowEndS) + afterLastHazardS);
+
+        /// <summary>
+        /// The pose id (as in <see cref="ActorsAt"/>) of the road user that is the hazard: the actor named in the hazard if there is one, otherwise the one that moves furthest
+        /// during the hazard window (a parked van does not move; the child stepping out does). 0 if there is none.
+        /// </summary>
+        public int HazardPoseId(HazardWindow h)
+        {
+            if (h.ActorId.Length > 0)
+            {
+                int named = Actors.FindIndex(a => a.Id == h.ActorId);
+                if (named >= 0) return named + 1;
+            }
+            int best = 0; double bestMove = 0.5;
+            for (int i = 0; i < Actors.Count; i++)
+            {
+                if (Actors[i].Keys.Count == 0) continue;
+                var a = At(Actors[i].Keys, h.WindowStartS - 1.5); var b = At(Actors[i].Keys, h.WindowEndS);
+                double move = Math.Sqrt((b.X - a.X) * (b.X - a.X) + (b.Z - a.Z) * (b.Z - a.Z));
+                if (move > bestMove) { bestMove = move; best = i + 1; }
+            }
+            return best;
         }
 
         /// <summary>The whole clip as recorded frames (10 per second) for the replay machinery.</summary>
