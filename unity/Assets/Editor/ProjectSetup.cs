@@ -30,7 +30,7 @@ namespace LToLocal.EditorTools
         public const string ApkPath = "Builds/Android/LToLocal.apk";
 
         /// <summary>Build order = order of the "Course" button. The first one opens when the app starts.</summary>
-        private static readonly string[] Scenes = { TownScene, WolverhamptonScene, TestAreaScene, MotorwayScene, TwoLaneRoundaboutScene, RoundaboutScene, DualCarriagewayScene, SuburbScene, RuralScene, RingRoadScene, CoventryScene, BirminghamScene, LeedsScene, QueslettScene };
+        private static readonly string[] Scenes = { TownScene, WolverhamptonScene, TestAreaScene, MotorwayScene, TwoLaneRoundaboutScene, RoundaboutScene, DualCarriagewayScene, SuburbScene, RuralScene, RingRoadScene, CoventryScene, QueslettScene };
 
         [MenuItem("L to Local/Setup Project (player settings, URP, all scenes)")]
         public static void SetupAll()
@@ -83,6 +83,9 @@ namespace LToLocal.EditorTools
         /// Copies the content files the app reads at runtime (owned by the content pipeline, see docs/08) into
         /// Resources, so builds always ship the current text and test marking.
         /// </summary>
+        /// <summary>City packs that exist as data but are not part of the app (the first release teaches with the maps below; more maps add size, not teaching).</summary>
+        private static readonly System.Collections.Generic.HashSet<string> NotInTheApp = new System.Collections.Generic.HashSet<string> { "birmingham-centre", "leeds-centre" };
+
         private static void CopyContent()
         {
             const string dest = "Assets/Resources/Content";
@@ -195,6 +198,7 @@ namespace LToLocal.EditorTools
             foreach (var dir in Directory.GetDirectories("../content/cities"))
             {
                 string pack = Path.GetFileName(dir), prefix = pack.Replace('-', '_');
+                if (NotInTheApp.Contains(pack)) continue;   // data kept in the repo, but not shipped: see docs/specs/product-focus-plan.md
                 foreach (var (name, target) in new[] { ("roadpack.json", "roadpack.json"), ("pois.json", "pois.json"), ("pedestrian_routes.json", "pedestrians.json"), ("warning_signs.json", "warning_signs.json"),
                     ("zebra_crossings.json", "zebra_crossings.json"), ("signalled_crossings.json", "signalled_crossings.json"), ("cycle_lanes.json", "cycle_lanes.json"), ("bus_lanes.json", "bus_lanes.json"),
                     ("dual_carriageways.json", "dual_carriageways.json"), ("mini_roundabouts.json", "mini_roundabouts.json"), ("roundabout_lanes.json", "roundabout_lanes.json") })
