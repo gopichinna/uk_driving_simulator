@@ -44,6 +44,23 @@ namespace LToLocal.Rules.Tests
             Assert.That(stopQ.Options, Does.Contain("Give way"), "the look-alike is offered as a wrong answer");
             Assert.That(cat.MakeQuiz(cat.Signs, 5, 3).Questions.Select(q => q.Id), Is.EqualTo(quiz.Questions.Select(q => q.Id)), "same seed, same quiz");
         }
+
+        [Test]
+        public void QuizNeverOffersTwoSignsThatLookTheSame()
+        {
+            var cat = SignCatalogue.FromJson(Signs, Groups);
+            // Make "giveway" and "noentry" share one picture (as some real signs do): they must never be in the same question.
+            cat.Find("giveway")!.ImageKey = "same"; cat.Find("noentry")!.ImageKey = "same";
+            for (int seed = 0; seed < 40; seed++)
+            {
+                var quiz = cat.MakeQuiz(cat.Signs, 5, seed);
+                foreach (var q in quiz.Questions)
+                {
+                    var shown = q.OptionImages.Count > 0 ? q.OptionImages.Select(i => cat.Signs.First(sg => sg.Image == i).LookKey).ToList() : q.Options.Select(o => cat.Signs.First(sg => sg.Name == o).LookKey).ToList();
+                    Assert.AreEqual(shown.Count, shown.Distinct().Count(), $"seed {seed}: identical-looking options in one question");
+                }
+            }
+        }
     }
 }
 
@@ -501,5 +518,6 @@ namespace LToLocal.Rules.Tests
             Assert.AreEqual(g.Entries.Count, g.Search("").Count);
             Assert.IsTrue(g.Entries.All(e => e.Meaning.Length <= 200), "meanings stay short enough for a card");
         }
+
     }
 }

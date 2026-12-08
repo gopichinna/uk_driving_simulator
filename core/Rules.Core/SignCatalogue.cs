@@ -12,6 +12,9 @@ namespace LToLocal.Rules
         public string Id = "", Name = "", Category = "", Subcategory = "", Meaning = "", WhatToDo = "", HighwayCode = "", Image = "";
         public int Difficulty = 1;
         public List<string> ConfusedWith = new List<string>();
+        /// <summary>A fingerprint of the picture (set by the game from the picture file): two signs with the same key look identical, so they must never be answers in the same question.</summary>
+        public string ImageKey = "";
+        public string LookKey => ImageKey.Length > 0 ? ImageKey : Image;
         public string Title => Name.Length > 0 ? Name : Id;
     }
 
@@ -95,11 +98,13 @@ namespace LToLocal.Rules
             {
                 var sign = pool[n];
                 var wrong = new List<SignInfo>();
-                foreach (var id in sign.ConfusedWith) { var s = Find(id); if (s != null && s.Id != sign.Id && s.Image.Length > 0 && s.Name.Length > 0 && !wrong.Contains(s)) wrong.Add(s); }
-                foreach (var s in Signs.Where(x => x.Category == sign.Category && x.Id != sign.Id && x.Image.Length > 0 && x.Name.Length > 0).OrderBy(_ => rng.Next()))
-                    if (wrong.Count < 3 && !wrong.Contains(s)) wrong.Add(s);
-                foreach (var s in Signs.Where(x => x.Id != sign.Id && x.Image.Length > 0 && x.Name.Length > 0).OrderBy(_ => rng.Next()))
-                    if (wrong.Count < 3 && !wrong.Contains(s)) wrong.Add(s);
+                // A wrong answer must not look the same as the right one or as another wrong one (some signs share a picture), and must not have the same name.
+                bool Fits(SignInfo x) => x.Id != sign.Id && x.Image.Length > 0 && x.Name.Length > 0 && x.LookKey != sign.LookKey && x.Name != sign.Name && !wrong.Any(w => w.LookKey == x.LookKey || w.Name == x.Name);
+                foreach (var id in sign.ConfusedWith) { var s = Find(id); if (s != null && wrong.Count < 3 && Fits(s)) wrong.Add(s); }
+                foreach (var s in Signs.Where(x => x.Category == sign.Category).OrderBy(_ => rng.Next()))
+                    if (wrong.Count < 3 && Fits(s)) wrong.Add(s);
+                foreach (var s in Signs.OrderBy(_ => rng.Next()))
+                    if (wrong.Count < 3 && Fits(s)) wrong.Add(s);
                 if (wrong.Count < 3) continue;
                 var options = new List<SignInfo> { sign };
                 options.AddRange(wrong.Take(3));

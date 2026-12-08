@@ -960,6 +960,16 @@ R102 merged and checked: the Glossary screen shows your 150 words. Next round is
 - [ ] R103.5 **Launch readiness report.** Write `docs/specs/launch-readiness.md`: one table of everything needed before the first store release, with owner (Claude, Hydrogen, Owner), status (done, in progress, blocked, not started) and a one-line evidence link: content freeze; sign pictures and credits; privacy policy and Data Safety answers; paywall review; age gate; beta guide; store listing text and screenshots (what is still missing); Play Console account and in-app product (owner); RevenueCat keys (owner); signing key and release build (see `docs/RELEASE_BUILD.md`); instructor review of the rules and marking; accessibility; performance on a mid-range phone; crash reporting decision; support address. Be honest about gaps.
 - [ ] R103.6 **Wrap-up.** Regenerate reports, content freeze updated, dated note in `docs/08` section 6, `ruff`, `pytest`, `dotnet test core/LToLocal.Core.slnx` green; PR titled `Hydrogen R103:`.
 
+### Round R104 - URGENT: wrong sign pictures (owner test 2026-12-08; do this BEFORE anything else queued above)
+
+The owner's sign quizzes showed two identical pictures as answers, and "Queues likely" is only a plate. Claude then looked at every picture: **about 60 signs show a different sign, and 34 groups of different signs share one identical picture** (full list: `docs/specs/sign-image-defects-2026-12-08.md`). The R99.2 contact sheets were HTML nobody could look at, so "0 issues" was wrong. Teaching the signs is the app's main promise, so this comes first.
+
+- [ ] R104.1 **Fix section B of the defects list.** For every sign listed: find the correct official picture (DfT image packs from R98: the numbers in the file names are the TSRGD diagram numbers; a sign and its supplementary plate have different numbers, so a sign mapped by number may have got the plate or the wrong variant) or draw it, replace the file, keep the same file name. A sign that is a triangle with a plate must show the triangle (and the plate under it where the real sign has one, as one picture).
+- [ ] R104.2 **Fix section A (identical pictures).** Every sign id gets its own correct picture. Where the real UK signs really are identical, keep one id in quizzes (add `quizExclude: true` to the others in `signs.json` and a `sharedImageReason`), and tell me so I can honour it. Add a test in `pipeline/tests` that fails if two sign ids use byte-identical image files, unless both are marked with `sharedImageReason`.
+- [ ] R104.3 **Look, then report.** Make contact sheets with `tools/sign-contact-sheet.swift` (usage at the end of the defects file), LOOK at every sheet, and write `docs/specs/sign-image-qa.md` again with what you checked and found. If you cannot view images say so and list the signs as `needsOwnerReview` instead of claiming they are fine. Do not edit the defects file; add your findings to the QA file.
+- [ ] R104.4 **Hand over the pictures that still need a human.** For any sign you cannot get a correct picture for, list it with the TSRGD diagram number and what is missing, so the owner can supply or approve it. Never leave a wrong picture in place just to have one.
+- [ ] R104.5 **Wrap-up.** Regenerate reports, `ruff`, `pytest`, `dotnet test core/LToLocal.Core.slnx` green; PR titled `Hydrogen R104:`.
+
 ---
 
 ## Requests from Claude
