@@ -309,7 +309,7 @@ def generate_all_r91_hazards() -> None:
         jsonschema.validate(instance=clip, schema=hc_schema)
 
     # 3. 10 round-3 hazard clips (hz_15_night..hz_24_night) using R93 careful paths & timing
-    from ltl_pipeline.hazard_clips import _apply_careful_driver, _build_actors, _normalized_spec
+    from ltl_pipeline.hazard_clips import _normalized_spec, build_clip_actors_and_player
 
     for raw_spec in R91_CLIPS:
         cid = raw_spec["id"]
@@ -330,9 +330,7 @@ def generate_all_r91_hazards() -> None:
             btype = "side_pullout"
         spec = _normalized_spec({**raw_spec, "actorKind": akind, "actorType": btype})
         course = spec["course"]
-        player = _sample_course_path(course, spec["durationS"], spec["speedMps"])
-        actors = _build_actors(spec, player)
-        player = _apply_careful_driver(player, actors, spec["durationS"])
+        player, actors = build_clip_actors_and_player(spec)
         clip = {
             "hazardClipFormatVersion": "0.1",
             "id": spec["id"],

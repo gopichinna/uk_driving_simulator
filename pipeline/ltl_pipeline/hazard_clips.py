@@ -712,20 +712,61 @@ def _sample_course_path(course: str, duration_s: int, speed_mps: float) -> list[
     return keyframes
 
 
+def _sample_ahead(player: list[dict[str, Any]], t_base: float, offset_m: float) -> dict[str, float]:
+    """Return pose along (or extrapolated past) player's path at arc(t_base) + offset_m."""
+    arc = [0.0]
+    for a, b in zip(player, player[1:]):
+        arc.append(arc[-1] + math.hypot(float(b["x"]) - float(a["x"]), float(b["z"]) - float(a["z"])))
+    # Arc at t_base
+    t_clamped = max(float(player[0]["t"]), min(float(player[-1]["t"]), t_base))
+    s_base = 0.0
+    for i in range(len(player) - 1):
+        t0, t1 = float(player[i]["t"]), float(player[i + 1]["t"])
+        if t0 <= t_clamped <= t1:
+            u = (t_clamped - t0) / max(1e-6, t1 - t0)
+            s_base = arc[i] + u * (arc[i + 1] - arc[i])
+            break
+    else:
+        s_base = arc[-1]
+    target_s = max(0.0, s_base + offset_m)
+    if target_s >= arc[-1]:
+        last = player[-1]
+        hr = math.radians(float(last["headingDeg"]))
+        extra = target_s - arc[-1]
+        return {
+            "x": float(last["x"]) + math.sin(hr) * extra,
+            "z": float(last["z"]) + math.cos(hr) * extra,
+            "headingDeg": float(last["headingDeg"]),
+            "speedMps": float(last["speedMps"]),
+        }
+    for i in range(len(arc) - 1):
+        if arc[i] <= target_s <= arc[i + 1]:
+            u = (target_s - arc[i]) / max(1e-6, arc[i + 1] - arc[i])
+            a, b = player[i], player[i + 1]
+            dh = ((float(b["headingDeg"]) - float(a["headingDeg"]) + 540.0) % 360.0) - 180.0
+            return {
+                "x": float(a["x"]) + u * (float(b["x"]) - float(a["x"])),
+                "z": float(a["z"]) + u * (float(b["z"]) - float(a["z"])),
+                "headingDeg": float(a["headingDeg"]) + u * dh,
+                "speedMps": float(a["speedMps"]) + u * (float(b["speedMps"]) - float(a["speedMps"])),
+            }
+    return dict(player[-1])
+
+
 def _build_actors(spec: dict[str, Any], player: list[dict[str, Any]]) -> list[dict[str, Any]]:
     actors: list[dict[str, Any]] = []
     h0 = spec["hazards"][0]
     t_start = float(h0["windowStartS"])
     t_end = min(float(len(player) - 1), float(h0["windowEndS"]))
     t_mid = (t_start + t_end) / 2.0
-    # Anchor ahead of the player so careful braking keeps > 7 m from VRU hazards
-    anchor_idx = min(len(player) - 1, int(round(t_end + 3)))
-    anchor = player[anchor_idx]
+    is_vru = spec["actorKind"] in ("pedestrian", "cyclist")
+    offset_m = 16.5 if is_vru else 21.0
+    anchor = _sample_ahead(player, t_start, offset_m)
     rad = math.radians(anchor["headingDeg"])
     lx, lz = -math.cos(rad), math.sin(rad)
 
     if "parkedKind" in spec:
-        p_ref = player[max(0, anchor_idx - 2)]
+        p_ref = _sample_ahead(player, t_start, max(2.0, offset_m - 5.0))
         prad = math.radians(p_ref["headingDeg"])
         actors.append(
             {
@@ -736,7 +777,7 @@ def _build_actors(spec: dict[str, Any], player: list[dict[str, Any]]) -> list[di
                         "t": 0.0,
                         "x": round(p_ref["x"] - math.cos(prad) * 2.4, 3),
                         "z": round(p_ref["z"] + math.sin(prad) * 2.4, 3),
-                        "headingDeg": p_ref["headingDeg"],
+                        "headingDeg": round(p_ref["headingDeg"], 2),
                         "speedMps": 0.0,
                     }
                 ],
@@ -746,48 +787,50 @@ def _build_actors(spec: dict[str, Any], player: list[dict[str, Any]]) -> list[di
     atype = spec["actorType"]
 
     if atype in ("cross_from_left", "door_open"):
+        t_cm = round(min(t_end - 1.0, t_start + 1.4), 1)
+        t_ce = round(min(t_end, t_start + 2.8), 1)
         kfs = [
-            {"t": t_start, "x": round(anchor["x"] + lx * 5.0, 3), "z": round(anchor["z"] + lz * 5.0, 3), "headingDeg": round(anchor["headingDeg"] + 90, 2), "speedMps": 1.4},
-            {"t": round(t_mid, 1), "x": round(anchor["x"] - lx * 1.5, 3), "z": round(anchor["z"] - lz * 1.5, 3), "headingDeg": round(anchor["headingDeg"] + 90, 2), "speedMps": 1.6},
-            {"t": t_end, "x": round(anchor["x"] - lx * 8.5, 3), "z": round(anchor["z"] - lz * 8.5, 3), "headingDeg": round(anchor["headingDeg"] + 90, 2), "speedMps": 1.4},
+            {"t": t_start, "x": round(anchor["x"] + lx * 5.0, 3), "z": round(anchor["z"] + lz * 5.0, 3), "headingDeg": round(anchor["headingDeg"] + 90, 2), "speedMps": 2.0},
+            {"t": t_cm, "x": round(anchor["x"] - lx * 2.5, 3), "z": round(anchor["z"] - lz * 2.5, 3), "headingDeg": round(anchor["headingDeg"] + 90, 2), "speedMps": 2.2},
+            {"t": t_ce, "x": round(anchor["x"] - lx * 9.5, 3), "z": round(anchor["z"] - lz * 9.5, 3), "headingDeg": round(anchor["headingDeg"] + 90, 2), "speedMps": 1.8},
         ]
     elif atype in ("side_pullout", "bus_pullout", "lane_cut", "cyclist_swerve"):
         dur_idx = len(player) - 1
-        mid_ref = player[min(dur_idx, int(round(t_end)) + 5)]
-        end_idx = int(round(t_end)) + 9
-        if end_idx <= dur_idx:
-            end_ref = player[end_idx]
-        else:
-            last = player[dur_idx]
-            hr = math.radians(last["headingDeg"])
-            extra = (end_idx - dur_idx) * 8.0
-            end_ref = {"x": last["x"] + math.sin(hr) * extra, "z": last["z"] + math.cos(hr) * extra, "headingDeg": last["headingDeg"]}
+        m1_ref = _sample_ahead(player, t_start, offset_m + 14.0)
+        mid_ref = _sample_ahead(player, t_start, offset_m + 32.0)
+        end_ref = _sample_ahead(player, t_start, offset_m + 75.0)
         kfs = [
-            {"t": t_start, "x": round(anchor["x"] + lx * 3.2, 3), "z": round(anchor["z"] + lz * 3.2, 3), "headingDeg": anchor["headingDeg"], "speedMps": 2.0},
-            {"t": round(t_mid, 1), "x": round(anchor["x"] + lx * 1.2, 3), "z": round(anchor["z"] + lz * 1.2, 3), "headingDeg": anchor["headingDeg"], "speedMps": 6.5},
-            {"t": t_end, "x": round(mid_ref["x"], 3), "z": round(mid_ref["z"], 3), "headingDeg": mid_ref["headingDeg"], "speedMps": 9.5},
-            {"t": float(dur_idx), "x": round(end_ref["x"], 3), "z": round(end_ref["z"], 3), "headingDeg": end_ref["headingDeg"], "speedMps": 10.0},
+            {"t": t_start, "x": round(anchor["x"] + lx * 3.2, 3), "z": round(anchor["z"] + lz * 3.2, 3), "headingDeg": round(anchor["headingDeg"], 2), "speedMps": 4.5},
+            {"t": round(t_mid, 1), "x": round(m1_ref["x"] + lx * 1.0, 3), "z": round(m1_ref["z"] + lz * 1.0, 3), "headingDeg": round(m1_ref["headingDeg"], 2), "speedMps": 8.0},
+            {"t": t_end, "x": round(mid_ref["x"], 3), "z": round(mid_ref["z"], 3), "headingDeg": round(mid_ref["headingDeg"], 2), "speedMps": 10.5},
+            {"t": float(dur_idx), "x": round(end_ref["x"], 3), "z": round(end_ref["z"], 3), "headingDeg": round(end_ref["headingDeg"], 2), "speedMps": 11.0},
         ]
     elif atype == "oncoming_squeeze":
-        s_ref = player[min(len(player) - 1, int(round(t_start)))]
-        m_ref = player[min(len(player) - 1, int(round(t_mid)))]
-        e_ref = player[min(len(player) - 1, int(round(t_end)))]
+        s_ref = _sample_ahead(player, t_start, 20.0)
+        m_ref = _interp_keys(player, t_mid)
+        e_ref = _sample_ahead(player, max(0.0, t_start - 3.0), 0.0)
         m_rad = math.radians(m_ref["headingDeg"])
         mlx, mlz = -math.cos(m_rad), math.sin(m_rad)
+        s_rad = math.radians(s_ref["headingDeg"])
+        slx, slz = -math.cos(s_rad), math.sin(s_rad)
+        e_rad = math.radians(e_ref["headingDeg"])
+        elx, elz = -math.cos(e_rad), math.sin(e_rad)
         kfs = [
-            {"t": t_start, "x": round(e_ref["x"] - mlx * 3.3, 3), "z": round(e_ref["z"] - mlz * 3.3, 3), "headingDeg": round(m_ref["headingDeg"] + 180, 2), "speedMps": 9.0},
-            {"t": round(t_mid, 1), "x": round(m_ref["x"] - mlx * 3.3, 3), "z": round(m_ref["z"] - mlz * 3.3, 3), "headingDeg": round(m_ref["headingDeg"] + 180, 2), "speedMps": 8.5},
-            {"t": t_end, "x": round(s_ref["x"] - mlx * 3.3, 3), "z": round(s_ref["z"] - mlz * 3.3, 3), "headingDeg": round(m_ref["headingDeg"] + 180, 2), "speedMps": 9.0},
+            {"t": t_start, "x": round(s_ref["x"] - slx * 3.4, 3), "z": round(s_ref["z"] - slz * 3.4, 3), "headingDeg": round(s_ref["headingDeg"] + 180, 2), "speedMps": 9.0},
+            {"t": round(t_mid, 1), "x": round(m_ref["x"] - mlx * 3.4, 3), "z": round(m_ref["z"] - mlz * 3.4, 3), "headingDeg": round(m_ref["headingDeg"] + 180, 2), "speedMps": 8.5},
+            {"t": t_end, "x": round(e_ref["x"] - elx * 3.4, 3), "z": round(e_ref["z"] - elz * 3.4, 3), "headingDeg": round(e_ref["headingDeg"] + 180, 2), "speedMps": 9.0},
         ]
     else:  # slow_ahead or double_hazard
         ti0 = int(round(t_start))
         dur_idx = len(player) - 1
-        kfs = [
-            {"t": float(t), "x": player[min(t + 6, dur_idx)]["x"], "z": player[min(t + 6, dur_idx)]["z"], "headingDeg": player[min(t + 6, dur_idx)]["headingDeg"], "speedMps": 8.0}
-            for t in range(ti0, dur_idx + 1, 2)
-        ]
+        slow_spd = min(8.0, float(spec.get("speedMps", 10.0)) * 0.7)
+        kfs = []
+        for t in range(ti0, dur_idx + 1, 2):
+            pos = _sample_ahead(player, t_start, 18.0 + (t - ti0) * slow_spd)
+            kfs.append({"t": float(t), "x": round(pos["x"], 3), "z": round(pos["z"], 3), "headingDeg": round(pos["headingDeg"], 2), "speedMps": round(slow_spd, 2)})
         if kfs[-1]["t"] < float(dur_idx):
-            kfs.append({"t": float(dur_idx), "x": player[dur_idx]["x"], "z": player[dur_idx]["z"], "headingDeg": player[dur_idx]["headingDeg"], "speedMps": 8.0})
+            pos = _sample_ahead(player, t_start, 18.0 + (dur_idx - ti0) * slow_spd)
+            kfs.append({"t": float(dur_idx), "x": round(pos["x"], 3), "z": round(pos["z"], 3), "headingDeg": round(pos["headingDeg"], 2), "speedMps": round(slow_spd, 2)})
 
     actors.append({"id": "hazard_actor_1", "kind": spec["actorKind"], "keyframes": kfs})
 
@@ -795,7 +838,7 @@ def _build_actors(spec: dict[str, Any], player: list[dict[str, Any]]) -> list[di
         h1 = spec["hazards"][1]
         t2s = float(h1["windowStartS"])
         t2e = min(float(len(player) - 1), float(h1["windowEndS"]))
-        a2 = player[min(len(player) - 1, int(round(t2e + 1)))]
+        a2 = _sample_ahead(player, t2s, 11.0)
         r2 = math.radians(a2["headingDeg"])
         lx2, lz2 = -math.cos(r2), math.sin(r2)
         actors.append(
@@ -900,12 +943,15 @@ def _apply_careful_driver(
                 dx, dz = q["x"] - p_la["x"], q["z"] - p_la["z"]
                 dist = math.hypot(dx, dz)
                 fwd = (q["x"] - p["x"]) * fx + (q["z"] - p["z"]) * fz
-                if dist < 5.0 and fwd > -1.0:
-                    min_req = 9.0 if actor.get("kind") in ("pedestrian", "cyclist") else 4.0
+                is_vru = actor.get("kind") in ("pedestrian", "cyclist")
+                trig_dist = 10.0 if is_vru else 6.5
+                if dist < trig_dist and -1.0 < fwd < (20.0 if is_vru else 25.0):
+                    min_req = 12.5 if is_vru else 5.5
+                    min_v = 5.0
                     if fwd < min_req + 5.0:
-                        target_v = min(target_v, max(5.0, min(q["speedMps"] * 0.6, (fwd - min_req) * 0.7)))
+                        target_v = min(target_v, max(min_v, min(q["speedMps"] * 0.6, max(0.0, fwd - min_req) * 0.7)))
                     else:
-                        target_v = min(target_v, max(5.0, q["speedMps"] * 0.85))
+                        target_v = min(target_v, max(min_v, q["speedMps"] * 0.85))
         if target_v < v:
             v = max(target_v, v - 6.0 * dt)
         else:
@@ -940,6 +986,32 @@ def _normalized_spec(spec: dict[str, Any]) -> dict[str, Any]:
     return {**spec, "durationS": dur, "hazards": hazards}
 
 
+def build_clip_actors_and_player(spec: dict[str, Any]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Build player path and hazard actors with careful braking and 2-pass double-hazard anchoring."""
+    raw_player = _sample_course_path(spec["course"], spec["durationS"], spec["speedMps"])
+    actors = _build_actors(spec, raw_player)
+    player = _apply_careful_driver(raw_player, actors, spec["durationS"])
+    if spec["actorType"] == "double_hazard" and len(spec["hazards"]) > 1:
+        p1 = _apply_careful_driver(
+            raw_player, [a for a in actors if a["id"] != "hazard_actor_2"], spec["durationS"]
+        )
+        h1 = spec["hazards"][1]
+        t2s = float(h1["windowStartS"])
+        t2e = min(float(len(p1) - 1), float(h1["windowEndS"]))
+        a2 = _sample_ahead(p1, t2s, 16.5)
+        r2 = math.radians(a2["headingDeg"])
+        lx2, lz2 = -math.cos(r2), math.sin(r2)
+        t2ce = round(min(t2e, t2s + 3.0), 1)
+        for a in actors:
+            if a["id"] == "hazard_actor_2":
+                a["keyframes"] = [
+                    {"t": t2s, "x": round(a2["x"] + lx2 * 5.0, 3), "z": round(a2["z"] + lz2 * 5.0, 3), "headingDeg": round(a2["headingDeg"] + 90, 2), "speedMps": 2.0},
+                    {"t": t2ce, "x": round(a2["x"] - lx2 * 9.5, 3), "z": round(a2["z"] - lz2 * 9.5, 3), "headingDeg": round(a2["headingDeg"] + 90, 2), "speedMps": 2.0},
+                ]
+        player = _apply_careful_driver(raw_player, actors, spec["durationS"])
+    return player, actors
+
+
 def build_all_clips() -> list[Path]:
     """Generate all hazard awareness clips and remove stale sample/legacy clips."""
     HAZARD_DIR.mkdir(parents=True, exist_ok=True)
@@ -957,9 +1029,7 @@ def build_all_clips() -> list[Path]:
     written: list[Path] = []
     for raw_spec in CLIP_SPECS:
         spec = _normalized_spec(raw_spec)
-        player = _sample_course_path(spec["course"], spec["durationS"], spec["speedMps"])
-        actors = _build_actors(spec, player)
-        player = _apply_careful_driver(player, actors, spec["durationS"])
+        player, actors = build_clip_actors_and_player(spec)
         clip = {
             "hazardClipFormatVersion": "0.1",
             "id": spec["id"],
