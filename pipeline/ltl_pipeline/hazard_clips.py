@@ -207,11 +207,12 @@ CLIP_SPECS: list[dict[str, Any]] = [
     },
     {
         "id": "hz_11_motorway_slow_lorry",
-        "title": "Slow vehicle ahead on the motorway approach",
+        "title": "Slow vehicle ahead on the motorway approach in rain",
         "course": "m54-j2",
-        "introText": "Motorway lane driving at higher speed. Tap when you see a developing hazard.",
+        "introText": "Motorway lane driving in heavy spray. Tap when you see a developing hazard.",
         "durationS": 38,
         "speedMps": 22.0,
+        "conditions": {"timeOfDay": "day", "weather": "rain"},
         "actorKind": "van",
         "actorType": "slow_ahead",
         "hazards": [
@@ -225,11 +226,12 @@ CLIP_SPECS: list[dict[str, Any]] = [
     },
     {
         "id": "hz_12_motorway_slip_merge",
-        "title": "Car joins from the left slip road",
+        "title": "Car joins from the left slip road at night",
         "course": "m54-j2",
-        "introText": "Passing a motorway entry slip road. Tap when you spot the developing hazard.",
+        "introText": "Passing a motorway entry slip road at night. Tap when you spot the developing hazard.",
         "durationS": 36,
         "speedMps": 22.0,
+        "conditions": {"timeOfDay": "night", "weather": "dry"},
         "actorKind": "car",
         "actorType": "side_pullout",
         "hazards": [
@@ -328,6 +330,7 @@ CLIP_SPECS: list[dict[str, Any]] = [
         "introText": "Dusk traffic approaching Queslett roundabout. Tap when a vehicle becomes a hazard.",
         "durationS": 32,
         "speedMps": 11.0,
+        "conditions": {"timeOfDay": "dusk", "weather": "rain"},
         "actorKind": "car",
         "actorType": "side_pullout",
         "hazards": [
@@ -539,11 +542,12 @@ CLIP_SPECS: list[dict[str, Any]] = [
     },
     {
         "id": "hz_28_queslett_sudden_brake",
-        "title": "Car ahead brakes suddenly on roundabout approach",
+        "title": "Car ahead brakes suddenly in fog on roundabout approach",
         "course": "queslett_roundabout",
-        "introText": "Busy approach to Queslett roundabout. Tap when traffic ahead becomes a hazard.",
+        "introText": "Misty approach to Queslett roundabout. Tap when traffic ahead becomes a hazard.",
         "durationS": 42,
         "speedMps": 11.0,
+        "conditions": {"timeOfDay": "day", "weather": "fog"},
         "actorKind": "car",
         "actorType": "slow_ahead",
         "hazards": [
@@ -592,6 +596,47 @@ CLIP_SPECS: list[dict[str, Any]] = [
                 "windowEndS": 29.0,
                 "hint": "Watch the pavement edge beside the parked cars.",
                 "explanation": "Rule 206: a ball in the road often means a child will follow; slow down.",
+            }
+        ],
+    },
+    {
+        "id": "hz_31_m54_dusk_merge",
+        "title": "Dusk lane cut near M54 motorway slip road",
+        "course": "m54-j2",
+        "introText": "Dusk traffic near a motorway slip road. Tap when you see a developing hazard.",
+        "durationS": 40,
+        "speedMps": 15.0,
+        "conditions": {"timeOfDay": "dusk", "weather": "dry"},
+        "actorKind": "car",
+        "actorType": "lane_cut",
+        "hazards": [
+            {
+                "id": "h_m54_dusk_merge",
+                "windowStartS": 22.0,
+                "windowEndS": 29.0,
+                "hint": "Watch the lane beside you near the slip road.",
+                "explanation": "Rule 259: a car moves across from the left lane at dusk; hold back smoothly.",
+            }
+        ],
+    },
+    {
+        "id": "hz_32_queslett_rain_cyclist",
+        "title": "Cyclist pulls out on wet roundabout approach",
+        "course": "queslett_roundabout",
+        "introText": "Wet weather approaching Queslett roundabout. Tap when you see a developing hazard.",
+        "durationS": 40,
+        "speedMps": 10.5,
+        "conditions": {"timeOfDay": "day", "weather": "rain"},
+        "actorKind": "cyclist",
+        "actorType": "cyclist_swerve",
+        "parkedKind": "car",
+        "hazards": [
+            {
+                "id": "h_queslett_rain_cyc",
+                "windowStartS": 22.0,
+                "windowEndS": 29.0,
+                "hint": "Watch the kerb ahead on your left in the rain.",
+                "explanation": "Rule 163: the cyclist moves out to clear a parked car in rain; hold back and give room.",
             }
         ],
     },
@@ -946,7 +991,7 @@ def _apply_careful_driver(
                 is_vru = actor.get("kind") in ("pedestrian", "cyclist")
                 trig_dist = 10.0 if is_vru else 6.5
                 if dist < trig_dist and -1.0 < fwd < (20.0 if is_vru else 25.0):
-                    min_req = 12.5 if is_vru else 5.5
+                    min_req = 12.5 if is_vru else 7.0
                     min_v = 5.0
                     if fwd < min_req + 5.0:
                         target_v = min(target_v, max(min_v, min(q["speedMps"] * 0.6, max(0.0, fwd - min_req) * 0.7)))
@@ -1041,6 +1086,8 @@ def build_all_clips() -> list[Path]:
             "actors": actors,
             "hazards": spec["hazards"],
         }
+        if "conditions" in spec:
+            clip["conditions"] = spec["conditions"]
         out_path = HAZARD_DIR / f"{spec['id']}.json"
         out_path.write_text(json.dumps(clip, indent=2) + "\n", encoding="utf-8")
         written.append(out_path)

@@ -1,9 +1,9 @@
 {
   "hazardClipFormatVersion": "0.1",
   "id": "hz_11_motorway_slow_lorry",
-  "title": "Slow vehicle ahead on the motorway approach",
+  "title": "Slow vehicle ahead on the motorway approach in rain",
   "course": "m54-j2",
-  "introText": "Motorway lane driving at higher speed. Tap when you see a developing hazard.",
+  "introText": "Motorway lane driving in heavy spray. Tap when you see a developing hazard.",
   "durationS": 40,
   "player": [
     {
@@ -328,10 +328,10 @@
     },
     {
       "t": 40.0,
-      "x": 1837.855,
-      "z": -3525.115,
+      "x": 1837.931,
+      "z": -3525.406,
       "headingDeg": -14.54,
-      "speedMps": 6.2,
+      "speedMps": 5.0,
       "indicator": "none"
     }
   ],
@@ -415,5 +415,9 @@
       "actorId": "hazard_actor_1",
       "hint": "Look well ahead for slower moving traffic."
     }
-  ]
+  ],
+  "conditions": {
+    "timeOfDay": "day",
+    "weather": "rain"
+  }
 }

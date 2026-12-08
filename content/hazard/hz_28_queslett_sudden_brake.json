@@ -1,9 +1,9 @@
 {
   "hazardClipFormatVersion": "0.1",
   "id": "hz_28_queslett_sudden_brake",
-  "title": "Car ahead brakes suddenly on roundabout approach",
+  "title": "Car ahead brakes suddenly in fog on roundabout approach",
   "course": "queslett_roundabout",
-  "introText": "Busy approach to Queslett roundabout. Tap when traffic ahead becomes a hazard.",
+  "introText": "Misty approach to Queslett roundabout. Tap when traffic ahead becomes a hazard.",
   "durationS": 40,
   "player": [
     {
@@ -328,10 +328,10 @@
     },
     {
       "t": 40.0,
-      "x": -120.131,
-      "z": -148.229,
+      "x": -119.947,
+      "z": -148.026,
       "headingDeg": -137.7,
-      "speedMps": 5.95,
+      "speedMps": 5.0,
       "indicator": "none"
     }
   ],
@@ -415,5 +415,9 @@
       "explanation": "Rule 126: keep a two-second gap so sudden braking ahead never catches you out.",
       "actorId": "hazard_actor_1"
     }
-  ]
+  ],
+  "conditions": {
+    "timeOfDay": "day",
+    "weather": "fog"
+  }
 }
