@@ -901,6 +901,15 @@ Branch: `hydrogen/r97-gaps`.
 - [x] R97.4 **Puzzle answers explained.** For the 40 "who goes first" puzzles add a `diagramNote` (one sentence: which road user has priority and why, written so the picture can be checked at a glance) and run the puzzle linter.
 - [x] R97.5 **Wrap-up.** Regenerate reports, content freeze updated, dated note in `docs/08` section 6, `ruff`, `pytest`, `dotnet test core/LToLocal.Core.slnx` green; PR titled `Hydrogen R97:`.
 
+### Round R98 - real sign pictures (owner test, 2026-12-08: "random put up signs instead of real ones")
+
+The owner opened "Warning triangles: bends and junctions" in the app and saw a red triangle with the WORDS "crossroads", "side right", "dbl bend l" inside instead of the real Highway Code picture. I checked `content/countries/gb/signs/`: **290 of the 309 sign SVGs are a plain shape with a text label** (for example `crossroads_ahead.svg` is one triangle and the text "crossroads"). Teaching the real signs is the app's main promise, so this is the most important content gap.
+
+- [ ] R98.1 **Find the official source.** The Department for Transport publishes the sign images at https://www.gov.uk/traffic-sign-images (Crown copyright; Open Government Licence; the page asks for a Crown copyright statement; files are probably EPS, with a spreadsheet mapping file names to TSRGD diagram numbers). Confirm the licence wording allows use in a paid app, and record it in `docs/` and the app's credits text. If the official set cannot be used, say so and propose an alternative (hand-built vector pictograms) BEFORE doing a lot of work.
+- [ ] R98.2 **Convert and map.** Convert the needed images to PNG (and SVG where possible) at 512 px on the long side, keep the real colours and proportions, and map each to our `signs.json` row using `tsrgdDiagram`. Report how many of our 309 signs have a real picture and which do not.
+- [ ] R98.3 **Replace the placeholders.** Put the real pictures in `content/countries/gb/signs/` under the existing file names (so the app picks them up), delete the text-label ones that are replaced, and keep a list of any that still have to be drawn by hand. No text inside the picture except where the real sign has text (speed numbers, place names, distances).
+- [ ] R98.4 **Check.** Regenerate the sign catalogue report, fix `image` fields, run `ruff`, `pytest` and `dotnet test core/LToLocal.Core.slnx`; PR titled `Hydrogen R98:`.
+
 ---
 
 ## Requests from Claude
