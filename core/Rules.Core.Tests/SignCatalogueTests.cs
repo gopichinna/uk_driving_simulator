@@ -453,5 +453,53 @@ namespace LToLocal.Rules.Tests
                 }
             Assert.That(FixedPlan.TheorySetNumber("gb-theory-set-07"), Is.EqualTo(7));
         }
+
+        [Test]
+        public void SomeoneWhoHasDrivenBeforeGetsHazardPracticeAndAMiniMockInTheFifteenMinutePlan()
+        {
+            PlanState State(int experience)
+            {
+                var st = new PlanState { BudgetMinutes = 15, Experience = experience, NextLessonId = "l1", NextLessonTitle = "Lesson 1" };
+                st.Clips.Add(("c1", "Clip one", -1, 5));
+                return st;
+            }
+            var newDriver = DailyPlan.Build(State(0));
+            var experienced = DailyPlan.Build(State(2));
+            Assert.IsFalse(newDriver.Any(p => p.Kind == PlanKind.HazardClip || p.Kind == PlanKind.MiniMock));
+            Assert.IsTrue(newDriver.Any(p => p.Kind == PlanKind.FlashCards));
+            Assert.IsTrue(experienced.Any(p => p.Kind == PlanKind.HazardClip));
+            Assert.IsTrue(experienced.Any(p => p.Kind == PlanKind.MiniMock));
+            Assert.IsTrue(experienced.Any(p => p.Kind == PlanKind.Lesson), "the next lesson stays in the plan");
+        }
+
+        [Test]
+        public void GlossarySortsSearchesAndSkipsBrokenEntries()
+        {
+            var g = Glossary.FromJson(@"{""entries"":[
+              {""id"":""c"",""term"":""Carriageway"",""meaning"":""The part of the road for vehicles."",""example"":""A dual carriageway has two roads side by side."",""hcRules"":[""Rule 137""]},
+              {""id"":""a"",""term"":""Arm"",""meaning"":""One road that joins a junction or roundabout.""},
+              {""id"":""x"",""term"":""No meaning"",""meaning"":""""},
+              {""id"":""g"",""term"":""Give way"",""meaning"":""Let other traffic go first.""}]}");
+            Assert.AreEqual(new[] { "Arm", "Carriageway", "Give way" }, g.Entries.Select(e => e.Term).ToArray());
+            Assert.AreEqual("Carriageway", g.Search("car")[0].Term);
+            Assert.AreEqual("Arm", g.Search("junction")[0].Term, "matches inside the meaning too");
+            Assert.AreEqual(3, g.Search("").Count);
+            Assert.AreEqual(0, Glossary.FromJson("").Entries.Count);
+            Assert.AreEqual(1, g.Entries.First(e => e.Id == "c").HcRules.Count);
+        }
+
+        [Test]
+        public void TheRealGlossaryLoadsAndEveryWordShows()
+        {
+            var dir = new System.IO.DirectoryInfo(NUnit.Framework.TestContext.CurrentContext.TestDirectory);
+            while (dir != null && !System.IO.Directory.Exists(System.IO.Path.Combine(dir.FullName, "content"))) dir = dir.Parent;
+            string path = System.IO.Path.Combine(dir!.FullName, "content", "countries", "gb", "glossary.json");
+            if (!System.IO.File.Exists(path)) Assert.Ignore("no glossary yet");
+            var g = Glossary.FromJson(System.IO.File.ReadAllText(path));
+            Assert.GreaterOrEqual(g.Entries.Count, 100);
+            Assert.AreEqual(g.Entries.Count, g.Entries.Select(e => e.Id).Distinct().Count(), "ids are unique");
+            Assert.AreEqual(g.Entries.Count, g.Search("").Count);
+            Assert.IsTrue(g.Entries.All(e => e.Meaning.Length <= 200), "meanings stay short enough for a card");
+        }
     }
 }
