@@ -19,6 +19,8 @@ namespace LToLocal.Rules
     public sealed class PlanState
     {
         public int BudgetMinutes = 15;
+        /// <summary>From the first-launch question: 0 = new to driving, 1 = a few lessons so far, 2 = has driven before (for example abroad).</summary>
+        public int Experience;
         public int DueReviews;
         public List<string> SignOrder = new List<string>();
         public Func<string, MasteryState> SignState = _ => MasteryState.NotSeen;
@@ -56,9 +58,11 @@ namespace LToLocal.Rules
             if (lessonId.Length > 0)
                 plan.Add(new PlanItem { Kind = PlanKind.Lesson, RefId = lessonId, Title = lessonTitle, Why = s.FaultLessonId.Length > 0 ? (s.FaultWhy.Length > 0 ? s.FaultWhy : "You made a fault on this recently.") : "Your next lesson.", Minutes = 5 });
             var clip = WeakestClip(s.Clips);
-            if (clip != null && (lessonId.Length == 0 || budget == 30))
+            bool experienced = s.Experience >= 2;   // someone who has driven before needs the UK rules, signs and hazard practice more than the basics
+            if (clip != null && (lessonId.Length == 0 || budget == 30 || experienced))
                 plan.Add(new PlanItem { Kind = PlanKind.HazardClip, RefId = clip.Value.id, Title = clip.Value.title, Why = clip.Value.best < 0 ? "You have not tried this one." : "Your lowest score so far.", Minutes = 2 });
-            if (budget == 15) plan.Add(new PlanItem { Kind = PlanKind.FlashCards, Count = 5, Title = "5 flash-cards", Why = "A quick check of the rules.", Minutes = 2 });
+            if (budget == 15 && experienced) plan.Add(new PlanItem { Kind = PlanKind.MiniMock, Count = 10, Title = "10-question mini mock test", Why = "You have driven before: check the UK rules.", Minutes = 5 });
+            else if (budget == 15) plan.Add(new PlanItem { Kind = PlanKind.FlashCards, Count = 5, Title = "5 flash-cards", Why = "A quick check of the rules.", Minutes = 2 });
             else plan.Add(new PlanItem { Kind = PlanKind.MiniMock, Count = 15, Title = "15-question mini mock test", Why = "Like the real theory test, but shorter.", Minutes = 8 });
             return plan;
         }
