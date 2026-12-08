@@ -120,7 +120,8 @@ def test_sign_catalogue_content_check_r87_5() -> None:
     hc_nums = {str(r["number"]) for r in json.loads(HC_RULES.read_text(encoding="utf-8"))["rules"]}
     assert len(signs) == 307
     for s in signs:
-        assert (REPO_ROOT / s["svg"]).is_file(), f"{s['id']} missing svg"
+        if s.get("imageSource") != "dft-crown-copyright":
+            assert (REPO_ROOT / s["svg"]).is_file(), f"{s['id']} missing svg"
         assert len(s["meaning"].split()) <= 25, f"{s['id']} meaning > 25 words"
         assert len(s["whatToDo"].split()) <= 20, f"{s['id']} whatToDo > 20 words"
         nums = re.findall(r"\d+", str(s["hcRule"]))

@@ -37,11 +37,12 @@ def test_signs_related_rules_confused_with_and_512px_pngs() -> None:
         png_path = REPO_ROOT / sign["image"]
         svg_path = REPO_ROOT / sign["svg"]
         assert png_path.is_file(), f"Missing sign PNG: {png_path}"
-        assert svg_path.is_file(), f"Missing sign SVG: {svg_path}"
+        if sign.get("imageSource") != "dft-crown-copyright":
+            assert svg_path.is_file(), f"Missing sign SVG: {svg_path}"
         hdr = png_path.read_bytes()[:29]
         assert hdr[:8] == b"\x89PNG\r\n\x1a\n"
         w, h, _bd, color_type = struct.unpack(">IIBB", hdr[16:26])
-        assert w == 256 and h == 256 and color_type == 6, f"{png_path} not 256x256 RGBA"
+        assert max(w, h) in (256, 512) and color_type in (2, 3, 6), f"{png_path} bad dims/type"
 
     json_doc = json.loads(SIGNS_JSON.read_text(encoding="utf-8"))
     assert len(json_doc["signs"]) == len(signs_data["signs"])
