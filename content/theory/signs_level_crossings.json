@@ -6,7 +6,7 @@
     {
       "id": "sign_lc_with_barrier_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Level crossing with barrier or gate ahead) mean?",
+      "question": "What does this level crossings sign or marking mean? (#170)",
       "image": "content/countries/gb/signs/lc_with_barrier.png",
       "options": [
         "A railway level crossing without gates or barriers lies ahead.",
@@ -52,7 +52,7 @@
     {
       "id": "sign_lc_without_barrier_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Level crossing without barrier ahead) mean?",
+      "question": "What does this level crossings sign or marking mean? (#171)",
       "image": "content/countries/gb/signs/lc_without_barrier.png",
       "options": [
         "A railway level crossing with gates or barriers lies ahead.",
@@ -98,7 +98,7 @@
     {
       "id": "sign_lc_open_cross_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Open level crossing (St Andrew's cross)) mean?",
+      "question": "What does this level crossings sign or marking mean? (#172)",
       "image": "content/countries/gb/signs/lc_open_cross.png",
       "options": [
         "Marks the exact position of an open crossing without barriers.",
@@ -144,7 +144,7 @@
     {
       "id": "sign_lc_countdown_300_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Level crossing 300 yards ahead) mean?",
+      "question": "What does this level crossings sign or marking mean? (#173)",
       "image": "content/countries/gb/signs/lc_countdown_300.png",
       "options": [
         "Two red bars show the level crossing is 200 yards ahead.",
@@ -190,7 +190,7 @@
     {
       "id": "sign_lc_countdown_200_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Level crossing 200 yards ahead) mean?",
+      "question": "What does this level crossings sign or marking mean? (#174)",
       "image": "content/countries/gb/signs/lc_countdown_200.png",
       "options": [
         "Two red bars show the level crossing is 200 yards ahead.",
@@ -236,7 +236,7 @@
     {
       "id": "sign_lc_countdown_100_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Level crossing 100 yards ahead) mean?",
+      "question": "What does this level crossings sign or marking mean? (#175)",
       "image": "content/countries/gb/signs/lc_countdown_100.png",
       "options": [
         "One red bar shows the level crossing is 100 yards ahead.",
@@ -282,7 +282,7 @@
     {
       "id": "sign_tramway_crossing_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Tramway crossing ahead) mean?",
+      "question": "What does this level crossings sign or marking mean? (#176)",
       "image": "content/countries/gb/signs/tramway_crossing.png",
       "options": [
         "Route or lane reserved strictly for trams.",
@@ -328,7 +328,7 @@
     {
       "id": "sign_overhead_cable_plate_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Electrified railway overhead cable) mean?",
+      "question": "What does this level crossings sign or marking mean? (#177)",
       "image": "content/countries/gb/signs/overhead_cable_plate.png",
       "options": [
         "High-voltage overhead cables cross the road ahead.",
@@ -374,7 +374,7 @@
     {
       "id": "sign_lc_twin_red_lights_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Flashing red lights: stop) mean?",
+      "question": "What does this level crossings sign or marking mean? (#178)",
       "image": "content/countries/gb/signs/lc_twin_red_lights.png",
       "options": [
         "Twin red lights flash after a steady amber light at a crossing.",
@@ -422,7 +422,7 @@
     {
       "id": "sign_lc_keep_clear_box_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Level crossing yellow box marking) mean?",
+      "question": "What does this level crossings sign or marking mean? (#179)",
       "image": "content/countries/gb/signs/lc_keep_clear_box.png",
       "options": [
         "Yellow criss-cross grid painted across a busy junction.",
@@ -465,6 +465,46 @@
       ],
       "hcRule": "Rule 292",
       "difficulty": 2,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_tramway_crossing_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this level crossings sign? (#180)",
+      "image": "content/countries/gb/signs/tramway_crossing.png",
+      "options": [
+        "Never drive into a trams-only lane or track.",
+        "Look both ways for trams; they cannot swerve to avoid you.",
+        "Watch for amber and red lights and never zig-zag round barriers.",
+        "Slow down, look both ways, and listen before crossing."
+      ],
+      "answer": 1,
+      "reason": "Rule 300: Look both ways for trams; they cannot swerve to avoid you.",
+      "ruleIds": [
+        "GB.RUR.LEVEL_CROSSING"
+      ],
+      "hcRule": "Rule 300",
+      "difficulty": 2,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_lc_with_barrier_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this level crossings sign? (#181)",
+      "image": "content/countries/gb/signs/lc_with_barrier.png",
+      "options": [
+        "Slow down, look both ways, and listen before crossing.",
+        "You must stop behind the white line until lights go out.",
+        "Look both ways for trams; they cannot swerve to avoid you.",
+        "Watch for amber and red lights and never zig-zag round barriers."
+      ],
+      "answer": 3,
+      "reason": "Rule 291: Watch for amber and red lights and never zig-zag round barriers.",
+      "ruleIds": [
+        "GB.RUR.LEVEL_CROSSING"
+      ],
+      "hcRule": "Rule 291",
+      "difficulty": 1,
       "topic": "road_and_traffic_signs"
     }
   ]

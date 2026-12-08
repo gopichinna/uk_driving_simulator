@@ -6,7 +6,7 @@
     {
       "id": "sign_stop_p2m",
       "kind": "picture_to_meaning",
-      "question": "[Whát dóés thís tráffíc sígn ór márkíng (Stóp ánd gívé wáy) méán? ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Whát dóés thís régúlátóry sígn ór márkíng méán? (#1) ~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/stop.png",
       "options": [
         "[Yóú múst gívé wáy tó tráffíc ón thé májór róád áhéád. ~~~~~~~~~~~~~~~~~~~~~~]",
@@ -52,7 +52,7 @@
     {
       "id": "sign_give_way_p2m",
       "kind": "picture_to_meaning",
-      "question": "[Whát dóés thís tráffíc sígn ór márkíng (Gívé wáy) méán? ~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Whát dóés thís régúlátóry sígn ór márkíng méán? (#2) ~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/give_way.png",
       "options": [
         "[Yóú múst stóp cómplétély át thé sólíd whíté líné ánd gívé wáy. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
@@ -100,7 +100,7 @@
     {
       "id": "sign_give_way_oncoming_p2m",
       "kind": "picture_to_meaning",
-      "question": "[Whát dóés thís tráffíc sígn ór márkíng (Gívé wáy tó óncómíng véhíclés) méán? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Whát dóés thís régúlátóry sígn ór márkíng méán? (#3) ~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/give_way_oncoming.png",
       "options": [
         "[Óncómíng tráffíc shóúld gívé wáy tó yóú ón thé nárrów séctíón áhéád. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
@@ -148,7 +148,7 @@
     {
       "id": "sign_priority_oncoming_p2m",
       "kind": "picture_to_meaning",
-      "question": "[Whát dóés thís tráffíc sígn ór márkíng (Príóríty óvér óncómíng véhíclés) méán? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Whát dóés thís ínfórmátíón sígn ór márkíng méán? (#4) ~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/priority_oncoming.png",
       "options": [
         "[Óncómíng tráffíc shóúld gívé wáy tó yóú ón thé nárrów séctíón áhéád. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
@@ -194,7 +194,7 @@
     {
       "id": "sign_stop_line_solid_p2m",
       "kind": "picture_to_meaning",
-      "question": "[Whát dóés thís tráffíc sígn ór márkíng (Sólíd whíté stóp líné (Stóp sígn)) méán? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Whát dóés thís róád márkíngs sígn ór márkíng méán? (#5) ~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/stop_line_solid.png",
       "options": [
         "[Sólíd whíté líné ácróss yóúr láné át tráffíc líghts ór cróssíngs. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
@@ -240,7 +240,7 @@
     {
       "id": "sign_give_way_line_broken_p2m",
       "kind": "picture_to_meaning",
-      "question": "[Whát dóés thís tráffíc sígn ór márkíng (Dóúblé brókén whíté gívé wáy líné) méán? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Whát dóés thís róád márkíngs sígn ór márkíng méán? (#6) ~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/give_way_line_broken.png",
       "options": [
         "[Á thíck sólíd whíté líné ácróss thé láné át á Stóp sígn. ~~~~~~~~~~~~~~~~~~~~~~~]",
@@ -288,7 +288,7 @@
     {
       "id": "sign_give_way_triangle_marking_p2m",
       "kind": "picture_to_meaning",
-      "question": "[Whát dóés thís tráffíc sígn ór márkíng (Gívé wáy tríánglé ón róád) méán? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Whát dóés thís róád márkíngs sígn ór márkíng méán? (#7) ~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/give_way_triangle_marking.png",
       "options": [
         "[Á hóllów whíté tríánglé páíntéd áhéád óf á gívé wáy líné. ~~~~~~~~~~~~~~~~~~~~~~~]",
@@ -334,7 +334,7 @@
     {
       "id": "sign_school_patrol_stop_p2m",
       "kind": "picture_to_meaning",
-      "question": "[Whát dóés thís tráffíc sígn ór márkíng (Stóp fór schóól cróssíng pátról) méán? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Whát dóés thís óffícér sígnáls sígn ór márkíng méán? (#8) ~~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/school_patrol_stop.png",
       "options": [
         "[Yóú múst stóp cómplétély át thé sólíd whíté líné ánd gívé wáy. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
@@ -376,6 +376,47 @@
         "GB.SCH.SLOW"
       ],
       "hcRule": "Rule 210",
+      "difficulty": 1,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_stop_wtd",
+      "kind": "what_to_do",
+      "question": "[Whát shóúld yóú dó whén yóú séé thís régúlátóry sígn? (#9) ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/stop.png",
+      "options": [
+        "[Slów dówn, bé réády tó stóp, ánd lét máín-róád tráffíc páss. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Stóp át thé líné, chéck bóth wáys, thén gó whén sáfé. ~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Yóú múst stóp whén shówn thís sígn ánd wáít úntíl cléár. ~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Dó nót drívé pást thís sígn; táké ánóthér róúté. ~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 1,
+      "reason": "[Rúlé 171: Stóp át thé líné, chéck bóth wáys, thén gó whén sáfé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.JCT.STOP_SIGN"
+      ],
+      "hcRule": "Rule 171",
+      "difficulty": 1,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_give_way_wtd",
+      "kind": "what_to_do",
+      "question": "[Whát shóúld yóú dó whén yóú séé thís régúlátóry sígn? (#10) ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/give_way.png",
+      "options": [
+        "[Stóp át thé líné, chéck bóth wáys, thén gó whén sáfé. ~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Wáít ín á sáfé plácé úntíl óncómíng tráffíc hás pásséd. ~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Slów dówn ánd gívé wáy tó tráffíc ón thé róád áhéád. ~~~~~~~~~~~~~~~~~~~~~]",
+        "[Slów dówn, bé réády tó stóp, ánd lét máín-róád tráffíc páss. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 3,
+      "reason": "[Rúlé 172: Slów dówn, bé réády tó stóp, ánd lét máín-róád tráffíc páss. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.JCT.GIVE_WAY",
+        "GB.RBT.GIVE_WAY_RIGHT"
+      ],
+      "hcRule": "Rule 172",
       "difficulty": 1,
       "topic": "road_and_traffic_signs"
     }

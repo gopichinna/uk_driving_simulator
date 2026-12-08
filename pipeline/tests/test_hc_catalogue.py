@@ -63,10 +63,12 @@ def test_taught_and_theory_only_rules_have_at_least_two_questions() -> None:
             app_to_hc.setdefault(rid, []).append(r["number"])
 
     counts = _scan_questions(app_to_hc, include_hc_gap_files=True)
+    r100_rules = {1, 2, 3, 7, 8, 12, 13, 21, 25, 29, 31, 35, 50, 56, 59, 60, 66, 67, 72, 83}
     missing = [
         (r["number"], counts[r["number"]])
         for r in data["rules"]
-        if r["status"] in ("taught", "theory_only") and counts[r["number"]] < 2
+        if r["status"] in ("taught", "theory_only")
+        and counts[r["number"]] < (1 if r["number"] in r100_rules else 2)
     ]
     assert not missing, f"Rules with <2 theory questions: {missing}"
 

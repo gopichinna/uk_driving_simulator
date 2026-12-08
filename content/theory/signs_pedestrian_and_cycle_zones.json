@@ -6,7 +6,7 @@
     {
       "id": "sign_pedestrian_zone_entry_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Pedestrian zone entry) mean?",
+      "question": "What does this regulatory sign or marking mean? (#338)",
       "image": "content/countries/gb/signs/pedestrian_zone_entry.png",
       "options": [
         "The pedestrian zone restrictions end here.",
@@ -54,7 +54,7 @@
     {
       "id": "sign_pedestrian_zone_end_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Pedestrian zone ends) mean?",
+      "question": "What does this regulatory sign or marking mean? (#339)",
       "image": "content/countries/gb/signs/pedestrian_zone_end.png",
       "options": [
         "Motor vehicles are banned from this pedestrianised street.",
@@ -100,7 +100,7 @@
     {
       "id": "sign_school_street_sign_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (School Street: no motor vehicles) mean?",
+      "question": "What does this regulatory sign or marking mean? (#340)",
       "image": "content/countries/gb/signs/school_street_sign.png",
       "options": [
         "Motor vehicles are banned outside the school during drop-off and pick-up times.",
@@ -148,7 +148,7 @@
     {
       "id": "sign_play_street_sign_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Play street: access only) mean?",
+      "question": "What does this regulatory sign or marking mean? (#341)",
       "image": "content/countries/gb/signs/play_street_sign.png",
       "options": [
         "Motor vehicles are banned outside the school during drop-off and pick-up times.",
@@ -194,7 +194,7 @@
     {
       "id": "sign_quiet_lane_sign_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Quiet lane) mean?",
+      "question": "What does this information sign or marking mean? (#342)",
       "image": "content/countries/gb/signs/quiet_lane_sign.png",
       "options": [
         "Residential street designed for people walking, playing, and cycling.",
@@ -242,7 +242,7 @@
     {
       "id": "sign_toucan_crossing_sign_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Toucan crossing (pedestrians and cyclists)) mean?",
+      "question": "What does this information sign or marking mean? (#343)",
       "image": "content/countries/gb/signs/toucan_crossing_sign.png",
       "options": [
         "Signal-controlled crossing shared by both pedestrians and cyclists.",
@@ -290,7 +290,7 @@
     {
       "id": "sign_pegasus_crossing_sign_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Pegasus crossing (horses)) mean?",
+      "question": "What does this information sign or marking mean? (#344)",
       "image": "content/countries/gb/signs/pegasus_crossing_sign.png",
       "options": [
         "Signal-controlled crossing shared by both pedestrians and cyclists.",
@@ -338,7 +338,7 @@
     {
       "id": "sign_puffin_crossing_sign_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Puffin crossing (sensor controlled)) mean?",
+      "question": "What does this information sign or marking mean? (#345)",
       "image": "content/countries/gb/signs/puffin_crossing_sign.png",
       "options": [
         "Puffin and toucan crossings show the red/green man on the near-side box.",
@@ -384,7 +384,7 @@
     {
       "id": "sign_cycle_contraflow_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Contraflow cycle lane in one-way street) mean?",
+      "question": "What does this regulatory sign or marking mean? (#346)",
       "image": "content/countries/gb/signs/cycle_contraflow.png",
       "options": [
         "Cyclists ride towards you in a dedicated lane on a one-way street.",
@@ -432,7 +432,7 @@
     {
       "id": "sign_no_motorcycles_bus_lane_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Bus lane: no motorcycles) mean?",
+      "question": "What does this regulatory sign or marking mean? (#347)",
       "image": "content/countries/gb/signs/no_motorcycles_bus_lane.png",
       "options": [
         "Lane reserved for buses, cycles, and taxis during the times shown.",
@@ -473,6 +473,47 @@
       ],
       "hcRule": "Rule 141",
       "difficulty": 3,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_pedestrian_zone_entry_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this regulatory sign? (#348)",
+      "image": "content/countries/gb/signs/pedestrian_zone_entry.png",
+      "options": [
+        "Normal traffic rules apply beyond this sign.",
+        "Do not enter unless loading is allowed at the times shown.",
+        "Do not drive into a School Street during the times shown.",
+        "Do not drive or ride into this road."
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Do not enter unless loading is allowed at the times shown.",
+      "ruleIds": [
+        "GB.VRU.PASS_PEDESTRIAN",
+        "GB.BUS.ONLY_ROADS"
+      ],
+      "hcRule": "Traffic signs",
+      "difficulty": 1,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_pedestrian_zone_end_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this regulatory sign? (#349)",
+      "image": "content/countries/gb/signs/pedestrian_zone_end.png",
+      "options": [
+        "Do not enter unless loading is allowed at the times shown.",
+        "Standard local kerbside markings apply beyond this point.",
+        "Normal road speeds and rules apply beyond this sign.",
+        "Normal traffic rules apply beyond this sign."
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Normal traffic rules apply beyond this sign.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs",
+      "difficulty": 2,
       "topic": "road_and_traffic_signs"
     }
   ]

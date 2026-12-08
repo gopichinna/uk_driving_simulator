@@ -85,7 +85,7 @@ See also: [Rule status table](specs/rule-status.md) (`python -m ltl_pipeline.rul
 
 | Asset | Lessons Missing |
 |---|---|
-| `.tip` | 1/61 |
+| `.tip` | 0/61 |
 | `badge` | 0/61 |
 | `diagram` | 0/61 |
 | `quiz` | 0/61 |
@@ -99,7 +99,6 @@ See also: [Rule status table](specs/rule-status.md) (`python -m ltl_pipeline.rul
 
 | Lesson | voice | .tip | diagram | badge | quiz | variants | summary | revision | theory | Missing |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `gb-s8-50-mock-test-c-birmingham` | ok | MISSING | ok | ok | ok | ok | ok | ok | ok | 1 |
 | `gb-s0-00-try-the-controls` | ok | ok | ok | ok | ok | ok | ok | ok | ok | 0 |
 | `gb-s0-01-keep-left-controls` | ok | ok | ok | ok | ok | ok | ok | ok | ok | 0 |
 | `gb-s0-02-moving-off-msm` | ok | ok | ok | ok | ok | ok | ok | ok | ok | 0 |
@@ -160,3 +159,4 @@ See also: [Rule status table](specs/rule-status.md) (`python -m ltl_pipeline.rul
 | `gb-s8-30-mock-test-suburb-rural` | ok | ok | ok | ok | ok | ok | ok | ok | ok | 0 |
 | `gb-s8-31-mock-test-coventry` | ok | ok | ok | ok | ok | ok | ok | ok | ok | 0 |
 | `gb-s8-48-mock-test-b` | ok | ok | ok | ok | ok | ok | ok | ok | ok | 0 |
+| `gb-s8-50-mock-test-c-birmingham` | ok | ok | ok | ok | ok | ok | ok | ok | ok | 0 |

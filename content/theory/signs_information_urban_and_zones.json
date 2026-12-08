@@ -6,7 +6,7 @@
     {
       "id": "sign_no_through_road_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (No through road (dead end)) mean?",
+      "question": "What does this information sign or marking mean? (#252)",
       "image": "content/countries/gb/signs/no_through_road.png",
       "options": [
         "The side road on the left or right has no through route.",
@@ -52,7 +52,7 @@
     {
       "id": "sign_no_through_side_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (No through road on left or right) mean?",
+      "question": "What does this information sign or marking mean? (#253)",
       "image": "content/countries/gb/signs/no_through_side.png",
       "options": [
         "The road ahead is a dead end with no way through for vehicles.",
@@ -98,7 +98,7 @@
     {
       "id": "sign_hospital_ahead_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Hospital ahead (with A&E)) mean?",
+      "question": "What does this information sign or marking mean? (#254)",
       "image": "content/countries/gb/signs/hospital_ahead.png",
       "options": [
         "Marks a public car park or designated parking area.",
@@ -144,7 +144,7 @@
     {
       "id": "sign_parking_blue_p_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Parking place ahead) mean?",
+      "question": "What does this information sign or marking mean? (#255)",
       "image": "content/countries/gb/signs/parking_blue_p.png",
       "options": [
         "Car park outside the town centre with bus or tram links.",
@@ -190,7 +190,7 @@
     {
       "id": "sign_park_and_ride_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Park and Ride facility) mean?",
+      "question": "What does this information sign or marking mean? (#256)",
       "image": "content/countries/gb/signs/park_and_ride.png",
       "options": [
         "Marks a public car park or designated parking area.",
@@ -236,7 +236,7 @@
     {
       "id": "sign_passing_place_white_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Passing place on single-track road) mean?",
+      "question": "What does this information sign or marking mean? (#257)",
       "image": "content/countries/gb/signs/passing_place_white.png",
       "options": [
         "Widened bay on a narrow single-track road for vehicles to pass.",
@@ -282,7 +282,7 @@
     {
       "id": "sign_taxi_rank_sign_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Taxi rank) mean?",
+      "question": "What does this information sign or marking mean? (#258)",
       "image": "content/countries/gb/signs/taxi_rank_sign.png",
       "options": [
         "Marks where buses stop to pick up and set down passengers.",
@@ -328,7 +328,7 @@
     {
       "id": "sign_bus_stop_flag_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Bus stop) mean?",
+      "question": "What does this information sign or marking mean? (#259)",
       "image": "content/countries/gb/signs/bus_stop_flag.png",
       "options": [
         "Lane reserved for buses, cycles, and taxis during the times shown.",
@@ -376,7 +376,7 @@
     {
       "id": "sign_home_zone_entry_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Home zone entry) mean?",
+      "question": "What does this information sign or marking mean? (#260)",
       "image": "content/countries/gb/signs/home_zone_entry.png",
       "options": [
         "You are leaving the residential home zone.",
@@ -424,7 +424,7 @@
     {
       "id": "sign_home_zone_end_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Home zone ends) mean?",
+      "question": "What does this information sign or marking mean? (#261)",
       "image": "content/countries/gb/signs/home_zone_end.png",
       "options": [
         "Residential street designed for people walking, playing, and cycling.",
@@ -470,7 +470,7 @@
     {
       "id": "sign_clean_air_zone_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Clean Air or Congestion Zone) mean?",
+      "question": "What does this information sign or marking mean? (#262)",
       "image": "content/countries/gb/signs/clean_air_zone.png",
       "options": [
         "You are entering a Clean Air, ULEZ, or Congestion Charge zone.",
@@ -520,7 +520,7 @@
     {
       "id": "sign_speed_camera_sign_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Speed camera ahead) mean?",
+      "question": "What does this information sign or marking mean? (#263)",
       "image": "content/countries/gb/signs/speed_camera_sign.png",
       "options": [
         "White spaced ticks across a lane used to verify speed camera readings.",
@@ -560,6 +560,26 @@
         "GB.SPD.OVER_LIMIT"
       ],
       "hcRule": "Rule 124",
+      "difficulty": 1,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_no_through_road_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this information sign? (#264)",
+      "image": "content/countries/gb/signs/no_through_road.png",
+      "options": [
+        "Only enter if visiting a property or turning round safely.",
+        "Do not turn into that side road expecting a shortcut.",
+        "Do not turn round or drive against the arrow.",
+        "Do not drive past this sign; take another route."
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: Only enter if visiting a property or turning round safely.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs",
       "difficulty": 1,
       "topic": "road_and_traffic_signs"
     }

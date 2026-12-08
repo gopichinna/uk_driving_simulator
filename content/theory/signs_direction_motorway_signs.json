@@ -6,7 +6,7 @@
     {
       "id": "sign_motorway_start_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Start of motorway) mean?",
+      "question": "What does this direction and motorway sign or marking mean? (#289)",
       "image": "content/countries/gb/signs/motorway_start.png",
       "options": [
         "Motorway regulations end ahead; expect slower limits or junctions.",
@@ -54,7 +54,7 @@
     {
       "id": "sign_motorway_end_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (End of motorway) mean?",
+      "question": "What does this direction and motorway sign or marking mean? (#290)",
       "image": "content/countries/gb/signs/motorway_end.png",
       "options": [
         "Motorway rules apply from this point: no learners (without ADI), cyclists, or walkers.",
@@ -102,7 +102,7 @@
     {
       "id": "sign_motorway_advance_blue_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Motorway advance direction sign) mean?",
+      "question": "What does this direction and motorway sign or marking mean? (#291)",
       "image": "content/countries/gb/signs/motorway_advance_blue.png",
       "options": [
         "Blue board showing the next motorway exit and destinations.",
@@ -150,7 +150,7 @@
     {
       "id": "sign_motorway_exit_blue_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Motorway exit direction sign) mean?",
+      "question": "What does this direction and motorway sign or marking mean? (#292)",
       "image": "content/countries/gb/signs/motorway_exit_blue.png",
       "options": [
         "Blue board showing the next motorway exit and destinations.",
@@ -196,7 +196,7 @@
     {
       "id": "sign_mwy_countdown_300_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Motorway exit 300 yards) mean?",
+      "question": "What does this direction and motorway sign or marking mean? (#293)",
       "image": "content/countries/gb/signs/mwy_countdown_300.png",
       "options": [
         "Two white bars on blue: motorway exit is 200 yards ahead.",
@@ -244,7 +244,7 @@
     {
       "id": "sign_mwy_countdown_200_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Motorway exit 200 yards) mean?",
+      "question": "What does this direction and motorway sign or marking mean? (#294)",
       "image": "content/countries/gb/signs/mwy_countdown_200.png",
       "options": [
         "Three white diagonal bars on blue: motorway exit is 300 yards ahead.",
@@ -290,7 +290,7 @@
     {
       "id": "sign_mwy_countdown_100_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Motorway exit 100 yards) mean?",
+      "question": "What does this direction and motorway sign or marking mean? (#295)",
       "image": "content/countries/gb/signs/mwy_countdown_100.png",
       "options": [
         "One white bar on blue: motorway exit is 100 yards ahead.",
@@ -336,7 +336,7 @@
     {
       "id": "sign_mwy_lane_gain_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Motorway lane gain ahead) mean?",
+      "question": "What does this direction and motorway sign or marking mean? (#296)",
       "image": "content/countries/gb/signs/mwy_lane_gain.png",
       "options": [
         "The left-hand lane leaves the motorway at the next junction.",
@@ -384,7 +384,7 @@
     {
       "id": "sign_mwy_lane_drop_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Motorway lane drop ahead) mean?",
+      "question": "What does this direction and motorway sign or marking mean? (#297)",
       "image": "content/countries/gb/signs/mwy_lane_drop.png",
       "options": [
         "Joining slip road becomes a new left-hand lane on the motorway.",
@@ -432,7 +432,7 @@
     {
       "id": "sign_mwy_services_ahead_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Motorway services ahead) mean?",
+      "question": "What does this direction and motorway sign or marking mean? (#298)",
       "image": "content/countries/gb/signs/mwy_services_ahead.png",
       "options": [
         "Fuel filling station available at the next junction or services.",
@@ -478,7 +478,7 @@
     {
       "id": "sign_emergency_refuge_area_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Emergency refuge area (SOS)) mean?",
+      "question": "What does this direction and motorway sign or marking mean? (#299)",
       "image": "content/countries/gb/signs/emergency_refuge_area.png",
       "options": [
         "Points to the nearest emergency roadside telephone.",
@@ -526,7 +526,7 @@
     {
       "id": "sign_hard_shoulder_no_stop_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Hard shoulder: no stopping except emergency) mean?",
+      "question": "What does this direction and motorway sign or marking mean? (#300)",
       "image": "content/countries/gb/signs/hard_shoulder_no_stop.png",
       "options": [
         "Orange SOS sign marks a safe bay on an all-lane-running smart motorway.",
@@ -568,6 +568,27 @@
         "GB.MWY.NO_STOP"
       ],
       "hcRule": "Rule 270",
+      "difficulty": 1,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_motorway_start_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this direction and motorway sign? (#301)",
+      "image": "content/countries/gb/signs/motorway_start.png",
+      "options": [
+        "Only enter if you and your vehicle are allowed on motorways.",
+        "Check your speed and watch for traffic lights or roundabouts.",
+        "Move into the left lane early if you plan to leave here.",
+        "Use the hard shoulder only for breakdowns or when signs direct."
+      ],
+      "answer": 0,
+      "reason": "Rule 253: Only enter if you and your vehicle are allowed on motorways.",
+      "ruleIds": [
+        "GB.MWY.LEARNERS",
+        "GB.MWY.KEEP_LEFT"
+      ],
+      "hcRule": "Rule 253",
       "difficulty": 1,
       "topic": "road_and_traffic_signs"
     }
