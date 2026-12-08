@@ -1,9 +1,10 @@
-# DfT Official Traffic Sign Mapping (R98.2 & R98.3)
+# DfT & Hand-Drawn Traffic Sign Mapping (R98 + R99.1)
 
-Mapped **204 of 307** signs in `signs.json` to official DfT JPGs (converted to 512 px max-side PNGs).
-**103** signs have no direct match in the 2002 DfT JPG packs (mostly 1000-series road markings, 3000-series light signals, police hand signals, and post-2002 signs) and remain as vector pictograms.
+- **Official DfT Crown copyright PNGs (`dft-crown-copyright`):** 204 of 307
+- **Hydrogen vector-drawn PNGs & SVGs (`hydrogen-hand-drawn`):** 103 of 307
+- **Text-label placeholders remaining:** **0**
 
-## Unmatched Signs (Hand-Drawn / Non-JPG-Pack)
+## Hand-Drawn Signs (103 Road Markings, Signals, Plates & Direction Signs)
 
 | Sign ID | Name | TSRGD Diagram | File |
 |---|---|---|---|

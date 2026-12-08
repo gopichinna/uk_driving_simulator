@@ -227,7 +227,16 @@ def check_clip(
                     f"oncoming actor '{a['id']}' right offset {lat:.2f}m not in 3.0..4.0m"
                 )
 
-    # 5. Hazard windows, actorId, hint, and development timing
+    # 5. Hazard windows, actorId, hint, visibility, and development timing
+    if len(hazards) > 1:
+        ws0 = float(hazards[0].get("windowStartS", 0.0))
+        for h in hazards[1:]:
+            gap = float(h.get("windowStartS", 0.0)) - ws0
+            if gap > 15.0:
+                errors.append(
+                    f"second hazard '{h.get('id', '')}' starts {gap:.1f}s after first (>15s)"
+                )
+
     for h in hazards:
         hid = str(h.get("id", ""))
         ws = float(h.get("windowStartS", 0.0))
@@ -237,7 +246,22 @@ def check_clip(
         if not aid or aid not in actor_by_id:
             errors.append(f"hazard '{hid}' missing valid actorId")
         else:
-            kfs = actor_by_id[aid].get("keyframes", [])
+            actor = actor_by_id[aid]
+            kfs = actor.get("keyframes", [])
+            if kfs:
+                p_ws = _interp(player, ws)
+                q_ws = _interp(kfs, ws)
+                hr = math.radians(p_ws["headingDeg"])
+                dx, dz = q_ws["x"] - p_ws["x"], q_ws["z"] - p_ws["z"]
+                dist = math.hypot(dx, dz)
+                fwd = dx * math.sin(hr) + dz * math.cos(hr)
+                max_dist = 22.0 if actor.get("kind") in ("pedestrian", "cyclist") else 35.0
+                if dist > max_dist or fwd < -6.0:
+                    errors.append(
+                        f"hazard '{hid}' actor '{aid}' ({actor.get('kind')}) "
+                        f"at windowStartS {ws:.1f}s: "
+                        f"dist={dist:.1f}m (max {max_dist:.0f}m), fwd={fwd:.1f}m"
+                    )
             if len(kfs) >= 2:
                 x0, z0 = float(kfs[0]["x"]), float(kfs[0]["z"])
                 dev_t = float(kfs[0]["t"])
@@ -250,6 +274,15 @@ def check_clip(
                     errors.append(
                         f"hazard '{hid}' develops at {dev_t:.1f}s vs windowStartS {ws:.1f}s (>1s)"
                     )
+                for k in kfs:
+                    kt = float(k["t"])
+                    if ws - 5.0 <= kt <= ws - 0.5:
+                        moved_pre = math.hypot(float(k["x"]) - x0, float(k["z"]) - z0) > 0.5
+                        if moved_pre:
+                            errors.append(
+                                f"hazard '{hid}' actor '{aid}' moves {kt:.1f}s inside 5s pre-window"
+                            )
+                            break
         hint = str(h.get("hint", "")).strip()
         if not hint:
             errors.append(f"hazard '{hid}' missing hint")
