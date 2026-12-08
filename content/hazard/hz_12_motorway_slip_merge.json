@@ -1,9 +1,9 @@
 {
   "hazardClipFormatVersion": "0.1",
   "id": "hz_12_motorway_slip_merge",
-  "title": "Car joins from the left slip road",
+  "title": "Car joins from the left slip road at night",
   "course": "m54-j2",
-  "introText": "Passing a motorway entry slip road. Tap when you spot the developing hazard.",
+  "introText": "Passing a motorway entry slip road at night. Tap when you spot the developing hazard.",
   "durationS": 40,
   "player": [
     {
@@ -380,5 +380,9 @@
       "actorId": "hazard_actor_1",
       "hint": "Scan side roads ahead for emerging vehicles."
     }
-  ]
+  ],
+  "conditions": {
+    "timeOfDay": "night",
+    "weather": "dry"
+  }
 }

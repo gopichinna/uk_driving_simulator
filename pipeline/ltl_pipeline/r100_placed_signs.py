@@ -26,6 +26,20 @@ APP_COURSES = [
 ]
 
 
+def _unplaced_reason(sign: dict[str, Any], gid: str) -> str:
+    if gid.startswith("road_markings"):
+        return "Road-surface marking (not a roadside post; taught in signs & markings)"
+    if gid == "officer_and_patrol_signals":
+        return "Hand signal by police/patrol (not a fixed roadside post)"
+    if gid == "vehicle_markings":
+        return "Vehicle-mounted plate/marker (not a roadside post)"
+    if gid == "traffic_light_signals":
+        return "Traffic-light lens/aspect (rendered on signal heads, not separate sign posts)"
+    if gid == "supplementary_plates":
+        return "Supplementary sub-plate (paired beneath primary signs)"
+    return _suggest_map(sign, gid)
+
+
 def _suggest_map(sign: dict[str, Any], gid: str) -> str:
     cat = sign.get("category", "")
     sid = sign["id"]
@@ -96,14 +110,17 @@ def audit_placed_signs() -> tuple[int, list[str]]:
             placed_counts[sid] = placed_counts.get(sid, 0) + 1
             map_unique.add(sid)
 
+        ws_size_kb = (cdir / "warning_signs.json").stat().st_size / 1024 if (cdir / "warning_signs.json").is_file() else 0.0
+        sp_size_kb = (cdir / "speed_signs.json").stat().st_size / 1024 if (cdir / "speed_signs.json").is_file() else 0.0
         per_map_rows.append(
-            f"| `{course}` | {len(ws_list)} | {len(sp_list)} | {len(map_unique)} |"
+            f"| `{course}` | {len(ws_list)} ({ws_size_kb:.1f} KB) | {len(sp_list)} ({sp_size_kb:.1f} KB) | {len(map_unique)} |"
         )
 
     sd = json.loads(SIGN_DRIVES_JSON.read_text(encoding="utf-8"))
     drive_signs: set[str] = set()
     for d in sd.get("drives", []):
-        for sid in d.get("targetSigns", d.get("signs", d.get("signIds", []))):
+        for item in d.get("signsMet", d.get("targetSigns", d.get("signs", d.get("signIds", [])))):
+            sid = item["signId"] if isinstance(item, dict) else item
             if sid not in by_id:
                 issues.append(f"sign_drives.json/{d['id']}: unknown signId {sid}")
             else:
@@ -143,7 +160,7 @@ def audit_placed_signs() -> tuple[int, list[str]]:
     ])
     for s in unplaced:
         gid = gid_by_sign.get(s["id"], "")
-        lines.append(f"| `{s['id']}` | {s['name']} | `{s['category']}` | {_suggest_map(s, gid)} |")
+        lines.append(f"| `{s['id']}` | {s['name']} | `{s['category']}` | {_unplaced_reason(s, gid)} |")
 
     REPORT_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"Audited {len(APP_COURSES)} maps: {len(placed_counts)} placed, {len(unplaced)} unplaced, {len(issues)} issues")
