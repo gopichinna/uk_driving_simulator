@@ -1,6 +1,6 @@
 # Hazard Clip Check Report (R93.1)
 
-Checked 40 clips: **40 passed**, **0 failed**.
+Checked 42 clips: **42 passed**, **0 failed**.
 
 | Clip | Status | Issues |
 |---|---|---|
@@ -44,3 +44,5 @@ Checked 40 clips: **40 passed**, **0 failed**.
 | `hz_28_queslett_sudden_brake.json` | PASS | none |
 | `hz_29_wolverhampton_emergency_vehicle.json` | PASS | none |
 | `hz_30_suburb_ball_and_child.json` | PASS | none |
+| `hz_31_m54_dusk_merge.json` | PASS | none |
+| `hz_32_queslett_rain_cyclist.json` | PASS | none |
