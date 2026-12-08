@@ -6,7 +6,7 @@
     {
       "id": "sign_no_hgv_over_weight_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (No goods vehicles over weight shown) mean?",
+      "question": "What does this regulatory sign or marking mean? (#47)",
       "image": "content/countries/gb/signs/no_hgv_over_weight.png",
       "options": [
         "Vehicles over 7.5 tonnes maximum gross weight are banned.",
@@ -52,7 +52,7 @@
     {
       "id": "sign_no_buses_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (No buses) mean?",
+      "question": "What does this regulatory sign or marking mean? (#48)",
       "image": "content/countries/gb/signs/no_buses.png",
       "options": [
         "Lane reserved for buses, cycles, and taxis during the times shown.",
@@ -98,7 +98,7 @@
     {
       "id": "sign_no_caravans_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (No towed caravans) mean?",
+      "question": "What does this regulatory sign or marking mean? (#49)",
       "image": "content/countries/gb/signs/no_caravans.png",
       "options": [
         "Vehicles towing any trailer are banned past this sign.",
@@ -144,7 +144,7 @@
     {
       "id": "sign_no_cycling_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (No cycling) mean?",
+      "question": "What does this regulatory sign or marking mean? (#50)",
       "image": "content/countries/gb/signs/no_cycling.png",
       "options": [
         "Route reserved strictly for pedal cyclists.",
@@ -190,7 +190,7 @@
     {
       "id": "sign_no_pedestrians_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (No pedestrians) mean?",
+      "question": "What does this regulatory sign or marking mean? (#51)",
       "image": "content/countries/gb/signs/no_pedestrians.png",
       "options": [
         "People on foot must not walk past this sign.",
@@ -236,7 +236,7 @@
     {
       "id": "sign_no_horse_drawn_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (No horse-drawn vehicles) mean?",
+      "question": "What does this regulatory sign or marking mean? (#52)",
       "image": "content/countries/gb/signs/no_horse_drawn.png",
       "options": [
         "Horse-drawn vehicles are banned from this road.",
@@ -282,7 +282,7 @@
     {
       "id": "sign_no_explosives_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (No vehicles carrying explosives) mean?",
+      "question": "What does this regulatory sign or marking mean? (#53)",
       "image": "content/countries/gb/signs/no_explosives.png",
       "options": [
         "Goods vehicles heavier than the weight shown must not enter.",
@@ -328,7 +328,7 @@
     {
       "id": "sign_width_limit_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Width limit 6 ft 6 in) mean?",
+      "question": "What does this regulatory sign or marking mean? (#54)",
       "image": "content/countries/gb/signs/width_limit.png",
       "options": [
         "Vehicles taller than the height shown must not pass under.",
@@ -374,7 +374,7 @@
     {
       "id": "sign_height_limit_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Height limit 14 ft 6 in) mean?",
+      "question": "What does this regulatory sign or marking mean? (#55)",
       "image": "content/countries/gb/signs/height_limit.png",
       "options": [
         "Vehicles wider than 6 feet 6 inches (including mirrors) must not enter.",
@@ -420,7 +420,7 @@
     {
       "id": "sign_weight_limit_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Maximum gross weight 7.5 tonnes) mean?",
+      "question": "What does this regulatory sign or marking mean? (#56)",
       "image": "content/countries/gb/signs/weight_limit.png",
       "options": [
         "Goods vehicles heavier than the weight shown must not enter.",
@@ -458,6 +458,46 @@
       "reason": "Traffic signs: Maximum gross weight 7.5 tonnes. Heavy vehicles must use another route.",
       "ruleIds": [
         "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs",
+      "difficulty": 2,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_no_hgv_over_weight_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this regulatory sign? (#57)",
+      "image": "content/countries/gb/signs/no_hgv_over_weight.png",
+      "options": [
+        "Check your vehicle weight before entering.",
+        "Heavy vehicles must use another route.",
+        "Check your vehicle weight before crossing the bridge.",
+        "Keep dangerous loads away from this tunnel or road."
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: Check your vehicle weight before entering.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs",
+      "difficulty": 2,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_no_buses_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this regulatory sign? (#58)",
+      "image": "content/countries/gb/signs/no_buses.png",
+      "options": [
+        "Check the times on the sign and keep out when active.",
+        "Check your vehicle weight before entering.",
+        "Other traffic may enter if no other restriction applies.",
+        "Do not drive a car past this sign."
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: Other traffic may enter if no other restriction applies.",
+      "ruleIds": [
+        "GB.BUS.ONLY_ROADS"
       ],
       "hcRule": "Traffic signs",
       "difficulty": 2,

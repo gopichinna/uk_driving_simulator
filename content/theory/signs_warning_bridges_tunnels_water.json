@@ -6,7 +6,7 @@
     {
       "id": "sign_hump_bridge_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Hump bridge ahead) mean?",
+      "question": "What does this warning sign or marking mean? (#145)",
       "image": "content/countries/gb/signs/hump_bridge.png",
       "options": [
         "A steep hump-backed bridge hides oncoming traffic ahead.",
@@ -54,7 +54,7 @@
     {
       "id": "sign_tunnel_ahead_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Tunnel ahead) mean?",
+      "question": "What does this warning sign or marking mean? (#146)",
       "image": "content/countries/gb/signs/tunnel_ahead.png",
       "options": [
         "A road tunnel lies ahead.",
@@ -102,7 +102,7 @@
     {
       "id": "sign_low_bridge_arch_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Low bridge headroom limit ahead) mean?",
+      "question": "What does this warning sign or marking mean? (#147)",
       "image": "content/countries/gb/signs/low_bridge_arch.png",
       "options": [
         "A low bridge ahead restricts vehicle height.",
@@ -148,7 +148,7 @@
     {
       "id": "sign_low_bridge_width_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Available width at arch bridge) mean?",
+      "question": "What does this warning sign or marking mean? (#148)",
       "image": "content/countries/gb/signs/low_bridge_width.png",
       "options": [
         "A low bridge ahead restricts vehicle height.",
@@ -194,7 +194,7 @@
     {
       "id": "sign_opening_bridge_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Opening or swing bridge ahead) mean?",
+      "question": "What does this warning sign or marking mean? (#149)",
       "image": "content/countries/gb/signs/opening_bridge.png",
       "options": [
         "Twin red lights flash alternately at fire stations, tunnels, or bridges.",
@@ -240,7 +240,7 @@
     {
       "id": "sign_ford_ahead_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Ford or water across road ahead) mean?",
+      "question": "What does this warning sign or marking mean? (#150)",
       "image": "content/countries/gb/signs/ford_ahead.png",
       "options": [
         "The road runs beside open water with no barrier.",
@@ -286,7 +286,7 @@
     {
       "id": "sign_overhead_cable_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Overhead electric cable ahead) mean?",
+      "question": "What does this warning sign or marking mean? (#151)",
       "image": "content/countries/gb/signs/overhead_cable.png",
       "options": [
         "Warns of live high-voltage overhead railway wires across the crossing.",
@@ -332,7 +332,7 @@
     {
       "id": "sign_ice_snowdrift_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Risk of ice or snowdrifts) mean?",
+      "question": "What does this warning sign or marking mean? (#152)",
       "image": "content/countries/gb/signs/ice_snowdrift.png",
       "options": [
         "The road surface may be slippery, especially when wet or icy.",
@@ -380,7 +380,7 @@
     {
       "id": "sign_queues_likely_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Traffic queues likely ahead) mean?",
+      "question": "What does this warning sign or marking mean? (#153)",
       "image": "content/countries/gb/signs/queues_likely.png",
       "options": [
         "Overhead matrix warning of stationary queues ahead on the motorway.",
@@ -428,7 +428,7 @@
     {
       "id": "sign_other_danger_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Other danger ahead (see plate)) mean?",
+      "question": "What does this warning sign or marking mean? (#154)",
       "image": "content/countries/gb/signs/other_danger.png",
       "options": [
         "Stationary or slow-moving traffic queues often form ahead.",
@@ -469,6 +469,48 @@
       ],
       "hcRule": "Traffic signs",
       "difficulty": 1,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_hump_bridge_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this warning sign? (#155)",
+      "image": "content/countries/gb/signs/hump_bridge.png",
+      "options": [
+        "Slow down, keep left, and sound your horn only if needed.",
+        "Slow down before reaching each hump.",
+        "Slow down to keep control and protect your car.",
+        "Check your vehicle height against the numbers shown."
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: Slow down, keep left, and sound your horn only if needed.",
+      "ruleIds": [
+        "GB.OVT.UNSAFE_PLACE",
+        "GB.RUR.COUNTRY_BENDS"
+      ],
+      "hcRule": "Traffic signs",
+      "difficulty": 1,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_tunnel_ahead_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this warning sign? (#156)",
+      "image": "content/countries/gb/signs/tunnel_ahead.png",
+      "options": [
+        "Check your vehicle height against the numbers shown.",
+        "Switch on dipped headlights and remove sunglasses before entering.",
+        "Look both ways for trams; they cannot swerve to avoid you.",
+        "Keep dangerous loads away from this tunnel or road."
+      ],
+      "answer": 1,
+      "reason": "Rule 225: Switch on dipped headlights and remove sunglasses before entering.",
+      "ruleIds": [
+        "GB.WX.HEADLIGHTS_NIGHT",
+        "GB.WX.LIGHTS_REDUCED_VIS"
+      ],
+      "hcRule": "Rule 225",
+      "difficulty": 2,
       "topic": "road_and_traffic_signs"
     }
   ]

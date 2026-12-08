@@ -6,7 +6,7 @@
     {
       "id": "sign_police_stop_front_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Police stop signal from the front) mean?",
+      "question": "What does this officer signals sign or marking mean? (#206)",
       "image": "content/countries/gb/signs/police_stop_front.png",
       "options": [
         "Officer with back to you and one arm raised means traffic behind stops.",
@@ -52,7 +52,7 @@
     {
       "id": "sign_police_stop_rear_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Police stop signal from behind) mean?",
+      "question": "What does this officer signals sign or marking mean? (#207)",
       "image": "content/countries/gb/signs/police_stop_rear.png",
       "options": [
         "Officer with back to you and one arm raised means traffic behind stops.",
@@ -98,7 +98,7 @@
     {
       "id": "sign_police_stop_both_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Police stop traffic from front and back) mean?",
+      "question": "What does this officer signals sign or marking mean? (#208)",
       "image": "content/countries/gb/signs/police_stop_both.png",
       "options": [
         "Officer with both arms outstretched stops traffic from front and behind.",
@@ -144,7 +144,7 @@
     {
       "id": "sign_police_beckon_front_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Police beckon traffic on from front) mean?",
+      "question": "What does this officer signals sign or marking mean? (#209)",
       "image": "content/countries/gb/signs/police_beckon_front.png",
       "options": [
         "Officer sideways to you waving across signals side traffic to move on.",
@@ -190,7 +190,7 @@
     {
       "id": "sign_police_beckon_side_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Police beckon traffic on from the side) mean?",
+      "question": "What does this officer signals sign or marking mean? (#210)",
       "image": "content/countries/gb/signs/police_beckon_side.png",
       "options": [
         "Officer facing you and waving hand towards themselves invites you on.",
@@ -236,7 +236,7 @@
     {
       "id": "sign_traffic_officer_stop_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (National Highways traffic officer stop) mean?",
+      "question": "What does this officer signals sign or marking mean? (#211)",
       "image": "content/countries/gb/signs/traffic_officer_stop.png",
       "options": [
         "Officer facing you with one arm raised straight up means stop.",
@@ -282,7 +282,7 @@
     {
       "id": "sign_patrol_stop_lollipop_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (School crossing patrol stop sign) mean?",
+      "question": "What does this officer signals sign or marking mean? (#212)",
       "image": "content/countries/gb/signs/patrol_stop_lollipop.png",
       "options": [
         "Patrol officer holding a circular red-and-yellow Stop sign.",
@@ -325,6 +325,46 @@
       ],
       "hcRule": "Rule 210",
       "difficulty": 1,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_police_stop_front_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this officer signals sign? (#213)",
+      "image": "content/countries/gb/signs/police_stop_front.png",
+      "options": [
+        "Stop behind the officer and wait for a signal to go.",
+        "Stop safely before reaching the officer.",
+        "Stop and wait until the officer signals your direction on.",
+        "Obey traffic officers' hand signals and matrix signs at once."
+      ],
+      "answer": 1,
+      "reason": "Rule 106: Stop safely before reaching the officer.",
+      "ruleIds": [
+        "GB.TL.RED"
+      ],
+      "hcRule": "Rule 106",
+      "difficulty": 1,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_police_stop_rear_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this officer signals sign? (#214)",
+      "image": "content/countries/gb/signs/police_stop_rear.png",
+      "options": [
+        "Stop safely before reaching the officer.",
+        "Stop and wait until the officer signals your direction on.",
+        "Move on smoothly only if the officer is beckoning your lane.",
+        "Stop behind the officer and wait for a signal to go."
+      ],
+      "answer": 3,
+      "reason": "Rule 106: Stop behind the officer and wait for a signal to go.",
+      "ruleIds": [
+        "GB.TL.RED"
+      ],
+      "hcRule": "Rule 106",
+      "difficulty": 2,
       "topic": "road_and_traffic_signs"
     }
   ]

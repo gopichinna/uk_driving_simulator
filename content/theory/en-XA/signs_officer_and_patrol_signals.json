@@ -6,7 +6,7 @@
     {
       "id": "sign_police_stop_front_p2m",
       "kind": "picture_to_meaning",
-      "question": "[Whát dóés thís tráffíc sígn ór márkíng (Pólícé stóp sígnál fróm thé frónt) méán? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Whát dóés thís óffícér sígnáls sígn ór márkíng méán? (#206) ~~~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/police_stop_front.png",
       "options": [
         "[Óffícér wíth báck tó yóú ánd óné árm ráíséd méáns tráffíc béhínd stóps. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
@@ -52,7 +52,7 @@
     {
       "id": "sign_police_stop_rear_p2m",
       "kind": "picture_to_meaning",
-      "question": "[Whát dóés thís tráffíc sígn ór márkíng (Pólícé stóp sígnál fróm béhínd) méán? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Whát dóés thís óffícér sígnáls sígn ór márkíng méán? (#207) ~~~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/police_stop_rear.png",
       "options": [
         "[Óffícér wíth báck tó yóú ánd óné árm ráíséd méáns tráffíc béhínd stóps. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
@@ -98,7 +98,7 @@
     {
       "id": "sign_police_stop_both_p2m",
       "kind": "picture_to_meaning",
-      "question": "[Whát dóés thís tráffíc sígn ór márkíng (Pólícé stóp tráffíc fróm frónt ánd báck) méán? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Whát dóés thís óffícér sígnáls sígn ór márkíng méán? (#208) ~~~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/police_stop_both.png",
       "options": [
         "[Óffícér wíth bóth árms óútstrétchéd stóps tráffíc fróm frónt ánd béhínd. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
@@ -144,7 +144,7 @@
     {
       "id": "sign_police_beckon_front_p2m",
       "kind": "picture_to_meaning",
-      "question": "[Whát dóés thís tráffíc sígn ór márkíng (Pólícé béckón tráffíc ón fróm frónt) méán? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Whát dóés thís óffícér sígnáls sígn ór márkíng méán? (#209) ~~~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/police_beckon_front.png",
       "options": [
         "[Óffícér sídéwáys tó yóú wávíng ácróss sígnáls sídé tráffíc tó móvé ón. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
@@ -190,7 +190,7 @@
     {
       "id": "sign_police_beckon_side_p2m",
       "kind": "picture_to_meaning",
-      "question": "[Whát dóés thís tráffíc sígn ór márkíng (Pólícé béckón tráffíc ón fróm thé sídé) méán? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Whát dóés thís óffícér sígnáls sígn ór márkíng méán? (#210) ~~~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/police_beckon_side.png",
       "options": [
         "[Óffícér fácíng yóú ánd wávíng hánd tówárds thémsélvés ínvítés yóú ón. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
@@ -236,7 +236,7 @@
     {
       "id": "sign_traffic_officer_stop_p2m",
       "kind": "picture_to_meaning",
-      "question": "[Whát dóés thís tráffíc sígn ór márkíng (Nátíónál Híghwáys tráffíc óffícér stóp) méán? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Whát dóés thís óffícér sígnáls sígn ór márkíng méán? (#211) ~~~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/traffic_officer_stop.png",
       "options": [
         "[Óffícér fácíng yóú wíth óné árm ráíséd stráíght úp méáns stóp. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
@@ -282,7 +282,7 @@
     {
       "id": "sign_patrol_stop_lollipop_p2m",
       "kind": "picture_to_meaning",
-      "question": "[Whát dóés thís tráffíc sígn ór márkíng (Schóól cróssíng pátról stóp sígn) méán? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Whát dóés thís óffícér sígnáls sígn ór márkíng méán? (#212) ~~~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/patrol_stop_lollipop.png",
       "options": [
         "[Pátról óffícér hóldíng á círcúlár réd-ánd-yéllów Stóp sígn. ~~~~~~~~~~~~~~~~~~~~~~~~]",
@@ -325,6 +325,46 @@
       ],
       "hcRule": "Rule 210",
       "difficulty": 1,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_police_stop_front_wtd",
+      "kind": "what_to_do",
+      "question": "[Whát shóúld yóú dó whén yóú séé thís óffícér sígnáls sígn? (#213) ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/police_stop_front.png",
+      "options": [
+        "[Stóp béhínd thé óffícér ánd wáít fór á sígnál tó gó. ~~~~~~~~~~~~~~~~~~~~~]",
+        "[Stóp sáfély béfóré réáchíng thé óffícér. ~~~~~~~~~~~~~~~~]",
+        "[Stóp ánd wáít úntíl thé óffícér sígnáls yóúr díréctíón ón. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Óbéy tráffíc óffícérs' hánd sígnáls ánd mátríx sígns át óncé. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 1,
+      "reason": "[Rúlé 106: Stóp sáfély béfóré réáchíng thé óffícér. ~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.TL.RED"
+      ],
+      "hcRule": "Rule 106",
+      "difficulty": 1,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_police_stop_rear_wtd",
+      "kind": "what_to_do",
+      "question": "[Whát shóúld yóú dó whén yóú séé thís óffícér sígnáls sígn? (#214) ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "image": "content/countries/gb/signs/police_stop_rear.png",
+      "options": [
+        "[Stóp sáfély béfóré réáchíng thé óffícér. ~~~~~~~~~~~~~~~~]",
+        "[Stóp ánd wáít úntíl thé óffícér sígnáls yóúr díréctíón ón. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Móvé ón smóóthly ónly íf thé óffícér ís béckóníng yóúr láné. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Stóp béhínd thé óffícér ánd wáít fór á sígnál tó gó. ~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 3,
+      "reason": "[Rúlé 106: Stóp béhínd thé óffícér ánd wáít fór á sígnál tó gó. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "ruleIds": [
+        "GB.TL.RED"
+      ],
+      "hcRule": "Rule 106",
+      "difficulty": 2,
       "topic": "road_and_traffic_signs"
     }
   ]

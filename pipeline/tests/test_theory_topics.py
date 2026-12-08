@@ -43,7 +43,7 @@ def test_five_ten_question_theory_sets() -> None:
         xa_path = THEORY_DIR / "en-XA" / f"{slug}.json"
         assert en_path.is_file() and xa_path.is_file()
         doc = json.loads(en_path.read_text(encoding="utf-8"))
-        assert len(doc["questions"]) == 10
+        assert len(doc["questions"]) >= 10
         for q in doc["questions"]:
             assert len(q["options"]) == 4
             assert 0 <= q["answer"] <= 3

@@ -6,7 +6,7 @@
     {
       "id": "sign_road_narrows_both_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Road narrows on both sides) mean?",
+      "question": "What does this warning sign or marking mean? (#108)",
       "image": "content/countries/gb/signs/road_narrows_both.png",
       "options": [
         "The road narrows on the right-hand side ahead.",
@@ -54,7 +54,7 @@
     {
       "id": "sign_road_narrows_right_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Road narrows on the right) mean?",
+      "question": "What does this warning sign or marking mean? (#109)",
       "image": "content/countries/gb/signs/road_narrows_right.png",
       "options": [
         "The road becomes narrower on both sides ahead.",
@@ -102,7 +102,7 @@
     {
       "id": "sign_road_narrows_left_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Road narrows on the left) mean?",
+      "question": "What does this warning sign or marking mean? (#110)",
       "image": "content/countries/gb/signs/road_narrows_left.png",
       "options": [
         "The road becomes narrower on both sides ahead.",
@@ -148,7 +148,7 @@
     {
       "id": "sign_dual_carriageway_ends_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Dual carriageway ends ahead) mean?",
+      "question": "What does this warning sign or marking mean? (#111)",
       "image": "content/countries/gb/signs/dual_carriageway_ends.png",
       "options": [
         "The central reservation ends and two-way single-carriageway traffic starts.",
@@ -196,7 +196,7 @@
     {
       "id": "sign_two_way_traffic_ahead_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Two-way traffic straight ahead) mean?",
+      "question": "What does this warning sign or marking mean? (#112)",
       "image": "content/countries/gb/signs/two_way_traffic_ahead.png",
       "options": [
         "The road crossing ahead carries traffic in both directions.",
@@ -242,7 +242,7 @@
     {
       "id": "sign_two_way_crosses_one_way_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Two-way traffic crosses one-way road) mean?",
+      "question": "What does this warning sign or marking mean? (#113)",
       "image": "content/countries/gb/signs/two_way_crosses_one_way.png",
       "options": [
         "A one-way street ends and two-way traffic begins ahead.",
@@ -288,7 +288,7 @@
     {
       "id": "sign_steep_hill_down_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Steep hill downwards) mean?",
+      "question": "What does this warning sign or marking mean? (#114)",
       "image": "content/countries/gb/signs/steep_hill_down.png",
       "options": [
         "A steep uphill climb lies ahead (percentage gradient shown).",
@@ -334,7 +334,7 @@
     {
       "id": "sign_steep_hill_up_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Steep hill upwards) mean?",
+      "question": "What does this warning sign or marking mean? (#115)",
       "image": "content/countries/gb/signs/steep_hill_up.png",
       "options": [
         "A steep downhill slope lies ahead (percentage gradient shown).",
@@ -380,7 +380,7 @@
     {
       "id": "sign_uneven_road_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Uneven road ahead) mean?",
+      "question": "What does this warning sign or marking mean? (#116)",
       "image": "content/countries/gb/signs/uneven_road.png",
       "options": [
         "Speed humps or raised tables lie across the road ahead.",
@@ -426,7 +426,7 @@
     {
       "id": "sign_road_hump_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Road hump or humps ahead) mean?",
+      "question": "What does this warning sign or marking mean? (#117)",
       "image": "content/countries/gb/signs/road_hump.png",
       "options": [
         "The road surface ahead is bumpy or dips sharply.",
@@ -466,6 +466,48 @@
       "ruleIds": [
         "GB.SPD.APPROPRIATE",
         "GB.SCH.SLOW"
+      ],
+      "hcRule": "Traffic signs",
+      "difficulty": 1,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_road_narrows_both_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this warning sign? (#118)",
+      "image": "content/countries/gb/signs/road_narrows_both.png",
+      "options": [
+        "Slow down and check width before passing oncoming traffic.",
+        "Keep left and expect traffic in the right lane to merge.",
+        "Check mirrors and move right smoothly if your lane ends.",
+        "Slow down and keep left as oncoming traffic will share the road."
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: Slow down and check width before passing oncoming traffic.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE",
+        "GB.RUR.SINGLE_TRACK"
+      ],
+      "hcRule": "Traffic signs",
+      "difficulty": 1,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_road_narrows_right_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this warning sign? (#119)",
+      "image": "content/countries/gb/signs/road_narrows_right.png",
+      "options": [
+        "Slow down and check width before passing oncoming traffic.",
+        "Check mirrors and move right smoothly if your lane ends.",
+        "Keep left and expect traffic in the right lane to merge.",
+        "Use all lanes up to the merge point, then merge in turn."
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: Keep left and expect traffic in the right lane to merge.",
+      "ruleIds": [
+        "GB.POS.KEEP_LEFT",
+        "GB.OVT.INTO_LANE"
       ],
       "hcRule": "Traffic signs",
       "difficulty": 1,

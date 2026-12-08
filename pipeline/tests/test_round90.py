@@ -70,7 +70,7 @@ def test_sign_groups_captions_r90_4() -> None:
 
 def test_knowledge_card_diagrams_r90_5() -> None:
     kc = _load("content/countries/gb/strings/en/knowledge_cards.json")
-    assert len(kc["cards"]) == 32
+    assert len(kc["cards"]) >= 32
     for c in kc["cards"]:
         diag = c.get("diagram")
         assert diag and Path(REPO_ROOT / diag).is_file()

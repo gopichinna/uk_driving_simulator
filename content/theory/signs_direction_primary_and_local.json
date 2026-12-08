@@ -6,7 +6,7 @@
     {
       "id": "sign_primary_route_green_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Primary route direction sign (green)) mean?",
+      "question": "What does this direction and motorway sign or marking mean? (#277)",
       "image": "content/countries/gb/signs/primary_route_green.png",
       "options": [
         "Green background with white lettering marks a primary A-road route.",
@@ -52,7 +52,7 @@
     {
       "id": "sign_primary_advance_map_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Primary route map-type advance sign) mean?",
+      "question": "What does this direction and motorway sign or marking mean? (#278)",
       "image": "content/countries/gb/signs/primary_advance_map.png",
       "options": [
         "Green advance sign showing all exits around a primary-route roundabout.",
@@ -98,7 +98,7 @@
     {
       "id": "sign_non_primary_white_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Non-primary route direction (white)) mean?",
+      "question": "What does this direction and motorway sign or marking mean? (#279)",
       "image": "content/countries/gb/signs/non_primary_white.png",
       "options": [
         "White background with black border marks a non-primary local road.",
@@ -144,7 +144,7 @@
     {
       "id": "sign_local_direction_blue_border_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Local direction sign (blue border)) mean?",
+      "question": "What does this direction and motorway sign or marking mean? (#280)",
       "image": "content/countries/gb/signs/local_direction_blue_border.png",
       "options": [
         "White sign with a blue border pointing to local facilities.",
@@ -190,7 +190,7 @@
     {
       "id": "sign_tourist_direction_brown_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Tourist route direction sign (brown)) mean?",
+      "question": "What does this direction and motorway sign or marking mean? (#281)",
       "image": "content/countries/gb/signs/tourist_direction_brown.png",
       "options": [
         "Brown direction board pointing to a tourist venue or heritage site.",
@@ -236,7 +236,7 @@
     {
       "id": "sign_route_confirmatory_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Route confirmatory distance sign) mean?",
+      "question": "What does this direction and motorway sign or marking mean? (#282)",
       "image": "content/countries/gb/signs/route_confirmatory.png",
       "options": [
         "Green background with white lettering marks a primary A-road route.",
@@ -282,7 +282,7 @@
     {
       "id": "sign_diversion_symbol_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Emergency diversion route symbol) mean?",
+      "question": "What does this direction and motorway sign or marking mean? (#283)",
       "image": "content/countries/gb/signs/diversion_symbol.png",
       "options": [
         "Shows the temporary diversion route around closed roads.",
@@ -328,7 +328,7 @@
     {
       "id": "sign_ring_road_sign_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Ring road direction sign) mean?",
+      "question": "What does this direction and motorway sign or marking mean? (#284)",
       "image": "content/countries/gb/signs/ring_road_sign.png",
       "options": [
         "Points towards the main town or city centre.",
@@ -374,7 +374,7 @@
     {
       "id": "sign_city_centre_sign_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Town or city centre direction) mean?",
+      "question": "What does this direction and motorway sign or marking mean? (#285)",
       "image": "content/countries/gb/signs/city_centre_sign.png",
       "options": [
         "Directs traffic onto a town or city ring road.",
@@ -420,7 +420,7 @@
     {
       "id": "sign_airport_sign_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Airport direction sign) mean?",
+      "question": "What does this direction and motorway sign or marking mean? (#286)",
       "image": "content/countries/gb/signs/airport_sign.png",
       "options": [
         "Aircraft fly low near an airfield and may startle drivers.",
@@ -456,6 +456,46 @@
       ],
       "answer": 3,
       "reason": "Traffic signs: Airport direction sign. Follow the aircraft symbol and choose the terminal lane early.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs",
+      "difficulty": 2,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_primary_route_green_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this direction and motorway sign? (#287)",
+      "image": "content/countries/gb/signs/primary_route_green.png",
+      "options": [
+        "Follow white signs for local towns and B-roads.",
+        "Follow green signs for main trunk routes between towns.",
+        "Move into the left lane early if you plan to leave here.",
+        "Watch for brown signs near the end of your route."
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Follow green signs for main trunk routes between towns.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs",
+      "difficulty": 1,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_primary_advance_map_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this direction and motorway sign? (#288)",
+      "image": "content/countries/gb/signs/primary_advance_map.png",
+      "options": [
+        "Pick your lane on approach based on your exit position.",
+        "Follow green signs for main trunk routes between towns.",
+        "Move into the left lane early if you plan to leave here.",
+        "Read your destination early and pick the right approach lane."
+      ],
+      "answer": 3,
+      "reason": "Traffic signs: Read your destination early and pick the right approach lane.",
       "ruleIds": [
         "GB.POS.LANE_FOR_ROUTE"
       ],

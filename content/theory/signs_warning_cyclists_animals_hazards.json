@@ -6,7 +6,7 @@
     {
       "id": "sign_cycle_route_ahead_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Cycle route ahead) mean?",
+      "question": "What does this warning sign or marking mean? (#132)",
       "image": "content/countries/gb/signs/cycle_route_ahead.png",
       "options": [
         "Route reserved strictly for pedal cyclists.",
@@ -54,7 +54,7 @@
     {
       "id": "sign_horses_ponies_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Wild horses or ponies) mean?",
+      "question": "What does this warning sign or marking mean? (#133)",
       "image": "content/countries/gb/signs/horses_ponies.png",
       "options": [
         "Riders on horseback may be on or crossing the road ahead.",
@@ -100,7 +100,7 @@
     {
       "id": "sign_accompanied_horses_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Accompanied horses or ponies) mean?",
+      "question": "What does this warning sign or marking mean? (#134)",
       "image": "content/countries/gb/signs/accompanied_horses.png",
       "options": [
         "Riders on horseback may be on or crossing the road ahead.",
@@ -146,7 +146,7 @@
     {
       "id": "sign_cattle_crossing_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Cattle crossing ahead) mean?",
+      "question": "What does this warning sign or marking mean? (#135)",
       "image": "content/countries/gb/signs/cattle_crossing.png",
       "options": [
         "Sheep may wander onto the road on unfenced moorland or hills.",
@@ -192,7 +192,7 @@
     {
       "id": "sign_sheep_crossing_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Sheep on unfenced road ahead) mean?",
+      "question": "What does this warning sign or marking mean? (#136)",
       "image": "content/countries/gb/signs/sheep_crossing.png",
       "options": [
         "Farm cattle may be crossing or walking along the road ahead.",
@@ -238,7 +238,7 @@
     {
       "id": "sign_wild_animals_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Wild animals (deer) ahead) mean?",
+      "question": "What does this warning sign or marking mean? (#137)",
       "image": "content/countries/gb/signs/wild_animals.png",
       "options": [
         "Deer or other wild animals may cross suddenly, especially at dusk.",
@@ -284,7 +284,7 @@
     {
       "id": "sign_wild_fowl_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Migratory or wild fowl crossing) mean?",
+      "question": "What does this warning sign or marking mean? (#138)",
       "image": "content/countries/gb/signs/wild_fowl.png",
       "options": [
         "Deer or other wild animals may cross suddenly, especially at dusk.",
@@ -330,7 +330,7 @@
     {
       "id": "sign_slippery_road_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Slippery road ahead) mean?",
+      "question": "What does this warning sign or marking mean? (#139)",
       "image": "content/countries/gb/signs/slippery_road.png",
       "options": [
         "Icy patches or snowdrifts are likely on the road ahead.",
@@ -378,7 +378,7 @@
     {
       "id": "sign_falling_rocks_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Falling or fallen rocks ahead) mean?",
+      "question": "What does this warning sign or marking mean? (#140)",
       "image": "content/countries/gb/signs/falling_rocks.png",
       "options": [
         "Rocks or stones may fall onto the road from cliffs or cuttings.",
@@ -424,7 +424,7 @@
     {
       "id": "sign_side_winds_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Strong side winds likely) mean?",
+      "question": "What does this warning sign or marking mean? (#141)",
       "image": "content/countries/gb/signs/side_winds.png",
       "options": [
         "Aircraft fly low near an airfield and may startle drivers.",
@@ -470,7 +470,7 @@
     {
       "id": "sign_low_flying_aircraft_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Low-flying aircraft or sudden noise) mean?",
+      "question": "What does this warning sign or marking mean? (#142)",
       "image": "content/countries/gb/signs/low_flying_aircraft.png",
       "options": [
         "Aircraft fly low near an airfield and may startle drivers.",
@@ -516,7 +516,7 @@
     {
       "id": "sign_quayside_river_bank_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Quayside or unfenced river bank) mean?",
+      "question": "What does this warning sign or marking mean? (#143)",
       "image": "content/countries/gb/signs/quayside_river_bank.png",
       "options": [
         "Water flows across the road ahead.",
@@ -558,6 +558,26 @@
         "GB.WX.LOW_VISIBILITY"
       ],
       "hcRule": "Traffic signs",
+      "difficulty": 2,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_horses_ponies_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this warning sign? (#144)",
+      "image": "content/countries/gb/signs/horses_ponies.png",
+      "options": [
+        "Slow down and pass horses slowly with plenty of room.",
+        "Drivers of horse-drawn vehicles must take another route.",
+        "Pass wide and slow (under 10 mph) and do not rev.",
+        "Slow down and stop if cattle are in the road."
+      ],
+      "answer": 0,
+      "reason": "Rule 214: Slow down and pass horses slowly with plenty of room.",
+      "ruleIds": [
+        "GB.VRU.PASS_HORSE"
+      ],
+      "hcRule": "Rule 214",
       "difficulty": 2,
       "topic": "road_and_traffic_signs"
     }

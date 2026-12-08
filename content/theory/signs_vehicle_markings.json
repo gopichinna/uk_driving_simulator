@@ -6,7 +6,7 @@
     {
       "id": "sign_l_plate_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Learner driver L-plate) mean?",
+      "question": "What does this vehicle markings sign or marking mean? (#314)",
       "image": "content/countries/gb/signs/l_plate.png",
       "options": [
         "Green P shows a newly qualified driver building road experience.",
@@ -54,7 +54,7 @@
     {
       "id": "sign_p_plate_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Newly qualified P-plate) mean?",
+      "question": "What does this vehicle markings sign or marking mean? (#315)",
       "image": "content/countries/gb/signs/p_plate.png",
       "options": [
         "Red L on white square shows the driver is a learner under supervision.",
@@ -100,7 +100,7 @@
     {
       "id": "sign_d_plate_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Learner driver D-plate (Wales)) mean?",
+      "question": "What does this vehicle markings sign or marking mean? (#316)",
       "image": "content/countries/gb/signs/d_plate.png",
       "options": [
         "Red L on white square shows the driver is a learner under supervision.",
@@ -146,7 +146,7 @@
     {
       "id": "sign_beacon_amber_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Flashing amber vehicle beacon) mean?",
+      "question": "What does this vehicle markings sign or marking mean? (#317)",
       "image": "content/countries/gb/signs/beacon_amber.png",
       "options": [
         "Blue flashing lights on police, fire, ambulance, or coastguard vehicles.",
@@ -194,7 +194,7 @@
     {
       "id": "sign_beacon_blue_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Flashing blue emergency beacon) mean?",
+      "question": "What does this vehicle markings sign or marking mean? (#318)",
       "image": "content/countries/gb/signs/beacon_blue.png",
       "options": [
         "Amber flashing beacon on slow-moving, recovery, or road-works vehicles.",
@@ -240,7 +240,7 @@
     {
       "id": "sign_beacon_green_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Flashing green doctor beacon) mean?",
+      "question": "What does this vehicle markings sign or marking mean? (#319)",
       "image": "content/countries/gb/signs/beacon_green.png",
       "options": [
         "Green flashing beacon used by a doctor on an emergency call.",
@@ -286,7 +286,7 @@
     {
       "id": "sign_rear_chevron_heavy_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Rear marker plates on heavy vehicles) mean?",
+      "question": "What does this vehicle markings sign or marking mean? (#320)",
       "image": "content/countries/gb/signs/rear_chevron_heavy.png",
       "options": [
         "Red-and-white projection marker or 'Wide Load' plate on large loads.",
@@ -334,7 +334,7 @@
     {
       "id": "sign_slow_vehicle_triangle_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Slow-moving vehicle red triangle) mean?",
+      "question": "What does this vehicle markings sign or marking mean? (#321)",
       "image": "content/countries/gb/signs/slow_vehicle_triangle.png",
       "options": [
         "Red and yellow reflective markers on the back of long lorries or trailers.",
@@ -380,7 +380,7 @@
     {
       "id": "sign_school_bus_plate_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (School bus yellow sign) mean?",
+      "question": "What does this vehicle markings sign or marking mean? (#322)",
       "image": "content/countries/gb/signs/school_bus_plate.png",
       "options": [
         "Marks where buses stop to pick up and set down passengers.",
@@ -428,7 +428,7 @@
     {
       "id": "sign_abnormal_load_marker_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Wide or long abnormal load marker) mean?",
+      "question": "What does this vehicle markings sign or marking mean? (#323)",
       "image": "content/countries/gb/signs/abnormal_load_marker.png",
       "options": [
         "Red and yellow reflective markers on the back of long lorries or trailers.",
@@ -471,6 +471,47 @@
       ],
       "hcRule": "Vehicle markings",
       "difficulty": 3,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_l_plate_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this vehicle markings sign? (#324)",
+      "image": "content/countries/gb/signs/l_plate.png",
+      "options": [
+        "Give learner drivers extra space and patience.",
+        "Be patient and leave a safe following gap.",
+        "Treat a D-plate vehicle with the same patience as an L-plate.",
+        "Slow down when passing a stationary school bus; children may cross."
+      ],
+      "answer": 0,
+      "reason": "Vehicle markings: Give learner drivers extra space and patience.",
+      "ruleIds": [
+        "GB.MWY.LEARNERS",
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Vehicle markings",
+      "difficulty": 1,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_p_plate_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this vehicle markings sign? (#325)",
+      "image": "content/countries/gb/signs/p_plate.png",
+      "options": [
+        "Give learner drivers extra space and patience.",
+        "Treat a D-plate vehicle with the same patience as an L-plate.",
+        "Be patient and leave a safe following gap.",
+        "Slow down quickly and wait for a safe, clear place to pass."
+      ],
+      "answer": 2,
+      "reason": "Vehicle markings: Be patient and leave a safe following gap.",
+      "ruleIds": [
+        "GB.GAP.TWO_SECOND"
+      ],
+      "hcRule": "Vehicle markings",
+      "difficulty": 1,
       "topic": "road_and_traffic_signs"
     }
   ]

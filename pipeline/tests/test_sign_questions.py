@@ -50,6 +50,8 @@ def test_every_sign_has_both_question_kinds_and_xa() -> None:
                 for opt_img in q["optionImages"]:
                     img_p = REPO_ROOT / "content" / "countries" / "gb" / "signs" / opt_img
                     assert img_p.is_file()
+            elif q["kind"] == "what_to_do":
+                assert len(q["options"]) == 4
             else:
                 raise AssertionError(f"Unknown question kind: {q['kind']}")
 

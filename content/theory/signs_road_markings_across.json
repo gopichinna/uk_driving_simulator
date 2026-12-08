@@ -6,7 +6,7 @@
     {
       "id": "sign_stop_line_lights_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Solid white stop line (traffic lights)) mean?",
+      "question": "What does this road markings sign or marking mean? (#215)",
       "image": "content/countries/gb/signs/stop_line_lights.png",
       "options": [
         "A thick solid white line across the lane at a Stop sign.",
@@ -54,7 +54,7 @@
     {
       "id": "sign_zebra_stripes_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Zebra crossing black and white stripes) mean?",
+      "question": "What does this road markings sign or marking mean? (#216)",
       "image": "content/countries/gb/signs/zebra_stripes.png",
       "options": [
         "White zig-zag lines before and after a pedestrian crossing.",
@@ -102,7 +102,7 @@
     {
       "id": "sign_ped_crossing_zigzag_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (White zig-zag lines at crossing) mean?",
+      "question": "What does this road markings sign or marking mean? (#217)",
       "image": "content/countries/gb/signs/ped_crossing_zigzag.png",
       "options": [
         "Yellow zig-zag lines outside a school entrance.",
@@ -150,7 +150,7 @@
     {
       "id": "sign_school_keep_clear_zigzag_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (School keep clear yellow zig-zags) mean?",
+      "question": "What does this road markings sign or marking mean? (#218)",
       "image": "content/countries/gb/signs/school_keep_clear_zigzag.png",
       "options": [
         "White zig-zag lines before and after a pedestrian crossing.",
@@ -198,7 +198,7 @@
     {
       "id": "sign_box_junction_yellow_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Box junction yellow criss-cross) mean?",
+      "question": "What does this road markings sign or marking mean? (#219)",
       "image": "content/countries/gb/signs/box_junction_yellow.png",
       "options": [
         "Yellow criss-cross box across railway tracks.",
@@ -244,7 +244,7 @@
     {
       "id": "sign_keep_clear_white_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (White Keep Clear road marking) mean?",
+      "question": "What does this road markings sign or marking mean? (#220)",
       "image": "content/countries/gb/signs/keep_clear_white.png",
       "options": [
         "Yellow criss-cross grid painted across a busy junction.",
@@ -290,7 +290,7 @@
     {
       "id": "sign_asl_cycle_box_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Advanced stop line (cycle box)) mean?",
+      "question": "What does this road markings sign or marking mean? (#221)",
       "image": "content/countries/gb/signs/asl_cycle_box.png",
       "options": [
         "Solid white line across your lane at traffic lights or crossings.",
@@ -336,7 +336,7 @@
     {
       "id": "sign_give_way_cycle_track_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Give way to cyclists across side road) mean?",
+      "question": "What does this road markings sign or marking mean? (#222)",
       "image": "content/countries/gb/signs/give_way_cycle_track.png",
       "options": [
         "Two broken white lines across your lane at a junction or roundabout.",
@@ -384,7 +384,7 @@
     {
       "id": "sign_speed_camera_marking_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Speed camera calibration marks) mean?",
+      "question": "What does this road markings sign or marking mean? (#223)",
       "image": "content/countries/gb/signs/speed_camera_marking.png",
       "options": [
         "Warns that speed enforcement cameras operate along this road.",
@@ -430,7 +430,7 @@
     {
       "id": "sign_stop_word_marking_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Painted STOP marking on road) mean?",
+      "question": "What does this road markings sign or marking mean? (#224)",
       "image": "content/countries/gb/signs/stop_word_marking.png",
       "options": [
         "A thick solid white line across the lane at a Stop sign.",
@@ -470,6 +470,48 @@
         "GB.JCT.STOP_SIGN"
       ],
       "hcRule": "Rule 171",
+      "difficulty": 1,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_stop_line_lights_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this road markings sign? (#225)",
+      "image": "content/countries/gb/signs/stop_line_lights.png",
+      "options": [
+        "Stop behind this line whenever red or amber lights show.",
+        "Bring your wheels to a full stop behind this line.",
+        "Slow down and give way to traffic on the road ahead.",
+        "Stop at the first line if red; never stop inside the cycle box."
+      ],
+      "answer": 0,
+      "reason": "Rule 175: Stop behind this line whenever red or amber lights show.",
+      "ruleIds": [
+        "GB.TL.RED",
+        "GB.TL.ASL"
+      ],
+      "hcRule": "Rule 175",
+      "difficulty": 1,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_zebra_stripes_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this road markings sign? (#226)",
+      "image": "content/countries/gb/signs/zebra_stripes.png",
+      "options": [
+        "Never park or overtake within the zig-zag zone.",
+        "Slow down and be ready to stop for anyone waiting.",
+        "Give way to anyone waiting to cross or already on the stripes.",
+        "Keep the area clear; do not stop or park here."
+      ],
+      "answer": 2,
+      "reason": "Rule 195: Give way to anyone waiting to cross or already on the stripes.",
+      "ruleIds": [
+        "GB.XNG.ZEBRA",
+        "GB.VRU.HIERARCHY"
+      ],
+      "hcRule": "Rule 195",
       "difficulty": 1,
       "topic": "road_and_traffic_signs"
     }
