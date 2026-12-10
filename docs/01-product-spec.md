@@ -71,7 +71,8 @@ flowchart LR
 | Accessibility | Text size, colour-blind-safe palette, subtitles, haptics on/off, assist levels, plain-English glossary | Audio narration, left-handed control mirroring | Screen-reader support in menus |
 
 ## 6. Monetisation model (from your answers)
-- **Free download.** The controls tutorial, the diagnostic drive and **the first 3 lessons** are free. The paywall comes straight after lesson 3's recap, when the user has just seen a replay explain a mistake. That replay is the moment the value is clearest.
+- **Free tier (decided again 2026-12-08).** The controls tutorial, **the first 3 lessons**, the first 3 theory tests (and 3 short topic tests), 3 sign groups (with 3 sign drives), 3 rule topics, the first 3 hazard clips, flash-cards, puzzles, the glossary, and **3 minutes of free drive a day**. The mock driving test, the hazard test, and everything beyond those limits need the Full Licence. (The numbers live in `core/Rules.Core/Entitlements.cs`.)
+- **Free download (earlier wording).** The controls tutorial, the diagnostic drive and **the first 3 lessons** are free. The paywall comes straight after lesson 3's recap, when the user has just seen a replay explain a mistake. That replay is the moment the value is clearest.
 - **"Full Licence" one-off purchase** unlocks all stages, mock tests, city packs released during the product's life, and full replay history. **Price: £14.99** (decided 2026-11-25). No subscription in v1, because learners want to "buy it, finish it, pass".
 - **Rewarded ads (optional, remote-config):** watch one ad to unlock one locked lesson for 24 hours, up to N per day. There are no banner or interstitial ads anywhere. The app is 18+ at launch. Ads are personalised only with consent (UMP on Android, ATT on iOS); otherwise they are non-personalised.
 - Paid users never see ads.
