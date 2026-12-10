@@ -192,5 +192,14 @@ namespace LToLocal.Rules.Tests
             for (int i = 0; i < 600; i++) t.Step(0.02, world, new CarState());
             Assert.That(t.Finished && t.Note.Length > 0, "time up");
         }
+
+        [Test]
+        public void OnlyDrivesWithAFinishPointRefuseAnEarlyDone()
+        {
+            var toPlace = new ScenarioDirector(Def("{\"scenarioId\":\"a\",\"course\":\"c\",\"anchor\":\"start\",\"durationS\":90,\"events\":[{\"type\":\"finish_at\",\"anchor\":\"x\",\"offsetM\":50}]}"));
+            var stopAndDo = new ScenarioDirector(Def("{\"scenarioId\":\"b\",\"course\":\"c\",\"anchor\":\"start\",\"durationS\":90,\"events\":[{\"type\":\"finish_after_s\",\"seconds\":60}]}"));
+            Assert.IsTrue(toPlace.HasFinishPoint);
+            Assert.IsFalse(stopAndDo.HasFinishPoint);
+        }
     }
 }

@@ -394,7 +394,7 @@ namespace LToLocal.Rules.Tests
         {
             var e = new Entitlements();
             Assert.That(e.CanPlayLesson(true), Is.True); Assert.That(e.CanPlayLesson(false), Is.False);
-            Assert.That(e.CanTakeTheorySet(2), Is.True); Assert.That(e.CanTakeTheorySet(3), Is.False);
+            Assert.That(e.CanTakeTheorySet(3), Is.True); Assert.That(e.CanTakeTheorySet(4), Is.False);
             Assert.That(e.CanPlayHazardClip(2), Is.True); Assert.That(e.CanPlayHazardClip(3), Is.False);
             Assert.That(e.CanTakeHazardTest, Is.False); Assert.That(e.CanTakeMockDrivingTest, Is.False);
         }
@@ -519,5 +519,78 @@ namespace LToLocal.Rules.Tests
             Assert.IsTrue(g.Entries.All(e => e.Meaning.Length <= 200), "meanings stay short enough for a card");
         }
 
+
+        [Test]
+        public void FreeTierLimitsAndTheDailyFreeDrive()
+        {
+            var e = new Entitlements();
+            Assert.IsTrue(e.CanTakeTheorySet(3)); Assert.IsFalse(e.CanTakeTheorySet(4));
+            Assert.IsTrue(e.CanOpenSignGroup(2)); Assert.IsFalse(e.CanOpenSignGroup(3));
+            Assert.IsTrue(e.CanOpenRuleTopic(2)); Assert.IsFalse(e.CanOpenRuleTopic(3));
+            Assert.IsTrue(e.CanPlaySignDrive(2)); Assert.IsFalse(e.CanPlaySignDrive(3));
+            Assert.IsFalse(e.CanTakeMockDrivingTest); Assert.IsFalse(e.CanTakeHazardTest);
+            e.Purchased = true;
+            Assert.IsTrue(e.CanOpenSignGroup(20)); Assert.IsTrue(e.CanTakeMockDrivingTest); Assert.IsTrue(e.CanOpenRuleTopic(9));
+
+            var a = new FreeDriveAllowance();
+            Assert.AreEqual(180, a.Remaining(100));
+            a.Add(100, 100); Assert.AreEqual(80, a.Remaining(100));
+            a.Add(100, 500); Assert.AreEqual(0, a.Remaining(100)); Assert.IsFalse(a.Available(100));
+            Assert.IsTrue(a.Available(101), "a new day starts again");
+            var back = FreeDriveAllowance.Parse(a.Serialize());
+            Assert.AreEqual(0, back.Remaining(100));
+            Assert.AreEqual(180, FreeDriveAllowance.Parse("garbage").Remaining(5));
+            Assert.AreEqual(180, FreeDriveAllowance.Parse(null!).Remaining(5));
+        }
+
+        [Test]
+        public void RevisionSheetsNeverShowRuleCodes()
+        {
+            var dir = new System.IO.DirectoryInfo(NUnit.Framework.TestContext.CurrentContext.TestDirectory);
+            while (dir != null && !System.IO.Directory.Exists(System.IO.Path.Combine(dir.FullName, "content"))) dir = dir.Parent;
+            string rev = System.IO.Path.Combine(dir!.FullName, "content", "revision");
+            if (!System.IO.Directory.Exists(rev)) Assert.Ignore("no revision sheets");
+            foreach (var f in System.IO.Directory.GetFiles(rev, "*.md"))
+                Assert.IsFalse(System.Text.RegularExpressions.Regex.IsMatch(System.IO.File.ReadAllText(f), @"\bGB\.[A-Z0-9]+\.[A-Z0-9_]+"), $"{System.IO.Path.GetFileName(f)} shows a rule code");
+        }
+
+        [Test]
+        public void ActivityLogKeepsThirtyDaysGroupsByDayAndSurvivesDamage()
+        {
+            var log = new ActivityLog();
+            log.Add(100, "theory", "Practice test 1", "41/50", 0);
+            log.Add(110, "quiz", "Signs | warning", "8/10", 1);
+            log.Add(129, "hazard", "Clip one", "4/5");
+            log.Add(129, "hazard", "Clip two", "5/5");
+            var days = log.ByDay(129);
+            Assert.AreEqual(3, days.Count, "day 100 is 29 days ago: still kept");
+            log.Prune(130);   // 30 days after day 100: gone
+            Assert.IsFalse(log.Entries.Any(e => e.Day == 100));
+            var today = log.ByDay(130);
+            Assert.AreEqual(129, today[0].day, "newest day first");
+            Assert.AreEqual("Clip two", today[0].items[0].Title, "newest entry first");
+            Assert.AreEqual("Signs / warning", log.Entries.First(e => e.Kind == "quiz").Title, "the separator is removed");
+            var back = ActivityLog.Parse(log.Serialize());
+            Assert.AreEqual(log.Entries.Count, back.Entries.Count);
+            Assert.AreEqual(0, ActivityLog.Parse("garbage\n|||\n1|a").Entries.Count);
+            Assert.AreEqual("Today", ActivityLog.DayLabel(5, 5, d => "x"));
+            Assert.AreEqual("Yesterday", ActivityLog.DayLabel(4, 5, d => "x"));
+        }
+
+        [Test]
+        public void LearningTimeAddsByDayKeepsThirtyDaysAndFormats()
+        {
+            var lt = new LearningTime();
+            lt.Add(100, 600); lt.Add(100, 300); lt.Add(104, 1200); lt.Add(0, -5); lt.Add(105, double.NaN);
+            Assert.AreEqual(900, lt.SecondsOn(100), 1e-9);
+            Assert.AreEqual(2100, lt.LastDays(106, 7), 1e-9, "days 100 and 104 are inside the last 7 days of day 106");
+            Assert.AreEqual(1200, lt.LastDays(110, 7), 1e-9, "day 100 is older than 7 days by day 110");
+            lt.Add(140, 60);   // 40 days after day 100: the old days are dropped
+            Assert.AreEqual(0, lt.SecondsOn(100));
+            var back = LearningTime.Parse(lt.Serialize());
+            Assert.AreEqual(60, back.SecondsOn(140));
+            Assert.AreEqual(0, LearningTime.Parse("junk;::;1:x;2:-4;3:999999").LastDays(10, 30));
+            Assert.AreEqual("0 min", LearningTime.Format(10)); Assert.AreEqual("25 min", LearningTime.Format(1500)); Assert.AreEqual("1 h 05 min", LearningTime.Format(3900));
+        }
     }
 }

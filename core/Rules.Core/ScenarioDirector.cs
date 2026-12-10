@@ -55,6 +55,8 @@ namespace LToLocal.Rules
 
         public ScenarioDef Definition => _def;
         public bool Finished { get; private set; }
+        /// <summary>True if the drive ends by itself at a marked finish point (so the learner must drive there; no early "Done").</summary>
+        public bool HasFinishPoint => _def.Events.Exists(e => e.Type == "finish_at");
         public bool Completed { get; private set; }
         public string Note { get; private set; } = "";
         public double Elapsed => _elapsed;
