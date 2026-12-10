@@ -226,14 +226,14 @@ namespace LToLocal.Game
             float x = W * 0.05f, w = W * 0.9f, bh = H * 0.095f, by = H - bh - H * 0.025f, bw = W * 0.22f;
             if (g.IntroCards.Count == 0 && g.Types.Count == 0)
             {
-                if (KitTopBar(W, H, "Hazard guide", "book", out _)) OpenHazardMenu();
+                if (KitTopBar(W, H, "Hazard guide", "book", out _)) (_guideBack ?? OpenHazardMenu)();
                 GUI.Label(new Rect(x, H * 0.3f, w, H * 0.2f), "The hazard guide is not loaded yet.", KitText(H, 0.036f, Color.white, false, TextAnchor.MiddleCenter));
                 return;
             }
             if (_guideInIntro)
             {
                 var card = g.IntroCards[Mathf.Clamp(_guideCard, 0, g.IntroCards.Count - 1)];
-                if (KitTopBar(W, H, $"{card.Title}", "book", out _)) OpenHazardMenu();
+                if (KitTopBar(W, H, $"{card.Title}", "book", out _)) (_guideBack ?? OpenHazardMenu)();
                 GUI.Label(new Rect(W - W * 0.02f - W * 0.15f, H * 0.018f, W * 0.15f, H * 0.082f), $"{_guideCard + 1} of {g.IntroCards.Count}", KitText(H, 0.032f, new Color(1f, 1f, 1f, 0.8f), false, TextAnchor.MiddleRight));
                 var pic = GuidePicture(card.Diagram);
                 float side = H * 0.56f, y = H * 0.15f;
@@ -287,7 +287,7 @@ namespace LToLocal.Game
                 if (clip != null && KitButton(new Rect(x + w - bw * 1.5f, by, bw * 1.5f, bh), "Watch an example", H, true, "play")) StartHazardClip(clip);
                 return;
             }
-            if (KitTopBar(W, H, "Types of hazard", "video", out _)) OpenHazardMenu();
+            if (KitTopBar(W, H, "Types of hazard", "video", out _)) (_guideBack ?? OpenHazardMenu)();
             var list = new Rect(x, H * 0.14f, w, by - H * 0.14f - H * 0.012f);
             _touchScrollRect = list;
             float rowH = H * 0.1f, gap = H * 0.012f, colW = (w - 24 - W * 0.014f) / 2f;

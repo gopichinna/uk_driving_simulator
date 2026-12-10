@@ -1,4 +1,7 @@
+using System.Collections.Generic;
+using LToLocal.Sim;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using LToLocal.Rules;
 
 namespace LToLocal.Game
@@ -28,6 +31,7 @@ namespace LToLocal.Game
             _hudSpeed ??= new GUIStyle(GUI.skin.label) { fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleCenter };
             _hudSign ??= new GUIStyle(GUI.skin.label) { fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleCenter };
             _hudMenuItem ??= new GUIStyle(GUI.skin.label) { fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleLeft, clipping = TextClipping.Clip };
+            _hudPill.wordWrap = false; _hudTitle.wordWrap = false;
             _hudTitle.fontSize = Mathf.RoundToInt(H * 0.04f); _hudTitle.normal.textColor = Color.white;
             _hudPill.fontSize = Mathf.RoundToInt(H * 0.034f); _hudPill.normal.textColor = Color.white;
             _hudSpeed.fontSize = Mathf.RoundToInt(H * 0.07f); _hudSpeed.normal.textColor = Color.white;
@@ -43,6 +47,7 @@ namespace LToLocal.Game
             n = n.Trim();
             if (n.StartsWith("Wolverhampton")) return "Wolverhampton";
             if (n.StartsWith("Town centre")) return "Town centre";
+            if (n.Length > 26) n = n.Substring(0, 25).TrimEnd() + "…";
             return n;
         }
 
@@ -94,11 +99,19 @@ namespace LToLocal.Game
             if (GUI.Button(m, GUIContent.none, GUIStyle.none)) { _menuOpen = !_menuOpen; }
             // Where you are: the short name of the map, with a pin.
             string place = ShortCourseName(_course.DisplayName);
-            float lw = Mathf.Min(W * 0.26f, _hudPill.CalcSize(new GUIContent(place)).x + b * 1.7f);
+            bool canPick = !LessonSession.Active && _signNav == null;
+            float lw = Mathf.Min(W * 0.27f, _hudPill.CalcSize(new GUIContent(place)).x + b * (canPick ? 2.3f : 1.7f));
             var loc = new Rect(m.x - gap * 2.5f - lw, y, lw, b);
             HudGlassPic(loc, 0.5f, true);
             KitIcon(new Rect(loc.x + b * 0.32f, loc.y + b * 0.2f, b * 0.6f, b * 0.6f), "pin", Color.white);
             GUI.Label(new Rect(loc.x + b * 1.05f, loc.y, loc.width - b * 1.15f, loc.height), place, _hudPill);
+            if (canPick)
+            {
+                KitIcon(new Rect(loc.xMax - b * 0.7f, loc.y + b * 0.3f, b * 0.4f, b * 0.4f), "chevron", new Color(1f, 1f, 1f, 0.8f));
+                if (GUI.Button(loc, GUIContent.none, GUIStyle.none)) { _mapPickerOpen = !_mapPickerOpen; _menuOpen = false; }
+            }
+            else _mapPickerOpen = false;
+            _pickerAnchor = loc;
             TouchControls.HudBarRect = new Rect(0, 0, W, bh);
 
             if (_menuOpen)
@@ -108,7 +121,6 @@ namespace LToLocal.Game
                 {
                     (viewLabel, "video", () => s_view = s_view == View.Chase ? View.Cockpit : View.Chase),
                     (Ui.Get("hud.reset", "Reset"), "back", ResetDrive),
-                    (Ui.Get("hud.course", "Course"), "search", NextCourse),
                     (Ui.Get("hud.finish_drive", "Finish"), "check", () => { if (!FinishLessonPart()) OpenDebrief(); }),
                 };
                 float iw = W * 0.2f, ih = H * 0.085f, g = H * 0.01f;
@@ -216,6 +228,116 @@ namespace LToLocal.Game
             if (string.IsNullOrEmpty(e.Message)) return;
             _subText = e.Message.Length > 150 ? e.Message.Substring(0, 147) + "…" : e.Message;
             _subUntil = Time.time + 5f;
+        }
+
+        private bool _mapPickerOpen;
+        private Rect _pickerAnchor;
+
+        private static string MapName(string scene) => scene switch
+        {
+            "Town" => "Town centre", "Coventry" => "Coventry", "DualCarriageway" => "Dual carriageway", "Motorway" => "M54 motorway", "Queslett" => "Queslett roundabout",
+            "RingRoadPractice" => "Ring road", "Roundabout" => "Single-lane roundabout", "RuralPractice" => "Country roads", "SuburbPractice" => "Suburb",
+            "TwoLaneRoundabout" => "Two-lane roundabout", "Wolverhampton" => "Wolverhampton", "WolverhamptonTestArea" => "Wolverhampton test", _ => scene,
+        };
+
+        /// <summary>Tap the place name at the top right and pick another map straight away.</summary>
+        private void DrawMapPicker(float W, float H, Rect anchor)
+        {
+            int count = SceneManager.sceneCountInBuildSettings;
+            var names = new List<(int index, string name)>();
+            for (int i = 0; i < count; i++) names.Add((i, System.IO.Path.GetFileNameWithoutExtension(SceneUtility.GetScenePathByBuildIndex(i))));
+            if (names.Count == 0) return;
+            int cols = 2, rows = (names.Count + cols - 1) / cols;
+            float ih = H * 0.072f, g = H * 0.008f, iw = W * 0.2f, pad = H * 0.012f;
+            var panel = new Rect(Mathf.Min(W - W * 0.015f - (iw * cols + g * (cols - 1) + pad * 2), anchor.xMax - (iw * cols + g * (cols - 1) + pad * 2)), anchor.yMax + H * 0.01f, iw * cols + g * (cols - 1) + pad * 2, rows * (ih + g) + pad * 2 - g + H * 0.055f);
+            HudGlassPic(panel, 0.06f);
+            GUI.Label(new Rect(panel.x + pad * 2, panel.y + pad * 0.6f, panel.width - pad * 4, H * 0.05f), "Choose a map", new GUIStyle(_hudPill) { fontSize = Mathf.RoundToInt(H * 0.03f), normal = { textColor = TqGold } });
+            int active = SceneManager.GetActiveScene().buildIndex;
+            for (int k = 0; k < names.Count; k++)
+            {
+                var r = new Rect(panel.x + pad + (k % cols) * (iw + g), panel.y + H * 0.055f + pad + (k / cols) * (ih + g), iw, ih);
+                HudGlassPic(r, 0.4f, names[k].index == active);
+                GUI.Label(new Rect(r.x + ih * 0.3f, r.y, r.width - ih * 0.4f, r.height), MapName(names[k].name), _hudMenuItem);
+                if (GUI.Button(r, GUIContent.none, GUIStyle.none)) { _mapPickerOpen = false; if (names[k].index != active) SceneManager.LoadScene(names[k].index); }
+            }
+            TouchControls.HudRects.Add(panel);
+        }
+
+        /// <summary>A small card between the middle and right mirrors while you do a sign drive: the next turn, how far, and how many signs you have met.</summary>
+        private void DrawSignDriveCard(float W, float H)
+        {
+            if (_signDrive == null || _signNav == null) return;
+            HzStyles(H);
+            var (what, dist) = _signNav.Next(_curr);
+            float rearW = W * 0.24f, left = (W + rearW) / 2f + W * 0.01f, right = W * 0.985f - W * 0.136f - W * 0.01f;
+            var r = new Rect(left, H * HudLayout.MirrorTop, right - left, H * 0.12f);
+            HudGlassPic(r, 0.14f);
+            float ic = r.height * 0.5f;
+            var disc = new Rect(r.x + r.height * 0.14f, r.y + (r.height - ic) / 2f, ic, ic);
+            Pic(disc, UiArt.Disc((int)ic, Teal));
+            float s = ic * 0.6f; var ir = new Rect(disc.center.x - s / 2f, disc.center.y - s / 2f, s, s);
+            var old = GUI.matrix;
+            if (what == Manoeuvre.TurnRight) GUIUtility.RotateAroundPivot(180f, ir.center);
+            else if (what == Manoeuvre.StraightOn) GUIUtility.RotateAroundPivot(90f, ir.center);
+            KitIcon(ir, what == Manoeuvre.Arrive ? "check" : what == Manoeuvre.StraightOn ? "back" : "back", Navy);
+            GUI.matrix = old;
+            string when = dist < 30 ? "Now" : $"In {Mathf.Round((float)dist / 10f) * 10:0} m";
+            string line = what == Manoeuvre.TurnLeft ? "Turn left" : what == Manoeuvre.TurnRight ? "Turn right" : what == Manoeuvre.StraightOn ? "Straight on" : dist < 30 ? "You have arrived" : "Follow the road";
+            float tx = disc.xMax + r.height * 0.14f, tw = r.xMax - tx - r.height * 0.1f;
+            GUI.Label(new Rect(tx, r.y + r.height * 0.06f, tw, r.height * 0.34f), what == Manoeuvre.Arrive && dist >= 30 ? $"{Mathf.Round((float)dist / 10f) * 10:0} m" : when, new GUIStyle(_hudPill) { fontSize = Mathf.RoundToInt(H * 0.03f) });
+            GUI.Label(new Rect(tx, r.y + r.height * 0.38f, tw, r.height * 0.3f), line, new GUIStyle(_hudPill) { fontSize = Mathf.RoundToInt(H * 0.026f), fontStyle = FontStyle.Normal, normal = { textColor = new Color(1f, 1f, 1f, 0.9f) } });
+            GUI.Label(new Rect(tx, r.y + r.height * 0.67f, tw, r.height * 0.28f), $"Signs seen {_signDriveSeen.Count} of {_signDrive.DistinctSignIds().Count}", new GUIStyle(_hudPill) { fontSize = Mathf.RoundToInt(H * 0.022f), fontStyle = FontStyle.Normal, normal = { textColor = TqGold } });
+            TouchControls.HudRects.Add(r);
+        }
+
+        // ---------------- reverse, crashes and fun drive ----------------
+
+        /// <summary>Fun drive (Settings): free drive with no rules, no faults and no road limit. Lessons, tests and sign drives never use it.</summary>
+        private bool FunMode => PlayerPrefs.GetInt("fun_drive", 0) == 1 && !LessonSession.Active && _director == null && _nav == null && _signDrive == null;
+
+        private readonly List<Vec2> _hitPeople = new List<Vec2>();
+
+        /// <summary>Is the player's car touching another car, a bike or a person?</summary>
+        private bool HitSomething(out string what)
+        {
+            what = "";
+            var me = new Vec2(_curr.X, _curr.Z);
+            foreach (var u in _roadUsers)
+            {
+                if (CrashCheck.BoxesOverlap(me, _curr.Heading, CrashCheck.CarLengthM, CrashCheck.CarWidthM, u.Position, u.Heading, u.LengthM, u.IsCyclist ? 0.7 : 1.8))
+                { what = u.IsCyclist ? "cyclist" : "vehicle"; return true; }
+            }
+            _course.GetPedestrians(_hitPeople);
+            foreach (var p in _hitPeople)
+                if (CrashCheck.BoxHitsCircle(me, _curr.Heading, CrashCheck.CarLengthM, CrashCheck.CarWidthM, p, 0.35)) { what = "pedestrian"; return true; }
+            return false;
+        }
+
+        /// <summary>A switch beside the brake: D (drive) or R (reverse). In R the gas pedal drives the car backwards, slowly.</summary>
+        private void DrawReverseSwitch(float W, float H)
+        {
+            float w = W * 0.07f, h = H * 0.16f, x = TouchControls.LeftHanded ? W * 0.2f : W * 0.7f, y = H * 0.79f;
+            var r = new Rect(x, y, w, h);
+            HudGlassPic(r, 0.3f, _reverse);
+            GUI.Label(new Rect(r.x, r.y + h * 0.06f, w, h * 0.5f), _reverse ? "R" : "D", new GUIStyle(_hudTitle) { alignment = TextAnchor.MiddleCenter, fontSize = Mathf.RoundToInt(H * 0.07f), normal = { textColor = _reverse ? Color.white : new Color(1f, 1f, 1f, 0.9f) } });
+            GUI.Label(new Rect(r.x, r.y + h * 0.58f, w, h * 0.36f), _reverse ? "Reverse" : "Drive", new GUIStyle(_hudPill) { alignment = TextAnchor.MiddleCenter, fontSize = Mathf.RoundToInt(H * 0.026f), fontStyle = FontStyle.Normal, normal = { textColor = new Color(1f, 1f, 1f, 0.85f) } });
+            TouchControls.HudRects.Add(r);
+            if (GUI.Button(r, GUIContent.none, GUIStyle.none))
+            {
+                if (_curr.SpeedMps < 0.5) _reverse = !_reverse;
+                else { _subText = "Stop the car first, then switch gear."; _subUntil = Time.time + 2f; }
+            }
+        }
+
+        /// <summary>The soft message after a crash, before the drive starts again.</summary>
+        private void DrawCrashCard(float W, float H)
+        {
+            if (_crashUntil <= 0 || Time.time >= _crashUntil) return;
+            HzStyles(H);
+            var r = new Rect(W * 0.3f, H * 0.3f, W * 0.4f, H * 0.2f);
+            HudGlassPic(r, 0.14f, false, new Color(0.45f, 0.1f, 0.15f, 0.93f));
+            GUI.Label(new Rect(r.x + 28, r.y + H * 0.015f, r.width - 56, H * 0.075f), $"You hit a {_crashWhat}", new GUIStyle(_hudTitle) { alignment = TextAnchor.MiddleCenter, fontSize = Mathf.RoundToInt(H * 0.05f) });
+            GUI.Label(new Rect(r.x + 28, r.y + H * 0.09f, r.width - 56, H * 0.09f), "Take your time and watch for other road users. Starting again from the beginning.", new GUIStyle(_hudPill) { alignment = TextAnchor.UpperCenter, wordWrap = true, fontSize = Mathf.RoundToInt(H * 0.028f), fontStyle = FontStyle.Normal, normal = { textColor = new Color(1f, 1f, 1f, 0.92f) } });
         }
     }
 }

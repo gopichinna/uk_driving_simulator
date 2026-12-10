@@ -96,6 +96,9 @@ gantt
 | 9 | Market | ✅ **Great Britain only** at launch |
 
 ## Backlog (ideas for later, not scheduled)
+- **Keep the car on the road** (owner request, 2026-12-10). On every map the player should not be able to drive onto the grass: stop or block the car at the road edge (or a firm slow-down with a message), instead of letting it cross open ground. Needs a short design note first (how to tell "road" from "grass" on each map, what happens at car parks, driveways, lay-bys and the hard shoulder, and how a stuck player gets back on the road). Read as "should NOT be able to drive on the grass"; the request text was ambiguous.
+- **Change map from the top bar** (owner request, 2026-12-10). The map name pill at the top right of the driving screen should open a map picker straight away, instead of Menu then Course. Keep the short map names.
+- **A simple card for sign-drive directions** (owner request, 2026-12-10). While doing a sign drive the text strip ("Follow the road for 440 m ... signs seen: 0 of 1", turn left or right) should become one small, simple, interactive card at the top between the middle mirror and the right mirror: the next instruction with an arrow and the distance, and the count of signs seen. Same idea as the compact fault cards (which sit between the left and middle mirrors).
 - **Complex roundabouts with 4, 5 and 6 exits** (owner request, 2026-11-27). Today's roundabout code handles the 3-exit, one-lane and two-lane cases (`Sim.Core/Roundabout.cs`, `TwoLaneRoundabout.cs`). To do later: generalise the exit count and lane layout in the sim and rules (lane choice per exit, signalling for exits past 12 o'clock, exit numbering), add test fixtures, then ask Hydrogen for practice packs and lessons (real UK examples to be found on OSM and checked), and a Stage 4/5 lesson that uses them. Needs a short design note before any code.
 
 ---

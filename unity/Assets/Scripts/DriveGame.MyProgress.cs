@@ -10,7 +10,7 @@ namespace LToLocal.Game
         private string _progressText = "";
         private Vector2 _progressScroll;
 
-        private void OpenMyProgress() { _progressText = BuildProgressText(); _progressScroll = Vector2.zero; SetMode(Mode.MyProgress); }
+        private void OpenMyProgress() { RememberUtilReturn(); _progressText = BuildProgressText(); _progressScroll = Vector2.zero; SetMode(Mode.MyProgress); }
 
         private string BuildProgressText()
         {
@@ -55,7 +55,7 @@ namespace LToLocal.Game
             KitBackground(W, H);
             float sideW = KitSideNav(W, H, "progress");
             string date = System.DateTime.Now.ToString("d MMM yyyy");
-            if (KitPageHeader(W, H, sideW, "Progress", "Your detailed learning progress", date, "calendar")) OpenHome();
+            if (KitPageHeader(W, H, sideW, "Progress", "Your detailed learning progress", date, "calendar")) (_utilBack ?? OpenHome)();
             float x = sideW + W * 0.02f, w = W - x - W * 0.02f, y = H * 0.175f;
             string[] tabs = { "Overview", "Driving Lessons", "Theory Test", "Hazard", "Road Signs" };
             float tx = x;

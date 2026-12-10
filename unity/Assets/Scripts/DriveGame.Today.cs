@@ -28,7 +28,7 @@ namespace LToLocal.Game
 
         private static int TodayBudget { get => PlayerPrefs.GetInt("daily_budget_min", 15); set { PlayerPrefs.SetInt("daily_budget_min", value); PlayerPrefs.Save(); } }
 
-        private void OpenToday() { _todayScroll = Vector2.zero; _plan2 = null; SetMode(Mode.Today); }
+        private void OpenToday() { RememberUtilReturn(); _todayScroll = Vector2.zero; _plan2 = null; SetMode(Mode.Today); }
 
         /// <summary>The 14-day plan for today's day and the chosen time, with readable titles.</summary>
         private List<PlanItem> BuildFixedDay()
@@ -131,7 +131,7 @@ namespace LToLocal.Game
             KitBackground(W, H);
             float sideW = KitSideNav(W, H, "plan");
             string sub = PlanIs14Day && Course14.DayCount > 0 ? $"Day {PlanDay} of {Course14.DayCount}" : "A short plan for 5, 15 or 30 minutes";
-            if (KitPageHeader(W, H, sideW, "Today's Plan", sub)) OpenHome();
+            if (KitPageHeader(W, H, sideW, "Today's Plan", sub)) (_utilBack ?? (() => OpenCategory("drive")))();
             float x = sideW + W * 0.02f, w = W - x - W * 0.02f, y = H * 0.18f;
             bool fourteen = PlanIs14Day && Course14.DayCount > 0;
             if (Course14.DayCount > 0)

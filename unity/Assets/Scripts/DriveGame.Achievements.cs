@@ -40,7 +40,7 @@ namespace LToLocal.Game
             int done = 0, three = 0;
             foreach (var l in lessons) { int s = LessonSession.Progress.StarsFor(l.Id); if (s > 0) done++; if (s >= 3) three++; }
             Counters.Set("lessons_completed", done); Counters.Set("lessons_three_stars", three);
-            Counters.Set("signs_learned", Signs.Signs.Count(s => Mastery.State(s.Id) == MasteryState.Known));
+            Counters.Set("signs_learned", Signs.Signs.Count(s => SignIsDone(s.Id)));   // known from the quizzes, or marked done
             int passed = 0; for (int n = 1; n <= 20; n++) if (TheoryBest(n) >= 43) passed++;
             Counters.Set("theory_tests_passed", passed);
             Counters.Set("hazard_clips_completed", HazardClips.Count(c => PlayerPrefs.GetInt(HazardBestKey(c.Id), -1) >= 0));
@@ -91,13 +91,13 @@ namespace LToLocal.Game
             GUI.Label(new Rect(r.x + r.height, r.y + r.height * 0.38f, r.width - r.height - 6, r.height * 0.6f), _achShowing.Name, _textStyle);
         }
 
-        private void OpenAchievements() { CheckAchievements(); _achScroll = Vector2.zero; SetMode(Mode.Achievements); }
+        private void OpenAchievements() { RememberUtilReturn(); CheckAchievements(); _achScroll = Vector2.zero; SetMode(Mode.Achievements); }
 
         private void DrawAchievements(float W, float H)
         {
             KitBackground(W, H);
             float sideW = KitSideNav(W, H, "achievements");
-            if (KitPageHeader(W, H, sideW, "Achievements", "Track your milestones and see how far you've come.", $"{Ach.UnlockedCount} of {Ach.All.Count} unlocked", "trophy")) OpenHome();
+            if (KitPageHeader(W, H, sideW, "Achievements", "Track your milestones and see how far you've come.", $"{Ach.UnlockedCount} of {Ach.All.Count} unlocked", "trophy")) (_utilBack ?? OpenHome)();
             float x = sideW + W * 0.02f, w = W - x - W * 0.02f, y = H * 0.18f;
 
             // Your progress: a trophy, a count and a bar.

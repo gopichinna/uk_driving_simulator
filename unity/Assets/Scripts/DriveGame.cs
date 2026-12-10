@@ -64,7 +64,9 @@ namespace LToLocal.Game
         private GameObject[] _mirrorHousings = new GameObject[0];
         private GameObject _interior;
         private GUIStyle _hudStyle, _signStyle, _buttonStyle, _titleStyle;
-        private float _titleUntil;
+        private float _titleUntil, _nextRoadMessage, _crashUntil, _offRoadTime;
+        private string _crashWhat = "";
+        private bool _reverse;
         private bool _menuOpen;
 
         private void Awake()
@@ -118,6 +120,7 @@ namespace LToLocal.Game
             _wetGapRule.Reset();
             _emergencyStopRule.Reset();
             _course.ResetCourse();
+            _reverse = false; _crashUntil = 0;
             if (feedback != null) feedback.ResetTally();
             _chasePos = Vector3.zero;
             _titleUntil = Time.time + 2.2f;
@@ -135,7 +138,10 @@ namespace LToLocal.Game
             int tap = _controls.ConsumeIndicatorTap();
             if (tap != 0) ToggleIndicator(tap);
             CarControls input = _controls.Read();
-            if (BrokenDown) input = new CarControls(input.Steer, 0, input.Brake); // breakdown scenario: no power
+            input = new CarControls(input.Steer, input.Throttle, input.Brake, _reverse);
+            if (BrokenDown) input = new CarControls(input.Steer, 0, input.Brake, _reverse); // breakdown scenario: no power
+            if (Time.time < _crashUntil) input = new CarControls(0, 0, 1, _reverse);          // after a crash the car stays stopped while the message shows
+            else if (_crashUntil > 0) { _crashUntil = 0; ResetDrive(); return; }                // then the drive starts again from the beginning
             int steps = _clock.Advance(Time.deltaTime);
             for (int i = 0; i < steps; i++)
             {
@@ -145,6 +151,18 @@ namespace LToLocal.Game
                 var driven = _assistor.Apply(_curr, input, _course.SteeringGuide, _params, AssistSetting, _clock.StepSeconds);
                 _controls.AssistAmount = Mathf.Abs((float)_assistor.Correction);
                 _curr = CarModel.Step(_curr, driven, _params, _clock.StepSeconds);
+                if (!FunMode && _course.KeepOnRoad(ref _curr))   // the grass is out of bounds: the car is held at the road edge and slows
+                {
+                    _curr.SpeedMps *= 0.75;
+                    _offRoadTime += (float)_clock.StepSeconds;
+                    if (_offRoadTime > 0.7f && _course.ReturnToRoad(ref _curr))   // stuck at the edge: put the car back on the road, facing the right way
+                    {
+                        _prev = _curr; _reverse = false; _offRoadTime = 0;
+                        _subText = "Back on the road."; _subUntil = Time.time + 2f; _nextRoadMessage = Time.time + 3f;
+                    }
+                    else if (Time.time > _nextRoadMessage) { _nextRoadMessage = Time.time + 3f; _subText = "Stay on the road."; _subUntil = Time.time + 2f; Haptic.Tick(); }
+                }
+                else _offRoadTime = Mathf.Max(0f, _offRoadTime - (float)_clock.StepSeconds);
 
                 _events.Clear();
                 _course.Step(_clock.StepSeconds, _curr, _clock.SimTime, _indicator, _events);
@@ -154,9 +172,19 @@ namespace LToLocal.Game
                 _zoneChangeRule.OnFrame(frame, _course.SpeedLimitMph(_curr), _events);
                 _signalCancelRule.OnFrame(frame, _events);
                 _course.GetRoadUsers(_roadUsers);
+                if (Time.time >= _crashUntil && HitSomething(out string hit))
+                {
+                    _curr = _prev; _curr.SpeedMps = 0;                  // nothing passes through: the car stops where it was
+                    if (!FunMode)
+                    {
+                        _crashUntil = Time.time + 2.6f; _crashWhat = hit; Haptic.Tick();
+                        _events.Add(new RuleEvent("GB.CRASH.COLLISION", RuleOutcome.Violation, Severity.Dangerous, _clock.SimTime, $"You hit a {hit}.", "Highway Code rule 126"));
+                    }
+                }
                 _cyclistRule.OnFrame(frame, _roadUsers, _events);
                 (_raining ? _wetGapRule : _gapRule).OnFrame(frame, _roadUsers, _events);
                 _emergencyStopRule.OnFrame(frame, _events);
+                if (FunMode) _events.Clear();   // fun drive: no rules, no faults
                 if (_course is WolverhamptonCourse wsc) { var sid = wsc.TakeSpottedSign(); if (sid != null) ShowSignToast(sid); }
                 if (_course is WolverhamptonCourse wc) { var cp = wc.TakeFreshCoachPrompt(); if (cp != null && cp.VoiceKey != "voice.coach.junction" && cp.Id != "coach.junction" && PlayerPrefs.GetInt("coach_level", 2) == 2) PlayVoiceKey(cp.VoiceKey); }   // no voice for "junction ahead": it repeated at every junction
                 if (feedback != null) foreach (var e in _events) feedback.Push(e);
@@ -304,6 +332,7 @@ namespace LToLocal.Game
             }
             DrawSpeedPanel(W, H);
             DrawIndicatorButtons();
+            DrawReverseSwitch(W, H);
             TouchControls.HudRowRect = default;
             DrawDrivingTopBar(W, H);
             DrawDashPanel(W, H);
@@ -313,6 +342,8 @@ namespace LToLocal.Game
             DrawSubtitle(W, H);
             DrawFreeDriveClock(W, H);
             DrawFaultCards(W, H);
+            DrawCrashCard(W, H);
+            if (_mapPickerOpen) DrawMapPicker(W, H, _pickerAnchor);
 
             if (Mathf.Abs(_lookBlend) > 0.6f) DrawWindowFrame(W, H, Mathf.Abs(_lookBlend));
         }

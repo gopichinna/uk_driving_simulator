@@ -16,6 +16,8 @@ namespace LToLocal.Game
         private TheoryTestSession _theory;
         private int _theorySetNumber, _theoryWrongIndex;
         private bool _theoryConfirmFinish, _theoryConfirmExit;
+        private System.Action _theoryLeave, _theoryAgain;   // where "leave" and the result's last button go, and what "try again" does: they depend on where the test was started from
+        private string _theoryLeaveLabel = "All tests";
         private Vector2 _theoryScroll;
 
         private static string BestKey(int set) => $"theory_best_{set}";
@@ -34,6 +36,7 @@ namespace LToLocal.Game
             if (asset == null) { Debug.LogWarning($"[LToLocal] Theory set {setNumber} not found."); return; }
             _theorySetNumber = setNumber;
             _theoryIsCustom = false;
+            _theoryLeave = OpenTheoryMenu; _theoryLeaveLabel = "All tests"; _theoryAgain = () => StartTheory(setNumber);
             _theory = new TheoryTestSession(TheorySetDef.FromJson(asset.text), System.Environment.TickCount); // a fresh answer order every attempt
             _theoryConfirmFinish = _theoryConfirmExit = false;
             SetMode(Mode.Theory);
@@ -85,6 +88,7 @@ namespace LToLocal.Game
         /// <summary>A session of the questions that are due: the ones you got wrong, coming back at growing gaps (tomorrow, 3, 7, 14, 30 days).</summary>
         private void StartReviewDue()
         {
+            _theoryLeave = () => OpenCategory("theory"); _theoryLeaveLabel = "Theory Test"; _theoryAgain = StartReviewDue;
             var questions = new List<TheorySetDef.Question>();
             foreach (var id in QReview.Due(LessonSession.Today, 20)) if (QuestionPool.TryGetValue(id, out var q)) questions.Add(q);
             if (questions.Count == 0) return;
@@ -141,6 +145,7 @@ namespace LToLocal.Game
 
         private void StartTopic(TheorySetDef set)
         {
+            _theoryLeave = OpenTheoryMenu; _theoryLeaveLabel = "All tests"; _theoryAgain = () => StartTopic(set);
             _theorySetNumber = 0;
             _theoryIsCustom = true;
             _theory = new TheoryTestSession(TheorySetDef.FromQuestions(set.Id, (int)System.Math.Ceiling(set.Questions.Count * 0.9), System.Math.Max(5, set.Questions.Count), set.Questions), System.Environment.TickCount);
@@ -165,6 +170,7 @@ namespace LToLocal.Game
         {
             var set = LoadAllSets();
             if (set.Questions.Count == 0) return;
+            _theoryLeave = () => OpenCategory("theory"); _theoryLeaveLabel = "Theory Test"; _theoryAgain = StartQuick;
             _theorySetNumber = 0;
             _theoryIsCustom = true;
             _theory = new TheoryTestSession(set, System.Environment.TickCount);

@@ -11,7 +11,7 @@ namespace LToLocal.Game
         private Vector2 _settingsScroll;
         private bool _draggingSlider;
 
-        private void OpenSettings() { _settingsReturn = _mode == Mode.Driving ? Mode.Driving : Mode.Home; _settingsScroll = Vector2.zero; _confirmReset = false; SetMode(Mode.Settings); }
+        private void OpenSettings() { if (_mode != Mode.Driving) RememberUtilReturn(); _settingsReturn = _mode == Mode.Driving ? Mode.Driving : Mode.Home; _settingsScroll = Vector2.zero; _confirmReset = false; SetMode(Mode.Settings); }
 
         // ---- small controls ----
         private float SettingsPanel(Rect r, string title, string icon, float H)
@@ -75,7 +75,7 @@ namespace LToLocal.Game
         {
             KitBackground(W, H);
             float sideW = KitSideNav(W, H, "settings");
-            if (KitPageHeader(W, H, sideW, "Settings", "Personalise your learning and driving experience.")) { if (_settingsReturn == Mode.Driving) SetMode(Mode.Driving); else OpenHome(); }
+            if (KitPageHeader(W, H, sideW, "Settings", "Personalise your learning and driving experience.")) { if (_settingsReturn == Mode.Driving) SetMode(Mode.Driving); else (_utilBack ?? OpenHome)(); }
             float x = sideW + W * 0.02f, w = W - x - W * 0.02f, y0 = H * 0.18f, gap = W * 0.014f, cw = (w - 28f - gap) / 2f;   // 28 px of the width belongs to the scroll bar
             var view = new Rect(x - 4, y0, w + 8, H - y0 - H * 0.01f);
             _touchScrollRect = view;
@@ -84,7 +84,7 @@ namespace LToLocal.Game
             float lx = 4, rx = 4 + cw + gap;
 
             // Driving.
-            var drv = new Rect(lx, 0, cw, H * 0.5f);
+            var drv = new Rect(lx, 0, cw, H * 0.67f);
             float y = SettingsPanel(drv, "Driving", "wheel", H) - 0;
             float sens = TouchControls.SteeringSensitivity;
             GUI.Label(new Rect(drv.x + 20, y, cw * 0.6f, rowH * 0.7f), "Steering sensitivity", KitText(H, 0.032f, Color.white));
@@ -104,6 +104,11 @@ namespace LToLocal.Game
             y += rowH;
             bool mirrors = SettingsToggle(new Rect(drv.x + 14, y, cw - 28, rowH), "Mirrors", "", MirrorRig.MirrorsOn, H);
             if (mirrors != MirrorRig.MirrorsOn) MirrorRig.MirrorsOn = mirrors;
+            y += rowH;
+            bool fun = SettingsToggle(new Rect(drv.x + 14, y, cw - 28, rowH), "Fun drive (no rules)", "", PlayerPrefs.GetInt("fun_drive", 0) == 1, H);
+            if (fun != (PlayerPrefs.GetInt("fun_drive", 0) == 1)) { PlayerPrefs.SetInt("fun_drive", fun ? 1 : 0); PlayerPrefs.Save(); }
+            y += rowH * 1.0f;
+            GUI.Label(new Rect(drv.x + 20, y, cw - 40, rowH * 0.8f), "Free drive only: no faults, no road limit, drive anywhere. Lessons and tests always use the rules.", new GUIStyle(KitText(H, 0.024f, new Color(1f, 1f, 1f, 0.65f))) { wordWrap = true });
 
             // Audio and feedback.
             var aud = new Rect(lx, drv.yMax + H * 0.025f, cw, H * 0.44f);

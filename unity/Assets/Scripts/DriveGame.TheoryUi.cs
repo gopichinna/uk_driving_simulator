@@ -143,7 +143,7 @@ namespace LToLocal.Game
             GUI.Label(new Rect(card.x + 30, card.y + H * 0.15f, card.width - 60, H * 0.1f), "Your answers will not be saved.", KitText(H, 0.03f, new Color(1f, 1f, 1f, 0.8f), false, TextAnchor.MiddleCenter));
             float bw = card.width * 0.42f, bh = H * 0.1f, by = card.yMax - bh - H * 0.04f;
             if (KitButton(new Rect(card.x + card.width * 0.05f, by, bw, bh), Ui.Get("theory.keep_going", "Keep going"), H, true)) _theoryConfirmExit = false;
-            if (KitButton(new Rect(card.xMax - card.width * 0.05f - bw, by, bw, bh), Ui.Get("theory.leave_test", "Leave test"), H, false)) { _theoryConfirmExit = false; OpenTheoryMenu(); }
+            if (KitButton(new Rect(card.xMax - card.width * 0.05f - bw, by, bw, bh), Ui.Get("theory.leave_test", "Leave test"), H, false)) { _theoryConfirmExit = false; (_theoryLeave ?? OpenTheoryMenu)(); }
         }
 
         // ---------------- the list of tests ----------------
@@ -293,7 +293,7 @@ namespace LToLocal.Game
         {
             var t = _theory;
             KitBackground(W, H);
-            if (KitTopBar(W, H, "Your result", "trophy", out _)) OpenTheoryMenu();
+            if (KitTopBar(W, H, "Your result", "trophy", out _)) (_theoryLeave ?? OpenTheoryMenu)();
             float x = W * 0.05f, w = W * 0.9f, y = H * 0.15f, ph = H * 0.6f;
             var left = new Rect(x, y, w * 0.4f, ph);
             Color rc = t.Passed ? TqOk : TqBad;
@@ -331,9 +331,9 @@ namespace LToLocal.Game
             if (KitButton(new Rect(x, by, bw, bh), anyWrong ? Ui.Get("theory.see_wrong_answers", "See wrong answers") : "Review all questions", H, false, "search")) { _theoryWrongIndex = 0; _theoryReviewAll = !anyWrong; SetMode(Mode.TheoryWrong); }
             if (KitButton(new Rect(x + bw + gap, by, bw, bh), anyWrong ? Ui.Get("theory.practise_wrong", "Practise wrong ones") : (_theoryIsCustom ? "Another 10" : "Try again"), H, true, "play"))
             {
-                if (anyWrong) StartWrongAnswers(); else if (_theoryIsCustom) StartQuick(); else StartTheory(_theorySetNumber);
+                if (anyWrong) StartWrongAnswers(); else if (_theoryAgain != null) _theoryAgain(); else if (_theoryIsCustom) StartQuick(); else StartTheory(_theorySetNumber);
             }
-            if (KitButton(new Rect(x + 2 * (bw + gap), by, bw, bh), Ui.Get("theory.all_tests", "All tests"), H, false, "clipboard")) OpenTheoryMenu();
+            if (KitButton(new Rect(x + 2 * (bw + gap), by, bw, bh), _theoryLeaveLabel, H, false, "clipboard")) (_theoryLeave ?? OpenTheoryMenu)();
         }
 
         // ---------------- the answers after a test ----------------

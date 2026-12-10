@@ -40,7 +40,8 @@ namespace LToLocal.Game
             return t;
         }
 
-        private void OpenHazardGuide() { _guideCard = 0; _guideInIntro = Guide.IntroCards.Count > 0; _guideScroll = Vector2.zero; SetMode(Mode.HazardGuide); }
+        private System.Action _guideBack;
+        private void OpenHazardGuide() { _guideBack = _mode == Mode.Category ? (() => OpenCategory("hazard")) : _mode == Mode.HazardMenu ? (System.Action)OpenHazardMenu : _guideBack; _guideCard = 0; _guideInIntro = Guide.IntroCards.Count > 0; _guideScroll = Vector2.zero; SetMode(Mode.HazardGuide); }
 
     }
 }

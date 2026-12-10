@@ -130,13 +130,7 @@ namespace LToLocal.Game
             SetMode(Mode.SignDriveResult);
         }
 
-        private void DrawSignDriveHud(float W, float H)
-        {
-            if (_signDrive == null || _signNav == null) return;
-            var (what, dist) = _signNav.Next(_curr);
-            string line = $"{_signDrive.Title}\n{SatNav.Describe(what, dist)}   ·   signs seen: {_signDriveSeen.Count} of {_signDrive.DistinctSignIds().Count}";
-            GUI.Box(new Rect(W * 0.25f, H * 0.395f, W * 0.5f, H * 0.12f), line, _smallBoxStyle());
-        }
+        private void DrawSignDriveHud(float W, float H) => DrawSignDriveCard(W, H);
 
         private void DrawSignDriveResult(float W, float H)
         {

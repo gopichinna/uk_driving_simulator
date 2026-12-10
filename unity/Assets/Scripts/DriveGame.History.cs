@@ -19,7 +19,7 @@ namespace LToLocal.Game
             PlayerPrefs.Save();
         }
 
-        private void OpenHistory() { _historyScroll = Vector2.zero; SetMode(Mode.History); }
+        private void OpenHistory() { RememberUtilReturn(); _historyScroll = Vector2.zero; SetMode(Mode.History); }
 
         private static string KindWord(string kind) => kind switch
         {
@@ -34,7 +34,7 @@ namespace LToLocal.Game
         {
             KitBackground(W, H);
             float sideW = KitSideNav(W, H, "history");
-            if (KitPageHeader(W, H, sideW, "History", "What you finished in the last 30 days.")) OpenHome();
+            if (KitPageHeader(W, H, sideW, "History", "What you finished in the last 30 days.")) (_utilBack ?? OpenHome)();
             float x = sideW + W * 0.02f, w = W - x - W * 0.02f, y = H * 0.18f;
 
             // Filter chips and the time range.

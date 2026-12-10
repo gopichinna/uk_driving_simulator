@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 using LToLocal.Rules;
 
@@ -73,6 +74,21 @@ namespace LToLocal.Game
                     for (int k = 0; k < Mathf.Min(6, HazardClips.Count); k++) HazardSession.TestScores.Add((HazardClips[k], k % 3 == 0 ? 5 : k % 3 == 1 ? 2 : 0));
                     _hazScroll = Vector2.zero; SetMode(Mode.HazardTestResult);
                     break;
+                case "hc": OpenHighwayCode(); break;
+                case "hclearn": _hcScroll = Vector2.zero; SetMode(Mode.HcLearn); break;
+                case "hcindex": OpenHcList("Index", HighwayCode.Rules.OrderBy(r => r.Title).ToList(), Mode.HcHome, true); break;
+                case "hcrule": { var hr = HighwayCode.Rules.Find(r => r.Number == 126) ?? HighwayCode.Rules[0]; OpenHcRule(hr, Mode.HcList); break; }
+                case "flash": StartFlashCards(); break;
+                case "flashflip": StartFlashCards(); _flashFlipped = true; break;
+                case "stopping": OpenStopping(); break;
+                case "wgf": OpenWgf(); break;
+                case "wgfans": OpenWgf(); if (_wgfRound != null && _wgfRound.Count > 0) _wgfPicked = (_wgfRound[0].AnswerIndex + 1) % _wgfRound[0].Options.Count; break;
+                case "textpage": OpenTextPage("Revision", "## Keep your distance\n- Leave at least a two-second gap on dry roads.\n- Double it in the wet.\n\n## Look ahead\nScan the road for hazards early.", Mode.RulesList); break;
+                case "signlist": { var cat = Signs; if (cat.Groups.Count > 0) { var g = cat.Groups[0]; OpenSignList(g.Title, cat.InGroup(g), 0); } break; }
+                case "signcard": { var cat = Signs; if (cat.Groups.Count > 0) { var g = cat.Groups[0]; var l = cat.InGroup(g); OpenSignList(g.Title, l, 0); _signOpen = l[1 < l.Count ? 1 : 0]; _signCardReturn = Mode.SignList; SetMode(Mode.SignCard); } break; }
+                case "hcrule2": { var hr = HighwayCode.Rules.Find(r => r.Number == 126) ?? HighwayCode.Rules[0]; var sec = HighwayCode.InSection(hr.Section); OpenHcList(hr.Section, sec, Mode.HcLearn); OpenHcRule(hr, Mode.HcList); break; }
+                case "signshome": OpenSigns(); break;
+                case "signdrive": if (SignDrives.Count > 0) BeginSignDrive(SignDrives[0]); break;
                 case "mocktest": LessonSession.BeginMockTest(); break;
                 case "freedrive": StartFreeDrive(); break;
                 case "plan": OpenToday(); break;

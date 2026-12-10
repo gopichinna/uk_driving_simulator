@@ -31,57 +31,6 @@ namespace LToLocal.Game
             SetMode(Mode.Wgf);
         }
 
-        private void DrawWgf(float W, float H)
-        {
-            Fill(new Rect(0, 0, W, H), new Color(0.05f, 0.06f, 0.08f, 0.97f));
-            float bw = W * 0.2f, bh = H * 0.085f;
-            if (_wgfRound == null || _wgfRound.Count == 0)
-            {
-                GUI.Label(new Rect(W * 0.08f, H * 0.1f, W * 0.84f, H * 0.2f), "No puzzles yet.", _textStyle);
-                if (GUI.Button(new Rect(W * 0.5f - bw / 2, H - bh - H * 0.03f, bw, bh), Ui.Get("nav.back", "Back"), _buttonStyle)) SetMode(Mode.HcHome);
-                return;
-            }
-            if (_wgfIndex >= _wgfRound.Count)
-            {
-                GUI.Label(new Rect(W * 0.08f, H * 0.12f, W * 0.84f, H * 0.12f), "Round complete", _bigStyle);
-                GUI.Label(new Rect(W * 0.08f, H * 0.26f, W * 0.84f, H * 0.12f), $"You got {_wgfScore} of {_wgfRound.Count} right.", _textStyle);
-                if (GUI.Button(new Rect(W * 0.3f, H * 0.5f, bw * 1.3f, bh), "Play again", _buttonStyle)) OpenWgf();
-                if (GUI.Button(new Rect(W * 0.55f, H * 0.5f, bw * 1.3f, bh), Ui.Get("nav.back", "Back"), _buttonStyle)) SetMode(Mode.HcHome);
-                return;
-            }
-
-            var p = _wgfRound[_wgfIndex];
-            GUI.Label(new Rect(W * 0.04f, H * 0.015f, W * 0.6f, H * 0.07f), $"Who goes first?   {_wgfIndex + 1} of {_wgfRound.Count}", _bigStyle);
-            float side = H * 0.62f, sx = W * 0.04f, sy = H * 0.1f;
-            DrawWgfScene(new Rect(sx, sy, side, side), p);
-            // Legend under the picture.
-            string legend = string.Join("\n", p.Actors.Select(WgfPuzzle.Describe));
-            GUI.Label(new Rect(sx, sy + side + H * 0.01f, side + W * 0.1f, H * 0.2f), legend, _smallStyle);
-
-            float rx = sx + side + W * 0.03f, rw = W - rx - W * 0.03f, y = sy;
-            GUI.Label(new Rect(rx, y, rw, H * 0.2f), p.Prompt, _textStyle);
-            y += H * 0.21f;
-            bool answered = _wgfPicked >= 0;
-            float oh = H * 0.095f;
-            for (int i = 0; i < p.Options.Count; i++)
-            {
-                if (answered) GUI.color = i == p.AnswerIndex ? new Color(0.5f, 1f, 0.55f) : i == _wgfPicked ? new Color(1f, 0.5f, 0.45f) : new Color(1f, 1f, 1f, 0.6f);
-                if (GUI.Button(new Rect(rx, y + i * (oh + 6), rw, oh), p.Options[i], _rowStyle) && !answered)
-                {
-                    _wgfPicked = i;
-                    if (i == p.AnswerIndex) _wgfScore++;
-                }
-                GUI.color = Color.white;
-            }
-            y += p.Options.Count * (oh + 6) + H * 0.01f;
-            if (answered)
-            {
-                GUI.Label(new Rect(rx, y, rw, H * 0.17f), (_wgfPicked == p.AnswerIndex ? "Correct. " : "Not quite. ") + p.Reason + (p.HcRule.Length > 0 ? $"  (Highway Code rule {p.HcRule})" : ""), _smallStyle);
-                if (GUI.Button(new Rect(W - bw - W * 0.03f, H - bh - H * 0.03f, bw, bh), _wgfIndex + 1 >= _wgfRound.Count ? "Finish" : "Next", _buttonStyle)) { _wgfIndex++; _wgfPicked = -1; }
-            }
-            if (GUI.Button(new Rect(W * 0.7f, H * 0.015f, W * 0.26f, H * 0.07f), "Exit", _buttonStyle)) SetMode(Mode.HcHome);
-        }
-
         private static Color WgfColour(string id)
         {
             string s = id.ToLowerInvariant();

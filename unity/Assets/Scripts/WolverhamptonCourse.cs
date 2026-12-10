@@ -136,6 +136,22 @@ namespace LToLocal.Game
             return seg?.SpeedLimitMph ?? 30;
         }
 
+        public void GetPedestrians(List<Vec2> into) { into.Clear(); if (_peds != null) foreach (var p in _peds.People) into.Add(p.Position); }
+
+        public bool ReturnToRoad(ref CarState p)
+        {
+            if (!Built.Graph.RecoverToRoad(new Vec2(p.X, p.Z), out var pos, out double h)) return false;
+            p.X = pos.X; p.Z = pos.Z; p.Heading = h; p.SpeedMps = 0; p.SteerAngleRad = 0; p.Reversing = false;
+            return true;
+        }
+
+        public bool KeepOnRoad(ref CarState p)
+        {
+            if (!Built.Graph.ClampToRoad(new Vec2(p.X, p.Z), 2.8, out var c)) return false;
+            p.X = c.X; p.Z = c.Z;
+            return true;
+        }
+
         public bool OutOfBounds(in CarState p)
         {
             Built.Graph.Nearest(new Vec2(p.X, p.Z), out _, out double d);

@@ -35,5 +35,11 @@ namespace LToLocal.Game
         void ShowRecorded(RecordedFrame frame, bool blink);
         /// <summary>Knows where the road goes, so steering help can keep the car in lane and on the turn or exit you signal. Null = no help here.</summary>
         ISteeringGuide? SteeringGuide => null;
+        /// <summary>Keeps the car on the road: if it has gone onto the grass, moves it back to the road edge and returns true. Courses without a road map do not limit it.</summary>
+        bool KeepOnRoad(ref CarState player) => false;
+        /// <summary>Where people on foot are right now (for crash checks). Courses without pedestrians add none.</summary>
+        /// <summary>Puts a car that has been held at the road edge back on the road, in the lane, facing the way traffic goes. False = this course cannot.</summary>
+        bool ReturnToRoad(ref CarState player) => false;
+        void GetPedestrians(List<Vec2> into) => into.Clear();
     }
 }

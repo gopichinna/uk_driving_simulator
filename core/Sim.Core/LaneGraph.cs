@@ -341,6 +341,34 @@ namespace LToLocal.Sim
 
         private readonly List<Segment> _nearest = new List<Segment>();
 
+        /// <summary>
+        /// Keeps a point on the road: when it is further than <paramref name="maxDistance"/> from every lane and junction path (the grass or open ground beside the road),
+        /// <paramref name="clamped"/> is the nearest point that is allowed (on the line from the road to the point, at the limit) and true is returned.
+        /// The limit is measured from lane centrelines, so about 2.8 m keeps the car on the carriageway (lane edge plus a little), not on the pavement or grass.
+        /// </summary>
+        /// <summary>Where to put a car that has strayed off the road: the nearest point on a lane, facing the way traffic goes there.</summary>
+        public bool RecoverToRoad(Vec2 p, out Vec2 position, out double heading)
+        {
+            position = p; heading = 0;
+            var seg = Nearest(p, out double s, out _, lanesOnly: true);
+            if (seg == null) return false;
+            (position, heading) = seg.Path.Sample(s);
+            return true;
+        }
+
+        public bool ClampToRoad(Vec2 p, double maxDistance, out Vec2 clamped)
+        {
+            clamped = p;
+            var seg = Nearest(p, out double s, out double d);
+            if (seg == null || d <= maxDistance) return false;
+            var (q, _) = seg.Path.Sample(s);
+            Vec2 away = p - q;
+            double len = away.Length;
+            if (len < 1e-9) return false;
+            clamped = q + away * (maxDistance / len);
+            return true;
+        }
+
         public static double Angle(double a)
         {
             const double twoPi = 2 * Math.PI;
