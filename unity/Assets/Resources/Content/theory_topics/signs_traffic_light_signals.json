@@ -6,7 +6,7 @@
     {
       "id": "sign_light_red_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Traffic light: steady red) mean?",
+      "question": "What does this traffic light signals sign or marking mean? (#182)",
       "image": "content/countries/gb/signs/light_red.png",
       "options": [
         "Red and amber together also mean stop; green will show next.",
@@ -54,7 +54,7 @@
     {
       "id": "sign_light_red_amber_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Traffic light: red and amber together) mean?",
+      "question": "What does this traffic light signals sign or marking mean? (#183)",
       "image": "content/countries/gb/signs/light_red_amber.png",
       "options": [
         "Red means stop and wait behind the white stop line.",
@@ -100,7 +100,7 @@
     {
       "id": "sign_light_green_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Traffic light: steady green) mean?",
+      "question": "What does this traffic light signals sign or marking mean? (#184)",
       "image": "content/countries/gb/signs/light_green.png",
       "options": [
         "You may go in the direction of the green arrow even if red shows.",
@@ -148,7 +148,7 @@
     {
       "id": "sign_light_amber_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Traffic light: steady amber) mean?",
+      "question": "What does this traffic light signals sign or marking mean? (#185)",
       "image": "content/countries/gb/signs/light_amber.png",
       "options": [
         "Amber means stop unless you are too close to stop safely.",
@@ -194,7 +194,7 @@
     {
       "id": "sign_light_green_arrow_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Green filter arrow) mean?",
+      "question": "What does this traffic light signals sign or marking mean? (#186)",
       "image": "content/countries/gb/signs/light_green_arrow.png",
       "options": [
         "You may go in the direction of the green arrow even if red shows.",
@@ -240,7 +240,7 @@
     {
       "id": "sign_ped_red_man_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Pedestrian signal: red standing figure) mean?",
+      "question": "What does this traffic light signals sign or marking mean? (#187)",
       "image": "content/countries/gb/signs/ped_red_man.png",
       "options": [
         "Pedestrians may cross, after checking that traffic has stopped.",
@@ -286,7 +286,7 @@
     {
       "id": "sign_ped_green_man_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Pedestrian signal: green walking figure) mean?",
+      "question": "What does this traffic light signals sign or marking mean? (#188)",
       "image": "content/countries/gb/signs/ped_green_man.png",
       "options": [
         "Pedestrians must not start crossing the road.",
@@ -334,7 +334,7 @@
     {
       "id": "sign_puffin_wait_box_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Puffin or toucan crossing WAIT box) mean?",
+      "question": "What does this traffic light signals sign or marking mean? (#189)",
       "image": "content/countries/gb/signs/puffin_wait_box.png",
       "options": [
         "Pedestrians must not start crossing the road.",
@@ -380,7 +380,7 @@
     {
       "id": "sign_cycle_traffic_light_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Cycle traffic light aspect) mean?",
+      "question": "What does this traffic light signals sign or marking mean? (#190)",
       "image": "content/countries/gb/signs/cycle_traffic_light.png",
       "options": [
         "Dedicated red, amber, and green cycle-shaped lights for cyclists.",
@@ -428,7 +428,7 @@
     {
       "id": "sign_bus_signal_bar_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Bus priority white bar signal) mean?",
+      "question": "What does this traffic light signals sign or marking mean? (#191)",
       "image": "content/countries/gb/signs/bus_signal_bar.png",
       "options": [
         "Lane reserved for buses, cycles, and taxis during the times shown.",
@@ -469,6 +469,47 @@
       ],
       "hcRule": "Traffic signs",
       "difficulty": 3,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_light_red_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this traffic light signals sign? (#192)",
+      "image": "content/countries/gb/signs/light_red.png",
+      "options": [
+        "Wait behind the line until the green light shows.",
+        "Stop behind the line and wait for green.",
+        "Stop smoothly unless stopping would cause a crash.",
+        "Leave that lane safely. Never pass under Red X."
+      ],
+      "answer": 1,
+      "reason": "Rule 175: Stop behind the line and wait for green.",
+      "ruleIds": [
+        "GB.TL.RED",
+        "GB.TL.NO_TURN_ON_RED"
+      ],
+      "hcRule": "Rule 175",
+      "difficulty": 1,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_light_red_amber_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this traffic light signals sign? (#193)",
+      "image": "content/countries/gb/signs/light_red_amber.png",
+      "options": [
+        "Stop behind the line and wait for green.",
+        "Stop smoothly unless stopping would cause a crash.",
+        "Check the junction is clear and watch for pedestrians before going.",
+        "Wait behind the line until the green light shows."
+      ],
+      "answer": 3,
+      "reason": "Rule 175: Wait behind the line until the green light shows.",
+      "ruleIds": [
+        "GB.TL.RED_AMBER"
+      ],
+      "hcRule": "Rule 175",
+      "difficulty": 1,
       "topic": "road_and_traffic_signs"
     }
   ]

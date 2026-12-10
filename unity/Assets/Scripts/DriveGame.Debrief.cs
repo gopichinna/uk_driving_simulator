@@ -11,7 +11,7 @@ namespace LToLocal.Game
     /// </summary>
     public sealed partial class DriveGame
     {
-        private enum Mode { Driving, Debrief, Replay, Settings, LessonMenu, LearnCard, ScenarioDone, Quiz, LessonDone, TheoryMenu, Theory, TheoryReview, TheoryResult, TheoryWrong, RulesList, RuleCard, Help, TextPage, FirstRun, SignsHome, SignList, SignCard, TestSheet, HazardMenu, HazardPlay, HazardResult, PreTest, Flash, HcHome, HcList, HcRule, KnowledgeList, PracticeNext, SignDriveList, SignDriveResult, Stopping, Wgf, HazardTestResult, Today, HazardGuide, MyProgress, Achievements, Paywall }
+        private enum Mode { Driving, Debrief, Replay, Settings, LessonMenu, LearnCard, ScenarioDone, Quiz, LessonDone, TheoryMenu, Theory, TheoryReview, TheoryResult, TheoryWrong, RulesList, RuleCard, Help, TextPage, FirstRun, SignsHome, SignList, SignCard, TestSheet, HazardMenu, HazardPlay, HazardResult, PreTest, Flash, HcHome, HcList, HcRule, KnowledgeList, PracticeNext, SignDriveList, SignDriveResult, Stopping, Wgf, HazardTestResult, Today, HazardGuide, MyProgress, Achievements, Paywall, Glossary, FreeDriveEnded, History, Home, Category }
         private Mode _mode = Mode.Driving;
 
         private readonly DriveRecorder _recorder = new DriveRecorder();
@@ -185,6 +185,11 @@ namespace LToLocal.Game
                 case Mode.KnowledgeList: DrawKnowledgeList(W, H); break;
                 case Mode.PracticeNext: DrawPracticeNext(W, H); break;
                 case Mode.Stopping: DrawStopping(W, H); break;
+                case Mode.Glossary: DrawGlossary(W, H); break;
+                case Mode.FreeDriveEnded: DrawFreeDriveEnded(W, H); break;
+                case Mode.History: DrawHistory(W, H); break;
+                case Mode.Home: DrawHome(W, H); break;
+                case Mode.Category: DrawCategory(W, H); break;
                 case Mode.Wgf: DrawWgf(W, H); break;
                 case Mode.SignDriveList: DrawSignDriveList(W, H); break;
                 case Mode.SignDriveResult: DrawSignDriveResult(W, H); break;
@@ -215,33 +220,39 @@ namespace LToLocal.Game
 
         private void DrawDebrief(float W, float H)
         {
-            Fill(new Rect(0, 0, W, H), new Color(0.05f, 0.06f, 0.08f, 0.92f));
-            float x = W * 0.08f, w = W * 0.84f, y = H * 0.04f;
+            KitBackground(W, H);
+            float x = W * 0.05f, w = W * 0.9f;
             var s = _summary;
 
-            GUI.Label(new Rect(x, y, w * 0.6f, H * 0.08f), _mockDebrief ? "Mock test result" : Ui.Get("debrief.title", "Drive debrief"), _bigStyle);
-            GUI.color = s.Passed ? new Color(0.4f, 1f, 0.7f) : new Color(1f, 0.45f, 0.4f);
-            GUI.Label(new Rect(x + w * 0.6f, y, w * 0.4f, H * 0.08f), s.Passed ? Ui.Get("debrief.result.pass", "Practice pass") : Ui.Get("debrief.result.fail", "Practice fail"), _bigStyle);
-            GUI.color = Color.white;
-            y += H * 0.085f;
+            // Title band with the result on the right.
+            Fill(new Rect(0, 0, W, H * 0.13f), new Color(0.06f, 0.11f, 0.22f));
+            Fill(new Rect(0, H * 0.13f - 3f, W, 3f), Teal);
+            GUI.Label(new Rect(x, 0, w * 0.6f, H * 0.13f), _mockDebrief ? "Mock test result" : Ui.Get("debrief.title", "Drive debrief"), KitText(H, 0.06f, Color.white, true));
+            var res = new Rect(W - x - W * 0.24f, H * 0.025f, W * 0.24f, H * 0.08f);
+            Color rc = s.Passed ? new Color(0.15f, 0.7f, 0.4f) : new Color(0.8f, 0.25f, 0.3f);
+            KitTint(res, rc, rc * 0.75f, H);
+            GUI.Label(res, s.Passed ? Ui.Get("debrief.result.pass", "Practice pass") : Ui.Get("debrief.result.fail", "Practice fail"), KitText(H, 0.034f, Color.white, true, TextAnchor.MiddleCenter));
 
-            string counts = string.Join("   ·   ", new[]
+            // Four count tiles.
+            string[] tl = { "Driving faults", "Serious faults", "Dangerous faults", "Good points" };
+            int[] tn = { s.Driving, s.Serious, s.Dangerous, s.Good };
+            Color[] tc = { new Color(0.85f, 0.6f, 0.1f), new Color(0.85f, 0.4f, 0.1f), new Color(0.8f, 0.2f, 0.3f), new Color(0.15f, 0.65f, 0.4f) };
+            float tw = (w - 3 * w * 0.014f) / 4f;
+            for (int i = 0; i < 4; i++)
             {
-                Ui.Get("debrief.count.driving", "{count} driving faults", ("count", s.Driving)),
-                Ui.Get("debrief.count.serious", "{count} serious faults", ("count", s.Serious)),
-                Ui.Get("debrief.count.dangerous", "{count} dangerous faults", ("count", s.Dangerous)),
-                Ui.Get("debrief.count.good", "{count} good points", ("count", s.Good)),
-            });
-            GUI.Label(new Rect(x, y, w, H * 0.05f), counts, _textStyle);
-            y += H * 0.05f;
-            GUI.Label(new Rect(x, y, w, H * 0.05f), (s.Passed ? Marking.PassSummary : Marking.FailSummary) + " " + Ui.Get("debrief.result.note", "Practice feedback only."), _smallStyle);
-            y += H * 0.07f;
+                var tr = new Rect(x + i * (tw + w * 0.014f), H * 0.16f, tw, H * 0.1f);
+                KitTint(tr, tc[i], tc[i] * 0.7f, H);
+                GUI.Label(new Rect(tr.x + tr.height * 0.3f, tr.y, tr.height, tr.height), tn[i].ToString(), KitText(H, 0.06f, Color.white, true, TextAnchor.MiddleLeft));
+                GUI.Label(new Rect(tr.x + tr.height * 1.2f, tr.y, tr.width - tr.height * 1.2f, tr.height), tl[i], KitText(H, 0.028f, Color.white, false, TextAnchor.MiddleLeft, true));
+            }
+            GUI.Label(new Rect(x, H * 0.275f, w, H * 0.05f), (s.Passed ? Marking.PassSummary : Marking.FailSummary) + " " + Ui.Get("debrief.result.note", "Practice feedback only."), KitText(H, 0.026f, new Color(1f, 1f, 1f, 0.75f), false, TextAnchor.MiddleLeft, true));
 
-            float listH = H * 0.62f;
+            float y = H * 0.34f, listH = H * 0.44f;
             var view = new Rect(x, y, w, listH);
             if (s.Groups.Count == 0)
             {
-                GUI.Label(view, Ui.Get("debrief.no_faults", "No faults recorded on this drive."), _textStyle);
+                KitCard(view, H);
+                GUI.Label(view, Ui.Get("debrief.no_faults", "No faults recorded on this drive."), KitText(H, 0.038f, Color.white, true, TextAnchor.MiddleCenter));
             }
             else
             {
@@ -253,9 +264,7 @@ namespace LToLocal.Game
                 foreach (var g in s.Groups)
                 {
                     string title = Rules.For(g.RuleId)?.Title;
-                    GUI.color = SeverityColour(g.Worst);
-                    GUI.Label(new Rect(0, cy, w - 30, headH), $"{(string.IsNullOrEmpty(title) ? g.RuleId : title)}  ({SeverityWord(g.Worst)})", _textStyle);
-                    GUI.color = Color.white;
+                    GUI.Label(new Rect(0, cy, w - 30, headH), $"{(string.IsNullOrEmpty(title) ? ReadableRuleId(g.RuleId) : title)}  ({SeverityWord(g.Worst)})", KitText(H, 0.036f, SeverityColour(g.Worst), true, TextAnchor.MiddleLeft));
                     cy += headH;
                     var card = Explainers.For(g.RuleId);
                     if (card != null)
@@ -265,42 +274,44 @@ namespace LToLocal.Game
                         string text = $"{card.Rule} Why: {card.Why} Common mistake: {card.Mistake}"
                             + (note.Length > 0 ? $" Why this one counted as {SeverityWord(g.Worst).ToLower()}: {note}" : "")
                             + (card.Tip.Length > 0 ? $" Next time: {card.Tip}" : "");
-                        GUI.Label(new Rect(H * 0.03f, cy, w - 30 - H * 0.03f, H * 0.16f), text, _smallStyle);
+                        GUI.Label(new Rect(H * 0.03f, cy, w - 30 - H * 0.03f, H * 0.16f), text, KitText(H, 0.024f, new Color(1f, 1f, 1f, 0.8f), false, TextAnchor.UpperLeft, true));
                         cy += H * 0.16f;
                     }
                     foreach (var e in g.Faults)
                     {
-                        if (GUI.Button(new Rect(H * 0.03f, cy, w - 30 - H * 0.03f, rowH), $"{Clock(e.Time)}   {SeverityWord(e.Severity)}: {e.Message}", _rowStyle))
-                            StartReplay(e);
+                        var rr = new Rect(H * 0.03f, cy, w - 30 - H * 0.03f, rowH);
+                        KitCard(rr, H);
+                        GUI.Label(new Rect(rr.x + 16, rr.y, rr.width - 90, rr.height), $"{Clock(e.Time)}   {SeverityWord(e.Severity)}: {e.Message}", KitText(H, 0.026f, Color.white, false, TextAnchor.MiddleLeft, true));
+                        KitIcon(new Rect(rr.xMax - H * 0.06f, rr.y + rr.height * 0.25f, rr.height * 0.5f, rr.height * 0.5f), "play", Teal);
+                        if (GUI.Button(rr, GUIContent.none, GUIStyle.none)) StartReplay(e);
                         cy += rowH + 4;
                     }
                     cy += 8;
                 }
                 GUI.EndScrollView();
-                GUI.Label(new Rect(x, y + listH, w, H * 0.05f), Ui.Get("debrief.tap_to_replay", "Tap any fault to watch a replay."), _smallStyle);
+                GUI.Label(new Rect(x, y + listH, w, H * 0.045f), Ui.Get("debrief.tap_to_replay", "Tap any fault to watch a replay."), KitText(H, 0.024f, new Color(1f, 1f, 1f, 0.7f), false, TextAnchor.MiddleLeft));
             }
 
-            float bw = W * 0.2f, bh = H * 0.09f, by = H - bh - H * 0.03f;
+            float bw = W * 0.2f, bh = H * 0.09f, by = H - bh - H * 0.025f;
             if (_mockDebrief && s.Passed)
-            {
-                GUI.color = new Color(0.5f, 1f, 0.6f);
-                GUI.Label(new Rect(x, by - H * 0.07f, w, H * 0.06f), "You earned the Full Licence (practice) badge. Book your real test when your instructor agrees.", _smallStyle);
-                GUI.color = Color.white;
-            }
+                GUI.Label(new Rect(x, by - H * 0.06f, w, H * 0.05f), "You earned the Full Licence (practice) badge. Book your real test when your instructor agrees.", KitText(H, 0.026f, new Color(0.5f, 1f, 0.6f), true, TextAnchor.MiddleLeft));
             if (_debriefReturn != Mode.Driving)
             {
-                if (GUI.Button(new Rect(W * 0.5f - bw / 2, by, bw, bh), Ui.Get("nav.back", "Back"), _buttonStyle)) SetMode(_debriefReturn);
+                if (KitButton(new Rect(W * 0.5f - bw / 2, by, bw, bh), Ui.Get("nav.back", "Back"), H, true, "back")) SetMode(_debriefReturn);
                 return;
             }
             if (_mockDebrief)
             {
-                if (GUI.Button(new Rect(W * 0.5f - bw * 1.6f, by, bw, bh), "Result sheet", _buttonStyle)) OpenTestSheet();
-                if (GUI.Button(new Rect(W * 0.5f - bw / 2, by, bw, bh), Ui.Get("nav.back_to_lessons", "Back to lessons"), _buttonStyle)) { _mockDebrief = false; LessonSession.End(); SetMode(Mode.Driving); ResetDrive(); OpenLessonMenu(); }
+                if (KitButton(new Rect(W * 0.5f - bw * 1.6f, by, bw, bh), "Result sheet", H, false)) OpenTestSheet();
+                if (KitButton(new Rect(W * 0.5f - bw / 2, by, bw, bh), Ui.Get("nav.back_to_lessons", "Back to lessons"), H, true, "back")) { _mockDebrief = false; LessonSession.End(); SetMode(Mode.Driving); ResetDrive(); OpenLessonMenu(); }
+                if (KitButton(new Rect(W * 0.5f + bw * 0.6f, by, bw, bh), "Learn to Drive", H, false)) { _mockDebrief = false; LessonSession.End(); SetMode(Mode.Driving); ResetDrive(); OpenCategory("drive"); }
                 return;
             }
-            if (_summary.Groups.Count > 0 && GUI.Button(new Rect(W * 0.5f - bw * 2.1f, by, bw, bh), "Practise next", _buttonStyle)) OpenPracticeNext(Mode.Debrief);
-            if (GUI.Button(new Rect(W * 0.5f - bw - W * 0.01f, by, bw, bh), Ui.Get("debrief.drive_again", "Drive again"), _buttonStyle)) { SetMode(Mode.Driving); ResetDrive(); }
-            if (GUI.Button(new Rect(W * 0.5f + W * 0.01f, by, bw, bh), Ui.Get("debrief.keep_driving", "Keep driving"), _buttonStyle)) SetMode(Mode.Driving);
+            if (_summary.Groups.Count > 0 && KitButton(new Rect(W * 0.5f - bw * 2.1f, by, bw, bh), "Practise next", H, false)) OpenPracticeNext(Mode.Debrief);
+            GUI.Label(new Rect(W * 0.1f, by - H * 0.06f, W * 0.8f, H * 0.05f), "Start again puts the car back at the start with fresh results. Keep driving carries on from where you are.", KitText(H, 0.024f, new Color(1f, 1f, 1f, 0.7f), false, TextAnchor.MiddleCenter));
+            if (KitButton(new Rect(W * 0.5f - bw - W * 0.01f, by, bw, bh), "Start again", H, true, "play")) { SetMode(Mode.Driving); ResetDrive(); }
+            if (KitButton(new Rect(W * 0.5f + W * 0.01f, by, bw, bh), Ui.Get("debrief.keep_driving", "Keep driving"), H, false)) SetMode(Mode.Driving);
+            if (KitButton(new Rect(W * 0.5f + bw + W * 0.03f, by, bw, bh), "Learn to Drive", H, false)) { LessonSession.End(); _director = null; _nav = null; SetMode(Mode.Driving); ResetDrive(); OpenCategory("drive"); }
         }
 
         private void DrawReplay(float W, float H)
@@ -310,7 +321,7 @@ namespace LToLocal.Game
             float x = W * 0.05f, w = W * 0.9f, y = H * 0.03f, h = H * 0.3f;
             Fill(new Rect(x - 10, y - 6, w + 20, h), new Color(0.05f, 0.06f, 0.08f, 0.82f));
             GUI.color = SeverityColour(e.Severity);
-            GUI.Label(new Rect(x, y, w, H * 0.06f), $"{SeverityWord(e.Severity)}: {(text != null && text.Title.Length > 0 ? text.Title : e.RuleId)}", _textStyle);
+            GUI.Label(new Rect(x, y, w, H * 0.06f), $"{SeverityWord(e.Severity)}: {(text != null && text.Title.Length > 0 ? text.Title : ReadableRuleId(e.RuleId))}", _textStyle);
             GUI.color = Color.white;
             GUI.Label(new Rect(x, y + H * 0.06f, w, H * 0.09f), e.Message, _textStyle);
             if (text != null)
@@ -334,78 +345,6 @@ namespace LToLocal.Game
             set { PlayerPrefs.SetInt(AssistKey, (int)value); PlayerPrefs.Save(); }
         }
 
-        private void DrawSettings(float W, float H)
-        {
-            Fill(new Rect(0, 0, W, H), new Color(0.05f, 0.06f, 0.08f, 0.92f));
-            float x = W * 0.15f, w = W * 0.7f, y = H * 0.06f;
-            GUI.Label(new Rect(x, y, w, H * 0.08f), Ui.Get("settings.title", "Settings"), _bigStyle);
-            y += H * 0.11f;
-
-            float sens = TouchControls.SteeringSensitivity;
-            GUI.Label(new Rect(x, y, w, H * 0.06f), $"{Ui.Get("settings.steering.label", "Steering sensitivity")}: {Mathf.RoundToInt(sens * 100)}%", _textStyle);
-            y += H * 0.065f;
-            var thumb = GUI.skin.horizontalSliderThumb;
-            float oldW = thumb.fixedWidth, oldH = thumb.fixedHeight;
-            thumb.fixedWidth = H * 0.07f;
-            thumb.fixedHeight = H * 0.07f;
-            var slider = GUI.skin.horizontalSlider;
-            float oldSH = slider.fixedHeight;
-            slider.fixedHeight = H * 0.07f;
-            float v = GUI.HorizontalSlider(new Rect(x, y, w, H * 0.07f), sens, 0.3f, 1.5f);
-            thumb.fixedWidth = oldW; thumb.fixedHeight = oldH; slider.fixedHeight = oldSH;
-            v = Mathf.Round(v * 20f) / 20f; // 5% steps
-            if (!Mathf.Approximately(v, sens)) TouchControls.SteeringSensitivity = v;
-            y += H * 0.08f;
-            GUI.Label(new Rect(x, y, w, H * 0.075f), Ui.Get("settings.steering.hint", "Higher values make steering react faster.") + " (60% is the default.) " + Ui.Get("settings.units.hint", "UK roads use mph (30 mph ≈ 48 km/h)."), _smallStyle);
-            y += H * 0.075f;
-
-            float tw = (w - 3 * W * 0.02f) / 4f, th = H * 0.08f;
-            if (GUI.Button(new Rect(x, y, tw, th), SoundOn ? Ui.Get("debrief.sounds_on", "Sounds: on") : "Sounds: off", _buttonStyle)) { SoundOn = !SoundOn; ApplySoundSetting(); }
-            if (GUI.Button(new Rect(x + tw + W * 0.02f, y, tw, th), VoiceOn ? Ui.Get("debrief.coach_voice_on", "Coach voice: on") : "Coach voice: off", _buttonStyle)) VoiceOn = !VoiceOn;
-            string help = AssistSetting == AssistLevel.Full ? "full" : AssistSetting == AssistLevel.Light ? "light" : "off";
-            if (GUI.Button(new Rect(x + 2 * (tw + W * 0.02f), y, tw, th), $"Steering help: {help}", _buttonStyle))
-                AssistSetting = AssistSetting == AssistLevel.Full ? AssistLevel.Light : AssistSetting == AssistLevel.Light ? AssistLevel.Off : AssistLevel.Full;
-            if (GUI.Button(new Rect(x + 3 * (tw + W * 0.02f), y, tw, th), TouchControls.SteerWithButtons ? "Steering: buttons" : "Steering: wheel", _buttonStyle))
-                TouchControls.SteerWithButtons = !TouchControls.SteerWithButtons;
-            y += th + H * 0.025f;
-
-            float bw = W * 0.26f, bh = H * 0.08f;
-            // Testing switch for the lesson menu (on while the game is in beta).
-            if (GUI.Button(new Rect(x + bw * 2f + W * 0.04f, y, tw * 1.5f, bh), LessonSession.UnlockAll ? Ui.Get("debrief.unlock_all_lessons_on", "Unlock all lessons: on") : "Unlock all lessons: off", _buttonStyle))
-                LessonSession.UnlockAll = !LessonSession.UnlockAll;
-            string resetLabel = _confirmReset ? Ui.Get("settings.reset_progress.confirm", "Clear all saved progress?") : Ui.Get("settings.reset_progress.label", "Reset progress");
-            if (GUI.Button(new Rect(x, y, bw * (_confirmReset ? 2f : 1f), bh), resetLabel, _buttonStyle))
-            {
-                if (_confirmReset) { ResetProgress(); _confirmReset = false; }
-                else _confirmReset = true;
-            }
-
-            // Three columns of equal buttons, two rows.
-            float colW = (w - 2 * W * 0.02f) / 3f;
-            float colX(int k) => x + k * (colW + W * 0.02f);
-            float row1 = y + bh + H * 0.02f, row2 = row1 + bh * 0.9f + H * 0.015f;
-            if (GUI.Button(new Rect(colX(0), row1, colW, bh * 0.9f), Ui.Get("settings.copy_bug_report", "Copy bug report"), _buttonStyle)) CopyBugReport();
-            if (GUI.Button(new Rect(colX(1), row1, colW, bh * 0.9f), Ui.Get("settings.how_to_play", "How to play"), _buttonStyle)) { _helpPage = 0; SetMode(Mode.Help); }
-            if (GUI.Button(new Rect(colX(2), row1, colW, bh * 0.9f), Ui.Get("settings.whats_new", "What's new"), _buttonStyle))
-                OpenTextPage(Ui.Get("settings.whats_new", "What's new"), ResourceText("Content/changelog"), Mode.Settings);
-            if (GUI.Button(new Rect(colX(0), row2, colW, bh * 0.9f), Ui.Get("settings.credits", "Credits"), _buttonStyle)) OpenCredits();
-            int coach = PlayerPrefs.GetInt("coach_level", (int)CoachLevel.Full);
-            if (GUI.Button(new Rect(colX(1), row2, colW, bh * 0.9f), coach == 2 ? "Coach hints: adaptive" : coach == 1 ? "Coach hints: light" : "Coach hints: off", _buttonStyle))
-            {
-                PlayerPrefs.SetInt("coach_level", (coach + 2) % 3);   // full (2) to light (1) to off (0) and round again
-                PlayerPrefs.Save();
-            }
-            if (GUI.Button(new Rect(colX(2), row2, colW, bh * 0.9f), MirrorRig.MirrorsOn ? "Mirrors: on" : "Mirrors: off", _buttonStyle)) MirrorRig.MirrorsOn = !MirrorRig.MirrorsOn;
-            if (GUI.Button(new Rect(colX(0), row2 + bh * 0.9f + H * 0.015f, colW, bh * 0.9f), "Text size: " + UiScale.LevelName, _buttonStyle)) UiScale.Cycle();
-            if (GUI.Button(new Rect(colX(1), row2 + bh * 0.9f + H * 0.015f, colW, bh * 0.9f), TouchControls.LeftHanded ? "Controls: left-handed" : "Controls: right-handed", _buttonStyle)) TouchControls.LeftHanded = !TouchControls.LeftHanded;
-            if (_bugReportStatus.Length > 0) GUI.Label(new Rect(colX(2), row2 + bh * 0.9f + H * 0.015f, colW, bh * 0.9f), _bugReportStatus, _smallStyle);
-
-            // Close is a cross at the top right, clear of the rows of buttons.
-            var closeStyle = new GUIStyle(_buttonStyle) { fontSize = Mathf.RoundToInt(H * 0.06f) };
-            if (GUI.Button(new Rect(W - W * 0.02f - H * 0.12f, H * 0.03f, H * 0.12f, H * 0.12f), "X", closeStyle))
-                SetMode(Mode.Driving);
-        }
-
         /// <summary>Clears saved progress (everything except settings). Lessons will store progress under "progress_" keys.</summary>
         private static void ResetProgress()
         {
@@ -413,7 +352,16 @@ namespace LToLocal.Game
             float sens = TouchControls.SteeringSensitivity;
             bool sound = SoundOn, voice = VoiceOn;
             var assist = AssistSetting;
+            // What must survive a reset: the purchase (a paying learner must never lose the Full Licence) and every setting.
+            string[] keepInts = { LocalPurchaseProvider.Key, "text_size", "left_handed", "steer_buttons", "mirrors_on", "haptics", "setting_unlock_all", "subtitles", "experience", "daily_budget_min", "save_version", "coach_level" };
+            var kept = new System.Collections.Generic.Dictionary<string, int>();
+            foreach (var k in keepInts) if (PlayerPrefs.HasKey(k)) kept[k] = PlayerPrefs.GetInt(k);
+            string learningTimeKept = PlayerPrefs.GetString("learning_time", "");
+            string freeDriveUsed = PlayerPrefs.GetString("free_drive", "");   // a reset must not give back today's free drive minutes
             PlayerPrefs.DeleteAll();
+            foreach (var kv in kept) PlayerPrefs.SetInt(kv.Key, kv.Value);
+            if (freeDriveUsed.Length > 0) PlayerPrefs.SetString("free_drive", freeDriveUsed);
+            if (learningTimeKept.Length > 0) PlayerPrefs.SetString("learning_time", learningTimeKept);   // time spent is not progress: a reset keeps it
             AssistSetting = assist;
             TouchControls.SteeringSensitivity = sens;
             SoundOn = sound;

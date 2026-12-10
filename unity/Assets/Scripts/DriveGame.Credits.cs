@@ -13,6 +13,9 @@ Map data © OpenStreetMap contributors, available under the Open Database Licenc
 ## Highway Code
 The rules taught here come from the Highway Code. It contains public sector information licensed under the Open Government Licence v3.0.
 
+## Road signs
+Traffic sign images: © Crown copyright, licensed under the Open Government Licence v3.0 (Department for Transport).
+
 ## Coach voice
 The coach voice is generated with Piper (MIT licence) using the en_GB-cori-medium voice (CC BY 4.0). The voice was trained on the Hi-Fi TTS dataset (NVIDIA, OpenSLR 109), made from LibriVox recordings read by Cori Samuel.
 

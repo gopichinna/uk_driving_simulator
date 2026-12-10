@@ -26,8 +26,24 @@ namespace LToLocal.Game
                 if (_signs != null) return _signs;
                 string json = ResourceText("Content/signs");
                 _signs = json.Length == 0 ? SignCatalogue.Empty : SignCatalogue.FromJson(json, ResourceText("Content/sign_groups"));
+                try
+                {
+                    var keys = LToLocal.Sim.MiniJson.Obj(LToLocal.Sim.MiniJson.Parse(ResourceText("Content/sign_image_keys")));
+                    foreach (var sg in _signs.Signs) if (keys.TryGetValue(sg.Image, out var k) && k is string ks) sg.ImageKey = ks;
+                }
+                catch (System.Exception) { /* without fingerprints, signs that use the same picture file are still kept apart */ }
                 return _signs;
             }
+        }
+
+        /// <summary>Search results: everyone sees the signs of the free groups; the Full Licence searches all 307.</summary>
+        private List<SignInfo> SearchableSigns(SignCatalogue cat, string query)
+        {
+            var found = cat.Search(query);
+            if (Ent.Everything) return found;
+            var free = new HashSet<string>();
+            for (int i = 0; i < cat.Groups.Count; i++) if (Ent.CanOpenSignGroup(i)) foreach (var id in cat.Groups[i].SignIds) free.Add(id);
+            return found.Where(sg => free.Contains(sg.Id)).ToList();
         }
 
         private void OpenSigns()
@@ -61,34 +77,39 @@ namespace LToLocal.Game
                 y += H * 0.055f;
                 _signSearch = GUI.TextField(new Rect(x, y, w * 0.6f, H * 0.075f), _signSearch, _textStyle);
                 if (GUI.Button(new Rect(x + w * 0.62f, y, w * 0.38f, H * 0.075f), "Search", _buttonStyle) && _signSearch.Trim().Length > 0)
-                    OpenSignList($"Search: {_signSearch.Trim()}", cat.Search(_signSearch));
+                    OpenSignList($"Search: {_signSearch.Trim()}", SearchableSigns(cat, _signSearch));
                 y += H * 0.09f;
 
-                var rows = new List<(string title, string sub, System.Func<List<SignInfo>> list)>();
+                var rows = new List<(string title, string sub, System.Func<List<SignInfo>> list, bool locked)>();
                 int drivesRow = SignDrives.Count > 0 ? 1 : 0;
+                int groupIndex = 0;
                 foreach (var g in cat.Groups)
                 {
                     var grp = g;
-                    rows.Add((g.Title, $"{g.SignIds.Count} signs" + (g.Summary.Length > 0 ? " · " + g.Summary : ""), () => cat.InGroup(grp)));
+                    rows.Add((g.Title, $"{g.SignIds.Count} signs" + (g.Summary.Length > 0 ? " · " + g.Summary : ""), () => cat.InGroup(grp), !Ent.CanOpenSignGroup(groupIndex)));
+                    groupIndex++;
                 }
+                var lookalikes = cat.Signs.Where(sg => sg.ConfusedWith.Count > 0).ToList();   // the signs people mix up: "Quiz these signs" asks them with their look-alikes as the wrong answers
+                if (lookalikes.Count >= 4) rows.Insert(0, ("Look-alike signs", $"{lookalikes.Count} signs · tell apart the ones that are easy to mix up", () => lookalikes, !Ent.Everything));
                 if (rows.Count == 0)
                     foreach (var c in cat.Categories)
                     {
                         var category = c;
-                        rows.Add((c, $"{cat.InCategory(c).Count} signs", () => cat.InCategory(category)));
+                        rows.Add((c, $"{cat.InCategory(c).Count} signs", () => cat.InCategory(category), false));
                     }
 
                 float rowH = H * 0.1f;
                 var view = new Rect(x, y, w, H * 0.86f - y);
                 _touchScrollRect = view;
                 _signsScroll = GUI.BeginScrollView(view, _signsScroll, new Rect(0, 0, w - 30, (rows.Count + drivesRow) * (rowH + 6)));
-                if (drivesRow == 1 && GUI.Button(new Rect(0, 0, w - 30, rowH), $"Sign drives     {SignDrives.Count} short drives: learn signs where you meet them", _rowStyle) && !_scrollBlock) OpenSignDrives();
+                if (drivesRow == 1 && GUI.Button(new Rect(0, 0, w - 30, rowH), $"Sign drives     {SignDrives.Count} short drives: learn signs where you meet them", _rowStyle) && !_scrollBlock) OpenSignDrives(() => SetMode(Mode.SignsHome));
                 for (int i = 0; i < rows.Count; i++)
-                    if (GUI.Button(new Rect(0, (i + drivesRow) * (rowH + 6), w - 30, rowH), $"{rows[i].title}\n{rows[i].sub}", _rowStyle) && !_scrollBlock) OpenSignList(rows[i].title, rows[i].list());
+                    if (GUI.Button(new Rect(0, (i + drivesRow) * (rowH + 6), w - 30, rowH), rows[i].locked ? $"{rows[i].title}\nFull Licence" : $"{rows[i].title}\n{rows[i].sub}", _rowStyle) && !_scrollBlock)
+                    { if (rows[i].locked) OpenPaywall(); else OpenSignList(rows[i].title, rows[i].list()); }
                 GUI.EndScrollView();
             }
             float bw = W * 0.22f, bh = H * 0.09f;
-            if (GUI.Button(new Rect(W * 0.5f - bw / 2, H - bh - H * 0.03f, bw, bh), Ui.Get("nav.back", "Back"), _buttonStyle)) OpenLessonMenu();
+            if (GUI.Button(new Rect(W * 0.5f - bw / 2, H - bh - H * 0.03f, bw, bh), Ui.Get("nav.back", "Back"), _buttonStyle)) OpenHome();
         }
 
         private string _signQuizGroup = "";

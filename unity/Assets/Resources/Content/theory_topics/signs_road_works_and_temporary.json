@@ -6,7 +6,7 @@
     {
       "id": "sign_road_works_ahead_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Road works ahead) mean?",
+      "question": "What does this road works sign or marking mean? (#157)",
       "image": "content/countries/gb/signs/road_works_ahead.png",
       "options": [
         "Freshly laid loose stones can cause skids or chip windscreens.",
@@ -54,7 +54,7 @@
     {
       "id": "sign_loose_chippings_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Loose chippings on road) mean?",
+      "question": "What does this road works sign or marking mean? (#158)",
       "image": "content/countries/gb/signs/loose_chippings.png",
       "options": [
         "The road surface may be slippery, especially when wet or icy.",
@@ -102,7 +102,7 @@
     {
       "id": "sign_temp_lane_closure_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Temporary lane closure ahead) mean?",
+      "question": "What does this road works sign or marking mean? (#159)",
       "image": "content/countries/gb/signs/temp_lane_closure.png",
       "options": [
         "White-on-red or black-on-white T-bar shows one lane ends ahead.",
@@ -150,7 +150,7 @@
     {
       "id": "sign_contraflow_ahead_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Contraflow ahead) mean?",
+      "question": "What does this road works sign or marking mean? (#160)",
       "image": "content/countries/gb/signs/contraflow_ahead.png",
       "options": [
         "A one-way street ends and two-way traffic begins ahead.",
@@ -198,7 +198,7 @@
     {
       "id": "sign_road_closed_ahead_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Road ahead closed) mean?",
+      "question": "What does this road works sign or marking mean? (#161)",
       "image": "content/countries/gb/signs/road_closed_ahead.png",
       "options": [
         "The road ahead is closed to traffic.",
@@ -244,7 +244,7 @@
     {
       "id": "sign_temp_max_speed_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Temporary maximum speed advisory) mean?",
+      "question": "What does this road works sign or marking mean? (#162)",
       "image": "content/countries/gb/signs/temp_max_speed.png",
       "options": [
         "Temporary speed limit or advisory speed through road works.",
@@ -290,7 +290,7 @@
     {
       "id": "sign_temp_uneven_surface_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Temporary uneven road surface) mean?",
+      "question": "What does this road works sign or marking mean? (#163)",
       "image": "content/countries/gb/signs/temp_uneven_surface.png",
       "options": [
         "The road surface ahead is bumpy or dips sharply.",
@@ -336,7 +336,7 @@
     {
       "id": "sign_temp_ramp_ahead_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Temporary ramp ahead) mean?",
+      "question": "What does this road works sign or marking mean? (#164)",
       "image": "content/countries/gb/signs/temp_ramp_ahead.png",
       "options": [
         "Speed humps or raised tables lie across the road ahead.",
@@ -382,7 +382,7 @@
     {
       "id": "sign_works_traffic_exit_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Works traffic crossing or exiting) mean?",
+      "question": "What does this road works sign or marking mean? (#165)",
       "image": "content/countries/gb/signs/works_traffic_exit.png",
       "options": [
         "People are working on or beside the road ahead.",
@@ -428,7 +428,7 @@
     {
       "id": "sign_convoy_no_overtaking_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Convoy vehicle: do not overtake) mean?",
+      "question": "What does this road works sign or marking mean? (#166)",
       "image": "content/countries/gb/signs/convoy_no_overtaking.png",
       "options": [
         "You must not overtake moving motor vehicles past this sign.",
@@ -476,7 +476,7 @@
     {
       "id": "sign_diversion_arrow_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Diversion route direction arrow) mean?",
+      "question": "What does this road works sign or marking mean? (#167)",
       "image": "content/countries/gb/signs/diversion_arrow.png",
       "options": [
         "Shows the temporary diversion route around closed roads.",
@@ -522,7 +522,7 @@
     {
       "id": "sign_temp_keep_right_chevron_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Temporary keep right / left chevron) mean?",
+      "question": "What does this road works sign or marking mean? (#168)",
       "image": "content/countries/gb/signs/temp_keep_right_chevron.png",
       "options": [
         "You must pass to the right of this bollard or roadworks.",
@@ -563,6 +563,27 @@
       ],
       "hcRule": "Rule 288",
       "difficulty": 2,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_road_works_ahead_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this road works sign? (#169)",
+      "image": "content/countries/gb/signs/road_works_ahead.png",
+      "options": [
+        "Slow down and leave extra space behind the vehicle ahead.",
+        "Slow down, obey temporary signs, and watch for workers.",
+        "Use all lanes up to the merge point, then merge in turn.",
+        "Slow down and leave plenty of room when passing."
+      ],
+      "answer": 1,
+      "reason": "Rule 288: Slow down, obey temporary signs, and watch for workers.",
+      "ruleIds": [
+        "GB.SPD.WORKS_TEMP",
+        "GB.WRK.WORKS_VEHICLE"
+      ],
+      "hcRule": "Rule 288",
+      "difficulty": 1,
       "topic": "road_and_traffic_signs"
     }
   ]

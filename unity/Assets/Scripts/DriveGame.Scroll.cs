@@ -38,12 +38,17 @@ namespace LToLocal.Game
             if (m == Mode.HcRule) return ref _hcRuleScroll;
             if (m == Mode.KnowledgeList) return ref _kcScroll;
             if (m == Mode.SignList) return ref _signListScroll;
+            if (m == Mode.Glossary) return ref _glossScroll;
+            if (m == Mode.History) return ref _historyScroll;
+            if (m == Mode.LearnCard) return ref _learnScroll;
+            if (m == Mode.Settings) return ref _settingsScroll;
+            if (m == Mode.Category) return ref _categoryScroll;
             return ref _noScroll;
         }
 
         private void UpdateTouchScroll()
         {
-            if (_mode != Mode.LessonMenu && _mode != Mode.TheoryMenu && _mode != Mode.RulesList && _mode != Mode.TextPage && _mode != Mode.SignsHome && _mode != Mode.SignList && _mode != Mode.TestSheet && _mode != Mode.HazardMenu && _mode != Mode.HazardResult && _mode != Mode.Today && _mode != Mode.MyProgress && _mode != Mode.Achievements && _mode != Mode.HazardGuide && _mode != Mode.HazardTestResult && _mode != Mode.SignDriveList && _mode != Mode.SignDriveResult && _mode != Mode.PracticeNext && _mode != Mode.HcHome && _mode != Mode.HcList && _mode != Mode.HcRule && _mode != Mode.KnowledgeList)
+            if (_mode != Mode.LessonMenu && _mode != Mode.TheoryMenu && _mode != Mode.RulesList && _mode != Mode.TextPage && _mode != Mode.SignsHome && _mode != Mode.SignList && _mode != Mode.TestSheet && _mode != Mode.HazardMenu && _mode != Mode.HazardResult && _mode != Mode.Today && _mode != Mode.MyProgress && _mode != Mode.Achievements && _mode != Mode.HazardGuide && _mode != Mode.HazardTestResult && _mode != Mode.SignDriveList && _mode != Mode.SignDriveResult && _mode != Mode.PracticeNext && _mode != Mode.HcHome && _mode != Mode.HcList && _mode != Mode.HcRule && _mode != Mode.KnowledgeList && _mode != Mode.Glossary && _mode != Mode.History && _mode != Mode.LearnCard && _mode != Mode.Settings && _mode != Mode.Category)
             {
                 _scrollFinger = -1; _scrollDragging = _scrollBlock = false; _scrollVelocity = 0;
                 _touchScrollRect = Rect.zero;

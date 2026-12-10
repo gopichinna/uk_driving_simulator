@@ -182,6 +182,366 @@
       "hcRule": "H1",
       "difficulty": 1,
       "topic": "vulnerable_road_users"
+    },
+    {
+      "id": "hc_vulnerable_and_cyclists_q25",
+      "question": "Where should pedestrians walk when a pavement is available?",
+      "options": [
+        "On the pavement instead of the road",
+        "Along the edge of the road",
+        "In the cycle lane facing traffic",
+        "In the bus lane"
+      ],
+      "answer": 0,
+      "reason": "Rule 1: Always walk on the pavement or footway if one is provided.",
+      "ruleIds": [
+        "GB.HC.RULE_1"
+      ],
+      "hcRule": "1",
+      "difficulty": 1,
+      "topic": "vulnerable_road_users"
+    },
+    {
+      "id": "hc_vulnerable_and_cyclists_q26",
+      "question": "If a country road has no pavement, which side should pedestrians walk on?",
+      "options": [
+        "The left-hand side with their back to traffic",
+        "The right-hand side facing oncoming traffic",
+        "The centre of the carriageway",
+        "Whichever side has smoother tarmac"
+      ],
+      "answer": 1,
+      "reason": "Rule 2: Walking on the right lets pedestrians see oncoming vehicles.",
+      "ruleIds": [
+        "GB.HC.RULE_2"
+      ],
+      "hcRule": "2",
+      "difficulty": 1,
+      "topic": "vulnerable_road_users"
+    },
+    {
+      "id": "hc_vulnerable_and_cyclists_q27",
+      "question": "What should pedestrians wear in poor light or dark so drivers spot them?",
+      "options": [
+        "Dark wool coats and hats",
+        "Sunglasses",
+        "Light-coloured, bright, or reflective clothing",
+        "Heavy boots only"
+      ],
+      "answer": 2,
+      "reason": "Rule 3: Bright or reflective clothing helps drivers see walkers earlier.",
+      "ruleIds": [
+        "GB.HC.RULE_3"
+      ],
+      "hcRule": "3",
+      "difficulty": 1,
+      "topic": "vulnerable_road_users"
+    },
+    {
+      "id": "hc_vulnerable_and_cyclists_q28",
+      "question": "What is the first step of the Green Cross Code before stepping into the road?",
+      "options": [
+        "Run quickly across between parked cars",
+        "Wave at drivers to make them stop",
+        "Step off the kerb while looking at your phone",
+        "Find a safe place, stop near the kerb, look, and listen"
+      ],
+      "answer": 3,
+      "reason": "Rule 7: Stop near the kerb at a safe place, look both ways, and listen.",
+      "ruleIds": [
+        "GB.HC.RULE_7"
+      ],
+      "hcRule": "7",
+      "difficulty": 1,
+      "topic": "vulnerable_road_users"
+    },
+    {
+      "id": "hc_vulnerable_and_cyclists_q29",
+      "question": "You are turning into a side road and a pedestrian is already crossing the mouth. What must you do?",
+      "options": [
+        "Wait and give way to the pedestrian",
+        "Sound your horn and drive round them",
+        "Speed up to clear the junction",
+        "Flash your headlights for priority"
+      ],
+      "answer": 0,
+      "reason": "Rule 8: Turning traffic should give way to pedestrians crossing the side road.",
+      "ruleIds": [
+        "GB.HC.RULE_8"
+      ],
+      "hcRule": "8",
+      "difficulty": 1,
+      "topic": "vulnerable_road_users"
+    },
+    {
+      "id": "hc_vulnerable_and_cyclists_q30",
+      "question": "Why must pedestrians take extra care when crossing a bus or cycle lane?",
+      "options": [
+        "Buses and cycles cannot use headlights",
+        "Buses and cycles may move faster than queued main traffic",
+        "Bus lanes always have a 50 mph limit",
+        "Pedestrians have priority everywhere in bus lanes"
+      ],
+      "answer": 1,
+      "reason": "Rule 12: Buses and cycles may travel faster or opposite to main lanes.",
+      "ruleIds": [
+        "GB.HC.RULE_12"
+      ],
+      "hcRule": "12",
+      "difficulty": 2,
+      "topic": "vulnerable_road_users"
+    },
+    {
+      "id": "hc_vulnerable_and_cyclists_q31",
+      "question": "How should pedestrians use a path shared with cyclists?",
+      "options": [
+        "Walk across the whole width of the path",
+        "Stand in the cycle track when chatting",
+        "Keep to the pedestrian side and watch for cycles",
+        "Walk behind cyclists as close as possible"
+      ],
+      "answer": 2,
+      "reason": "Rule 13: Keep to the pedestrian side on shared paths.",
+      "ruleIds": [
+        "GB.HC.RULE_13"
+      ],
+      "hcRule": "13",
+      "difficulty": 1,
+      "topic": "vulnerable_road_users"
+    },
+    {
+      "id": "hc_vulnerable_and_cyclists_q32",
+      "question": "When is it safe for a pedestrian to start crossing at a light-controlled crossing?",
+      "options": [
+        "As soon as the amber traffic light flashes",
+        "Whenever the road looks quiet, even on red",
+        "When the red figure is flashing",
+        "Only when the steady green pedestrian figure shows"
+      ],
+      "answer": 3,
+      "reason": "Rule 21: Start crossing only when the green figure is lit.",
+      "ruleIds": [
+        "GB.HC.RULE_21"
+      ],
+      "hcRule": "21",
+      "difficulty": 1,
+      "topic": "vulnerable_road_users"
+    },
+    {
+      "id": "hc_vulnerable_and_cyclists_q33",
+      "question": "Who is allowed to cross together on green at a toucan crossing?",
+      "options": [
+        "Both pedestrians and cyclists",
+        "Pedestrians only",
+        "Motorcycles and cars",
+        "Buses and taxis only"
+      ],
+      "answer": 0,
+      "reason": "Rule 25: Toucan ('two can') crossings are shared by pedestrians and cyclists.",
+      "ruleIds": [
+        "GB.HC.RULE_25"
+      ],
+      "hcRule": "25",
+      "difficulty": 1,
+      "topic": "vulnerable_road_users"
+    },
+    {
+      "id": "hc_vulnerable_and_cyclists_q34",
+      "question": "At a crossing with a police officer or school patrol, when may you cross?",
+      "options": [
+        "Whenever the traffic lights are off",
+        "Only when the officer or patrol signals it is safe",
+        "Right behind the patrol as they step out",
+        "When the nearest car slows down"
+      ],
+      "answer": 1,
+      "reason": "Rule 29: Follow the signals of the police officer, warden, or school patrol.",
+      "ruleIds": [
+        "GB.HC.RULE_29"
+      ],
+      "hcRule": "29",
+      "difficulty": 1,
+      "topic": "vulnerable_road_users"
+    },
+    {
+      "id": "hc_vulnerable_and_cyclists_q35",
+      "question": "What should pedestrians do if an ambulance approaches with blue lights and sirens?",
+      "options": [
+        "Run across quickly before it arrives",
+        "Step into the road to wave it past",
+        "Stay on the pavement and do not cross",
+        "Cross halfway and wait on the centre line"
+      ],
+      "answer": 2,
+      "reason": "Rule 31: Stay on the pavement when emergency vehicles approach.",
+      "ruleIds": [
+        "GB.HC.RULE_31"
+      ],
+      "hcRule": "31",
+      "difficulty": 1,
+      "topic": "vulnerable_road_users"
+    },
+    {
+      "id": "hc_vulnerable_and_cyclists_q36",
+      "question": "Why must drivers slow down near pavement repair works?",
+      "options": [
+        "Street lamps are always turned off",
+        "Road markings are permanently removed",
+        "Workers always close the whole town",
+        "Pedestrians may be directed to walk in a temporary road lane"
+      ],
+      "answer": 3,
+      "reason": "Rule 35: Closed pavements often divert pedestrians into the carriageway.",
+      "ruleIds": [
+        "GB.HC.RULE_35"
+      ],
+      "hcRule": "35",
+      "difficulty": 2,
+      "topic": "vulnerable_road_users"
+    },
+    {
+      "id": "hc_vulnerable_and_cyclists_q37",
+      "question": "When riding a horse in the dark, what must the rider use?",
+      "options": [
+        "Reflective gear and front and rear lights",
+        "Dark clothes to avoid dazzling cars",
+        "Only a riding hat",
+        "Hazard warning triangles"
+      ],
+      "answer": 0,
+      "reason": "Rule 50: Riders should avoid the dark; if essential, wear reflective gear and lights.",
+      "ruleIds": [
+        "GB.HC.RULE_50"
+      ],
+      "hcRule": "50",
+      "difficulty": 2,
+      "topic": "vulnerable_road_users"
+    },
+    {
+      "id": "hc_vulnerable_and_cyclists_q38",
+      "question": "How should a dog be walked along a road with traffic?",
+      "options": [
+        "Off the lead so it keeps up",
+        "On a short lead on the pavement",
+        "In the cycle lane on a long lead",
+        "Walking on the road beside the kerb"
+      ],
+      "answer": 1,
+      "reason": "Rule 56: Keep dogs on a short lead near traffic.",
+      "ruleIds": [
+        "GB.HC.RULE_56"
+      ],
+      "hcRule": "56",
+      "difficulty": 1,
+      "topic": "vulnerable_road_users"
+    },
+    {
+      "id": "hc_vulnerable_and_cyclists_q39",
+      "question": "What helps protect a cyclist and make them easier for drivers to see?",
+      "options": [
+        "Wearing dark clothing and headphones",
+        "Riding without a rear reflector",
+        "A fitted helmet and bright or reflective clothing",
+        "Weaving between lanes"
+      ],
+      "answer": 2,
+      "reason": "Rule 59: Wear a correctly fitted helmet and bright or reflective gear.",
+      "ruleIds": [
+        "GB.HC.RULE_59"
+      ],
+      "hcRule": "59",
+      "difficulty": 1,
+      "topic": "vulnerable_road_users"
+    },
+    {
+      "id": "hc_vulnerable_and_cyclists_q40",
+      "question": "Which lights must a bicycle show by law when ridden at night?",
+      "options": [
+        "Amber flashing lights front and rear",
+        "A red front light only",
+        "No lights if street lamps are lit",
+        "A white front light, a red rear light, and a red rear reflector"
+      ],
+      "answer": 3,
+      "reason": "Rule 60: Night cycling requires a white front light, red rear light, and red reflector.",
+      "ruleIds": [
+        "GB.HC.RULE_60"
+      ],
+      "hcRule": "60",
+      "difficulty": 1,
+      "topic": "vulnerable_road_users"
+    },
+    {
+      "id": "hc_vulnerable_and_cyclists_q41",
+      "question": "When should cyclists ride single file rather than two abreast?",
+      "options": [
+        "On narrow or busy roads and around bends",
+        "Only on motorways",
+        "Never, two abreast is always required",
+        "Only when riding uphill"
+      ],
+      "answer": 0,
+      "reason": "Rule 66: Ride single file on narrow or busy roads and round bends.",
+      "ruleIds": [
+        "GB.HC.RULE_66"
+      ],
+      "hcRule": "66",
+      "difficulty": 2,
+      "topic": "vulnerable_road_users"
+    },
+    {
+      "id": "hc_vulnerable_and_cyclists_q42",
+      "question": "What must a cyclist do before moving off, turning, or passing a parked car?",
+      "options": [
+        "Ring their bell and pull out immediately",
+        "Look around first and give a clear arm signal",
+        "Ride onto the pavement without looking",
+        "Wait for a horn signal from behind"
+      ],
+      "answer": 1,
+      "reason": "Rule 67: Look around before manoeuvring and give clear arm signals.",
+      "ruleIds": [
+        "GB.HC.RULE_67"
+      ],
+      "hcRule": "67",
+      "difficulty": 1,
+      "topic": "vulnerable_road_users"
+    },
+    {
+      "id": "hc_vulnerable_and_cyclists_q43",
+      "question": "Why might a cyclist ride centrally near a junction?",
+      "options": [
+        "To race ahead of cars",
+        "Because cycle lanes are closed at night",
+        "To stay visible and prevent unsafe squeezing past",
+        "To block buses from stopping"
+      ],
+      "answer": 2,
+      "reason": "Rule 72: Riding centrally near junctions keeps cyclists visible and safe.",
+      "ruleIds": [
+        "GB.HC.RULE_72"
+      ],
+      "hcRule": "72",
+      "difficulty": 2,
+      "topic": "vulnerable_road_users"
+    },
+    {
+      "id": "hc_vulnerable_and_cyclists_q44",
+      "question": "Who must wear a properly fastened safety helmet on a motorcycle?",
+      "options": [
+        "Only the rider on motorways",
+        "Only passengers under 18",
+        "Neither rider nor passenger below 30 mph",
+        "Both the rider and any pillion passenger"
+      ],
+      "answer": 3,
+      "reason": "Rule 83: Both motorcyclists and pillion passengers must wear fastened helmets.",
+      "ruleIds": [
+        "GB.HC.RULE_83"
+      ],
+      "hcRule": "83",
+      "difficulty": 1,
+      "topic": "vulnerable_road_users"
     }
   ]
 }

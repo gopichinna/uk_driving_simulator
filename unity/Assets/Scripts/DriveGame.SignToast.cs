@@ -8,7 +8,7 @@ namespace LToLocal.Game
     {
         private SignInfo _toastSign;
         private float _toastUntil;
-        private const int ToastsPerSign = 2;
+        private const int ToastsPerSign = 3;
 
         private void ShowSignToast(string id)
         {
@@ -21,27 +21,45 @@ namespace LToLocal.Game
                 _toastSign = sign; _toastUntil = Time.time + 6f;
                 return;
             }
-            string key = "sign_toast2_" + id;   // v2: the first version counted showings whose text failed to draw
+            string key = "sign_toast3_" + id;   // v3: counts start again, so every sign shows its card again
             int seen = PlayerPrefs.GetInt(key, 0);
-            if (seen >= ToastsPerSign) return;
+            if (seen >= ToastsPerSign && !(seen < 8 && Mastery.State(id) != MasteryState.Known)) return;   // 3 showings, and up to 8 while you do not yet know the sign
             PlayerPrefs.SetInt(key, seen + 1);
             _toastSign = sign;
             _toastUntil = Time.time + 6f;
         }
 
+        private GUIStyle _toastHead, _toastTitle, _toastLine;
+
+        /// <summary>"You are passing a sign": a compact glass card on the left with the sign picture, its name and what to do.</summary>
         private void DrawSignToast(float W, float H)
         {
             if (_toastSign == null || Time.time > _toastUntil) return;
-            Styles(H);   // the text styles are otherwise only made by the menu screens, so they are null while driving
-            float x = W * 0.11f, y = H * 0.565f, w = W * 0.32f, h = H * 0.22f;   // clear of the speed limit (left), the steering buttons (below) and the pedals
-            Fill(new Rect(x, y, w, h), new Color(0.05f, 0.06f, 0.08f, 0.82f));
-            var tex = SignTexture(_toastSign.Image);
-            if (tex != null) GUI.DrawTexture(new Rect(x + 6, y + 6, h - 12, h - 12), tex, ScaleMode.ScaleToFit);
-            float tx = x + h, tw = w - h - 6;
-            GUI.Label(new Rect(tx, y + 4, tw, H * 0.05f), "You are passing a sign", _smallStyle);
-            GUI.Label(new Rect(tx, y + H * 0.045f, tw, H * 0.05f), _toastSign.Title, _textStyle);
+            HudStyles(H);
+            _toastHead ??= new GUIStyle(GUI.skin.label) { alignment = TextAnchor.UpperLeft, clipping = TextClipping.Clip };
+            _toastTitle ??= new GUIStyle(GUI.skin.label) { fontStyle = FontStyle.Bold, alignment = TextAnchor.UpperLeft, wordWrap = true, clipping = TextClipping.Clip };
+            _toastLine ??= new GUIStyle(GUI.skin.label) { alignment = TextAnchor.UpperLeft, wordWrap = true, clipping = TextClipping.Clip };
+            _toastHead.fontSize = Mathf.RoundToInt(H * 0.022f); _toastHead.normal.textColor = new Color(0.55f, 0.8f, 1f);
+            _toastTitle.fontSize = Mathf.RoundToInt(H * 0.03f); _toastTitle.normal.textColor = Color.white;
+            _toastLine.fontSize = Mathf.RoundToInt(H * 0.024f); _toastLine.normal.textColor = new Color(1f, 1f, 1f, 0.85f);
+            float x = W * 0.015f, y = H * 0.44f, w = W * 0.27f, pad = H * 0.014f, img = H * 0.12f;
+            float tx = x + img + pad * 2.4f, tw = w - img - pad * 3.6f;
             string line = _toastSign.WhatToDo.Length > 0 ? _toastSign.WhatToDo : _toastSign.Meaning;
-            GUI.Label(new Rect(tx, y + H * 0.1f, tw, h - H * 0.1f), line, _smallStyle);
+            float titleH = Mathf.Min(_toastTitle.CalcHeight(new GUIContent(_toastSign.Title), tw), H * 0.07f);
+            float lineH = Mathf.Min(_toastLine.CalcHeight(new GUIContent(line), tw), H * 0.1f);
+            float h = Mathf.Max(img + pad * 2, pad * 2 + H * 0.03f + titleH + lineH);
+            float fade = Mathf.Clamp01((_toastUntil - Time.time) / 0.4f);
+            var r = new Rect(x, y, w, h);
+            GUI.color = new Color(1f, 1f, 1f, fade);
+            GUI.DrawTexture(r, UiArt.Glass((int)(w / 2), (int)(h / 2), h * 0.13f, new Color(0.06f, 0.14f, 0.32f, 0.9f), new Color(0.04f, 0.09f, 0.22f, 0.9f), new Color(0.45f, 0.72f, 1f, 0.9f), 2f));
+            var tex = SignTexture(_toastSign.Image);
+            if (tex != null) GUI.DrawTexture(new Rect(x + pad, y + (h - img) / 2f, img, img), tex, ScaleMode.ScaleToFit);
+            float ty = y + pad * 0.8f;
+            GUI.Label(new Rect(tx, ty, tw, H * 0.03f), "Passing a sign", _toastHead); ty += H * 0.03f;
+            GUI.Label(new Rect(tx, ty, tw, titleH), _toastSign.Title, _toastTitle); ty += titleH;
+            GUI.Label(new Rect(tx, ty, tw, lineH), line, _toastLine);
+            GUI.color = Color.white;
+            TouchControls.HudRects.Add(r);
         }
     }
 }

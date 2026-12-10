@@ -54,8 +54,8 @@ namespace LToLocal.Game
             GUI.Label(new Rect(x, y, w, H * 0.09f), "Full Licence", _bigStyle);
             y += H * 0.1f;
             string text =
-                $"Free: the controls tutorial, your first 3 lessons, all signs, the Highway Code, flash-cards and puzzles, {Ent.FreeTheorySets} theory tests and {Ent.FreeHazardClips} hazard clips.\n\n" +
-                "Full Licence opens everything: every lesson and stage, the mock driving test with the examiner, all theory tests, all hazard clips and the hazard test, and any city added later.\n\n" +
+                $"Free: the controls tutorial, your first 3 lessons, {Ent.FreeTheorySets} theory tests, {Ent.FreeSignGroups} sign groups, {Ent.FreeRuleTopics} rule topics, {Ent.FreeHazardClips} hazard clips, flash-cards, puzzles, the glossary, and {Ent.FreeDriveSecondsPerDay / 60} minutes of free drive a day.\n\n" +
+                "Full Licence opens everything: every lesson and stage, the mock driving test with the examiner, all theory tests, all signs and rules, all hazard clips and the hazard test, unlimited free drive, and any city added later.\n\n" +
                 "One payment. No subscription. No ads.";
             float th = _textStyle.CalcHeight(new GUIContent(text), w);
             GUI.Label(new Rect(x, y, w, th), text, _textStyle);

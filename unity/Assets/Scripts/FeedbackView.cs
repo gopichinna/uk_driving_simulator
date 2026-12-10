@@ -10,7 +10,7 @@ namespace LToLocal.Game
     /// </summary>
     public sealed class FeedbackView : MonoBehaviour
     {
-        public float showSeconds = 4.5f;
+        public float showSeconds = 6f;
         public int maxVisible = 3;
 
         private readonly List<(RuleEvent evt, float shownAt)> _active = new List<(RuleEvent, float)>();
@@ -31,6 +31,10 @@ namespace LToLocal.Game
             if (e.Severity >= Severity.Serious) Handheld.Vibrate();
 #endif
         }
+
+        /// <summary>The cards on screen now, oldest first.</summary>
+        public IReadOnlyList<(RuleEvent evt, float shownAt)> Active => _active;
+        public void Dismiss(RuleEvent e) => _active.RemoveAll(a => a.evt == e);
 
         public void ResetTally()
         {
@@ -56,6 +60,8 @@ namespace LToLocal.Game
                 _ => "Minor",
             };
 
+        private GUIStyle _tallyWord;
+
         private void OnGUI()
         {
             float W = Screen.width, H = Screen.height;
@@ -64,31 +70,27 @@ namespace LToLocal.Game
             _tally ??= new GUIStyle(GUI.skin.box) { alignment = TextAnchor.MiddleLeft };
             _msg.fontSize = Mathf.RoundToInt(H * 0.034f);
             _src.fontSize = Mathf.RoundToInt(H * 0.024f);
-            _tally.fontSize = Mathf.RoundToInt(H * 0.026f);
+            _tally.fontSize = Mathf.RoundToInt(H * 0.022f);
             _msg.normal.textColor = Color.white;
             _src.normal.textColor = new Color(1f, 1f, 1f, 0.85f);
 
             _active.RemoveAll(a => Time.time - a.shownAt > showSeconds);
 
-            float w = W * 0.40f, x = (W - w) / 2f, y = H * 0.34f;
-            float h = H * 0.12f;
-            foreach (var (e, shownAt) in _active)
+            _active.RemoveAll(a => Time.time - a.shownAt > showSeconds);   // the cards themselves are drawn by DriveGame (DrawFaultCards)
+            // Tally for this drive: a small pill under the nearside mirror
+            var tb = new Rect(W * 0.015f, H * HudLayout.MirrorTop + W * 0.136f / 1.55f + H * 0.014f, W * 0.136f, H * 0.1f);
+            _tallyWord ??= new GUIStyle(GUI.skin.label) { fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleCenter, clipping = TextClipping.Clip };
+            _tallyWord.fontSize = Mathf.RoundToInt(H * 0.021f); _tallyWord.wordWrap = false;
+            string[] words = { "Good", "Minor", "Serious", "Dangerous" }; int[] nums = { _good, _minor, _serious, _dangerous };
+            Color[] cols = { new Color(0.4f, 0.95f, 0.8f), new Color(1f, 0.85f, 0.4f), new Color(1f, 0.65f, 0.35f), new Color(1f, 0.5f, 0.65f) };
+            float g = H * 0.008f, bw = (tb.width - g) / 2f, bh = (tb.height - g) / 2f;
+            for (int i = 0; i < 4; i++)
             {
-                float fade = Mathf.Clamp01((showSeconds - (Time.time - shownAt)) / 0.5f);
-                var c = ColourFor(e);
-                c.a *= fade;
-                GUI.color = c;
-                GUI.DrawTexture(new Rect(x, y, w, h), Texture2D.whiteTexture);
-                GUI.color = new Color(1f, 1f, 1f, fade);
-                GUI.Label(new Rect(x + H * 0.02f, y + H * 0.008f, w - H * 0.04f, h * 0.7f), $"{LabelFor(e)}  {e.Message}", _msg);
-                GUI.Label(new Rect(x + H * 0.02f, y + h * 0.72f, w - H * 0.04f, h * 0.3f), e.Source, _src);
-                GUI.color = Color.white;
-                y += h + H * 0.012f;
+                var r = new Rect(tb.x + (i % 2) * (bw + g), tb.y + (i / 2) * (bh + g), bw, bh);
+                GUI.DrawTexture(r, UiArt.Glass((int)(r.width / 2), (int)(r.height / 2), r.height * 0.12f, new Color(0.06f, 0.12f, 0.28f, 0.85f), new Color(0.04f, 0.08f, 0.2f, 0.85f), cols[i] * new Color(1f, 1f, 1f, 0.75f), 1.5f));
+                _tallyWord.normal.textColor = cols[i];
+                GUI.Label(r, $"{words[i]} {nums[i]}", _tallyWord);
             }
-
-            // Tally for this drive, bottom left of the speed readout
-            GUI.Box(new Rect(W * 0.24f, H * 0.84f, W * 0.17f, H * 0.12f),
-                $" Good {_good}    Minor {_minor}\n Serious {_serious}    Dangerous {_dangerous}", _tally);
         }
     }
 }

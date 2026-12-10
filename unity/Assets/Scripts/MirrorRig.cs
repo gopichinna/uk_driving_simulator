@@ -94,13 +94,14 @@ namespace LToLocal.Game
             if (!showMirrors || !MirrorsOn || _rearTex == null) return;
             float W = Screen.width, H = Screen.height;
 
-            float sideW = W * 0.17f, sideH = sideW / 1.55f;
+            float sideW = W * 0.136f, sideH = sideW / 1.55f;
             // UK car: left = nearside, right = offside (driver's side)
-            Mirror(0, new Rect(W * 0.015f, H * 0.04f, sideW, sideH), _leftTex, 14f, ObservationKind.MirrorNearside);
-            Mirror(2, new Rect(W * 0.985f - sideW, H * 0.04f, sideW, sideH), _rightTex, 14f, ObservationKind.MirrorOffside);
+            float top = H * HudLayout.MirrorTop;
+            Mirror(0, new Rect(W * 0.015f, top, sideW, sideH), _leftTex, 14f, ObservationKind.MirrorNearside);
+            Mirror(2, new Rect(W * 0.985f - sideW, top, sideW, sideH), _rightTex, 14f, ObservationKind.MirrorOffside);
 
-            float rearW = W * 0.30f, rearH = rearW / 3.4f;
-            Mirror(1, new Rect((W - rearW) / 2f, H * 0.015f, rearW, rearH), _rearTex, 10f, ObservationKind.MirrorInterior);
+            float rearW = W * 0.24f, rearH = rearW / 3.4f;
+            Mirror(1, new Rect((W - rearW) / 2f, top, rearW, rearH), _rearTex, 10f, ObservationKind.MirrorInterior);
         }
 
         private void Mirror(int index, Rect r, Texture tex, float frame, ObservationKind kind)
@@ -121,11 +122,11 @@ namespace LToLocal.Game
 
         private static void DrawMirror(Rect r, Texture tex, float frame, bool highlight)
         {
-            GUI.color = highlight ? new Color(1f, 0.8f, 0.2f, 1f) : new Color(0.12f, 0.13f, 0.15f, 0.95f);
-            GUI.DrawTexture(new Rect(r.x - frame * 0.5f, r.y - frame * 0.5f, r.width + frame, r.height + frame), Texture2D.whiteTexture);
-            GUI.color = Color.white;
             // Flip horizontally: a mirror shows the world reversed left-to-right.
             GUI.DrawTextureWithTexCoords(r, tex, new Rect(1f, 0f, -1f, 1f));
+            float t = frame * 0.7f;
+            var fr = new Rect(r.x - t, r.y - t, r.width + 2 * t, r.height + 2 * t);
+            GUI.DrawTexture(fr, UiArt.MirrorFrame((int)(fr.width / 2), (int)(fr.height / 2), t * 0.5f, t * 0.5f, highlight ? new Color(1f, 0.8f, 0.2f) : new Color(0.55f, 0.75f, 1f, 0.9f)));
         }
 
         private void OnDestroy()

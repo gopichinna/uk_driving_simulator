@@ -65,10 +65,13 @@ namespace LToLocal.Game
         private GameObject _interior;
         private GUIStyle _hudStyle, _signStyle, _buttonStyle, _titleStyle;
         private float _titleUntil;
+        private bool _menuOpen;
 
         private void Awake()
         {
             Application.targetFrameRate = 60;
+            if (!PlayerPrefs.HasKey("save_version")) { PlayerPrefs.SetInt("save_version", 1); PlayerPrefs.Save(); }   // lets a later update recognise old saved progress and carry it over
+            Debug.developerConsoleVisible = false;   // development builds otherwise print red error text over the steering wheel; errors still go to the log
             Screen.sleepTimeout = SleepTimeout.NeverSleep;
             _controls = GetComponent<TouchControls>();
             _course = GetComponent<ICourse>();
@@ -81,6 +84,9 @@ namespace LToLocal.Game
             SetUpAudio();
         }
 
+        /// <summary>Android can close the app without warning once it is in the background: write saved progress to the phone the moment the app is left.</summary>
+        private void OnApplicationPause(bool paused) { if (paused) { if (_freeDrive != null) SaveFreeDrive(); SaveLearningTime(); PlayerPrefs.Save(); } }
+
         private void Start()
         {
             UpdateStreak();
@@ -92,6 +98,8 @@ namespace LToLocal.Game
             else if (HazardSession.Pending != null) { var clip = HazardSession.Pending; HazardSession.Pending = null; BeginHazardClip(clip); }
             else if (LessonSession.OpenMenuOnLoad) { LessonSession.OpenMenuOnLoad = false; OpenLessonMenu(); }
             else if (NeedsFirstRun && !LessonSession.Active) StartFirstRun();
+            else if (!s_homeShown && !LessonSession.Active) OpenHome();   // the app opens on the home screen (once per run; changing map from the driving screen stays on the road)
+            OpenDevScreen();   // test builds only: a screenshot shortcut (see DriveGame.DevScreens.cs)
         }
 
         private readonly SteeringAssistor _assistor = new SteeringAssistor();
@@ -112,7 +120,7 @@ namespace LToLocal.Game
             _course.ResetCourse();
             if (feedback != null) feedback.ResetTally();
             _chasePos = Vector3.zero;
-            _titleUntil = Time.time + 3f;
+            _titleUntil = Time.time + 2.2f;
             ResetRecording();
             StartLessonPart();
         }
@@ -120,7 +128,10 @@ namespace LToLocal.Game
         private void Update()
         {
             Diagnostics.Frame(Time.unscaledDeltaTime);
+            TrackLearningTime(Time.unscaledDeltaTime);
             if (_mode != Mode.Driving) { UpdatePaused(); return; }
+            TrackLessonStop(Time.deltaTime);
+            TrackFreeDrive(Time.deltaTime);
             int tap = _controls.ConsumeIndicatorTap();
             if (tap != 0) ToggleIndicator(tap);
             CarControls input = _controls.Read();
@@ -147,9 +158,9 @@ namespace LToLocal.Game
                 (_raining ? _wetGapRule : _gapRule).OnFrame(frame, _roadUsers, _events);
                 _emergencyStopRule.OnFrame(frame, _events);
                 if (_course is WolverhamptonCourse wsc) { var sid = wsc.TakeSpottedSign(); if (sid != null) ShowSignToast(sid); }
-                if (_course is WolverhamptonCourse wc) { var cp = wc.TakeFreshCoachPrompt(); if (cp != null && PlayerPrefs.GetInt("coach_level", 2) == 2) PlayVoiceKey(cp.VoiceKey); }
+                if (_course is WolverhamptonCourse wc) { var cp = wc.TakeFreshCoachPrompt(); if (cp != null && cp.VoiceKey != "voice.coach.junction" && cp.Id != "coach.junction" && PlayerPrefs.GetInt("coach_level", 2) == 2) PlayVoiceKey(cp.VoiceKey); }   // no voice for "junction ahead": it repeated at every junction
                 if (feedback != null) foreach (var e in _events) feedback.Push(e);
-                foreach (var e in _events) RuleAudio(e);
+                foreach (var e in _events) { RuleAudio(e); ShowFaultSubtitle(e); }
                 _driveEvents.AddRange(_events);
                 foreach (var e in _events) if (e.RuleId == EmergencyStopRule.RuleId && e.Outcome == RuleOutcome.GoodPractice) { Counters.Bump("emergency_stops_clean"); CheckAchievements(); }
                 RecordStep();
@@ -269,6 +280,7 @@ namespace LToLocal.Game
             _buttonStyle.fontSize = UiScale.Font(H, 0.03f);
             _titleStyle.fontSize = UiScale.Font(H, 0.045f);
             if (_mode != Mode.Driving) { DrawOverlay(W, H); DrawAchievementToast(W, H); return; }
+            Styles(H);   // the shared text styles are otherwise made only by the menu screens: the Controls panel needs them while driving
 
             if (Time.time < _stopBannerUntil)
             {
@@ -277,58 +289,30 @@ namespace LToLocal.Game
                 GUI.color = oldc;
             }
 
+            TouchControls.HudRects.Clear();
             DrawSignToast(W, H);
             DrawAchievementToast(W, H);
             DrawSignDriveHud(W, H);
 
-            // Speed
-            GUI.Box(new Rect(W * 0.5f - H * 0.16f, H * 0.84f, H * 0.32f, H * 0.13f), $"{_curr.SpeedMph:0} mph", _hudStyle);
+            // The area hint (a school zone, for example) sits above the speed panel.
             if (_course is IAreaHint ah && ah.AreaHint is string hint)
             {
-                // An amber strip above the speed, so a school zone (or other area rule) is never a surprise.
                 var old = GUI.color;
                 GUI.color = new Color(1f, 0.78f, 0.2f, 0.95f);
-                GUI.Box(new Rect(W * 0.5f - W * 0.22f, H * 0.765f, W * 0.44f, H * 0.065f), hint, _buttonStyle);
+                GUI.Box(new Rect(W * 0.5f - W * 0.22f, H * 0.64f, W * 0.44f, H * 0.06f), hint, _buttonStyle);
                 GUI.color = old;
             }
-
-            // Speed limit (below the nearside mirror)
-            double limit = _course.SpeedLimitMph(_curr);
-            GUI.color = _curr.SpeedMph > limit + 0.5 ? new Color(1f, 0.5f, 0.5f) : Color.white;
-            GUI.Box(new Rect(W * 0.02f, H * 0.47f, H * 0.14f, H * 0.14f), limit.ToString("0"), _signStyle);
-            GUI.color = Color.white;
-
-            // Indicators: both above the brake, side by side, so the right thumb signals without leaving the pedals
-            bool blink = Mathf.Repeat(Time.time, 0.8f) < 0.4f;
-            GUI.color = _indicator < 0 && blink ? new Color(0.4f, 1f, 0.45f) : Color.white;
-            GUI.Box(TouchControls.IndicatorLeftRect, "<<", _buttonStyle);          // taps are read from the raw touches in TouchControls
-            GUI.color = _indicator > 0 && blink ? new Color(0.4f, 1f, 0.45f) : Color.white;
-            GUI.Box(TouchControls.IndicatorRightRect, ">>", _buttonStyle);
-            GUI.color = Color.white;
-
-            // View / reset / course / finish / settings under the rear-view mirror
-            float rearMirrorBottom = H * 0.015f + W * 0.30f / 3.4f + 6f; // matches MirrorRig layout
-            float bw = W * 0.082f, bh = H * 0.085f, by = rearMirrorBottom + H * 0.02f, gap = bw * 1.06f;
-            bw = W * 0.072f; gap = bw * 1.06f;
-            Rect Slot(int i) => new Rect(W * 0.5f + (i - 2.5f) * gap - bw / 2, by, bw, bh);
-            TouchControls.HudBarRect = new Rect(Slot(0).x - bw * 0.2f, by - bh * 0.2f, Slot(5).xMax - Slot(0).x + bw * 0.4f, bh * 1.5f);
-            DrawDashPanel(W, H, Slot(5), by, bh);
-            if (GUI.Button(Slot(0), s_view == View.Chase ? Ui.Get("hud.view_seat", "Seat") : Ui.Get("hud.view_chase", "Chase"), _buttonStyle))
-                s_view = s_view == View.Chase ? View.Cockpit : View.Chase;
-            if (GUI.Button(Slot(1), Ui.Get("hud.reset", "Reset"), _buttonStyle))
-                ResetDrive();
-            if (GUI.Button(Slot(2), Ui.Get("hud.course", "Course"), _buttonStyle))
-                NextCourse();
-            if (GUI.Button(Slot(3), Ui.Get("menu.lessons", "Lessons"), _buttonStyle))
-                OpenLessonMenu();
-            if (GUI.Button(Slot(4), Ui.Get("hud.finish_drive", "Finish"), _buttonStyle))
-                if (!FinishLessonPart()) OpenDebrief();
-            if (GUI.Button(Slot(5), Ui.Get("hud.settings", "Settings"), _buttonStyle))
-                SetMode(Mode.Settings);
+            DrawSpeedPanel(W, H);
+            DrawIndicatorButtons();
+            TouchControls.HudRowRect = default;
+            DrawDrivingTopBar(W, H);
+            DrawDashPanel(W, H);
+            if (_dashOpen) _dashOpen = false;
             DrawLessonHud(W, H);
-
-            if (Time.time < _titleUntil)
-                GUI.Box(new Rect(W * 0.5f - H * 0.5f, H * 0.62f, H * 1.0f, H * 0.1f), _course.DisplayName, _titleStyle);
+            DrawLessonDoneButton(W, H);
+            DrawSubtitle(W, H);
+            DrawFreeDriveClock(W, H);
+            DrawFaultCards(W, H);
 
             if (Mathf.Abs(_lookBlend) > 0.6f) DrawWindowFrame(W, H, Mathf.Abs(_lookBlend));
         }

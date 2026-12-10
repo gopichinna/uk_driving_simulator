@@ -168,6 +168,11 @@ namespace LToLocal.Game
                 }
                 if (a.Signal == "blue_lights") Fill(new Rect(r.x, r.y - 6, big, 6), new Color(0.3f, 0.5f, 1f));
                 if (tag.Length > 0) GUI.Label(new Rect(r.x + 2, r.y, big, big * 0.5f), tag, _smallStyle);
+                string who = a.Id.Replace('_', ' '); if (who.Length > 0) who = char.ToUpperInvariant(who[0]) + who.Substring(1);   // "blue_car" -> "Blue car", so the answers can be matched to the picture
+                var nameStyle = new GUIStyle(_smallStyle) { alignment = TextAnchor.UpperCenter, fontSize = Mathf.Max(10, Mathf.RoundToInt(big * 0.32f)), wordWrap = false, fontStyle = FontStyle.Bold };
+                var oc = GUI.contentColor; GUI.contentColor = Color.white;
+                GUI.Label(new Rect(pos.x - big * 1.4f, r.yMax + 1, big * 2.8f, big * 0.5f), who, nameStyle);
+                GUI.contentColor = oc;
             }
         }
     }

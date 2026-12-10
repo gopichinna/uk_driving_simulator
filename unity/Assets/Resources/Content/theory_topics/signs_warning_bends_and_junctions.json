@@ -6,7 +6,7 @@
     {
       "id": "sign_bend_right_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Sharp bend to the right ahead) mean?",
+      "question": "What does this warning sign or marking mean? (#95)",
       "image": "content/countries/gb/signs/bend_right.png",
       "options": [
         "The road bends sharply to the left ahead.",
@@ -54,7 +54,7 @@
     {
       "id": "sign_bend_left_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Sharp bend to the left ahead) mean?",
+      "question": "What does this warning sign or marking mean? (#96)",
       "image": "content/countries/gb/signs/bend_left.png",
       "options": [
         "The road bends sharply to the left ahead.",
@@ -102,7 +102,7 @@
     {
       "id": "sign_double_bend_left_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Double bend first to the left) mean?",
+      "question": "What does this warning sign or marking mean? (#97)",
       "image": "content/countries/gb/signs/double_bend_left.png",
       "options": [
         "Series of bends ahead, starting with a bend to the right.",
@@ -150,7 +150,7 @@
     {
       "id": "sign_double_bend_right_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Double bend first to the right) mean?",
+      "question": "What does this warning sign or marking mean? (#98)",
       "image": "content/countries/gb/signs/double_bend_right.png",
       "options": [
         "Series of bends ahead, starting with a bend to the left.",
@@ -198,7 +198,7 @@
     {
       "id": "sign_crossroads_ahead_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Crossroads ahead) mean?",
+      "question": "What does this warning sign or marking mean? (#99)",
       "image": "content/countries/gb/signs/crossroads_ahead.png",
       "options": [
         "Two offset side roads join from opposite sides ahead.",
@@ -246,7 +246,7 @@
     {
       "id": "sign_side_road_right_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Side road on the right ahead) mean?",
+      "question": "What does this warning sign or marking mean? (#100)",
       "image": "content/countries/gb/signs/side_road_right.png",
       "options": [
         "A side road joins from the right ahead.",
@@ -292,7 +292,7 @@
     {
       "id": "sign_side_road_left_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Side road on the left ahead) mean?",
+      "question": "What does this warning sign or marking mean? (#101)",
       "image": "content/countries/gb/signs/side_road_left.png",
       "options": [
         "A side road joins from the right ahead.",
@@ -338,7 +338,7 @@
     {
       "id": "sign_staggered_junction_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Staggered junction ahead) mean?",
+      "question": "What does this warning sign or marking mean? (#102)",
       "image": "content/countries/gb/signs/staggered_junction.png",
       "options": [
         "A crossroads junction lies ahead.",
@@ -386,7 +386,7 @@
     {
       "id": "sign_t_junction_priority_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (T-junction with priority over right) mean?",
+      "question": "What does this warning sign or marking mean? (#103)",
       "image": "content/countries/gb/signs/t_junction_priority.png",
       "options": [
         "A crossroads junction lies ahead.",
@@ -432,7 +432,7 @@
     {
       "id": "sign_merge_from_left_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Traffic merges from the left) mean?",
+      "question": "What does this warning sign or marking mean? (#104)",
       "image": "content/countries/gb/signs/merge_from_left.png",
       "options": [
         "You are on a slip road merging onto a busy main road.",
@@ -478,7 +478,7 @@
     {
       "id": "sign_merge_into_main_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Your lane merges into main carriageway) mean?",
+      "question": "What does this warning sign or marking mean? (#105)",
       "image": "content/countries/gb/signs/merge_into_main.png",
       "options": [
         "Traffic from a slip road joins your carriageway from the left.",
@@ -524,7 +524,7 @@
     {
       "id": "sign_roundabout_ahead_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Roundabout ahead) mean?",
+      "question": "What does this warning sign or marking mean? (#106)",
       "image": "content/countries/gb/signs/roundabout_ahead.png",
       "options": [
         "You are approaching a roundabout.",
@@ -561,6 +561,27 @@
       ],
       "answer": 2,
       "reason": "Rule 184: Roundabout ahead. Slow down, choose your lane early, and give way right.",
+      "ruleIds": [
+        "GB.RBT.GIVE_WAY_RIGHT",
+        "GB.RBT.APPROACH_LANE"
+      ],
+      "hcRule": "Rule 184",
+      "difficulty": 1,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_roundabout_ahead_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this warning sign? (#107)",
+      "image": "content/countries/gb/signs/roundabout_ahead.png",
+      "options": [
+        "Slow down, choose your lane early, and give way right.",
+        "Slow down, give way to the right, and go round the centre.",
+        "Slow down early and be ready to give way to the right.",
+        "Pick your lane on approach based on your exit position."
+      ],
+      "answer": 0,
+      "reason": "Rule 184: Slow down, choose your lane early, and give way right.",
       "ruleIds": [
         "GB.RBT.GIVE_WAY_RIGHT",
         "GB.RBT.APPROACH_LANE"

@@ -174,7 +174,7 @@ namespace LToLocal.Game
                 foreach (var id in r.AppRuleIds.Take(3))
                 {
                     var ruleText = Rules.For(id);
-                    string label = ruleText != null && ruleText.Title.Length > 0 ? ruleText.Title : id;
+                    string label = ruleText != null && ruleText.Title.Length > 0 ? ruleText.Title : ReadableRuleId(id);
                     if (Explainers.For(id) != null && GUI.Button(new Rect(0, cy, cw, H * 0.07f), "Rule card: " + label, _rowStyle) && !_scrollBlock)
                     { _openRuleId = id; _ruleCardReturn = Mode.HcRule; SetMode(Mode.RuleCard); }
                     cy += H * 0.075f;

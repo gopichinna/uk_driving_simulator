@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Collections.Generic;
 using LToLocal.Rules;
 using UnityEngine;
@@ -121,10 +122,15 @@ namespace LToLocal.Game
                     QReview.Record(_theory.Set.Questions[i].Id, _theory.IsCorrect(i), LessonSession.Today);
                     string signId = SignMastery.SignOfQuestion(_theory.Set.Questions[i].Id);   // a sign question also trains that sign's mastery
                     if (signId != null) Mastery.Answer(signId, _theory.IsCorrect(i), LessonSession.Today);
+                    if (signId != null && _theory.IsCorrect(i) && (Signs.Find(signId)?.ConfusedWith.Count ?? 0) > 0) Counters.AddToSet("lookalikes_cleared", signId);   // picked the right sign when look-alikes were among the answers
                 }
             SaveMastery();
             int answered = 0, signQs = 0;
             for (int i = 0; i < _theory.Count; i++) if (_theory.Answers[i] != TheoryTestSession.NoAnswer) { answered++; if (SignMastery.SignOfQuestion(_theory.Set.Questions[i].Id) != null) signQs++; }
+            {
+                string setTitle = _theoryIsCustom ? (_theory.Set.Id.StartsWith("signs-quiz") ? "Signs: " + (_signQuizGroup.Length > 0 ? _signQuizGroup : "mixed") : _theory.Set.Id == "review-due" ? "Questions due for review" : _theory.Set.Id.StartsWith("quick") ? "Quick 10" : (_theory.Set.Title.Length > 0 ? _theory.Set.Title : "Practice questions")) : $"Practice test {_theorySetNumber}";
+                LogActivity(_theoryIsCustom ? "quiz" : "theory", setTitle, $"{_theory.Score}/{_theory.Count}", _theory.Passed ? 1 : 0);
+            }
             if (_theory.Set.Id == "review-due") Counters.Bump("theory_questions_reviewed", answered);
             if (_signQuizGroup.Length > 0 && signQs == _theory.Count && _theory.Count >= 4 && _theory.Score * 10 >= _theory.Count * 8) Counters.AddToSet("sign_quizzes_passed", _signQuizGroup);   // 80% or more on a themed sign quiz
             _signQuizGroup = "";
@@ -253,15 +259,18 @@ namespace LToLocal.Game
                 if (GUI.Button(new Rect(0, ty, w - 30, rowH), $"Hazard awareness practice     {HazardClips.Count} clips", _rowStyle) && !_scrollBlock) OpenHazardMenu();
                 ty += rowH + 6;
             }
+            int topicNumber = 0;
             foreach (var topic in TopicSets)
             {
-                if (GUI.Button(new Rect(0, ty, w - 30, rowH), $"{topic.Title}     {topic.Questions.Count} questions", _rowStyle) && !_scrollBlock) StartTopic(topic);
+                topicNumber++;
+                bool topicLocked = !Ent.CanTakeTheorySet(topicNumber);   // the same number of short topic tests are free as full practice tests
+                if (GUI.Button(new Rect(0, ty, w - 30, rowH), $"{topic.Title}     {(topicLocked ? "Full Licence" : topic.Questions.Count + " questions")}", _rowStyle) && !_scrollBlock) { if (topicLocked) OpenPaywall(); else StartTopic(topic); }
                 ty += rowH + 6;
             }
             GUI.EndScrollView();
 
             float bw = W * 0.22f, bh = H * 0.09f;
-            if (GUI.Button(new Rect(W * 0.5f - bw / 2, H - bh - H * 0.03f, bw, bh), Ui.Get("nav.back", "Back"), _buttonStyle)) OpenLessonMenu();
+            if (GUI.Button(new Rect(W * 0.5f - bw / 2, H - bh - H * 0.03f, bw, bh), Ui.Get("nav.back", "Back"), _buttonStyle)) OpenHome();
             if (GUI.Button(new Rect(W * 0.9f - bw * 1.4f, H - bh - H * 0.03f, bw * 1.4f, bh), Ui.Get("theory.quick_10", "Quick 10"), _buttonStyle)) StartQuick();
             int due = ReviewDueCount();
             GUI.enabled = due > 0;
@@ -300,30 +309,55 @@ namespace LToLocal.Game
 
             var shown = t.ShownOptions(t.Index);
             var shownImages = t.ShownOptionImages(t.Index);
+            // Learning quizzes (topic, sign, quick, review) tell you at once whether you were right; the numbered practice tests, like the real test, keep the answers for the end.
+            bool revealed = _theoryIsCustom && t.Answers[t.Index] != TheoryTestSession.NoAnswer;
+            int rightShown = revealed ? t.CorrectShownIndex(t.Index) : -1;
+            var okColour = new Color(0.45f, 0.95f, 0.55f); var badColour = new Color(1f, 0.5f, 0.45f); var pickColour = new Color(0.55f, 0.8f, 1f);
+            if (revealed)
+            {
+                bool ok = t.IsCorrect(t.Index);
+                var banner = new Rect(x, y - H * 0.012f, w, H * 0.055f);
+                Fill(banner, ok ? new Color(0.15f, 0.5f, 0.25f, 0.9f) : new Color(0.65f, 0.28f, 0.1f, 0.9f));
+                GUI.Label(banner, ok ? "Correct" : "Incorrect", new GUIStyle(_buttonStyle) { alignment = TextAnchor.MiddleCenter, fontSize = Mathf.RoundToInt(H * 0.036f), normal = { textColor = Color.white } });
+                y += H * 0.06f;
+            }
             if (shownImages.Count == shown.Count && shown.Count > 0)
             {
-                // The answers are pictures: a grid, two across.
-                float cw = (w - W * 0.02f) / 2f, chh = H * 0.2f;
+                // The answers are pictures: a grid, two across. The one you picked is lit; after a learning-quiz answer the right one is green and a wrong pick red.
+                float cw = (w - W * 0.02f) / 2f, chh = revealed ? H * 0.17f : H * 0.2f;
                 for (int i = 0; i < shown.Count; i++)
                 {
                     var cell = new Rect(x + (i % 2) * (cw + W * 0.02f), y + (i / 2) * (chh + H * 0.015f), cw, chh);
                     bool chosen = t.Answers[t.Index] == i;
-                    GUI.color = chosen ? new Color(0.55f, 0.8f, 1f) : Color.white;
-                    if (GUI.Button(cell, GUIContent.none, _rowStyle)) t.Choose(i);
-                    var tex = SignTexture(shownImages[i]);
+                    Color tint = revealed ? (i == rightShown ? okColour : chosen ? badColour : Color.white) : chosen ? pickColour : Color.white;
                     GUI.color = Color.white;
+                    bool clicked = GUI.Button(cell, GUIContent.none, _rowStyle);
+                    if (revealed ? (i == rightShown || chosen) : chosen) { Fill(cell, new Color(tint.r, tint.g, tint.b, 0.35f)); Fill(new Rect(cell.x, cell.y, cell.width, 4f), tint); Fill(new Rect(cell.x, cell.yMax - 4f, cell.width, 4f), tint); Fill(new Rect(cell.x, cell.y, 4f, cell.height), tint); Fill(new Rect(cell.xMax - 4f, cell.y, 4f, cell.height), tint); }
+                    if (clicked && !revealed) t.Choose(i);
+                    var tex = SignTexture(shownImages[i]);
                     if (tex != null) GUI.DrawTexture(new Rect(cell.x + cell.width * 0.2f, cell.y + cell.height * 0.05f, cell.width * 0.6f, cell.height * 0.9f), tex, ScaleMode.ScaleToFit);
-                    GUI.Label(new Rect(cell.x + 6, cell.y + 2, 60, 40), ((char)('A' + i)).ToString(), _textStyle);
+                    float badge = H * 0.07f;
+                    Fill(new Rect(cell.x + 8, cell.y + 8, badge, badge), new Color(0f, 0f, 0f, 0.55f));
+                    GUI.Label(new Rect(cell.x + 8, cell.y + 8, badge, badge), ((char)('A' + i)).ToString(), new GUIStyle(_buttonStyle) { alignment = TextAnchor.MiddleCenter, fontSize = Mathf.RoundToInt(H * 0.04f), normal = { textColor = Color.white } });
+                    if (revealed && (i == rightShown || chosen)) GUI.Label(new Rect(cell.xMax - cw * 0.32f, cell.y + 8, cw * 0.3f, H * 0.05f), i == rightShown ? "Right answer" : "Your answer", new GUIStyle(_smallStyle) { alignment = TextAnchor.UpperRight, fontStyle = FontStyle.Bold, normal = { textColor = tint } });
                 }
+                y += 2 * (chh + H * 0.015f);
             }
             else
             for (int i = 0; i < shown.Count; i++)
             {
                 bool chosen = t.Answers[t.Index] == i;
-                if (chosen) GUI.color = new Color(0.55f, 0.8f, 1f);
-                if (GUI.Button(new Rect(x, y, w, H * 0.09f), $"{(char)('A' + i)}.  {shown[i]}", _rowStyle)) t.Choose(i);
+                Color tint = revealed ? (i == rightShown ? okColour : chosen ? badColour : Color.white) : chosen ? pickColour : Color.white;
+                GUI.color = tint;
+                string tag = revealed ? (i == rightShown ? "   (right answer)" : chosen ? "   (your answer)" : "") : "";
+                if (GUI.Button(new Rect(x, y, w, H * 0.09f), $"{(char)('A' + i)}.  {shown[i]}{tag}", _rowStyle) && !revealed) t.Choose(i);
                 GUI.color = Color.white;
                 y += H * 0.105f;
+            }
+            if (revealed)
+            {
+                string why = q.Explanation + (q.HighwayCodeRule.Length > 0 ? $"  (Highway Code rule {q.HighwayCodeRule})" : "");
+                if (y < H * 0.84f - H * 0.1f) GUI.Label(new Rect(x, y, w, H * 0.14f), why, _smallStyle);
             }
 
             float bw = W * 0.18f, bh = H * 0.09f, by = H - bh - H * 0.03f, gap = W * 0.015f;
@@ -418,9 +452,8 @@ namespace LToLocal.Game
             if (shown == 0) GUI.Label(new Rect(x, y, w, H * 0.05f), Ui.Get("theory.nothing_every_answer_was_right", "Nothing. Every answer was right."), _smallStyle);
 
             float bw = W * 0.24f, bh = H * 0.09f, by = H - bh - H * 0.03f, gap = W * 0.02f;
-            GUI.enabled = t.WrongQuestions().Count > 0;
-            if (GUI.Button(new Rect(x, by, bw, bh), Ui.Get("theory.see_wrong_answers", "See wrong answers"), _buttonStyle)) { _theoryWrongIndex = 0; SetMode(Mode.TheoryWrong); }
-            GUI.enabled = true;
+            bool anyWrong = t.WrongQuestions().Count > 0;
+            if (GUI.Button(new Rect(x, by, bw, bh), anyWrong ? Ui.Get("theory.see_wrong_answers", "See wrong answers") : "Review all questions", _buttonStyle)) { _theoryWrongIndex = 0; _theoryReviewAll = !anyWrong; SetMode(Mode.TheoryWrong); }
             if (GUI.Button(new Rect(x + bw + gap, by, bw, bh), t.WrongQuestions().Count > 0 ? Ui.Get("theory.practise_wrong", "Practise wrong ones") : (_theoryIsCustom ? "Another 10" : "Try again"), _buttonStyle))
             {
                 if (t.WrongQuestions().Count > 0) StartWrongAnswers();
@@ -430,40 +463,83 @@ namespace LToLocal.Game
             if (GUI.Button(new Rect(x + 2 * (bw + gap), by, bw, bh), Ui.Get("theory.all_tests", "All tests"), _buttonStyle)) OpenTheoryMenu();
         }
 
+        private bool _theoryReviewAll;
+
+        /// <summary>
+        /// The answers review after a test: the wrong answers (or every question, with the button), each with its sign picture when it has one, the right answer in green and
+        /// your answer in red. Questions about signs show the pictures, so you can see what you mixed up.
+        /// </summary>
         private void DrawTheoryWrong(float W, float H)
         {
             var t = _theory;
-            var wrong = t.WrongQuestions();
-            if (wrong.Count == 0) { SetMode(Mode.TheoryResult); return; }
-            _theoryWrongIndex = Mathf.Clamp(_theoryWrongIndex, 0, wrong.Count - 1);
-            int qi = wrong[_theoryWrongIndex];
+            var list = _theoryReviewAll ? Enumerable.Range(0, t.Count).ToList() : t.WrongQuestions();
+            if (list.Count == 0) { if (_theoryReviewAll) _theoryReviewAll = false; SetMode(Mode.TheoryResult); return; }
+            _theoryWrongIndex = Mathf.Clamp(_theoryWrongIndex, 0, list.Count - 1);
+            int qi = list[_theoryWrongIndex];
             var q = t.Set.Questions[qi];
             Fill(new Rect(0, 0, W, H), new Color(0.05f, 0.06f, 0.08f, 0.97f));
-            float x = W * 0.08f, w = W * 0.84f, y = H * 0.03f;
-            GUI.Label(new Rect(x, y, w, H * 0.06f), $"Wrong answer {_theoryWrongIndex + 1} of {wrong.Count} (question {qi + 1})", _smallStyle);
-            y += H * 0.07f;
-            float qh = _textStyle.CalcHeight(new GUIContent(q.Text), w);
-            GUI.Label(new Rect(x, y, w, qh), q.Text, _textStyle);
-            y += qh + H * 0.03f;
-            var shownWrong = t.ShownOptions(qi);
-            int right = t.CorrectShownIndex(qi);
-            for (int i = 0; i < shownWrong.Count; i++)
-            {
-                GUI.color = i == right ? new Color(0.5f, 1f, 0.6f) : i == t.Answers[qi] ? new Color(1f, 0.5f, 0.45f) : Color.white;
-                string tag = i == right ? "   (right answer)" : i == t.Answers[qi] ? "   (your answer)" : "";
-                GUI.Button(new Rect(x, y, w, H * 0.08f), $"{(char)('A' + i)}.  {shownWrong[i]}{tag}", _rowStyle);
-                GUI.color = Color.white;
-                y += H * 0.092f;
-            }
-            if (t.Answers[qi] == TheoryTestSession.NoAnswer) { GUI.Label(new Rect(x, y, w, H * 0.05f), Ui.Get("theory.you_did_not_answer_this_one", "You did not answer this one."), _smallStyle); y += H * 0.05f; }
-            GUI.Label(new Rect(x, y, w, H * 0.14f), q.Explanation + (q.HighwayCodeRule.Length > 0 ? $"  (Highway Code rule {q.HighwayCodeRule})" : ""), _textStyle);
+            float x = W * 0.06f, w = W * 0.88f, y = H * 0.02f;
+            bool answered = t.Answers[qi] != TheoryTestSession.NoAnswer, rightAnswer = answered && t.IsCorrect(qi);
+            string status = !answered ? "not answered" : rightAnswer ? "right" : "wrong";
+            GUI.Label(new Rect(x, y, w, H * 0.06f), $"{(_theoryReviewAll ? "Question" : "Wrong answer")} {_theoryWrongIndex + 1} of {list.Count}  ·  question {qi + 1} in the test  ·  you were {status}", _smallStyle);
+            y += H * 0.065f;
 
-            float bw = W * 0.2f, bh = H * 0.09f, by = H - bh - H * 0.03f;
+            var shownImages = t.ShownOptionImages(qi);
+            var shownNames = t.ShownOptions(qi);
+            int right = t.CorrectShownIndex(qi);
+            var qTex = SignTexture(q.Image);
+            bool pictureOptions = shownImages.Count == shownNames.Count && shownNames.Count > 0;
+
+            // The question, with its picture (a sign) beside it.
+            float picSize = qTex != null ? H * 0.3f : 0f;
+            float textW = qTex != null ? w - picSize - W * 0.02f : w;
+            float qh = _textStyle.CalcHeight(new GUIContent(q.Text), textW);
+            GUI.Label(new Rect(x, y, textW, qh), q.Text, _textStyle);
+            if (qTex != null) GUI.DrawTexture(new Rect(x + w - picSize, y, picSize, picSize), qTex, ScaleMode.ScaleToFit);
+            float optionsTop = y + Mathf.Max(qh, 0f) + H * 0.015f;
+            float yy = optionsTop;
+
+            if (pictureOptions)
+            {
+                // Four pictures, two across, each marked right or yours, with the sign's name underneath.
+                float cw = (w - W * 0.02f) / 2f, chh = H * 0.27f;
+                for (int i = 0; i < shownNames.Count; i++)
+                {
+                    var cell = new Rect(x + (i % 2) * (cw + W * 0.02f), optionsTop + (i / 2) * (chh + H * 0.012f), cw, chh);
+                    Color tint = i == right ? new Color(0.5f, 1f, 0.6f) : i == t.Answers[qi] ? new Color(1f, 0.5f, 0.45f) : Color.white;
+                    GUI.color = tint; GUI.Button(cell, GUIContent.none, _rowStyle); GUI.color = Color.white;
+                    var tex = SignTexture(shownImages[i]);
+                    if (tex != null) GUI.DrawTexture(new Rect(cell.x + cell.width * 0.04f, cell.y + cell.height * 0.06f, cell.width * 0.34f, cell.height * 0.88f), tex, ScaleMode.ScaleToFit);
+                    string tag = i == right ? "right answer" : i == t.Answers[qi] ? "your answer" : "";
+                    var lab = new GUIStyle(_smallStyle) { fontStyle = FontStyle.Normal, wordWrap = true, normal = { textColor = tint } };
+                    GUI.Label(new Rect(cell.x + cell.width * 0.42f, cell.y + cell.height * 0.1f, cell.width * 0.55f, cell.height * 0.8f), $"{(char)('A' + i)}.  {shownNames[i]}" + (tag.Length > 0 ? $"\n({tag})" : ""), lab);
+                }
+                yy = optionsTop + 2 * (chh + H * 0.012f);
+            }
+            else
+            {
+                float rowW = qTex != null ? textW : w;
+                for (int i = 0; i < shownNames.Count; i++)
+                {
+                    GUI.color = i == right ? new Color(0.5f, 1f, 0.6f) : i == t.Answers[qi] ? new Color(1f, 0.5f, 0.45f) : Color.white;
+                    string tag = i == right ? "   (right answer)" : i == t.Answers[qi] ? "   (your answer)" : "";
+                    GUI.Button(new Rect(x, yy, rowW, H * 0.08f), $"{(char)('A' + i)}.  {shownNames[i]}{tag}", _rowStyle);
+                    GUI.color = Color.white;
+                    yy += H * 0.092f;
+                }
+                yy = Mathf.Max(yy, qTex != null ? y + picSize + H * 0.01f : yy);
+            }
+            if (!answered) { GUI.Label(new Rect(x, yy, w, H * 0.05f), Ui.Get("theory.you_did_not_answer_this_one", "You did not answer this one."), _smallStyle); yy += H * 0.05f; }
+            if (yy < H * 0.84f - H * 0.1f)
+                GUI.Label(new Rect(x, yy, w, H * 0.14f), q.Explanation + (q.HighwayCodeRule.Length > 0 ? $"  (Highway Code rule {q.HighwayCodeRule})" : ""), _smallStyle);
+
+            float bw = W * 0.2f, bh = H * 0.09f, by = H - bh - H * 0.03f, gap = W * 0.02f;
             GUI.enabled = _theoryWrongIndex > 0;
             if (GUI.Button(new Rect(x, by, bw, bh), Ui.Get("nav.previous", "Previous"), _buttonStyle)) _theoryWrongIndex--;
             GUI.enabled = true;
-            if (GUI.Button(new Rect(W * 0.5f - bw / 2, by, bw, bh), Ui.Get("theory.result", "Result"), _buttonStyle)) SetMode(Mode.TheoryResult);
-            GUI.enabled = _theoryWrongIndex < wrong.Count - 1;
+            if (GUI.Button(new Rect(x + bw + gap, by, bw, bh), _theoryReviewAll ? "Wrong only" : "All questions", _buttonStyle)) { _theoryReviewAll = !_theoryReviewAll; _theoryWrongIndex = 0; }
+            if (GUI.Button(new Rect(x + 2 * (bw + gap), by, bw, bh), Ui.Get("theory.result", "Result"), _buttonStyle)) SetMode(Mode.TheoryResult);
+            GUI.enabled = _theoryWrongIndex < list.Count - 1;
             if (GUI.Button(new Rect(x + w - bw, by, bw, bh), Ui.Get("nav.next", "Next"), _buttonStyle)) _theoryWrongIndex++;
             GUI.enabled = true;
         }

@@ -95,31 +95,50 @@ namespace LToLocal.Game
 
         private void DrawAchievements(float W, float H)
         {
-            Fill(new Rect(0, 0, W, H), new Color(0.05f, 0.06f, 0.08f, 0.97f));
-            float x = W * 0.06f, w = W * 0.88f, y = H * 0.03f;
-            GUI.Label(new Rect(x, y, w, H * 0.08f), $"Achievements     {Ach.UnlockedCount} of {Ach.All.Count}", _bigStyle);
-            y += H * 0.1f;
-            float bw = W * 0.22f, bh = H * 0.09f, by = H - bh - H * 0.03f;
-            float rowH = H * 0.13f;
-            var view = new Rect(x, y, w, by - y - H * 0.01f);
+            KitBackground(W, H);
+            float sideW = KitSideNav(W, H, "achievements");
+            if (KitPageHeader(W, H, sideW, "Achievements", "Track your milestones and see how far you've come.", $"{Ach.UnlockedCount} of {Ach.All.Count} unlocked", "trophy")) OpenHome();
+            float x = sideW + W * 0.02f, w = W - x - W * 0.02f, y = H * 0.18f;
+
+            // Your progress: a trophy, a count and a bar.
+            var card = new Rect(x, y, w, H * 0.155f);
+            Pic(card, UiArt.Tile((int)card.width, (int)card.height, new Color(0.1f, 0.2f, 0.38f), new Color(0.08f, 0.15f, 0.3f), H * 0.03f));
+            float ts = card.height * 0.8f;
+            Pic(new Rect(card.x + card.height * 0.2f, card.y + (card.height - ts) / 2f, ts, ts), UiArt.Disc((int)ts, new Color(1f, 0.8f, 0.2f, 0.12f)));
+            KitIcon(new Rect(card.x + card.height * 0.2f + ts * 0.15f, card.y + (card.height - ts) / 2f + ts * 0.15f, ts * 0.7f, ts * 0.7f), "trophy", new Color(1f, 0.8f, 0.2f));
+            float tx = card.x + card.height * 1.25f;
+            GUI.Label(new Rect(tx, card.y + card.height * 0.12f, w * 0.4f, card.height * 0.3f), "Your Progress", KitText(H, 0.04f, Color.white, true));
+            GUI.Label(new Rect(tx, card.y + card.height * 0.4f, w * 0.4f, card.height * 0.25f), $"{Ach.UnlockedCount} / {Ach.All.Count} achievements", KitText(H, 0.03f, new Color(1f, 1f, 1f, 0.85f)));
+            float frac = Ach.All.Count > 0 ? Ach.UnlockedCount / (float)Ach.All.Count : 0f;
+            var bar = new Rect(tx, card.y + card.height * 0.72f, card.xMax - tx - w * 0.08f, card.height * 0.1f);
+            Fill(bar, new Color(1f, 1f, 1f, 0.15f)); Fill(new Rect(bar.x, bar.y, bar.width * frac, bar.height), Teal);
+            GUI.Label(new Rect(bar.xMax + 10, card.y + card.height * 0.55f, w * 0.07f, card.height * 0.4f), $"{Mathf.RoundToInt(frac * 100)}%", KitText(H, 0.035f, Color.white, true));
+            y += card.height + H * 0.025f;
+
+            float rowH = H * 0.105f;
+            var view = new Rect(x, y, w, H - y - H * 0.02f);
             _touchScrollRect = view;
-            _achScroll = GUI.BeginScrollView(view, _achScroll, new Rect(0, 0, w - 30, Ach.All.Count * (rowH + 6)));
+            _achScroll = GUI.BeginScrollView(view, _achScroll, new Rect(0, 0, w - 24, Ach.All.Count * (rowH + 6)));
             for (int i = 0; i < Ach.All.Count; i++)
             {
                 var a = Ach.All[i];
                 bool got = Ach.IsUnlocked(a.Id);
-                var r = new Rect(0, i * (rowH + 6), w - 30, rowH);
-                GUI.color = got ? Color.white : new Color(1f, 1f, 1f, 0.45f);
-                Fill(r, got ? new Color(0.1f, 0.22f, 0.13f, 0.9f) : new Color(0.12f, 0.13f, 0.16f, 0.9f));
+                var r = new Rect(0, i * (rowH + 6), w - 24, rowH);
+                if (got) KitTint(r, new Color(0.14f, 0.45f, 0.3f), new Color(0.1f, 0.35f, 0.24f), H); else KitCard(r, H);
                 var icon = AchIcon(a);
-                if (icon != null) GUI.DrawTexture(new Rect(r.x + 8, r.y + 8, rowH - 16, rowH - 16), icon, ScaleMode.ScaleToFit);
+                float isz = rowH * 0.78f;
+                if (icon != null) { Pic(new Rect(r.x + rowH * 0.2f, r.y + (rowH - isz) / 2f, isz, isz), UiArt.Disc((int)isz, Color.white)); GUI.DrawTexture(new Rect(r.x + rowH * 0.2f + isz * 0.08f, r.y + (rowH - isz) / 2f + isz * 0.08f, isz * 0.84f, isz * 0.84f), icon, ScaleMode.ScaleToFit); }
+                if (a.Min > 1) GUI.Label(new Rect(r.x + rowH * 0.2f, r.y + (rowH - isz) / 2f, isz, isz), a.Min.ToString(), KitText(H, a.Min >= 100 ? 0.024f : 0.032f, Color.white, true, TextAnchor.MiddleCenter));   // the target number on the badge
+                float itx = r.x + rowH * 0.2f + isz + W * 0.02f;
+                GUI.Label(new Rect(itx, r.y + rowH * 0.1f, r.width * 0.6f, rowH * 0.42f), a.Name, KitText(H, 0.034f, Color.white, true));
+                GUI.Label(new Rect(itx, r.y + rowH * 0.5f, r.width * 0.6f, rowH * 0.42f), a.Description, new GUIStyle(KitText(H, 0.027f, new Color(1f, 1f, 1f, 0.75f), false, TextAnchor.UpperLeft)) { fontStyle = FontStyle.Italic });
                 int have = Mathf.Min(Counters.Get(a.Counter), a.Min);
-                GUI.Label(new Rect(r.x + rowH, r.y + 4, r.width - rowH - 10, rowH * 0.4f), $"{a.Name}{(got ? "   unlocked" : $"   {have} of {a.Min}")}", _textStyle);
-                GUI.Label(new Rect(r.x + rowH, r.y + rowH * 0.45f, r.width - rowH - 10, rowH * 0.55f), a.Description, _smallStyle);
-                GUI.color = Color.white;
+                GUI.Label(new Rect(r.xMax - r.width * 0.26f, r.y + rowH * 0.12f, r.width * 0.17f, rowH * 0.4f), got ? "Unlocked" : $"{have} / {a.Min}", KitText(H, 0.032f, got ? new Color(0.6f, 1f, 0.7f) : Color.white, true, TextAnchor.MiddleLeft));
+                var pb = new Rect(r.xMax - r.width * 0.26f, r.y + rowH * 0.62f, r.width * 0.17f, rowH * 0.1f);
+                Fill(pb, new Color(1f, 1f, 1f, 0.15f)); Fill(new Rect(pb.x, pb.y, pb.width * (a.Min > 0 ? have / (float)a.Min : 0f), pb.height), got ? new Color(0.5f, 1f, 0.7f) : Teal);
+                KitIcon(new Rect(r.xMax - rowH * 0.6f, r.y + rowH * 0.3f, rowH * 0.4f, rowH * 0.4f), "chevron", new Color(1f, 1f, 1f, 0.7f));
             }
             GUI.EndScrollView();
-            if (GUI.Button(new Rect(W * 0.5f - bw / 2, by, bw, bh), Ui.Get("nav.back", "Back"), _buttonStyle)) SetMode(Mode.MyProgress);
         }
     }
 }

@@ -13,7 +13,7 @@ namespace LToLocal.Game
         private void OpenTextPage(string title, string markdown, Mode back)
         {
             _pageTitle = title;
-            _pageBody = PlainFromMarkdown(markdown);
+            _pageBody = System.Text.RegularExpressions.Regex.Replace(PlainFromMarkdown(markdown), @"GB\.[A-Z0-9]+\.[A-Z0-9_]+", m => { var t = Rules.For(m.Value)?.Title; return string.IsNullOrEmpty(t) ? ReadableRuleId(m.Value) : t; });   // rule codes become plain names
             _pageReturn = back;
             _pageScroll = Vector2.zero;
             SetMode(Mode.TextPage);

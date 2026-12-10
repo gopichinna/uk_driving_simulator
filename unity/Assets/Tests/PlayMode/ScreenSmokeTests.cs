@@ -113,6 +113,27 @@ namespace LToLocal.Tests
             yield return Screen(g, "help", () => Call(g, "SetMode", Enum.Parse(g.GetType().GetNestedType("Mode", BindingFlags.NonPublic), "Help")));
             yield return Screen(g, "first run", () => Call(g, "StartFirstRun"));
 
+            // The home screen, every category menu, the history and the glossary.
+            yield return Screen(g, "home", () => Call(g, "OpenHome"));
+            foreach (var cat in new[] { "drive", "theory", "hazard", "code", "signs" })
+                yield return Screen(g, "category " + cat, () => Call(g, "OpenCategory", cat));
+            yield return Screen(g, "history", () => Call(g, "OpenHistory"));
+            yield return Screen(g, "lessons list", () => Call(g, "OpenLessonMenu"));
+            yield return Screen(g, "sign drives", () => Call(g, "OpenSignDrives"));
+            yield return Screen(g, "mock test intro", () => Call(g, "OpenPreTest"));
+            yield return Screen(g, "glossary", () => Call(g, "OpenGlossary"));
+
+            // The lesson screens: the introduction, the quick quiz and the lesson-complete screen.
+            var lessons = LToLocal.Game.LessonSession.Lessons;
+            if (lessons.Count > 0)
+            {
+                LToLocal.Game.LessonSession.Begin(lessons[0]);
+                yield return Screen(g, "lesson intro", () => Call(g, "SetMode", Enum.Parse(g.GetType().GetNestedType("Mode", BindingFlags.NonPublic), "LearnCard")));
+                yield return Screen(g, "lesson quiz", () => Call(g, "StartQuiz"));
+                yield return Screen(g, "lesson done", () => Call(g, "FinishLesson", true));
+                LToLocal.Game.LessonSession.End();
+            }
+
             // A sign group, a sign card, the stop-and-give-way quiz, and the Highway Code list and rule.
             var catalogue = Get(g, "Signs");
             var groups = (System.Collections.IList)catalogue.GetType().GetProperty("Groups").GetValue(catalogue);
@@ -191,15 +212,22 @@ namespace LToLocal.Tests
             var g = Game();
             Call(g, "SetMode", Enum.Parse(g.GetType().GetNestedType("Mode", BindingFlags.NonPublic), "Driving"));
             Set(g, "_dashOpen", true);
-            // The "You are passing a sign" card over the driving view (this is the one that threw when its text styles had never been created).
-            var signs = Get(g, "Signs"); var all = (System.Collections.IList)signs.GetType().GetProperty("Signs").GetValue(signs);
-            if (all.Count > 0) { Set(g, "_toastSign", all[0]); Set(g, "_toastUntil", Time.time + 30f); }
             // The worst case for text styles: on every frame, forget the shared text styles that only the menu screens create, as if the learner had gone straight to driving.
             for (int i = 0; i < 20; i++)
             {
                 foreach (var name in new[] { "_textStyle", "_smallStyle", "_bigStyle", "_rowStyle", "_panelStyle" }) Set(g, name, null);
                 yield return null;                                // the car drives, the HUD, the buttons bar and the controls panel draw
             }
+            // Then the "Menu" panel (the Controls panel closes), and the sign card on top: each with the shared text styles forgotten, as above.
+            Set(g, "_dashOpen", false); Set(g, "_menuOpen", true);
+            var signs = Get(g, "Signs"); var all = (System.Collections.IList)signs.GetType().GetProperty("Signs").GetValue(signs);
+            if (all.Count > 0) { Set(g, "_toastSign", all[0]); Set(g, "_toastUntil", Time.time + 30f); }
+            for (int i = 0; i < 20; i++)
+            {
+                foreach (var name in new[] { "_textStyle", "_smallStyle", "_bigStyle", "_rowStyle", "_panelStyle" }) Set(g, name, null);
+                yield return null;
+            }
+            Set(g, "_menuOpen", false);
             g.PressAllDashControlsForTest();
             yield return Frames(30);                              // wipers, headlight beam, hazard lights
         }

@@ -6,7 +6,7 @@
     {
       "id": "sign_stop_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Stop and give way) mean?",
+      "question": "What does this regulatory sign or marking mean? (#1)",
       "image": "content/countries/gb/signs/stop.png",
       "options": [
         "You must give way to traffic on the major road ahead.",
@@ -52,7 +52,7 @@
     {
       "id": "sign_give_way_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Give way) mean?",
+      "question": "What does this regulatory sign or marking mean? (#2)",
       "image": "content/countries/gb/signs/give_way.png",
       "options": [
         "You must stop completely at the solid white line and give way.",
@@ -100,7 +100,7 @@
     {
       "id": "sign_give_way_oncoming_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Give way to oncoming vehicles) mean?",
+      "question": "What does this regulatory sign or marking mean? (#3)",
       "image": "content/countries/gb/signs/give_way_oncoming.png",
       "options": [
         "Oncoming traffic should give way to you on the narrow section ahead.",
@@ -148,7 +148,7 @@
     {
       "id": "sign_priority_oncoming_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Priority over oncoming vehicles) mean?",
+      "question": "What does this information sign or marking mean? (#4)",
       "image": "content/countries/gb/signs/priority_oncoming.png",
       "options": [
         "Oncoming traffic should give way to you on the narrow section ahead.",
@@ -194,7 +194,7 @@
     {
       "id": "sign_stop_line_solid_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Solid white stop line (Stop sign)) mean?",
+      "question": "What does this road markings sign or marking mean? (#5)",
       "image": "content/countries/gb/signs/stop_line_solid.png",
       "options": [
         "Solid white line across your lane at traffic lights or crossings.",
@@ -240,7 +240,7 @@
     {
       "id": "sign_give_way_line_broken_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Double broken white give way line) mean?",
+      "question": "What does this road markings sign or marking mean? (#6)",
       "image": "content/countries/gb/signs/give_way_line_broken.png",
       "options": [
         "A thick solid white line across the lane at a Stop sign.",
@@ -288,7 +288,7 @@
     {
       "id": "sign_give_way_triangle_marking_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Give way triangle on road) mean?",
+      "question": "What does this road markings sign or marking mean? (#7)",
       "image": "content/countries/gb/signs/give_way_triangle_marking.png",
       "options": [
         "A hollow white triangle painted ahead of a give way line.",
@@ -334,7 +334,7 @@
     {
       "id": "sign_school_patrol_stop_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Stop for school crossing patrol) mean?",
+      "question": "What does this officer signals sign or marking mean? (#8)",
       "image": "content/countries/gb/signs/school_patrol_stop.png",
       "options": [
         "You must stop completely at the solid white line and give way.",
@@ -376,6 +376,47 @@
         "GB.SCH.SLOW"
       ],
       "hcRule": "Rule 210",
+      "difficulty": 1,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_stop_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this regulatory sign? (#9)",
+      "image": "content/countries/gb/signs/stop.png",
+      "options": [
+        "Slow down, be ready to stop, and let main-road traffic pass.",
+        "Stop at the line, check both ways, then go when safe.",
+        "You must stop when shown this sign and wait until clear.",
+        "Do not drive past this sign; take another route."
+      ],
+      "answer": 1,
+      "reason": "Rule 171: Stop at the line, check both ways, then go when safe.",
+      "ruleIds": [
+        "GB.JCT.STOP_SIGN"
+      ],
+      "hcRule": "Rule 171",
+      "difficulty": 1,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_give_way_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this regulatory sign? (#10)",
+      "image": "content/countries/gb/signs/give_way.png",
+      "options": [
+        "Stop at the line, check both ways, then go when safe.",
+        "Wait in a safe place until oncoming traffic has passed.",
+        "Slow down and give way to traffic on the road ahead.",
+        "Slow down, be ready to stop, and let main-road traffic pass."
+      ],
+      "answer": 3,
+      "reason": "Rule 172: Slow down, be ready to stop, and let main-road traffic pass.",
+      "ruleIds": [
+        "GB.JCT.GIVE_WAY",
+        "GB.RBT.GIVE_WAY_RIGHT"
+      ],
+      "hcRule": "Rule 172",
       "difficulty": 1,
       "topic": "road_and_traffic_signs"
     }

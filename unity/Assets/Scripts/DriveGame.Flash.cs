@@ -66,7 +66,7 @@ namespace LToLocal.Game
             else
             {
                 var card = _flashSession[_flashIndex];
-                GUI.Label(new Rect(x, y, w, H * 0.06f), $"Card {_flashIndex + 1} of {_flashSession.Count}", _smallStyle);
+                GUI.Label(new Rect(Mathf.Max(x, W * 0.2f), y, w, H * 0.06f), $"Card {_flashIndex + 1} of {_flashSession.Count}", _smallStyle);   // clear of the Exit button
                 var cardRect = new Rect(x, y + H * 0.08f, w, H * 0.5f);
                 // Tap the card to turn it over.
                 GUI.color = _flashFlipped ? new Color(0.75f, 0.9f, 1f) : Color.white;

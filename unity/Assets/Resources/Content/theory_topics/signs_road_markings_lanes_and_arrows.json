@@ -6,7 +6,7 @@
     {
       "id": "sign_mini_roundabout_marking_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Mini-roundabout white circle marking) mean?",
+      "question": "What does this road markings sign or marking mean? (#240)",
       "image": "content/countries/gb/signs/mini_roundabout_marking.png",
       "options": [
         "Painted white disc in the centre of a mini-roundabout.",
@@ -54,7 +54,7 @@
     {
       "id": "sign_lane_arrow_ahead_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Directional lane arrow: ahead) mean?",
+      "question": "What does this road markings sign or marking mean? (#241)",
       "image": "content/countries/gb/signs/lane_arrow_ahead.png",
       "options": [
         "White curved arrow showing the lane is for turning left or right.",
@@ -100,7 +100,7 @@
     {
       "id": "sign_lane_arrow_turn_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Directional lane arrow: turn left or right) mean?",
+      "question": "What does this road markings sign or marking mean? (#242)",
       "image": "content/countries/gb/signs/lane_arrow_turn.png",
       "options": [
         "White curved arrow showing the lane is for turning left or right.",
@@ -148,7 +148,7 @@
     {
       "id": "sign_lane_drop_arrow_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Lane drop or merge arrow on road) mean?",
+      "question": "What does this road markings sign or marking mean? (#243)",
       "image": "content/countries/gb/signs/lane_drop_arrow.png",
       "options": [
         "White curved arrow showing the lane is for turning left or right.",
@@ -196,7 +196,7 @@
     {
       "id": "sign_bus_lane_solid_line_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Solid white bus lane boundary line) mean?",
+      "question": "What does this road markings sign or marking mean? (#244)",
       "image": "content/countries/gb/signs/bus_lane_solid_line.png",
       "options": [
         "Lane reserved for buses, cycles, and taxis during the times shown.",
@@ -244,7 +244,7 @@
     {
       "id": "sign_cycle_lane_solid_line_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Solid white cycle lane line) mean?",
+      "question": "What does this road markings sign or marking mean? (#245)",
       "image": "content/countries/gb/signs/cycle_lane_solid_line.png",
       "options": [
         "Solid white line marking a mandatory cycle lane.",
@@ -290,7 +290,7 @@
     {
       "id": "sign_cycle_lane_broken_line_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Broken white cycle lane line) mean?",
+      "question": "What does this road markings sign or marking mean? (#246)",
       "image": "content/countries/gb/signs/cycle_lane_broken_line.png",
       "options": [
         "Solid white line marking a mandatory cycle lane.",
@@ -336,7 +336,7 @@
     {
       "id": "sign_road_speed_roundel_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Painted speed limit roundel on road) mean?",
+      "question": "What does this road markings sign or marking mean? (#247)",
       "image": "content/countries/gb/signs/road_speed_roundel.png",
       "options": [
         "Speed limit number painted inside a white circle on the tarmac.",
@@ -382,7 +382,7 @@
     {
       "id": "sign_road_slow_text_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Painted SLOW road marking) mean?",
+      "question": "What does this road markings sign or marking mean? (#248)",
       "image": "content/countries/gb/signs/road_slow_text.png",
       "options": [
         "Large white 'SLOW' painted ahead of sharp bends, schools, or junctions.",
@@ -428,7 +428,7 @@
     {
       "id": "sign_road_bus_taxi_text_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Painted Bus Lane or Taxi text) mean?",
+      "question": "What does this road markings sign or marking mean? (#249)",
       "image": "content/countries/gb/signs/road_bus_taxi_text.png",
       "options": [
         "Thick solid white line separating a bus lane from normal traffic.",
@@ -468,6 +468,47 @@
         "GB.BUS.LANE_HOURS"
       ],
       "hcRule": "Rule 141",
+      "difficulty": 1,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_mini_roundabout_marking_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this road markings sign? (#250)",
+      "image": "content/countries/gb/signs/mini_roundabout_marking.png",
+      "options": [
+        "Drive around the white disc clockwise and avoid driving over it.",
+        "Slow down, give way to the right, and go round the centre.",
+        "Slow down early and be ready to give way to the right.",
+        "Slow down, choose your lane early, and give way right."
+      ],
+      "answer": 0,
+      "reason": "Rule 188: Drive around the white disc clockwise and avoid driving over it.",
+      "ruleIds": [
+        "GB.RBT.MINI",
+        "GB.RBT.GIVE_WAY_RIGHT"
+      ],
+      "hcRule": "Rule 188",
+      "difficulty": 1,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_lane_arrow_ahead_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this road markings sign? (#251)",
+      "image": "content/countries/gb/signs/lane_arrow_ahead.png",
+      "options": [
+        "Choose the lane matching your exit before the solid lines start.",
+        "Follow the lane direction shown by the arrow.",
+        "Finish overtaking and move back left before the double white lines.",
+        "Continue straight ahead; do not turn left or right."
+      ],
+      "answer": 1,
+      "reason": "Rule 133: Follow the lane direction shown by the arrow.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Rule 133",
       "difficulty": 1,
       "topic": "road_and_traffic_signs"
     }

@@ -25,7 +25,7 @@ namespace LToLocal.Game
             return t;
         }
 
-        private float _wipeUntil;
+        private float _wipeUntil, _demistFrom = -99f;
         private Light _headlight;
         private AudioClip _hornClip;
 
@@ -49,6 +49,43 @@ namespace LToLocal.Game
         {
             if (c == DashControl.Horn && SoundOn && _sfx != null) _sfx.PlayOneShot(HornClip(), 0.8f);
             if (c == DashControl.WashWipe) _wipeUntil = Time.time + 3f;
+            if (c == DashControl.FrontDemister && _dash.IsOn(c)) _demistFrom = Time.time;   // the windscreen mists up, then the fan clears it
+        }
+
+        /// <summary>Front demister: a pale mist over the windscreen that clears from the top over four seconds.</summary>
+        private void DrawDemistClearing(float W, float H)
+        {
+            float t = Time.time - _demistFrom;
+            if (t < 0f || t > 4f) return;
+            float a = 0.38f * (1f - t / 4f), clearedTo = H * 0.8f * Mathf.Clamp01(t / 4f);
+            var old = GUI.color; GUI.color = new Color(0.9f, 0.94f, 0.97f, a);
+            GUI.DrawTexture(new Rect(0, clearedTo, W, H * 0.8f - clearedTo), Texture2D.whiteTexture);
+            GUI.color = old;
+        }
+
+        /// <summary>The warning lamps a real dashboard shows while a control is on: green dipped, blue main beam, amber demisters and rear fog, flashing green hazards.</summary>
+        private void DrawDashLamps(float x, float y, float size)
+        {
+            var lamps = new (DashControl c, Color colour)[]
+            {
+                (DashControl.DippedHeadlights, new Color(0.3f, 0.9f, 0.4f)), (DashControl.MainBeam, new Color(0.35f, 0.6f, 1f)),
+                (DashControl.FrontDemister, new Color(1f, 0.7f, 0.15f)), (DashControl.RearDemister, new Color(1f, 0.7f, 0.15f)),
+                (DashControl.RearFog, new Color(1f, 0.6f, 0.1f)), (DashControl.HazardLights, new Color(0.3f, 0.9f, 0.4f)),
+            };
+            var old = GUI.color;
+            foreach (var (c, colour) in lamps)
+            {
+                if (!_dash.IsOn(c)) continue;
+                if (c == DashControl.HazardLights && Mathf.Repeat(Time.time, 0.8f) > 0.4f) { x += size * 1.15f; continue; }   // flashes with the indicators
+                var r = new Rect(x, y, size, size);
+                Fill(r, new Color(0.04f, 0.05f, 0.06f, 0.8f));
+                var icon = DashIcon(c);
+                GUI.color = colour;
+                if (icon != null) GUI.DrawTexture(new Rect(r.x + size * 0.12f, r.y + size * 0.12f, size * 0.76f, size * 0.76f), icon, ScaleMode.ScaleToFit);
+                else GUI.DrawTexture(new Rect(r.x + size * 0.3f, r.y + size * 0.3f, size * 0.4f, size * 0.4f), Texture2D.whiteTexture);
+                x += size * 1.15f;
+            }
+            GUI.color = old;
         }
 
         private void UpdateHeadlight()
@@ -118,53 +155,49 @@ namespace LToLocal.Game
             bool ok = _showMe.Outcome == ShowMeCheck.Result.Passed;
             _showMeResultText = ok ? "Good. That is the right control." : $"Not in time: that was the {DashControls.Label(_showMe.Wanted).ToLowerInvariant()} control.";
             _showMeResultUntil = Time.time + 4f;
+            if (ok) { Counters.Bump("smtm_correct"); CheckAchievements(); }   // "Show me, tell me" achievement
             if (!ok)
                 _driveEvents.Add(new RuleEvent("GB.TEST.SHOW_ME_TELL_ME", RuleOutcome.Violation, Severity.Driving, _clock.SimTime,
                     $"You did not show the examiner the {DashControls.Label(_showMe.Wanted).ToLowerInvariant()} control in time: {_showMe.Question}", "Practical test: show me, tell me"));
             _showMe = null;
         }
 
-        /// <summary>The Controls chip, the nine-control panel and the examiner's prompt. Drawn next to the top button bar; <paramref name="lastSlot"/> is the rightmost bar button.</summary>
-        private void DrawDashPanel(float W, float H, Rect lastSlot, float by, float bh)
+        /// <summary>The dashboard row under the rear mirror: one glass button per control, always in view (lit while on), and the examiner's prompt in the mock test.</summary>
+        private void DrawDashPanel(float W, float H)
         {
             UpdateHeadlight();
             DrawWipers(W, H);
-            var chip = new Rect(lastSlot.xMax + W * 0.01f, by, W * 0.078f, bh);
-            GUI.color = _dashOpen ? new Color(0.5f, 0.85f, 1f) : Color.white;
-            if (GUI.Button(chip, "Controls", _buttonStyle)) _dashOpen = !_dashOpen;
-            GUI.color = Color.white;
-
-            if (_dashOpen)
+            DrawDemistClearing(W, H);
+            HudStyles(H);
+            var all = DashControls.All; int n = all.Length;
+            float rearBottom = H * HudLayout.MirrorTop + W * 0.24f / 3.4f;
+            float cell = H * 0.075f, gap = W * 0.006f, total = n * cell + (n - 1) * gap, x0 = W / 2f - total / 2f, y = rearBottom + H * 0.02f;
+            for (int i = 0; i < n; i++)
             {
-                float cell = W * 0.085f, ch = H * 0.12f, gap = 6f;
-                float startX = W * 0.5f - (5 * cell + 4 * gap) / 2f, y0 = by + bh + H * 0.02f;
-                var panelBox = new Rect(startX - 8, y0 - 8, 5 * cell + 4 * gap + 16, 2 * ch + gap + 16);
-                Fill(panelBox, new Color(0.05f, 0.06f, 0.08f, 0.85f));
-                for (int i = 0; i < DashControls.All.Length; i++)
+                var c = all[i];
+                var r = new Rect(x0 + i * (cell + gap), y, cell, cell);
+                bool lit = _dash.IsOn(c);
+                HudGlassPic(r, 0.3f, lit);
+                var icon = DashIcon(c);
+                if (icon != null)
                 {
-                    var c = DashControls.All[i];
-                    var r = new Rect(startX + (i % 5) * (cell + gap), y0 + (i / 5) * (ch + gap), cell, ch);
-                    bool lit = _dash.IsOn(c);
-                    GUI.color = lit ? new Color(0.5f, 1f, 0.6f) : Color.white;
-                    if (GUI.Button(r, GUIContent.none, _rowStyle)) PressDash(c);
-                    var icon = DashIcon(c);
-                    if (icon != null) GUI.DrawTexture(new Rect(r.x + cell * 0.2f, r.y + 4, cell * 0.6f, ch * 0.55f), icon, ScaleMode.ScaleToFit);
-                    var lab = new GUIStyle(_smallStyle) { alignment = TextAnchor.MiddleCenter, fontSize = Mathf.RoundToInt(H * 0.022f), fontStyle = FontStyle.Normal };
-                    GUI.Label(new Rect(r.x, r.y + ch * 0.6f, cell, ch * 0.4f), DashControls.Label(c), lab);
+                    GUI.color = lit ? new Color(0.75f, 1f, 0.85f) : Color.white;
+                    GUI.DrawTexture(new Rect(r.x + cell * 0.18f, r.y + cell * 0.18f, cell * 0.64f, cell * 0.64f), icon, ScaleMode.ScaleToFit);
                     GUI.color = Color.white;
                 }
-                // A tap on the panel is not the start of a look swipe.
-                TouchControls.HudBarRect = Rect.MinMaxRect(Mathf.Min(TouchControls.HudBarRect.xMin, panelBox.xMin), TouchControls.HudBarRect.yMin, Mathf.Max(TouchControls.HudBarRect.xMax, chip.xMax, panelBox.xMax), panelBox.yMax);
+                if (GUI.Button(r, GUIContent.none, GUIStyle.none)) PressDash(c);
             }
-            else TouchControls.HudBarRect = Rect.MinMaxRect(TouchControls.HudBarRect.xMin, TouchControls.HudBarRect.yMin, Mathf.Max(TouchControls.HudBarRect.xMax, chip.xMax), TouchControls.HudBarRect.yMax);
+            _dashRowRect = new Rect(x0 - gap, y - gap, total + 2 * gap, cell + 2 * gap);
+            TouchControls.HudRowRect = _dashRowRect;   // a tap here is not the start of a look swipe
 
+            float py = _dashRowRect.yMax + H * 0.01f;
             if (_showMe != null && _showMe.Active)
             {
-                var box = new Rect(W * 0.2f, H * 0.06f, W * 0.6f, H * 0.11f);
-                GUI.Box(box, $"Examiner: {_showMe.Question}\nOpen Controls. {Mathf.CeilToInt((float)_showMe.TimeLeft(_clock.SimTime))} s", _smallBoxStyle());
+                var box = new Rect(W * 0.2f, py, W * 0.6f, H * 0.11f);
+                GUI.Box(box, $"Examiner: {_showMe.Question}\nUse the dashboard buttons. {Mathf.CeilToInt((float)_showMe.TimeLeft(_clock.SimTime))} s", _smallBoxStyle());
             }
             else if (Time.time < _showMeResultUntil)
-                GUI.Box(new Rect(W * 0.25f, H * 0.06f, W * 0.5f, H * 0.08f), _showMeResultText, _smallBoxStyle());
+                GUI.Box(new Rect(W * 0.25f, py, W * 0.5f, H * 0.08f), _showMeResultText, _smallBoxStyle());
         }
     }
 }

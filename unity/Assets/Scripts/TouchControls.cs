@@ -52,6 +52,10 @@ namespace LToLocal.Game
         private Vector2 _lookLast;
         /// <summary>The bar of HUD buttons at the top (set by DriveGame each frame) so a tap there is not taken as a swipe.</summary>
         public static Rect HudBarRect;
+        public static Rect HudRowRect;
+        /// <summary>Other small HUD panels (fault cards, the sign card) where a touch is a tap, not the start of a look swipe. Cleared each frame by the driving screen.</summary>
+        public static readonly System.Collections.Generic.List<Rect> HudRects = new System.Collections.Generic.List<Rect>();
+        private static bool InHudRects(Vector2 p) { foreach (var r in HudRects) if (r.Contains(p)) return true; return false; }   // the dashboard row and the menu under the top bar
         public float lookDegreesPerScreenWidth = 260f, lookReturnRate = 7f, maxLookYaw = 140f;
 
         [Tooltip("How fast steering returns to centre when you let go (per second).")]
@@ -73,7 +77,7 @@ namespace LToLocal.Game
         public int Look => _look;
 
         // Under each door mirror (mirrors are drawn by MirrorRig at the top corners).
-        private static float MirrorBottom => Screen.height * 0.04f + Screen.width * 0.17f / 1.55f;
+        private static float MirrorBottom => Screen.height * HudLayout.MirrorTop + Screen.width * 0.136f / 1.55f;
         public static Rect LookLeftRect => new Rect(Screen.width * 0.015f, MirrorBottom + Screen.height * 0.025f, Screen.width * 0.17f, Screen.height * 0.11f);
         public static Rect LookRightRect => new Rect(Screen.width * 0.815f, MirrorBottom + Screen.height * 0.025f, Screen.width * 0.17f, Screen.height * 0.11f);
 
@@ -81,19 +85,19 @@ namespace LToLocal.Game
         public static Vector2 WheelCentre => new Vector2(LeftHanded ? Screen.width * 0.80f : Screen.width * 0.20f, Screen.height * 0.79f);  // GUI coordinates (y down)
         public static float WheelRadius => Screen.height * 0.15f;
         // Both indicators sit above the brake, side by side, where the right thumb already is.
-        public static Rect IndicatorLeftRect => LeftHanded ? Flip(new Rect(Screen.width * 0.775f, Screen.height * 0.47f, Screen.width * 0.07f, Screen.height * 0.13f)) : new Rect(Screen.width * 0.70f, Screen.height * 0.47f, Screen.width * 0.07f, Screen.height * 0.13f);
+        public static Rect IndicatorLeftRect => LeftHanded ? Flip(new Rect(Screen.width * 0.908f, Screen.height * 0.45f, Screen.width * 0.07f, Screen.height * 0.12f)) : new Rect(Screen.width * 0.82f, Screen.height * 0.45f, Screen.width * 0.07f, Screen.height * 0.12f);   // both signals sit on top of the gas pedal
 
         // Steering buttons (bottom left, where the wheel was): hold to steer, let go to centre.
         // At least 56 dp wide (Android asks for 48 dp), about 8.5% of the screen on a normal phone.
         private static float SteerW => Mathf.Max(Screen.width * 0.085f, UiScale.Dp(56f));
-        public static Rect SteerLeftRect => Flip(new Rect(Screen.width * 0.03f, Screen.height * 0.805f, SteerW, Screen.height * 0.145f));
-        public static Rect SteerRightRect => Flip(new Rect(Screen.width * 0.03f + SteerW + UiScale.Dp(4f), Screen.height * 0.805f, SteerW, Screen.height * 0.145f));
+        public static Rect SteerLeftRect => Flip(new Rect(Screen.width * 0.03f, Screen.height * 0.70f, SteerW, Screen.height * 0.145f));   // level with the middle of the pedals, where the thumb rests
+        public static Rect SteerRightRect => Flip(new Rect(Screen.width * 0.03f + SteerW + UiScale.Dp(4f), Screen.height * 0.70f, SteerW, Screen.height * 0.145f));
 
         // Pedals, like a real car: the wide brake on the left, the tall gas on the right, a gap between them.
         // The right indicator sits right above the brake.
-        private static Rect GasRect => Flip(new Rect(Screen.width * 0.87f, Screen.height * 0.50f, Screen.width * 0.11f, Screen.height * 0.45f));
-        private static Rect BrakeRect => Flip(new Rect(Screen.width * 0.72f, Screen.height * 0.68f, Screen.width * 0.12f, Screen.height * 0.27f));
-        public static Rect IndicatorRightRect => LeftHanded ? Flip(new Rect(Screen.width * 0.70f, Screen.height * 0.47f, Screen.width * 0.07f, Screen.height * 0.13f)) : new Rect(Screen.width * 0.775f, Screen.height * 0.47f, Screen.width * 0.07f, Screen.height * 0.13f);
+        private static Rect GasRect => Flip(new Rect(Screen.width * 0.892f, Screen.height * 0.59f, Screen.width * 0.088f, Screen.height * 0.36f));   // gas and brake are the same size
+        private static Rect BrakeRect => Flip(new Rect(Screen.width * 0.792f, Screen.height * 0.59f, Screen.width * 0.088f, Screen.height * 0.36f));
+        public static Rect IndicatorRightRect => LeftHanded ? Flip(new Rect(Screen.width * 0.82f, Screen.height * 0.45f, Screen.width * 0.07f, Screen.height * 0.12f)) : new Rect(Screen.width * 0.908f, Screen.height * 0.45f, Screen.width * 0.07f, Screen.height * 0.12f);
 
         private int _indicatorTap;
         /// <summary>A tap on an indicator button since last asked: -1 left, +1 right, 0 none. Read from the raw touches so a tap works while the other thumb is steering.</summary>
@@ -101,7 +105,7 @@ namespace LToLocal.Game
 
         /// <summary>Is this point on a control (pedals, indicators, steering, the HUD button bar), so not the start of a look swipe?</summary>
         private static bool OverAControl(Vector2 gui, bool buttons) =>
-            GasRect.Contains(gui) || BrakeRect.Contains(gui) || IndicatorLeftRect.Contains(gui) || IndicatorRightRect.Contains(gui) || HudBarRect.Contains(gui)
+            GasRect.Contains(gui) || BrakeRect.Contains(gui) || IndicatorLeftRect.Contains(gui) || IndicatorRightRect.Contains(gui) || HudBarRect.Contains(gui) || HudRowRect.Contains(gui) || InHudRects(gui)
             || (buttons ? (SteerLeftRect.Contains(gui) || SteerRightRect.Contains(gui)) : Vector2.Distance(gui, WheelCentre) <= WheelRadius * 1.3f);
 
         private static float AngleAround(Vector2 centre, Vector2 p) => Mathf.Atan2(p.x - centre.x, -(p.y - centre.y)) * Mathf.Rad2Deg; // 0 = straight up, + = clockwise
@@ -213,12 +217,14 @@ namespace LToLocal.Game
             // Styles are made once: building new ones on every draw (twice a frame) made garbage that the phone had to collect, which shows as a stutter.
             _padStyle ??= new GUIStyle(GUI.skin.box) { alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold };
             _padStyle.fontSize = Mathf.RoundToInt(Screen.height * 0.045f);
+            _padStyle.normal.textColor = Color.white;
+            _padStyle.normal.background = null; _padStyle.hover.background = null; _padStyle.active.background = null; _padStyle.focused.background = null;   // the glass shapes are drawn separately: no grey box behind them
             var style = _padStyle;
 
             if (SteerWithButtons)
             {
-                DrawPedal(SteerLeftRect, "<", _steer < -0.02f, new Color(0.45f, 0.7f, 1f), style);
-                DrawPedal(SteerRightRect, ">", _steer > 0.02f, new Color(0.45f, 0.7f, 1f), style);
+                DrawSteerButton(SteerLeftRect, "<", _steer < -0.02f, style);
+                DrawSteerButton(SteerRightRect, ">", _steer > 0.02f, style);
             }
 
             DrawPedal(GasRect, "GAS", _go, new Color(0.35f, 0.85f, 0.45f), style);
@@ -245,21 +251,32 @@ namespace LToLocal.Game
                 _tagStyle.fontSize = Mathf.RoundToInt(Screen.height * 0.034f);
                 var tag = _tagStyle;
                 GUI.color = new Color(0.4f, 1f, 0.5f, 0.35f + 0.65f * glow);
-                GUI.Box(SteerWithButtons ? Flip(new Rect(Screen.width * 0.03f, Screen.height * 0.745f, Screen.width * 0.1f, Screen.height * 0.05f)) : new Rect(c.x - r - Screen.width * 0.115f, c.y - Screen.height * 0.03f, Screen.width * 0.1f, Screen.height * 0.06f), "ASSIST", tag);
+                GUI.Box(SteerWithButtons ? Flip(new Rect(Screen.width * 0.03f, Screen.height * 0.64f, Screen.width * 0.1f, Screen.height * 0.05f)) : new Rect(c.x - r - Screen.width * 0.115f, c.y - Screen.height * 0.03f, Screen.width * 0.1f, Screen.height * 0.06f), "ASSIST", tag);
             }
             GUI.color = Color.white;
         }
 
         private static Texture2D s_pedal;
 
+        /// <summary>A steering button: dark green glass with a white rim and a white arrow; it lights up while held.</summary>
+        private static void DrawSteerButton(Rect r, string label, bool pressed, GUIStyle style)
+        {
+            var fill = pressed ? new Color(0.2f, 0.6f, 0.5f, 0.95f) : new Color(0.07f, 0.22f, 0.2f, 0.85f);
+            GUI.DrawTexture(r, UiArt.Glass((int)(r.width / 2), (int)(r.height / 2), r.width * 0.13f, fill, fill * 0.8f, new Color(1f, 1f, 1f, pressed ? 1f : 0.85f), 1.5f));
+            GUI.color = Color.white;
+            GUI.Label(r, label, style);
+        }
+
         /// <summary>A pedal: a rounded rubber pad with ridges across it; it sinks and lights up while pressed.</summary>
         private static void DrawPedal(Rect r, string label, bool pressed, Color tint, GUIStyle style)
         {
             if (s_pedal == null) s_pedal = MakePedalTexture();
             if (pressed) r = new Rect(r.x + r.width * 0.03f, r.y + r.height * 0.02f, r.width * 0.94f, r.height * 0.96f);
-            GUI.color = pressed ? tint : Color.Lerp(Color.white, tint, 0.35f) * new Color(1f, 1f, 1f, 0.85f);
+            GUI.color = pressed ? tint : Color.Lerp(Color.white, tint, 0.72f) * new Color(1f, 1f, 1f, 0.92f);
             GUI.DrawTexture(r, s_pedal);
-            GUI.color = pressed ? Color.black : new Color(0.1f, 0.1f, 0.1f, 0.9f);
+            GUI.color = Color.white;
+            GUI.DrawTexture(r, UiArt.Glass((int)(r.width / 2), (int)(r.height / 2), r.width * 0.11f, Color.clear, Color.clear, new Color(1f, 1f, 1f, pressed ? 0.95f : 0.7f), 1.5f));   // a light rim
+            GUI.color = Color.white;
             GUI.Label(r, label, style);
         }
 

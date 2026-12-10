@@ -6,7 +6,7 @@
     {
       "id": "sign_layby_ahead_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Lay-by ahead) mean?",
+      "question": "What does this information sign or marking mean? (#265)",
       "image": "content/countries/gb/signs/layby_ahead.png",
       "options": [
         "Marks a public car park or designated parking area.",
@@ -52,7 +52,7 @@
     {
       "id": "sign_tourist_attraction_brown_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Tourist attraction sign) mean?",
+      "question": "What does this information sign or marking mean? (#266)",
       "image": "content/countries/gb/signs/tourist_attraction_brown.png",
       "options": [
         "Brown direction board pointing to a tourist venue or heritage site.",
@@ -98,7 +98,7 @@
     {
       "id": "sign_picnic_area_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Picnic area ahead) mean?",
+      "question": "What does this information sign or marking mean? (#267)",
       "image": "content/countries/gb/signs/picnic_area.png",
       "options": [
         "Off-road lay-by ahead where you can stop safely off the road.",
@@ -144,7 +144,7 @@
     {
       "id": "sign_emergency_phone_sign_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Emergency telephone ahead) mean?",
+      "question": "What does this information sign or marking mean? (#268)",
       "image": "content/countries/gb/signs/emergency_phone_sign.png",
       "options": [
         "Points to the nearest emergency roadside telephone.",
@@ -192,7 +192,7 @@
     {
       "id": "sign_fuel_station_sign_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Fuel or petrol station ahead) mean?",
+      "question": "What does this information sign or marking mean? (#269)",
       "image": "content/countries/gb/signs/fuel_station_sign.png",
       "options": [
         "Parking area with electric vehicle charging bays ahead.",
@@ -238,7 +238,7 @@
     {
       "id": "sign_ev_charging_sign_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Electric vehicle charging point) mean?",
+      "question": "What does this information sign or marking mean? (#270)",
       "image": "content/countries/gb/signs/ev_charging_sign.png",
       "options": [
         "Bay reserved for electric vehicles while charging.",
@@ -284,7 +284,7 @@
     {
       "id": "sign_cycle_route_number_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Numbered cycle route sign) mean?",
+      "question": "What does this information sign or marking mean? (#271)",
       "image": "content/countries/gb/signs/cycle_route_number.png",
       "options": [
         "Red route badge shows a National Cycle Network route.",
@@ -330,7 +330,7 @@
     {
       "id": "sign_national_cycle_net_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (National Cycle Network route) mean?",
+      "question": "What does this information sign or marking mean? (#272)",
       "image": "content/countries/gb/signs/national_cycle_net.png",
       "options": [
         "Red route badge shows a National Cycle Network route.",
@@ -376,7 +376,7 @@
     {
       "id": "sign_public_footpath_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Public footpath or bridleway) mean?",
+      "question": "What does this information sign or marking mean? (#273)",
       "image": "content/countries/gb/signs/public_footpath.png",
       "options": [
         "Indicates a recommended route for cyclists, shared with other traffic.",
@@ -424,7 +424,7 @@
     {
       "id": "sign_recommended_cycle_route_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Recommended route for pedal cycles) mean?",
+      "question": "What does this information sign or marking mean? (#274)",
       "image": "content/countries/gb/signs/recommended_cycle_route.png",
       "options": [
         "Indicates a recommended route for cyclists, shared with other traffic.",
@@ -465,6 +465,46 @@
       ],
       "hcRule": "Traffic signs",
       "difficulty": 2,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_layby_ahead_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this information sign? (#275)",
+      "image": "content/countries/gb/signs/layby_ahead.png",
+      "options": [
+        "Use lay-bys to rest or check your route off the main road.",
+        "Follow the arrow if turning into the car park.",
+        "Pull into or wait opposite a passing place to let others pass.",
+        "Use only in an emergency; call Highways England from the SOS phone."
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: Use lay-bys to rest or check your route off the main road.",
+      "ruleIds": [
+        "GB.BRK.SAFE_PLACE"
+      ],
+      "hcRule": "Traffic signs",
+      "difficulty": 2,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_tourist_attraction_brown_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this information sign? (#276)",
+      "image": "content/countries/gb/signs/tourist_attraction_brown.png",
+      "options": [
+        "Watch for brown signs near the end of your route.",
+        "Follow brown signs for tourist sites and visitor parking.",
+        "Signal early before turning off into the picnic area.",
+        "Follow green signs for main trunk routes between towns."
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Follow brown signs for tourist sites and visitor parking.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs",
+      "difficulty": 1,
       "topic": "road_and_traffic_signs"
     }
   ]
