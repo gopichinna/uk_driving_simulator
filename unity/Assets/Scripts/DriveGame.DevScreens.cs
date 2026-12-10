@@ -51,6 +51,28 @@ namespace LToLocal.Game
                     feedback.showSeconds = 40f; _subText = "35 mph in a 30 mph limit. The speed limit is a maximum, not a target."; _subUntil = Time.time + 40f;
                     ShowSignToast("GB.SIGN.STOP");
                     break;
+                case "theoryq": StartTheory(1); break;
+                case "theoryres": StartTheory(1); FinishTheory(); break;
+                case "theoryquick": StartQuick(); if (_theory != null) _theory.Choose(1); break;
+                case "theoryrev": StartTheory(1); if (_theory != null) { _theory.Choose(0); _theory.Next(); _theory.Choose(2); _theory.ToggleFlag(); _theory.Next(); } SetMode(Mode.TheoryReview); break;
+                case "theorywrong": StartTheory(1); if (_theory != null) { _theory.Choose(0); FinishTheory(); _theoryWrongIndex = 0; _theoryReviewAll = true; SetMode(Mode.TheoryWrong); } break;
+                case "hazardguide": OpenHazardGuide(); break;
+                case "hazardtype": OpenHazardGuide(); _guideInIntro = false; if (Guide.Types.Count > 0) _guideType = Guide.Types[0]; break;
+                case "hazardtypes": OpenHazardGuide(); _guideInIntro = false; break;
+                case "hazardplay": if (HazardClips.Count > 0) StartHazardClip(HazardClips[0]); break;
+                case "hazardres":
+                    if (HazardClips.Count > 0)
+                    {
+                        _hazClip = HazardClips[0]; _hazResults = new System.Collections.Generic.List<HazardResult>();
+                        int k = 0; foreach (var hz in _hazClip.Hazards) _hazResults.Add(new HazardResult { HazardId = hz.Id, Points = k++ == 0 ? 4 : 0, Note = k == 1 ? "Good: you spotted it early" : "You did not tap in time" });
+                        _hazScroll = Vector2.zero; SetMode(Mode.HazardResult);
+                    }
+                    break;
+                case "hazardtestres":
+                    HazardSession.EndTest();
+                    for (int k = 0; k < Mathf.Min(6, HazardClips.Count); k++) HazardSession.TestScores.Add((HazardClips[k], k % 3 == 0 ? 5 : k % 3 == 1 ? 2 : 0));
+                    _hazScroll = Vector2.zero; SetMode(Mode.HazardTestResult);
+                    break;
                 case "mocktest": LessonSession.BeginMockTest(); break;
                 case "freedrive": StartFreeDrive(); break;
                 case "plan": OpenToday(); break;
