@@ -39,7 +39,7 @@ namespace LToLocal.Game
 
         private void Start()
         {
-            _rear = MakeMirrorCamera("RearViewMirrorCam", new Vector3(0f, 1.32f, -0.6f), new Vector3(4f, 180f, 0f), 13f, 832, 219, out _rearTex);
+            _rear = MakeMirrorCamera("RearViewMirrorCam", new Vector3(0f, 1.15f, -2.15f), new Vector3(4f, 180f, 0f), 13f, 832, 219, out _rearTex);   // at the tail: from inside the cabin it would see the roof and rear window
             // Door mirrors look back and slightly outward. Yaw > 180 turns toward the car's left.
             _left = MakeMirrorCamera("NearsideMirrorCam", new Vector3(-1.04f, 1.0f, 0.78f), new Vector3(3f, 191f, 0f), 19f, 512, 264, out _leftTex);
             _right = MakeMirrorCamera("OffsideMirrorCam", new Vector3(1.04f, 1.0f, 0.78f), new Vector3(3f, 169f, 0f), 19f, 512, 264, out _rightTex);

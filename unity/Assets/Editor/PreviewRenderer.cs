@@ -41,6 +41,31 @@ namespace LToLocal.EditorTools
             Debug.Log("[LToLocal] City start previews written.");
         }
 
+        /// <summary>Close-up views of the player's car from several sides (needs graphics, so no -nographics):
+        /// Unity -batchmode -projectPath unity -executeMethod LToLocal.EditorTools.PreviewRenderer.RenderCar -quit</summary>
+        public static void RenderCar()
+        {
+            Directory.CreateDirectory("Builds/Previews");
+            EditorSceneManager.OpenScene(ProjectSetup.TownScene);
+            var game = Object.FindAnyObjectByType<DriveGame>();
+            if (game == null) return;
+            var cam = game.chaseCamera; var car = game.car;
+            cam.fieldOfView = 35f; cam.nearClipPlane = 0.1f;
+            Save(cam, "Builds/Previews/_warmup.png");
+            var views = new (string name, Vector3 offset)[]
+            {
+                ("front34", new Vector3(-4.2f, 1.7f, 5.2f)), ("side", new Vector3(-6.5f, 1.0f, 0f)), ("rear34", new Vector3(4.2f, 1.7f, -5.2f)),
+                ("front", new Vector3(0f, 1.1f, 7f)), ("rear", new Vector3(0f, 1.2f, -7f)), ("top", new Vector3(0f, 7f, 0.1f)),
+            };
+            foreach (var (name, off) in views)
+            {
+                cam.transform.position = car.TransformPoint(off);
+                cam.transform.rotation = Quaternion.LookRotation(car.TransformPoint(new Vector3(0, 0.75f, 0)) - cam.transform.position);
+                Save(cam, $"Builds/Previews/car_{name}.png");
+            }
+            Debug.Log("[LToLocal] Car previews written.");
+        }
+
         /// <summary>Views of one lane taper in the Coventry scene:
         /// Unity -batchmode -projectPath unity -executeMethod LToLocal.EditorTools.PreviewRenderer.RenderTaper -quit</summary>
         public static void RenderTaper()
