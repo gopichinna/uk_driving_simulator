@@ -13,13 +13,13 @@ namespace LToLocal.EditorTools
     public static partial class ProjectSetup
     {
         private const string TextureDir = "Assets/Textures/World";
-        private const int TextureVersion = 7;   // bump to repaint the PNGs
+        private const int TextureVersion = 8;   // bump to repaint the PNGs
 
         private enum Surface { None, Ground, Building, Leaves, Bark }
 
         private sealed class SurfaceInfo
         {
-            public string Texture; public float TileX, TileY; public Surface Kind; public float Smoothness;
+            public string Texture; public float TileX, TileY; public Surface Kind; public float Smoothness; public Color Tint = Color.white;
         }
 
         private static readonly Dictionary<string, SurfaceInfo> s_surfaces = new Dictionary<string, SurfaceInfo>
@@ -35,6 +35,13 @@ namespace LToLocal.EditorTools
             ["BuildingCream"] = new SurfaceInfo { Texture = "wall_cream", TileX = 3f, TileY = 3.3f, Kind = Surface.Building, Smoothness = 0.05f },
             ["Leaves"] = new SurfaceInfo { Texture = "leaves", TileX = 1.6f, TileY = 1.6f, Kind = Surface.Leaves, Smoothness = 0.04f },
             ["LeavesAtlas"] = new SurfaceInfo { Texture = "leaves_atlas", TileX = 1f, TileY = 1f, Kind = Surface.Leaves, Smoothness = 0.04f },
+            ["Hedge"] = new SurfaceInfo { Texture = "leaves_dark", TileX = 1.0f, TileY = 1.0f, Kind = Surface.Leaves, Smoothness = 0.03f },
+            ["RoadPatch"] = new SurfaceInfo { Texture = "asphalt", TileX = 5f, TileY = 5f, Kind = Surface.Ground, Smoothness = 0.1f, Tint = new Color(0.62f, 0.62f, 0.64f) },
+            ["Manhole"] = new SurfaceInfo { Texture = "", Kind = Surface.None, Smoothness = 0.3f },
+            ["Shop0"] = new SurfaceInfo { Texture = "shop_0", TileX = 6f, TileY = 3.3f, Kind = Surface.Building, Smoothness = 0.2f },
+            ["Shop1"] = new SurfaceInfo { Texture = "shop_1", TileX = 6f, TileY = 3.3f, Kind = Surface.Building, Smoothness = 0.2f },
+            ["Shop2"] = new SurfaceInfo { Texture = "shop_2", TileX = 6f, TileY = 3.3f, Kind = Surface.Building, Smoothness = 0.2f },
+            ["Shop3"] = new SurfaceInfo { Texture = "shop_3", TileX = 6f, TileY = 3.3f, Kind = Surface.Building, Smoothness = 0.2f },
             ["LeavesLight"] = new SurfaceInfo { Texture = "leaves_light", TileX = 1.6f, TileY = 1.6f, Kind = Surface.Leaves, Smoothness = 0.04f },
             ["LeavesDark"] = new SurfaceInfo { Texture = "leaves_dark", TileX = 1.6f, TileY = 1.6f, Kind = Surface.Leaves, Smoothness = 0.04f },
             ["Trunk"] = new SurfaceInfo { Texture = "bark", TileX = 0.5f, TileY = 1.2f, Kind = Surface.Bark, Smoothness = 0.02f },
@@ -55,11 +62,12 @@ namespace LToLocal.EditorTools
                     if (mat == null || !s_surfaces.TryGetValue(mat.name, out var info)) continue;
                     var mf = mr.GetComponent<MeshFilter>();
                     if (mf == null || mf.sharedMesh == null) continue;
+                    if (info.Kind == Surface.None) continue;
                     var tex = LoadWorldTexture(info.Texture);
                     if (tex != null)
                     {
                         mat.SetTexture("_BaseMap", tex);
-                        mat.SetColor("_BaseColor", Color.white);
+                        mat.SetColor("_BaseColor", info.Tint);
                         mat.SetFloat("_Smoothness", info.Smoothness);
                         EditorUtility.SetDirty(mat);
                     }
@@ -141,6 +149,7 @@ namespace LToLocal.EditorTools
             all["leaves_atlas"] = Paint(256, (u, v) => { int band = Mathf.Min(2, Mathf.FloorToInt(u * 3f)); float lu = Mathf.Repeat(u * 3f, 1f); return PaintLeaves(lu, v, band == 0 ? 2 : band == 1 ? 0 : 1); });
             all["bark"] = Paint(128, PaintBark);
             all["sky"] = Paint(512, PaintSky);
+            for (int style = 0; style < 4; style++) { int st = style; all[$"shop_{st}"] = Paint(N, (u, v) => PaintShop(u, v, st)); }
             foreach (var kv in all)
             {
                 int size = Mathf.RoundToInt(Mathf.Sqrt(kv.Value.Length));
@@ -268,6 +277,43 @@ namespace LToLocal.EditorTools
             float shade = Mathf.Lerp(0.82f, 1f, EdgeStep(0.45f, 0.85f, n));   // flatter, greyer undersides
             Color cl = new Color(shade, shade, Mathf.Min(1f, shade + 0.03f));
             return Color.Lerp(c, cl, cloud * 0.92f);
+        }
+
+        /// <summary>A shop ground floor, 6 m wide and 3.3 m tall: a shop window bay on the left, a door bay on the right, a coloured fascia (sign band) across the top. Style picks the fascia colour.</summary>
+        private static Color PaintShop(float u, float v, int style)
+        {
+            int px = Mathf.FloorToInt(u * 512), py = Mathf.FloorToInt(v * 512);
+            Color[] fascia = { new Color(0.62f, 0.12f, 0.14f), new Color(0.12f, 0.22f, 0.45f), new Color(0.13f, 0.38f, 0.24f), new Color(0.10f, 0.10f, 0.12f) };
+            float g = 0.55f + (Fbm(u, v, 10, 3, 151) - 0.5f) * 0.1f + (H2(px, py, 14) - 0.5f) * 0.04f;
+            Color wall = new Color(g, g * 0.97f, g * 0.92f);                    // stone pillars and stall riser
+            float y = v * 3.3f, x = u * 6f;                                      // metres
+            // fascia band
+            if (y > 2.55f && y < 3.15f)
+            {
+                Color fc = fascia[style];
+                bool text = y > 2.75f && y < 2.95f && x > 0.5f && x < 5.5f && Mathf.Repeat(x * 6.5f, 1f) < 0.62f && H2(Mathf.FloorToInt(x * 6.5f), 3, style + 20) > 0.25f;
+                wall = text ? new Color(0.95f, 0.92f, 0.8f) : fc * (0.92f + (H2(px, py, 6) - 0.5f) * 0.06f);
+            }
+            else if (y >= 3.15f) wall = new Color(g * 0.9f, g * 0.88f, g * 0.84f);
+            // left bay: display window 0.3..2.7 m wide, 0.55..2.4 m high
+            bool win = x > 0.35f && x < 2.65f && y > 0.55f && y < 2.4f;
+            bool door = x > 3.35f && x < 4.5f && y < 2.4f;
+            bool sideWin = x > 4.65f && x < 5.7f && y > 0.55f && y < 2.4f;
+            if (win || sideWin || door)
+            {
+                bool frame = win ? (x < 0.45f || x > 2.55f || y < 0.65f || y > 2.3f || Mathf.Abs(x - 1.5f) < 0.04f) : sideWin ? (x < 4.75f || x > 5.6f || y < 0.65f || y > 2.3f) : (x < 3.45f || x > 4.4f || y > 2.3f || Mathf.Abs(x - 3.92f) < 0.03f);
+                if (frame) wall = new Color(0.11f, 0.11f, 0.12f);
+                else
+                {
+                    float t = Mathf.Clamp01(y / 2.4f);
+                    Color glass = Color.Lerp(new Color(0.55f, 0.46f, 0.32f), new Color(0.10f, 0.12f, 0.16f), t * 0.9f);   // a lit shop inside, a dark reflection higher up
+                    int block = Mathf.FloorToInt(x * 2.2f);
+                    if (win && y < 1.3f && y > 0.7f && H2(block, 1, style + 30) > 0.45f) glass = Color.Lerp(glass, fascia[(block + style) % 4] * 1.4f, 0.7f);   // goods on display
+                    wall = glass;
+                }
+            }
+            if (y < 0.05f) wall *= 0.6f;
+            return new Color(Mathf.Clamp01(wall.r), Mathf.Clamp01(wall.g), Mathf.Clamp01(wall.b), 1f);
         }
 
         private static Color PaintBark(float u, float v)

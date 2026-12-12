@@ -84,7 +84,7 @@ namespace LToLocal.EditorTools
             }
 
             /// <summary>A building: walls plus a flat roof (ear-clipped).</summary>
-            public void Prism(List<Vec2> footprint, float height)
+            public void Prism(List<Vec2> footprint, float height, MeshBuilder? shop = null)
             {
                 var poly = new List<Vec2>(footprint);
                 if (poly.Count > 3 && (poly[0] - poly[poly.Count - 1]).Length < 0.01) poly.RemoveAt(poly.Count - 1);
@@ -93,13 +93,21 @@ namespace LToLocal.EditorTools
                 for (int i = 0; i < poly.Count; i++)
                 {
                     Vec2 a = poly[i], b = poly[(i + 1) % poly.Count];
-                    int s = V.Count;
-                    V.Add(P(a, 0)); V.Add(P(b, 0)); V.Add(P(b, height)); V.Add(P(a, height));
-                    T.AddRange(new[] { s, s + 2, s + 1, s, s + 3, s + 2 });
+                    float split = shop != null && height >= 6f ? 3.3f : 0f;   // a shopfront on the ground floor of the taller buildings
+                    if (split > 0f) shop!.Wall(a, b, 0f, split);
+                    Wall(a, b, split, height);
                 }
                 int roof = V.Count;
                 foreach (var p in poly) V.Add(P(p, height));
                 foreach (var tri in EarClip(poly)) T.AddRange(new[] { roof + tri.a, roof + tri.c, roof + tri.b });
+            }
+
+            /// <summary>One flat wall between two heights, facing outward for a footprint wound anticlockwise.</summary>
+            public void Wall(Vec2 a, Vec2 b, float y0, float y1)
+            {
+                int s = V.Count;
+                V.Add(P(a, y0)); V.Add(P(b, y0)); V.Add(P(b, y1)); V.Add(P(a, y1));
+                T.AddRange(new[] { s, s + 2, s + 1, s, s + 3, s + 2 });
             }
 
             /// <summary>A rectangular block (pole, arm, trunk) between two heights, turned to a heading.</summary>
@@ -990,7 +998,8 @@ namespace LToLocal.EditorTools
             {
                 var root = MiniJson.Obj(MiniJson.Parse(File.ReadAllText(BuildingsPath)));
                 var byColour = new MeshBuilder[m.Buildings.Length];
-                for (int i = 0; i < byColour.Length; i++) byColour[i] = new MeshBuilder();
+                var shopsByColour = new MeshBuilder[m.Buildings.Length];
+                for (int i = 0; i < byColour.Length; i++) { byColour[i] = new MeshBuilder(); shopsByColour[i] = new MeshBuilder(); }
                 int k = 0;
                 foreach (var b in MiniJson.Arr(root["buildings"]))
                 {
@@ -999,9 +1008,14 @@ namespace LToLocal.EditorTools
                     foreach (var p in MiniJson.Arr(o["footprint"])) { var xz = MiniJson.Arr(p); fp.Add(new Vec2(MiniJson.Num(xz[0]), MiniJson.Num(xz[1]))); }
                     float h = o.TryGetValue("heightM", out var hv) && hv is double hd ? (float)hd : 9f;
                     s_footprints.Add(fp);
-                    byColour[k++ % byColour.Length].Prism(fp, Mathf.Clamp(h, 3f, 60f));
+                    int ci = k++ % byColour.Length;
+                    byColour[ci].Prism(fp, Mathf.Clamp(h, 3f, 60f), k % 5 < 3 ? shopsByColour[ci] : null);   // about three in five get a shopfront
                 }
-                for (int i = 0; i < byColour.Length; i++) byColour[i].Save($"{MeshPrefix}_Buildings{i}", world, m.Buildings[i]);
+                for (int i = 0; i < byColour.Length; i++)
+                {
+                    byColour[i].Save($"{MeshPrefix}_Buildings{i}", world, m.Buildings[i]);
+                    shopsByColour[i].Save($"{MeshPrefix}_Shopfronts{i}", world, Mat($"Shop{i}", new Color(0.6f, 0.6f, 0.6f)));
+                }
             }
 
             // Direction signs and street-name plates placed by the content pipeline (real destinations from OSM).

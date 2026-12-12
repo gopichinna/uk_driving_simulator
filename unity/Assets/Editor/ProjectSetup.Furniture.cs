@@ -116,6 +116,7 @@ namespace LToLocal.EditorTools
                 kv.Value.Trunks.Save($"{MeshPrefix}_TreeTrunks_{cell}", furniture, m.Trunk);
                 kv.Value.Leaves.Save($"{MeshPrefix}_TreeLeaves_{cell}", furniture, matAtlas);
             }
+            HedgesAndRoadDetails(furniture, pack, built);
             Debug.Log($"[LToLocal] {s_city}: {lamps} street lamps ({source}) and {trees} trees drawn.");
             CrossingAndSmallFurniture(furniture, m, built);
         }
@@ -211,6 +212,64 @@ namespace LToLocal.EditorTools
             Vec2 dir = Vec2.FromHeading(towards);
             poles.Box(at + dir * 0.55, towards, 0.04, 0.6, 5.1f, 5.2f);
             heads.Box(at + dir * 1.05, towards, 0.16, 0.28, 4.95f, 5.1f);
+        }
+
+        /// <summary>Garden hedges behind the pavements, and wear on the road: repair patches and manhole covers. Both are merged into a few meshes per 300 m square.</summary>
+        private static void HedgesAndRoadDetails(Transform furniture, RoadPack pack, RoadPackGraph built)
+        {
+            var hedgeCells = new Dictionary<(int, int), MeshBuilder>();
+            var patchCells = new Dictionary<(int, int), MeshBuilder>();
+            var holeCells = new Dictionary<(int, int), MeshBuilder>();
+            MeshBuilder Cell(Dictionary<(int, int), MeshBuilder> d, Vec2 at)
+            {
+                var key = ((int)System.Math.Floor(at.X / 300.0), (int)System.Math.Floor(at.Z / 300.0));
+                if (!d.TryGetValue(key, out var mb)) d[key] = mb = new MeshBuilder();
+                return mb;
+            }
+            int hedges = 0, patches = 0, holes = 0;
+            foreach (var l in pack.Links)
+            {
+                if (l.Geometry.Count < 2 || l.RoadClass == "motorway" || l.RoadClass == "trunk") continue;
+                var path = new PathPolyline(l.Geometry);
+                double rw = System.Math.Max(l.WidthM, (l.LanesForward + l.LanesBackward) * 3.0);
+                bool residential = l.RoadClass == "residential" || l.RoadClass == "unclassified" || l.RoadClass == "tertiary";
+                int i = 0;
+                // Hedges: short runs with gaps (driveways), both sides, residential streets only.
+                if (residential && l.RoadClass != "service")
+                    for (double s = 14; s < path.Length - 14; s += 7.5, i++)
+                    {
+                        uint hash = Hash(l.Id + 91, i);
+                        if (hash % 100 >= 55) continue;
+                        var (p, h) = path.Sample(s);
+                        int side = (hash >> 8 & 1) == 0 ? 1 : -1;
+                        var at = p + Vec2.FromHeading(h).LeftNormal * (side * (rw / 2 + 3.7));
+                        if (InBuilding(at) || TooCloseToOtherRoad(built.Graph, at, 3.4)) continue;
+                        float len = 2.4f + (hash >> 12 & 3) * 0.5f, ht = 0.9f + (hash >> 16 & 3) * 0.2f;
+                        Cell(hedgeCells, at).Box(at, h, 0.32, len, 0f, ht);
+                        hedges++;
+                    }
+                // Road wear: a repair patch or a manhole cover now and then.
+                if (l.RoadClass == "service") continue;
+                int j = 0;
+                for (double s = 20; s < path.Length - 20; s += 38, j++)
+                {
+                    uint hash = Hash(l.Id + 7, j);
+                    if (hash % 100 >= 45) continue;
+                    var (p, h) = path.Sample(s);
+                    double lateral = ((hash >> 8 & 15) / 15.0 - 0.5) * (rw * 0.55);
+                    var at = p + Vec2.FromHeading(h).LeftNormal * lateral;
+                    if (TooCloseToOtherRoad(built.Graph, at, 0.0) && false) continue;
+                    if ((hash >> 4 & 3) == 0) { Cell(holeCells, at).Disc(at, 0.36f, 0.0128f, 10); holes++; }
+                    else { Cell(patchCells, at).Box(at, h, 0.8 + (hash >> 12 & 3) * 0.12, 1.1 + (hash >> 14 & 3) * 0.3, 0.0120f, 0.0124f); patches++; }
+                }
+            }
+            var hedgeMat = Mat("Hedge", new Color(0.20f, 0.42f, 0.16f));
+            var patchMat = Mat("RoadPatch", new Color(0.22f, 0.22f, 0.24f));
+            var holeMat = Mat("Manhole", new Color(0.19f, 0.19f, 0.21f));
+            foreach (var kv in hedgeCells) kv.Value.Save($"{MeshPrefix}_Hedges_{kv.Key.Item1}_{kv.Key.Item2}".Replace("-", "m"), furniture, hedgeMat);
+            foreach (var kv in patchCells) kv.Value.Save($"{MeshPrefix}_Patches_{kv.Key.Item1}_{kv.Key.Item2}".Replace("-", "m"), furniture, patchMat);
+            foreach (var kv in holeCells) kv.Value.Save($"{MeshPrefix}_Manholes_{kv.Key.Item1}_{kv.Key.Item2}".Replace("-", "m"), furniture, holeMat);
+            Debug.Log($"[LToLocal] {s_city}: {hedges} hedge runs, {patches} road patches, {holes} manholes.");
         }
 
         private sealed class TreeSet { public readonly MeshBuilder Trunks = new MeshBuilder(), Leaves = new MeshBuilder { UV = new List<Vector2>() }; }

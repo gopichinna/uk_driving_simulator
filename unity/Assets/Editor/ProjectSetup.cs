@@ -520,8 +520,18 @@ namespace LToLocal.EditorTools
             var root = new GameObject(name);
             if (parent != null) root.transform.SetParent(parent, false);
             var t = root.transform;
-            Prim(PrimitiveType.Cube, "Body", t, new Vector3(0, 0.6f, 0), new Vector3(1.8f, 0.6f, 4.2f), paint);
-            Prim(PrimitiveType.Cube, "Cabin", t, new Vector3(0, 1.12f, -0.25f), new Vector3(1.55f, 0.48f, 2.2f), m.Glass);
+            Prim(PrimitiveType.Cube, "Body", t, new Vector3(0, 0.52f, 0), new Vector3(1.8f, 0.52f, 4.2f), paint);
+            Prim(PrimitiveType.Cube, "Bonnet", t, new Vector3(0, 0.83f, 1.42f), new Vector3(1.72f, 0.1f, 1.3f), paint, new Vector3(7f, 0, 0));
+            Prim(PrimitiveType.Cube, "BootLid", t, new Vector3(0, 0.84f, -1.62f), new Vector3(1.72f, 0.1f, 0.9f), paint, new Vector3(-5f, 0, 0));
+            Prim(PrimitiveType.Cube, "Cabin", t, new Vector3(0, 1.1f, -0.22f), new Vector3(1.6f, 0.4f, 1.55f), m.Glass);
+            Prim(PrimitiveType.Cube, "Windscreen", t, new Vector3(0, 1.1f, 0.66f), new Vector3(1.58f, 0.05f, 0.78f), m.Glass, new Vector3(38f, 0, 0));
+            Prim(PrimitiveType.Cube, "RearWindow", t, new Vector3(0, 1.1f, -1.1f), new Vector3(1.58f, 0.05f, 0.7f), m.Glass, new Vector3(-32f, 0, 0));
+            Prim(PrimitiveType.Cube, "Roof", t, new Vector3(0, 1.34f, -0.25f), new Vector3(1.56f, 0.06f, 1.5f), paint);
+            Prim(PrimitiveType.Cube, "FrontBumper", t, new Vector3(0, 0.38f, 2.12f), new Vector3(1.78f, 0.2f, 0.1f), m.MirrorHousing);
+            Prim(PrimitiveType.Cube, "RearBumper", t, new Vector3(0, 0.38f, -2.12f), new Vector3(1.78f, 0.2f, 0.1f), m.MirrorHousing);
+            Prim(PrimitiveType.Cube, "Grille", t, new Vector3(0, 0.6f, 2.11f), new Vector3(0.9f, 0.14f, 0.02f), m.MirrorHousing);
+            Prim(PrimitiveType.Cube, "SillL", t, new Vector3(-0.91f, 0.3f, 0), new Vector3(0.04f, 0.1f, 2.6f), m.MirrorHousing);
+            Prim(PrimitiveType.Cube, "SillR", t, new Vector3(0.91f, 0.3f, 0), new Vector3(0.04f, 0.1f, 2.6f), m.MirrorHousing);
             Prim(PrimitiveType.Cube, "RearPlate", t, new Vector3(0, 0.55f, -2.11f), new Vector3(0.55f, 0.13f, 0.02f), m.PlateYellow);
             Prim(PrimitiveType.Cube, "FrontPlate", t, new Vector3(0, 0.5f, 2.11f), new Vector3(0.55f, 0.13f, 0.02f), m.PlateWhite);
             Prim(PrimitiveType.Cube, "TailLightL", t, new Vector3(-0.6f, 0.72f, -2.11f), new Vector3(0.3f, 0.14f, 0.02f), m.TailLight);
@@ -537,7 +547,11 @@ namespace LToLocal.EditorTools
                     Prim(PrimitiveType.Cube, $"Mirror{side}", t, new Vector3(x * 1.0f, 0.98f, 0.92f), new Vector3(0.18f, 0.14f, 0.1f), m.MirrorHousing);
             }
             foreach (var (x, z) in new[] { (-0.88f, 1.35f), (0.88f, 1.35f), (-0.88f, -1.35f), (0.88f, -1.35f) })
+            {
+                Prim(PrimitiveType.Cylinder, "WheelArch", t, new Vector3(x * 1.03f, 0.34f, z), new Vector3(0.8f, 0.01f, 0.8f), m.MirrorHousing, new Vector3(0, 0, 90));
                 Prim(PrimitiveType.Cylinder, "Wheel", t, new Vector3(x, 0.34f, z), new Vector3(0.66f, 0.12f, 0.66f), m.Tyre, new Vector3(0, 0, 90));
+                Prim(PrimitiveType.Cylinder, "Hub", t, new Vector3(x * 1.07f, 0.34f, z), new Vector3(0.36f, 0.011f, 0.36f), Mat("Hub", new Color(0.72f, 0.74f, 0.78f)), new Vector3(0, 0, 90));
+            }
             return root;
         }
 
