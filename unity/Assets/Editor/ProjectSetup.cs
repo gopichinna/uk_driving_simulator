@@ -423,6 +423,15 @@ namespace LToLocal.EditorTools
             public Material[] CarColours = null!;
             public Material PlayerBlue = null!;
 
+            /// <summary>Glossy paint and glass: a higher smoothness than the flat world materials.</summary>
+            public Palette WithShine()
+            {
+                foreach (var c in CarColours) c.SetFloat("_Smoothness", 0.6f);
+                PlayerBlue.SetFloat("_Smoothness", 0.6f);
+                Parts.Glass.SetFloat("_Smoothness", 0.85f);
+                return this;
+            }
+
             public static Palette Create() => new Palette
             {
                 Grass = Mat("Grass", new Color(0.55f, 0.75f, 0.42f)),
@@ -464,7 +473,7 @@ namespace LToLocal.EditorTools
                     Mat("CarYellow", new Color(0.93f, 0.75f, 0.20f)),
                 },
                 PlayerBlue = Mat("CarBlue", new Color(0.18f, 0.44f, 0.87f)),
-            };
+            }.WithShine();
         }
 
         private sealed class CarParts
@@ -530,40 +539,107 @@ namespace LToLocal.EditorTools
             var root = new GameObject(name);
             if (parent != null) root.transform.SetParent(parent, false);
             var t = root.transform;
-            Prim(PrimitiveType.Cube, "Body", t, new Vector3(0, 0.52f, 0), new Vector3(1.8f, 0.52f, 4.2f), paint);
-            Prim(PrimitiveType.Cube, "Bonnet", t, new Vector3(0, 0.83f, 1.42f), new Vector3(1.72f, 0.1f, 1.3f), paint, new Vector3(7f, 0, 0));
-            Prim(PrimitiveType.Cube, "BootLid", t, new Vector3(0, 0.84f, -1.62f), new Vector3(1.72f, 0.1f, 0.9f), paint, new Vector3(-5f, 0, 0));
-            Prim(PrimitiveType.Cube, "Cabin", t, new Vector3(0, 1.1f, -0.22f), new Vector3(1.6f, 0.4f, 1.55f), m.Glass);
-            Prim(PrimitiveType.Cube, "Windscreen", t, new Vector3(0, 1.1f, 0.66f), new Vector3(1.58f, 0.05f, 0.78f), m.Glass, new Vector3(38f, 0, 0));
-            Prim(PrimitiveType.Cube, "RearWindow", t, new Vector3(0, 1.1f, -1.1f), new Vector3(1.58f, 0.05f, 0.7f), m.Glass, new Vector3(-32f, 0, 0));
-            Prim(PrimitiveType.Cube, "Roof", t, new Vector3(0, 1.34f, -0.25f), new Vector3(1.56f, 0.06f, 1.5f), paint);
-            Prim(PrimitiveType.Cube, "FrontBumper", t, new Vector3(0, 0.38f, 2.12f), new Vector3(1.78f, 0.2f, 0.1f), m.MirrorHousing);
-            Prim(PrimitiveType.Cube, "RearBumper", t, new Vector3(0, 0.38f, -2.12f), new Vector3(1.78f, 0.2f, 0.1f), m.MirrorHousing);
-            Prim(PrimitiveType.Cube, "Grille", t, new Vector3(0, 0.6f, 2.11f), new Vector3(0.9f, 0.14f, 0.02f), m.MirrorHousing);
-            Prim(PrimitiveType.Cube, "SillL", t, new Vector3(-0.91f, 0.3f, 0), new Vector3(0.04f, 0.1f, 2.6f), m.MirrorHousing);
-            Prim(PrimitiveType.Cube, "SillR", t, new Vector3(0.91f, 0.3f, 0), new Vector3(0.04f, 0.1f, 2.6f), m.MirrorHousing);
-            Prim(PrimitiveType.Cube, "RearPlate", t, new Vector3(0, 0.55f, -2.11f), new Vector3(0.55f, 0.13f, 0.02f), m.PlateYellow);
-            Prim(PrimitiveType.Cube, "FrontPlate", t, new Vector3(0, 0.5f, 2.11f), new Vector3(0.55f, 0.13f, 0.02f), m.PlateWhite);
-            Prim(PrimitiveType.Cube, "TailLightL", t, new Vector3(-0.6f, 0.72f, -2.11f), new Vector3(0.3f, 0.14f, 0.02f), m.TailLight);
-            Prim(PrimitiveType.Cube, "TailLightR", t, new Vector3(0.6f, 0.72f, -2.11f), new Vector3(0.3f, 0.14f, 0.02f), m.TailLight);
-            Prim(PrimitiveType.Cube, "HeadLightL", t, new Vector3(-0.6f, 0.68f, 2.11f), new Vector3(0.32f, 0.12f, 0.02f), m.HeadLight);
-            Prim(PrimitiveType.Cube, "HeadLightR", t, new Vector3(0.6f, 0.68f, 2.11f), new Vector3(0.32f, 0.12f, 0.02f), m.HeadLight);
+            AddMeshPart(t, "Body", CarShellMesh(), new[] { paint });
+            AddMeshPart(t, "Cabin", CarCabinMesh(), new[] { m.Glass, paint });   // glass all round, a painted roof
+            Prim(PrimitiveType.Cube, "Grille", t, new Vector3(0, 0.46f, 2.06f), new Vector3(0.8f, 0.12f, 0.02f), m.MirrorHousing);
+            Prim(PrimitiveType.Cube, "RearPlate", t, new Vector3(0, 0.55f, -2.1f), new Vector3(0.5f, 0.12f, 0.02f), m.PlateYellow);
+            Prim(PrimitiveType.Cube, "FrontPlate", t, new Vector3(0, 0.34f, 2.1f), new Vector3(0.5f, 0.12f, 0.02f), m.PlateWhite);
+            Prim(PrimitiveType.Cube, "TailLightL", t, new Vector3(-0.66f, 0.68f, -2.07f), new Vector3(0.3f, 0.12f, 0.03f), m.TailLight);
+            Prim(PrimitiveType.Cube, "TailLightR", t, new Vector3(0.66f, 0.68f, -2.07f), new Vector3(0.3f, 0.12f, 0.03f), m.TailLight);
+            Prim(PrimitiveType.Cube, "HeadLightL", t, new Vector3(-0.58f, 0.52f, 2.0f), new Vector3(0.3f, 0.1f, 0.03f), m.HeadLight);
+            Prim(PrimitiveType.Cube, "HeadLightR", t, new Vector3(0.58f, 0.52f, 2.0f), new Vector3(0.3f, 0.1f, 0.03f), m.HeadLight);
             foreach (var (side, x) in new[] { ("L", -1f), ("R", 1f) })
             {
-                Prim(PrimitiveType.Cube, $"Ind{side}Rear", t, new Vector3(x * 0.84f, 0.72f, -2.12f), new Vector3(0.14f, 0.14f, 0.03f), m.Indicator).SetActive(false);
-                Prim(PrimitiveType.Cube, $"Ind{side}Front", t, new Vector3(x * 0.84f, 0.68f, 2.12f), new Vector3(0.14f, 0.12f, 0.03f), m.Indicator).SetActive(false);
+                Prim(PrimitiveType.Cube, $"Ind{side}Rear", t, new Vector3(x * 0.8f, 0.7f, -2.03f), new Vector3(0.14f, 0.12f, 0.03f), m.Indicator).SetActive(false);
+                Prim(PrimitiveType.Cube, $"Ind{side}Front", t, new Vector3(x * 0.72f, 0.5f, 2.0f), new Vector3(0.14f, 0.1f, 0.03f), m.Indicator).SetActive(false);
                 Prim(PrimitiveType.Cube, $"Ind{side}Side", t, new Vector3(x * 0.91f, 0.75f, 1.5f), new Vector3(0.03f, 0.08f, 0.2f), m.Indicator).SetActive(false);
                 if (withMirrors)
                     Prim(PrimitiveType.Cube, $"Mirror{side}", t, new Vector3(x * 1.0f, 0.98f, 0.92f), new Vector3(0.18f, 0.14f, 0.1f), m.MirrorHousing);
             }
-            foreach (var (x, z) in new[] { (-0.88f, 1.35f), (0.88f, 1.35f), (-0.88f, -1.35f), (0.88f, -1.35f) })
+            foreach (var (x, z) in new[] { (-0.8f, 1.35f), (0.8f, 1.35f), (-0.8f, -1.35f), (0.8f, -1.35f) })
             {
-                Prim(PrimitiveType.Cylinder, "WheelArch", t, new Vector3(x * 1.03f, 0.34f, z), new Vector3(0.8f, 0.01f, 0.8f), m.MirrorHousing, new Vector3(0, 0, 90));
+                Prim(PrimitiveType.Cylinder, "WheelArch", t, new Vector3(x * 1.12f, 0.34f, z), new Vector3(0.78f, 0.01f, 0.78f), m.MirrorHousing, new Vector3(0, 0, 90));
                 Prim(PrimitiveType.Cylinder, "Wheel", t, new Vector3(x, 0.34f, z), new Vector3(0.66f, 0.12f, 0.66f), m.Tyre, new Vector3(0, 0, 90));
-                Prim(PrimitiveType.Cylinder, "Hub", t, new Vector3(x * 1.07f, 0.34f, z), new Vector3(0.36f, 0.011f, 0.36f), Mat("Hub", new Color(0.72f, 0.74f, 0.78f)), new Vector3(0, 0, 90));
+                Prim(PrimitiveType.Cylinder, "Hub", t, new Vector3(x * 1.16f, 0.34f, z), new Vector3(0.36f, 0.011f, 0.36f), Mat("Hub", new Color(0.72f, 0.74f, 0.78f)), new Vector3(0, 0, 90));
             }
             return root;
         }
+
+        // ---------------- the car body: a smooth shell lofted from cross-sections ----------------
+
+        private static Mesh? s_carShell, s_carCabin;
+
+        private static void AddMeshPart(Transform parent, string name, Mesh mesh, Material[] mats)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            go.AddComponent<MeshFilter>().sharedMesh = mesh;
+            go.AddComponent<MeshRenderer>().sharedMaterials = mats;
+        }
+
+        /// <summary>Lofts a rounded cross-section (a squarish ellipse) along the car: for each station z, the bottom and top heights and the half-width.</summary>
+        private static Mesh LoftCar(string name, float[] zs, float[] bottoms, float[] tops, float[] halfWidths, float exponent, bool capEnds, bool roofSubmesh)
+        {
+            const int ring = 20;
+            var v = new List<Vector3>(); var shell = new List<int>(); var roof = new List<int>();
+            var centres = new List<Vector3>();
+            int n = zs.Length;
+            for (int s = 0; s < n; s++)
+            {
+                float cy = (bottoms[s] + tops[s]) / 2f, hh = (tops[s] - bottoms[s]) / 2f, hw = halfWidths[s];
+                centres.Add(new Vector3(0, cy, zs[s]));
+                for (int k = 0; k < ring; k++)
+                {
+                    float th = 2f * Mathf.PI * k / ring, c = Mathf.Cos(th), sn = Mathf.Sin(th);
+                    float x = Mathf.Sign(c) * Mathf.Pow(Mathf.Abs(c), 2f / exponent) * hw, y = Mathf.Sign(sn) * Mathf.Pow(Mathf.Abs(sn), 2f / exponent) * hh;
+                    v.Add(new Vector3(x, cy + y, zs[s]));
+                }
+            }
+            void Tri(int a, int b, int c, Vector3 centre)
+            {
+                Vector3 p0 = v[a], p1 = v[b], p2 = v[c], nrm = Vector3.Cross(p1 - p0, p2 - p0), mid = (p0 + p1 + p2) / 3f - centre;
+                if (Vector3.Dot(nrm, mid) > 0) { int tmp = b; b = c; c = tmp; nrm = -nrm; }   // Unity draws clockwise faces
+                if (roofSubmesh && nrm.normalized.y > 0.62f) { roof.Add(a); roof.Add(b); roof.Add(c); } else { shell.Add(a); shell.Add(b); shell.Add(c); }
+            }
+            for (int s = 0; s < n - 1; s++)
+                for (int k = 0; k < ring; k++)
+                {
+                    int a = s * ring + k, b = s * ring + (k + 1) % ring, c = (s + 1) * ring + k, d = (s + 1) * ring + (k + 1) % ring;
+                    Vector3 centre = (centres[s] + centres[s + 1]) / 2f;
+                    Tri(a, c, b, centre); Tri(b, c, d, centre);
+                }
+            if (capEnds)
+                foreach (int s in new[] { 0, n - 1 })
+                {
+                    int centreIndex = v.Count; v.Add(centres[s] + new Vector3(0, 0, s == 0 ? -0.04f : 0.04f));
+                    for (int k = 0; k < ring; k++) Tri(centreIndex, s * ring + k, s * ring + (k + 1) % ring, centres[s]);
+                }
+            var mesh = new Mesh { name = name };
+            mesh.SetVertices(v);
+            mesh.subMeshCount = roofSubmesh ? 2 : 1;
+            mesh.SetTriangles(shell, 0);
+            if (roofSubmesh) mesh.SetTriangles(roof, 1);
+            mesh.RecalculateNormals(); mesh.RecalculateBounds();
+            Directory.CreateDirectory(GeneratedDir);
+            string path = $"{GeneratedDir}/{name}.asset";
+            AssetDatabase.DeleteAsset(path);
+            AssetDatabase.CreateAsset(mesh, path);
+            return mesh;
+        }
+
+        private static Mesh CarShellMesh() => s_carShell != null ? s_carShell : (s_carShell = LoftCar("CarShell",
+            new[] { -2.12f, -2.04f, -1.8f, -1.4f, -0.9f, -0.3f, 0.3f, 0.8f, 1.2f, 1.6f, 1.9f, 2.06f, 2.14f },
+            new[] { 0.32f, 0.29f, 0.28f, 0.28f, 0.28f, 0.28f, 0.28f, 0.28f, 0.28f, 0.29f, 0.30f, 0.33f, 0.40f },
+            new[] { 0.62f, 0.74f, 0.84f, 0.87f, 0.86f, 0.86f, 0.86f, 0.86f, 0.84f, 0.78f, 0.68f, 0.58f, 0.48f },
+            new[] { 0.50f, 0.74f, 0.86f, 0.90f, 0.90f, 0.90f, 0.90f, 0.90f, 0.89f, 0.86f, 0.78f, 0.66f, 0.44f },
+            3.2f, true, false));
+
+        private static Mesh CarCabinMesh() => s_carCabin != null ? s_carCabin : (s_carCabin = LoftCar("CarCabin",
+            new[] { -1.32f, -1.08f, -0.78f, -0.4f, 0.05f, 0.4f, 0.66f, 0.86f },
+            new[] { 0.80f, 0.80f, 0.80f, 0.80f, 0.80f, 0.80f, 0.80f, 0.80f },
+            new[] { 0.88f, 1.12f, 1.29f, 1.36f, 1.36f, 1.30f, 1.14f, 0.90f },
+            new[] { 0.70f, 0.69f, 0.68f, 0.68f, 0.68f, 0.69f, 0.72f, 0.76f },
+            3.0f, true, true));
 
         /// <summary>Low-poly horse and rider (rider in a hi-vis tabard), forward = +Z, about 2.6 m long.</summary>
         private static void BuildHorse(string name, Transform parent, Material coat, Palette m)
