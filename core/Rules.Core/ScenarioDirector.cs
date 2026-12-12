@@ -60,7 +60,9 @@ namespace LToLocal.Rules
         public bool Completed { get; private set; }
         public string Note { get; private set; } = "";
         public double Elapsed => _elapsed;
-        public double TimeLeft => Math.Max(0, (IsIndependentDriving ? IndependentMinutes * 60 : _def.DurationS) - _elapsed);
+        public double TimeLeft => Math.Max(0, (IsIndependentDriving ? IndependentMinutes * 60 : _def.LimitSeconds) - _elapsed);
+        /// <summary>The drive ends at a place (finish point or exit), not when the clock runs out, so the clock is only a safety net.</summary>
+        public bool EndsAtPlace => !IsIndependentDriving && _def.EndsAtPlace;
         /// <summary>The exit the player is asked to take (0 if none).</summary>
         public int RequiredExit { get; private set; }
         /// <summary>Independent driving (the mock test): minutes to drive, "satnav" | "signs" | "mixed", and the instruction shown.</summary>
@@ -181,7 +183,7 @@ namespace LToLocal.Rules
             if (IndependentDestination.Length > 0 && world.TryLocate(IndependentDestination, out var dest, out _) && (dest - p).Length < 35)
                 Finish(true, "You reached the destination by following the signs.");
             if (Finished) return;
-            double limit = IsIndependentDriving ? IndependentMinutes * 60 : _def.DurationS;
+            double limit = IsIndependentDriving ? IndependentMinutes * 60 : _def.DurationS;   // the safety net; "finish after N seconds" ends the drive earlier (and waits out a breakdown)
             if (_elapsed >= limit) Finish(true, IsIndependentDriving ? "" : "Time is up for this drive.");
         }
 

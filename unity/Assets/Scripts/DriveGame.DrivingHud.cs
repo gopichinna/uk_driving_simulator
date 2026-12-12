@@ -163,8 +163,8 @@ namespace LToLocal.Game
             {
                 var r = i == 0 ? TouchControls.IndicatorLeftRect : TouchControls.IndicatorRightRect;
                 bool on = (i == 0 ? _indicator < 0 : _indicator > 0) && blink;
-                var fill = on ? new Color(0.12f, 0.5f, 0.3f, 0.95f) : new Color(0.06f, 0.2f, 0.2f, 0.85f);
-                GUI.DrawTexture(r, UiArt.Glass((int)(r.width / 2), (int)(r.height / 2), r.height * 0.18f, fill, fill * 0.8f, on ? new Color(0.5f, 1f, 0.6f) : new Color(1f, 1f, 1f, 0.85f), 1.5f));
+                var fill = on ? new Color(0.1f, 0.5f, 0.28f, 0.96f) : new Color(0.04f, 0.09f, 0.16f, 0.92f);
+                GUI.DrawTexture(r, UiArt.Glass((int)(r.width / 2), (int)(r.height / 2), r.height * 0.18f, fill, fill * 0.8f, on ? new Color(0.5f, 1f, 0.6f) : new Color(0.2f, 0.5f, 0.82f, 0.95f), 1.8f));
                 float s = Mathf.Min(r.width, r.height) * 0.62f;
                 var a = new Rect(r.center.x - s / 2f, r.center.y - s / 2f, s, s);
                 var old = GUI.matrix;
@@ -189,8 +189,8 @@ namespace LToLocal.Game
             _cardTitle.fontSize = Mathf.RoundToInt(H * 0.026f); _cardTitle.normal.textColor = Color.white;
             _cardPill.fontSize = Mathf.RoundToInt(H * 0.022f);
             var active = feedback.Active;
-            float left = W * 0.015f + W * 0.136f + W * 0.012f;                       // right edge of the left mirror
-            float right = (W - W * 0.24f) / 2f - W * 0.012f;                          // left edge of the middle mirror
+            float left = W * HudLayout.SideMargin + W * HudLayout.SideW + W * 0.012f;                       // right edge of the left mirror
+            float right = (W - W * HudLayout.RearW) / 2f - W * 0.012f;                          // left edge of the middle mirror
             float w = right - left, h = H * 0.08f, gap = H * 0.008f, x = left, y = H * HudLayout.MirrorTop + H * 0.005f, pad = H * 0.014f;
             Rect union = default; RuleEvent dismiss = null; int shown = 0;
             for (int i = active.Count - 1; i >= 0 && shown < 2; i--, shown++)   // newest first, at most two
@@ -269,7 +269,7 @@ namespace LToLocal.Game
             if (_signDrive == null || _signNav == null) return;
             HzStyles(H);
             var (what, dist) = _signNav.Next(_curr);
-            float rearW = W * 0.24f, left = (W + rearW) / 2f + W * 0.01f, right = W * 0.985f - W * 0.136f - W * 0.01f;
+            float rearW = W * HudLayout.RearW, left = (W + rearW) / 2f + W * 0.01f, right = W * (1f - HudLayout.SideMargin - HudLayout.SideW) - W * 0.01f;
             var r = new Rect(left, H * HudLayout.MirrorTop, right - left, H * 0.12f);
             HudGlassPic(r, 0.14f);
             float ic = r.height * 0.5f;
@@ -316,6 +316,7 @@ namespace LToLocal.Game
         /// <summary>A switch beside the brake: D (drive) or R (reverse). In R the gas pedal drives the car backwards, slowly.</summary>
         private void DrawReverseSwitch(float W, float H)
         {
+            if (ShowCockpit) return;   // the cluster has its own gear button
             float w = W * 0.07f, h = H * 0.16f, x = TouchControls.LeftHanded ? W * 0.2f : W * 0.7f, y = H * 0.79f;
             var r = new Rect(x, y, w, h);
             HudGlassPic(r, 0.3f, _reverse);

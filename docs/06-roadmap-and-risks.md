@@ -96,6 +96,13 @@ gantt
 | 9 | Market | ✅ **Great Britain only** at launch |
 
 ## Backlog (ideas for later, not scheduled)
+- **Road world pass** (owner request, 2026-12-12). Six linked items; each needs a short design note and a Highway Code check before building:
+  1. **Road markings on every map:** centre and edge lines, give-way and stop lines, zigzags at crossings, yellow box junctions, bus and cycle lane paint, and road text ("SCHOOL", "SLOW"). Check against the Highway Code diagrams.
+  2. **Signs really placed on the maps:** audit each map so every sign a lesson or sign drive refers to is in place, on the left, facing traffic, and big enough to read from the car. Start here: it is a data audit and shows what the other items still lack.
+  3. **Roundabout exit signs:** approach signs showing where each exit goes, and/or a small diagram card (like the sign-drive card) so the player sees where the 1st, 2nd or 3rd exit leads.
+  4. **Speed humps near schools:** humps with warning signs on school streets and zones; the car visibly slows and bounces; the speed rules expect a slower speed there.
+  5. **Cycle lanes in more places:** painted lanes and cycle symbols on suitable roads, with the matching rules (do not drive or park in them).
+  6. **Horses on country maps:** horse riders on the rural maps that exist, with the rules (slow down, give plenty of room, no horn or revving, watch for "horse riders" signs).
 - **Keep the car on the road** (owner request, 2026-12-10). On every map the player should not be able to drive onto the grass: stop or block the car at the road edge (or a firm slow-down with a message), instead of letting it cross open ground. Needs a short design note first (how to tell "road" from "grass" on each map, what happens at car parks, driveways, lay-bys and the hard shoulder, and how a stuck player gets back on the road). Read as "should NOT be able to drive on the grass"; the request text was ambiguous.
 - **Change map from the top bar** (owner request, 2026-12-10). The map name pill at the top right of the driving screen should open a map picker straight away, instead of Menu then Course. Keep the short map names.
 - **A simple card for sign-drive directions** (owner request, 2026-12-10). While doing a sign drive the text strip ("Follow the road for 440 m ... signs seen: 0 of 1", turn left or right) should become one small, simple, interactive card at the top between the middle mirror and the right mirror: the next instruction with an arrow and the distance, and the count of signs seen. Same idea as the compact fault cards (which sit between the left and middle mirrors).

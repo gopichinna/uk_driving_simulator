@@ -36,6 +36,8 @@ namespace LToLocal.Game
             string screen = DevExtra("screen");
             if (screen.Length == 0) return;
             if (int.TryParse(DevExtra("tab"), out int tab)) _progressTab = tab;
+            if (DevExtra("view") == "cockpit") s_view = View.Cockpit;
+            if (DevExtra("gfx") == "0") GraphicsBoost.Enabled = false; else if (DevExtra("gfx") == "1") GraphicsBoost.Enabled = true;
             switch (screen)
             {
                 case "firstrun": StartFirstRun(); _firstRunStep = int.TryParse(DevExtra("n"), out int fs) ? fs : 0; break;

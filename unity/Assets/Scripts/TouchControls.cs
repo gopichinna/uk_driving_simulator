@@ -77,7 +77,7 @@ namespace LToLocal.Game
         public int Look => _look;
 
         // Under each door mirror (mirrors are drawn by MirrorRig at the top corners).
-        private static float MirrorBottom => Screen.height * HudLayout.MirrorTop + Screen.width * 0.136f / 1.55f;
+        private static float MirrorBottom => Screen.height * HudLayout.MirrorTop + Screen.width * HudLayout.SideW / HudLayout.SideAspect;
         public static Rect LookLeftRect => new Rect(Screen.width * 0.015f, MirrorBottom + Screen.height * 0.025f, Screen.width * 0.17f, Screen.height * 0.11f);
         public static Rect LookRightRect => new Rect(Screen.width * 0.815f, MirrorBottom + Screen.height * 0.025f, Screen.width * 0.17f, Screen.height * 0.11f);
 
@@ -227,8 +227,8 @@ namespace LToLocal.Game
                 DrawSteerButton(SteerRightRect, ">", _steer > 0.02f, style);
             }
 
-            DrawPedal(GasRect, "GAS", _go, new Color(0.35f, 0.85f, 0.45f), style);
-            DrawPedal(BrakeRect, "BRAKE", _brake, new Color(0.95f, 0.4f, 0.4f), style);
+            DrawPedal(GasRect, "GAS", _go, new Color(0.25f, 1f, 0.4f), style);
+            DrawPedal(BrakeRect, "BRAKE", _brake, new Color(1f, 0.25f, 0.25f), style);
 
             // The wheel (when steering with the wheel instead of the buttons): fixed in place, turning with your thumb.
             if (s_wheel == null) s_wheel = MakeWheelTexture();
@@ -261,8 +261,8 @@ namespace LToLocal.Game
         /// <summary>A steering button: dark green glass with a white rim and a white arrow; it lights up while held.</summary>
         private static void DrawSteerButton(Rect r, string label, bool pressed, GUIStyle style)
         {
-            var fill = pressed ? new Color(0.2f, 0.6f, 0.5f, 0.95f) : new Color(0.07f, 0.22f, 0.2f, 0.85f);
-            GUI.DrawTexture(r, UiArt.Glass((int)(r.width / 2), (int)(r.height / 2), r.width * 0.13f, fill, fill * 0.8f, new Color(1f, 1f, 1f, pressed ? 1f : 0.85f), 1.5f));
+            var fill = pressed ? new Color(0.08f, 0.36f, 0.62f, 0.96f) : new Color(0.04f, 0.09f, 0.16f, 0.92f);
+            GUI.DrawTexture(r, UiArt.Glass((int)(r.width / 2), (int)(r.height / 2), r.width * 0.13f, fill, fill * 0.8f, pressed ? new Color(0.45f, 0.85f, 1f) : new Color(0.2f, 0.5f, 0.82f, 0.95f), pressed ? 2.2f : 1.8f));
             GUI.color = Color.white;
             GUI.Label(r, label, style);
         }
@@ -270,14 +270,13 @@ namespace LToLocal.Game
         /// <summary>A pedal: a rounded rubber pad with ridges across it; it sinks and lights up while pressed.</summary>
         private static void DrawPedal(Rect r, string label, bool pressed, Color tint, GUIStyle style)
         {
-            if (s_pedal == null) s_pedal = MakePedalTexture();
-            if (pressed) r = new Rect(r.x + r.width * 0.03f, r.y + r.height * 0.02f, r.width * 0.94f, r.height * 0.96f);
-            GUI.color = pressed ? tint : Color.Lerp(Color.white, tint, 0.72f) * new Color(1f, 1f, 1f, 0.92f);
-            GUI.DrawTexture(r, s_pedal);
+            if (pressed) r = new Rect(r.x + r.width * 0.025f, r.y + r.height * 0.02f, r.width * 0.95f, r.height * 0.96f);
             GUI.color = Color.white;
-            GUI.DrawTexture(r, UiArt.Glass((int)(r.width / 2), (int)(r.height / 2), r.width * 0.11f, Color.clear, Color.clear, new Color(1f, 1f, 1f, pressed ? 0.95f : 0.7f), 1.5f));   // a light rim
-            GUI.color = Color.white;
-            GUI.Label(r, label, style);
+            GUI.DrawTexture(r, PedalArt.Get(tint, pressed));
+            var plate = new Rect(r.x, r.y + r.height * 0.68f, r.width, r.height * 0.24f);
+            var old = style.fontSize; style.fontSize = Mathf.RoundToInt(Screen.height * 0.036f);
+            GUI.Label(plate, label, style);
+            style.fontSize = old;
         }
 
         private static Texture2D MakePedalTexture()

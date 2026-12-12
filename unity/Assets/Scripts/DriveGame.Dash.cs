@@ -163,34 +163,62 @@ namespace LToLocal.Game
         }
 
         /// <summary>The dashboard row under the rear mirror: one glass button per control, always in view (lit while on), and the examiner's prompt in the mock test.</summary>
+        private float _lightsDownAt;
+
         private void DrawDashPanel(float W, float H)
         {
             UpdateHeadlight();
             DrawWipers(W, H);
             DrawDemistClearing(W, H);
             HudStyles(H);
-            var all = DashControls.All; int n = all.Length;
-            float rearBottom = H * HudLayout.MirrorTop + W * 0.24f / 3.4f;
-            float cell = H * 0.075f, gap = W * 0.006f, total = n * cell + (n - 1) * gap, x0 = W / 2f - total / 2f, y = rearBottom + H * 0.02f;
-            for (int i = 0; i < n; i++)
+            // One row of seven square buttons under the steering buttons (bottom left; bottom right for left-handed play).
+            // The two beams and the rear fog share the lights button: tap = off, dipped, main beam; hold = rear fog.
+            var row = new[] { DashControl.WashWipe, DashControl.FrontDemister, DashControl.RearDemister, DashControl.DippedHeadlights, DashControl.HazardLights, DashControl.Horn, DashControl.Handbrake };
+            int n = row.Length;
+            float side = W * 0.035f, gap = W * 0.004f, rowW = n * side + (n - 1) * gap;
+            bool wantExtra = _showMe != null && _showMe.Active && (_showMe.Wanted == DashControl.MainBeam || _showMe.Wanted == DashControl.RearFog || _showMe.Wanted == DashControl.DippedHeadlights);
+            float x0 = TouchControls.LeftHanded ? W - W * 0.025f - rowW : W * 0.025f, y0 = H * 0.885f;
+            for (int i = 0; i < n + (wantExtra ? 1 : 0); i++)
             {
-                var c = all[i];
-                var r = new Rect(x0 + i * (cell + gap), y, cell, cell);
-                bool lit = _dash.IsOn(c);
-                HudGlassPic(r, 0.3f, lit);
-                var icon = DashIcon(c);
+                bool extra = i == n;
+                var c = extra ? _showMe.Wanted : row[i];
+                bool isLights = !extra && c == DashControl.DippedHeadlights;
+                var r = extra ? new Rect(x0 + (TouchControls.LeftHanded ? -(side + gap) : n * (side + gap)), y0 - side - gap * 2f, side, side) : new Rect(x0 + i * (side + gap), y0, side, side);
+                bool lit = isLights ? (_dash.IsOn(DashControl.DippedHeadlights) || _dash.IsOn(DashControl.MainBeam)) : _dash.IsOn(c);
+                bool hazard = c == DashControl.HazardLights;
+                var top = lit ? (hazard ? new Color(0.55f, 0.1f, 0.12f, 0.95f) : new Color(0.08f, 0.36f, 0.62f, 0.95f)) : new Color(0.04f, 0.09f, 0.16f, 0.92f);
+                var edge = lit ? (hazard ? new Color(1f, 0.45f, 0.45f) : new Color(0.45f, 0.85f, 1f)) : new Color(0.2f, 0.5f, 0.82f, 0.9f);
+                if (extra) edge = Color.Lerp(new Color(1f, 0.8f, 0.2f), new Color(1f, 1f, 0.6f), Mathf.PingPong(Time.time * 2f, 1f));
+                GUI.DrawTexture(r, UiArt.Glass((int)(r.width / 2), (int)(r.height / 2), side * 0.17f, top, top * 0.75f, edge, lit || extra ? 2.2f : 1.6f));
+                var shown = isLights && _dash.IsOn(DashControl.MainBeam) ? DashControl.MainBeam : c;
+                var icon = DashIcon(shown);
                 if (icon != null)
                 {
-                    GUI.color = lit ? new Color(0.75f, 1f, 0.85f) : Color.white;
-                    GUI.DrawTexture(new Rect(r.x + cell * 0.18f, r.y + cell * 0.18f, cell * 0.64f, cell * 0.64f), icon, ScaleMode.ScaleToFit);
+                    float s2 = side * 0.62f;
+                    GUI.color = lit ? (hazard ? new Color(1f, 0.75f, 0.75f) : new Color(0.8f, 0.95f, 1f)) : (hazard ? new Color(1f, 0.4f, 0.4f) : Color.white);
+                    GUI.DrawTexture(new Rect(r.center.x - s2 / 2f, r.center.y - s2 / 2f, s2, s2), icon, ScaleMode.ScaleToFit);
                     GUI.color = Color.white;
                 }
-                if (GUI.Button(r, GUIContent.none, GUIStyle.none)) PressDash(c);
+                if (isLights && _dash.IsOn(DashControl.RearFog)) GUI.DrawTexture(new Rect(r.xMax - side * 0.3f, r.y + side * 0.06f, side * 0.22f, side * 0.22f), UiArt.Disc((int)(side * 0.22f), new Color(1f, 0.65f, 0.1f)));   // an amber light: rear fog is on
+                if (isLights)
+                {
+                    var ev = Event.current;
+                    if (ev.type == EventType.MouseDown && r.Contains(ev.mousePosition)) { _lightsDownAt = Time.unscaledTime; ev.Use(); }
+                    else if (ev.type == EventType.MouseUp && _lightsDownAt > 0f && r.Contains(ev.mousePosition))
+                    {
+                        bool longPress = Time.unscaledTime - _lightsDownAt > 0.5f; _lightsDownAt = 0f; ev.Use();
+                        if (longPress) PressDash(DashControl.RearFog);
+                        else if (_dash.IsOn(DashControl.MainBeam) || _dash.IsOn(DashControl.DippedHeadlights)) PressDash(DashControl.MainBeam);   // dipped to main beam to off
+                        else PressDash(DashControl.DippedHeadlights);
+                    }
+                    else if (ev.type == EventType.MouseUp) _lightsDownAt = 0f;
+                }
+                else if (GUI.Button(r, GUIContent.none, GUIStyle.none)) PressDash(c);
             }
-            _dashRowRect = new Rect(x0 - gap, y - gap, total + 2 * gap, cell + 2 * gap);
+            _dashRowRect = new Rect(x0 - gap, y0 - (wantExtra ? side + gap * 3f : gap), rowW + 2 * gap + (wantExtra ? side + gap : 0f), side + 2 * gap + (wantExtra ? side + gap * 3f : 0f));
             TouchControls.HudRowRect = _dashRowRect;   // a tap here is not the start of a look swipe
 
-            float py = _dashRowRect.yMax + H * 0.01f;
+            float py = H * 0.30f;   // the examiner's prompt sits under the mirrors, clear of the buttons
             if (_showMe != null && _showMe.Active)
             {
                 var box = new Rect(W * 0.2f, py, W * 0.6f, H * 0.11f);

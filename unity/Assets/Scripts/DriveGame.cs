@@ -66,7 +66,8 @@ namespace LToLocal.Game
         private GUIStyle _hudStyle, _signStyle, _buttonStyle, _titleStyle;
         private float _titleUntil, _nextRoadMessage, _crashUntil, _offRoadTime;
         private string _crashWhat = "";
-        private bool _reverse;
+        private bool _reverse, _bodyHidden;
+        private Renderer[] _carRenderers;
         private bool _menuOpen;
 
         private void Awake()
@@ -91,6 +92,8 @@ namespace LToLocal.Game
 
         private void Start()
         {
+            if (chaseCamera != null) GraphicsBoost.Setup(chaseCamera);
+            gameObject.AddComponent<CockpitOverlay>().Game = this;
             UpdateStreak();
             CheckAchievements();
             PrepareLessonStart();
@@ -237,6 +240,9 @@ namespace LToLocal.Game
 
         // ---------------- cameras ----------------
 
+        /// <summary>The inside of the car (dashboard, pillars, wheel) in the driver's-seat view, drawn over the road and under the buttons.</summary>
+        public bool ShowCockpit => _mode == Mode.Driving && s_view == View.Cockpit && Mathf.Abs(_lookBlend) < 0.05f;
+
         private void LateUpdate()
         {
             if (chaseCamera == null) return;
@@ -246,13 +252,22 @@ namespace LToLocal.Game
             bool inside = s_view == View.Cockpit && Mathf.Abs(_lookBlend) < 0.05f;
             foreach (var h in _mirrorHousings) if (h.activeSelf == (s_view == View.Cockpit)) h.SetActive(s_view != View.Cockpit);
             if (_interior != null && _interior.activeSelf != inside) _interior.SetActive(inside);
+            // From the driver's seat you cannot see your own bonnet poking through the dashboard: hide the car's body (the interior stays).
+            bool hideBody = s_view == View.Cockpit;
+            if (hideBody != _bodyHidden)
+            {
+                _carRenderers ??= car.GetComponentsInChildren<Renderer>(true);
+                foreach (var rend in _carRenderers)
+                    if (rend != null && (_interior == null || !rend.transform.IsChildOf(_interior.transform))) rend.enabled = !hideBody;
+                _bodyHidden = hideBody;
+            }
 
             Vector3 pos;
             Quaternion rot;
             if (s_view == View.Cockpit)
             {
                 chaseCamera.nearClipPlane = 0.05f;
-                chaseCamera.fieldOfView = cockpitFov;
+                chaseCamera.fieldOfView = Mathf.Max(cockpitFov, 66f);   // a wider view, like looking through a real windscreen
                 pos = car.TransformPoint(cockpitOffset);
                 rot = car.rotation * Quaternion.Euler(cockpitPitch - _controls.LookPitchDeg * 0.6f, _controls.LookYawDeg, 0f);   // free look: turn your head
             }
@@ -330,7 +345,7 @@ namespace LToLocal.Game
                 GUI.Box(new Rect(W * 0.5f - W * 0.22f, H * 0.64f, W * 0.44f, H * 0.06f), hint, _buttonStyle);
                 GUI.color = old;
             }
-            DrawSpeedPanel(W, H);
+            if (ShowCockpit) DrawCluster(W, H); else DrawSpeedPanel(W, H);
             DrawIndicatorButtons();
             DrawReverseSwitch(W, H);
             TouchControls.HudRowRect = default;

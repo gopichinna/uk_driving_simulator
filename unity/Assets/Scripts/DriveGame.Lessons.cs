@@ -321,22 +321,24 @@ namespace LToLocal.Game
 
         private void DrawLessonHud(float W, float H)
         {
-            string line = null;
+            string head = null, body = "", status = "";
             if (_director != null && LessonSession.CurrentRef != null)
             {
                 var r = LessonSession.CurrentRef;
-                line = $"Drive {LessonSession.ScenarioIndex + 1} of {LessonSession.Lesson.Scenarios.Count}: {r.Goal}";
+                int secs = (int)_director.TimeLeft;
                 if (_director.IsIndependentDriving)
                 {
-                    line = $"Independent driving · {(int)_director.TimeLeft / 60}:{(int)_director.TimeLeft % 60:00} left\n";
-                    if (_nav != null) { var (what, dist) = _nav.Next(_curr); line += SatNav.Describe(what, dist); NavVoice(what, dist); }
-                    else line += _director.IndependentInstruction;
+                    head = "Independent driving"; status = $"{secs / 60}:{secs % 60:00} left";
+                    if (_nav != null) { var (what, dist) = _nav.Next(_curr); body = SatNav.Describe(what, dist); NavVoice(what, dist); }
+                    else body = _director.IndependentInstruction;
                 }
                 else
                 {
-                if (_director.RequiredExit > 0) line += $"  Take exit {_director.RequiredExit}.";
-                if (_director.BrokenDown) line = "Your car has lost power. Signal left, steer onto the hard shoulder or into an emergency area, and stop.";
-                line += $"   ({(int)_director.TimeLeft / 60}:{(int)_director.TimeLeft % 60:00} left)";
+                    head = $"Drive {LessonSession.ScenarioIndex + 1} of {LessonSession.Lesson.Scenarios.Count}";
+                    status = _director.EndsAtPlace ? (secs < 30 ? $"{secs}s left" : "Reach the finish") : $"{secs / 60}:{secs % 60:00} left";
+                    body = r.Goal;
+                    if (_director.RequiredExit > 0) body += $" Take exit {_director.RequiredExit}.";
+                    if (_director.BrokenDown) body = "Your car has lost power. Signal left, steer onto the hard shoulder or into an emergency area, and stop.";
                 }
             }
             else if (_nav != null)
@@ -344,17 +346,21 @@ namespace LToLocal.Game
                 var (what, dist) = _nav.Next(_curr);
                 NavVoice(what, dist);
                 double left = System.Math.Max(0, _plan.DurationS - (_clock.SimTime - _mockStart));
-                line = $"Mock test · independent driving · {(int)left / 60}:{(int)left % 60:00} left\n{SatNav.Describe(what, dist)}";
+                head = "Mock test"; status = $"{(int)left / 60}:{(int)left % 60:00} left";
+                body = SatNav.Describe(what, dist);
             }
-            if (line == null) return;
+            if (head == null) return;
             if (Time.time < _stopBannerUntil || _menuOpen || _dashOpen) return;   // one message at a time (and not over an open panel): an emergency stop outranks the lesson line
-            Styles(H);
-            bool big = _nav != null || (_director != null && _director.IsIndependentDriving);
-            float w = W * 0.62f, h = H * (big ? 0.13f : 0.09f);
-            var rect = new Rect(W * 0.5f - w / 2, H * 0.395f, w, h);   // just under the dashboard row, clear of the steering and the signs
-            Fill(rect, new Color(0.05f, 0.06f, 0.08f, 0.75f));
-            var style = new GUIStyle(_textStyle) { alignment = TextAnchor.MiddleCenter, fontSize = Mathf.RoundToInt(H * (big ? 0.038f : 0.03f)) };
-            GUI.Label(rect, line, style);
+            HudStyles(H);
+            // A glass card at the top between the middle and right mirrors (the same place as the sign-drive card).
+            float rearW = W * HudLayout.RearW, left0 = (W + rearW) / 2f + W * 0.01f, right = W * (1f - HudLayout.SideMargin - HudLayout.SideW) - W * 0.01f;
+            var rect = new Rect(left0, H * HudLayout.MirrorTop, right - left0, H * 0.165f);
+            HudGlassPic(rect, 0.12f);
+            float pad = rect.height * 0.08f;
+            GUI.Label(new Rect(rect.x + pad * 1.5f, rect.y + pad * 0.6f, rect.width - pad * 3f, rect.height * 0.22f), head, new GUIStyle(_hudPill) { fontSize = Mathf.RoundToInt(H * 0.024f), normal = { textColor = TqGold } });
+            GUI.Label(new Rect(rect.x + pad * 1.5f, rect.y + pad * 0.6f, rect.width - pad * 3f, rect.height * 0.22f), status, new GUIStyle(_hudPill) { fontSize = Mathf.RoundToInt(H * 0.024f), alignment = TextAnchor.MiddleRight, normal = { textColor = new Color(1f, 1f, 1f, 0.85f) } });
+            GUI.Label(new Rect(rect.x + pad * 1.5f, rect.y + rect.height * 0.24f, rect.width - pad * 3f, rect.height * 0.72f), body, new GUIStyle(_hudPill) { fontSize = Mathf.RoundToInt(H * 0.027f), fontStyle = FontStyle.Normal, wordWrap = true, alignment = TextAnchor.UpperLeft, normal = { textColor = Color.white } });
+            TouchControls.HudRects.Add(rect);
         }
 
         // ---------------- screens ----------------
@@ -436,10 +442,10 @@ namespace LToLocal.Game
                 var chip = new Rect(r.x + cw * 0.58f, r.y + rowH * 0.22f, cw * 0.1f, rowH * 0.56f);
                 Pic(chip, UiArt.Tile((int)chip.width, (int)chip.height, new Color(0.17f, 0.23f, 0.4f), new Color(0.13f, 0.18f, 0.33f), chip.height * 0.45f));
                 GUI.Label(chip, LessonSession.DifficultyWord(LessonSession.Difficulty(l)), KitText(H, 0.024f, new Color(1f, 1f, 1f, a), false, TextAnchor.MiddleCenter));
-                if (l.EstimatedMinutes > 0)
+                if (LessonSession.EstimatedMinutes(l) > 0)
                 {
                     KitIcon(new Rect(r.x + cw * 0.72f, r.y + rowH * 0.3f, rowH * 0.4f, rowH * 0.4f), "clock", new Color(1f, 1f, 1f, 0.7f * a));
-                    GUI.Label(new Rect(r.x + cw * 0.72f + rowH * 0.5f, r.y, cw * 0.1f, rowH), $"{l.EstimatedMinutes} min", KitText(H, 0.026f, new Color(1f, 1f, 1f, a)));
+                    GUI.Label(new Rect(r.x + cw * 0.72f + rowH * 0.5f, r.y, cw * 0.1f, rowH), $"{LessonSession.EstimatedMinutes(l)} min", KitText(H, 0.026f, new Color(1f, 1f, 1f, a)));
                 }
                 var pr = new Rect(r.xMax - rowH * 0.85f, r.y + rowH * 0.15f, rowH * 0.7f, rowH * 0.7f);
                 if (paid) { var fl = new Rect(r.xMax - cw * 0.13f, r.y + rowH * 0.2f, cw * 0.115f, rowH * 0.6f); Pic(fl, UiArt.Tile((int)fl.width, (int)fl.height, new Color(0.5f, 0.42f, 0.9f), new Color(0.38f, 0.32f, 0.75f), fl.height * 0.45f)); GUI.Label(fl, "Full Licence", KitText(H, 0.022f, Color.white, true, TextAnchor.MiddleCenter)); }
@@ -512,10 +518,10 @@ namespace LToLocal.Game
             int stars = LessonSession.Progress.StarsFor(l.Id);
             float st = barH * 0.36f, sx = W * 0.985f - 3 * st * 1.2f;
             for (int i = 0; i < 3; i++) KitIcon(new Rect(sx + i * st * 1.2f, (barH - st) / 2f, st, st), "star", i < stars ? new Color(1f, 0.8f, 0.2f) : new Color(1f, 1f, 1f, 0.3f));
-            if (l.EstimatedMinutes > 0)
+            if (LessonSession.EstimatedMinutes(l) > 0)
             {
                 var cr = new Rect(sx - W * 0.015f - W * 0.14f, barH * 0.2f, W * 0.14f, barH * 0.6f);
-                KitChip(cr, $"≈ {l.EstimatedMinutes} min", false, H, "clock");
+                KitChip(cr, $"≈ {LessonSession.EstimatedMinutes(l)} min", false, H, "clock");
             }
 
             float top = barH + H * 0.03f, leftW = W * 0.47f, x = W * 0.02f;
@@ -541,7 +547,7 @@ namespace LToLocal.Game
             GUI.Label(dchip, diff, KitText(H, 0.024f, Color.white, true, TextAnchor.MiddleCenter));
             KitIcon(new Rect(facts.x + colW + colW * 0.08f, facts.y + facts.height * 0.3f, facts.height * 0.38f, facts.height * 0.38f), "clock", Color.white);
             GUI.Label(new Rect(facts.x + colW + colW * 0.08f + facts.height * 0.45f, facts.y + facts.height * 0.1f, colW * 0.6f, facts.height * 0.3f), "Duration", KitText(H, 0.026f, Color.white, true));
-            GUI.Label(new Rect(facts.x + colW + colW * 0.08f + facts.height * 0.45f, facts.y + facts.height * 0.45f, colW * 0.6f, facts.height * 0.4f), l.EstimatedMinutes > 0 ? $"≈ {l.EstimatedMinutes} min" : "A few minutes", KitText(H, 0.027f, new Color(1f, 1f, 1f, 0.85f)));
+            GUI.Label(new Rect(facts.x + colW + colW * 0.08f + facts.height * 0.45f, facts.y + facts.height * 0.45f, colW * 0.6f, facts.height * 0.4f), LessonSession.EstimatedMinutes(l) > 0 ? $"≈ {LessonSession.EstimatedMinutes(l)} min" : "A few minutes", KitText(H, 0.027f, new Color(1f, 1f, 1f, 0.85f)));
             KitIcon(new Rect(facts.x + 2 * colW + colW * 0.08f, facts.y + facts.height * 0.3f, facts.height * 0.38f, facts.height * 0.38f), "triangle", Color.white);
             GUI.Label(new Rect(facts.x + 2 * colW + colW * 0.08f + facts.height * 0.45f, facts.y + facts.height * 0.1f, colW * 0.6f, facts.height * 0.3f), "Format", KitText(H, 0.026f, Color.white, true));
             GUI.Label(new Rect(facts.x + 2 * colW + colW * 0.08f + facts.height * 0.45f, facts.y + facts.height * 0.45f, colW * 0.62f, facts.height * 0.45f), $"{l.Scenarios.Count} drive{(l.Scenarios.Count == 1 ? "" : "s")} + quiz", KitText(H, 0.027f, new Color(1f, 1f, 1f, 0.85f), false, TextAnchor.UpperLeft, true));

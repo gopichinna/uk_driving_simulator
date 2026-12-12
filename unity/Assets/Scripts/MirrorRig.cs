@@ -39,10 +39,10 @@ namespace LToLocal.Game
 
         private void Start()
         {
-            _rear = MakeMirrorCamera("RearViewMirrorCam", new Vector3(0f, 1.32f, -0.6f), new Vector3(4f, 180f, 0f), 13f, 768, 224, out _rearTex);
+            _rear = MakeMirrorCamera("RearViewMirrorCam", new Vector3(0f, 1.32f, -0.6f), new Vector3(4f, 180f, 0f), 13f, 832, 219, out _rearTex);
             // Door mirrors look back and slightly outward. Yaw > 180 turns toward the car's left.
-            _left = MakeMirrorCamera("NearsideMirrorCam", new Vector3(-1.04f, 1.0f, 0.78f), new Vector3(3f, 191f, 0f), 19f, 448, 288, out _leftTex);
-            _right = MakeMirrorCamera("OffsideMirrorCam", new Vector3(1.04f, 1.0f, 0.78f), new Vector3(3f, 169f, 0f), 19f, 448, 288, out _rightTex);
+            _left = MakeMirrorCamera("NearsideMirrorCam", new Vector3(-1.04f, 1.0f, 0.78f), new Vector3(3f, 191f, 0f), 19f, 512, 264, out _leftTex);
+            _right = MakeMirrorCamera("OffsideMirrorCam", new Vector3(1.04f, 1.0f, 0.78f), new Vector3(3f, 169f, 0f), 19f, 512, 264, out _rightTex);
             _rear.Render(); _left.Render(); _right.Render();   // fill them once so they are never blank
         }
 
@@ -94,13 +94,13 @@ namespace LToLocal.Game
             if (!showMirrors || !MirrorsOn || _rearTex == null) return;
             float W = Screen.width, H = Screen.height;
 
-            float sideW = W * 0.136f, sideH = sideW / 1.55f;
+            float sideW = W * HudLayout.SideW, sideH = sideW / HudLayout.SideAspect;
             // UK car: left = nearside, right = offside (driver's side)
             float top = H * HudLayout.MirrorTop;
-            Mirror(0, new Rect(W * 0.015f, top, sideW, sideH), _leftTex, 14f, ObservationKind.MirrorNearside);
-            Mirror(2, new Rect(W * 0.985f - sideW, top, sideW, sideH), _rightTex, 14f, ObservationKind.MirrorOffside);
+            Mirror(0, new Rect(W * HudLayout.SideMargin, top, sideW, sideH), _leftTex, 14f, ObservationKind.MirrorNearside);
+            Mirror(2, new Rect(W * (1f - HudLayout.SideMargin) - sideW, top, sideW, sideH), _rightTex, 14f, ObservationKind.MirrorOffside);
 
-            float rearW = W * 0.24f, rearH = rearW / 3.4f;
+            float rearW = W * HudLayout.RearW, rearH = rearW / HudLayout.RearAspect;
             Mirror(1, new Rect((W - rearW) / 2f, top, rearW, rearH), _rearTex, 10f, ObservationKind.MirrorInterior);
         }
 
@@ -112,7 +112,7 @@ namespace LToLocal.Game
                 float grow = 0.12f;
                 r = new Rect(r.x - r.width * grow / 2, r.y, r.width * (1 + grow), r.height * (1 + grow));
             }
-            DrawMirror(r, tex, frame, glancing);
+            DrawMirror(r, tex, frame, glancing, index == 1);
             if (tapToCheck && GUI.Button(r, GUIContent.none, GUIStyle.none))
             {
                 _glanceUntil[index] = Time.time + 0.7f;
@@ -120,13 +120,16 @@ namespace LToLocal.Game
             }
         }
 
-        private static void DrawMirror(Rect r, Texture tex, float frame, bool highlight)
+        private static void DrawMirror(Rect r, Texture tex, float frame, bool highlight, bool rear)
         {
             // Flip horizontally: a mirror shows the world reversed left-to-right.
             GUI.DrawTextureWithTexCoords(r, tex, new Rect(1f, 0f, -1f, 1f));
             float t = frame * 0.7f;
             var fr = new Rect(r.x - t, r.y - t, r.width + 2 * t, r.height + 2 * t);
-            GUI.DrawTexture(fr, UiArt.MirrorFrame((int)(fr.width / 2), (int)(fr.height / 2), t * 0.5f, t * 0.5f, highlight ? new Color(1f, 0.8f, 0.2f) : new Color(0.55f, 0.75f, 1f, 0.9f)));
+            if (rear)   // the interior mirror: a glossy black housing with a thin bright lip, like the real thing
+                GUI.DrawTexture(fr, UiArt.MirrorFrame((int)(fr.width / 2), (int)(fr.height / 2), t * 0.7f, t * 0.62f, highlight ? new Color(1f, 0.8f, 0.2f) : new Color(0.42f, 0.45f, 0.52f, 0.95f), new Color(0.03f, 0.035f, 0.045f, 1f)));
+            else
+                GUI.DrawTexture(fr, UiArt.MirrorFrame((int)(fr.width / 2), (int)(fr.height / 2), t * 0.5f, t * 0.5f, highlight ? new Color(1f, 0.8f, 0.2f) : new Color(0.45f, 0.78f, 1f, 0.95f)));
         }
 
         private void OnDestroy()

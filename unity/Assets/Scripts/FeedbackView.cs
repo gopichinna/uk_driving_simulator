@@ -78,7 +78,7 @@ namespace LToLocal.Game
 
             _active.RemoveAll(a => Time.time - a.shownAt > showSeconds);   // the cards themselves are drawn by DriveGame (DrawFaultCards)
             // Tally for this drive: a small pill under the nearside mirror
-            var tb = new Rect(W * 0.015f, H * HudLayout.MirrorTop + W * 0.136f / 1.55f + H * 0.014f, W * 0.136f, H * 0.1f);
+            var tb = new Rect(W * HudLayout.SideMargin, H * HudLayout.MirrorTop + W * HudLayout.SideW / HudLayout.SideAspect + H * 0.014f, W * HudLayout.SideW, H * 0.1f);
             _tallyWord ??= new GUIStyle(GUI.skin.label) { fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleCenter, clipping = TextClipping.Clip };
             _tallyWord.fontSize = Mathf.RoundToInt(H * 0.021f); _tallyWord.wordWrap = false;
             string[] words = { "Good", "Minor", "Serious", "Dangerous" }; int[] nums = { _good, _minor, _serious, _dangerous };

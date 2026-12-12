@@ -38,7 +38,7 @@ namespace LToLocal.Game
             if (!FreeDriveIsTimed) return;
             int left = FreeDrive.Remaining(TodayNumber);
             var old = GUI.color; GUI.color = left <= 30 ? new Color(1f, 0.75f, 0.4f) : Color.white;
-            float rearMirrorBottom = H * HudLayout.MirrorTop + W * 0.24f / 3.4f;
+            float rearMirrorBottom = H * HudLayout.MirrorTop + W * HudLayout.RearW / HudLayout.RearAspect;
             var cr = new Rect(W * 0.7f, rearMirrorBottom + H * 0.02f, W * 0.14f, H * 0.075f);
             HudGlassPic(cr, 0.4f, false, left <= 30 ? new Color(0.45f, 0.25f, 0.08f, 0.88f) : (Color?)null);
             GUI.Label(cr, $"{left / 60}:{left % 60:00} left", new GUIStyle(_hudPill) { alignment = TextAnchor.MiddleCenter, fontSize = Mathf.RoundToInt(H * 0.03f) });

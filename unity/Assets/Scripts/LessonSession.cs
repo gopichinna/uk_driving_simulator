@@ -96,6 +96,23 @@ namespace LToLocal.Game
             return s_difficulty[lesson.Id] = System.Math.Max(1, System.Math.Min(3, worst));
         }
 
+        private static readonly System.Collections.Generic.Dictionary<string, int> s_minutes = new System.Collections.Generic.Dictionary<string, int>();
+
+        /// <summary>How long the lesson really takes, to the nearest minute: the drives (as long as they actually run, not their safety time limit) plus a minute for the lesson card and the quiz.</summary>
+        public static int EstimatedMinutes(LessonDef lesson)
+        {
+            if (s_minutes.TryGetValue(lesson.Id, out int cached)) return cached;
+            double secs = 0; int found = 0;
+            foreach (var s in lesson.Scenarios)
+            {
+                var def = LoadScenario(s.Id);
+                if (def == null) continue;
+                secs += def.ExpectedSeconds; found++;
+            }
+            int minutes = found == 0 ? lesson.EstimatedMinutes : System.Math.Max(1, (int)System.Math.Round((secs + 60) / 60.0));
+            return s_minutes[lesson.Id] = minutes;
+        }
+
         public static string DifficultyWord(int d) => d <= 1 ? "Easy" : d == 2 ? "Medium" : "Hard";
 
         public static bool HasLicence => PlayerPrefs.GetInt(LicenceKey, 0) == 1;

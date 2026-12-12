@@ -83,6 +83,49 @@ namespace LToLocal.Rules
         public double DurationS = 120;
         public List<ScenarioEvent> Events = new List<ScenarioEvent>();
 
+        /// <summary>When the drive ends on the clock: the shortest of the time limit and any "finish after N seconds" event (independent driving uses its own minutes).</summary>
+        public double LimitSeconds
+        {
+            get
+            {
+                double limit = DurationS;
+                foreach (var e in Events)
+                {
+                    if (e.Type == "finish_after_s") limit = System.Math.Min(limit, e.Num("seconds", 90));
+                    if (e.Type == "independent_driving") return e.Num("minutes", 35) * 60;
+                }
+                return limit;
+            }
+        }
+
+        /// <summary>True when the drive ends where you are, not on the clock: you must reach a finish point or take an exit (the time limit is only a safety net).</summary>
+        public bool EndsAtPlace
+        {
+            get
+            {
+                bool place = false;
+                foreach (var e in Events)
+                {
+                    if (e.Type == "finish_after_s" || e.Type == "independent_driving") return false;
+                    if (e.Type == "finish_at" || e.Type == "take_exit") place = true;
+                }
+                return place;
+            }
+        }
+
+        /// <summary>About how long the drive really takes: the clock limit, or for a drive that ends at a place the time to cover the distance at a learner's pace (about 8 m/s) plus pulling away.</summary>
+        public double ExpectedSeconds
+        {
+            get
+            {
+                double limit = LimitSeconds;
+                if (!EndsAtPlace) return limit;
+                double guess = 60;   // an exit to take: roughly a minute
+                foreach (var e in Events) if (e.Type == "finish_at") guess = System.Math.Abs(e.Num("offsetM", 50)) / 8.0 + 10;
+                return System.Math.Min(limit, guess);
+            }
+        }
+
         public static ScenarioDef FromJson(string json)
         {
             var o = MiniJson.Obj(MiniJson.Parse(json));

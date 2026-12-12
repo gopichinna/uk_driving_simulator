@@ -131,12 +131,12 @@ namespace LToLocal.Game
         });
 
         /// <summary>A rounded frame for a mirror: dark navy around a see-through window with a bright inner edge. Drawn over the mirror picture, it hides the picture's square corners.</summary>
-        public static Texture2D MirrorFrame(int w, int h, float radius, float thick, Color edge) => Cached($"mframe{w}x{h}{radius}{thick}{edge}", () =>
+        public static Texture2D MirrorFrame(int w, int h, float radius, float thick, Color edge, Color? body = null) => Cached($"mframe{w}x{h}{radius}{thick}{edge}{body}", () =>
         {
             var c = new Canvas(w, h);
             var outer = RoundBox(w / 2f, h / 2f, w / 2f, h / 2f, radius + thick);
             var hole = RoundBox(w / 2f, h / 2f, w / 2f - thick, h / 2f - thick, radius);
-            c.Fill(outer, new Color(0.05f, 0.09f, 0.2f, 1f));
+            c.Fill(outer, body ?? new Color(0.05f, 0.09f, 0.2f, 1f));
             c.Erase(hole);
             c.Fill((x, y) => Mathf.Abs(hole(x, y) + 1.5f) - 1.5f, edge);
             return c.ToTexture();
