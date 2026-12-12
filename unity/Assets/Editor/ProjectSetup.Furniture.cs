@@ -20,9 +20,7 @@ namespace LToLocal.EditorTools
         {
             var poles = new MeshBuilder();
             var heads = new MeshBuilder();
-            var trunks = new MeshBuilder();
-            var leaves = new MeshBuilder();
-            var leavesHigh = new MeshBuilder();
+            var treeCells = new Dictionary<(int, int), TreeSet>();
             int lamps = 0, trees = 0;
             string source = "inferred";
             var realLamps = new List<Vec2>();
@@ -76,7 +74,7 @@ namespace LToLocal.EditorTools
                     var at = new Vec2(MiniJson.Num(d["x"]), MiniJson.Num(d["z"]));
                     string size = d.TryGetValue("size", out var sv) ? sv as string ?? "medium" : "medium";
                     if (InBuilding(at) || TooCloseToOtherRoad(built.Graph, at, 3.0)) continue;
-                    Tree(trunks, leaves, leavesHigh, at, size == "small" ? 0.75f : size == "large" ? 1.3f : 1f, trees);
+                    Tree(TreeCell(treeCells, at), at, size == "small" ? 0.75f : size == "large" ? 1.3f : 1f, trees);
                     trees++;
                     realTrees.Add(at);
                 }
@@ -100,7 +98,7 @@ namespace LToLocal.EditorTools
                         double off = rw / 2 + 3.2 + (hash >> 12 & 7) * 0.35;
                         var at = p + Vec2.FromHeading(h).LeftNormal * (side * off);
                         if (InBuilding(at) || TooCloseToOtherRoad(built.Graph, at, 3.0) || NearAny(realTrees, at, 7)) continue;
-                        Tree(trunks, leaves, leavesHigh, at, 0.8f + (hash >> 16 & 7) * 0.08f, i);
+                        Tree(TreeCell(treeCells, at), at, 0.8f + (hash >> 16 & 7) * 0.08f, i);
                         if (++trees >= MaxTrees) break;
                     }
                 }
@@ -110,9 +108,14 @@ namespace LToLocal.EditorTools
             furniture.SetParent(world, false);
             poles.Save($"{MeshPrefix}_LampPoles", furniture, m.Pole);
             heads.Save($"{MeshPrefix}_LampHeads", furniture, Mat("LampHead", new Color(0.92f, 0.88f, 0.62f)));
-            trunks.Save($"{MeshPrefix}_TreeTrunks", furniture, m.Trunk);
-            leaves.Save($"{MeshPrefix}_TreeLeaves", furniture, m.Leaves);
-            leavesHigh.Save($"{MeshPrefix}_TreeTops", furniture, Mat("LeavesLight", new Color(0.30f, 0.62f, 0.28f)));
+            // Trees are grouped into 300 m squares so the phone only draws the ones in view: two meshes per square (trunks, leaves).
+            var matAtlas = Mat("LeavesAtlas", new Color(0.30f, 0.55f, 0.22f));
+            foreach (var kv in treeCells)
+            {
+                string cell = $"{kv.Key.Item1}_{kv.Key.Item2}".Replace("-", "m");
+                kv.Value.Trunks.Save($"{MeshPrefix}_TreeTrunks_{cell}", furniture, m.Trunk);
+                kv.Value.Leaves.Save($"{MeshPrefix}_TreeLeaves_{cell}", furniture, matAtlas);
+            }
             Debug.Log($"[LToLocal] {s_city}: {lamps} street lamps ({source}) and {trees} trees drawn.");
             CrossingAndSmallFurniture(furniture, m, built);
         }
@@ -210,11 +213,34 @@ namespace LToLocal.EditorTools
             heads.Box(at + dir * 1.05, towards, 0.16, 0.28, 4.95f, 5.1f);
         }
 
-        private static void Tree(MeshBuilder trunks, MeshBuilder leaves, MeshBuilder leavesHigh, Vec2 at, float scale, int variant)
+        private sealed class TreeSet { public readonly MeshBuilder Trunks = new MeshBuilder(), Leaves = new MeshBuilder { UV = new List<Vector2>() }; }
+
+        private static TreeSet TreeCell(Dictionary<(int, int), TreeSet> cells, Vec2 at)
         {
-            trunks.Box(at, 0, 0.14 * scale, 0.14 * scale, 0f, 2.4f * scale);
-            leaves.Frustum(at, 1.9f * scale, 1.3f * scale, 2.0f * scale, 4.4f * scale, 7);
-            leavesHigh.Frustum(at, 1.2f * scale, 0.1f * scale, 4.4f * scale, 6.0f * scale, 7);
+            var key = ((int)System.Math.Floor(at.X / 300.0), (int)System.Math.Floor(at.Z / 300.0));
+            if (!cells.TryGetValue(key, out var set)) cells[key] = set = new TreeSet();
+            return set;
+        }
+
+        /// <summary>A tree made of a tapering trunk and a canopy of three overlapping leaf clumps in different greens (dark low down, light on top), each tree a little different.</summary>
+        private static void Tree(TreeSet set, Vec2 at, float scale, int variant)
+        {
+            var rnd = new System.Random(variant * 7919 + (int)(at.X * 13 + at.Z * 31));
+            float s = scale * (0.9f + (float)rnd.NextDouble() * 0.25f);
+            set.Trunks.Frustum(at, 0.20f * s, 0.10f * s, 0f, 2.8f * s, 6);
+            float spread = 0.9f * s;
+            double a0 = rnd.NextDouble() * System.Math.PI * 2;
+            // two lower clumps either side, one on top
+            for (int k = 0; k < 2; k++)
+            {
+                double a = a0 + k * 2.4 + rnd.NextDouble() * 0.5;
+                var c = at + new Vec2(System.Math.Sin(a), System.Math.Cos(a)) * spread * (0.7 + rnd.NextDouble() * 0.5);
+                float cy = (3.3f + (float)rnd.NextDouble() * 0.5f) * s, r = (1.35f + (float)rnd.NextDouble() * 0.3f) * s;
+                set.Leaves.Blob(c, cy, r, r * 0.85f, r, variant * 31 + k, k == 0 ? 0 : 1);
+            }
+            float topR = (1.45f + (float)rnd.NextDouble() * 0.3f) * s;
+            set.Leaves.Blob(at + new Vec2((rnd.NextDouble() - 0.5) * 0.4, (rnd.NextDouble() - 0.5) * 0.4) * s, 4.4f * s, topR, topR * 0.8f, topR, variant * 31 + 7, 2);
+            set.Leaves.Blob(at, 3.7f * s, 1.5f * s, 1.1f * s, 1.5f * s, variant * 31 + 11, 1);
         }
 
         private static bool InBuilding(Vec2 p)

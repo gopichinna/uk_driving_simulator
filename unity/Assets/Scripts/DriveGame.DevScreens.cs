@@ -32,6 +32,8 @@ namespace LToLocal.Game
         private void OpenDevScreen()
         {
             if (!Debug.isDebugBuild || s_devDone) return;
+            string mapName = DevExtra("map");
+            if (mapName.Length > 0 && UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != mapName && Application.CanStreamedLevelBeLoaded(mapName)) { UnityEngine.SceneManagement.SceneManager.LoadScene(mapName); return; }   // test shortcut: open this map first
             s_devDone = true;   // only once: starting a drive reloads the scene, and the shortcut must not fire again
             string screen = DevExtra("screen");
             if (screen.Length == 0) return;

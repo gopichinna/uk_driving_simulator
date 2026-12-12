@@ -463,6 +463,7 @@ namespace LToLocal.EditorTools
         {
             var light = GameObject.Find("Directional Light");
             light.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
+            AddSkyDome();
             RenderSettings.fog = true;
             RenderSettings.fogMode = FogMode.Linear;
             RenderSettings.fogStartDistance = 150f;
@@ -565,13 +566,71 @@ namespace LToLocal.EditorTools
 
         private static void Tree(Transform parent, Vector3 at, Palette m)
         {
-            Prim(PrimitiveType.Cylinder, "TreeTrunk", parent, at + new Vector3(0, 1.2f, 0), new Vector3(0.35f, 1.2f, 0.35f), m.Trunk);
-            Prim(PrimitiveType.Sphere, "TreeTop", parent, at + new Vector3(0, 3.4f, 0), new Vector3(3f, 3.2f, 3f), m.Leaves);
+            var rnd = new System.Random((int)(at.x * 31f + at.z * 17f) + 5);
+            float s = 0.85f + (float)rnd.NextDouble() * 0.4f;
+            var dark = Mat("LeavesDark", new Color(0.18f, 0.40f, 0.18f));
+            var light = Mat("LeavesLight", new Color(0.30f, 0.62f, 0.28f));
+            Prim(PrimitiveType.Cylinder, "TreeTrunk", parent, at + new Vector3(0, 1.4f * s, 0), new Vector3(0.32f * s, 1.4f * s, 0.32f * s), m.Trunk);
+            float a = (float)rnd.NextDouble() * 6.28f;
+            Prim(PrimitiveType.Sphere, "TreeTop", parent, at + new Vector3(0, 3.7f * s, 0), new Vector3(3.2f, 2.7f, 3.2f) * s, m.Leaves);
+            Prim(PrimitiveType.Sphere, "TreeSide", parent, at + new Vector3(Mathf.Sin(a) * 1.0f * s, 3.1f * s, Mathf.Cos(a) * 1.0f * s), new Vector3(2.5f, 2.2f, 2.5f) * s, dark);
+            Prim(PrimitiveType.Sphere, "TreeSide", parent, at + new Vector3(Mathf.Sin(a + 2.5f) * 0.9f * s, 3.4f * s, Mathf.Cos(a + 2.5f) * 0.9f * s), new Vector3(2.2f, 2.0f, 2.2f) * s, dark);
+            Prim(PrimitiveType.Sphere, "TreeCrown", parent, at + new Vector3(0.2f * s, 4.7f * s, -0.1f * s), new Vector3(2.2f, 1.8f, 2.2f) * s, light);
+        }
+
+        /// <summary>A cloudy sky painted on an upside-down ball around the camera (see <see cref="LToLocal.Game.SkyDome"/>).</summary>
+        private static void AddSkyDome()
+        {
+            var tex = LoadWorldTexture("sky");
+            var shader = Shader.Find("Universal Render Pipeline/Unlit");
+            if (tex == null || shader == null) return;
+            Directory.CreateDirectory(MaterialsDir);
+            string matPath = $"{MaterialsDir}/Sky.mat";
+            var mat = AssetDatabase.LoadAssetAtPath<Material>(matPath);
+            if (mat == null) { mat = new Material(shader); AssetDatabase.CreateAsset(mat, matPath); }
+            mat.shader = shader;
+            mat.SetTexture("_BaseMap", tex); mat.SetColor("_BaseColor", Color.white);
+            mat.SetFloat("_Cull", (float)UnityEngine.Rendering.CullMode.Off);   // both sides: we look at the inside of the ball
+            mat.SetFloat("_ZWrite", 0f);
+            mat.renderQueue = 1000;
+            EditorUtility.SetDirty(mat);
+            const int rings = 24, segs = 48;
+            var v = new List<Vector3>(); var uv = new List<Vector2>(); var tris = new List<int>();
+            for (int r = 0; r <= rings; r++)
+            {
+                float phi = Mathf.PI * r / rings;
+                for (int s = 0; s <= segs; s++)
+                {
+                    float th = 2 * Mathf.PI * s / segs;
+                    v.Add(new Vector3(Mathf.Sin(phi) * Mathf.Sin(th), Mathf.Cos(phi), Mathf.Sin(phi) * Mathf.Cos(th)));
+                    uv.Add(new Vector2((float)s / segs, 1f - (float)r / rings));
+                }
+            }
+            for (int r = 0; r < rings; r++)
+                for (int s = 0; s < segs; s++)
+                {
+                    int a = r * (segs + 1) + s, b = a + segs + 1;
+                    tris.AddRange(new[] { a, a + 1, b, a + 1, b + 1, b });
+                }
+            var mesh = new Mesh { name = "SkyDome" };
+            mesh.SetVertices(v); mesh.SetUVs(0, uv); mesh.SetTriangles(tris, 0); mesh.RecalculateBounds();
+            Directory.CreateDirectory(GeneratedDir);
+            string meshPath = $"{GeneratedDir}/SkyDome.asset";
+            AssetDatabase.DeleteAsset(meshPath);
+            AssetDatabase.CreateAsset(mesh, meshPath);
+            var go = new GameObject("SkyDome");
+            go.transform.localScale = Vector3.one * 300f;
+            go.AddComponent<MeshFilter>().sharedMesh = mesh;
+            var mr = go.AddComponent<MeshRenderer>();
+            mr.sharedMaterial = mat;
+            mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; mr.receiveShadows = false;
+            go.AddComponent<LToLocal.Game.SkyDome>();
         }
 
         private static void SaveScene(UnityEngine.SceneManagement.Scene scene, string path)
         {
             Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+            ApplyWorldTextures(scene);
             EditorSceneManager.SaveScene(scene, path);
         }
 

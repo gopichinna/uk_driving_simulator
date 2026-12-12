@@ -38,6 +38,8 @@ namespace LToLocal.EditorTools
         {
             public readonly List<Vector3> V = new List<Vector3>();
             public readonly List<int> T = new List<int>();
+            /// <summary>When set, vertices carry their own UVs (the leaf clumps pick a green by where they sit in the picture).</summary>
+            public List<Vector2>? UV;
 
             public void Strip(IReadOnlyList<Vec2> pts, float width, float y)
             {
@@ -112,6 +114,45 @@ namespace LToLocal.EditorTools
                 Column(poly, y0, y1, null);
             }
 
+            /// <summary>A lumpy ball (a clump of leaves): a low-poly ellipsoid with the points nudged in and out so no two look alike.</summary>
+            public void Blob(Vec2 centre, float cy, float rx, float ry, float rz, int seed, int tone = 1, int rings = 4, int segs = 7)
+            {
+                var rnd = new System.Random(seed);
+                int s0 = V.Count; Vector3 c = new Vector3((float)centre.X, cy, (float)centre.Z);
+                V.Add(c + new Vector3(0, ry * (0.95f + (float)rnd.NextDouble() * 0.15f), 0));
+                for (int r = 1; r < rings; r++)
+                {
+                    float phi = Mathf.PI * r / rings;
+                    for (int g = 0; g < segs; g++)
+                    {
+                        float th = 2 * Mathf.PI * (g + 0.5f * (r % 2)) / segs, j = 0.82f + (float)rnd.NextDouble() * 0.32f;
+                        V.Add(c + new Vector3(rx * Mathf.Sin(phi) * Mathf.Sin(th) * j, ry * Mathf.Cos(phi) * (0.9f + (float)rnd.NextDouble() * 0.2f), rz * Mathf.Sin(phi) * Mathf.Cos(th) * j));
+                    }
+                }
+                int bottom = V.Count; V.Add(c + new Vector3(0, -ry * 0.9f, 0));
+                var tris = new List<int>();
+                for (int g = 0; g < segs; g++) tris.AddRange(new[] { s0, s0 + 1 + g, s0 + 1 + (g + 1) % segs });
+                for (int r = 0; r < rings - 2; r++)
+                    for (int g = 0; g < segs; g++)
+                    {
+                        int a = s0 + 1 + r * segs + g, b = s0 + 1 + r * segs + (g + 1) % segs, d = a + segs, e = b + segs;
+                        tris.AddRange(new[] { a, d, b, b, d, e });
+                    }
+                int last = s0 + 1 + (rings - 2) * segs;
+                for (int g = 0; g < segs; g++) tris.AddRange(new[] { bottom, last + (g + 1) % segs, last + g });
+                // wind every triangle so it faces outward
+                for (int i = 0; i < tris.Count; i += 3)
+                {
+                    Vector3 p0 = V[tris[i]], p1 = V[tris[i + 1]], p2 = V[tris[i + 2]];
+                    Vector3 nrm = Vector3.Cross(p1 - p0, p2 - p0), mid = (p0 + p1 + p2) / 3f - c;
+                    if (Vector3.Dot(nrm, mid) > 0) { int tmp = tris[i + 1]; tris[i + 1] = tris[i + 2]; tris[i + 2] = tmp; }   // Unity draws clockwise faces
+                    T.Add(tris[i]); T.Add(tris[i + 1]); T.Add(tris[i + 2]);
+                }
+                if (UV != null)
+                    for (int i = s0; i < V.Count; i++)   // the leaf picture has three greens side by side: dark, mid, light
+                        UV.Add(new Vector2(tone / 3f + 0.03f + Mathf.Repeat((V[i].x + V[i].z * 0.7f) * 0.35f, 1f) * 0.27f, Mathf.Repeat(V[i].y * 0.35f, 1f)));
+            }
+
             /// <summary>A round column that narrows (a tree's canopy): radius r0 at y0 to r1 at y1, with a flat top.</summary>
             public void Frustum(Vec2 centre, float r0, float r1, float y0, float y1, int sides = 7)
             {
@@ -152,6 +193,7 @@ namespace LToLocal.EditorTools
                 var mesh = new Mesh { name = name, indexFormat = IndexFormat.UInt32 };
                 mesh.SetVertices(V);
                 mesh.SetTriangles(T, 0);
+                if (UV != null && UV.Count == V.Count) mesh.SetUVs(0, UV);
                 mesh.RecalculateNormals();
                 mesh.RecalculateBounds();
                 Directory.CreateDirectory(GeneratedDir);
