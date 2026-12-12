@@ -118,6 +118,7 @@ namespace LToLocal.Game
                 }
             }
             if (DevExtra("anchor").Length > 0 && _course is TownCourse tcourse) { tcourse.startAnchor = DevExtra("anchor"); ResetDrive(); }   // test shortcut: start at this place
+            if (DevExtra("horse") == "1" && _course is WolverhamptonCourse hcourse) hcourse.SpawnHorseAhead(_curr);
             if (float.TryParse(DevExtra("scroll"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out float sc))
             {
                 var v = new Vector2(0, Screen.height * sc);

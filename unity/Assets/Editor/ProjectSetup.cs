@@ -67,6 +67,15 @@ namespace LToLocal.EditorTools
             Debug.Log("[LToLocal] Town scene rebuilt.");
         }
 
+        /// <summary>Rebuilds only the country-roads scene.</summary>
+        public static void SetupRuralOnly()
+        {
+            CopyContent();
+            BuildRuralScene();
+            AssetDatabase.SaveAssets();
+            Debug.Log("[LToLocal] Rural scene rebuilt.");
+        }
+
         [MenuItem("L to Local/Build Android APK")]
         public static void BuildAndroid()
         {
@@ -497,6 +506,7 @@ namespace LToLocal.EditorTools
             var jerseys = new[] { Mat("JerseyOrange", new Color(1f, 0.5f, 0.1f)), Mat("JerseyYellow", new Color(0.95f, 0.9f, 0.2f)), Mat("JerseyPink", new Color(0.9f, 0.3f, 0.6f)) };
             for (int i = 0; i < 6; i++)
                 BuildCyclist($"Cyclist{i}", traffic.transform, jerseys[i % jerseys.Length], m);
+            for (int i = 0; i < 4; i++) BuildHorse($"Horse{i}", traffic.transform, jerseys[i % jerseys.Length], m);
             var trafficView = traffic.AddComponent<TrafficView>();
 
             var game = new GameObject("Game");
@@ -553,6 +563,28 @@ namespace LToLocal.EditorTools
                 Prim(PrimitiveType.Cylinder, "Hub", t, new Vector3(x * 1.07f, 0.34f, z), new Vector3(0.36f, 0.011f, 0.36f), Mat("Hub", new Color(0.72f, 0.74f, 0.78f)), new Vector3(0, 0, 90));
             }
             return root;
+        }
+
+        /// <summary>Low-poly horse and rider (rider in a hi-vis tabard), forward = +Z, about 2.6 m long.</summary>
+        private static void BuildHorse(string name, Transform parent, Material coat, Palette m)
+        {
+            var root = new GameObject(name).transform;
+            root.SetParent(parent, false);
+            var brown = Mat("HorseBrown", new Color(0.40f, 0.25f, 0.14f));
+            var dark = Mat("HorseDark", new Color(0.12f, 0.09f, 0.07f));
+            var hivis = Mat("HiVis", new Color(0.95f, 0.85f, 0.10f));
+            Prim(PrimitiveType.Cube, "Body", root, new Vector3(0, 1.15f, 0), new Vector3(0.55f, 0.65f, 1.5f), brown);
+            Prim(PrimitiveType.Cube, "Neck", root, new Vector3(0, 1.55f, 0.85f), new Vector3(0.28f, 0.75f, 0.35f), brown, new Vector3(-30, 0, 0));
+            Prim(PrimitiveType.Cube, "Head", root, new Vector3(0, 1.8f, 1.25f), new Vector3(0.22f, 0.3f, 0.6f), brown, new Vector3(35, 0, 0));
+            Prim(PrimitiveType.Cube, "Mane", root, new Vector3(0, 1.75f, 0.68f), new Vector3(0.08f, 0.6f, 0.2f), dark, new Vector3(-30, 0, 0));
+            Prim(PrimitiveType.Cube, "Tail", root, new Vector3(0, 1.0f, -0.88f), new Vector3(0.1f, 0.7f, 0.14f), dark, new Vector3(10, 0, 0));
+            foreach (var (x, z) in new[] { (-0.18f, 0.6f), (0.18f, 0.6f), (-0.18f, -0.6f), (0.18f, -0.6f) })
+                Prim(PrimitiveType.Cube, "Leg", root, new Vector3(x, 0.45f, z), new Vector3(0.12f, 0.9f, 0.12f), brown);
+            Prim(PrimitiveType.Cube, "Saddle", root, new Vector3(0, 1.5f, -0.05f), new Vector3(0.5f, 0.08f, 0.5f), dark);
+            Prim(PrimitiveType.Cube, "Rider", root, new Vector3(0, 2.0f, -0.08f), new Vector3(0.4f, 0.65f, 0.28f), hivis);
+            Prim(PrimitiveType.Cube, "Legs", root, new Vector3(0, 1.58f, -0.05f), new Vector3(0.52f, 0.3f, 0.3f), m.Parts.Glass);
+            Prim(PrimitiveType.Sphere, "Head2", root, new Vector3(0, 2.5f, -0.05f), new Vector3(0.24f, 0.26f, 0.26f), Mat("Skin", new Color(0.85f, 0.65f, 0.55f)));
+            Prim(PrimitiveType.Sphere, "Hat", root, new Vector3(0, 2.62f, -0.05f), new Vector3(0.3f, 0.18f, 0.3f), coat);
         }
 
         /// <summary>Low-poly bicycle and rider, forward = +Z, about 1.8 m long.</summary>

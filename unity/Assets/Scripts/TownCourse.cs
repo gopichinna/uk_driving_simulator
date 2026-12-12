@@ -235,7 +235,7 @@ namespace LToLocal.Game
         {
             into.Clear();
             foreach (var c in _traffic.Cars)
-                into.Add(new RoadUser(c.Id, c.Position, c.Heading, c.SpeedMps, c.IsCyclist, c.LengthM, c.LastAccelMps2, c.BrakingForPlayer));
+                into.Add(new RoadUser(c.Id, c.Position, c.Heading, c.SpeedMps, c.IsCyclist, c.LengthM, c.LastAccelMps2, c.BrakingForPlayer, c.IsHorse));
             foreach (var (id, pos, heading) in _parked) into.Add(new RoadUser(id, pos, heading, 0, false));
         }
 
@@ -342,7 +342,7 @@ namespace LToLocal.Game
                 _snap.Add(new VehicleSnapshot
                 {
                     Id = c.Id, X = c.Position.X, Z = c.Position.Z, Heading = c.Heading,
-                    Indicator = c.Indicator, Colour = c.ColourIndex, IsCyclist = c.IsCyclist,
+                    Indicator = c.Indicator, Colour = c.ColourIndex, IsCyclist = c.IsCyclist, IsHorse = c.IsHorse,
                 });
         }
     }

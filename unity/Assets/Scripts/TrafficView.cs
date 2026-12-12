@@ -14,6 +14,8 @@ namespace LToLocal.Game
         public int Indicator;
         public int Colour;
         public bool IsCyclist;
+        /// <summary>A horse and rider (drawn with the horse model instead of a bicycle).</summary>
+        public bool IsHorse;
         /// <summary>The size of vehicle (an <see cref="LToLocal.Sim.ActorKind"/> value): 0 car, 3 van, 4 bus, 5 lorry.</summary>
         public byte Kind;
     }
@@ -29,6 +31,7 @@ namespace LToLocal.Game
         private readonly Dictionary<int, VehicleSnapshot> _prev = new Dictionary<int, VehicleSnapshot>();
         private readonly List<Transform>[] _freeByColour = new List<Transform>[8];
         private readonly List<Transform> _freeCyclists = new List<Transform>();
+        private readonly List<Transform> _freeHorses = new List<Transform>();
         private readonly Dictionary<Transform, (GameObject[] left, GameObject[] right)> _lamps = new Dictionary<Transform, (GameObject[], GameObject[])>();
         private readonly HashSet<int> _seen = new HashSet<int>();
         private readonly List<int> _toRelease = new List<int>();
@@ -40,6 +43,7 @@ namespace LToLocal.Game
             {
                 t.gameObject.SetActive(false);
                 if (t.name.StartsWith("Cyclist")) { _freeCyclists.Add(t); _lamps[t] = (new GameObject[0], new GameObject[0]); continue; }
+                if (t.name.StartsWith("Horse")) { _freeHorses.Add(t); _lamps[t] = (new GameObject[0], new GameObject[0]); continue; }
                 _freeByColour[ColourOf(t)].Add(t);
 
                 var left = new List<GameObject>();
@@ -75,7 +79,7 @@ namespace LToLocal.Game
                 _seen.Add(v.Id);
                 if (!_assigned.TryGetValue(v.Id, out var t))
                 {
-                    t = v.IsCyclist ? AcquireCyclist() : Acquire(v.Colour);
+                    t = v.IsHorse ? AcquireHorse() ?? AcquireCyclist() : v.IsCyclist ? AcquireCyclist() : Acquire(v.Colour);
                     if (t == null) continue;
                     _assigned[v.Id] = t;
                 }
@@ -124,6 +128,15 @@ namespace LToLocal.Game
             return null;
         }
 
+        private Transform AcquireHorse()
+        {
+            if (_freeHorses.Count == 0) return null;
+            var t = _freeHorses[_freeHorses.Count - 1];
+            _freeHorses.RemoveAt(_freeHorses.Count - 1);
+            t.gameObject.SetActive(true);
+            return t;
+        }
+
         private Transform AcquireCyclist()
         {
             if (_freeCyclists.Count == 0) return null;
@@ -138,6 +151,7 @@ namespace LToLocal.Game
             t.gameObject.SetActive(false);
             t.localScale = Vector3.one;
             if (t.name.StartsWith("Cyclist")) _freeCyclists.Add(t);
+            else if (t.name.StartsWith("Horse")) _freeHorses.Add(t);
             else _freeByColour[ColourOf(t)].Add(t);
         }
     }

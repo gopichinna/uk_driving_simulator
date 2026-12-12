@@ -128,6 +128,7 @@ namespace LToLocal.Game
         private void PressDash(DashControl c)
         {
             _dash.Press(c);
+            if (c == DashControl.Horn && !FunMode) { var hornEvents = new List<RuleEvent>(); _horseRule.OnHorn(new DriverFrame(_clock.SimTime, _curr, _indicator), _roadUsers, hornEvents); foreach (var e in hornEvents) { feedback?.Push(e); _driveEvents.Add(e); ShowFaultSubtitle(e); } }   // rule 215: no horn near horses
             DashEffects(c);
             _showMe?.Press(c, _clock.SimTime);
         }

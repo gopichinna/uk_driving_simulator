@@ -49,6 +49,7 @@ namespace LToLocal.Game
         private readonly SpeedZoneChangeRule _zoneChangeRule = new SpeedZoneChangeRule();
         private readonly SignalCancelRule _signalCancelRule = new SignalCancelRule();
         private readonly CyclistPassingRule _cyclistRule = new CyclistPassingRule();
+        private readonly HorsePassingRule _horseRule = new HorsePassingRule();
         private readonly FollowingDistanceRule _gapRule = new FollowingDistanceRule();
         private readonly FollowingDistanceRule _wetGapRule = FollowingDistanceRule.Wet();   // used instead of the two-second rule while it rains
         private readonly List<RoadUser> _roadUsers = new List<RoadUser>();
@@ -120,6 +121,7 @@ namespace LToLocal.Game
             _zoneChangeRule.Reset();
             _signalCancelRule.Reset();
             _cyclistRule.Reset();
+            _horseRule.Reset();
             _gapRule.Reset();
             _wetGapRule.Reset();
             _emergencyStopRule.Reset();
@@ -188,6 +190,7 @@ namespace LToLocal.Game
                     }
                 }
                 _cyclistRule.OnFrame(frame, _roadUsers, _events);
+                _horseRule.OnFrame(frame, _roadUsers, _events);
                 (_raining ? _wetGapRule : _gapRule).OnFrame(frame, _roadUsers, _events);
                 _emergencyStopRule.OnFrame(frame, _events);
                 if (FunMode) _events.Clear();   // fun drive: no rules, no faults

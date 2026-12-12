@@ -161,7 +161,7 @@ namespace LToLocal.Game
         private void Awake()
         {
             var b = Built;
-            _traffic = new TownTraffic(b.Graph, b.Signals, new TownTrafficParams { TargetCars = 18, SpawnAroundPlayer = true }, seed: 2026);
+            _traffic = new TownTraffic(b.Graph, b.Signals, new TownTrafficParams { TargetCars = 18, SpawnAroundPlayer = true, HorseChance = resourcePrefix.Contains("rural") ? 0.30 : 0 }, seed: 2026);
             var pedAsset = Resources.Load<TextAsset>($"Content/{resourcePrefix}_pedestrians");
             if (pedAsset != null)
             {
@@ -410,7 +410,7 @@ namespace LToLocal.Game
         {
             into.Clear();
             foreach (var c in _traffic.Cars)
-                into.Add(new RoadUser(c.Id, c.Position, c.Heading, c.SpeedMps, c.IsCyclist, c.LengthM, c.LastAccelMps2, c.BrakingForPlayer));
+                into.Add(new RoadUser(c.Id, c.Position, c.Heading, c.SpeedMps, c.IsCyclist, c.LengthM, c.LastAccelMps2, c.BrakingForPlayer, c.IsHorse));
         }
 
         public void Record(List<ActorPose> actors, List<LightState> lights)
@@ -442,7 +442,7 @@ namespace LToLocal.Game
                 _snap.Add(new VehicleSnapshot
                 {
                     Id = c.Id, X = c.Position.X, Z = c.Position.Z, Heading = c.Heading,
-                    Indicator = c.Indicator, Colour = c.ColourIndex, IsCyclist = c.IsCyclist,
+                    Indicator = c.Indicator, Colour = c.ColourIndex, IsCyclist = c.IsCyclist, IsHorse = c.IsHorse,
                 });
         }
 
@@ -597,6 +597,15 @@ namespace LToLocal.Game
         public void CarEmerges(string junction, double gapS, in CarState player) { }
         public void ParkedCar(string anchor, double offsetM) { }
         public void CyclistAhead(string anchor, double offsetM, double speedMph) { }
+
+        /// <summary>Test shortcut: a horse and rider walking along the player's lane about 45 m ahead.</summary>
+        public void SpawnHorseAhead(in CarState player)
+        {
+            var seg = Built.Graph.Nearest(new Vec2(player.X, player.Z), out double s, out _, lanesOnly: true);
+            if (seg == null) return;
+            var horse = _traffic.Add(seg.Id, System.Math.Min(seg.Length - 2, s + 45), 2.2, true);
+            horse.IsHorse = true; horse.LengthM = 2.6;
+        }
         public bool LightsTurnAmber(in CarState player) => false;
         public int ExitTaken(in CarState player) => 0;
 
