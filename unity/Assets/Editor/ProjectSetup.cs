@@ -58,6 +58,15 @@ namespace LToLocal.EditorTools
             Debug.Log("[LToLocal] Setup complete.");
         }
 
+        /// <summary>Rebuilds only the Town scene (faster than <see cref="SetupAll"/> when only that map changed).</summary>
+        public static void SetupTownOnly()
+        {
+            CopyContent();
+            BuildTownScene();
+            AssetDatabase.SaveAssets();
+            Debug.Log("[LToLocal] Town scene rebuilt.");
+        }
+
         [MenuItem("L to Local/Build Android APK")]
         public static void BuildAndroid()
         {

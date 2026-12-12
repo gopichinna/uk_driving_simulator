@@ -40,6 +40,8 @@ namespace LToLocal.Game
         /// <summary>Where people on foot are right now (for crash checks). Courses without pedestrians add none.</summary>
         /// <summary>Puts a car that has been held at the road edge back on the road, in the lane, facing the way traffic goes. False = this course cannot.</summary>
         bool ReturnToRoad(ref CarState player) => false;
+        /// <summary>How high the ground is under the car (road humps). The car is drawn lifted by this much and loses speed crossing a hump too fast.</summary>
+        double GroundHeight(in CarState player) => 0;
         void GetPedestrians(List<Vec2> into) => into.Clear();
     }
 }

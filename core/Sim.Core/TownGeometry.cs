@@ -34,6 +34,9 @@ namespace LToLocal.Sim
         public const double ZigZagLengthM = 15.0;
         public const int GroupEastWest = 0, GroupNorthSouth = 1;
 
+        /// <summary>Road humps on Church Street (the 20 mph school street): three, 25 m apart.</summary>
+        public readonly List<Hump> Humps = new List<Hump>();
+
         public static readonly Vec2 A = new Vec2(0, 0), B = new Vec2(-120, 0), C = new Vec2(-120, -120), D = new Vec2(0, -120);
 
         public sealed class Road
@@ -137,6 +140,7 @@ namespace LToLocal.Sim
             var stationNorthbound = Graph.Segments[Roads[stationMid].Backward];
             Anchors["box_junction"] = (stationNorthbound.Id, Math.Max(0, stationNorthbound.StopLineS - 60));
             Anchors["school_street"] = (churchEast.Id, 5);
+            foreach (double x in new[] { -85.0, -60.0, -35.0 }) Humps.Add(new Hump(new Vec2(x, -120), Math.PI / 2, 3.6, 2 * HalfRoadM, 0.09));
         }
 
         /// <summary>Speed limit at a point: the nearest lane's limit.</summary>

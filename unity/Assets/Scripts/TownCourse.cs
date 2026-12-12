@@ -25,6 +25,7 @@ namespace LToLocal.Game
         private TownPedestrians _peds;
         private TownRules _rules;
         private KeepLeftRule _keepLeft;
+        private SpeedHumpRule _humpRule;
         private double _time;
         /// <summary>Added to the clock the signals read, so a scenario can make the lights change on cue.</summary>
         private double _signalShift;
@@ -55,6 +56,8 @@ namespace LToLocal.Game
 
         public void GetPedestrians(List<Vec2> into) { into.Clear(); foreach (var p in _peds.People) into.Add(p.Position); }
 
+        public double GroundHeight(in CarState p) => Hump.HeightAt(Geometry.Humps, new Vec2(p.X, p.Z));
+
         public bool ReturnToRoad(ref CarState p)
         {
             if (!Geometry.Graph.RecoverToRoad(new Vec2(p.X, p.Z), out var pos, out double h)) return false;
@@ -83,6 +86,7 @@ namespace LToLocal.Game
             _traffic.Pedestrians = _peds;
             _rules = new TownRules(Geometry.Graph, DrivingSide.Left);
             _keepLeft = new KeepLeftRule(Geometry.Graph, DrivingSide.Left);
+            _humpRule = new SpeedHumpRule(Geometry.Humps);
 
             foreach (var t in signalsRoot != null ? signalsRoot.GetComponentsInChildren<Transform>(true) : new Transform[0])
             {
@@ -119,6 +123,7 @@ namespace LToLocal.Game
             _signalShift = 0;
             _traffic.Params.TargetCars = 16;
             _keepLeft.Reset();
+            _humpRule.Reset();
             // Warm up so the town is busy when the drive starts (the player is parked far away meanwhile).
             var away = new CarState { X = 5000, Z = 5000 };
             for (int i = 0; i < 50 * 45; i++)
@@ -148,6 +153,7 @@ namespace LToLocal.Game
             var frame = new DriverFrame(simTime, player, indicator);
             _rules.OnFrame(frame, _lights, _peds.People, _users, events);
             _keepLeft.OnFrame(frame, _users, events);
+            _humpRule.OnFrame(frame, events);
         }
 
         public void Render(float alpha, bool blink)

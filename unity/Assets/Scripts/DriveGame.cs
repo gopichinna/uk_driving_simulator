@@ -67,6 +67,7 @@ namespace LToLocal.Game
         private float _titleUntil, _nextRoadMessage, _crashUntil, _offRoadTime;
         private string _crashWhat = "";
         private bool _reverse, _bodyHidden;
+        private float _groundY;
         private Renderer[] _carRenderers;
         private bool _menuOpen;
 
@@ -154,6 +155,8 @@ namespace LToLocal.Game
                 var driven = _assistor.Apply(_curr, input, _course.SteeringGuide, _params, AssistSetting, _clock.StepSeconds);
                 _controls.AssistAmount = Mathf.Abs((float)_assistor.Correction);
                 _curr = CarModel.Step(_curr, driven, _params, _clock.StepSeconds);
+                double ground = _course.GroundHeight(_curr);
+                if (ground > 0.02 && _curr.SpeedMps > 7.0) _curr.SpeedMps = System.Math.Max(7.0, _curr.SpeedMps - 5.0 * _clock.StepSeconds);   // a hump takes the speed off if you cross it fast
                 if (!FunMode && _course.KeepOnRoad(ref _curr))   // the grass is out of bounds: the car is held at the road edge and slows
                 {
                     _curr.SpeedMps *= 0.75;
@@ -204,6 +207,8 @@ namespace LToLocal.Game
             float a = (float)_clock.Alpha;
             var pos = new Vector3(Mathf.Lerp((float)_prev.X, (float)_curr.X, a), 0f, Mathf.Lerp((float)_prev.Z, (float)_curr.Z, a));
             float yaw = Mathf.LerpAngle((float)(_prev.Heading * Mathf.Rad2Deg), (float)(_curr.Heading * Mathf.Rad2Deg), a);
+            _groundY = Mathf.Lerp(_groundY, (float)_course.GroundHeight(_curr), 1f - Mathf.Exp(-30f * Time.deltaTime));   // over a hump the car rises and falls with it
+            pos.y = _groundY;
             car.SetPositionAndRotation(pos, Quaternion.Euler(0f, yaw, 0f));
 
             UpdateIndicator();
