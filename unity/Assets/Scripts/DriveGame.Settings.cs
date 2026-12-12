@@ -128,12 +128,15 @@ namespace LToLocal.Game
             int nl = SettingsSegment(new Rect(ctl.x + 14, y, cw - 28, rowH), "Control layout", "plus", new[] { "Right-handed", "Left-handed" }, hand, H); if (nl != hand) TouchControls.LeftHanded = nl == 1;
 
             // Display.
-            var dsp = new Rect(rx, ctl.yMax + H * 0.025f, cw, H * 0.31f);
+            var dsp = new Rect(rx, ctl.yMax + H * 0.025f, cw, H * 0.41f);
             y = SettingsPanel(dsp, "Display", "book", H);
             int ts = SettingsSegment(new Rect(dsp.x + 14, y, cw - 28, rowH), "Text size", "", new[] { "Normal", "Large", "Extra large" }, UiScale.Level, H); if (ts != UiScale.Level) UiScale.Level = ts;
             y += rowH * 1.05f;
             bool real = SettingsToggle(new Rect(dsp.x + 14, y, cw - 28, rowH), "Realistic graphics", "", GraphicsBoost.Enabled, H);
             if (real != GraphicsBoost.Enabled) GraphicsBoost.Enabled = real;
+            y += rowH * 1.05f;
+            int cc = SettingsSegment(new Rect(dsp.x + 14, y, cw - 28, rowH), "Car colour", "", CarPaint.Names, CarPaint.Index, H);
+            if (cc != CarPaint.Index) { CarPaint.Index = cc; CarPaint.Apply(car); }
 
             // Tester tools.
             var tst = new Rect(rx, dsp.yMax + H * 0.025f, cw, H * 0.27f);

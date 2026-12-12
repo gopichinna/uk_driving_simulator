@@ -30,7 +30,7 @@ namespace LToLocal.Game
         [Header("Driver's seat camera (UK: driver sits on the RIGHT)")]
         public Vector3 cockpitOffset = new Vector3(0.37f, 1.2f, -0.15f);
         public float cockpitPitch = 0.5f;
-        public float cockpitFov = 50f;
+        public float cockpitFov = 46f;
 
         [Header("Optional look over the shoulder (not marked)")]
         public float shoulderYaw = 125f;
@@ -96,6 +96,7 @@ namespace LToLocal.Game
         {
             if (chaseCamera != null) GraphicsBoost.Setup(chaseCamera);
             gameObject.AddComponent<CockpitOverlay>().Game = this;
+            CarPaint.Apply(car);
             UpdateStreak();
             CheckAchievements();
             PrepareLessonStart();
@@ -275,13 +276,13 @@ namespace LToLocal.Game
             if (s_view == View.Cockpit)
             {
                 chaseCamera.nearClipPlane = 0.05f;
-                chaseCamera.fieldOfView = Mathf.Max(cockpitFov, 66f);   // a wider view, like looking through a real windscreen
+                chaseCamera.fieldOfView = Mathf.Min(cockpitFov, 40f);   // about 78 degrees across a wide phone screen, close to what a driver sees through the windscreen
                 pos = car.TransformPoint(cockpitOffset);
                 rot = car.rotation * Quaternion.Euler(cockpitPitch - _controls.LookPitchDeg * 0.6f, _controls.LookYawDeg, 0f);   // free look: turn your head
             }
             else
             {
-                chaseCamera.nearClipPlane = Mathf.Abs(_lookBlend) > 0.05f ? 0.05f : 0.3f;
+                chaseCamera.nearClipPlane = Mathf.Abs(_lookBlend) > 0.05f ? 0.05f : 0.5f;
                 chaseCamera.fieldOfView = 60f;
                 Vector3 fwd = car.forward;
                 Vector3 target = car.position - fwd * camDistance + Vector3.up * camHeight;

@@ -454,7 +454,7 @@ namespace LToLocal.EditorTools
                 },
                 Parts = new CarParts
                 {
-                    Glass = Mat("Glass", new Color(0.30f, 0.38f, 0.48f)),
+                    Glass = Mat("Glass", new Color(0.10f, 0.12f, 0.17f)),
                     Tyre = Mat("Tyre", new Color(0.08f, 0.08f, 0.08f)),
                     PlateYellow = Mat("PlateYellow", new Color(0.97f, 0.83f, 0.09f)),
                     PlateWhite = Mat("PlateWhite", new Color(0.96f, 0.96f, 0.96f)),
@@ -511,7 +511,11 @@ namespace LToLocal.EditorTools
             var traffic = new GameObject("Traffic");
             for (int colour = 0; colour < m.CarColours.Length; colour++)
                 for (int i = 0; i < 4; i++)
+                {
+                    s_carStyle = new[] { "hatchback", "saloon", "estate", "suv", "suvluxury" }[(i + colour) % 5];   // traffic uses the other four shapes
                     BuildCar($"TrafficCar{i}_c{colour}", traffic.transform, m.CarColours[colour], m.Parts, withMirrors: true);
+                }
+            s_carStyle = "crossover";
             var jerseys = new[] { Mat("JerseyOrange", new Color(1f, 0.5f, 0.1f)), Mat("JerseyYellow", new Color(0.95f, 0.9f, 0.2f)), Mat("JerseyPink", new Color(0.9f, 0.3f, 0.6f)) };
             for (int i = 0; i < 6; i++)
                 BuildCyclist($"Cyclist{i}", traffic.transform, jerseys[i % jerseys.Length], m);

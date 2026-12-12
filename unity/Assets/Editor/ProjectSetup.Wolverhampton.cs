@@ -214,7 +214,8 @@ namespace LToLocal.EditorTools
                 go.AddComponent<MeshRenderer>().sharedMaterial = mat;
             }
 
-            private static Vector3 P(Vec2 p, float y) => new Vector3((float)p.X, y, (float)p.Z);
+            /// <summary>Flat road layers (heights under 10 cm) are lifted three times higher, so footway, road and paint sit 1-4 cm apart. At 1 mm apart they fought for the same depth in the distance and flickered.</summary>
+            private static Vector3 P(Vec2 p, float y) => new Vector3((float)p.X, y < 0.1f ? y * 3f : y, (float)p.Z);
 
             private static double SignedArea(List<Vec2> p)
             {
@@ -503,13 +504,30 @@ namespace LToLocal.EditorTools
             Debug.Log($"[LToLocal] {s_city}: {drawn} lane tapers drawn.");
         }
 
+        private static readonly Dictionary<MeshBuilder, Dictionary<(int, int), List<(Vec2 p, double h)>>> s_dashes = new Dictionary<MeshBuilder, Dictionary<(int, int), List<(Vec2 p, double h)>>>();
+
         private static void Dashes(MeshBuilder into, List<Vec2> line, double half, double every)
         {
             if (line.Count < 2) return;
             var path = new PathPolyline(line);
+            if (!s_dashes.TryGetValue(into, out var grid)) s_dashes[into] = grid = new Dictionary<(int, int), List<(Vec2 p, double h)>>();
             for (double s = half + 1; s < path.Length - half - 1; s += every)
             {
                 var (p, h) = path.Sample(s);
+                // Two lines that cross (a dash laid over another at a different angle) is the criss-cross seen at junctions and joins between streets: keep the first.
+                bool crosses = false;
+                int cx = (int)System.Math.Floor(p.X / 6), cz = (int)System.Math.Floor(p.Z / 6);
+                for (int dx = -1; dx <= 1 && !crosses; dx++)
+                    for (int dz = -1; dz <= 1 && !crosses; dz++)
+                        if (grid.TryGetValue((cx + dx, cz + dz), out var cell))
+                            foreach (var (q, qh) in cell)
+                            {
+                                if ((q - p).Length > half * 2) continue;
+                                if (System.Math.Abs(System.Math.IEEERemainder(h - qh, System.Math.PI)) > 0.26) { crosses = true; break; }
+                            }
+                if (crosses) continue;
+                if (!grid.TryGetValue((cx, cz), out var mine)) grid[(cx, cz)] = mine = new List<(Vec2 p, double h)>();
+                mine.Add((p, h));
                 into.Quad(p - Vec2.FromHeading(h) * half, p + Vec2.FromHeading(h) * half, 0.12f, 0.025f);
             }
         }
@@ -661,6 +679,27 @@ namespace LToLocal.EditorTools
         /// drawn with the real sign pictures from the catalogue: a pole and a picture quad facing the oncoming driver, merged into one mesh per kind. Bend signs are left out
         /// until the data says which way the bend goes; one-way signs are thinned to one every 70 m.
         /// </summary>
+        /// <summary>True when a driver travelling the proper way along some lane, within 60 m, would see the face of a sign: the sign points roughly at them and is ahead of them.
+        /// A no-entry sign standing at the end of a one-way street faces wrong-way drivers; on a square or a pair of parallel one-way streets it can also face drivers who are going the right way.</summary>
+        private static bool VisibleToLegalDriver(LaneGraph g, Vec2 sign, double signHeading)
+        {
+            foreach (var seg in g.Segments)
+            {
+                if (seg.Kind == SegmentKind.Connector) continue;
+                var pts = seg.Path.Points;
+                for (int i = 0; i + 1 < pts.Count; i++)
+                {
+                    var q = pts[i]; double d = (sign - q).Length;
+                    if (d < 3 || d > 60) continue;
+                    double travel = (pts[i + 1] - q).Heading;                     // which way this driver is going
+                    if (System.Math.Abs(System.Math.IEEERemainder(travel - signHeading, 2 * System.Math.PI)) > 0.6) continue;   // the sign faces within 35 degrees of their direction
+                    if (System.Math.Abs(System.Math.IEEERemainder((sign - q).Heading - travel, 2 * System.Math.PI)) > 0.45) continue;   // and is ahead of them, within 25 degrees
+                    return true;
+                }
+            }
+            return false;
+        }
+
         private static void DrawWarningSignPictures(Transform root, string cityDir, LaneGraph g, double laneWidth, Palette m, ref int skipped)
         {
             string file = cityDir + "warning_signs.json";
@@ -687,6 +726,7 @@ namespace LToLocal.EditorTools
                 if (signId.Length == 0 || !imageOf.ContainsKey(signId)) continue;
                 var at = new Vec2(MiniJson.Num(wo["x"]), MiniJson.Num(wo["z"]));
                 if (!PushOffRoad(g, laneWidth, 1.3, ref at)) { skipped++; continue; }
+                if (kind == "no_entry" && VisibleToLegalDriver(g, at, MiniJson.Num(wo["heading"]) * System.Math.PI / 180)) { skipped++; continue; }   // a no-entry sign that a driver on the right road can see face-on would tell them they are wrong
                 if (!kept.TryGetValue(signId, out var keptList)) kept[signId] = keptList = new List<Vec2>();
                 bool near = false;
                 foreach (var k in keptList) if ((k - at).Length < Spacing(kind)) { near = true; break; }
@@ -730,6 +770,7 @@ namespace LToLocal.EditorTools
                 // Cut out the transparent corners so the sign is the shape of the sign, not a square.
                 mat.SetFloat("_AlphaClip", 1f); mat.SetFloat("_Cutoff", 0.5f);
                 mat.EnableKeyword("_ALPHATEST_ON"); mat.renderQueue = 2450;
+                if (mat.HasProperty("_AlphaToMask")) mat.SetFloat("_AlphaToMask", 1f);   // smooth sign edges with multisampling
                 EditorUtility.SetDirty(mat);
                 var go = new GameObject(mesh.name);
                 go.transform.SetParent(root, false);
@@ -977,6 +1018,7 @@ namespace LToLocal.EditorTools
                 var poly = c.Polygon;
                 Vec2 a0 = poly[0], a1 = poly[1], a3 = poly[3]; // corners: along the road a0→a3, across a0→a1
                 Vec2 across = a1 - a0, along = a3 - a0;
+                { double k = (along.X * across.X + along.Z * across.Z) / (across.X * across.X + across.Z * across.Z); along = along - across * k; }   // stripes square to the crossing even if its corners are skewed
                 int n = Mathf.Max(3, (int)(across.Length / 0.5));
                 for (int i = 0; i < n; i += 2)
                 {

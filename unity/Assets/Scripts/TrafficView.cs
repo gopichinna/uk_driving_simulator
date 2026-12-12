@@ -69,7 +69,10 @@ namespace LToLocal.Game
             foreach (var kv in _assigned) Release(kv.Value);
             _assigned.Clear();
             _prev.Clear();
+            _yaw.Clear(); _roll.Clear();
         }
+
+        private readonly Dictionary<int, float> _yaw = new Dictionary<int, float>(), _roll = new Dictionary<int, float>();
 
         public void Render(List<VehicleSnapshot> vehicles, float alpha, bool blinkOn)
         {
@@ -88,7 +91,17 @@ namespace LToLocal.Game
                 float x = Mathf.Lerp((float)p.X, (float)v.X, alpha);
                 float z = Mathf.Lerp((float)p.Z, (float)v.Z, alpha);
                 float yaw = Mathf.LerpAngle((float)(p.Heading * Mathf.Rad2Deg), (float)(v.Heading * Mathf.Rad2Deg), alpha);
-                t.SetPositionAndRotation(new Vector3(x, 0f, z), Quaternion.Euler(0f, yaw, 0f));
+                // The simulation steers along a path of short straight pieces, so its heading changes in small jumps. Smooth it,
+                // and lean the car a little into the bend, so a turn looks like a car and not a machine.
+                if (!_yaw.TryGetValue(v.Id, out float sy)) sy = yaw;
+                float k = 1f - Mathf.Exp(-Time.deltaTime * 7f);
+                float ny = Mathf.LerpAngle(sy, yaw, k);
+                float rate = Mathf.DeltaAngle(sy, ny) / Mathf.Max(Time.deltaTime, 0.001f);   // degrees per second
+                _yaw[v.Id] = ny;
+                _roll.TryGetValue(v.Id, out float sr);
+                float roll = Mathf.Lerp(sr, v.IsCyclist || v.IsHorse ? 0f : Mathf.Clamp(rate * 0.04f, -3.5f, 3.5f), 1f - Mathf.Exp(-Time.deltaTime * 6f));
+                _roll[v.Id] = roll;
+                t.SetPositionAndRotation(new Vector3(x, 0f, z), Quaternion.Euler(0f, ny, roll));
                 t.localScale = v.Kind == 3 ? new Vector3(1.05f, 1.3f, 1.25f) : v.Kind == 4 ? new Vector3(1.3f, 1.9f, 2.7f) : v.Kind == 5 ? new Vector3(1.3f, 2.0f, 3.2f) : Vector3.one;   // a van, bus or lorry is a taller, longer car
 
                 var lamps = _lamps[t];
@@ -98,7 +111,7 @@ namespace LToLocal.Game
 
             _toRelease.Clear();
             foreach (var kv in _assigned) if (!_seen.Contains(kv.Key)) _toRelease.Add(kv.Key);
-            foreach (int id in _toRelease) { Release(_assigned[id]); _assigned.Remove(id); }
+            foreach (int id in _toRelease) { Release(_assigned[id]); _assigned.Remove(id); _yaw.Remove(id); _roll.Remove(id); }
         }
 
         private static void SetLamps(GameObject[] lamps, bool on)
