@@ -357,8 +357,10 @@ namespace LToLocal.Game
             var rect = new Rect(left0, H * HudLayout.MirrorTop, right - left0, H * 0.165f);
             HudGlassPic(rect, 0.12f);
             float pad = rect.height * 0.08f;
-            GUI.Label(new Rect(rect.x + pad * 1.5f, rect.y + pad * 0.6f, rect.width - pad * 3f, rect.height * 0.22f), head, new GUIStyle(_hudPill) { fontSize = Mathf.RoundToInt(H * 0.024f), normal = { textColor = TqGold } });
-            GUI.Label(new Rect(rect.x + pad * 1.5f, rect.y + pad * 0.6f, rect.width - pad * 3f, rect.height * 0.22f), status, new GUIStyle(_hudPill) { fontSize = Mathf.RoundToInt(H * 0.024f), alignment = TextAnchor.MiddleRight, normal = { textColor = new Color(1f, 1f, 1f, 0.85f) } });
+            // The title and the timer share the top line: the timer keeps its own space on the right so a long title can never cover it.
+            float inner = rect.width - pad * 3f, timerW = status.Length > 0 ? Mathf.Min(inner * 0.5f, H * 0.2f) : 0f;
+            GUI.Label(new Rect(rect.x + pad * 1.5f, rect.y + pad * 0.6f, inner - timerW, rect.height * 0.22f), head, new GUIStyle(_hudPill) { fontSize = Mathf.RoundToInt(H * 0.024f), clipping = TextClipping.Clip, normal = { textColor = TqGold } });
+            GUI.Label(new Rect(rect.xMax - pad * 1.5f - timerW, rect.y + pad * 0.6f, timerW, rect.height * 0.22f), status, new GUIStyle(_hudPill) { fontSize = Mathf.RoundToInt(H * 0.024f), alignment = TextAnchor.MiddleRight, clipping = TextClipping.Clip, normal = { textColor = new Color(1f, 1f, 1f, 0.85f) } });
             GUI.Label(new Rect(rect.x + pad * 1.5f, rect.y + rect.height * 0.24f, rect.width - pad * 3f, rect.height * 0.72f), body, new GUIStyle(_hudPill) { fontSize = Mathf.RoundToInt(H * 0.027f), fontStyle = FontStyle.Normal, wordWrap = true, alignment = TextAnchor.UpperLeft, normal = { textColor = Color.white } });
             TouchControls.HudRects.Add(rect);
         }

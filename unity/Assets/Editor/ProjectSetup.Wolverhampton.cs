@@ -539,6 +539,39 @@ namespace LToLocal.EditorTools
             }
         }
 
+        /// <summary>A yellow box: the outline of the junction (pulled in a little) and diagonal lines across it. Returns false if the junction is too small or too large to be a box.</summary>
+        private static bool YellowBox(MeshBuilder into, List<Vec2> hull)
+        {
+            if (hull.Count < 3) return false;
+            double area = 0; Vec2 c = new Vec2(0, 0);
+            for (int i = 0; i < hull.Count; i++) { var a = hull[i]; var b = hull[(i + 1) % hull.Count]; area += a.X * b.Z - b.X * a.Z; c = c + a; }
+            area = System.Math.Abs(area) / 2; c = c * (1.0 / hull.Count);
+            if (area < 60 || area > 500) return false;
+            var poly = new List<Vec2>();
+            foreach (var v in hull) poly.Add(c + (v - c) * 0.82);
+            var outline = new List<Vec2>(poly) { poly[0] };
+            into.Strip(outline, 0.14f, 0.025f);
+            Vec2 dir = new Vec2(0.7071, 0.7071), nrm = new Vec2(-0.7071, 0.7071);
+            double lo = double.MaxValue, hi = double.MinValue;
+            foreach (var v in poly) { double t = v.X * nrm.X + v.Z * nrm.Z; lo = System.Math.Min(lo, t); hi = System.Math.Max(hi, t); }
+            for (double t = lo + 1.0; t < hi - 0.5; t += 1.3)
+            {
+                double tmin = double.MaxValue, tmax = double.MinValue;
+                for (int i = 0; i < poly.Count; i++)
+                {
+                    Vec2 a = poly[i], b = poly[(i + 1) % poly.Count];
+                    double da = a.X * nrm.X + a.Z * nrm.Z - t, db = b.X * nrm.X + b.Z * nrm.Z - t;
+                    if (da * db > 0 || da == db) continue;
+                    var q = a + (b - a) * (da / (da - db));
+                    double u = q.X * dir.X + q.Z * dir.Z;
+                    tmin = System.Math.Min(tmin, u); tmax = System.Math.Max(tmax, u);
+                }
+                if (tmax - tmin < 0.8) continue;
+                into.Quad(dir * tmin + nrm * t, dir * tmax + nrm * t, 0.12f, 0.025f);
+            }
+            return true;
+        }
+
         private static readonly Dictionary<MeshBuilder, Dictionary<(int, int), List<(Vec2 p, double h)>>> s_dashes = new Dictionary<MeshBuilder, Dictionary<(int, int), List<(Vec2 p, double h)>>>();
 
         private static void Dashes(MeshBuilder into, List<Vec2> line, double half, double every)
@@ -1033,12 +1066,24 @@ namespace LToLocal.EditorTools
                     pts.Add(p - left);
                 }
             }
+            // Junctions with traffic lights and an approach of two or more lanes get a yellow box (criss-cross lines): do not enter it unless your exit is clear (Highway Code rule 174).
+            // The maps carry no data about where boxes are painted, so this is our assumption for busy signalled junctions.
+            var boxNodes = new HashSet<int>();
+            var lanesInGroup = new Dictionary<int, int>();
+            foreach (var sg in g.Segments) if (sg.Kind == SegmentKind.Lane && sg.Group >= 0) lanesInGroup[sg.Group] = lanesInGroup.TryGetValue(sg.Group, out var lg) ? lg + 1 : 1;
+            foreach (var sg in g.Segments)
+                if (sg.Kind == SegmentKind.Lane && sg.EndControl == LineControl.Signals && sg.Group >= 0 && lanesInGroup.TryGetValue(sg.Group, out int ln) && ln >= 2)
+                    foreach (int nx in sg.Next) if (g.Segments[nx].Kind == SegmentKind.Connector) boxNodes.Add(g.Segments[nx].Node);
+            var boxYellow = new MeshBuilder();
+            int boxes = 0;
             foreach (var kv in atNode)
             {
                 int connectors = 0;
                 foreach (var s in g.Segments) if (s.Kind == SegmentKind.Connector && s.Node == kv.Key) connectors++;
                 if (connectors > 2) roads.Polygon(ConvexHull(kv.Value), 0.0115f);
+                if (connectors > 2 && boxNodes.Contains(kv.Key) && YellowBox(boxYellow, ConvexHull(kv.Value))) boxes++;
             }
+            Debug.Log($"[LToLocal] {s_city}: {boxes} yellow box junctions drawn.");
 
             foreach (var s in g.Segments)
             {
@@ -1080,6 +1125,17 @@ namespace LToLocal.EditorTools
                 }
             }
             Debug.Log($"[LToLocal] {s_city}: {arrowsDrawn} lane arrows drawn.");
+            // Mini-roundabouts: the painted white circle in the middle of the junction (the pack gives its centre and size).
+            int minis = 0;
+            if (File.Exists(minisFile))
+                foreach (var mo in MiniJson.Arr(MiniJson.Obj(MiniJson.Parse(File.ReadAllText(minisFile)))["miniRoundabouts"]))
+                {
+                    var md = MiniJson.Obj(mo);
+                    float r = md.ContainsKey("diameterM") ? (float)MiniJson.Num(md["diameterM"]) / 2f : 1.5f;
+                    lines.Disc(new Vec2(MiniJson.Num(md["x"]), MiniJson.Num(md["z"])), Mathf.Max(0.9f, r), 0.027f, 28);
+                    minis++;
+                }
+            Debug.Log($"[LToLocal] {s_city}: {minis} mini-roundabout circles drawn.");
             // Zebra crossings: stripes across the road.
             var zebraWhite = new MeshBuilder();
             foreach (var c in g.CrossingAreas)
@@ -1100,6 +1156,7 @@ namespace LToLocal.EditorTools
             lines.Save($"{MeshPrefix}_Lines", world, m.White);
             zebraWhite.Save($"{MeshPrefix}_Zebras", world, m.White);
             busPaint.Save($"{MeshPrefix}_BusLanes", world, Mat("BusLane", new Color(0.72f, 0.25f, 0.25f)));
+            boxYellow.Save($"{MeshPrefix}_YellowBoxes", world, Mat("BoxYellow", new Color(0.95f, 0.78f, 0.1f)));
             cyclePaint.Save($"{MeshPrefix}_CycleLanes", world, Mat("CycleLane", new Color(0.18f, 0.72f, 0.54f)));
 
             // Buildings (merged per colour).

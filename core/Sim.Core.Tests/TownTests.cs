@@ -221,6 +221,20 @@ namespace LToLocal.Sim.Tests
         }
 
         [Test]
+        public void RemoveNearClearsOnlyTheVehiclesInsideTheRadius()
+        {
+            var town = new TownGeometry();
+            var traffic = new TownTraffic(town.Graph, null, new TownTrafficParams(), 1);
+            var lane = town.Graph.Segments[town.Roads[0].Forward];
+            var near = traffic.Add(lane.Id, 10, 5, false);
+            var far = traffic.Add(lane.Id, lane.Length - 5, 5, false);
+            var centre = near.Position;
+            traffic.RemoveNear(centre, 20);
+            Assert.That(traffic.Cars, Does.Not.Contain(near));
+            Assert.That(traffic.Cars, Does.Contain(far));
+        }
+
+        [Test]
         public void StopsForRedAndGoesOnGreen()
         {
             var town = new TownGeometry();

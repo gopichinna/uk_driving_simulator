@@ -305,7 +305,13 @@ namespace LToLocal.Game
             foreach (var u in _roadUsers)
             {
                 if (CrashCheck.BoxesOverlap(me, _curr.Heading, CrashCheck.CarLengthM, CrashCheck.CarWidthM, u.Position, u.Heading, u.LengthM, u.IsCyclist ? 0.7 : 1.8))
-                { what = u.IsCyclist ? "cyclist" : "vehicle"; return true; }
+                {
+                    // Someone running into the back of you while you are stopped is not your fault (and not "you hit" a vehicle).
+                    var toThem = u.Position - me;
+                    bool behind = toThem.X * System.Math.Sin(_curr.Heading) + toThem.Z * System.Math.Cos(_curr.Heading) < 0;
+                    if (behind && _curr.SpeedMps < 1.0) continue;
+                    what = u.IsCyclist ? "cyclist" : "vehicle"; return true;
+                }
             }
             _course.GetPedestrians(_hitPeople);
             foreach (var p in _hitPeople)

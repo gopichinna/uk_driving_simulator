@@ -89,6 +89,9 @@ namespace LToLocal.Sim
 
         public void Reset() => _cars.Clear();
 
+        /// <summary>Takes away every vehicle within <paramref name="radiusM"/> of a point (used at the start of a drive so no car is still arriving at the player).</summary>
+        public void RemoveNear(Vec2 centre, double radiusM) => _cars.RemoveAll(c => (c.Position - centre).Length < radiusM);
+
         public LightState Light(int group) => _signals?.State(group, _time) ?? LightState.Green;
 
         public TownCar Add(int segment, double s, double speed, bool cyclist = false, params int[] route)
