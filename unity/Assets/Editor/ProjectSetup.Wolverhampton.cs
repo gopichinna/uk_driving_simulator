@@ -504,6 +504,41 @@ namespace LToLocal.EditorTools
             Debug.Log($"[LToLocal] {s_city}: {drawn} lane tapers drawn.");
         }
 
+        /// <summary>A solid line along a lane's edge (offset left of the lane centre by <paramref name="offset"/>; negative = right), without the last and first 12 m where side roads join.</summary>
+        private static void EdgeLine(MeshBuilder into, PathPolyline lane, float offset, float width)
+        {
+            if (lane.Length < 40) return;
+            var pts = new List<Vec2>();
+            for (double d = 12; d <= lane.Length - 12; d += 2.5)
+            {
+                var (p, h) = lane.Sample(d);
+                pts.Add(p + Vec2.FromHeading(h).LeftNormal * offset);
+            }
+            if (pts.Count >= 2) into.Strip(pts, width, 0.024f);
+        }
+
+        private static void PaintTriangle(MeshBuilder into, Vec2 a, Vec2 b, Vec2 c)
+        {
+            double cross = (b.X - a.X) * (c.Z - a.Z) - (b.Z - a.Z) * (c.X - a.X);
+            into.Polygon(cross > 0 ? new List<Vec2> { a, b, c } : new List<Vec2> { a, c, b }, 0.026f);
+        }
+
+        /// <summary>One road arrow at <paramref name="p"/> pointing along <paramref name="f"/>: a shaft with a head ahead, and/or a branch bending left (near) or right (far).</summary>
+        private static void LaneArrowMarking(MeshBuilder into, Vec2 p, Vec2 f, bool ahead, bool near, bool far)
+        {
+            Vec2 l = f.LeftNormal;
+            into.Quad(p - f * 1.6, p + f * 0.35, 0.16f, 0.026f);                                  // the shaft
+            if (ahead) PaintTriangle(into, p + f * 1.35, p + f * 0.35 + l * 0.32, p + f * 0.35 - l * 0.32);
+            foreach (var (on, side) in new[] { (near, 1.0), (far, -1.0) })
+            {
+                if (!on) continue;
+                Vec2 from = p + f * 0.2, to = p + f * 0.85 + l * (side * 0.65);
+                into.Quad(from, to, 0.16f, 0.026f);
+                Vec2 dir = (to - from) * (1.0 / (to - from).Length), side2 = new Vec2(-dir.Z, dir.X);
+                PaintTriangle(into, to + dir * 0.55, to + side2 * 0.3 - dir * 0.05, to - side2 * 0.3 - dir * 0.05);
+            }
+        }
+
         private static readonly Dictionary<MeshBuilder, Dictionary<(int, int), List<(Vec2 p, double h)>>> s_dashes = new Dictionary<MeshBuilder, Dictionary<(int, int), List<(Vec2 p, double h)>>>();
 
         private static void Dashes(MeshBuilder into, List<Vec2> line, double half, double every)
@@ -964,6 +999,15 @@ namespace LToLocal.EditorTools
                 for (int k = 0; k + 1 < back.Count; k++) Dashes(lines, Mid(g.Segments[back[k]].Path.Points, g.Segments[back[k + 1]].Path.Points), 1.5, 9);
                 if (back.Count > 0)
                     Dashes(lines, Mid(g.Segments[fwd[fwd.Count - 1]].Path.Points, Geo2.Reverse(g.Segments[back[back.Count - 1]].Path.Points)), 1.0, 6);
+
+                // Solid white edge lines along the faster roads (dual carriageways, A roads), stopping 12 m short of each junction.
+                if (!link.Roundabout && (link.RoadClass == "trunk" || link.RoadClass == "primary" || link.RoadClass == "motorway" || link.RoadClass == "secondary"))
+                {
+                    float inset = w / 2 - 0.25f;
+                    EdgeLine(lines, g.Segments[fwd[0]].Path, inset, 0.12f);                                   // nearside edge, going each way
+                    if (back.Count > 0) EdgeLine(lines, g.Segments[back[0]].Path, inset, 0.12f);
+                    if (link.OneWay && fwd.Count > 0) EdgeLine(lines, g.Segments[fwd[fwd.Count - 1]].Path, -inset, 0.12f);   // the offside edge of a one-way road or carriageway
+                }
             }
 
             DrawLaneTapers(lines, pack, built, w);
@@ -1003,14 +1047,39 @@ namespace LToLocal.EditorTools
                 Vec2 f = Vec2.FromHeading(h), left = f.LeftNormal;
                 if (s.EndControl == LineControl.Signals)
                     lines.Quad(end + left * 1.6, end - left * 1.6, 0.3f, 0.026f);
+                else if (s.EndControl == LineControl.Stop)
+                    lines.Quad(end + left * (w / 2 - 0.05), end - left * (w / 2 - 0.05), 0.45f, 0.026f);   // a stop line: one solid line across the lane
                 else if (s.EndControl == LineControl.GiveWay)
-                    foreach (double back in new[] { 0.1, 0.65 })
-                        for (double x = -1.3; x <= 1.31; x += 0.65)
-                        {
-                            Vec2 c = end - f * back + left * x;
-                            lines.Quad(c - left * 0.22, c + left * 0.22, 0.2f, 0.026f);
-                        }
+                    for (double x = -(w / 2 - 0.05); x < w / 2 - 0.5; x += 0.9)   // the give-way line: a broken line across the lane, 0.6 m dashes and 0.3 m gaps
+                    {
+                        Vec2 c0 = end + left * x, c1 = end + left * (x + 0.6);
+                        lines.Quad(c0, c1, 0.2f, 0.026f);
+                    }
             }
+            // Lane arrows before a junction, where the lanes side by side lead to different places: ahead, left or right (or a mix), as painted on UK roads.
+            int arrowsDrawn = 0;
+            var laneCount = new Dictionary<int, int>();
+            foreach (var sg in g.Segments) if (sg.Kind == SegmentKind.Lane && sg.Group >= 0) laneCount[sg.Group] = laneCount.TryGetValue(sg.Group, out var gc) ? gc + 1 : 1;
+            foreach (var sg in g.Segments)
+            {
+                if (sg.Kind != SegmentKind.Lane || sg.Group < 0 || !laneCount.TryGetValue(sg.Group, out int lanesSide) || lanesSide < 2 || sg.Length < 28) continue;
+                bool ahead = false, near = false, far = false;
+                foreach (int nx in sg.Next)
+                {
+                    var c = g.Segments[nx];
+                    if (c.Kind != SegmentKind.Connector) continue;
+                    if (c.Turn == TurnKind.Ahead) ahead = true; else if (c.Turn == TurnKind.Near) near = true; else far = true;
+                }
+                if (!ahead && !near && !far) continue;
+                foreach (double back in new[] { 9.0, 22.0 })
+                {
+                    if (sg.Length < back + 6) continue;
+                    var (ap, ah) = sg.Path.Sample(sg.Length - back);
+                    LaneArrowMarking(lines, ap, Vec2.FromHeading(ah), ahead, near, far);
+                    arrowsDrawn++;
+                }
+            }
+            Debug.Log($"[LToLocal] {s_city}: {arrowsDrawn} lane arrows drawn.");
             // Zebra crossings: stripes across the road.
             var zebraWhite = new MeshBuilder();
             foreach (var c in g.CrossingAreas)

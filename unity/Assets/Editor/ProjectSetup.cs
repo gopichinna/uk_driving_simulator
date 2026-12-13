@@ -401,6 +401,21 @@ namespace LToLocal.EditorTools
             return mat;
         }
 
+        /// <summary>The "roundabout ahead" warning sign (the red triangle with three arrows) on a pole's top, facing drivers who travel toward local -Z. It was a blank blue disc.</summary>
+        private static void RoundaboutAheadSign(Transform arm, Vector3 at)
+        {
+            var tex = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/Content/signs/roundabout_ahead.png");
+            if (tex == null) return;
+            var mat = Mat("SignRoundaboutAhead", Color.white);
+            mat.mainTexture = tex;
+            mat.SetFloat("_AlphaClip", 1f); mat.SetFloat("_Cutoff", 0.5f);
+            mat.EnableKeyword("_ALPHATEST_ON"); mat.renderQueue = 2450;
+            if (mat.HasProperty("_AlphaToMask")) mat.SetFloat("_AlphaToMask", 1f);
+            EditorUtility.SetDirty(mat);
+            float h = 1.1f, w = h * tex.width / Mathf.Max(1f, tex.height);
+            Prim(PrimitiveType.Quad, "RoundaboutSign", arm, at, new Vector3(w, h, 1f), mat, new Vector3(0, 180, 0));   // a Quad shows its picture toward -Z; the driver is at +Z
+        }
+
         private static GameObject Prim(PrimitiveType type, string name, Transform parent, Vector3 pos, Vector3 scale, Material mat, Vector3? euler = null)
         {
             var go = GameObject.CreatePrimitive(type);
@@ -766,7 +781,7 @@ namespace LToLocal.EditorTools
                 // Blue "roundabout" sign on the approach's left verge. Inbound traffic drives toward the centre
                 // (local -Z), so its left-hand side is local +X.
                 Prim(PrimitiveType.Cylinder, "SignPole", arm, new Vector3(5.0f, 1.1f, R + 45f), new Vector3(0.1f, 1.1f, 0.1f), m.Pole);
-                Prim(PrimitiveType.Cylinder, "RoundaboutSign", arm, new Vector3(5.0f, 2.5f, R + 44.95f), new Vector3(1.1f, 0.03f, 1.1f), m.SignBlue, new Vector3(90, 0, 0));
+                RoundaboutAheadSign(arm, new Vector3(5.0f, 2.5f, R + 44.95f));
             }
 
             // Give-way markings: double broken white lines across each entry lane
@@ -900,7 +915,7 @@ namespace LToLocal.EditorTools
 
                 // Blue roundabout sign on the approach's left verge
                 Prim(PrimitiveType.Cylinder, "SignPole", arm, new Vector3(8.6f, 1.1f, GW + 50f), new Vector3(0.1f, 1.1f, 0.1f), m.Pole);
-                Prim(PrimitiveType.Cylinder, "RoundaboutSign", arm, new Vector3(8.6f, 2.5f, GW + 49.95f), new Vector3(1.1f, 0.03f, 1.1f), m.SignBlue, new Vector3(90, 0, 0));
+                RoundaboutAheadSign(arm, new Vector3(8.6f, 2.5f, GW + 49.95f));
             }
 
             // Scenery in the quadrants

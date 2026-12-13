@@ -57,6 +57,7 @@ namespace LToLocal.Game
             float w = W * 0.46f, h = _subStyle.CalcHeight(new GUIContent(_subText), w - H * 0.06f) + H * 0.03f;
             h = Mathf.Max(h, H * 0.065f);
             var r = new Rect(W * 0.5f - w / 2f, H * 0.845f - h - H * 0.02f, w, h);
+            if (ShowCockpit) r.y = Mathf.Min(H * 0.885f, H * 0.99f - h);   // from the driver's seat the speed dials sit mid-screen: put the words below them
             float fade = Mathf.Clamp01((_subUntil - Time.time) / 0.4f);
             GUI.color = new Color(1f, 1f, 1f, fade);
             HudGlassPic(r, 0.3f);

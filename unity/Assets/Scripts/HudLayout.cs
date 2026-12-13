@@ -8,7 +8,7 @@ namespace LToLocal.Game
         /// <summary>Height of the top bar, as a fraction of the screen height.</summary>
         public const float TopBar = 0.085f;
         /// <summary>The door mirrors: width as a fraction of the screen width, margin from the screen edge, and width-to-height ratio. The rear-view mirror likewise.</summary>
-        public const float SideW = 0.15f, SideMargin = 0.013f, SideAspect = 1.94f;
+        public const float SideW = 0.19f, SideMargin = 0.013f, SideAspect = 1.5f;   // bigger and taller than before, so the road beside and behind is easy to read
         public const float RearW = 0.26f, RearAspect = 3.8f;
     }
 }

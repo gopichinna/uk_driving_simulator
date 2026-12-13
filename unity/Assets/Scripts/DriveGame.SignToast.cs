@@ -42,7 +42,8 @@ namespace LToLocal.Game
             _toastHead.fontSize = Mathf.RoundToInt(H * 0.022f); _toastHead.normal.textColor = new Color(0.55f, 0.8f, 1f);
             _toastTitle.fontSize = Mathf.RoundToInt(H * 0.03f); _toastTitle.normal.textColor = Color.white;
             _toastLine.fontSize = Mathf.RoundToInt(H * 0.024f); _toastLine.normal.textColor = new Color(1f, 1f, 1f, 0.85f);
-            float x = W * 0.015f, y = H * 0.44f, w = W * 0.27f, pad = H * 0.014f, img = H * 0.12f;
+            float chipsBottom = H * HudLayout.MirrorTop + W * HudLayout.SideW / HudLayout.SideAspect + H * 0.014f + H * 0.1f;   // below the mirror and the Good/Minor/Serious/Dangerous chips, so it never covers them
+            float x = W * 0.015f, y = chipsBottom + H * 0.012f, w = W * 0.27f, pad = H * 0.014f, img = H * 0.12f;
             float tx = x + img + pad * 2.4f, tw = w - img - pad * 3.6f;
             string line = _toastSign.WhatToDo.Length > 0 ? _toastSign.WhatToDo : _toastSign.Meaning;
             float titleH = Mathf.Min(_toastTitle.CalcHeight(new GUIContent(_toastSign.Title), tw), H * 0.07f);
