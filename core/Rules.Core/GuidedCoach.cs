@@ -193,7 +193,7 @@ namespace LToLocal.Rules
                 if (_ringLinks.Contains(to.SourceId) && !_ringLinks.Contains(seg.SourceId))
                 {
                     var rs = _script.Get("coach.roundabout");
-                    return new CoachPrompt("coach.roundabout", rs?.Text ?? "Roundabout ahead: slow down, signal left unless going right, and give way to traffic from the right.", rs?.RuleIds.Length > 0 ? rs.RuleIds : new[] { "GB.RBT.GIVE_WAY", "GB.SIG.TIMELY" });
+                    return new CoachPrompt("coach.roundabout", rs?.Text ?? "Roundabout ahead: slow down, signal left unless going right, and give way to traffic from the right.", rs?.RuleIds.Length > 0 ? rs.RuleIds : new[] { "GB.RBT.GIVE_WAY_RIGHT", "GB.SIG.TIMELY" });
                 }
             }
             switch (seg.EndControl)
