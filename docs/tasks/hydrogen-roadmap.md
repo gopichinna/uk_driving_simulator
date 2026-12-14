@@ -1067,6 +1067,16 @@ The game now practises from `content/quizzes/gb/pool.json` by category. The old 
 - [x] R112.4 **Check the 20 mock tests against the weighting.** Re-run the blueprint check: 50 questions each, category counts match `mock_blueprint.json`, overlap below the limit, answers balanced A to D, picture share about 30 percent. Report in `docs/specs/mock-tests-qa.md`; fix generator problems.
 - [x] R112.5 **Wrap-up.** `ruff`, `pytest`, `dotnet test core/LToLocal.Core.slnx` green; PR titled `Hydrogen R112:`; merge it yourself.
 
+
+### Round R113 - lesson quizzes, Highway Code coverage, hazard depth, QA sweep (Claude, 2026-12-14; start after R112.0)
+
+- [ ] R113.1 **Lesson quizzes from the pool.** Each lesson has a 3-question quiz. Make every lesson quiz draw only from `pool.json` questions whose `rule` or `hc_rule` matches the lesson's `ruleIds`, answerable from that lesson's learn card, with a real non-spoiler hint. Replace quiz questions that are not in the pool or do not match. Report lessons with fewer than 3 matching pool questions and write the missing ones (GOV.UK verified).
+- [ ] R113.2 **Highway Code coverage.** Check `content/countries/gb/hc_rules.json` against the Highway Code: list every numbered rule (1 to 307) and annex that is missing or has no plain-English summary, in `docs/specs/highway-code-coverage.md` (update it). Write the missing summaries (B1 English, quote the MUST/SHOULD force, GOV.UK URL and date checked). Do the rules about driving, junctions, roundabouts, motorways, signs and vulnerable road users first.
+- [ ] R113.3 **Hazard clip depth.** Add 6 new hazard clips on maps that are in the app, each 40 to 60 seconds with the hazard starting 20 to 30 seconds in, one developing hazard each (vary: pedestrian between parked cars, cyclist overtaking a bus, car emerging from a side road, vehicle door opening, horse rider, a lorry turning left). Run the closest-approach check (over 2 m) on each. Update `docs/specs/hazard-clips-qa.md`.
+- [ ] R113.4 **Sign study order.** In the Road Signs section make a study path of 12 short groups (about 10 signs each) from most to least important for the theory test (regulatory first, then warning, then information, then motorway, then road markings), with one sentence for each group and a 10-question quiz per group built from the pool. Name the files and keys under "Requests from Hydrogen (to Claude)".
+- [ ] R113.5 **QA sweep.** Run every validator and pipeline test, read every report under `docs/specs/` created since R103, and list in `docs/specs/qa-sweep.md` any report whose status is red or whose numbers disagree with the files. Fix the content ones.
+- [ ] R113.6 **Wrap-up.** `ruff`, `pytest`, `dotnet test core/LToLocal.Core.slnx` green; PR titled `Hydrogen R113:`; merge it yourself.
+
 ---
 
 ## Requests from Claude
