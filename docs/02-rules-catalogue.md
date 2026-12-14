@@ -168,7 +168,7 @@ Where the Highway Code gives words rather than a number ("low speed", "drive ver
 | GB.VRU.PASS_PEDESTRIAN | Leave 2 m when passing pedestrians walking in the road | ROAD 163 · should · ✅ | `lateral_clear_m` < 2 m | D → S | Country lane lesson | V1 |
 | GB.VRU.CYCLE_LANE_SOLID | Don't drive or park in a cycle lane marked with a solid white line during its hours ("mandatory") | GEN 140 · MUST NOT · ✅ | > 50% of the footprint inside the lane polygon in operating hours, other than a legal crossing | S | The Code doesn't say "mandatory"; it describes the solid line | M |
 | GB.VRU.CYCLE_LANE_BROKEN | Broken-line ("advisory") cycle lane: don't drive or park in it unless it's unavoidable | GEN 140 · should · ✅ | Same, when no obstruction makes it necessary | D | | M |
-| GB.VRU.CHILDREN | Watch for children, older and disabled people; at 20 mph a pedestrian has about a 1-in-20 chance of death if hit | CARE 204–207 · should · ⚠️ (207 ✅) | Scripted hazards (see School area) | via SCH rules | | M |
+| GB.VRU.CHILDREN | Watch for children, older and disabled people; at 20 mph a pedestrian has about a 1-in-20 chance of death if hit | CARE 204–207 · should · ✅ (207 verified GOV.UK) | Scripted hazards (see School area) | via SCH rules | | M |
 | GB.VRU.DUTCH_REACH | Open your door with the hand furthest from it, and check for cyclists | PARK 239 · MUST (not hit anyone) / should (far-hand reach) · ✅ | Post-parking choice prompt | i | | L |
 
 ### I. Bus lanes and buses (BUS)

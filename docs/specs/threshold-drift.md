@@ -19,8 +19,7 @@ Compares public tuning fields/constants in `core/Rules.Core/*.cs` against docume
 | `GB.POS.DUAL_KEEP_LEFT` | `DualKeepLeftRule.cs` | `AfterS=6`, `ClearAheadM=40`, `HoldUpM=40`, `JunctionM=120`, `MinLimitMph=40`, `MinSpeedMps=8`, `SeriousAfterS=6` | 8, 10, 40, 100, 120 | check (10, 100 in doc only) |
 | `GB.POS.KEEP_LEFT` | `KeepLeftRule.cs` | `IntoLaneM=0.5`, `JunctionRadiusM=13`, `MinConfidence=0.7`, `OncomingWithinM=60`, `SeriousAfterS=1`, `TownLaneHalf=1.75` | 0.5, 1.0, 3, 13, 30, 60, 100 | check (1.0, 3, 30, 100 in doc only) |
 | `GB.RBT.APPROACH_LANE` | `RoundaboutRule.cs` | `LaneCheckBeforeExitRad=0.25` | — | undocumented in spec line |
-| `GB.RBT.GIVE_WAY` | `GuidedCoach.cs` | `CrossingDistanceM=45`, `DistanceM=60`, `FullDistanceM=90`, `LightDistanceM=50`, `MinSpeedMps=2`, `ShowForS=7`, `TimeS=4.5` | — | undocumented in spec line |
-| `GB.RBT.GIVE_WAY_RIGHT` | `RoundaboutRule.cs` | `LaneCheckBeforeExitRad=0.25` | — | undocumented in spec line |
+| `GB.RBT.GIVE_WAY_RIGHT` | `GuidedCoach.cs`, `RoundaboutRule.cs` | `CrossingDistanceM=45`, `DistanceM=60`, `FullDistanceM=90`, `LaneCheckBeforeExitRad=0.25`, `LightDistanceM=50`, `MinSpeedMps=2`, `ShowForS=7`, `TimeS=4.5` | — | undocumented in spec line |
 | `GB.RBT.MINI` | `MiniRoundaboutRule.cs` | `ApproachM=15`, `ApproachMph=20`, `CarHalfWidthM=0.9`, `LeaveM=8`, `SeriousCentreM=0.8`, `TrafficM=25` | 0.8, 3, 15, 20, 25 | check (3 in doc only) |
 | `GB.RBT.SIGNAL_APPROACH` | `RoundaboutRule.cs` | `LaneCheckBeforeExitRad=0.25` | 1.0, 6.0 | check (1.0, 6.0 in doc only) |
 | `GB.RBT.SIGNAL_EXIT` | `RoundaboutRule.cs` | `LaneCheckBeforeExitRad=0.25` | 0.8, 5.0 | check (0.8, 5.0 in doc only) |
@@ -46,4 +45,4 @@ Compares public tuning fields/constants in `core/Rules.Core/*.cs` against docume
 | `GB.XNG.ZEBRA` | `GuidedCoach.cs`, `TownRules.cs` | `ApproachM=90`, `ComfortDecelMps2=3`, `CrossingDistanceM=45`, `DangerousDecelMps2=4`, `DangerousTtcS=1.5`, `DistanceM=60`, `FullDistanceM=90`, `HalfLength=2.15`, `HalfWidthM=14`, `HeadingToleranceRad=1.05`, `LightDistanceM=50`, `LimitMph=20`, `LookAheadM=70`, `MinSpeedMps=2`, `MinorDecelMps2=1.5`, `NearsideAheadM=25`, `NearsideWidthM=4.5`, `PastM=30`, `PeopleM=15`, `RadiusM=14`, `SeriousDecelMps2=2`, `SeriousTtcS=3.5`, `ShowForS=7`, `SignalLeadS=2`, `StoppedForS=2`, `StoppedMps=0.2`, `SustainS=1.5`, `TimeS=4.5`, `TurnRad=0.7`, `TurnStartRad=0.35`, `WindowS=10` | — | undocumented in spec line |
 | `GB.XNG.ZIGZAG_OVERTAKE` | `TownRules.cs` | `ApproachM=90`, `ComfortDecelMps2=3`, `DangerousDecelMps2=4`, `DangerousTtcS=1.5`, `HalfLength=2.15`, `HalfWidthM=14`, `HeadingToleranceRad=1.05`, `LimitMph=20`, `LookAheadM=70`, `MinorDecelMps2=1.5`, `NearsideAheadM=25`, `NearsideWidthM=4.5`, `PastM=30`, `PeopleM=15`, `RadiusM=14`, `SeriousDecelMps2=2`, `SeriousTtcS=3.5`, `SignalLeadS=2`, `StoppedForS=2`, `StoppedMps=0.2`, `SustainS=1.5`, `TurnRad=0.7`, `TurnStartRad=0.35`, `WindowS=10` | — | undocumented in spec line |
 
-**Total rules scanned:** 41 | **Potential doc/code diffs:** 31
+**Total rules scanned:** 40 | **Potential doc/code diffs:** 31
