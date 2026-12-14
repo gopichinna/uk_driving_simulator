@@ -3,43 +3,51 @@
   "lessonId": "gb-s6-25-motorway-lane-discipline",
   "questions": [
     {
-      "id": "q_25_keep_left",
-      "question": "Which motorway lane should you normally drive in when the road ahead is clear?",
+      "id": "s20_q48",
+      "question": "On which side should you normally overtake slower traffic on a motorway?",
       "options": [
-        "The left lane",
+        "On the right",
+        "On the left",
+        "On the hard shoulder",
+        "On the grass verge"
+      ],
+      "answerIndex": 0,
+      "explanation": "Rule 267: Overtake on the right on motorways.",
+      "hint": "Think about high-speed joining, lane discipline, and overhead signals.",
+      "ruleId": "GB.MWY.OVERTAKE_RIGHT",
+      "hcRule": "267",
+      "topic": "motorway_rules"
+    },
+    {
+      "id": "s22_q45",
+      "question": "Which lane should you normally use on a three-lane motorway?",
+      "options": [
+        "The left-hand lane",
         "The middle lane",
-        "The right lane"
+        "The right-hand lane",
+        "The hard shoulder"
       ],
       "answerIndex": 0,
-      "explanation": "Keep in the left lane unless you are overtaking slower vehicles.",
+      "explanation": "Rule 264: Keep to the left lane unless overtaking.",
+      "hint": "Think about high-speed joining, lane discipline, and overhead signals.",
       "ruleId": "GB.MWY.KEEP_LEFT",
+      "hcRule": "264",
       "topic": "motorway_rules"
     },
     {
-      "id": "q_25_undertake",
-      "question": "When may you overtake on the left on a motorway?",
+      "id": "s24_q18",
+      "question": "After overtaking on a motorway, what should you do?",
       "options": [
-        "When traffic in queues is moving more slowly on the right",
-        "Whenever you are in a hurry",
-        "On the hard shoulder at any time"
+        "Stay in the middle lane",
+        "Return to the left lane when safe",
+        "Brake sharply before pulling in",
+        "Flash your headlights"
       ],
-      "answerIndex": 0,
-      "explanation": "Only pass on the left in congested queues moving slower in the right lanes.",
-      "ruleId": "GB.MWY.NO_UNDERTAKE",
-      "topic": "motorway_rules"
-    },
-    {
-      "id": "q_25_r109_3",
-      "question": "Is undertaking slower traffic on the left allowed on a motorway?",
-      "options": [
-        "No, unless traffic is queuing in all lanes",
-        "Yes, whenever the left lane is empty",
-        "Yes, at 70 mph",
-        "Only for motorcycles"
-      ],
-      "answerIndex": 0,
-      "explanation": "Rule 268: Do not overtake on the left unless lanes are moving in queues.",
-      "ruleId": "GB.MWY.NO_UNDERTAKE",
+      "answerIndex": 1,
+      "explanation": "Rule 264: Move back to the left lane once it is safe.",
+      "hint": "Think about high-speed joining, lane discipline, and overhead signals.",
+      "ruleId": "GB.MWY.KEEP_LEFT",
+      "hcRule": "264",
       "topic": "motorway_rules"
     }
   ]

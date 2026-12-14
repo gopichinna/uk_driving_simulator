@@ -3,43 +3,51 @@
   "lessonId": "gb-s3-12-roundabout-lanes-signals",
   "questions": [
     {
-      "id": "q_12_right_lane",
-      "question": "Which approach lane should you usually pick for a right exit?",
+      "id": "qb_rbt_al_15",
+      "question": "On a two-lane approach with no arrows, which lane do you pick to turn left?",
+      "options": [
+        "The right-hand lane",
+        "Either lane",
+        "Straddle both lanes",
+        "The left-hand lane"
+      ],
+      "answerIndex": 3,
+      "explanation": "Rule 186: Use the left lane when taking the first exit to the left.",
+      "hint": "Check the road arrows and signs to pick your lane before the roundabout.",
+      "ruleId": "GB.RBT.APPROACH_LANE",
+      "hcRule": "186",
+      "topic": "rules_of_the_road"
+    },
+    {
+      "id": "qb_rbt_al_15_2",
+      "question": "On a two-lane approach with no arrows, which lane do you pick to turn left?",
+      "options": [
+        "The left-hand lane",
+        "The right-hand lane",
+        "Either lane",
+        "Straddle both lanes"
+      ],
+      "answerIndex": 0,
+      "explanation": "Rule 186: Use the left lane when taking the first exit to the left.",
+      "hint": "Check the road arrows and signs to pick your lane before the roundabout.",
+      "ruleId": "GB.RBT.APPROACH_LANE",
+      "hcRule": "186",
+      "topic": "rules_of_the_road"
+    },
+    {
+      "id": "qb_rbt_al_17",
+      "question": "You want the third exit at 3 o'clock on a standard four-exit roundabout. Which lane should you pick?",
       "options": [
         "The right-hand lane",
         "The left-hand lane",
-        "Any lane if you signal"
+        "The bus lane",
+        "The hard shoulder"
       ],
       "answerIndex": 0,
-      "explanation": "Use the right lane for exits past 12 o'clock unless arrows show otherwise.",
+      "explanation": "Rule 186: Use the right lane when turning right past 12 o'clock.",
+      "hint": "Check the road arrows and signs to pick your lane before the roundabout.",
       "ruleId": "GB.RBT.APPROACH_LANE",
-      "topic": "rules_of_the_road"
-    },
-    {
-      "id": "q_12_exit_sig",
-      "question": "When should you signal left to leave a roundabout?",
-      "options": [
-        "Right after passing the exit before yours",
-        "Before entering the roundabout",
-        "After you have left the roundabout"
-      ],
-      "answerIndex": 0,
-      "explanation": "Signal left after passing the exit before the one you want.",
-      "ruleId": "GB.RBT.SIGNAL_EXIT",
-      "topic": "rules_of_the_road"
-    },
-    {
-      "id": "q_12_r109_3",
-      "question": "When taking the first exit (left) at a roundabout, how should you signal?",
-      "options": [
-        "Signal right until the exit",
-        "Keep left and signal left on approach",
-        "Do not signal at all",
-        "Use hazard lights"
-      ],
-      "answerIndex": 1,
-      "explanation": "Approach in the left lane and signal left for the first exit.",
-      "ruleId": "GB.RBT.SIGNAL_APPROACH",
+      "hcRule": "186",
       "topic": "rules_of_the_road"
     }
   ]

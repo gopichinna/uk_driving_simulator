@@ -3,42 +3,51 @@
   "lessonId": "gb-s4-43-bus-and-cycle-lanes",
   "questions": [
     {
-      "id": "q_43_bus_hours",
-      "question": "When may cars normally drive in a bus lane with signed hours?",
+      "id": "qb_blh_1",
+      "question": "When must you keep out of a bus lane?",
       "options": [
-        "Outside the hours shown on the sign",
-        "Whenever traffic queues",
-        "Only at 20 mph"
+        "Never in a small car",
+        "During the hours shown on the blue sign",
+        "Only on Mondays",
+        "Only at night"
       ],
-      "answerIndex": 0,
-      "explanation": "Rule 141 allows other traffic in a bus lane outside its signed hours.",
+      "answerIndex": 1,
+      "explanation": "Rule 141 says obey the times shown on the bus lane sign.",
+      "hint": "Consider who may use bus lanes and what a stopped bus can hide.",
       "ruleId": "GB.BUS.LANE_HOURS",
-      "topic": "other_types_of_vehicle"
+      "hcRule": "141",
+      "topic": "rules_of_the_road"
     },
     {
-      "id": "q_43_cycle_solid",
-      "question": "What does a solid white line on a cycle lane mean?",
+      "id": "qb_blh_11",
+      "question": "Are motorcycles allowed in all bus lanes?",
       "options": [
-        "Do not drive or park inside it",
-        "Overtake through it",
-        "Park for two minutes"
+        "Never in the UK",
+        "Only on motorways",
+        "Only when the motorcycle symbol appears on the sign",
+        "Yes, in every UK street"
       ],
-      "answerIndex": 0,
-      "explanation": "Rule 140 forbids driving or parking in mandatory solid-line cycle lanes.",
-      "ruleId": "GB.VRU.CYCLE_LANE_SOLID",
-      "topic": "vulnerable_road_users"
+      "answerIndex": 2,
+      "explanation": "Rule 141: Check the local blue sign before riding in a bus lane.",
+      "hint": "Check the times on the blue sign to see when the lane applies.",
+      "ruleId": "GB.BUS.LANE_HOURS",
+      "hcRule": "141",
+      "topic": "rules_of_the_road"
     },
     {
-      "id": "q_43_turn_across",
-      "question": "Who has priority when you turn left across a cycle lane?",
+      "id": "qb_blh_11_2",
+      "question": "Are motorcycles allowed in all bus lanes?",
       "options": [
-        "Cyclists riding straight ahead",
-        "Turning cars",
-        "Delivery vans"
+        "Only when the motorcycle symbol appears on the sign",
+        "Yes, in every UK street",
+        "Never in the UK",
+        "Only on motorways"
       ],
       "answerIndex": 0,
-      "explanation": "Rule 182 says give way to cyclists going straight ahead.",
-      "ruleId": "GB.JCT.TURN_NEAR",
+      "explanation": "Rule 141: Check the local blue sign before riding in a bus lane.",
+      "hint": "Check the times on the blue sign to see when the lane applies.",
+      "ruleId": "GB.BUS.LANE_HOURS",
+      "hcRule": "141",
       "topic": "rules_of_the_road"
     }
   ]

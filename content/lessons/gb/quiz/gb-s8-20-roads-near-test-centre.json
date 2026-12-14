@@ -3,43 +3,52 @@
   "lessonId": "gb-s8-20-roads-near-test-centre",
   "questions": [
     {
-      "id": "q_20_routes_disclaimer",
-      "question": "Are official practical driving test routes published?",
+      "id": "qb_gap_1",
+      "question": "What minimum gap should you leave behind the car in front on a dry road?",
       "options": [
-        "No, test routes are not published",
-        "Yes, they are posted online",
-        "Yes, every centre uses one fixed route"
+        "Half a second",
+        "One second",
+        "Two seconds",
+        "Five seconds"
       ],
-      "answerIndex": 0,
-      "explanation": "Official test routes are not published, so practise reading signs and road markings.",
-      "ruleId": "GB.POS.LANE_FOR_ROUTE",
-      "topic": "rules_of_the_road"
+      "answerIndex": 2,
+      "explanation": "Highway Code Rule 126 sets at least a two-second gap in dry conditions.",
+      "hint": "Think about the safe time gap in dry weather at normal speed.",
+      "ruleId": "GB.GAP.TWO_SECOND",
+      "hcRule": "126",
+      "topic": "safety_margins"
     },
     {
-      "id": "q_20_speed_change",
-      "question": "What should you watch for when turning onto a main road?",
+      "id": "qb_gap_10",
+      "question": "When you stop in a queue behind another car, how much space should you leave?",
       "options": [
-        "New speed-limit signs and faster traffic",
-        "Only traffic from the left",
-        "Wait until cars behind sound their horn"
+        "Enough to see their rear tyres on the road",
+        "Touch their bumper gently",
+        "Leave 50 metres",
+        "Block the junction behind"
       ],
       "answerIndex": 0,
-      "explanation": "Speed limits often change at junctions with main roads, so scan for roundels early.",
-      "ruleId": "GB.SPD.OVER_LIMIT",
-      "topic": "rules_of_the_road"
+      "explanation": "Highway Code Rule 126 and queueing advice keep space to steer around if needed.",
+      "hint": "Think about the safe time gap in dry weather at normal speed.",
+      "ruleId": "GB.GAP.TWO_SECOND",
+      "hcRule": "126",
+      "topic": "safety_margins"
     },
     {
-      "id": "q_20_leave_estate",
-      "question": "What is a common hazard when leaving a business or industrial estate?",
+      "id": "qb_gap_11",
+      "question": "What phrase helps drivers count two seconds cleanly?",
       "options": [
-        "Parked vehicles and limited view at the junction",
-        "Motorway hard shoulders",
-        "National speed limit signs on every gate"
+        "Say 'Only a fool breaks the two-second rule'",
+        "Count to ten fast",
+        "Blink twice",
+        "Hold your breath"
       ],
       "answerIndex": 0,
-      "explanation": "Parked vans and narrow exits can block your view. Pull out slowly and safely.",
-      "ruleId": "GB.SIG.TIMELY",
-      "topic": "rules_of_the_road"
+      "explanation": "Highway Code Rule 126 suggests a steady two-second count past a fixed landmark.",
+      "hint": "Think about the safe time gap in dry weather at normal speed.",
+      "ruleId": "GB.GAP.TWO_SECOND",
+      "hcRule": "126",
+      "topic": "safety_margins"
     }
   ]
 }

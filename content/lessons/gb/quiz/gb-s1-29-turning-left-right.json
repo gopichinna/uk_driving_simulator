@@ -3,42 +3,51 @@
   "lessonId": "gb-s1-29-turning-left-right",
   "questions": [
     {
-      "id": "q_29_left_signal",
-      "question": "When should you signal left before turning into a side road?",
+      "id": "qb_jct_tfg_1",
+      "question": "What must you wait for before turning right across oncoming traffic?",
       "options": [
-        "In good time, at least two seconds before turning",
-        "Only after your front wheels cross the line",
-        "Only when a car is right behind you"
+        "A red traffic light",
+        "A safe gap so oncoming cars do not slow",
+        "One car length ahead",
+        "The driver behind to beep"
       ],
-      "answerIndex": 0,
-      "explanation": "Rule 182 says to give a clear left signal in good time.",
-      "ruleId": "GB.JCT.TURN_NEAR",
-      "topic": "rules_of_the_road"
-    },
-    {
-      "id": "q_29_right_gap",
-      "question": "When turning right across oncoming traffic, what must you wait for?",
-      "options": [
-        "A safe gap so oncoming cars do not slow down",
-        "Just one car length ahead",
-        "The driver behind to sound their horn"
-      ],
-      "answerIndex": 0,
-      "explanation": "Rule 180 says wait until oncoming traffic is clear before turning right.",
+      "answerIndex": 1,
+      "explanation": "Rule 180: Wait until there is a safe gap before turning right.",
+      "hint": "Judge whether oncoming traffic can pass without slowing down for your turn.",
       "ruleId": "GB.JCT.TURN_FAR_GAP",
+      "hcRule": "180",
       "topic": "rules_of_the_road"
     },
     {
-      "id": "q_29_kerb_pos",
-      "question": "Where should you position your car before turning left?",
+      "id": "qb_jct_tfg_1_2",
+      "question": "What must you wait for before turning right across oncoming traffic?",
       "options": [
-        "Close to the left kerb without swinging wide",
-        "Next to the centre line",
-        "In the right lane"
+        "A safe gap so oncoming cars do not slow",
+        "One car length ahead",
+        "The driver behind to beep",
+        "A red traffic light"
       ],
       "answerIndex": 0,
-      "explanation": "Rule 182 says keep well to the left before a left turn.",
-      "ruleId": "GB.JCT.TURN_NEAR",
+      "explanation": "Rule 180: Wait until there is a safe gap before turning right.",
+      "hint": "Judge whether oncoming traffic can pass without slowing down for your turn.",
+      "ruleId": "GB.JCT.TURN_FAR_GAP",
+      "hcRule": "180",
+      "topic": "rules_of_the_road"
+    },
+    {
+      "id": "qb_jct_tfg_2",
+      "question": "You want to turn right. An oncoming car is close. What should you do?",
+      "options": [
+        "Reverse back",
+        "Speed up across its path",
+        "Wait behind the turn point until it passes",
+        "Flash your lights and go"
+      ],
+      "answerIndex": 2,
+      "explanation": "Rule 180: Give way to oncoming traffic before turning across it.",
+      "hint": "Judge whether oncoming traffic can pass without slowing down for your turn.",
+      "ruleId": "GB.JCT.TURN_FAR_GAP",
+      "hcRule": "180",
       "topic": "rules_of_the_road"
     }
   ]

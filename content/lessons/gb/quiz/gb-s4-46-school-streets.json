@@ -3,43 +3,52 @@
   "lessonId": "gb-s4-46-school-streets",
   "questions": [
     {
-      "id": "q_46_school_speed",
-      "question": "What speed should you hold past flashing school warning lights?",
+      "id": "qb_sch_10",
+      "question": "What is a common speed limit in a UK school zone when lights are flashing?",
       "options": [
-        "20 mph or slower",
-        "35 mph",
-        "40 mph"
+        "50 mph",
+        "60 mph",
+        "70 mph",
+        "20 mph"
       ],
-      "answerIndex": 0,
-      "explanation": "Rule 208 says slow down to 20 mph near schools when lights flash.",
+      "answerIndex": 3,
+      "explanation": "Rule 208: Many school zones enforce a 20 mph limit to protect children.",
+      "hint": "Think why extra care and lower speed matter outside a school.",
       "ruleId": "GB.SCH.SLOW",
-      "topic": "rules_of_the_road"
-    },
-    {
-      "id": "q_46_patrol_stop",
-      "question": "What must you do when a school crossing patrol holds up a Stop sign?",
-      "options": [
-        "Stop and wait until the patrol steps off the road",
-        "Creep past at 5 mph",
-        "Sound your horn to warn children"
-      ],
-      "answerIndex": 0,
-      "explanation": "Rule 210 requires you to stop for a school crossing patrol sign.",
-      "ruleId": "GB.XNG.SCHOOL_PATROL",
+      "hcRule": "208",
       "topic": "vulnerable_road_users"
     },
     {
-      "id": "q_46_zone_start",
-      "question": "Where does a lower 20 mph school zone speed limit start?",
+      "id": "qb_sch_10_2",
+      "question": "What is a common speed limit in a UK school zone when lights are flashing?",
       "options": [
-        "Right at the speed-limit sign",
-        "100 metres past the sign",
-        "Only outside the school gate"
+        "20 mph",
+        "50 mph",
+        "60 mph",
+        "70 mph"
       ],
       "answerIndex": 0,
-      "explanation": "Rule 124 applies the lower limit from the sign onward.",
-      "ruleId": "GB.SPD.ZONE_CHANGE",
-      "topic": "road_and_traffic_signs"
+      "explanation": "Rule 208: Many school zones enforce a 20 mph limit to protect children.",
+      "hint": "Think why extra care and lower speed matter outside a school.",
+      "ruleId": "GB.SCH.SLOW",
+      "hcRule": "208",
+      "topic": "vulnerable_road_users"
+    },
+    {
+      "id": "qb_sch_11",
+      "question": "Why are parked cars outside a school especially hazardous?",
+      "options": [
+        "They make the road wider",
+        "They lower tyre pressure",
+        "Children may run out suddenly from between them",
+        "They block street lights"
+      ],
+      "answerIndex": 2,
+      "explanation": "Rule 208: Small children can be hidden behind parked cars near schools.",
+      "hint": "Think why extra care and lower speed matter outside a school.",
+      "ruleId": "GB.SCH.SLOW",
+      "hcRule": "208",
+      "topic": "vulnerable_road_users"
     }
   ]
 }

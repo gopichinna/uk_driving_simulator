@@ -3,43 +3,51 @@
   "lessonId": "gb-s3-13-roundabout-stay-in-lane",
   "questions": [
     {
-      "id": "q_13_lane",
-      "question": "What should you do on a multi-lane or spiral roundabout?",
-      "options": [
-        "Keep in your marked lane to your exit",
-        "Cut across lanes to leave faster",
-        "Straddle both lanes"
-      ],
-      "answerIndex": 0,
-      "explanation": "Stay inside your lane and follow the road markings.",
-      "ruleId": "GB.RBT.STAY_IN_LANE",
-      "topic": "rules_of_the_road"
-    },
-    {
-      "id": "q_13_change",
-      "question": "What must you check before changing lanes on a roundabout?",
+      "id": "qb_obs_lc_1",
+      "question": "What must you check before changing lanes?",
       "options": [
         "Your mirrors and blind spot",
-        "Only the central island",
-        "Only your speedometer"
+        "Only your rear-view mirror",
+        "Only the speed limit sign",
+        "Your horn and hazard lights"
       ],
       "answerIndex": 0,
-      "explanation": "Always check for vehicles beside you before moving across lanes.",
+      "explanation": "Rule 133: You must check mirrors and blind spots before changing lanes.",
+      "hint": "Think what checks you need before moving into another lane.",
       "ruleId": "GB.OBS.LANE_CHANGE",
+      "hcRule": "133",
       "topic": "alertness"
     },
     {
-      "id": "q_13_r109_3",
-      "question": "Where should you move when circulating around a multi-lane roundabout?",
+      "id": "qb_obs_lc_10",
+      "question": "On a three-lane road, why should you avoid changing two lanes in one sweep?",
       "options": [
-        "Cut across lanes to save time",
-        "Always drift to the outer lane halfway round",
-        "Stay inside your chosen lane markings until your exit",
-        "Stop on the roundabout if unsure"
+        "It wastes fuel",
+        "You cannot check all blind spots and traffic at once",
+        "It is only allowed for lorries",
+        "Road paint becomes slippery"
       ],
-      "answerIndex": 2,
-      "explanation": "Stay in your lane and only change lanes when clear and signalled.",
-      "ruleId": "GB.RBT.STAY_IN_LANE",
+      "answerIndex": 1,
+      "explanation": "Rule 133: To make each lane change carefully with fresh checks.",
+      "hint": "Think what checks you need before moving into another lane.",
+      "ruleId": "GB.OBS.LANE_CHANGE",
+      "hcRule": "133",
+      "topic": "alertness"
+    },
+    {
+      "id": "qb_obs_lc_10_2",
+      "question": "On a three-lane road, why should you avoid changing two lanes in one sweep?",
+      "options": [
+        "It is only allowed for lorries",
+        "Road paint becomes slippery",
+        "It wastes fuel",
+        "You cannot check all blind spots and traffic at once"
+      ],
+      "answerIndex": 3,
+      "explanation": "Rule 133: To make each lane change carefully with fresh checks.",
+      "hint": "Think what checks you need before moving into another lane.",
+      "ruleId": "GB.OBS.LANE_CHANGE",
+      "hcRule": "133",
       "topic": "rules_of_the_road"
     }
   ]

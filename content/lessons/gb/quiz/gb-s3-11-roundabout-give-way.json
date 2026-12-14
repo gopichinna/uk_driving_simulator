@@ -3,43 +3,51 @@
   "lessonId": "gb-s3-11-roundabout-give-way",
   "questions": [
     {
-      "id": "q_11_give_way",
-      "question": "Which traffic has priority as you approach a UK roundabout?",
+      "id": "qb_rbt_gw_1",
+      "question": "At a UK roundabout, which traffic must you give way to?",
       "options": [
-        "Traffic coming from your right",
-        "Traffic waiting on your left",
-        "Cars entering after you"
+        "Traffic coming from your left",
+        "Traffic approaching from your immediate right",
+        "Only buses and lorries",
+        "Cars waiting behind you"
       ],
-      "answerIndex": 0,
-      "explanation": "Give way to traffic approaching from your right unless signs say otherwise.",
+      "answerIndex": 1,
+      "explanation": "Rule 185: To give way to traffic approaching from your right.",
+      "hint": "Think which direction circulating traffic comes from on a UK roundabout.",
       "ruleId": "GB.RBT.GIVE_WAY_RIGHT",
+      "hcRule": "185",
       "topic": "rules_of_the_road"
     },
     {
-      "id": "q_11_dir",
-      "question": "Which direction does traffic travel around UK roundabouts?",
+      "id": "qb_rbt_gw_10",
+      "question": "At a mini-roundabout, does the same give-way-to-the-right rule apply?",
       "options": [
-        "Clockwise",
-        "Anti-clockwise",
-        "Either direction"
+        "No, mini-roundabouts have no priority",
+        "Only buses give way",
+        "Traffic from the left goes first",
+        "Yes, give way to traffic from your right just like a full roundabout"
       ],
-      "answerIndex": 0,
-      "explanation": "Always circulate clockwise around the central island in the UK.",
-      "ruleId": "GB.RBT.WRONG_WAY",
+      "answerIndex": 3,
+      "explanation": "Highway Code Rule 185 and 188 apply the same give-way-to-the-right rule at mini-roundabouts.",
+      "hint": "Think which direction circulating traffic comes from on a UK roundabout.",
+      "ruleId": "GB.RBT.GIVE_WAY_RIGHT",
+      "hcRule": "185",
       "topic": "rules_of_the_road"
     },
     {
-      "id": "q_11_r109_3",
-      "question": "When must you stop behind the broken give-way line at a roundabout?",
+      "id": "qb_rbt_gw_10_2",
+      "question": "At a mini-roundabout, does the same give-way-to-the-right rule apply?",
       "options": [
-        "Whenever traffic from the right would have to slow for you",
-        "Only at mini-roundabouts",
-        "Never if you signal left",
-        "Only at night"
+        "Yes, give way to traffic from your right just like a full roundabout",
+        "No, mini-roundabouts have no priority",
+        "Only buses give way",
+        "Traffic from the left goes first"
       ],
       "answerIndex": 0,
-      "explanation": "Give priority to traffic coming from your right so it does not have to slow.",
+      "explanation": "Highway Code Rule 185 and 188 apply the same give-way-to-the-right rule at mini-roundabouts.",
+      "hint": "Think which direction circulating traffic comes from on a UK roundabout.",
       "ruleId": "GB.RBT.GIVE_WAY_RIGHT",
+      "hcRule": "185",
       "topic": "rules_of_the_road"
     }
   ]

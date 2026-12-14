@@ -3,43 +3,51 @@
   "lessonId": "gb-s0-02-moving-off-msm",
   "questions": [
     {
-      "id": "q_02_move_off",
-      "question": "When is it safe to pull away from the side of the road?",
+      "id": "qb_sig_1",
+      "question": "When should you give a signal before turning or changing lanes?",
       "options": [
-        "When mirrors and blind spot are clear",
-        "Right after switching your indicator on",
-        "Whenever you sound the horn"
+        "After you start steering",
+        "In good time before you make the move",
+        "Only when another car is behind you",
+        "Only at night or in rain"
       ],
-      "answerIndex": 0,
-      "explanation": "Wait until traffic from behind will not have to slow down.",
-      "ruleId": "GB.OBS.MOVE_OFF_CHECKS",
+      "answerIndex": 1,
+      "explanation": "Rule 103: To give clear signals in good time.",
+      "hint": "Consider when to signal so others have time to react without confusion.",
+      "ruleId": "GB.SIG.TIMELY",
+      "hcRule": "103",
       "topic": "alertness"
     },
     {
-      "id": "q_02_signal",
-      "question": "What should you do with your indicator after completing a turn?",
+      "id": "qb_sig_10",
+      "question": "When pulling away from the side of the road, when should you signal?",
       "options": [
-        "Cancel it promptly",
-        "Leave it on for one minute",
-        "Switch hazard lights on"
+        "Before you pull away, if other road users could benefit",
+        "Only after you reach 30 mph",
+        "Never when pulling away",
+        "Only at night"
       ],
       "answerIndex": 0,
-      "explanation": "Leaving an indicator on can mislead other drivers.",
+      "explanation": "Rule 103: Signalling in good time when pulling away.",
+      "hint": "Consider when to signal so others have time to react without confusion.",
       "ruleId": "GB.SIG.TIMELY",
-      "topic": "rules_of_the_road"
+      "hcRule": "103",
+      "topic": "alertness"
     },
     {
-      "id": "q_02_r109_3",
-      "question": "When should you cancel your indicator after pulling away or turning?",
+      "id": "qb_sig_11",
+      "question": "Why should you check that your indicator has cancelled after a gentle bend?",
       "options": [
-        "Leave it on for the next junction",
-        "Turn it off only after parking",
-        "Cancel it promptly once the move is complete",
-        "Flash your hazard lights instead"
+        "Self-cancelling switches may not turn off after a small steer",
+        "It saves battery power only",
+        "It is required only on motorways",
+        "Indicators turn off after two flashes"
       ],
-      "answerIndex": 2,
-      "explanation": "Signal early enough for others to react, then cancel promptly.",
+      "answerIndex": 0,
+      "explanation": "Highway Code Rule 103 reminds you to cancel signals manually if they stay on.",
+      "hint": "Consider when to signal so others have time to react without confusion.",
       "ruleId": "GB.SIG.TIMELY",
+      "hcRule": "103",
       "topic": "alertness"
     }
   ]

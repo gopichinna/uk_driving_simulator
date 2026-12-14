@@ -3,43 +3,52 @@
   "lessonId": "gb-s8-50-mock-test-c-birmingham",
   "questions": [
     {
-      "id": "q_50_mock_fail",
-      "question": "What happens if you get one serious fault during Mock Test C?",
+      "id": "qb_blh_1",
+      "question": "When must you keep out of a bus lane?",
       "options": [
-        "The mock test counts as a fail, even with few minor faults",
-        "You pass if you have fewer than 15 faults total",
-        "You lose one star but still pass the mock test"
+        "Never in a small car",
+        "During the hours shown on the blue sign",
+        "Only on Mondays",
+        "Only at night"
       ],
-      "answerIndex": 0,
-      "explanation": "Any single serious or dangerous fault fails a UK practical driving test.",
-      "ruleId": "GB.POS.KEEP_LEFT",
+      "answerIndex": 1,
+      "explanation": "Rule 141 says obey the times shown on the bus lane sign.",
+      "hint": "Consider who may use bus lanes and what a stopped bus can hide.",
+      "ruleId": "GB.BUS.LANE_HOURS",
+      "hcRule": "141",
       "topic": "rules_of_the_road"
     },
     {
-      "id": "q_50_rbt_lane",
-      "question": "On a multi-lane city roundabout, how should you handle lane lines?",
+      "id": "qb_blh_11",
+      "question": "Are motorcycles allowed in all bus lanes?",
       "options": [
-        "Stay in your chosen lane and watch signs and markings",
-        "Cut across lanes late if you spot your exit",
-        "Straddle two lanes so other cars hold back"
+        "Never in the UK",
+        "Only on motorways",
+        "Only when the motorcycle symbol appears on the sign",
+        "Yes, in every UK street"
       ],
-      "answerIndex": 0,
-      "explanation": "Rule 186: Follow the lane markings cleanly around the roundabout.",
-      "ruleId": "GB.RBT.STAY_IN_LANE",
+      "answerIndex": 2,
+      "explanation": "Rule 141: Check the local blue sign before riding in a bus lane.",
+      "hint": "Check the times on the blue sign to see when the lane applies.",
+      "ruleId": "GB.BUS.LANE_HOURS",
+      "hcRule": "141",
       "topic": "rules_of_the_road"
     },
     {
-      "id": "q_50_zebra_wait",
-      "question": "A person is waiting at a zebra crossing ahead. What should you do?",
+      "id": "qb_blh_11_2",
+      "question": "Are motorcycles allowed in all bus lanes?",
       "options": [
-        "Slow down and be ready to stop to let them cross",
-        "Keep your speed until they step onto the stripes",
-        "Sound your horn to warn them to wait"
+        "Only when the motorcycle symbol appears on the sign",
+        "Yes, in every UK street",
+        "Never in the UK",
+        "Only on motorways"
       ],
       "answerIndex": 0,
-      "explanation": "Rule 195: Slow down and be ready to stop when someone waits to cross.",
-      "ruleId": "GB.XNG.ZEBRA",
-      "topic": "vulnerable_road_users"
+      "explanation": "Rule 141: Check the local blue sign before riding in a bus lane.",
+      "hint": "Check the times on the blue sign to see when the lane applies.",
+      "ruleId": "GB.BUS.LANE_HOURS",
+      "hcRule": "141",
+      "topic": "rules_of_the_road"
     }
   ]
 }

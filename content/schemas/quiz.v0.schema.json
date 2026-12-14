@@ -36,6 +36,7 @@
         "diagram": { "type": "string", "minLength": 1 },
         "difficulty": { "type": "integer", "minimum": 1, "maximum": 3 },
         "hcRule": { "type": "string", "minLength": 1 },
+        "hint": { "type": "string", "minLength": 1 },
         "topic": {
           "enum": [
             "alertness",

@@ -3,43 +3,51 @@
   "lessonId": "gb-s0-01-keep-left-controls",
   "questions": [
     {
-      "id": "q_01_side",
-      "question": "Which side of the road should you drive on in the UK?",
+      "id": "qb_pos_dkl_1",
+      "question": "Which lane should you normally drive in on a dual carriageway?",
       "options": [
-        "The left side",
-        "The right side",
-        "The middle lane"
+        "The fastest lane",
+        "Any empty lane",
+        "The left-hand lane",
+        "The right-hand lane"
       ],
-      "answerIndex": 0,
-      "explanation": "Traffic in the UK drives on the left unless signs say otherwise.",
-      "ruleId": "GB.POS.KEEP_LEFT",
-      "topic": "rules_of_the_road"
-    },
-    {
-      "id": "q_01_dual",
-      "question": "When should you move back to the left lane on a dual carriageway?",
-      "options": [
-        "As soon as you finish overtaking",
-        "Only before your exit",
-        "Never on busy roads"
-      ],
-      "answerIndex": 0,
-      "explanation": "Use the right lane only to overtake or turn right.",
+      "answerIndex": 2,
+      "explanation": "Rule 137: On a dual carriageway, use the left-hand lane unless overtaking or turning right.",
+      "hint": "Think which lane you should normally return to on a dual road.",
       "ruleId": "GB.POS.DUAL_KEEP_LEFT",
+      "hcRule": "137",
       "topic": "rules_of_the_road"
     },
     {
-      "id": "q_01_r109_3",
-      "question": "After overtaking on a dual carriageway, which lane should you return to?",
+      "id": "qb_pos_dkl_10",
+      "question": "You plan to turn right ahead on a dual carriageway. When should you move into the right lane?",
       "options": [
-        "Stay in the right lane",
-        "Move back to the left lane",
-        "Use the hard shoulder",
-        "Straddle the centre line"
+        "Ten miles early",
+        "In good time before the turn, after checking mirrors and signalling",
+        "At the last possible metre",
+        "Never"
       ],
       "answerIndex": 1,
-      "explanation": "Move back to the left lane once you have safely overtaken.",
+      "explanation": "Rule 137: Move into the right lane in good time when preparing to turn right.",
+      "hint": "Think which lane you should normally return to on a dual road.",
       "ruleId": "GB.POS.DUAL_KEEP_LEFT",
+      "hcRule": "137",
+      "topic": "rules_of_the_road"
+    },
+    {
+      "id": "qb_pos_dkl_12",
+      "question": "Which side should you normally overtake slower traffic on a dual carriageway?",
+      "options": [
+        "On the left",
+        "On the right",
+        "Either side",
+        "On the verge"
+      ],
+      "answerIndex": 1,
+      "explanation": "Rule 137: Normally overtake on the right and return left once clear.",
+      "hint": "Think which lane you should normally return to on a dual road.",
+      "ruleId": "GB.POS.DUAL_KEEP_LEFT",
+      "hcRule": "137",
       "topic": "rules_of_the_road"
     }
   ]

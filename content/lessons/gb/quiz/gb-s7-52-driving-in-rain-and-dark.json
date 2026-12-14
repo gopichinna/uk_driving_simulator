@@ -3,46 +3,52 @@
   "lessonId": "gb-s7-52-driving-in-rain-and-dark",
   "questions": [
     {
-      "id": "q_52_wet_gap",
-      "question": "How long a gap should you leave behind the car ahead in rain?",
+      "id": "qb_wx_wet_10",
+      "question": "You leave a four-second gap in rain, and a car behind tailgates you. What should you do?",
       "options": [
-        "At least 4 seconds",
-        "At least 2 seconds",
-        "At least 1 second",
-        "Half a car length"
+        "Keep your safe gap ahead and slow down gently if needed",
+        "Close up to the car in front",
+        "Brake sharply to warn them",
+        "Turn off your dipped headlights"
       ],
       "answerIndex": 0,
-      "explanation": "Rule 126: Stopping distances double in wet weather, so leave 4 seconds.",
+      "explanation": "Rule 126: never let a tailgater push you too close to the vehicle ahead.",
+      "hint": "Think how wet tarmac changes your stopping distance and safe gap.",
       "ruleId": "GB.WX.WET_GAP",
+      "hcRule": "126",
       "topic": "safety_margins"
     },
     {
-      "id": "q_52_dipped_lights",
-      "question": "When should you switch on your dipped headlights?",
+      "id": "qb_wx_wet_11",
+      "question": "Why does a fixed-time gap (four seconds) work better than counting car lengths in rain?",
       "options": [
-        "At dusk, at night, and whenever rain or fog reduces visibility",
-        "Only on unlit country roads after midnight",
-        "Only when fog lights are switched on",
-        "Never in town with street lights"
+        "Four seconds grows with your speed automatically",
+        "Car lengths are illegal to estimate",
+        "Time gaps stay 5 metres at every speed",
+        "You do not need to look at the road"
       ],
       "answerIndex": 0,
-      "explanation": "Rules 113 and 226: Use dipped headlights in darkness and poor visibility.",
-      "ruleId": "GB.WX.LIGHTS_REDUCED_VIS",
-      "topic": "safety_and_your_vehicle"
+      "explanation": "Rule 126: a time gap scales naturally with speed so stopping room stays safe.",
+      "hint": "Think how wet tarmac changes your stopping distance and safe gap.",
+      "ruleId": "GB.WX.WET_GAP",
+      "hcRule": "126",
+      "topic": "safety_margins"
     },
     {
-      "id": "q_52_fog_lights",
-      "question": "When must you switch your front and rear fog lights off?",
+      "id": "qb_wx_wet_13",
+      "question": "After driving through a deep puddle in rain, what should you check when safe?",
       "options": [
-        "As soon as visibility improves above 100 metres",
-        "Only when you park at the end of your journey",
-        "Never during winter months",
-        "Only on motorways"
+        "Stop in the middle of the lane",
+        "Flash your headlights at oncoming cars",
+        "Lightly test your brakes to dry them while keeping a safe gap",
+        "Switch on rear fog lights in town"
       ],
-      "answerIndex": 0,
-      "explanation": "Rule 236: Fog lights dazzle others when visibility is over 100 metres.",
-      "ruleId": "GB.WX.FOG_LIGHTS_MISUSE",
-      "topic": "safety_and_your_vehicle"
+      "answerIndex": 2,
+      "explanation": "Rule 237: test your brakes gently after deep water while holding a safe gap ahead.",
+      "hint": "Think how wet tarmac changes your stopping distance and safe gap.",
+      "ruleId": "GB.WX.WET_GAP",
+      "hcRule": "237",
+      "topic": "safety_margins"
     }
   ]
 }
