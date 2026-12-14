@@ -76,7 +76,13 @@
         "hcRule": { "type": "string", "minLength": 1 },
         "difficulty": { "type": "integer", "minimum": 1, "maximum": 3 },
         "signId": { "type": "string", "minLength": 1 },
-        "image": { "type": "string", "minLength": 1 }
+        "image": { "type": "string", "minLength": 1 },
+        "whyNot": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": { "type": "string", "minLength": 1 }
+        }
       }
     }
   }
