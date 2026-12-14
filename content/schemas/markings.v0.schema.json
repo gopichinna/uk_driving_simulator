@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ltolocal.app/schemas/markings.v0.schema.json",
+  "title": "Road Markings Pack v0",
+  "type": "object",
+  "required": [
+    "markingsFormatVersion",
+    "cityId",
+    "source",
+    "boxJunctions",
+    "doubleWhiteLines",
+    "yellowLines",
+    "busLanes",
+    "cycleLanes",
+    "hatchedIslands",
+    "stopGiveWayLines",
+    "summary"
+  ],
+  "properties": {
+    "markingsFormatVersion": { "type": "string", "const": "0.1" },
+    "cityId": { "type": "string", "minLength": 1 },
+    "source": {
+      "type": "object",
+      "required": ["attribution", "odblLicence"],
+      "properties": {
+        "attribution": { "type": "string", "const": "© OpenStreetMap contributors" },
+        "odblLicence": { "type": "string", "minLength": 1 }
+      }
+    },
+    "boxJunctions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "nodeId", "x", "z", "halfExtentM", "source"],
+        "properties": {
+          "id": { "type": "string" },
+          "nodeId": { "type": "string" },
+          "x": { "type": "number" },
+          "z": { "type": "number" },
+          "lat": { "type": "number" },
+          "lon": { "type": "number" },
+          "halfExtentM": { "type": "number", "minimum": 1.0 },
+          "source": { "type": "string", "enum": ["osm", "inferred"] },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "doubleWhiteLines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["linkId", "wayId", "geometry", "source"],
+        "properties": {
+          "linkId": { "type": "string" },
+          "wayId": { "type": "integer" },
+          "geometry": { "type": "array", "minItems": 2 },
+          "source": { "type": "string", "enum": ["osm", "inferred"] },
+          "osmTags": { "type": "object" }
+        }
+      }
+    },
+    "yellowLines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["linkId", "wayId", "kind", "side", "geometry", "source"],
+        "properties": {
+          "linkId": { "type": "string" },
+          "wayId": { "type": "integer" },
+          "kind": { "type": "string", "enum": ["double_yellow", "single_yellow", "no_stopping"] },
+          "side": { "type": "string", "enum": ["left", "right", "both"] },
+          "geometry": { "type": "array", "minItems": 2 },
+          "source": { "type": "string", "enum": ["osm", "inferred"] },
+          "osmTags": { "type": "object" }
+        }
+      }
+    },
+    "busLanes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["linkId", "wayId", "side", "geometry", "source"],
+        "properties": {
+          "linkId": { "type": "string" },
+          "wayId": { "type": "integer" },
+          "side": { "type": "string" },
+          "hours": { "type": "string" },
+          "geometry": { "type": "array", "minItems": 2 },
+          "source": { "type": "string", "enum": ["osm", "inferred"] }
+        }
+      }
+    },
+    "cycleLanes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["linkId", "wayId", "kind", "side", "geometry", "source"],
+        "properties": {
+          "linkId": { "type": "string" },
+          "wayId": { "type": "integer" },
+          "kind": { "type": "string", "enum": ["solid", "broken"] },
+          "side": { "type": "string" },
+          "geometry": { "type": "array", "minItems": 2 },
+          "source": { "type": "string", "enum": ["osm", "inferred"] }
+        }
+      }
+    },
+    "hatchedIslands": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "x", "z", "radiusM", "source"],
+        "properties": {
+          "id": { "type": "string" },
+          "nodeId": { "type": "string" },
+          "x": { "type": "number" },
+          "z": { "type": "number" },
+          "radiusM": { "type": "number", "minimum": 0.5 },
+          "source": { "type": "string", "enum": ["osm", "inferred"] },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "stopGiveWayLines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "nodeId", "linkId", "kind", "x", "z", "headingDeg", "source"],
+        "properties": {
+          "id": { "type": "string" },
+          "nodeId": { "type": "string" },
+          "linkId": { "type": "string" },
+          "kind": { "type": "string", "enum": ["stop", "give_way"] },
+          "x": { "type": "number" },
+          "z": { "type": "number" },
+          "headingDeg": { "type": "number" },
+          "source": { "type": "string", "enum": ["osm", "inferred"] }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["osmDerivedCount", "inferredCount"],
+      "properties": {
+        "osmDerivedCount": { "type": "integer", "minimum": 0 },
+        "inferredCount": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}
