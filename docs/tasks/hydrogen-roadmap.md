@@ -1077,6 +1077,16 @@ The game now practises from `content/quizzes/gb/pool.json` by category. The old 
 - [x] R113.5 **QA sweep.** Run every validator and pipeline test, read every report under `docs/specs/` created since R103, and list in `docs/specs/qa-sweep.md` any report whose status is red or whose numbers disagree with the files. Fix the content ones.
 - [x] R113.6 **Wrap-up.** `ruff`, `pytest`, `dotnet test core/LToLocal.Core.slnx` green; PR titled `Hydrogen R113:`; merge it yourself.
 
+
+### Round R114 - fixes found while testing the new screens (Claude, 2026-12-14; start after R113)
+
+- [ ] R114.1 **Richer Highway Code keyword index.** The Index screen works but `hc_hub.json` `indexSubEntries` has only 8 topics (Animals, Crossings, Cyclists, Motorways, Parking and waiting, S..., W...). Raise it to at least 35 topics A to Z covering the usual lookups (ABS, Accidents, Alcohol, Animals, Bus lanes, Cyclists, Dazzle, Drugs, Fog, Fuel, Horns, Jaywalking is not UK so leave it out, Junctions, Level crossings, Lights, Mobile phones, Motorways, Overtaking, Parking, Pedestrians, Roundabouts, Seat belts, Signals, Skids, Speed limits, Stopping distances, Tiredness, Tow bars, Trams, Tyres, Wet weather, Windscreens and so on), each with sub-entries and rule numbers verified on GOV.UK, and put every topic in at least one `indexFilters` group. Report the topic count in `docs/specs/highway-code-coverage.md`.
+- [ ] R114.2 **Missing UI keys.** Add to `ui.json` (+ `en-XA`): `hazard.hub.coming_soon`, `hc.hub.get_started`, `hc.index.filter`, `result.get_help_text` (what the Get help tab says: where to find the rule, how to try again), `result.btn.highway_code`, and short `hazard.hub.advice_short` ("Advice and info", at most 14 characters) for the hub tile title.
+- [ ] R114.3 **Hazard scoring vector.** `content/hazard/vectors/scoring_vectors.json` case `spam_too_many_taps_0pts` uses 7 spaced taps, which is no longer spam (the limit is now 10 taps for one hazard and 12 for two, plus a rhythm check that zeroes 5 or more evenly spaced taps). Change that vector to 11 taps (or make the gaps rhythmic) and add vectors for the rhythm rule: rhythmic taps score 0, uneven genuine taps score normally. Check `HydrogensScoringVectorsAllScoreAsExpected` passes without the override Claude left in the test and tell Claude to remove it.
+- [ ] R114.4 **Pedestrian fixture.** `GB.VRU.PASS_PEDESTRIAN_MAP.json` drive `pass_walking_on_pavement` fails because one heading puts everyone on the road. Add `environment.roadHalfWidthM` (default 3.5) to the fixture schema and that drive; tell Claude the key name. Merge the two drives that now pass (`pass_crossing_side_road_ahead`, `pass_standing_at_kerb`) into `GB.VRU.PASS_PEDESTRIAN.json`.
+- [ ] R114.5 **Lesson 0 and stage 0 wording.** Stage 0 lessons now count only speed. Check every stage 0 lesson card, goal and result text says so in one plain sentence (lesson 0 has it), and that no stage 0 goal mentions a rule the drive no longer judges (keeping left, signalling). Fix wording for `en` and `en-XA`.
+- [ ] R114.6 **Wrap-up.** `ruff`, `pytest`, `dotnet test core/LToLocal.Core.slnx` green; PR titled `Hydrogen R114:`; merge it yourself.
+
 ---
 
 ## Requests from Claude
