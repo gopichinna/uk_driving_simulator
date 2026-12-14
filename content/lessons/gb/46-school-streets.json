@@ -99,6 +99,29 @@
         "maxMinor": 2,
         "maxSerious": 0
       }
+    },
+    {
+      "id": "s4_46_town_humps_dusk",
+      "course": "town",
+      "anchor": "school_street",
+      "goal": "Slow smoothly over dusk speed humps near the town school.",
+      "rulesJudged": [
+        "GB.CALM.SPEED_HUMPS",
+        "GB.SCH.SLOW"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.45,
+          0.6
+        ],
+        "cyclistShare": 0.15,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "dusk"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
     }
   ],
   "variants": [

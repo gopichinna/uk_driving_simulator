@@ -102,6 +102,52 @@
         "maxMinor": 2,
         "maxSerious": 0
       }
+    },
+    {
+      "id": "s4_49_solid_cycle_wolv",
+      "course": "wolverhampton",
+      "anchor": "start",
+      "goal": "Keep out of solid-line cycle lanes in dusk traffic.",
+      "rulesJudged": [
+        "GB.VRU.CYCLE_LANE_SOLID",
+        "GB.BUS.LANE_HOURS"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.5,
+          0.65
+        ],
+        "cyclistShare": 0.15,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "dusk"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
+    },
+    {
+      "id": "s4_49_bus_lane_dusk",
+      "course": "town",
+      "anchor": "start",
+      "goal": "Keep out of active bus lanes during dusk peak hours.",
+      "rulesJudged": [
+        "GB.BUS.LANE_HOURS",
+        "GB.POS.KEEP_LEFT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.6,
+          0.75
+        ],
+        "cyclistShare": 0.15,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "dusk"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
     }
   ],
   "variants": [

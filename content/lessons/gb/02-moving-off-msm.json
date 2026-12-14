@@ -70,6 +70,29 @@
         "maxMinor": 2,
         "maxSerious": 0
       }
+    },
+    {
+      "id": "s0_02_signal_dusk_town",
+      "course": "town",
+      "anchor": "tjunction_south",
+      "goal": "Cancel your signal promptly after turning at dusk.",
+      "rulesJudged": [
+        "GB.SIG.MISLEADING",
+        "GB.SIG.TIMELY"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.45,
+          0.6
+        ],
+        "cyclistShare": 0.15,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "dusk"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
     }
   ],
   "recap": [
