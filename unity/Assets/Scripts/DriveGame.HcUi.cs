@@ -57,6 +57,31 @@ namespace LToLocal.Game
             _hcListReturn = back; _hcListAlpha = alpha;
         }
 
+        /// <summary>
+        /// Opens the in-app Highway Code on the rules that teach the given game rule ids (a lesson's learn card ruleIds), so the player never leaves the app.
+        /// Shows the first matching rule with the others as Previous / Next; Back goes to returnTo. With no Highway Code rule, falls back to the in-app rule card,
+        /// and only then to the GOV.UK page (fallbackUrl, may be empty).
+        /// </summary>
+        private void OpenHighwayCodeFor(IReadOnlyList<string> ruleIds, string fallbackUrl, Mode returnTo)
+        {
+            if (ruleIds != null && ruleIds.Count > 0)
+            {
+                var found = new List<HcRule>();
+                foreach (var id in ruleIds)
+                    foreach (var r in HighwayCode.Rules)
+                        if (r.AppRuleIds.Contains(id) && !found.Contains(r)) found.Add(r);
+                if (found.Count > 0)
+                {
+                    OpenHcList("This lesson", found, returnTo);
+                    OpenHcRule(found[0], returnTo);
+                    return;
+                }
+                foreach (var id in ruleIds)
+                    if (Explainers.For(id) != null) { _openRuleId = id; _ruleCardReturn = returnTo; SetMode(Mode.RuleCard); return; }
+            }
+            if (!string.IsNullOrEmpty(fallbackUrl)) Application.OpenURL(fallbackUrl);
+        }
+
         // ---------------- pieces ----------------
 
         private static Color HcForceColour(HcRule r) => r.Force == "must" || r.Force == "must_not" ? new Color(1f, 0.5f, 0.45f) : r.Force == "info" ? new Color(0.6f, 0.8f, 1f) : new Color(1f, 0.82f, 0.4f);

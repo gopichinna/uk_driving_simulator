@@ -11,7 +11,7 @@ namespace LToLocal.Game
     /// </summary>
     public sealed partial class DriveGame
     {
-        private enum Mode { Driving, Debrief, Replay, Settings, LessonMenu, LearnCard, ScenarioDone, Quiz, LessonDone, TheoryMenu, Theory, TheoryReview, TheoryResult, TheoryWrong, RulesList, RuleCard, Help, TextPage, FirstRun, SignsHome, SignList, SignCard, TestSheet, HazardMenu, HazardPlay, HazardResult, PreTest, Flash, HcHome, HcLearn, HcList, HcRule, KnowledgeList, PracticeNext, SignDriveList, SignDriveResult, Stopping, Wgf, HazardTestResult, Today, HazardGuide, MyProgress, Achievements, Paywall, Glossary, FreeDriveEnded, History, Home, Category }
+        private enum Mode { Driving, Debrief, Replay, Settings, LessonMenu, LearnCard, ScenarioDone, Quiz, LessonDone, TheoryMenu, Theory, TheoryReview, TheoryResult, TheoryWrong, PracticePick, PracticeFilters, PracticeQ, PracticeEnd, RulesList, RuleCard, Help, TextPage, FirstRun, SignsHome, SignList, SignCard, TestSheet, HazardMenu, HazardPlay, HazardResult, PreTest, Flash, HcHome, HcLearn, HcList, HcRule, KnowledgeList, PracticeNext, SignDriveList, SignDriveResult, Stopping, Wgf, HazardTestResult, Today, HazardGuide, MyProgress, Achievements, Paywall, Glossary, FreeDriveEnded, History, Home, Category }
         private Mode _mode = Mode.Driving;
 
         private readonly DriveRecorder _recorder = new DriveRecorder();
@@ -78,6 +78,7 @@ namespace LToLocal.Game
             if (feedback != null) feedback.enabled = driving;
             if (mirrors != null) mirrors.enabled = driving;
             _confirmReset = false;
+            if (m == Mode.PracticeEnd || m == Mode.TheoryResult || m == Mode.HazardResult || m == Mode.HazardTestResult || m == Mode.LessonDone) { _resultOpenedAt = Time.unscaledTime; _resultChimed = false; _resultTab = 0; }
         }
 
         private void OpenDebrief()
@@ -160,6 +161,10 @@ namespace LToLocal.Game
                 case Mode.TheoryReview: DrawTheoryReview(W, H); break;
                 case Mode.TheoryResult: DrawTheoryResult(W, H); break;
                 case Mode.TheoryWrong: DrawTheoryWrong(W, H); break;
+                case Mode.PracticePick: DrawPracticePick(W, H); break;
+                case Mode.PracticeFilters: DrawPracticeFilters(W, H); break;
+                case Mode.PracticeQ: DrawPracticeQ(W, H); break;
+                case Mode.PracticeEnd: DrawPracticeEnd(W, H); break;
                 case Mode.RulesList: DrawRulesList(W, H); break;
                 case Mode.RuleCard: DrawRuleCard(W, H); break;
                 case Mode.Help: DrawHelp(W, H); break;

@@ -113,7 +113,7 @@ namespace LToLocal.Game
             int answered = 0, signQs = 0;
             for (int i = 0; i < _theory.Count; i++) if (_theory.Answers[i] != TheoryTestSession.NoAnswer) { answered++; if (SignMastery.SignOfQuestion(_theory.Set.Questions[i].Id) != null) signQs++; }
             {
-                string setTitle = _theoryIsCustom ? (_theory.Set.Id.StartsWith("signs-quiz") ? "Signs: " + (_signQuizGroup.Length > 0 ? _signQuizGroup : "mixed") : _theory.Set.Id == "review-due" ? "Questions due for review" : _theory.Set.Id.StartsWith("quick") ? "Quick 10" : (_theory.Set.Title.Length > 0 ? _theory.Set.Title : "Practice questions")) : $"Practice test {_theorySetNumber}";
+                string setTitle = _theoryIsCustom ? (_theory.Set.Id.StartsWith("signs-quiz") ? "Signs: " + (_signQuizGroup.Length > 0 ? _signQuizGroup : "mixed") : _theory.Set.Id == "review-due" ? "Questions due for review" : _theory.Set.Id.StartsWith("quick") ? "Quick 10" : (_theory.Set.Title.Length > 0 ? _theory.Set.Title : "Practice questions")) : $"Mock test {_theorySetNumber}";
                 LogActivity(_theoryIsCustom ? "quiz" : "theory", setTitle, $"{_theory.Score}/{_theory.Count}", _theory.Passed ? 1 : 0);
             }
             if (_theory.Set.Id == "review-due") Counters.Bump("theory_questions_reviewed", answered);

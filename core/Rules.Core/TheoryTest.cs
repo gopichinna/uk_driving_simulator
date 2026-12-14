@@ -22,6 +22,14 @@ namespace LToLocal.Rules
             public List<string> OptionImages = new List<string>();
             public int AnswerIndex;
             public int Difficulty;
+            /// <summary>Optional "topic" field from the content (older tagging); used by <see cref="PracticeCategories.Resolve"/> when no category is given.</summary>
+            public string Topic = "";
+            /// <summary>Optional "category" field (one of <see cref="PracticeCategories.All"/>); empty until content is tagged.</summary>
+            public string Category = "";
+            /// <summary>Optional hint shown by the Hint button in practice; empty when the content has none.</summary>
+            public string Hint = "";
+            /// <summary>The practice category: the tagged category if valid, else mapped from the topic.</summary>
+            public string PracticeCategory => PracticeCategories.Resolve(Category, Topic);
         }
 
         public string Id = "";
@@ -85,6 +93,7 @@ namespace LToLocal.Rules
                         AnswerIndex = (int)LessonDef.N(qo, "answer"), Difficulty = (int)LessonDef.N(qo, "difficulty"),
                     };
                     LessonDef.Strings(qo.Get("options"), q.Options);
+                    q.Topic = LessonDef.S(qo, "topic"); q.Category = LessonDef.S(qo, "category"); q.Hint = LessonDef.S(qo, "hint");
                     q.Image = LessonDef.S(qo, "image");
                     LessonDef.Strings(qo.Get("optionImages"), q.OptionImages);
                     set.Questions.Add(q);

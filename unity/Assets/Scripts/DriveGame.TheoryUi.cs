@@ -173,18 +173,20 @@ namespace LToLocal.Game
             var view = new Rect(x, H * 0.23f, w, H * 0.6f);
             _touchScrollRect = view;
             float rowH = H * 0.1f, gap = H * 0.012f, colW = (w - 24 - W * 0.014f) / 2f, headH = H * 0.06f;
-            int topicRows = (TopicSets.Count + 1) / 2, testRows = (TheorySetCount + 1) / 2;
-            float content = headH + testRows * (rowH + gap) + (TopicSets.Count > 0 ? headH + topicRows * (rowH + gap) : 0) + (HazardClips.Count > 0 ? rowH + gap : 0) + 10;
+            int topicRows = (TopicSets.Count + 1) / 2, testRows = (MockCount + 1) / 2;
+            float content = rowH + gap + headH + testRows * (rowH + gap) + (TopicSets.Count > 0 ? headH + topicRows * (rowH + gap) : 0) + (HazardClips.Count > 0 ? rowH + gap : 0) + 10;
             _theoryScroll = GUI.BeginScrollView(view, _theoryScroll, new Rect(0, 0, w - 24, content));
             float y = 0;
-            GUI.Label(new Rect(0, y, w, headH), "Full practice tests", KitText(H, 0.032f, TqGold, true));
+            if (TqMenuRow(new Rect(0, y, w - 24, rowH), "P", new Color(0.1f, 0.7f, 0.6f), Ui.Get("theory.practice.title", "Practice"), Ui.Get("theory.practice.menu_sub", "Revise by category. Answers straight away."), "", false, H)) OpenPractice(OpenTheoryMenu);
+            y += rowH + gap;
+            GUI.Label(new Rect(0, y, w, headH), Ui.Get("theory.mock.title", "Mock tests"), KitText(H, 0.032f, TqGold, true));
             y += headH;
-            for (int n = 1; n <= TheorySetCount; n++)
+            for (int n = 1; n <= MockCount; n++)
             {
                 int best = TheoryBest(n); bool locked = !Ent.CanTakeTheorySet(n), passed = best >= 43;
                 string sub = locked ? "Full Licence" : best < 0 ? "Not tried" : passed ? $"Best {best}/50 · Passed" : $"Best {best}/50";
                 var r = new Rect(((n - 1) % 2) * (colW + W * 0.014f), y + ((n - 1) / 2) * (rowH + gap), colW, rowH);
-                if (TqMenuRow(r, n.ToString(), locked ? new Color(0.35f, 0.4f, 0.55f) : passed ? new Color(0.15f, 0.65f, 0.4f) : new Color(0.25f, 0.5f, 0.95f), $"Practice test {n}", sub, passed && !locked ? "check" : "", locked, H)) { if (locked) OpenPaywall(); else StartTheory(n); }
+                if (TqMenuRow(r, n.ToString(), locked ? new Color(0.35f, 0.4f, 0.55f) : passed ? new Color(0.15f, 0.65f, 0.4f) : new Color(0.25f, 0.5f, 0.95f), $"{Ui.Get("theory.mock.name", "Mock test")} {n}", sub, passed && !locked ? "check" : "", locked, H)) { if (locked) OpenPaywall(); else StartMock(n); }
             }
             y += testRows * (rowH + gap);
             if (HazardClips.Count > 0)
@@ -296,18 +298,11 @@ namespace LToLocal.Game
             if (KitTopBar(W, H, "Your result", "trophy", out _)) (_theoryLeave ?? OpenTheoryMenu)();
             float x = W * 0.05f, w = W * 0.9f, y = H * 0.15f, ph = H * 0.6f;
             var left = new Rect(x, y, w * 0.4f, ph);
-            Color rc = t.Passed ? TqOk : TqBad;
-            TqCard(left, t.Passed ? 2 : 3, H);
-            float rs = Mathf.Min(left.width * 0.7f, ph * 0.55f);
-            var ringR = new Rect(left.center.x - rs / 2f, left.y + ph * 0.06f, rs, rs);
-            Pic(ringR, UiArt.ProgressRing((int)rs, (float)t.Score / Mathf.Max(1, t.Count), rc, new Color(1f, 1f, 1f, 0.12f)));
-            GUI.Label(new Rect(ringR.x, ringR.y + rs * 0.2f, rs, rs * 0.4f), $"{t.Score}", KitText(H, 0.09f, Color.white, true, TextAnchor.MiddleCenter));
-            GUI.Label(new Rect(ringR.x, ringR.y + rs * 0.55f, rs, rs * 0.2f), $"out of {t.Count}", KitText(H, 0.028f, new Color(1f, 1f, 1f, 0.8f), false, TextAnchor.MiddleCenter));
-            var pill = new Rect(left.center.x - left.width * 0.3f, ringR.yMax + ph * 0.04f, left.width * 0.6f, H * 0.07f);
-            KitTint(pill, rc * 0.8f, rc * 0.55f, H);
-            GUI.Label(pill, t.Passed ? "Passed" : "Not passed", KitText(H, 0.036f, Color.white, true, TextAnchor.MiddleCenter));
+            float tfrac = (float)t.Score / Mathf.Max(1, t.Count);
+            string thead = (t.Passed ? "Passed. " : "Not passed. ") + ResultHeadline(Mathf.RoundToInt(tfrac * 100f));
+            DrawResultCard(left, H, t.Score, t.Count, Mathf.RoundToInt(tfrac * 5f), thead, Time.unscaledTime - _resultOpenedAt);
             string why = (t.TimedOut ? "Time ran out. " : "") + $"You needed {t.Set.PassMark}." + (_theoryIsCustom ? "" : $" Best on this test: {TheoryBest(_theorySetNumber)}/{t.Count}.");
-            GUI.Label(new Rect(left.x + 20, pill.yMax + H * 0.01f, left.width - 40, left.yMax - pill.yMax - H * 0.02f), why, KitText(H, 0.024f, new Color(1f, 1f, 1f, 0.8f), false, TextAnchor.UpperCenter, true));
+            GUI.Label(new Rect(left.x, left.yMax + H * 0.004f, left.width, H * 0.06f), why, KitText(H, 0.022f, new Color(1f, 1f, 1f, 0.8f), false, TextAnchor.UpperCenter, true));
 
             var right = new Rect(left.xMax + W * 0.016f, y, w - left.width - W * 0.016f, ph);
             KitCard(right, H);

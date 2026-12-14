@@ -159,7 +159,9 @@ namespace LToLocal.Game
             Pic(pill, UiArt.Glass((int)(pill.width / 2), (int)(pill.height / 2), 0.5f * pill.height * 0.5f, pc * new Color(1f, 1f, 1f, 0.22f), pc * new Color(1f, 1f, 1f, 0.22f), pc, 1.5f));
             GUI.Label(pill, $"{points} / {possible}", KitText(H, 0.04f, pc, true, TextAnchor.MiddleCenter));
             float x = W * 0.05f, w = W * 0.9f, y = H * 0.14f;
-            var view = new Rect(x, y, w, H * 0.69f - y + H * 0.15f);
+            int hpct = possible > 0 ? Mathf.RoundToInt(100f * points / possible) : 0;
+            y = DrawResultCard(new Rect(x, y, w, H * 0.2f), H, points, possible, Mathf.RoundToInt(5f * points / Mathf.Max(1, possible)), ResultHeadline(hpct), Time.unscaledTime - _resultOpenedAt) + H * 0.012f;
+            var view = new Rect(x, y, w, H * 0.84f - y);
             _touchScrollRect = view;
             float blockH = H * 0.24f, gap = H * 0.014f;
             _hazScroll = GUI.BeginScrollView(view, _hazScroll, new Rect(0, 0, w - 24, _hazResults.Count * (blockH + gap)));
@@ -193,14 +195,12 @@ namespace LToLocal.Game
             bool pass = HazardScoring.Passed(points, possible); Color pc = pass ? TqOk : TqGold;
             if (KitTopBar(W, H, "Hazard test result", "trophy", out _)) { HazardSession.EndTest(); OpenHazardMenu(); }
             float x = W * 0.05f, w = W * 0.9f, y = H * 0.14f;
-            var sum = new Rect(x, y, w, H * 0.14f);
-            TqCard(sum, pass ? 2 : 0, H);
-            GUI.Label(new Rect(sum.x + 30, sum.y, sum.width * 0.3f, sum.height), $"{points} / {possible}", KitText(H, 0.07f, Color.white, true, TextAnchor.MiddleLeft));
-            var tag = new Rect(sum.x + sum.width * 0.3f, sum.y + sum.height * 0.2f, sum.width * 0.16f, sum.height * 0.6f);
-            KitTint(tag, pc * 0.8f, pc * 0.55f, H);
-            GUI.Label(tag, pass ? "PASS" : "not yet", KitText(H, 0.034f, Color.white, true, TextAnchor.MiddleCenter));
-            GUI.Label(new Rect(sum.x + sum.width * 0.5f, sum.y, sum.width * 0.48f, sum.height), "Like the real test, you were not told how you did until the end. Tap a clip to practise it with help.", KitText(H, 0.024f, new Color(1f, 1f, 1f, 0.8f), false, TextAnchor.MiddleLeft, true));
-            y = sum.yMax + H * 0.016f;
+            var sum = new Rect(x, y, w, H * 0.19f);
+            int tpct = possible > 0 ? Mathf.RoundToInt(100f * points / possible) : 0;
+            string thead = (pass ? "Pass: " : "Not yet: ") + ResultHeadline(tpct);
+            y = DrawResultCard(sum, H, points, possible, Mathf.RoundToInt(5f * points / Mathf.Max(1, possible)), thead, Time.unscaledTime - _resultOpenedAt);
+            GUI.Label(new Rect(x, y + H * 0.004f, w, H * 0.06f), "Like the real test, you were not told how you did until the end. Tap a clip to practise it with help.", KitText(H, 0.022f, new Color(1f, 1f, 1f, 0.8f), false, TextAnchor.UpperLeft, true));
+            y += H * 0.066f;
             var view = new Rect(x, y, w, H * 0.83f - y);
             _touchScrollRect = view;
             float rowH = H * 0.1f, gap = H * 0.012f, colW = (w - 24 - W * 0.014f) / 2f;

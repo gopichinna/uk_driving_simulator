@@ -167,7 +167,13 @@ namespace LToLocal.Rules
                         }
                         break;
                     case "finish_after_s":
-                        if (!IsIndependentDriving && !WaitingForBreakdownStop && _elapsed >= e.Num("seconds", 90)) Finish(true, "");
+                        if (!IsIndependentDriving && !WaitingForBreakdownStop && _elapsed >= e.Num("seconds", 90))
+                        {
+                            // Same rule as the time-limit safety net below: a car that never really moved has nothing to judge,
+                            // so sitting still for the whole drive is not "well driven".
+                            bool drove = _travelled >= 20;
+                            Finish(drove, drove ? "" : "The car hardly moved, so there was nothing to judge. Try again and drive along the road.");
+                        }
                         break;
                     case "take_exit":
                         int exit = world.ExitTaken(player);

@@ -175,7 +175,7 @@ namespace LToLocal.Game
                 ScenarioId = LessonSession.CurrentRef?.Id ?? "",
                 Completed = completed,
                 Note = completed ? note : Ui.Get("lessons.you_ended_this_drive_early", "You ended this drive early."),
-                Summary = DriveSummary.From(_driveEvents, Marking),
+                Summary = DriveSummary.From(LessonRules.JudgedEvents(_driveEvents, LessonSession.Lesson, LessonSession.CurrentRef), Marking),
             };
             _director = null;
             if (independent && completed && _lastResult.Summary.Passed) LessonSession.AwardLicence();
@@ -450,13 +450,16 @@ namespace LToLocal.Game
                     cy += headH + 8;
                 }
                 bool playable = LessonSession.Playable(l);
-                bool open = playable && (LessonSession.UnlockAll || LessonSession.Progress.Unlocked(l, lessons, LessonSession.Progression, LessonSession.StagePlayable));
+                // One by one: a lesson opens when its stage is open AND the lesson before it has at least one star.
+                bool open = playable && (LessonSession.UnlockAll || LessonRules.UnlockedInOrder(LessonSession.Progress, l, lessons, LessonSession.Progression, LessonSession.Playable, LessonSession.StagePlayable));
+                bool waitsForPrevious = playable && !open && !stageLocked && LessonSession.Progress.Unlocked(l, lessons, LessonSession.Progression, LessonSession.StagePlayable);
                 bool paid = playable && !Ent.CanPlayLesson(l.FreeTier);      // needs the Full Licence
                 int stars = LessonSession.Progress.StarsFor(l.Id);
                 var r = new Rect(0, cy, cw, rowH);
                 KitCard(r, H);
                 float a = (open || paid) ? 1f : 0.45f;
-                GUI.Label(new Rect(r.x + 18, r.y, cw * 0.42f, rowH), $"{number++}. {l.Title}{(l.FreeTier ? " (free)" : "")}", KitText(H, 0.03f, new Color(1f, 1f, 1f, a), true));
+                GUI.Label(new Rect(r.x + 18, r.y, cw * 0.42f, waitsForPrevious ? rowH * 0.62f : rowH), $"{number++}. {l.Title}{(l.FreeTier ? " (free)" : "")}", KitText(H, 0.03f, new Color(1f, 1f, 1f, a), true));
+                if (waitsForPrevious) GUI.Label(new Rect(r.x + 18, r.y + rowH * 0.58f, cw * 0.42f, rowH * 0.36f), "Earn a star in the lesson before to open this", KitText(H, 0.021f, new Color(1f, 1f, 1f, 0.7f)));
                 float sx = r.x + cw * 0.45f, ss = rowH * 0.34f;
                 for (int i = 0; i < 3; i++) KitIcon(new Rect(sx + i * ss * 1.15f, r.y + (rowH - ss) / 2f, ss, ss), "star", i < stars ? new Color(1f, 0.8f, 0.2f, a) : new Color(1f, 1f, 1f, 0.25f * a));
                 var chip = new Rect(r.x + cw * 0.58f, r.y + rowH * 0.22f, cw * 0.1f, rowH * 0.56f);
@@ -550,10 +553,6 @@ namespace LToLocal.Game
             KitTint(pic, new Color(0.1f, 0.16f, 0.3f), new Color(0.08f, 0.13f, 0.25f), H);
             var tex = LessonSession.Diagram(l.Id);
             if (tex != null) GUI.DrawTexture(new Rect(pic.x + pic.width * 0.2f, pic.y + 8, pic.width * 0.6f, pic.height - 16), tex, ScaleMode.ScaleToFit);
-            var tag = new Rect(pic.x + 14, pic.y + 14, W * 0.12f, H * 0.055f);
-            Pic(tag, UiArt.Tile((int)tag.width, (int)tag.height, new Color(0.04f, 0.07f, 0.15f, 0.85f), new Color(0.04f, 0.07f, 0.15f, 0.85f), tag.height * 0.45f));
-            KitIcon(new Rect(tag.x + 10, tag.y + tag.height * 0.2f, tag.height * 0.6f, tag.height * 0.6f), "play", Color.white);
-            GUI.Label(new Rect(tag.x + tag.height * 0.85f, tag.y, tag.width, tag.height), "How it works", KitText(H, 0.024f, Color.white, true));
 
             var facts = new Rect(x, pic.yMax + H * 0.025f, leftW, H * 0.15f);
             KitCard(facts, H);
@@ -562,9 +561,8 @@ namespace LToLocal.Game
             Color dc = diff == "Easy" ? new Color(0.15f, 0.7f, 0.35f) : diff == "Medium" ? new Color(0.9f, 0.65f, 0.15f) : new Color(0.85f, 0.25f, 0.25f);
             KitIcon(new Rect(facts.x + colW * 0.08f, facts.y + facts.height * 0.3f, facts.height * 0.38f, facts.height * 0.38f), "bars", Color.white);
             GUI.Label(new Rect(facts.x + colW * 0.08f + facts.height * 0.45f, facts.y + facts.height * 0.1f, colW * 0.6f, facts.height * 0.3f), "Difficulty", KitText(H, 0.026f, Color.white, true));
-            var dchip = new Rect(facts.x + colW * 0.08f + facts.height * 0.45f, facts.y + facts.height * 0.5f, colW * 0.4f, facts.height * 0.34f);
-            Pic(dchip, UiArt.Tile((int)dchip.width, (int)dchip.height, dc, dc * 0.85f, dchip.height * 0.3f));
-            GUI.Label(dchip, diff, KitText(H, 0.024f, Color.white, true, TextAnchor.MiddleCenter));
+            // The level reads like the other two facts (same spot, same size), in its colour, so the three columns line up.
+            GUI.Label(new Rect(facts.x + colW * 0.08f + facts.height * 0.45f, facts.y + facts.height * 0.45f, colW * 0.6f, facts.height * 0.4f), diff, KitText(H, 0.027f, dc, true));
             KitIcon(new Rect(facts.x + colW + colW * 0.08f, facts.y + facts.height * 0.3f, facts.height * 0.38f, facts.height * 0.38f), "clock", Color.white);
             GUI.Label(new Rect(facts.x + colW + colW * 0.08f + facts.height * 0.45f, facts.y + facts.height * 0.1f, colW * 0.6f, facts.height * 0.3f), "Duration", KitText(H, 0.026f, Color.white, true));
             GUI.Label(new Rect(facts.x + colW + colW * 0.08f + facts.height * 0.45f, facts.y + facts.height * 0.45f, colW * 0.6f, facts.height * 0.4f), LessonSession.EstimatedMinutes(l) > 0 ? $"≈ {LessonSession.EstimatedMinutes(l)} min" : "A few minutes", KitText(H, 0.027f, new Color(1f, 1f, 1f, 0.85f)));
@@ -611,7 +609,7 @@ namespace LToLocal.Game
             // Bottom buttons.
             float bh = H * 0.095f, bty = H - bh - H * 0.025f;
             if (KitButton(new Rect(x, bty, W * 0.22f, bh), "Back", H, false, "back")) { LessonSession.End(); SetMode(Mode.LessonMenu); }
-            if (!string.IsNullOrEmpty(l.GovUkUrl) && KitButton(new Rect(W * 0.5f - W * 0.13f, bty, W * 0.26f, bh), Ui.Get("lessons.highway_code", "Highway Code"), H, false, "book")) Application.OpenURL(l.GovUkUrl);
+            if ((l.RuleIds.Count > 0 || !string.IsNullOrEmpty(l.GovUkUrl)) && KitButton(new Rect(W * 0.5f - W * 0.13f, bty, W * 0.26f, bh), Ui.Get("lessons.highway_code", "Highway Code"), H, false, "book")) OpenHighwayCodeFor(l.RuleIds, l.GovUkUrl, Mode.LearnCard);
             if (KitButton(new Rect(W - x - W * 0.32f, bty, W * 0.32f, bh), "Start lesson", H, true, "play")) { SetMode(Mode.Driving); LessonSession.StartScenario(); }
         }
 
@@ -623,7 +621,7 @@ namespace LToLocal.Game
         {
             var r = _lastResult;
             var sref = LessonSession.CurrentRef;
-            bool passed = sref != null && r.Passed(sref);
+            bool passed = sref != null && LessonRules.CanContinue(r, sref);
             KitBackground(W, H);
             if (KitTopBar(W, H, passed ? Ui.Get("lessons.well_driven", "Well driven") : "Not quite yet", passed ? "check" : "triangle", out _)) { LessonSession.End(); OpenLessonMenu(); }
             float x = W * 0.04f, w = W * 0.92f, y = H * 0.16f;
@@ -661,7 +659,8 @@ namespace LToLocal.Game
                 SetMode(Mode.Driving);
                 LessonSession.StartScenario();
             }
-            if (KitButton(new Rect(W - x - W * 0.26f, by, W * 0.26f, bh), Ui.Get("nav.next", "Next"), H, true, "play"))
+            // A drive that was not passed offers only "Try again" (a review drive still needs its way out).
+            if ((passed || LessonSession.IsReview) && KitButton(new Rect(W - x - W * 0.26f, by, W * 0.26f, bh), Ui.Get("nav.next", "Next"), H, true, "play"))
             {
                 if (LessonSession.IsReview)
                 {
@@ -736,10 +735,9 @@ namespace LToLocal.Game
             KitBackground(W, H);
             if (KitTopBar(W, H, l != null ? l.Title : Ui.Get("lesson.complete", "Lesson complete"), "check", out _)) { LessonSession.End(); OpenLessonMenu(); }
             float x = W * 0.04f, w = W * 0.92f, y = H * 0.16f;
-            var sc = new Rect(x, y, w, H * 0.27f);
-            KitCard(sc, H);
-            float st = H * 0.15f, sx = x + 40f;
-            for (int i = 0; i < 3; i++) KitIcon(new Rect(sx + i * st * 1.15f, y + H * 0.03f, st, st), "star", i < _lessonStars ? new Color(1f, 0.8f, 0.2f) : new Color(1f, 1f, 1f, 0.25f));
+            var sc = new Rect(x, y, w, H * 0.24f);
+            int lpct = _lessonStars >= 3 ? 100 : _lessonStars == 2 ? 80 : _lessonStars == 1 ? 50 : 0;
+            DrawResultCard(sc, H, _lessonStars, 3, _lessonStars, ResultHeadline(lpct), Time.unscaledTime - _resultOpenedAt, 3);
             string msg = _lessonStars switch
             {
                 3 => "Perfect: no faults and every quiz answer right.",
@@ -747,8 +745,8 @@ namespace LToLocal.Game
                 1 => Ui.Get("lessons.finished_pass_each_drive_within_", "Finished. Pass each drive within its fault limits for 2 stars."),
                 _ => Ui.Get("lessons.not_finished_yet", "Not finished yet."),
             };
-            GUI.Label(new Rect(sx + 3 * st * 1.15f + 30f, y, w - (sx - x) - 3 * st * 1.15f - 60f, sc.height), msg, KitText(H, 0.034f, Color.white, true, TextAnchor.MiddleLeft, true));
-            y += sc.height + H * 0.03f;
+            GUI.Label(new Rect(x, sc.yMax + H * 0.004f, w, H * 0.075f), msg, KitText(H, 0.028f, Color.white, false, TextAnchor.UpperLeft, true));
+            y += sc.height + H * 0.085f;
             if (l != null && l.Recap.Count > 0)
             {
                 GUI.Label(new Rect(x, y, w, H * 0.06f), "What to remember", KitText(H, 0.034f, Teal, true));

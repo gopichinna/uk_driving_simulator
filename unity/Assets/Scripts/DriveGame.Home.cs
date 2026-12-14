@@ -135,7 +135,8 @@ namespace LToLocal.Game
                     if (due.Count > 0) Add("Review drive", $"{due.Count} due today", () => { SetMode(Mode.Driving); LessonSession.BeginReview(due[0].Item1, due[0].Item2); });
                     break;
                 case "theory":
-                    Add("Practice tests", "20 tests of 50 questions, answers at the end", OpenTheoryMenu);
+                    Add("Practice", "Revise by topic, answers straight away", () => OpenPractice(() => OpenCategory("theory")));
+                    Add("Mock tests", "20 tests of 50 questions, answers at the end", OpenTheoryMenu);
                     Add("Mock test", "A full timed test with 50 questions", () => { int n = NextMockTheorySet(); if (Ent.CanTakeTheorySet(n)) StartTheory(n); else OpenPaywall(); });
                     Add("Quick 10", "Ten questions, answers straight away", StartQuick);
                     int dueQ = ReviewDueCount();
@@ -189,7 +190,7 @@ namespace LToLocal.Game
                 case "Sign drives": return ("triangle", new Color(0.85f, 0.22f, 0.22f));
                 case "Today's plan": return ("calendar", new Color(0.52f, 0.42f, 0.88f));
                 case "Review drive": case "History": case "Mock test": case "Hazard test": return ("clock", accent);
-                case "Practice tests": case "Rules in the app": return ("clipboard", accent);
+                case "Practice tests": case "Mock tests": case "Practice": case "Rules in the app": return ("clipboard", accent);
                 case "Quick 10": case "Quiz": return ("play", accent);
                 case "Progress monitor": return ("bars", accent);
                 case "Practise clips": return ("video", accent);
