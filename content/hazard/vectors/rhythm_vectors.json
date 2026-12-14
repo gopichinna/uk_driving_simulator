@@ -1,0 +1,19 @@
+{
+  "description": "Rhythm-check scoring vectors for HazardScoring (R114.3): 5+ evenly spaced taps score 0; uneven genuine taps score normally.",
+  "vectors": [
+    {
+      "id": "rhythmic_even_taps_0pts",
+      "windowStartS": 22.0,
+      "windowEndS": 27.0,
+      "taps": [10.0, 12.0, 14.0, 16.0, 22.4],
+      "expectedPoints": 0
+    },
+    {
+      "id": "uneven_genuine_taps_5pts",
+      "windowStartS": 22.0,
+      "windowEndS": 27.0,
+      "taps": [10.1, 14.7, 22.4],
+      "expectedPoints": 5
+    }
+  ]
+}

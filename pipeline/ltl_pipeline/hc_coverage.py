@@ -212,6 +212,15 @@ def build_coverage_markdown() -> str:
             f"| {n} | {r['status']} | {r['topic']} | {app_s} | {les_s} | {scn_s} | {crd_s} | {sgn_s} | {q_before[n]} -> {q_after[n]} |"
         )
 
+    hub_path = REPO_ROOT / "content" / "countries" / "gb" / "hc_hub.json"
+    if hub_path.is_file():
+        hub = json.loads(hub_path.read_text(encoding="utf-8"))
+        lines.append("")
+        lines.append(
+            f"- **R114.1 keyword index:** `content/countries/gb/hc_hub.json` (+ `en-XA`) "
+            f"`indexSubEntries` covers **{len(hub.get('indexSubEntries', []))}** A–Z topics."
+        )
+
     return "\n".join(lines) + "\n"
 
 
