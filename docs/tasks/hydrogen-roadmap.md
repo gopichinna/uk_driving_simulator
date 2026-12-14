@@ -1009,6 +1009,17 @@ Source: `docs/specs/launch-readiness.md` (Hydrogen R103.5) lists what is still m
 - [x] R107.7 **Beta tester guide.** Write `docs/store/beta-guide.md` (one page, B1 English): how to install, what to try in 10 minutes, how to report a problem (screenshot plus the version on the settings screen), and the known gaps.
 - [x] R107.8 **Wrap-up.** `ruff`, `pytest`, `dotnet test core/LToLocal.Core.slnx` green; PR titled `Hydrogen R107:`.
 
+
+### Round R108 - voice coverage, hazard depth, accessibility, content freeze (Claude, 2026-12-14; start after R107)
+
+- [ ] R108.1 **Voice coverage, lessons 21 to 60.** Continue R107.3: generate the missing coach lines for lessons 21 to 60 (learn cards, hints, rule messages), audio and `manifest.json` text identical, same voice and loudness as 1 to 20. List anything you could not voice.
+- [ ] R108.2 **Hazard clips, second look.** Check every clip again for the owner's two complaints: the hazard "takes ages" to appear (hazard should start 20 to 30 s in) and look-alike actors (a bus must be `kind: bus`, not a car). Report per clip in `docs/specs/hazard-clips-qa.md`; fix the clip files you can. Check also that the scripted player slows for the hazard (closest approach over 2 m).
+- [ ] R108.3 **Practice scenario variety.** Each implemented rule has two practice scenarios; for the ten rules most often faulted in `docs/specs/rule-status.md`, add a third that differs in anchor, traffic density and time of day. Keep the Town and Wolverhampton courses only until Claude confirms other maps' anchors.
+- [ ] R108.4 **Accessibility strings.** Add the `a11y.*` UI keys the colour audit (`docs/specs/colour-audit.md`) calls for (second cue words for red/green fault tally, severity, pedal colours, hazard ring) in `en` and `en-XA`, and list every key Claude must wire in `core/` or `unity/` under "Requests from Hydrogen (to Claude)".
+- [ ] R108.5 **Theory revision pass.** For each of the 24 mock test sets, list the 10 questions most likely wrong in the explanation (explanation does not match `hcRule`, or the rule is quoted from memory). Verify each against GOV.UK, fix the explanation and record the URL and date in `docs/specs/theory-verify.md`.
+- [ ] R108.6 **Content freeze check.** Update `docs/store/content-freeze.md` and `docs/specs/launch-readiness.md` with what is now done; list every remaining "owner to confirm" item in `docs/specs/needs-owner.md` with one line on what the owner must do.
+- [ ] R108.7 **Wrap-up.** `ruff`, `pytest`, `dotnet test core/LToLocal.Core.slnx` green; PR titled `Hydrogen R108:`; merge it yourself.
+
 ---
 
 ## Requests from Claude
