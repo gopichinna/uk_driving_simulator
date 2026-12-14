@@ -1,21 +1,21 @@
 {
   "theoryTopicFormatVersion": "0.1",
   "id": "signs_turns_and_direction_orders",
-  "title": "[Sígns: Mándátóry díréctíón sígns ~~~~~~~~~~~~~]",
+  "title": "[S\u00edgns: M\u00e1nd\u00e1t\u00f3ry d\u00edr\u00e9ct\u00ed\u00f3n s\u00edgns ~~~~~~~~~~~~~]",
   "questions": [
     {
       "id": "sign_ahead_only_p2m",
       "kind": "picture_to_meaning",
-      "question": "[Whát dóés thís régúlátóry sígn ór márkíng méán? (#23) ~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds r\u00e9g\u00fal\u00e1t\u00f3ry s\u00edgn \u00f3r m\u00e1rk\u00edng m\u00e9\u00e1n? (#23) ~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/ahead_only.png",
       "options": [
-        "[Tráffíc ón thís stréét trávéls ónly ín thé díréctíón óf thé árrów. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Yóú múst túrn léft ín thé díréctíón óf thé árrów. ~~~~~~~~~~~~~~~~~~~~]",
-        "[Yóú múst túrn ríght ín thé díréctíón óf thé árrów. ~~~~~~~~~~~~~~~~~~~~]",
-        "[Yóú múst drívé stráíght áhéád ónly. ~~~~~~~~~~~~~~]"
+        "[You must stop completely at the solid white line and give way.]",
+        "[You must turn left in the direction of the arrow.]",
+        "[You must turn right in the direction of the arrow.]",
+        "[You must drive straight ahead only.]"
       ],
       "answer": 3,
-      "reason": "[Tráffíc sígns: Cóntínúé stráíght áhéád; dó nót túrn léft ór ríght. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: C\u00f3nt\u00edn\u00fa\u00e9 str\u00e1\u00edght \u00e1h\u00e9\u00e1d; d\u00f3 n\u00f3t t\u00farn l\u00e9ft \u00f3r r\u00edght. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.POS.LANE_FOR_ROUTE"
       ],
@@ -26,13 +26,13 @@
     {
       "id": "sign_ahead_only_m2p",
       "kind": "meaning_to_picture",
-      "question": "[Whích sígn mátchés thís? Yóú múst drívé stráíght áhéád ónly. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? Y\u00f3\u00fa m\u00fast dr\u00edv\u00e9 str\u00e1\u00edght \u00e1h\u00e9\u00e1d \u00f3nly. ~~~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/ahead_only.png",
       "options": [
-        "[Óné-wáy tráffíc ~~~~~~]",
-        "[Áhéád ónly ~~~~]",
-        "[Túrn léft ónly ~~~~~~]",
-        "[Túrn ríght ónly ~~~~~~]"
+        "[Stop and give way]",
+        "[Ahead only]",
+        "[Turn left only]",
+        "[Turn right only]"
       ],
       "optionImages": [
         "one_way.png",
@@ -41,7 +41,7 @@
         "turn_right_only.png"
       ],
       "answer": 1,
-      "reason": "[Tráffíc sígns: Áhéád ónly. Cóntínúé stráíght áhéád; dó nót túrn léft ór ríght. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: \u00c1h\u00e9\u00e1d \u00f3nly. C\u00f3nt\u00edn\u00fa\u00e9 str\u00e1\u00edght \u00e1h\u00e9\u00e1d; d\u00f3 n\u00f3t t\u00farn l\u00e9ft \u00f3r r\u00edght. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.POS.LANE_FOR_ROUTE"
       ],
@@ -52,16 +52,16 @@
     {
       "id": "sign_turn_left_only_p2m",
       "kind": "picture_to_meaning",
-      "question": "[Whát dóés thís régúlátóry sígn ór márkíng méán? (#24) ~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds r\u00e9g\u00fal\u00e1t\u00f3ry s\u00edgn \u00f3r m\u00e1rk\u00edng m\u00e9\u00e1n? (#24) ~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/turn_left_only.png",
       "options": [
-        "[Yóú múst túrn léft át thé júnctíón júst áhéád. ~~~~~~~~~~~~~~~~~~~]",
-        "[Yóú múst túrn léft ín thé díréctíón óf thé árrów. ~~~~~~~~~~~~~~~~~~~~]",
-        "[Yóú múst túrn ríght ín thé díréctíón óf thé árrów. ~~~~~~~~~~~~~~~~~~~~]",
-        "[Yóú múst páss tó thé léft óf thís bóllárd ór tráffíc íslánd. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+        "[You must stop completely at the solid white line and give way.]",
+        "[You must turn left in the direction of the arrow.]",
+        "[You must turn right in the direction of the arrow.]",
+        "[You must pass to the left of this bollard or traffic island.]"
       ],
       "answer": 1,
-      "reason": "[Tráffíc sígns: Sígnál léft ánd túrn léft át thís júnctíón. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: S\u00edgn\u00e1l l\u00e9ft \u00e1nd t\u00farn l\u00e9ft \u00e1t th\u00eds j\u00fanct\u00ed\u00f3n. ~~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.POS.LANE_FOR_ROUTE",
         "GB.JCT.TURN_NEAR"
@@ -73,13 +73,13 @@
     {
       "id": "sign_turn_left_only_m2p",
       "kind": "meaning_to_picture",
-      "question": "[Whích sígn mátchés thís? Yóú múst túrn léft ín thé díréctíón óf thé árrów. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? Y\u00f3\u00fa m\u00fast t\u00farn l\u00e9ft \u00edn th\u00e9 d\u00edr\u00e9ct\u00ed\u00f3n \u00f3f th\u00e9 \u00e1rr\u00f3w. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/turn_left_only.png",
       "options": [
-        "[Túrn léft áhéád ~~~~~~]",
-        "[Túrn ríght ónly ~~~~~~]",
-        "[Kéép léft ~~~~]",
-        "[Túrn léft ónly ~~~~~~]"
+        "[Stop and give way]",
+        "[Turn right only]",
+        "[Keep left]",
+        "[Turn left only]"
       ],
       "optionImages": [
         "turn_left_ahead.png",
@@ -88,7 +88,7 @@
         "turn_left_only.png"
       ],
       "answer": 3,
-      "reason": "[Tráffíc sígns: Túrn léft ónly. Sígnál léft ánd túrn léft át thís júnctíón. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: T\u00farn l\u00e9ft \u00f3nly. S\u00edgn\u00e1l l\u00e9ft \u00e1nd t\u00farn l\u00e9ft \u00e1t th\u00eds j\u00fanct\u00ed\u00f3n. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.POS.LANE_FOR_ROUTE",
         "GB.JCT.TURN_NEAR"
@@ -100,16 +100,16 @@
     {
       "id": "sign_turn_right_only_p2m",
       "kind": "picture_to_meaning",
-      "question": "[Whát dóés thís régúlátóry sígn ór márkíng méán? (#25) ~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds r\u00e9g\u00fal\u00e1t\u00f3ry s\u00edgn \u00f3r m\u00e1rk\u00edng m\u00e9\u00e1n? (#25) ~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/turn_right_only.png",
       "options": [
-        "[Yóú múst túrn ríght át thé júnctíón júst áhéád. ~~~~~~~~~~~~~~~~~~~]",
-        "[Yóú múst túrn léft ín thé díréctíón óf thé árrów. ~~~~~~~~~~~~~~~~~~~~]",
-        "[Yóú múst túrn ríght ín thé díréctíón óf thé árrów. ~~~~~~~~~~~~~~~~~~~~]",
-        "[Yóú múst páss tó thé ríght óf thís bóllárd ór róádwórks. ~~~~~~~~~~~~~~~~~~~~~~~]"
+        "[You must stop completely at the solid white line and give way.]",
+        "[You must turn left in the direction of the arrow.]",
+        "[You must turn right in the direction of the arrow.]",
+        "[You must pass to the right of this bollard or roadworks.]"
       ],
       "answer": 2,
-      "reason": "[Tráffíc sígns: Sígnál ríght ánd túrn ríght át thís júnctíón. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: S\u00edgn\u00e1l r\u00edght \u00e1nd t\u00farn r\u00edght \u00e1t th\u00eds j\u00fanct\u00ed\u00f3n. ~~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.POS.LANE_FOR_ROUTE",
         "GB.JCT.TURN_FAR_POSITION"
@@ -121,13 +121,13 @@
     {
       "id": "sign_turn_right_only_m2p",
       "kind": "meaning_to_picture",
-      "question": "[Whích sígn mátchés thís? Yóú múst túrn ríght ín thé díréctíón óf thé árrów. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? Y\u00f3\u00fa m\u00fast t\u00farn r\u00edght \u00edn th\u00e9 d\u00edr\u00e9ct\u00ed\u00f3n \u00f3f th\u00e9 \u00e1rr\u00f3w. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/turn_right_only.png",
       "options": [
-        "[Túrn ríght ónly ~~~~~~]",
-        "[Túrn ríght áhéád ~~~~~~~]",
-        "[Túrn léft ónly ~~~~~~]",
-        "[Kéép ríght ~~~~]"
+        "[Turn right only]",
+        "[Stop and give way]",
+        "[Turn left only]",
+        "[Keep right]"
       ],
       "optionImages": [
         "turn_right_only.png",
@@ -136,7 +136,7 @@
         "keep_right.png"
       ],
       "answer": 0,
-      "reason": "[Tráffíc sígns: Túrn ríght ónly. Sígnál ríght ánd túrn ríght át thís júnctíón. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: T\u00farn r\u00edght \u00f3nly. S\u00edgn\u00e1l r\u00edght \u00e1nd t\u00farn r\u00edght \u00e1t th\u00eds j\u00fanct\u00ed\u00f3n. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.POS.LANE_FOR_ROUTE",
         "GB.JCT.TURN_FAR_POSITION"
@@ -148,16 +148,16 @@
     {
       "id": "sign_turn_left_ahead_p2m",
       "kind": "picture_to_meaning",
-      "question": "[Whát dóés thís régúlátóry sígn ór márkíng méán? (#26) ~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds r\u00e9g\u00fal\u00e1t\u00f3ry s\u00edgn \u00f3r m\u00e1rk\u00edng m\u00e9\u00e1n? (#26) ~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/turn_left_ahead.png",
       "options": [
-        "[Yóú múst túrn léft ín thé díréctíón óf thé árrów. ~~~~~~~~~~~~~~~~~~~~]",
-        "[Yóú múst túrn léft át thé júnctíón júst áhéád. ~~~~~~~~~~~~~~~~~~~]",
-        "[Yóú múst nót túrn ríght át thé júnctíón áhéád. ~~~~~~~~~~~~~~~~~~~]",
-        "[Thé róád bénds shárply tó thé léft áhéád. ~~~~~~~~~~~~~~~~~]"
+        "[You must stop completely at the solid white line and give way.]",
+        "[You must turn left at the junction just ahead.]",
+        "[You must not turn right at the junction ahead.]",
+        "[The road bends sharply to the left ahead.]"
       ],
       "answer": 1,
-      "reason": "[Tráffíc sígns: Móvé íntó thé léft láné ánd prépáré tó túrn léft. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: M\u00f3v\u00e9 \u00ednt\u00f3 th\u00e9 l\u00e9ft l\u00e1n\u00e9 \u00e1nd pr\u00e9p\u00e1r\u00e9 t\u00f3 t\u00farn l\u00e9ft. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.POS.LANE_FOR_ROUTE",
         "GB.JCT.TURN_NEAR"
@@ -169,13 +169,13 @@
     {
       "id": "sign_turn_left_ahead_m2p",
       "kind": "meaning_to_picture",
-      "question": "[Whích sígn mátchés thís? Yóú múst túrn léft át thé júnctíón júst áhéád. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? Y\u00f3\u00fa m\u00fast t\u00farn l\u00e9ft \u00e1t th\u00e9 j\u00fanct\u00ed\u00f3n j\u00fast \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/turn_left_ahead.png",
       "options": [
-        "[Túrn léft ónly ~~~~~~]",
-        "[Nó ríght túrn ~~~~~~]",
-        "[Shárp bénd tó thé léft áhéád ~~~~~~~~~~~~]",
-        "[Túrn léft áhéád ~~~~~~]"
+        "[Stop and give way]",
+        "[No right turn]",
+        "[Sharp bend to the left ahead]",
+        "[Turn left ahead]"
       ],
       "optionImages": [
         "turn_left_only.png",
@@ -184,7 +184,7 @@
         "turn_left_ahead.png"
       ],
       "answer": 3,
-      "reason": "[Tráffíc sígns: Túrn léft áhéád. Móvé íntó thé léft láné ánd prépáré tó túrn léft. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: T\u00farn l\u00e9ft \u00e1h\u00e9\u00e1d. M\u00f3v\u00e9 \u00ednt\u00f3 th\u00e9 l\u00e9ft l\u00e1n\u00e9 \u00e1nd pr\u00e9p\u00e1r\u00e9 t\u00f3 t\u00farn l\u00e9ft. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.POS.LANE_FOR_ROUTE",
         "GB.JCT.TURN_NEAR"
@@ -196,16 +196,16 @@
     {
       "id": "sign_turn_right_ahead_p2m",
       "kind": "picture_to_meaning",
-      "question": "[Whát dóés thís régúlátóry sígn ór márkíng méán? (#27) ~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds r\u00e9g\u00fal\u00e1t\u00f3ry s\u00edgn \u00f3r m\u00e1rk\u00edng m\u00e9\u00e1n? (#27) ~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/turn_right_ahead.png",
       "options": [
-        "[Yóú múst túrn ríght ín thé díréctíón óf thé árrów. ~~~~~~~~~~~~~~~~~~~~]",
-        "[Yóú múst nót túrn léft át thé júnctíón áhéád. ~~~~~~~~~~~~~~~~~~]",
-        "[Yóú múst túrn ríght át thé júnctíón júst áhéád. ~~~~~~~~~~~~~~~~~~~]",
-        "[Thé róád bénds shárply tó thé ríght áhéád. ~~~~~~~~~~~~~~~~~]"
+        "[You must stop completely at the solid white line and give way.]",
+        "[You must not turn left at the junction ahead.]",
+        "[You must turn right at the junction just ahead.]",
+        "[The road bends sharply to the right ahead.]"
       ],
       "answer": 2,
-      "reason": "[Tráffíc sígns: Pósítíón ríght ánd prépáré tó túrn ríght át thé júnctíón. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: P\u00f3s\u00edt\u00ed\u00f3n r\u00edght \u00e1nd pr\u00e9p\u00e1r\u00e9 t\u00f3 t\u00farn r\u00edght \u00e1t th\u00e9 j\u00fanct\u00ed\u00f3n. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.POS.LANE_FOR_ROUTE",
         "GB.JCT.TURN_FAR_POSITION"
@@ -217,13 +217,13 @@
     {
       "id": "sign_turn_right_ahead_m2p",
       "kind": "meaning_to_picture",
-      "question": "[Whích sígn mátchés thís? Yóú múst túrn ríght át thé júnctíón júst áhéád. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? Y\u00f3\u00fa m\u00fast t\u00farn r\u00edght \u00e1t th\u00e9 j\u00fanct\u00ed\u00f3n j\u00fast \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/turn_right_ahead.png",
       "options": [
-        "[Túrn ríght áhéád ~~~~~~~]",
-        "[Túrn ríght ónly ~~~~~~]",
-        "[Nó léft túrn ~~~~~]",
-        "[Shárp bénd tó thé ríght áhéád ~~~~~~~~~~~~]"
+        "[Turn right ahead]",
+        "[Stop and give way]",
+        "[No left turn]",
+        "[Sharp bend to the right ahead]"
       ],
       "optionImages": [
         "turn_right_ahead.png",
@@ -232,7 +232,7 @@
         "bend_right.png"
       ],
       "answer": 0,
-      "reason": "[Tráffíc sígns: Túrn ríght áhéád. Pósítíón ríght ánd prépáré tó túrn ríght át thé júnctíón. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: T\u00farn r\u00edght \u00e1h\u00e9\u00e1d. P\u00f3s\u00edt\u00ed\u00f3n r\u00edght \u00e1nd pr\u00e9p\u00e1r\u00e9 t\u00f3 t\u00farn r\u00edght \u00e1t th\u00e9 j\u00fanct\u00ed\u00f3n. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.POS.LANE_FOR_ROUTE",
         "GB.JCT.TURN_FAR_POSITION"
@@ -244,16 +244,16 @@
     {
       "id": "sign_keep_left_p2m",
       "kind": "picture_to_meaning",
-      "question": "[Whát dóés thís régúlátóry sígn ór márkíng méán? (#28) ~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds r\u00e9g\u00fal\u00e1t\u00f3ry s\u00edgn \u00f3r m\u00e1rk\u00edng m\u00e9\u00e1n? (#28) ~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/keep_left.png",
       "options": [
-        "[Yóú múst páss tó thé ríght óf thís bóllárd ór róádwórks. ~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Tráffíc máy páss ón éíthér sídé tó réách thé sámé déstínátíón. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Yóú múst túrn léft ín thé díréctíón óf thé árrów. ~~~~~~~~~~~~~~~~~~~~]",
-        "[Yóú múst páss tó thé léft óf thís bóllárd ór tráffíc íslánd. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+        "[You must stop completely at the solid white line and give way.]",
+        "[You must give way to vehicles coming towards you on a narrow road.]",
+        "[You must turn left in the direction of the arrow.]",
+        "[You must pass to the left of this bollard or traffic island.]"
       ],
       "answer": 3,
-      "reason": "[Rúlé 160: Kéép léft óf thé íslánd ór óbstrúctíón áhéád. ~~~~~~~~~~~~~~~~~~~~~~]",
+      "reason": "[R\u00fal\u00e9 160: K\u00e9\u00e9p l\u00e9ft \u00f3f th\u00e9 \u00edsl\u00e1nd \u00f3r \u00f3bstr\u00fact\u00ed\u00f3n \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.POS.KEEP_LEFT"
       ],
@@ -264,13 +264,13 @@
     {
       "id": "sign_keep_left_m2p",
       "kind": "meaning_to_picture",
-      "question": "[Whích sígn mátchés thís? Yóú múst páss tó thé léft óf thís bóllárd ór tráffíc íslánd. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? Y\u00f3\u00fa m\u00fast p\u00e1ss t\u00f3 th\u00e9 l\u00e9ft \u00f3f th\u00eds b\u00f3ll\u00e1rd \u00f3r tr\u00e1ff\u00edc \u00edsl\u00e1nd. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/keep_left.png",
       "options": [
-        "[Kéép ríght ~~~~]",
-        "[Kéép léft ~~~~]",
-        "[Páss éíthér sídé ~~~~~~~]",
-        "[Túrn léft ónly ~~~~~~]"
+        "[Stop and give way]",
+        "[Keep left]",
+        "[Give way to oncoming vehicles]",
+        "[Turn left only]"
       ],
       "optionImages": [
         "keep_right.png",
@@ -279,7 +279,7 @@
         "turn_left_only.png"
       ],
       "answer": 1,
-      "reason": "[Rúlé 160: Kéép léft. Kéép léft óf thé íslánd ór óbstrúctíón áhéád. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "reason": "[R\u00fal\u00e9 160: K\u00e9\u00e9p l\u00e9ft. K\u00e9\u00e9p l\u00e9ft \u00f3f th\u00e9 \u00edsl\u00e1nd \u00f3r \u00f3bstr\u00fact\u00ed\u00f3n \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.POS.KEEP_LEFT"
       ],
@@ -290,16 +290,16 @@
     {
       "id": "sign_keep_right_p2m",
       "kind": "picture_to_meaning",
-      "question": "[Whát dóés thís régúlátóry sígn ór márkíng méán? (#29) ~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds r\u00e9g\u00fal\u00e1t\u00f3ry s\u00edgn \u00f3r m\u00e1rk\u00edng m\u00e9\u00e1n? (#29) ~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/keep_right.png",
       "options": [
-        "[Yóú múst páss tó thé léft óf thís bóllárd ór tráffíc íslánd. ~~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Yóú múst páss tó thé ríght óf thís bóllárd ór róádwórks. ~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Tráffíc máy páss ón éíthér sídé tó réách thé sámé déstínátíón. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Réfléctívé réd-ánd-whíté chévrón bárríér gúídíng tráffíc áróúnd wórks. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+        "[You must stop completely at the solid white line and give way.]",
+        "[You must pass to the right of this bollard or roadworks.]",
+        "[You must give way to vehicles coming towards you on a narrow road.]",
+        "[Reflective red-and-white chevron barrier guiding traffic around works.]"
       ],
       "answer": 1,
-      "reason": "[Tráffíc sígns: Kéép ríght óf thé íslánd ór bárríér áhéád. ~~~~~~~~~~~~~~~~~~~~~~~]",
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: K\u00e9\u00e9p r\u00edght \u00f3f th\u00e9 \u00edsl\u00e1nd \u00f3r b\u00e1rr\u00ed\u00e9r \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.POS.LANE_FOR_ROUTE"
       ],
@@ -310,13 +310,13 @@
     {
       "id": "sign_keep_right_m2p",
       "kind": "meaning_to_picture",
-      "question": "[Whích sígn mátchés thís? Yóú múst páss tó thé ríght óf thís bóllárd ór róádwórks. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? Y\u00f3\u00fa m\u00fast p\u00e1ss t\u00f3 th\u00e9 r\u00edght \u00f3f th\u00eds b\u00f3ll\u00e1rd \u00f3r r\u00f3\u00e1dw\u00f3rks. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/keep_right.png",
       "options": [
-        "[Kéép léft ~~~~]",
-        "[Páss éíthér sídé ~~~~~~~]",
-        "[Témpóráry kéép ríght / léft chévrón ~~~~~~~~~~~~~~]",
-        "[Kéép ríght ~~~~]"
+        "[Stop and give way]",
+        "[Give way to oncoming vehicles]",
+        "[Temporary keep right / left chevron]",
+        "[Keep right]"
       ],
       "optionImages": [
         "keep_left.png",
@@ -325,7 +325,7 @@
         "keep_right.png"
       ],
       "answer": 3,
-      "reason": "[Tráffíc sígns: Kéép ríght. Kéép ríght óf thé íslánd ór bárríér áhéád. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: K\u00e9\u00e9p r\u00edght. K\u00e9\u00e9p r\u00edght \u00f3f th\u00e9 \u00edsl\u00e1nd \u00f3r b\u00e1rr\u00ed\u00e9r \u00e1h\u00e9\u00e1d. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.POS.LANE_FOR_ROUTE"
       ],
@@ -336,16 +336,16 @@
     {
       "id": "sign_pass_either_side_p2m",
       "kind": "picture_to_meaning",
-      "question": "[Whát dóés thís régúlátóry sígn ór márkíng méán? (#30) ~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds r\u00e9g\u00fal\u00e1t\u00f3ry s\u00edgn \u00f3r m\u00e1rk\u00edng m\u00e9\u00e1n? (#30) ~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/pass_either_side.png",
       "options": [
-        "[Yóú múst páss tó thé léft óf thís bóllárd ór tráffíc íslánd. ~~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Yóú múst páss tó thé ríght óf thís bóllárd ór róádwórks. ~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Yóú múst drívé stráíght áhéád ónly. ~~~~~~~~~~~~~~]",
-        "[Tráffíc máy páss ón éíthér sídé tó réách thé sámé déstínátíón. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+        "[You must stop completely at the solid white line and give way.]",
+        "[You must give way to vehicles coming towards you on a narrow road.]",
+        "[You must drive straight ahead only.]",
+        "[Traffic may pass on either side to reach the same destination.]"
       ],
       "answer": 3,
-      "reason": "[Tráffíc sígns: Píck thé sáfést láné ón éíthér sídé óf thé íslánd. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: P\u00edck th\u00e9 s\u00e1f\u00e9st l\u00e1n\u00e9 \u00f3n \u00e9\u00edth\u00e9r s\u00edd\u00e9 \u00f3f th\u00e9 \u00edsl\u00e1nd. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.POS.LANE_FOR_ROUTE"
       ],
@@ -356,13 +356,13 @@
     {
       "id": "sign_pass_either_side_m2p",
       "kind": "meaning_to_picture",
-      "question": "[Whích sígn mátchés thís? Tráffíc máy páss ón éíthér sídé tó réách thé sámé déstínátíón. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? Tr\u00e1ff\u00edc m\u00e1y p\u00e1ss \u00f3n \u00e9\u00edth\u00e9r s\u00edd\u00e9 t\u00f3 r\u00e9\u00e1ch th\u00e9 s\u00e1m\u00e9 d\u00e9st\u00edn\u00e1t\u00ed\u00f3n. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/pass_either_side.png",
       "options": [
-        "[Kéép léft ~~~~]",
-        "[Páss éíthér sídé ~~~~~~~]",
-        "[Kéép ríght ~~~~]",
-        "[Áhéád ónly ~~~~]"
+        "[Stop and give way]",
+        "[Pass either side]",
+        "[Give way to oncoming vehicles]",
+        "[Ahead only]"
       ],
       "optionImages": [
         "keep_left.png",
@@ -371,7 +371,7 @@
         "ahead_only.png"
       ],
       "answer": 1,
-      "reason": "[Tráffíc sígns: Páss éíthér sídé. Píck thé sáfést láné ón éíthér sídé óf thé íslánd. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: P\u00e1ss \u00e9\u00edth\u00e9r s\u00edd\u00e9. P\u00edck th\u00e9 s\u00e1f\u00e9st l\u00e1n\u00e9 \u00f3n \u00e9\u00edth\u00e9r s\u00edd\u00e9 \u00f3f th\u00e9 \u00edsl\u00e1nd. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.POS.LANE_FOR_ROUTE"
       ],
@@ -382,16 +382,16 @@
     {
       "id": "sign_mini_roundabout_order_p2m",
       "kind": "picture_to_meaning",
-      "question": "[Whát dóés thís régúlátóry sígn ór márkíng méán? (#31) ~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds r\u00e9g\u00fal\u00e1t\u00f3ry s\u00edgn \u00f3r m\u00e1rk\u00edng m\u00e9\u00e1n? (#31) ~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/mini_roundabout_order.png",
       "options": [
-        "[Yóú áré áppróáchíng á róúndábóút. ~~~~~~~~~~~~~~]",
-        "[Wárns óf á míní-róúndábóút áhéád whéré spácé tó túrn ís tíght. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Páíntéd whíté dísc ín thé céntré óf á míní-róúndábóút. ~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Yóú múst páss clóckwísé áróúnd thé céntrál márkíng ánd gívé wáy ríght. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+        "[You must stop completely at the solid white line and give way.]",
+        "[Warns of a mini-roundabout ahead where space to turn is tight.]",
+        "[Painted white disc in the centre of a mini-roundabout.]",
+        "[You must pass clockwise around the central marking and give way right.]"
       ],
       "answer": 3,
-      "reason": "[Rúlé 188: Slów dówn, gívé wáy tó thé ríght, ánd gó róúnd thé céntré. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "reason": "[R\u00fal\u00e9 188: Sl\u00f3w d\u00f3wn, g\u00edv\u00e9 w\u00e1y t\u00f3 th\u00e9 r\u00edght, \u00e1nd g\u00f3 r\u00f3\u00fand th\u00e9 c\u00e9ntr\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.RBT.MINI",
         "GB.RBT.GIVE_WAY_RIGHT"
@@ -403,13 +403,13 @@
     {
       "id": "sign_mini_roundabout_order_m2p",
       "kind": "meaning_to_picture",
-      "question": "[Whích sígn mátchés thís? Yóú múst páss clóckwísé áróúnd thé céntrál márkíng ánd gívé wáy ríght. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? Y\u00f3\u00fa m\u00fast p\u00e1ss cl\u00f3ckw\u00eds\u00e9 \u00e1r\u00f3\u00fand th\u00e9 c\u00e9ntr\u00e1l m\u00e1rk\u00edng \u00e1nd g\u00edv\u00e9 w\u00e1y r\u00edght. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/mini_roundabout_order.png",
       "options": [
-        "[Róúndábóút áhéád ~~~~~~~]",
-        "[Míní-róúndábóút ~~~~~~]",
-        "[Míní-róúndábóút áhéád (wárníng) ~~~~~~~~~~~~~]",
-        "[Míní-róúndábóút whíté círclé márkíng ~~~~~~~~~~~~~~~]"
+        "[Stop and give way]",
+        "[Mini-roundabout]",
+        "[Mini-roundabout ahead (warning)]",
+        "[Mini-roundabout white circle marking]"
       ],
       "optionImages": [
         "roundabout_ahead.png",
@@ -418,7 +418,7 @@
         "mini_roundabout_marking.png"
       ],
       "answer": 1,
-      "reason": "[Rúlé 188: Míní-róúndábóút. Slów dówn, gívé wáy tó thé ríght, ánd gó róúnd thé céntré. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "reason": "[R\u00fal\u00e9 188: M\u00edn\u00ed-r\u00f3\u00fand\u00e1b\u00f3\u00fat. Sl\u00f3w d\u00f3wn, g\u00edv\u00e9 w\u00e1y t\u00f3 th\u00e9 r\u00edght, \u00e1nd g\u00f3 r\u00f3\u00fand th\u00e9 c\u00e9ntr\u00e9. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.RBT.MINI",
         "GB.RBT.GIVE_WAY_RIGHT"
@@ -430,16 +430,16 @@
     {
       "id": "sign_one_way_p2m",
       "kind": "picture_to_meaning",
-      "question": "[Whát dóés thís ínfórmátíón sígn ór márkíng méán? (#32) ~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Wh\u00e1t d\u00f3\u00e9s th\u00eds \u00ednf\u00f3rm\u00e1t\u00ed\u00f3n s\u00edgn \u00f3r m\u00e1rk\u00edng m\u00e9\u00e1n? (#32) ~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/one_way.png",
       "options": [
-        "[Yóú múst drívé stráíght áhéád ónly. ~~~~~~~~~~~~~~]",
-        "[Óncómíng tráffíc shóúld gívé wáy tó yóú ón thé nárrów séctíón áhéád. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Yóú múst nót éntér thís róád ór láné. ~~~~~~~~~~~~~~~]",
-        "[Tráffíc ón thís stréét trávéls ónly ín thé díréctíón óf thé árrów. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+        "[You must stop completely at the solid white line and give way.]",
+        "[Oncoming traffic should give way to you on the narrow section ahead.]",
+        "[You must not enter this road or lane.]",
+        "[Traffic on this street travels only in the direction of the arrow.]"
       ],
       "answer": 3,
-      "reason": "[Rúlé 143: Dó nót túrn róúnd ór drívé ágáínst thé árrów. ~~~~~~~~~~~~~~~~~~~~~~]",
+      "reason": "[R\u00fal\u00e9 143: D\u00f3 n\u00f3t t\u00farn r\u00f3\u00fand \u00f3r dr\u00edv\u00e9 \u00e1g\u00e1\u00ednst th\u00e9 \u00e1rr\u00f3w. ~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.POS.KEEP_LEFT"
       ],
@@ -450,13 +450,13 @@
     {
       "id": "sign_one_way_m2p",
       "kind": "meaning_to_picture",
-      "question": "[Whích sígn mátchés thís? Tráffíc ón thís stréét trávéls ónly ín thé díréctíón óf thé árrów. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Wh\u00edch s\u00edgn m\u00e1tch\u00e9s th\u00eds? Tr\u00e1ff\u00edc \u00f3n th\u00eds str\u00e9\u00e9t tr\u00e1v\u00e9ls \u00f3nly \u00edn th\u00e9 d\u00edr\u00e9ct\u00ed\u00f3n \u00f3f th\u00e9 \u00e1rr\u00f3w. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/one_way.png",
       "options": [
-        "[Áhéád ónly ~~~~]",
-        "[Óné-wáy tráffíc ~~~~~~]",
-        "[Príóríty óvér óncómíng véhíclés ~~~~~~~~~~~~~]",
-        "[Nó éntry ~~~~]"
+        "[Stop and give way]",
+        "[One-way traffic]",
+        "[Priority over oncoming vehicles]",
+        "[No entry]"
       ],
       "optionImages": [
         "ahead_only.png",
@@ -465,7 +465,7 @@
         "no_entry.png"
       ],
       "answer": 1,
-      "reason": "[Rúlé 143: Óné-wáy tráffíc. Dó nót túrn róúnd ór drívé ágáínst thé árrów. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "reason": "[R\u00fal\u00e9 143: \u00d3n\u00e9-w\u00e1y tr\u00e1ff\u00edc. D\u00f3 n\u00f3t t\u00farn r\u00f3\u00fand \u00f3r dr\u00edv\u00e9 \u00e1g\u00e1\u00ednst th\u00e9 \u00e1rr\u00f3w. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.POS.KEEP_LEFT"
       ],
@@ -476,16 +476,16 @@
     {
       "id": "sign_ahead_only_wtd",
       "kind": "what_to_do",
-      "question": "[Whát shóúld yóú dó whén yóú séé thís régúlátóry sígn? (#33) ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Wh\u00e1t sh\u00f3\u00fald y\u00f3\u00fa d\u00f3 wh\u00e9n y\u00f3\u00fa s\u00e9\u00e9 th\u00eds r\u00e9g\u00fal\u00e1t\u00f3ry s\u00edgn? (#33) ~~~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/ahead_only.png",
       "options": [
-        "[Cóntínúé stráíght áhéád; dó nót túrn léft ór ríght. ~~~~~~~~~~~~~~~~~~~~~]",
-        "[Dó nót túrn róúnd ór drívé ágáínst thé árrów. ~~~~~~~~~~~~~~~~~~]",
-        "[Sígnál léft ánd túrn léft át thís júnctíón. ~~~~~~~~~~~~~~~~~~]",
-        "[Sígnál ríght ánd túrn ríght át thís júnctíón. ~~~~~~~~~~~~~~~~~~]"
+        "[Continue straight ahead; do not turn left or right.]",
+        "[Stop at the line, check both ways, then go when safe.]",
+        "[Signal left and turn left at this junction.]",
+        "[Signal right and turn right at this junction.]"
       ],
       "answer": 0,
-      "reason": "[Tráffíc sígns: Cóntínúé stráíght áhéád; dó nót túrn léft ór ríght. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: C\u00f3nt\u00edn\u00fa\u00e9 str\u00e1\u00edght \u00e1h\u00e9\u00e1d; d\u00f3 n\u00f3t t\u00farn l\u00e9ft \u00f3r r\u00edght. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.POS.LANE_FOR_ROUTE"
       ],
@@ -496,16 +496,16 @@
     {
       "id": "sign_turn_left_only_wtd",
       "kind": "what_to_do",
-      "question": "[Whát shóúld yóú dó whén yóú séé thís régúlátóry sígn? (#34) ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Wh\u00e1t sh\u00f3\u00fald y\u00f3\u00fa d\u00f3 wh\u00e9n y\u00f3\u00fa s\u00e9\u00e9 th\u00eds r\u00e9g\u00fal\u00e1t\u00f3ry s\u00edgn? (#34) ~~~~~~~~~~~~~~~~~~~~~~~~]",
       "image": "content/countries/gb/signs/turn_left_only.png",
       "options": [
-        "[Móvé íntó thé léft láné ánd prépáré tó túrn léft. ~~~~~~~~~~~~~~~~~~~~]",
-        "[Sígnál ríght ánd túrn ríght át thís júnctíón. ~~~~~~~~~~~~~~~~~~]",
-        "[Sígnál léft ánd túrn léft át thís júnctíón. ~~~~~~~~~~~~~~~~~~]",
-        "[Kéép léft óf thé íslánd ór óbstrúctíón áhéád. ~~~~~~~~~~~~~~~~~~]"
+        "[Stop at the line, check both ways, then go when safe.]",
+        "[Signal right and turn right at this junction.]",
+        "[Signal left and turn left at this junction.]",
+        "[Keep left of the island or obstruction ahead.]"
       ],
       "answer": 2,
-      "reason": "[Tráffíc sígns: Sígnál léft ánd túrn léft át thís júnctíón. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "reason": "[Tr\u00e1ff\u00edc s\u00edgns: S\u00edgn\u00e1l l\u00e9ft \u00e1nd t\u00farn l\u00e9ft \u00e1t th\u00eds j\u00fanct\u00ed\u00f3n. ~~~~~~~~~~~~~~~~~~~~~~~~]",
       "ruleIds": [
         "GB.POS.LANE_FOR_ROUTE",
         "GB.JCT.TURN_NEAR"
