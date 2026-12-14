@@ -5,300 +5,212 @@
   "timeLimitMinutes": 57,
   "questions": [
     {
-      "id": "m15_vehi_01_2",
-      "rule": "GB.LOAD.OVERHANG",
-      "category": "vehicle_loading",
-      "topic": "vehicle_loading",
-      "question": "Before driving with a loaded roof rack or boot, what must you check?",
+      "id": "m15_pic_01",
+      "rule": "GB.RUR.LEVEL_CROSSING",
+      "category": "road_and_traffic_signs",
+      "topic": "road_and_traffic_signs",
+      "question": "Mock test 15: What instruction or warning does this sign (Electrified railway overhead cable) give?",
       "options": [
-        "Load is securely tied, within weight limits, and does not block lights or view",
-        "Only that the colour matches the car",
-        "That the rear number plate is covered",
-        "That tyres are deflated by half"
+        "Expect vehicles turning in or out of the side road.",
+        "Never exceed the safe height limit shown on the plate.",
+        "Stop at the line, check both ways, then go when safe.",
+        "Drivers of horse-drawn vehicles must take another route."
+      ],
+      "answer": 1,
+      "explain": "Rule 299: Electrified railway overhead cable — Warns of live high-voltage overhead railway wires across the crossing.",
+      "hint": "Look at the sign shape, colour, and symbol to judge its meaning.",
+      "hcRule": "299",
+      "difficulty": 1,
+      "signId": "overhead_cable_plate",
+      "image": "content/countries/gb/signs/overhead_cable_plate.png"
+    },
+    {
+      "id": "m15_pic_10",
+      "rule": "GB.SPD.NATIONAL_LIMIT",
+      "category": "motorway_rules",
+      "topic": "motorway_rules",
+      "question": "Mock test 15: Which traffic sign shows 'The temporary motorway speed limit or hazard warning ends here.'?",
+      "options": [
+        "White Keep Clear road marking",
+        "Motorway restriction ends (END)",
+        "Road hump or humps ahead",
+        "Diversion route direction arrow"
+      ],
+      "answer": 1,
+      "explain": "Rule 257: Motorway restriction ends (END) — Return to the normal national speed limit when safe.",
+      "hint": "Look at the sign shape, colour, and symbol to judge its meaning.",
+      "hcRule": "257",
+      "difficulty": 2,
+      "signId": "mwy_matrix_end",
+      "image": "content/countries/gb/signs/mwy_matrix_end.png"
+    },
+    {
+      "id": "r112_inc_04",
+      "rule": "GB.INC.MWY_LEAVE_CAR",
+      "category": "incidents_and_emergencies",
+      "topic": "incidents_and_emergencies",
+      "question": "After stopping on a motorway hard shoulder, what should everyone do?",
+      "options": [
+        "Leave the car by the left doors and wait behind the barrier",
+        "Stand on the carriageway waving",
+        "Sit on the boot",
+        "Stay inside with seatbelts on"
       ],
       "answer": 0,
-      "explain": "Rule 89 & 98: Secure loads safely without overloading or hiding lights.",
-      "hint": "Apply Highway Code Rule 98 to this situation.",
-      "hcRule": "98",
+      "explain": "Rule 275: Exit on the left and wait well away behind the safety barrier.",
+      "hint": "Think where to move off the road and wait safely out of traffic.",
+      "hcRule": "275",
       "difficulty": 1
     },
     {
-      "id": "s16_q08",
-      "rule": "GB.VRU.CYCLE_LANE_SOLID",
+      "id": "s24_q05",
+      "rule": "GB.OVT.UNSAFE_PLACE",
       "category": "road_and_traffic_signs",
       "topic": "road_and_traffic_signs",
-      "question": "Which sign matches this? Route reserved strictly for pedal cyclists.",
+      "question": "What does this road markings sign or marking mean? (#234)",
       "options": [
-        "No cycling",
-        "Route for pedal cycles only",
-        "Segregated cycle and pedestrian route",
-        "Shared cycle and pedestrian route"
-      ],
-      "answer": 1,
-      "explain": "Traffic signs: Route for pedal cycles only. Do not drive motor vehicles onto a cycles-only path.",
-      "hint": "Apply Highway Code Rule Traffic signs to this situation.",
-      "hcRule": "Traffic signs",
-      "difficulty": 1,
-      "signId": "cycles_only",
-      "image": "content/countries/gb/signs/cycles_only.png"
-    },
-    {
-      "id": "m15_safe_03_2",
-      "rule": "GB.GAP.STOP_DIST",
-      "category": "safety_margins",
-      "topic": "safety_margins",
-      "question": "At 40 mph on a dry road, what is the typical overall stopping distance?",
-      "options": [
-        "53 metres (175 feet)",
-        "73 metres (240 feet)",
-        "36 metres (118 feet)",
-        "23 metres (75 feet)"
+        "V-shaped white chevrons separating lanes going in the same direction.",
+        "Solid white line on your side, broken line on the other side.",
+        "White diagonal stripes inside a broken white border.",
+        "White diagonal stripes inside a solid white border."
       ],
       "answer": 2,
-      "explain": "Rule 126: Typical stopping distance at 40 mph is 36 metres.",
-      "hint": "Apply Highway Code Rule 126 to this situation.",
+      "explain": "Rule 130: Do not enter unless necessary and only when it is safe.",
+      "hint": "Look at the sign shape, colour, and symbol to judge its meaning.",
+      "hcRule": "Rule 130",
+      "difficulty": 2,
+      "signId": "hatched_broken_border",
+      "image": "content/countries/gb/signs/hatched_broken_border.png"
+    },
+    {
+      "id": "s16_q36",
+      "rule": "GB.HC.RULE_119",
+      "category": "vehicle_handling",
+      "topic": "vehicle_handling",
+      "question": "If the rear of your car starts to skid, what should you do?",
+      "options": [
+        "Press the accelerator flat",
+        "Ease off the brake or power and steer gently into the direction of the skid",
+        "Brake as hard as possible and turn the other way",
+        "Pull the handbrake up"
+      ],
+      "answer": 1,
+      "explain": "Rule 119: Ease off and steer gently into the skid.",
+      "hint": "Consider smooth pedal and steering control to help tyres regain grip.",
+      "hcRule": "119",
+      "difficulty": 2
+    },
+    {
+      "id": "s23_q03",
+      "rule": "GB.POS.KEEP_LEFT",
+      "category": "road_and_traffic_signs",
+      "topic": "road_and_traffic_signs",
+      "question": "What does this road markings sign or marking mean? (#85)",
+      "options": [
+        "Stopping, parking, or loading is banned on this red route.",
+        "Red route: no stopping during the hours shown on nearby signs.",
+        "No waiting or parking at any time, day or night.",
+        "Red route: no stopping, waiting, or loading at any time."
+      ],
+      "answer": 3,
+      "explain": "Rule 240: Keep moving; never stop on double red lines.",
+      "hint": "Look at the sign shape, colour, and symbol to judge its meaning.",
+      "hcRule": "Rule 240",
+      "difficulty": 2,
+      "signId": "double_red_lines",
+      "image": "content/countries/gb/signs/double_red_lines.png"
+    },
+    {
+      "id": "s21_q01",
+      "rule": "GB.OVT.UNSAFE_PLACE",
+      "category": "road_and_traffic_signs",
+      "topic": "road_and_traffic_signs",
+      "question": "What does this vehicle markings sign or marking mean? (#323)",
+      "options": [
+        "Red and yellow reflective markers on the back of long lorries or trailers.",
+        "Vehicles wider than 6 feet 6 inches (including mirrors) must not enter.",
+        "Amber flashing beacon on slow-moving, recovery, or road-works vehicles.",
+        "Red-and-white projection marker or 'Wide Load' plate on large loads."
+      ],
+      "answer": 3,
+      "explain": "Vehicle markings: Follow escort instructions and hold back at narrow bends or bridges.",
+      "hint": "Look at the sign shape, colour, and symbol to judge its meaning.",
+      "hcRule": "Vehicle markings",
+      "difficulty": 3,
+      "signId": "abnormal_load_marker",
+      "image": "content/countries/gb/signs/abnormal_load_marker.png"
+    },
+    {
+      "id": "qb_st_16_2",
+      "rule": "GB.SIG.TIMELY",
+      "category": "rules_of_the_road",
+      "topic": "rules_of_the_road",
+      "question": "Why should you check your mirrors before signalling?",
+      "options": [
+        "Because indicators need mirrors to work",
+        "Only at night",
+        "To see how your signal will affect traffic behind and beside you",
+        "To check your hair"
+      ],
+      "answer": 2,
+      "explain": "Rule 103: Mirrors, Signal, Manoeuvre keeps everyone informed before you act.",
+      "hint": "Consider when to signal so others have time to react without confusion.",
+      "hcRule": "103",
+      "difficulty": 1
+    },
+    {
+      "id": "s22_q17",
+      "rule": "GB.OVT.PARKED_GIVE_WAY",
+      "category": "hazard_awareness",
+      "topic": "hazard_awareness",
+      "question": "If a driver behind has already started overtaking you, what must you do?",
+      "options": [
+        "Speed up to race them",
+        "Flash your hazard lights",
+        "Hold back and let them pass instead of pulling out",
+        "Pull out quickly to block them"
+      ],
+      "answer": 2,
+      "explain": "Rule 162: Check no one behind is starting to overtake you.",
+      "hint": "Think whether you can see far enough ahead to pass safely.",
+      "hcRule": "162",
+      "difficulty": 2
+    },
+    {
+      "id": "s22_q22",
+      "rule": "GB.GAP.TWO_SECOND",
+      "category": "safety_margins",
+      "topic": "safety_margins",
+      "question": "What is the overall stopping distance at 50 mph on a dry road?",
+      "options": [
+        "73 metres",
+        "36 metres",
+        "53 metres",
+        "96 metres"
+      ],
+      "answer": 2,
+      "explain": "Rule 126: At 50 mph, 15 m thinking plus 38 m braking equals 53 metres.",
+      "hint": "Think about the safe time gap in dry weather at normal speed.",
       "hcRule": "126",
       "difficulty": 2
     },
     {
-      "id": "s17_q26",
-      "rule": "GB.HC.RULE_281",
-      "category": "incidents_and_emergencies",
-      "topic": "incidents_accidents_emergencies",
-      "question": "When approaching emergency vehicles stopped at an incident, what should you do?",
+      "id": "m14_docu_02",
+      "rule": "GB.DOC.SORN",
+      "category": "documents",
+      "topic": "documents",
+      "question": "If your car is declared off the road with a SORN, where must it be kept?",
       "options": [
-        "Slow down, keep well clear, and watch for people working in the road",
-        "Keep at 70 mph right past them",
-        "Stop alongside to ask questions",
-        "Sound your horn"
+        "In a supermarket car park",
+        "On a grass verge beside a main road",
+        "Off public roads, such as in a private garage or driveway",
+        "Parked on a quiet residential street"
       ],
-      "answer": 0,
-      "explain": "Rule 281: Take extra care and obey signals near incident vehicles.",
-      "hint": "Apply Highway Code Rule 281 to this situation.",
-      "hcRule": "281",
+      "answer": 2,
+      "explain": "Annex 3: A SORN vehicle must not be kept or driven on public roads.",
+      "hint": "Think about the legal checks every driver and car must meet.",
+      "hcRule": "A3",
       "difficulty": 2
-    },
-    {
-      "id": "s19_q44",
-      "rule": "GB.DRV.DRINK_DRUGS",
-      "category": "attitude",
-      "topic": "attitude",
-      "question": "What is the safest rule about alcohol when you plan to drive?",
-      "options": [
-        "Drink strong coffee before setting off",
-        "Do not drink any alcohol at all",
-        "Drink only with a meal",
-        "Wait 30 minutes after one drink"
-      ],
-      "answer": 1,
-      "explain": "Rule 95: Do not drink and drive.",
-      "hint": "Apply Highway Code Rule 95 to this situation.",
-      "hcRule": "95",
-      "difficulty": 3
-    },
-    {
-      "id": "s16_q06",
-      "rule": "GB.VRU.CYCLE_LANE_SOLID",
-      "category": "road_and_traffic_signs",
-      "topic": "road_and_traffic_signs",
-      "question": "Which sign matches this? Lane reserved for pedal cyclists; a solid white line marks the edge.",
-      "options": [
-        "Solid white cycle lane line",
-        "Route for pedal cycles only",
-        "Mandatory cycle lane",
-        "Shared cycle and pedestrian route"
-      ],
-      "answer": 2,
-      "explain": "Rule 140: Mandatory cycle lane. Do not drive or park in a mandatory cycle lane.",
-      "hint": "Think about Highway Code Rule 140 and how it keeps road users safe.",
-      "hcRule": "Rule 140",
-      "difficulty": 1,
-      "signId": "cycle_lane",
-      "image": "content/countries/gb/signs/cycle_lane.png"
-    },
-    {
-      "id": "m11_othe_01",
-      "rule": "GB.BUS.PULLING_OUT",
-      "category": "other_types_of_vehicle",
-      "topic": "other_types_of_vehicle",
-      "question": "A bus ahead at a bus stop signals right to pull out into your lane. What should you do?",
-      "options": [
-        "Speed up to get past before it moves",
-        "Sound your horn",
-        "Overtake on the pavement",
-        "Give way and let the bus pull out if it is safe to do so"
-      ],
-      "answer": 3,
-      "explain": "Rule 223: Give priority to buses pulling out from stops when safe.",
-      "hint": "Apply Highway Code Rule 223 to this situation.",
-      "hcRule": "223",
-      "difficulty": 1
-    },
-    {
-      "id": "qb_blh_5",
-      "rule": "GB.BUS.LANE_HOURS",
-      "category": "rules_of_the_road",
-      "topic": "rules_of_the_road",
-      "question": "When may you cross a bus lane to turn left?",
-      "options": [
-        "Only where the solid line becomes broken near the turn",
-        "Anywhere along the street",
-        "100 metres early",
-        "Never"
-      ],
-      "answer": 0,
-      "explain": "Rule 141: Wait for the broken white line before moving left to turn.",
-      "hint": "Apply Highway Code Rule 141 to this situation.",
-      "hcRule": "141",
-      "difficulty": 1
-    },
-    {
-      "id": "m15_vuln_01",
-      "rule": "GB.VRU.ANIMALS",
-      "category": "vulnerable_road_users",
-      "topic": "vulnerable_road_users",
-      "question": "When approaching sheep or cattle being herded along a rural lane, what should you do?",
-      "options": [
-        "Drive slowly through the middle at 20 mph",
-        "Sound your horn to clear them",
-        "Rev your engine",
-        "Slow right down, turn off loud music, and stop if signalled"
-      ],
-      "answer": 3,
-      "explain": "Rule 214: Slow down, give animals room, and be ready to stop.",
-      "hint": "Apply Highway Code Rule 214 to this situation.",
-      "hcRule": "214",
-      "difficulty": 1
-    },
-    {
-      "id": "s22_q40",
-      "rule": "GB.POS.KEEP_LEFT",
-      "category": "safety_and_your_vehicle",
-      "topic": "safety_and_your_vehicle",
-      "question": "Why is an active front airbag dangerous for a rear-facing baby seat?",
-      "options": [
-        "It prevents the doors locking",
-        "An inflating airbag strikes the back of the baby seat with severe force",
-        "It drains the car battery",
-        "It blocks the wing mirror"
-      ],
-      "answer": 1,
-      "explain": "Rule 101: Active front airbags can seriously injure a baby in a rear-facing seat.",
-      "hint": "Apply Highway Code Rule 101 to this situation.",
-      "hcRule": "101",
-      "difficulty": 2
-    },
-    {
-      "id": "s17_q19",
-      "rule": "GB.BRK.REJOIN",
-      "category": "incidents_and_emergencies",
-      "topic": "incidents_accidents_emergencies",
-      "question": "How should you rejoin a motorway after breaking down on the hard shoulder?",
-      "options": [
-        "Build up speed on the hard shoulder, signal, check mirrors, and merge safely",
-        "Pull straight out from a standstill into lane 1",
-        "Reverse to the nearest slip road",
-        "Flash full beam and pull out immediately"
-      ],
-      "answer": 0,
-      "explain": "Rule 278: Gain speed on the hard shoulder before merging safely.",
-      "hint": "Apply Highway Code Rule 278 to this situation.",
-      "hcRule": "278",
-      "difficulty": 1
-    },
-    {
-      "id": "m11_vehi_03",
-      "rule": "GB.HND.SKID",
-      "category": "vehicle_handling",
-      "topic": "vehicle_handling",
-      "question": "If your car starts to skid on a wet bend, what should you do?",
-      "options": [
-        "Press the accelerator flat",
-        "Ease off the brake or accelerator and steer gently into the direction of the skid",
-        "Brake as hard as possible and turn away from the skid",
-        "Pull the handbrake sharply"
-      ],
-      "answer": 1,
-      "explain": "Rule 119: Ease off and steer smoothly into the skid.",
-      "hint": "Apply Highway Code Rule 119 to this situation.",
-      "hcRule": "119",
-      "difficulty": 3
-    },
-    {
-      "id": "s22_q03",
-      "rule": "GB.POS.LANE_FOR_ROUTE",
-      "category": "road_and_traffic_signs",
-      "topic": "road_and_traffic_signs",
-      "question": "What does this direction and motorway sign or marking mean? (#285)",
-      "options": [
-        "Directs traffic onto a town or city ring road.",
-        "Car park outside the town centre with bus or tram links.",
-        "Points towards the main town or city centre.",
-        "You are entering a Clean Air, ULEZ, or Congestion Charge zone."
-      ],
-      "answer": 2,
-      "explain": "Traffic signs: Expect lower speed limits, bus lanes, and crossings ahead.",
-      "hint": "Apply Highway Code Rule Traffic signs to this situation.",
-      "hcRule": "Traffic signs",
-      "difficulty": 1,
-      "signId": "city_centre_sign",
-      "image": "content/countries/gb/signs/city_centre_sign.png"
-    },
-    {
-      "id": "s22_q05",
-      "rule": "GB.POS.KEEP_LEFT",
-      "category": "road_and_traffic_signs",
-      "topic": "road_and_traffic_signs",
-      "question": "What does this regulatory sign or marking mean? (#77)",
-      "options": [
-        "The 20 mph zone ends here and a higher limit starts.",
-        "You are entering an area where all kerbside waiting is controlled.",
-        "The pedestrian zone restrictions end here.",
-        "The controlled parking zone rules end at this sign."
-      ],
-      "answer": 3,
-      "explain": "Traffic signs: Standard local kerbside markings apply beyond this point.",
-      "hint": "Apply Highway Code Rule Traffic signs to this situation.",
-      "hcRule": "Traffic signs",
-      "difficulty": 2,
-      "signId": "cpz_end",
-      "image": "content/countries/gb/signs/cpz_end.png"
-    },
-    {
-      "id": "s20_q48",
-      "rule": "GB.MWY.OVERTAKE_RIGHT",
-      "category": "motorway_rules",
-      "topic": "motorway_rules",
-      "question": "On which side should you normally overtake slower traffic on a motorway?",
-      "options": [
-        "On the hard shoulder",
-        "On the grass verge",
-        "On the right",
-        "On the left"
-      ],
-      "answer": 2,
-      "explain": "Rule 267: Overtake on the right on motorways.",
-      "hint": "Apply Highway Code Rule 267 to this situation.",
-      "hcRule": "267",
-      "difficulty": 3
-    },
-    {
-      "id": "m13_aler_02",
-      "rule": "GB.OBS.DAZZLE",
-      "category": "alertness",
-      "topic": "alertness",
-      "question": "Low winter sun shines straight into your eyes and hides the road ahead. What should you do?",
-      "options": [
-        "Switch on full-beam headlights",
-        "Close one eye and keep at 50 mph",
-        "Follow the bumper ahead closely",
-        "Slow down and stop safely if you cannot see clearly"
-      ],
-      "answer": 3,
-      "explain": "Rule 93: Slow down or stop safely when dazzled by sunlight.",
-      "hint": "Apply Highway Code Rule 93 to this situation.",
-      "hcRule": "93",
-      "difficulty": 1
     },
     {
       "id": "m13_pic_05",
@@ -307,18 +219,301 @@
       "topic": "road_and_traffic_signs",
       "question": "Mock test 13: What instruction or warning does this sign (Level crossing with barrier or gate ahead) give?",
       "options": [
+        "Look far ahead and be ready to slow down smoothly.",
         "Watch for amber and red lights and never zig-zag round barriers.",
         "Keep dangerous loads away from this tunnel or road.",
-        "Match speed or move right if safe to let vehicles merge.",
-        "Look far ahead and be ready to slow down smoothly."
+        "Match speed or move right if safe to let vehicles merge."
       ],
-      "answer": 0,
+      "answer": 1,
       "explain": "Rule 291: Level crossing with barrier or gate ahead — A railway level crossing with gates or barriers lies ahead.",
-      "hint": "Apply Highway Code Rule 291 to this situation.",
+      "hint": "Look at the sign shape, colour, and symbol to judge its meaning.",
       "hcRule": "291",
       "difficulty": 2,
       "signId": "lc_with_barrier",
       "image": "content/countries/gb/signs/lc_with_barrier.png"
+    },
+    {
+      "id": "s17_q09",
+      "rule": "GB.MWY.LEARNERS",
+      "category": "road_and_traffic_signs",
+      "topic": "road_and_traffic_signs",
+      "question": "What does this traffic sign or marking (Start of motorway) mean?",
+      "options": [
+        "Motorway regulations end ahead; expect slower limits or junctions.",
+        "Blue board showing the next motorway exit and destinations.",
+        "Do not drive or stop on the hard shoulder except in an emergency.",
+        "Motorway rules apply from this point: no learners (without ADI), cyclists, or walkers."
+      ],
+      "answer": 3,
+      "explain": "Rule 253: Only enter if you and your vehicle are allowed on motorways.",
+      "hint": "Look at the sign shape, colour, and symbol to judge its meaning.",
+      "hcRule": "Rule 253",
+      "difficulty": 1,
+      "signId": "motorway_start",
+      "image": "content/countries/gb/signs/motorway_start.png"
+    },
+    {
+      "id": "qb_cyc_6_2",
+      "rule": "GB.VRU.PASS_CYCLIST",
+      "category": "vulnerable_road_users",
+      "topic": "vulnerable_users",
+      "question": "Why might a cyclist wobble or swerve slightly to the right?",
+      "options": [
+        "Only to race cars",
+        "Because bikes have no brakes",
+        "To block traffic on purpose",
+        "To avoid potholes, drains, or gusts of wind"
+      ],
+      "answer": 3,
+      "explain": "Rule 163: Cyclists need space to avoid drains and road hazards.",
+      "hint": "Think how much side room keeps a cyclist safe from wobble or wind.",
+      "hcRule": "163",
+      "difficulty": 1
+    },
+    {
+      "id": "m13_othe_02",
+      "rule": "GB.OTH.TRAM_PRIO",
+      "category": "other_types_of_vehicle",
+      "topic": "other_types_of_vehicle",
+      "question": "Why do trams need longer stopping distances than cars of the same speed?",
+      "options": [
+        "Trams have no brakes on the rear",
+        "Trams always travel at 60 mph",
+        "Trams are lighter than cars",
+        "Steel wheels on steel rails have much less grip than rubber tyres"
+      ],
+      "answer": 3,
+      "explain": "Rule 305: Give trams plenty of space and priority when safe.",
+      "hint": "Think about tram rails, stopping space, and tram priority.",
+      "hcRule": "305",
+      "difficulty": 2
+    },
+    {
+      "id": "qb_gap_9_2",
+      "rule": "GB.GAP.TWO_SECOND",
+      "category": "safety_margins",
+      "topic": "speed_and_space",
+      "question": "If a large lorry is in front of you, why should you stay well back?",
+      "options": [
+        "To save screenwash",
+        "So you can see past it and its driver can see you in their mirrors",
+        "Because lorries cannot brake",
+        "To stay in its blind spot"
+      ],
+      "answer": 1,
+      "explain": "Highway Code Rule 126 helps you stay visible and see further ahead.",
+      "hint": "Think about the safe time gap in dry weather at normal speed.",
+      "hcRule": "126",
+      "difficulty": 2
+    },
+    {
+      "id": "qb_xlc_9",
+      "rule": "GB.XNG.LIGHT_CROSSINGS",
+      "category": "vulnerable_road_users",
+      "topic": "vulnerable_road_users",
+      "question": "What does a steady amber light mean at a toucan crossing?",
+      "options": [
+        "Turn left immediately",
+        "Ignore it for bikes",
+        "Stop unless stopping is unsafe",
+        "Speed up before red"
+      ],
+      "answer": 2,
+      "explain": "Rule 199: Rule 175 requires stopping on amber if safe to do so.",
+      "hint": "Think what each light stage means at a signalled pedestrian crossing.",
+      "hcRule": "199",
+      "difficulty": 2
+    },
+    {
+      "id": "s22_q40",
+      "rule": "GB.POS.KEEP_LEFT",
+      "category": "safety_and_your_vehicle",
+      "topic": "safety_and_your_vehicle",
+      "question": "Why is an active front airbag dangerous for a rear-facing baby seat?",
+      "options": [
+        "An inflating airbag strikes the back of the baby seat with severe force",
+        "It drains the car battery",
+        "It blocks the wing mirror",
+        "It prevents the doors locking"
+      ],
+      "answer": 0,
+      "explain": "Rule 101: Active front airbags can seriously injure a baby in a rear-facing seat.",
+      "hint": "Think how restraints and airbags protect occupants in a crash.",
+      "hcRule": "101",
+      "difficulty": 2
+    },
+    {
+      "id": "m15_pic_06",
+      "rule": "GB.HAZ.SIDE_ROAD_PULL_OUT",
+      "category": "hazard_awareness",
+      "topic": "hazard_awareness",
+      "question": "Mock test 15: Which traffic sign shows 'You are on the major road passing a T-junction.'?",
+      "options": [
+        "Diversion route direction arrow",
+        "T-junction with priority over right",
+        "Buses and cycles only",
+        "Road hump or humps ahead"
+      ],
+      "answer": 1,
+      "explain": "Rule 170: T-junction with priority over right — Expect vehicles turning in or out of the side road.",
+      "hint": "Look at the sign shape, colour, and symbol to judge its meaning.",
+      "hcRule": "170",
+      "difficulty": 2,
+      "signId": "t_junction_priority",
+      "image": "content/countries/gb/signs/t_junction_priority.png"
+    },
+    {
+      "id": "s21_q12",
+      "rule": "GB.POS.KEEP_LEFT",
+      "category": "road_and_traffic_signs",
+      "topic": "road_and_traffic_signs",
+      "question": "What does this traffic light signals sign or marking mean? (#191)",
+      "options": [
+        "Dedicated red, amber, and green cycle-shaped lights for cyclists.",
+        "White vertical bar lets buses go; horizontal bar means buses must stop.",
+        "Lane reserved for buses, cycles, and taxis during the times shown.",
+        "Red means stop and wait behind the white stop line."
+      ],
+      "answer": 1,
+      "explain": "Traffic signs: Car drivers obey the normal traffic lights, not the bus bar.",
+      "hint": "Look at the sign shape, colour, and symbol to judge its meaning.",
+      "hcRule": "Traffic signs",
+      "difficulty": 3,
+      "signId": "bus_signal_bar",
+      "image": "content/countries/gb/signs/bus_signal_bar.png"
+    },
+    {
+      "id": "qb_stop_13",
+      "rule": "GB.JCT.STOP_SIGN",
+      "category": "rules_of_the_road",
+      "topic": "rules_of_the_road",
+      "question": "Two cars wait at a Stop sign. The first car moves off. What must the second car do?",
+      "options": [
+        "Turn without stopping",
+        "Pull up to the solid white line and come to a full stop too",
+        "Follow straight behind the first car",
+        "Sound its horn"
+      ],
+      "answer": 1,
+      "explain": "Rule 171: Every vehicle must stop behind the solid white line before entering.",
+      "hint": "Consider what a red octagonal STOP sign requires before you move on.",
+      "hcRule": "171",
+      "difficulty": 2
+    },
+    {
+      "id": "s21_q07",
+      "rule": "GB.POS.KEEP_LEFT",
+      "category": "road_and_traffic_signs",
+      "topic": "road_and_traffic_signs",
+      "question": "What does this vehicle markings sign or marking mean? (#317)",
+      "options": [
+        "Green flashing beacon used by a doctor on an emergency call.",
+        "Amber flashing beacon on slow-moving, recovery, or road-works vehicles.",
+        "Fluorescent triangle on the back of slow farm or works vehicles.",
+        "Blue flashing lights on police, fire, ambulance, or coastguard vehicles."
+      ],
+      "answer": 1,
+      "explain": "Rule 220: Slow down and pass carefully only when safe.",
+      "hint": "Look at the sign shape, colour, and symbol to judge its meaning.",
+      "hcRule": "Rule 220",
+      "difficulty": 1,
+      "signId": "beacon_amber",
+      "image": "content/countries/gb/signs/beacon_amber.png"
+    },
+    {
+      "id": "s19_q18",
+      "rule": "GB.HC.RULE_217",
+      "category": "attitude",
+      "topic": "attitude",
+      "question": "If a learner driver stalls at traffic lights in front of you, what should you do?",
+      "options": [
+        "Wait calmly and give them room to restart",
+        "Drive onto the pavement to pass",
+        "Sound your horn immediately",
+        "Bump gently into their rear bumper"
+      ],
+      "answer": 0,
+      "explain": "Rule 217: Allow learner drivers time and space.",
+      "hint": "Think about who can supervise a learner and what plates must show.",
+      "hcRule": "217",
+      "difficulty": 1
+    },
+    {
+      "id": "qb_gap_8_2",
+      "rule": "GB.GAP.TWO_SECOND",
+      "category": "safety_margins",
+      "topic": "speed_and_space",
+      "question": "What happens to your view ahead when you leave a proper two-second gap?",
+      "options": [
+        "You can see past the vehicle ahead and spot hazards earlier",
+        "You see less of the road",
+        "Your mirrors stop working",
+        "Traffic lights turn green faster"
+      ],
+      "answer": 0,
+      "explain": "Highway Code Rule 126 notes a wider gap improves your view of road hazards.",
+      "hint": "Think about the safe time gap in dry weather at normal speed.",
+      "hcRule": "126",
+      "difficulty": 2
+    },
+    {
+      "id": "qb_xlc_3_2",
+      "rule": "GB.XNG.LIGHT_CROSSINGS",
+      "category": "vulnerable_road_users",
+      "topic": "crossings",
+      "question": "Who may use a toucan crossing?",
+      "options": [
+        "Cars and vans only",
+        "Motorcycles only",
+        "Both pedestrians and cyclists",
+        "Buses and taxis only"
+      ],
+      "answer": 2,
+      "explain": "Rule 199 explains two-can cross together: pedestrians and cyclists.",
+      "hint": "Think what each light stage means at a signalled pedestrian crossing.",
+      "hcRule": "199",
+      "difficulty": 1
+    },
+    {
+      "id": "qb_jct_tfg_2",
+      "rule": "GB.JCT.TURN_FAR_GAP",
+      "category": "rules_of_the_road",
+      "topic": "rules_of_the_road",
+      "question": "You want to turn right. An oncoming car is close. What should you do?",
+      "options": [
+        "Flash your lights and go",
+        "Reverse back",
+        "Speed up across its path",
+        "Wait behind the turn point until it passes"
+      ],
+      "answer": 3,
+      "explain": "Rule 180: Give way to oncoming traffic before turning across it.",
+      "hint": "Judge whether oncoming traffic can pass without slowing down for your turn.",
+      "hcRule": "180",
+      "difficulty": 1,
+      "whyNot": [
+        "This breaks the UK priority or road-position rule.",
+        "Speeding up here reduces your time to react safely.",
+        "This breaks the UK priority or road-position rule."
+      ]
+    },
+    {
+      "id": "s17_q50",
+      "rule": "GB.HC.RULE_147",
+      "category": "attitude",
+      "topic": "attitude",
+      "question": "Why should you avoid racing or forcing your way into a gap?",
+      "options": [
+        "It uses less fuel",
+        "It is required at roundabouts",
+        "It raises crash risk and stresses other road users",
+        "It wears out the handbrake"
+      ],
+      "answer": 2,
+      "explain": "Rule 147: Drive calmly and courteously.",
+      "hint": "Choose the calm, patient option that avoids conflict on the road.",
+      "hcRule": "147",
+      "difficulty": 3
     },
     {
       "id": "s21_q05",
@@ -327,612 +522,432 @@
       "topic": "road_and_traffic_signs",
       "question": "What does this road markings sign or marking mean? (#221)",
       "options": [
-        "Dedicated red, amber, and green cycle-shaped lights for cyclists.",
-        "Cycle box between two white stop lines at traffic lights.",
         "Solid white line marking a mandatory cycle lane.",
-        "Solid white line across your lane at traffic lights or crossings."
+        "Solid white line across your lane at traffic lights or crossings.",
+        "Dedicated red, amber, and green cycle-shaped lights for cyclists.",
+        "Cycle box between two white stop lines at traffic lights."
       ],
-      "answer": 1,
+      "answer": 3,
       "explain": "Rule 178: Stop at the first line if red; never stop inside the cycle box.",
-      "hint": "Think about Highway Code Rule 178 and how it keeps road users safe.",
+      "hint": "Look at the sign shape, colour, and symbol to judge its meaning.",
       "hcRule": "Rule 178",
       "difficulty": 1,
       "signId": "asl_cycle_box",
       "image": "content/countries/gb/signs/asl_cycle_box.png"
     },
     {
-      "id": "qb_zeb_9",
-      "rule": "GB.XNG.ZEBRA",
-      "category": "vulnerable_road_users",
-      "topic": "vulnerable_road_users",
-      "question": "What lights warn you of a zebra crossing?",
+      "id": "qb_szc_9",
+      "rule": "GB.SPD.ZONE_CHANGE",
+      "category": "safety_margins",
+      "topic": "safety_margins",
+      "question": "When entering a village with 30 mph signs, when do you hit 30 mph?",
       "options": [
-        "Flashing amber Belisha beacons on black-and-white poles",
-        "Red and green traffic lights",
-        "Blue flashing beacons",
-        "Yellow diamonds"
+        "At or before the sign",
+        "At the village shop",
+        "After the first bend",
+        "Once street lights end"
       ],
       "answer": 0,
-      "explain": "Rule 195: Belisha beacons mark zebra crossings; watch for pedestrians waiting.",
-      "hint": "Apply Highway Code Rule 195 to this situation.",
-      "hcRule": "195",
-      "difficulty": 1
-    },
-    {
-      "id": "m14_vehi_01_2",
-      "rule": "GB.LOAD.SNAKE",
-      "category": "vehicle_loading",
-      "topic": "vehicle_loading",
-      "question": "If a towed caravan or trailer starts to sway ('snake') from side to side at 55 mph, what should you do?",
-      "options": [
-        "Stamp hard on the brake pedal",
-        "Steer rapidly left and right",
-        "Ease off the accelerator gently and hold the steering steady; do NOT brake harshly",
-        "Accelerate hard to pull it straight"
-      ],
-      "answer": 2,
-      "explain": "Rule 98: Ease off smoothly and do not brake sharply if a trailer snakes.",
-      "hint": "Apply Highway Code Rule 98 to this situation.",
-      "hcRule": "98",
-      "difficulty": 3
-    },
-    {
-      "id": "qb_rbt_sl_15_2",
-      "rule": "GB.RBT.STAY_IN_LANE",
-      "category": "rules_of_the_road",
-      "topic": "roundabouts",
-      "question": "Why should you not straighten out a two-lane roundabout by cutting across the inside line?",
-      "options": [
-        "It improves grip",
-        "A car in the inner or outer lane could be right beside you",
-        "It saves fuel",
-        "It is faster"
-      ],
-      "answer": 1,
-      "explain": "Rule 186: Straight-lining across lanes risks colliding with vehicles alongside you.",
-      "hint": "Apply Highway Code Rule 186 to this situation.",
-      "hcRule": "186",
+      "explain": "Rule 124: Reach 30 mph before passing the village entry sign.",
+      "hint": "Check where a new speed limit begins and adjust smoothly beforehand.",
+      "hcRule": "124",
       "difficulty": 2
     },
     {
-      "id": "s19_q03",
-      "rule": "GB.DRV.FATIGUE",
-      "category": "road_and_traffic_signs",
-      "topic": "road_and_traffic_signs",
-      "question": "What does this traffic sign or marking (Motorway services ahead) mean?",
-      "options": [
-        "Fuel filling station available at the next junction or services.",
-        "Off-road lay-by ahead where you can stop safely off the road.",
-        "Shows distance to the next motorway service area for rest and fuel.",
-        "Orange SOS sign marks a safe bay on an all-lane-running smart motorway."
-      ],
-      "answer": 2,
-      "explain": "Rule 91: Take a break every two hours if you feel tired.",
-      "hint": "Think about Highway Code Rule 91 and how it keeps road users safe.",
-      "hcRule": "Rule 91",
-      "difficulty": 1,
-      "signId": "mwy_services_ahead",
-      "image": "content/countries/gb/signs/mwy_services_ahead.png"
-    },
-    {
-      "id": "m15_vehi_01",
-      "rule": "GB.HND.GEARS",
+      "id": "m12_vehi_01",
+      "rule": "GB.HND.WATER",
       "category": "vehicle_handling",
       "topic": "vehicle_handling",
-      "question": "When approaching a sharp bend, when should you finish braking and select the right gear?",
+      "question": "After driving through a shallow flooded road, what should you do right away?",
       "options": [
-        "Before entering the bend, while still travelling in a straight line",
-        "Halfway round the sharpest part of the bend",
-        "As you exit the bend",
-        "Never change down before bends"
+        "Test your brakes gently at low speed to dry them",
+        "Accelerate to 60 mph",
+        "Switch off your headlights",
+        "Coast in neutral"
       ],
       "answer": 0,
-      "explain": "Rule 117 & 146: Brake and change gear before the bend.",
-      "hint": "Apply Highway Code Rule 117 to this situation.",
-      "hcRule": "117",
+      "explain": "Rule 121: Dry wet brakes by testing them gently at low speed.",
+      "hint": "Think how surface water affects tyre grip, brakes, and visibility.",
+      "hcRule": "121",
       "difficulty": 1
     },
     {
-      "id": "r110_doc_03",
-      "rule": "GB.DOC.GLASSES",
+      "id": "s22_q34",
+      "rule": "GB.POS.KEEP_LEFT",
+      "category": "alertness",
+      "topic": "alertness",
+      "question": "Why should you never rely only on another car's indicator?",
+      "options": [
+        "The driver may have forgotten to cancel it from an earlier turn",
+        "Indicators turn off automatically in rain",
+        "Indicators show braking, not turning",
+        "Indicators only work above 30 mph"
+      ],
+      "answer": 0,
+      "explain": "Rule 104: Proceed only when you are sure it is safe.",
+      "hint": "Think how clear, timely signals help others predict your next move.",
+      "hcRule": "104",
+      "difficulty": 2
+    },
+    {
+      "id": "s16_q04",
+      "rule": "GB.BUS.ONLY_ROADS",
+      "category": "road_and_traffic_signs",
+      "topic": "road_and_traffic_signs",
+      "question": "Which sign matches this? Buses travel in the opposite direction to general traffic in this lane.",
+      "options": [
+        "With-flow bus lane",
+        "Two-way traffic straight ahead",
+        "Contraflow bus lane",
+        "One-way traffic"
+      ],
+      "answer": 2,
+      "explain": "Rule 141: Contraflow bus lane. Never enter a contraflow bus lane; watch for oncoming buses.",
+      "hint": "Look at the sign shape, colour, and symbol to judge its meaning.",
+      "hcRule": "Rule 141",
+      "difficulty": 1,
+      "signId": "contraflow_bus_lane",
+      "image": "content/countries/gb/signs/contraflow_bus_lane.png"
+    },
+    {
+      "id": "qb_stop_15_2",
+      "rule": "GB.JCT.STOP_SIGN",
+      "category": "rules_of_the_road",
+      "topic": "junctions",
+      "question": "Where should the front of your vehicle be when you stop at a Stop sign?",
+      "options": [
+        "Behind the solid white stop line",
+        "Over the line in the main road",
+        "Two metres past the sign",
+        "On the pavement"
+      ],
+      "answer": 0,
+      "explain": "Rule 171: Stop behind the solid white line before checking for a safe gap.",
+      "hint": "Consider what a red octagonal STOP sign requires before you move on.",
+      "hcRule": "171",
+      "difficulty": 1
+    },
+    {
+      "id": "s23_q13",
+      "rule": "GB.POS.KEEP_LEFT",
+      "category": "road_and_traffic_signs",
+      "topic": "road_and_traffic_signs",
+      "question": "What does this regulatory sign or marking mean? (#44)",
+      "options": [
+        "National speed limit applies: 60 mph single carriageway, 70 mph dual carriageway.",
+        "The 20 mph zone ends here and a higher limit starts.",
+        "The no-overtaking restriction ends here.",
+        "You must not overtake moving motor vehicles past this sign."
+      ],
+      "answer": 2,
+      "explain": "Traffic signs: You may overtake again only when the road ahead is clear.",
+      "hint": "Look at the sign shape, colour, and symbol to judge its meaning.",
+      "hcRule": "Traffic signs",
+      "difficulty": 2,
+      "signId": "end_no_overtaking",
+      "image": "content/countries/gb/signs/end_no_overtaking.png"
+    },
+    {
+      "id": "m15_othe_01",
+      "rule": "GB.OTH.BUS_COACH",
+      "category": "other_types_of_vehicle",
+      "topic": "other_types_of_vehicle",
+      "question": "When passing a stationary coach with hazard lights on and passengers boarding, what should you watch for?",
+      "options": [
+        "Traffic lights turning off",
+        "Cyclists riding on the roof",
+        "People stepping into the road around the front or rear of the coach",
+        "The coach reversing onto the motorway"
+      ],
+      "answer": 2,
+      "explain": "Rule 209 & 223: Slow down and watch for passengers near stopped buses and coaches.",
+      "hint": "Look for early clues that would make you change speed or direction.",
+      "hcRule": "223",
+      "difficulty": 1
+    },
+    {
+      "id": "r112_load_02",
+      "rule": "GB.LOAD.TOW_SPEED_DUAL",
+      "category": "vehicle_loading",
+      "topic": "vehicle_loading",
+      "question": "What is the national speed limit for a car towing a trailer on a motorway or dual carriageway?",
+      "options": [
+        "50 mph",
+        "40 mph",
+        "70 mph",
+        "60 mph"
+      ],
+      "answer": 3,
+      "explain": "Rule 124: Cars towing trailers are limited to 60 mph on motorways and dual roads.",
+      "hint": "Think about load security, axle balance, and towing limits.",
+      "hcRule": "124",
+      "difficulty": 1
+    },
+    {
+      "id": "m15_docu_02",
+      "rule": "GB.DOC.PRODUCE",
       "category": "documents",
       "topic": "documents",
-      "question": "If you need glasses to meet the eyesight standard, when must you wear them?",
+      "question": "If a police officer asks to see your driving licence and insurance and you do not have them with you, within how many days must you produce them at a police station?",
       "options": [
-        "Only when driving after dark",
-        "At all times while driving",
-        "Only during a driving test",
-        "Only on motorways and dual roads"
+        "24 hours",
+        "30 days",
+        "90 days",
+        "7 days"
+      ],
+      "answer": 3,
+      "explain": "Annex 4: Produce requested documents at a police station within 7 days.",
+      "hint": "Think how slippery surfaces multiply your stopping distance.",
+      "hcRule": "A4",
+      "difficulty": 2
+    },
+    {
+      "id": "s20_q15",
+      "rule": "GB.RBT.DOUBLE_MINI",
+      "category": "rules_of_the_road",
+      "topic": "rules_of_the_road",
+      "question": "How should you handle a double mini-roundabout?",
+      "options": [
+        "Sound your horn before entering",
+        "Treat each mini-roundabout separately and give way to traffic from the right",
+        "Drive straight over both painted circles",
+        "Only give way at the first roundabout"
       ],
       "answer": 1,
-      "explain": "Rule 92: If you need glasses or lenses to read 20 metres, wear them always.",
-      "hint": "Think about Rule 92 on corrective lenses while driving.",
-      "hcRule": "92",
+      "explain": "Rule 189: Treat each mini-roundabout separately.",
+      "hint": "Think about clockwise flow, lane choice, signals, and giving way right.",
+      "hcRule": "189",
       "difficulty": 1
     },
     {
-      "id": "m14_pic_09",
-      "rule": "GB.SPD.OVER_LIMIT",
+      "id": "s23_q11",
+      "rule": "GB.BRK.GO_LEFT",
+      "category": "road_and_traffic_signs",
+      "topic": "road_and_traffic_signs",
+      "question": "What does this information sign or marking mean? (#268)",
+      "options": [
+        "Points to the nearest emergency roadside telephone.",
+        "Shows distance to the next motorway service area for rest and fuel.",
+        "Off-road lay-by ahead where you can stop safely off the road.",
+        "Orange SOS sign marks a safe bay on an all-lane-running smart motorway."
+      ],
+      "answer": 0,
+      "explain": "Rule 275: Walk behind the barrier towards the arrow if you break down.",
+      "hint": "Look at the sign shape, colour, and symbol to judge its meaning.",
+      "hcRule": "Rule 275",
+      "difficulty": 2,
+      "signId": "emergency_phone_sign",
+      "image": "content/countries/gb/signs/emergency_phone_sign.png"
+    },
+    {
+      "id": "qb_mis_5",
+      "rule": "GB.SIG.MISLEADING",
+      "category": "alertness",
+      "topic": "signals",
+      "question": "After changing lanes on a dual carriageway, when should you cancel your signal?",
+      "options": [
+        "As soon as you are in the new lane",
+        "Only at the next roundabout",
+        "After driving one mile",
+        "Only when traffic slows down"
+      ],
+      "answer": 0,
+      "explain": "Rule 103 says to cancel your indicator once you change lanes.",
+      "hint": "Think how a late or leftover signal could mislead waiting traffic.",
+      "hcRule": "103",
+      "difficulty": 1
+    },
+    {
+      "id": "s23_q41",
+      "rule": "GB.POS.KEEP_LEFT",
+      "category": "motorway_rules",
+      "topic": "motorway_rules",
+      "question": "If your car breaks down on a motorway, where should you wait?",
+      "options": [
+        "Inside the car with your seat belt on",
+        "Standing in the left-hand lane",
+        "Behind the safety barrier away from traffic",
+        "Sitting on the barrier"
+      ],
+      "answer": 2,
+      "explain": "Rule 275: Leave the vehicle and wait behind the barrier.",
+      "hint": "Think where to move off the road and wait safely out of traffic.",
+      "hcRule": "275",
+      "difficulty": 3
+    },
+    {
+      "id": "qb_zz_11",
+      "rule": "GB.XNG.ZIGZAG_OVERTAKE",
+      "category": "vulnerable_road_users",
+      "topic": "vulnerable_road_users",
+      "question": "When you are stopped in a queue. Where should you wait if space ends at a zebra crossing?",
+      "options": [
+        "On top of the black and white stripes",
+        "Across the pedestrian path",
+        "On the central island",
+        "Before the stripes so the crossing stays clear"
+      ],
+      "answer": 3,
+      "explain": "Highway Code Rule 191 and 192 keep crossings clear for people on foot.",
+      "hint": "Consider why overtaking near crossing zigzags blocks your view of people crossing.",
+      "hcRule": "191",
+      "difficulty": 3
+    },
+    {
+      "id": "qb_xlc_2",
+      "rule": "GB.XNG.LIGHT_CROSSINGS",
+      "category": "vulnerable_road_users",
+      "topic": "vulnerable_road_users",
+      "question": "Does a puffin crossing have a flashing amber phase?",
+      "options": [
+        "Yes, for six seconds",
+        "Yes, all night",
+        "Only on Sundays",
+        "No, it goes from red to red-amber then green"
+      ],
+      "answer": 3,
+      "explain": "Rule 199 notes puffin and toucan crossings have no flashing amber.",
+      "hint": "Think what each light stage means at a signalled pedestrian crossing.",
+      "hcRule": "199",
+      "difficulty": 1
+    },
+    {
+      "id": "qb_clb_7",
+      "rule": "GB.VRU.CYCLE_LANE_BROKEN",
+      "category": "vulnerable_road_users",
+      "topic": "vulnerable_road_users",
+      "question": "Why must you watch for cyclists when a wide vehicle approaches?",
+      "options": [
+        "Wide vehicles have sirens",
+        "You may need to slow rather than enter the cycle lane",
+        "Cyclists must mount the pavement",
+        "Broken lines give cars priority"
+      ],
+      "answer": 1,
+      "explain": "Rule 140: Wait behind cyclists if oncoming traffic leaves too little room.",
+      "hint": "Think when you may cross a dashed cycle lane line safely.",
+      "hcRule": "140",
+      "difficulty": 1
+    },
+    {
+      "id": "m12_moto_01",
+      "rule": "GB.MWY.SPEED",
+      "category": "motorway_rules",
+      "topic": "motorway_rules",
+      "question": "What is the national motorway speed limit for a car towing a caravan?",
+      "options": [
+        "60 mph",
+        "70 mph",
+        "50 mph",
+        "40 mph"
+      ],
+      "answer": 0,
+      "explain": "Rule 255: Towing vehicles are limited to 60 mph on motorways.",
+      "hint": "Think about load security, axle balance, and towing limits.",
+      "hcRule": "255",
+      "difficulty": 1
+    },
+    {
+      "id": "m11_pic_09",
+      "rule": "GB.JCT.GIVE_WAY",
       "category": "rules_of_the_road",
       "topic": "rules_of_the_road",
-      "question": "Mock test 14: What instruction or warning does this sign (30 mph speed limit) give?",
+      "question": "Mock test 11: What instruction or warning does this sign (Give way) give?",
       "options": [
-        "Keep your speed at or below 30 mph.",
+        "Slow down, be ready to stop, and let main-road traffic pass.",
         "Slow down, choose your lane early, and give way right.",
         "Slow down, obey temporary signs, and watch for workers.",
         "Stop behind the officer and wait for a signal to go."
       ],
       "answer": 0,
-      "explain": "Rule 124: 30 mph speed limit — You must not drive faster than 30 mph.",
-      "hint": "Apply Highway Code Rule 124 to this situation.",
-      "hcRule": "124",
+      "explain": "Rule 172: Give way — You must give way to traffic on the major road ahead.",
+      "hint": "Look at the sign shape, colour, and symbol to judge its meaning.",
+      "hcRule": "172",
       "difficulty": 2,
-      "signId": "speed_30",
-      "image": "content/countries/gb/signs/speed_30.png"
+      "signId": "give_way",
+      "image": "content/countries/gb/signs/give_way.png",
+      "whyNot": [
+        "This breaks the UK priority or road-position rule.",
+        "This breaks the UK priority or road-position rule.",
+        "This breaks the UK priority or road-position rule."
+      ]
     },
     {
-      "id": "qb_hrs_1",
-      "rule": "GB.VRU.PASS_HORSE",
-      "category": "vulnerable_road_users",
-      "topic": "vulnerable_users",
-      "question": "What is the top speed you should pass a horse on the road?",
-      "options": [
-        "At 30 mph",
-        "At the road limit",
-        "Under 10 mph",
-        "At 20 mph"
-      ],
-      "answer": 2,
-      "explain": "Rule 215: Pass horses slowly at under 10 mph so you do not startle them.",
-      "hint": "Apply Highway Code Rule 215 to this situation.",
-      "hcRule": "215",
-      "difficulty": 1
-    },
-    {
-      "id": "m13_haza_02",
-      "rule": "GB.HAZ.FILTERING",
-      "category": "hazard_awareness",
-      "topic": "hazard_awareness",
-      "question": "In stationary town traffic, what should you check before opening your door or changing lanes slightly?",
-      "options": [
-        "Only the rear-view mirror",
-        "Only the pavement on your left",
-        "Nothing if traffic is stopped",
-        "Door mirrors and blind spots for filtering cyclists and motorcyclists"
-      ],
-      "answer": 3,
-      "explain": "Rule 151: Check mirrors for cyclists and motorcyclists filtering between lanes.",
-      "hint": "Apply Highway Code Rule 151 to this situation.",
-      "hcRule": "151",
-      "difficulty": 2
-    },
-    {
-      "id": "s20_q06",
-      "rule": "GB.POS.LANE_FOR_ROUTE",
-      "category": "road_and_traffic_signs",
-      "topic": "road_and_traffic_signs",
-      "question": "Which sign matches this? Brown direction board pointing to a tourist venue or heritage site.",
-      "options": [
-        "Tourist attraction sign",
-        "Primary route direction sign (green)",
-        "Tourist route direction sign (brown)",
-        "Non-primary route direction (white)"
-      ],
-      "answer": 2,
-      "explain": "Traffic signs: Tourist route direction sign (brown). Watch for brown signs near the end of your route.",
-      "hint": "Apply Highway Code Rule Traffic signs to this situation.",
-      "hcRule": "Traffic signs",
-      "difficulty": 1,
-      "signId": "tourist_direction_brown",
-      "image": "content/countries/gb/signs/tourist_direction_brown.png"
-    },
-    {
-      "id": "qb_rbt_ww_6",
-      "rule": "GB.RBT.WRONG_WAY",
-      "category": "rules_of_the_road",
-      "topic": "roundabouts",
-      "question": "Where should the central island of a UK roundabout always stay?",
-      "options": [
-        "Directly under your car",
-        "Behind you",
-        "On your right-hand side",
-        "On your left-hand side"
-      ],
-      "answer": 2,
-      "explain": "Highway Code Rule 185 keeps the central island on your right as you travel clockwise.",
-      "hint": "Apply Highway Code Rule 185 to this situation.",
-      "hcRule": "185",
-      "difficulty": 1
-    },
-    {
-      "id": "s24_q39",
-      "rule": "GB.WX.LIGHTS_REDUCED_VIS",
-      "category": "safety_margins",
-      "topic": "safety_margins",
-      "question": "When following closely behind another vehicle at night, which headlights should you use?",
-      "options": [
-        "Rear fog lights",
-        "No headlights",
-        "Dipped headlights",
-        "Full-beam headlights"
-      ],
-      "answer": 2,
-      "explain": "Rule 114: Use dipped headlights behind another vehicle to avoid dazzle.",
-      "hint": "Apply Highway Code Rule 114 to this situation.",
-      "hcRule": "114",
-      "difficulty": 1
-    },
-    {
-      "id": "qb_gap_16",
-      "rule": "GB.GAP.TWO_SECOND",
-      "category": "safety_margins",
-      "topic": "safety_margins",
-      "question": "What should your following gap be on a wet road?",
-      "options": [
-        "Half a second",
-        "Ten seconds",
-        "At least four seconds",
-        "Still one second"
-      ],
-      "answer": 2,
-      "explain": "Rule 126: In wet weather, at least double the dry two-second gap.",
-      "hint": "Apply Highway Code Rule 126 to this situation.",
-      "hcRule": "126",
-      "difficulty": 1
-    },
-    {
-      "id": "qb_xng_zebra_4",
-      "rule": "GB.XNG.ZEBRA",
-      "category": "vulnerable_road_users",
-      "topic": "crossings",
-      "question": "Where should you stop for someone on a zebra crossing?",
-      "options": [
-        "On the black-and-white stripes",
-        "Behind the dashed give-way line",
-        "Five metres past the crossing",
-        "In the oncoming lane"
-      ],
-      "answer": 1,
-      "explain": "Rule 195: Stop behind the dashed line. So pedestrians have the full width of the crossing.",
-      "hint": "Apply Highway Code Rule 195 to this situation.",
-      "hcRule": "195",
-      "difficulty": 1
-    },
-    {
-      "id": "s19_q28",
-      "rule": "GB.HC.RULE_229",
-      "category": "safety_and_your_vehicle",
-      "topic": "safety_and_your_vehicle",
-      "question": "Why should you also clear loose snow from your car roof before setting off?",
-      "options": [
-        "It improves radio reception",
-        "It keeps the tyres warmer",
-        "It stops the wipers freezing in summer",
-        "It can slide onto your windscreen when braking or blow onto cars behind"
-      ],
-      "answer": 3,
-      "explain": "Rule 229: Remove snow that could fall and block your view or hit others.",
-      "hint": "Apply Highway Code Rule 229 to this situation.",
-      "hcRule": "229",
-      "difficulty": 2
-    },
-    {
-      "id": "qb_rbt_se_9",
-      "rule": "GB.RBT.SIGNAL_EXIT",
-      "category": "rules_of_the_road",
-      "topic": "rules_of_the_road",
-      "question": "After you have entered the exit road from a roundabout, what should you do?",
-      "options": [
-        "Stop in the exit lane",
-        "Check your left signal has cancelled",
-        "Leave the left signal on for 300 metres",
-        "Signal right immediately"
-      ],
-      "answer": 1,
-      "explain": "Highway Code Rule 186 and Rule 103 require cancelling your signal once clear.",
-      "hint": "Apply Highway Code Rule 186 to this situation.",
-      "hcRule": "186",
-      "difficulty": 3
-    },
-    {
-      "id": "s21_q43",
-      "rule": "GB.POS.KEEP_LEFT",
-      "category": "motorway_rules",
-      "topic": "motorway_rules",
-      "question": "When is a pedestrian allowed on a motorway or slip road?",
-      "options": [
-        "When walking against the traffic",
-        "Only in an emergency or breakdown",
-        "At night when traffic is light",
-        "Whenever wearing high-visibility clothing"
-      ],
-      "answer": 1,
-      "explain": "Rule 6: Pedestrians must not use motorways except in an emergency.",
-      "hint": "Apply Highway Code Rule 6 to this situation.",
-      "hcRule": "6",
-      "difficulty": 1
-    },
-    {
-      "id": "s22_q07",
-      "rule": "GB.VRU.CYCLE_LANE_SOLID",
-      "category": "road_and_traffic_signs",
-      "topic": "road_and_traffic_signs",
-      "question": "What does this regulatory sign or marking mean? (#346)",
-      "options": [
-        "Cyclists ride towards you in a dedicated lane on a one-way street.",
-        "Lane reserved for pedal cyclists; a solid white line marks the edge.",
-        "Traffic on this street travels only in the direction of the arrow.",
-        "Buses travel in the opposite direction to general traffic in this lane."
-      ],
-      "answer": 0,
-      "explain": "Rule 140: Watch for oncoming cyclists and keep out of their lane.",
-      "hint": "Think about Highway Code Rule 140 and how it keeps road users safe.",
-      "hcRule": "Rule 140",
-      "difficulty": 2,
-      "signId": "cycle_contraflow",
-      "image": "content/countries/gb/signs/cycle_contraflow.png"
-    },
-    {
-      "id": "s19_q40",
-      "rule": "GB.HC.RULE_93",
-      "category": "alertness",
-      "topic": "alertness",
-      "question": "Which habit helps reduce sun dazzle on a bright morning?",
-      "options": [
-        "Tilt the rear-view mirror down",
-        "Switch on rear fog lights",
-        "Open the boot slightly",
-        "Keep your windscreen clean inside and out"
-      ],
-      "answer": 3,
-      "explain": "Rule 93: Slow down if dazzled and keep glass clean.",
-      "hint": "Apply Highway Code Rule 93 to this situation.",
-      "hcRule": "93",
-      "difficulty": 2
-    },
-    {
-      "id": "qb_zz_8",
-      "rule": "GB.XNG.ZIGZAG_OVERTAKE",
-      "category": "vulnerable_road_users",
-      "topic": "crossings",
-      "question": "Does the zig-zag no-overtaking rule apply at signal-controlled crossings like pelican crossings too?",
-      "options": [
-        "Only in school zones",
-        "Only on single roads",
-        "Yes, it applies at all pedestrian crossings with zig-zags",
-        "No, only zebra crossings"
-      ],
-      "answer": 2,
-      "explain": "Highway Code Rule 191 applies to zebra, pelican, puffin, and toucan crossings with zig-zags.",
-      "hint": "Apply Highway Code Rule 191 to this situation.",
-      "hcRule": "191",
-      "difficulty": 2
-    },
-    {
-      "id": "m15_atti_02",
-      "rule": "GB.ATT.HORN",
-      "category": "attitude",
-      "topic": "attitude",
-      "question": "Is it acceptable to sound your horn to say hello to a friend on the pavement?",
-      "options": [
-        "Yes, during daytime",
-        "Yes, if you tap it once lightly",
-        "Yes, outside town centres",
-        "No, the horn is only for warning others of danger while moving"
-      ],
-      "answer": 3,
-      "explain": "Rule 112: Only use the horn to warn of danger.",
-      "hint": "Apply Highway Code Rule 112 to this situation.",
-      "hcRule": "112",
-      "difficulty": 2
-    },
-    {
-      "id": "m12_pic_03",
-      "rule": "GB.SPD.WORKS_TEMP",
-      "category": "road_and_traffic_signs",
-      "topic": "road_and_traffic_signs",
-      "question": "Mock test 12: What instruction or warning does this sign (Temporary maximum speed advisory) give?",
-      "options": [
-        "Keep your speed down through the works area.",
-        "Position right and prepare to turn right at the junction.",
-        "Only park in marked bays where a sign allows it.",
-        "Reduce your speed early for the hazard ahead."
-      ],
-      "answer": 0,
-      "explain": "Rule 288: Temporary maximum speed advisory — Temporary speed limit or advisory speed through road works.",
-      "hint": "Apply Highway Code Rule 288 to this situation.",
-      "hcRule": "288",
-      "difficulty": 2,
-      "signId": "temp_max_speed",
-      "image": "content/countries/gb/signs/temp_max_speed.png"
-    },
-    {
-      "id": "m14_pic_11",
-      "rule": "GB.BUS.ONLY_ROADS",
-      "category": "vulnerable_road_users",
-      "topic": "vulnerable_road_users",
-      "question": "Mock test 14: What instruction or warning does this sign (No cars or motorcycles) give?",
-      "options": [
-        "Slow down and pass horses slowly with plenty of room.",
-        "Stop behind the line and wait for green.",
-        "Keep inside the edge line; on motorways it marks the hard shoulder.",
-        "Do not enter if you are driving a car or motorcycle."
-      ],
-      "answer": 3,
-      "explain": "Traffic signs: No cars or motorcycles — Cars and motorcycles must not enter, though buses or goods vehicles may.",
-      "hint": "Apply Highway Code Rule Traffic signs to this situation.",
-      "hcRule": "Traffic signs",
-      "difficulty": 2,
-      "signId": "no_cars_motorcycles",
-      "image": "content/countries/gb/signs/no_cars_motorcycles.png"
-    },
-    {
-      "id": "qb_box_5",
+      "id": "m11_rule_01",
       "rule": "GB.JCT.BOX",
       "category": "rules_of_the_road",
       "topic": "rules_of_the_road",
-      "question": "What colour are the criss-cross lines of a box junction?",
+      "question": "When may you stop inside a yellow criss-cross box junction?",
       "options": [
-        "Yellow",
-        "White",
-        "Blue",
-        "Red"
+        "Whenever traffic ahead is moving slowly",
+        "When picking up passengers",
+        "At any time after 7 pm",
+        "Only when waiting to turn right and blocked by oncoming traffic"
       ],
-      "answer": 0,
-      "explain": "Highway Code Rule 174 marks box junctions with yellow criss-cross lines.",
-      "hint": "Apply Highway Code Rule 174 to this situation.",
+      "answer": 3,
+      "explain": "Rule 174: Enter a box junction only if your exit is clear, unless waiting to turn right.",
+      "hint": "Think about what the yellow box markings are there to keep clear.",
       "hcRule": "174",
-      "difficulty": 1
+      "difficulty": 1,
+      "whyNot": [
+        "This breaks the UK priority or road-position rule.",
+        "This breaks the UK priority or road-position rule.",
+        "This breaks the UK priority or road-position rule."
+      ]
     },
     {
-      "id": "m13_pic_10",
-      "rule": "GB.SPD.VARIABLE",
-      "category": "motorway_rules",
-      "topic": "motorway_rules",
-      "question": "Mock test 13: Which traffic sign shows 'Advises the maximum safe speed (without a red ring) due to a hazard.'?",
+      "id": "s17_q36",
+      "rule": "GB.HC.RULE_286",
+      "category": "incidents_and_emergencies",
+      "topic": "incidents_accidents_emergencies",
+      "question": "If you damage a parked car or wall and no one is around to take your details, within how long must you report it to the police?",
       "options": [
-        "Matrix advisory speed limit",
-        "Road hump or humps ahead",
-        "Diversion route direction arrow",
-        "White Keep Clear road marking"
+        "As soon as reasonably practicable, and within 24 hours",
+        "Within 1 month",
+        "Never if the scratch is small",
+        "Within 7 days"
       ],
       "answer": 0,
-      "explain": "Rule 257: Matrix advisory speed limit — Slow down to the speed shown and look out for queues.",
-      "hint": "Apply Highway Code Rule 257 to this situation.",
-      "hcRule": "257",
-      "difficulty": 2,
-      "signId": "mwy_matrix_speed",
-      "image": "content/countries/gb/signs/mwy_matrix_speed.png"
+      "explain": "Rule 286: Report to police as soon as possible and within 24 hours.",
+      "hint": "Think how slippery surfaces multiply your stopping distance.",
+      "hcRule": "286",
+      "difficulty": 2
     },
     {
-      "id": "qb_spd_15",
-      "rule": "GB.SPD.OVER_LIMIT",
-      "category": "safety_margins",
-      "topic": "safety_margins",
-      "question": "What is the national speed limit for a car on a single carriageway unless signed otherwise?",
+      "id": "r110_load_11",
+      "rule": "GB.LOAD.TRAILER_NOSE",
+      "category": "vehicle_loading",
+      "topic": "vehicle_loading",
+      "question": "Where should the heaviest items be placed when loading a single-axle trailer?",
       "options": [
-        "50 mph",
-        "70 mph",
-        "40 mph",
-        "60 mph"
+        "Right at the very back edge",
+        "Low down and close to the axle, slightly forward",
+        "Stacked high at the front tip",
+        "All on the left side only"
       ],
-      "answer": 3,
-      "explain": "Rule 124: For cars, the national speed limit on a single carriageway is 60 mph.",
-      "hint": "Apply Highway Code Rule 124 to this situation.",
-      "hcRule": "124",
-      "difficulty": 1
+      "answer": 1,
+      "explain": "Rule 98: Even, low weight over the axle prevents trailer instability.",
+      "hint": "Think how weight balance over the axle affects trailer sway.",
+      "hcRule": "98",
+      "difficulty": 2
     },
     {
-      "id": "s19_q48",
-      "rule": "GB.HC.RULE_97",
-      "category": "documents",
-      "topic": "documents",
-      "question": "What happens if you drive without valid motor insurance?",
+      "id": "m13_safe_01",
+      "rule": "GB.VEH.ENGINE",
+      "category": "safety_and_your_vehicle",
+      "topic": "safety_and_your_vehicle",
+      "question": "If you leave your car parked by the kerb for five minutes to pop into a shop, what must you do?",
       "options": [
-        "You only get a verbal warning",
-        "Your MOT becomes invalid for one week",
-        "Nothing if the car is parked",
-        "You break the law and risk fines, points, and disqualification"
-      ],
-      "answer": 3,
-      "explain": "Rule 97: Valid insurance is a legal requirement before driving.",
-      "hint": "Apply Highway Code Rule 97 to this situation.",
-      "hcRule": "97",
-      "difficulty": 3
-    },
-    {
-      "id": "s24_q01",
-      "rule": "GB.SPD.APPROPRIATE",
-      "category": "road_and_traffic_signs",
-      "topic": "road_and_traffic_signs",
-      "question": "What does this warning sign or marking mean? (#140)",
-      "options": [
-        "The road surface ahead is bumpy or dips sharply.",
-        "A hazard ahead is described on the plate underneath.",
-        "Rocks or stones may fall onto the road from cliffs or cuttings.",
-        "Freshly laid loose stones can cause skids or chip windscreens."
+        "Leave hazard lights on with engine running",
+        "Leave it in neutral without handbrake",
+        "Switch off the engine and secure the car",
+        "Leave the engine idling to keep warm"
       ],
       "answer": 2,
-      "explain": "Traffic signs: Watch the road surface ahead and do not stop under cliffs.",
-      "hint": "Apply Highway Code Rule Traffic signs to this situation.",
-      "hcRule": "Traffic signs",
-      "difficulty": 2,
-      "signId": "falling_rocks",
-      "image": "content/countries/gb/signs/falling_rocks.png"
-    },
-    {
-      "id": "m15_othe_02",
-      "rule": "GB.OTH.TRAM_WIRES",
-      "category": "other_types_of_vehicle",
-      "topic": "other_types_of_vehicle",
-      "question": "What is the normal height of overhead electric tramway wires above a carriageway?",
-      "options": [
-        "2.1 metres",
-        "5.8 metres",
-        "3.0 metres",
-        "9.5 metres"
-      ],
-      "answer": 1,
-      "explain": "Rule 307: Tramway overhead wires are normally 5.8 metres above the road.",
-      "hint": "Apply Highway Code Rule 307 to this situation.",
-      "hcRule": "307",
-      "difficulty": 2
-    },
-    {
-      "id": "qb_jct_gw_3",
-      "rule": "GB.JCT.GIVE_WAY",
-      "category": "rules_of_the_road",
-      "topic": "junctions",
-      "question": "When must you stop completely behind a solid. White line with a red octagonal stop sign?",
-      "options": [
-        "Only during rush hour",
-        "Only when turning right",
-        "Only when cars are coming",
-        "Every time, even if the road looks clear"
-      ],
-      "answer": 3,
-      "explain": "Rule 171: and Rule 172 require a full stop at a stop sign and line.",
-      "hint": "Apply Highway Code Rule 172 to this situation.",
-      "hcRule": "172",
-      "difficulty": 2
-    },
-    {
-      "id": "s20_q08",
-      "rule": "GB.POS.LANE_FOR_ROUTE",
-      "category": "road_and_traffic_signs",
-      "topic": "road_and_traffic_signs",
-      "question": "Which sign matches this? Placed after a junction to confirm the road number and miles.",
-      "options": [
-        "Motorway advance direction sign",
-        "Route confirmatory distance sign",
-        "Primary route direction sign (green)",
-        "Non-primary route direction (white)"
-      ],
-      "answer": 1,
-      "explain": "Traffic signs: Route confirmatory distance sign. Check you joined the right route and note distances ahead.",
-      "hint": "Apply Highway Code Rule Traffic signs to this situation.",
-      "hcRule": "Traffic signs",
-      "difficulty": 1,
-      "signId": "route_confirmatory",
-      "image": "content/countries/gb/signs/route_confirmatory.png"
-    },
-    {
-      "id": "m13_haza_03",
-      "rule": "GB.HAZ.ROADWORKS",
-      "category": "hazard_awareness",
-      "topic": "hazard_awareness",
-      "question": "Through narrow contraflow lanes at road works, why should you avoid overtaking works vehicles?",
-      "options": [
-        "Lanes are narrow, workers are close, and works vehicles may turn into cones",
-        "There is a 70 mph minimum speed",
-        "Cones are magnetic",
-        "Only lorries may use the right lane"
-      ],
-      "answer": 0,
-      "explain": "Rule 290: Keep steady in narrow road-works lanes and do not overtake works vehicles.",
-      "hint": "Apply Highway Code Rule 290 to this situation.",
-      "hcRule": "290",
-      "difficulty": 3
+      "explain": "Rule 123: Never leave a parked car unattended with the engine running.",
+      "hint": "Think where parking blocks sightlines, crossings, or traffic flow.",
+      "hcRule": "123",
+      "difficulty": 1
     }
   ]
 }

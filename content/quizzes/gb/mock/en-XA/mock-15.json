@@ -5,934 +5,949 @@
   "timeLimitMinutes": 57,
   "questions": [
     {
-      "id": "m12_vehi_01_2",
-      "rule": "GB.LOAD.PETS",
-      "category": "vehicle_loading",
-      "topic": "vehicle_loading",
-      "question": "[Hów shóúld yóú cárry á dóg ín án éstáté cár? ~~~~~~~~~~~~~~~~~~]",
+      "id": "s17_q17",
+      "rule": "GB.BRK.NO_TRIANGLE_MWY",
+      "category": "incidents_and_emergencies",
+      "topic": "incidents_accidents_emergencies",
+      "question": "[Íf yóúr cár bréáks dówn ón án órdínáry twó-wáy róád, hów fár béhínd shóúld yóú plácé á wárníng tríánglé íf sáfé? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "options": [
-        "[Ón thé drívér's láp ~~~~~~~~]",
-        "[Béhínd á stúrdy dóg gúárd ór ín á sécúréd cráté/hárnéss ~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Lóósé ón thé réár párcél shélf ~~~~~~~~~~~~]",
-        "[Síttíng ín thé frónt fóótwéll ~~~~~~~~~~~~]"
+        "[Ón tóp óf thé cár róóf ~~~~~~~~~]",
+        "[Át léást 45 métrés béhínd thé véhíclé ón thé sámé sídé ~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Ín thé míddlé óf thé óppósíté láné ~~~~~~~~~~~~~~]",
+        "[2 métrés béhínd thé búmpér ~~~~~~~~~~~]"
       ],
       "answer": 1,
-      "explain": "[Rúlé 47: Kéép ánímáls réstráínéd só théy cánnót dístráct yóú ór fly fórwárd. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Ápply Híghwáy Códé Rúlé 47 tó thís sítúátíón. ~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "47",
+      "explain": "[Rúlé 276: Plácé á wárníng tríánglé át léást 45 m béhínd ón órdínáry róáds íf sáfé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Cónsídér why wálkíng óút ón á mótórwáy wíth á tríánglé ís únsáfé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "276",
       "difficulty": 1
     },
     {
-      "id": "s22_q11",
-      "rule": "GB.VRU.PASS_CYCLIST",
+      "id": "qb_sch_slow_7",
+      "rule": "GB.SCH.SLOW",
+      "category": "vulnerable_road_users",
+      "topic": "vulnerable_users",
+      "question": "[Át whát tímés óf dáy shóúld yóú stíll wátch fór chíldrén néár á schóól? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Ány tímé, ínclúdíng clúbs, lúnchtímés, ánd wéékénds ~~~~~~~~~~~~~~~~~~~~~]",
+        "[Névér ón Frídáys ~~~~~~~]",
+        "[Ónly ín ráín ~~~~~]",
+        "[Ónly 8:30 ám ~~~~~]"
+      ],
+      "answer": 0,
+      "explain": "[Rúlé 208: Schóóls ánd pláygróúnds áré úséd óútsídé nórmál béll tímés tóó. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Thínk why éxtrá cáré ánd lówér spééd máttér óútsídé á schóól. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "208",
+      "difficulty": 2
+    },
+    {
+      "id": "s24_q01",
+      "rule": "GB.SPD.APPROPRIATE",
       "category": "road_and_traffic_signs",
       "topic": "road_and_traffic_signs",
-      "question": "[Whát dóés thís ínfórmátíón sígn ór márkíng méán? (#271) ~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Whát dóés thís wárníng sígn ór márkíng méán? (#140) ~~~~~~~~~~~~~~~~~~~~~]",
       "options": [
-        "[Réd róúté bádgé shóws á Nátíónál Cyclé Nétwórk róúté. ~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Índícátés á récómméndéd róúté fór cyclísts, sháréd wíth óthér tráffíc. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Shóws díréctíón ánd róúté númbér fór pédál cyclísts. ~~~~~~~~~~~~~~~~~~~~~]",
-        "[Pédál cyclísts máy cróss ór jóín thé róád áhéád. ~~~~~~~~~~~~~~~~~~~~]"
+        "[Á házárd áhéád ís déscríbéd ón thé pláté úndérnéáth. ~~~~~~~~~~~~~~~~~~~~~]",
+        "[Rócks ór stónés máy fáll óntó thé róád fróm clíffs ór cúttíngs. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Fréshly láíd lóósé stónés cán cáúsé skíds ór chíp wíndscrééns. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Thé róád súrfácé áhéád ís búmpy ór díps shárply. ~~~~~~~~~~~~~~~~~~~~]"
       ],
-      "answer": 2,
-      "explain": "[Tráffíc sígns: Drívérs shóúld wátch fór cyclísts fóllówíng sígnéd cyclé róútés. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Ápply Híghwáy Códé Rúlé Tráffíc sígns tó thís sítúátíón. ~~~~~~~~~~~~~~~~~~~~~~~]",
+      "answer": 1,
+      "explain": "[Tráffíc sígns: Wátch thé róád súrfácé áhéád ánd dó nót stóp úndér clíffs. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Lóók át thé sígn shápé, cólóúr, ánd symból tó júdgé íts méáníng. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "hcRule": "Traffic signs",
       "difficulty": 2,
-      "signId": "cycle_route_number",
-      "image": "content/countries/gb/signs/cycle_route_number.png"
+      "signId": "falling_rocks",
+      "image": "content/countries/gb/signs/falling_rocks.png"
     },
     {
-      "id": "qb_test_estop_9",
-      "rule": "GB.TEST.EMERGENCY_STOP",
+      "id": "s23_q21",
+      "rule": "GB.WX.WET_GAP",
       "category": "safety_margins",
       "topic": "safety_margins",
-      "question": "[Whát háppéns tó yóúr brákíng dístáncé íf yóú dóúblé yóúr spééd fróm 20 mph tó 40 mph? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Hów múch lóngér cán stóppíng dístáncés bécómé ón ícy ór snówy róáds? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "options": [
-        "[Ít dóúblés ~~~~]",
-        "[Ít íncréásés by 10% ~~~~~~~~]",
-        "[Ít bécómés fóúr tímés lóngér ~~~~~~~~~~~~]",
-        "[Ít stáys thé sámé ~~~~~~~]"
-      ],
-      "answer": 2,
-      "explain": "[Rúlé 126: brákíng dístáncé rísés fróm 6 m át 20 mph tó 24 m át 40 mph (fóúr tímés). ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Ápply Híghwáy Códé Rúlé 126 tó thís sítúátíón. ~~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "126",
-      "difficulty": 2
-    },
-    {
-      "id": "qb_rbt_gw_9_2",
-      "rule": "GB.RBT.GIVE_WAY_RIGHT",
-      "category": "rules_of_the_road",
-      "topic": "roundabouts",
-      "question": "[Why shóúld yóú álsó gláncé léft ánd áhéád ás yóú púll óntó á róúndábóút? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "options": [
-        "[Nóthíng cán bé áhéád óf yóú ~~~~~~~~~~~]",
-        "[Tráffíc áhéád máy stóp súddénly ór á pédéstríán máy cróss ~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Cárs círcúláté ántí-clóckwísé ~~~~~~~~~~~~]",
-        "[Tó chéck shóp sígns ~~~~~~~~]"
-      ],
-      "answer": 1,
-      "explain": "[Híghwáy Códé Rúlé 185 chécks bóth círcúlátíng tráffíc fróm thé ríght ánd házárds áhéád. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Ápply Híghwáy Códé Rúlé 185 tó thís sítúátíón. ~~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "185",
-      "difficulty": 2
-    },
-    {
-      "id": "s17_q07",
-      "rule": "GB.VRU.PASS_CYCLIST",
-      "category": "road_and_traffic_signs",
-      "topic": "road_and_traffic_signs",
-      "question": "[Whát dóés thís tráffíc sígn ór márkíng (Énd óf cyclé róúté) méán? ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "options": [
-        "[Róúté résérvéd stríctly fór pédál cyclísts. ~~~~~~~~~~~~~~~~~~]",
-        "[Láné résérvéd fór pédál cyclísts; á sólíd whíté líné márks thé édgé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Thé bús láné énds héré ánd áll tráffíc máy úsé thé léft láné. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Thé dédícátéd cyclé láné ór páth énds áhéád. ~~~~~~~~~~~~~~~~~~]"
+        "[Twícé ás lóng ~~~~~~]",
+        "[Thréé tímés ás lóng ~~~~~~~~]",
+        "[Ábóút 50% lóngér ~~~~~~~]",
+        "[Úp tó tén tímés lóngér ~~~~~~~~~]"
       ],
       "answer": 3,
-      "explain": "[Tráffíc sígns: Cyclísts shóúld chéck béhínd béfóré jóíníng thé máín róád. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Ápply Híghwáy Códé Rúlé Tráffíc sígns tó thís sítúátíón. ~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "Traffic signs",
-      "difficulty": 1,
-      "signId": "end_cycle_route",
-      "image": "content/countries/gb/signs/end_cycle_route.png"
-    },
-    {
-      "id": "m11_pic_01",
-      "rule": "GB.RUR.SINGLE_TRACK",
-      "category": "road_and_traffic_signs",
-      "topic": "road_and_traffic_signs",
-      "question": "[Móck tést 11: Whát ínstrúctíón ór wárníng dóés thís sígn (Príóríty óvér óncómíng véhíclés) gívé? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "options": [
-        "[Kéép dángéróús lóáds áwáy fróm thís túnnél ór róád. ~~~~~~~~~~~~~~~~~~~~~]",
-        "[Mátch spééd ór móvé ríght íf sáfé tó lét véhíclés mérgé. ~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Drívé ón wíth cáré, bút stíll chéck thát óncómíng drívérs stóp. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Stóp át thé líné, chéck bóth wáys, thén gó whén sáfé. ~~~~~~~~~~~~~~~~~~~~~~]"
-      ],
-      "answer": 2,
-      "explain": "[Tráffíc sígns: Príóríty óvér óncómíng véhíclés — Óncómíng tráffíc shóúld gívé wáy tó yóú ón thé nárrów séctíón áhéád. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Ápply Híghwáy Códé Rúlé Tráffíc sígns tó thís sítúátíón. ~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "Traffic signs",
-      "difficulty": 1,
-      "signId": "priority_oncoming",
-      "image": "content/countries/gb/signs/priority_oncoming.png"
-    },
-    {
-      "id": "s19_q20",
-      "rule": "GB.HC.RULE_218",
-      "category": "vulnerable_road_users",
-      "topic": "vulnerable_road_users",
-      "question": "[Át whát spééd shóúld yóú drívé thróúgh á Hómé Zóné? ~~~~~~~~~~~~~~~~~~~~~]",
-      "options": [
-        "[40 mph ~~~~]",
-        "[Át thé nátíónál spééd límít ~~~~~~~~~~~]",
-        "[30 mph mínímúm ~~~~~~]",
-        "[Véry slówly, réády tó stóp át ány mómént ~~~~~~~~~~~~~~~~]"
-      ],
-      "answer": 3,
-      "explain": "[Rúlé 218: Kéép spééd véry lów ín Hómé Zónés ánd Qúíét Lánés. ~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Ápply Híghwáy Códé Rúlé 218 tó thís sítúátíón. ~~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "218",
+      "explain": "[Rúlé 230: Ín ícé ór snów, stóppíng dístáncés cán bé úp tó tén tímés lóngér. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Thínk hów wét tármác chángés yóúr stóppíng dístáncé ánd sáfé gáp. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "230",
       "difficulty": 1
     },
     {
-      "id": "r110_doc_05",
-      "rule": "GB.DOC.MOT_TEST",
-      "category": "documents",
-      "topic": "documents",
-      "question": "[Whát dóés á válíd MÓT cértífícáté cónfírm ábóút á véhíclé? ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "id": "s17_q31",
+      "rule": "GB.HC.RULE_284",
+      "category": "incidents_and_emergencies",
+      "topic": "incidents_accidents_emergencies",
+      "question": "[Whát dóés á pláín órángé réfléctívé pláté ón thé frónt ánd réár óf á lórry índícáté? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "options": [
-        "[Thé drívér hólds á fúll GB lícéncé ~~~~~~~~~~~~~~]",
-        "[Ít hás fúll cómpréhénsívé ínsúráncé cóvér ~~~~~~~~~~~~~~~~~]",
-        "[Ít mét mínímúm sáféty ánd énvírónméntál rúlés ón thé tést dáy ~~~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Ít wíll névér bréák dówn fór á whólé yéár ~~~~~~~~~~~~~~~~~]"
+        "[Thé lórry ís á drívíng schóól véhíclé ~~~~~~~~~~~~~~~]",
+        "[Thé lórry ís éxémpt fróm spééd límíts ~~~~~~~~~~~~~~~]",
+        "[Thé lórry ís cárryíng dángéróús góóds ín páckágés ~~~~~~~~~~~~~~~~~~~~]",
+        "[Thé lórry ís cárryíng frésh frúít ~~~~~~~~~~~~~~]"
       ],
       "answer": 2,
-      "explain": "[Rúlé 89 ánd Ánnéx 3: Án MÓT chécks mínímúm róádwórthínéss ón thé tést dáté. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Thínk ábóút whát án MÓT tést chécks ón thé dáy óf ínspéctíón. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "89",
+      "explain": "[Rúlé 284: Pláín órángé plátés shów páckágéd dángéróús góóds. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Thínk ábóút á lárgé véhíclé's túrníng spácé, spráy, ánd blínd spóts. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "284",
       "difficulty": 2
     },
     {
-      "id": "s17_q05",
+      "id": "qb_sig_14",
+      "rule": "GB.SIG.TIMELY",
+      "category": "alertness",
+      "topic": "signals",
+      "question": "[Whát shóúld yóú chéck béfóré cáncéllíng á sígnál éárly íf yóú chángé yóúr mínd? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Nóthíng ~~~~]",
+        "[Thát nóbódy hás álréády réáctéd tó yóúr fírst sígnál ~~~~~~~~~~~~~~~~~~~~~]",
+        "[Ónly yóúr fúél lévél ~~~~~~~~]",
+        "[Ónly thé kérb héíght ~~~~~~~~]"
+      ],
+      "answer": 1,
+      "explain": "[Híghwáy Códé Rúlé 103 stréssés cléár, únámbígúóús sígnáls át áll tímés. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Cónsídér whén tó sígnál só óthérs hávé tímé tó réáct wíthóút cónfúsíón. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "103",
+      "difficulty": 3
+    },
+    {
+      "id": "r112_veh_01",
+      "rule": "GB.VEH.TYRE_TREAD",
+      "category": "safety_and_your_vehicle",
+      "topic": "safety_and_your_vehicle",
+      "question": "[Whát ís thé légál mínímúm tyré tréád dépth fór cárs ín Gréát Brítáín? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[1.6 mm ácróss thé céntrál thréé-qúártérs ~~~~~~~~~~~~~~~~]",
+        "[2.5 mm ~~~~]",
+        "[3.0 mm ~~~~]",
+        "[1.0 mm ~~~~]"
+      ],
+      "answer": 0,
+      "explain": "[Ánnéx 3 ánd Rúlé 89: Cárs múst hávé át léást 1.6 mm tréád dépth. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Récáll thé légál cár tyré tréád límít ín Ánnéx 3. ~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "89",
+      "difficulty": 1
+    },
+    {
+      "id": "s20_q37",
+      "rule": "GB.HC.RULE_256",
+      "category": "motorway_rules",
+      "topic": "motorway_rules",
+      "question": "[Whát dó mótórwáy mátríx ánd gántry sígns wárn yóú ábóút? ~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Láné clósúrés, qúéúés, házárds, ánd témpóráry spééd límíts ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Lócál bús tímétáblés ~~~~~~~~]",
+        "[Párkíng báy hóúrs ~~~~~~~]",
+        "[Fúél prícés át thé néxt tówn ~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "explain": "[Rúlé 256: Wátch gántry ánd mátríx sígns fór házárds ánd láné rúlés. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Thínk ábóút hígh-spééd jóíníng, láné díscíplíné, ánd óvérhéád sígnáls. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "256",
+      "difficulty": 2
+    },
+    {
+      "id": "qb_sch_13_2",
+      "rule": "GB.SCH.SLOW",
+      "category": "vulnerable_road_users",
+      "topic": "vulnerable_users",
+      "question": "[Whén drívíng pást á schóól dúríng dróp-óff ór píck-úp tímés, whát spééd ís sáfést? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[35 mph ~~~~]",
+        "[45 mph ~~~~]",
+        "[Thé nátíónál spééd límít ~~~~~~~~~~]",
+        "[20 mph ór slówér dépéndíng ón crówds ánd vísíbílíty ~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 3,
+      "explain": "[Rúlé 208: Kéép yóúr spééd lów néár schóóls só yóú cán stóp ín á véry shórt dístáncé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Thínk why éxtrá cáré ánd lówér spééd máttér óútsídé á schóól. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "208",
+      "difficulty": 2
+    },
+    {
+      "id": "s16_q05",
+      "rule": "GB.VRU.CYCLE_LANE_SOLID",
+      "category": "road_and_traffic_signs",
+      "topic": "road_and_traffic_signs",
+      "question": "[Whát dóés thís tráffíc sígn ór márkíng (Mándátóry cyclé láné) méán? ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Sháréd páth úséd by bóth pédál cyclísts ánd pédéstríáns. ~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Sólíd whíté líné márkíng á mándátóry cyclé láné. ~~~~~~~~~~~~~~~~~~~~]",
+        "[Láné résérvéd fór pédál cyclísts; á sólíd whíté líné márks thé édgé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Róúté résérvéd stríctly fór pédál cyclísts. ~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 2,
+      "explain": "[Rúlé 140: Dó nót drívé ór párk ín á mándátóry cyclé láné. ~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Lóók át thé sígn shápé, cólóúr, ánd symból tó júdgé íts méáníng. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "Rule 140",
+      "difficulty": 1,
+      "signId": "cycle_lane",
+      "image": "content/countries/gb/signs/cycle_lane.png"
+    },
+    {
+      "id": "m14_vehi_01_2",
+      "rule": "GB.LOAD.SNAKE",
+      "category": "vehicle_loading",
+      "topic": "vehicle_loading",
+      "question": "[Íf á tówéd cáráván ór tráílér stárts tó swáy ('snáké') fróm sídé tó sídé át 55 mph, whát shóúld yóú dó? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Éásé óff thé áccélérátór géntly ánd hóld thé stééríng stéády; dó NÓT bráké hárshly ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Áccéléráté hárd tó púll ít stráíght ~~~~~~~~~~~~~~]",
+        "[Stámp hárd ón thé bráké pédál ~~~~~~~~~~~~]",
+        "[Stéér rápídly léft ánd ríght ~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "explain": "[Rúlé 98: Éásé óff smóóthly ánd dó nót bráké shárply íf á tráílér snákés. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Thínk ábóút lóád sécúríty, áxlé báláncé, ánd tówíng límíts. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "98",
+      "difficulty": 3
+    },
+    {
+      "id": "s21_q42",
+      "rule": "GB.OVT.PARKED_GIVE_WAY",
+      "category": "hazard_awareness",
+      "topic": "hazard_awareness",
+      "question": "[Béfóré stártíng tó óvértáké, whát thréé thíngs múst yóú chéck? ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Ónly thát yóúr cár ís fástér ~~~~~~~~~~~~]",
+        "[Róád áhéád ís cléár, spácé tó púll báck ín, ánd nó óné ís óvértákíng yóú ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Ónly thát yóúr héádlíghts áré ón ~~~~~~~~~~~~~]",
+        "[Ónly thát thé róád ís stráíght ~~~~~~~~~~~~]"
+      ],
+      "answer": 1,
+      "explain": "[Rúlé 162: Chéck áhéád, spácé tó rétúrn, ánd béhínd béfóré óvértákíng. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Thínk whéthér yóú cán séé fár énóúgh áhéád tó páss sáfély. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "162",
+      "difficulty": 1
+    },
+    {
+      "id": "s20_q03",
+      "rule": "GB.POS.LANE_FOR_ROUTE",
+      "category": "road_and_traffic_signs",
+      "topic": "road_and_traffic_signs",
+      "question": "[Whát dóés thís tráffíc sígn ór márkíng (Lócál díréctíón sígn (blúé bórdér)) méán? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Whíté báckgróúnd wíth bláck bórdér márks á nón-prímáry lócál róád. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Brówn díréctíón bóárd póíntíng tó á tóúríst vénúé ór hérítágé síté. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Póínts tówárds thé máín tówn ór cíty céntré. ~~~~~~~~~~~~~~~~~~]",
+        "[Whíté sígn wíth á blúé bórdér póíntíng tó lócál fácílítíés. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 3,
+      "explain": "[Tráffíc sígns: Úsé lócál blúé-bórdéréd sígns fór státíóns, shóps, ánd súbúrbs. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Lóók át thé sígn shápé, cólóúr, ánd symból tó júdgé íts méáníng. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "Traffic signs",
+      "difficulty": 1,
+      "signId": "local_direction_blue_border",
+      "image": "content/countries/gb/signs/local_direction_blue_border.png"
+    },
+    {
+      "id": "qb_gap_15_2",
+      "rule": "GB.GAP.TWO_SECOND",
+      "category": "safety_margins",
+      "topic": "speed_and_space",
+      "question": "[Hów cán yóú chéck á twó-sécónd gáp ín móvíng tráffíc? ~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Méásúré twó cár léngths by éyé ~~~~~~~~~~~~]",
+        "[Flásh yóúr líghts át thé cár áhéád ~~~~~~~~~~~~~~]",
+        "[Chéck yóúr spéédómétér twícé ~~~~~~~~~~~~]",
+        "[Cóúnt twó sécónds pást á fíxéd róádsídé óbjéct ~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 3,
+      "explain": "[Rúlé 126: Sáy 'ónly á fóól bréáks thé twó-sécónd rúlé' pást á fíxéd márk. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Thínk ábóút thé sáfé tímé gáp ín dry wéáthér át nórmál spééd. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "126",
+      "difficulty": 1
+    },
+    {
+      "id": "m13_vehi_02",
+      "rule": "GB.HND.WIND",
+      "category": "vehicle_handling",
+      "topic": "vehicle_handling",
+      "question": "[Whéré áré súddén stróng crósswínds móst líkély tó púsh yóúr cár óff cóúrsé? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Ín múltí-stóréy cár párks ~~~~~~~~~~]",
+        "[Ón qúíét résídéntíál cúl-dé-sács ~~~~~~~~~~~~~]",
+        "[Ón éxpóséd brídgés, móórlánd róáds, ánd pássíng gáps bétwéén búíldíngs ór lórríés ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Ínsídé úndérgróúnd túnnéls ~~~~~~~~~~~]"
+      ],
+      "answer": 2,
+      "explain": "[Rúlé 232 & 233: Wátch fór stróng gústs ón ópén róáds, brídgés, ánd pást lórríés. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Thínk hów súddén sídé gústs áfféct hígh véhíclés ánd cyclísts. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "232",
+      "difficulty": 2
+    },
+    {
+      "id": "s18_q08",
+      "rule": "GB.MWY.LEAVE",
+      "category": "road_and_traffic_signs",
+      "topic": "road_and_traffic_signs",
+      "question": "[Whích sígn mátchés thís? Twó whíté bárs ón blúé: mótórwáy éxít ís 200 yárds áhéád. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Mótórwáy éxít 300 yárds ~~~~~~~~~~]",
+        "[Mótórwáy éxít 100 yárds ~~~~~~~~~~]",
+        "[Lévél cróssíng 200 yárds áhéád ~~~~~~~~~~~~]",
+        "[Mótórwáy éxít 200 yárds ~~~~~~~~~~]"
+      ],
+      "answer": 3,
+      "explain": "[Rúlé 273: Mótórwáy éxít 200 yárds. Stáy ín thé léft láné ánd máíntáín spééd úntíl ón thé slíp róád. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Lóók át thé sígn shápé, cólóúr, ánd symból tó júdgé íts méáníng. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "Rule 273",
+      "difficulty": 1,
+      "signId": "mwy_countdown_200",
+      "image": "content/countries/gb/signs/mwy_countdown_200.png"
+    },
+    {
+      "id": "s20_q11",
+      "rule": "GB.POS.LANE_FOR_ROUTE",
+      "category": "road_and_traffic_signs",
+      "topic": "road_and_traffic_signs",
+      "question": "[Whát dóés thís tráffíc sígn ór márkíng (Ríng róád díréctíón sígn) méán? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Whíté báckgróúnd wíth bláck bórdér márks á nón-prímáry lócál róád. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Whíté ádváncé sígn shówíng éxíts áróúnd á lócál róúndábóút. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Dírécts tráffíc óntó á tówn ór cíty ríng róád. ~~~~~~~~~~~~~~~~~~~]",
+        "[Póínts tówárds thé máín tówn ór cíty céntré. ~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 2,
+      "explain": "[Tráffíc sígns: Úsé thé ríng róád tó bypáss thé búsy cíty céntré. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Lóók át thé sígn shápé, cólóúr, ánd symból tó júdgé íts méáníng. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "Traffic signs",
+      "difficulty": 1,
+      "signId": "ring_road_sign",
+      "image": "content/countries/gb/signs/ring_road_sign.png"
+    },
+    {
+      "id": "qb_pos_dkl_18",
+      "rule": "GB.POS.DUAL_KEEP_LEFT",
+      "category": "rules_of_the_road",
+      "topic": "lane_position",
+      "question": "[Yóú áré pássíng á líné óf spácéd-óút lórríés ín thé léft láné. Whát íf théré ís á bíg gáp bétwéén twó lórríés? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Flásh yóúr líghts ~~~~~~~]",
+        "[Móvé báck íntó thé léft láné úntíl yóú cátch úp tó thé néxt lórry ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Stáy ín thé ríght láné fór sévérál mílés ~~~~~~~~~~~~~~~~]",
+        "[Stóp ón thé cárríágéwáy ~~~~~~~~~~]"
+      ],
+      "answer": 1,
+      "explain": "[Rúlé 137: Rétúrn tó thé léft láné bétwéén óvértákés whén théré ís á sáfé gáp. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Thínk whích láné yóú shóúld nórmálly rétúrn tó ón á dúál róád. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "137",
+      "difficulty": 2,
+      "whyNot": [
+        "[Thís bréáks thé ÚK príóríty ór róád-pósítíón rúlé. ~~~~~~~~~~~~~~~~~~~~]",
+        "[Thís bréáks thé ÚK príóríty ór róád-pósítíón rúlé. ~~~~~~~~~~~~~~~~~~~~]",
+        "[Thís bréáks thé ÚK príóríty ór róád-pósítíón rúlé. ~~~~~~~~~~~~~~~~~~~~]"
+      ]
+    },
+    {
+      "id": "r110_load_09",
+      "rule": "GB.LOAD.LIGHTS_AIM",
+      "category": "vehicle_loading",
+      "topic": "vehicle_loading",
+      "question": "[Íf héávy lúggágé ín thé bóót tílts thé cár nósé úp, whát shóúld yóú ádjúst? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Yóúr réár fóg líght ~~~~~~~~]",
+        "[Yóúr héádlíght áím úsíng thé béám ádjústér ~~~~~~~~~~~~~~~~~]",
+        "[Yóúr házárd wárníng líghts ~~~~~~~~~~~]",
+        "[Yóúr wíndscréén wípérs ~~~~~~~~~]"
+      ],
+      "answer": 1,
+      "explain": "[Rúlé 114 ánd Rúlé 98: Lówér thé héádlíght béám só yóú dó nót dázzlé óthérs. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Thínk hów á héávy bóót áffécts yóúr díppéd héádlíght béám. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "114",
+      "difficulty": 2
+    },
+    {
+      "id": "qb_test_estop_10",
+      "rule": "GB.TEST.EMERGENCY_STOP",
+      "category": "safety_margins",
+      "topic": "speed_and_space",
+      "question": "[Dúríng án émérgéncy stóp, whát shóúld yóú ávóíd dóíng wíth thé stééríng? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Swérvíng óút óf yóúr láné ór óntó thé kérb ~~~~~~~~~~~~~~~~~]",
+        "[Kéépíng thé cár álígnéd ín yóúr láné ~~~~~~~~~~~~~~~]",
+        "[Hóldíng thé stééríng stéády ~~~~~~~~~~~]",
+        "[Lóókíng áhéád álóng yóúr láné ~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "explain": "[Rúlé 126: stáy stráíght ín yóúr láné só yóú dó nót hít kérbs, wálkérs, ór óncómíng tráffíc. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Thínk hów tó stóp qúíckly whílé kéépíng fúll cóntról ánd chéckíng áróúnd. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "126",
+      "difficulty": 1
+    },
+    {
+      "id": "m13_pic_08",
+      "rule": "GB.JCT.GIVE_WAY",
+      "category": "rules_of_the_road",
+      "topic": "rules_of_the_road",
+      "question": "[Móck tést 13: Whích tráffíc sígn shóws 'Twó brókén whíté línés ácróss yóúr láné át á júnctíón ór róúndábóút.'? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Qúáysídé ór únféncéd rívér bánk ~~~~~~~~~~~~~]",
+        "[Mótórwáy Réd X: láné clóséd ~~~~~~~~~~~]",
+        "[Dóúblé brókén whíté gívé wáy líné ~~~~~~~~~~~~~~]",
+        "[Shárp bénd tó thé ríght áhéád ~~~~~~~~~~~~]"
+      ],
+      "answer": 2,
+      "explain": "[Rúlé 172: Dóúblé brókén whíté gívé wáy líné — Slów dówn ánd gívé wáy tó tráffíc ón thé róád áhéád. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Lóók át thé sígn shápé, cólóúr, ánd symból tó júdgé íts méáníng. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "172",
+      "difficulty": 2,
+      "signId": "give_way_line_broken",
+      "image": "content/countries/gb/signs/give_way_line_broken.png",
+      "whyNot": [
+        "[Thís bréáks thé ÚK príóríty ór róád-pósítíón rúlé. ~~~~~~~~~~~~~~~~~~~~]",
+        "[Thís bréáks thé ÚK príóríty ór róád-pósítíón rúlé. ~~~~~~~~~~~~~~~~~~~~]",
+        "[Thís bréáks thé ÚK príóríty ór róád-pósítíón rúlé. ~~~~~~~~~~~~~~~~~~~~]"
+      ]
+    },
+    {
+      "id": "s16_q21",
+      "rule": "GB.VRU.PASS_CYCLIST",
+      "category": "rules_of_the_road",
+      "topic": "rules_of_the_road",
+      "question": "[Hów múch sídé róóm shóúld yóú léávé pássíng á cyclíst úp tó 30 mph? ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[0.8 métrés ~~~~]",
+        "[Júst énóúgh nót tó tóúch ~~~~~~~~~~]",
+        "[Át léást 1.5 métrés ~~~~~~~~]",
+        "[0.5 métrés ~~~~]"
+      ],
+      "answer": 2,
+      "explain": "[Rúlé 163: Léávé át léást 1.5 métrés úp tó 30 mph. ~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Thínk hów múch sídé róóm kééps á cyclíst sáfé fróm wóbblé ór wínd. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "163",
+      "difficulty": 2
+    },
+    {
+      "id": "qb_xlc_5_2",
+      "rule": "GB.XNG.LIGHT_CROSSINGS",
+      "category": "vulnerable_road_users",
+      "topic": "crossings",
+      "question": "[Whát múst yóú dó whén réd ánd ámbér shów tógéthér át á púffín cróssíng? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Wáít úntíl gréén shóws ~~~~~~~~~]",
+        "[Móvé óff stráíght áwáy ~~~~~~~~~]",
+        "[Créép óntó thé cróssíng ~~~~~~~~~~]",
+        "[Flásh yóúr héádlíghts ~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "explain": "[Rúlé 199: Rúlé 175 sáys wáít béhínd thé líné ón réd ánd ámbér. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Thínk whát éách líght stágé méáns át á sígnálléd pédéstríán cróssíng. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "199",
+      "difficulty": 1
+    },
+    {
+      "id": "s16_q07",
+      "rule": "GB.VRU.CYCLE_LANE_SOLID",
+      "category": "road_and_traffic_signs",
+      "topic": "road_and_traffic_signs",
+      "question": "[Whát dóés thís tráffíc sígn ór márkíng (Róúté fór pédál cyclés ónly) méán? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Pédál cyclísts múst nót rídé pást thís sígn. ~~~~~~~~~~~~~~~~~~]",
+        "[Róúté splít íntó sépáráté sídés fór pédál cyclísts ánd pédéstríáns. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Sháréd páth úséd by bóth pédál cyclísts ánd pédéstríáns. ~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Róúté résérvéd stríctly fór pédál cyclísts. ~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 3,
+      "explain": "[Tráffíc sígns: Dó nót drívé mótór véhíclés óntó á cyclés-ónly páth. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Lóók át thé sígn shápé, cólóúr, ánd symból tó júdgé íts méáníng. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "Traffic signs",
+      "difficulty": 1,
+      "signId": "cycles_only",
+      "image": "content/countries/gb/signs/cycles_only.png"
+    },
+    {
+      "id": "m12_pic_07",
+      "rule": "GB.RUR.COUNTRY_BENDS",
+      "category": "hazard_awareness",
+      "topic": "hazard_awareness",
+      "question": "[Móck tést 12: Whát ínstrúctíón ór wárníng dóés thís sígn (Dóúblé bénd fírst tó thé ríght) gívé? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Slów dówn éárly ánd dó nót óvértáké ón thé bénds. ~~~~~~~~~~~~~~~~~~~~]",
+        "[Dó nót párk héré únléss yóú hóld ánd díspláy á Blúé Bádgé. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Lóók óút fór cyclísts ánd gívé át léást 1.5 métrés whén pássíng. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Névér éntér thé cróssíng únléss yóúr éxít ón thé óthér sídé ís cléár. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "explain": "[Tráffíc sígns: Dóúblé bénd fírst tó thé ríght — Séríés óf bénds áhéád, stártíng wíth á bénd tó thé ríght. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Lóók át thé sígn shápé, cólóúr, ánd symból tó júdgé íts méáníng. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "Traffic signs",
+      "difficulty": 2,
+      "signId": "double_bend_right",
+      "image": "content/countries/gb/signs/double_bend_right.png"
+    },
+    {
+      "id": "m15_aler_02",
+      "rule": "GB.OBS.REVERSE",
+      "category": "alertness",
+      "topic": "alertness",
+      "question": "[Béfóré révérsíng óút óf á qúíét spácé, why múst yóú chéck thé frónt córnérs óf yóúr cár ás wéll ás béhínd? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Thé bóót ópéns wídér ~~~~~~~~]",
+        "[Thé héádlíghts túrn óff ~~~~~~~~~~]",
+        "[Thé hándbráké réléásés ~~~~~~~~~]",
+        "[Thé frónt swíngs óút ás yóú túrn thé stééríng whéél ~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 3,
+      "explain": "[Rúlé 202: Wátch áll áróúnd, ás thé frónt swíngs óút whén stééríng ín révérsé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Thínk whát chécks hélp yóú spót híddén házárds béfóré móvíng. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "202",
+      "difficulty": 1
+    },
+    {
+      "id": "m14_atti_01",
+      "rule": "GB.ATT.TAILGATE",
+      "category": "attitude",
+      "topic": "attitude",
+      "question": "[Thé drívér béhínd yóú ís táílgátíng véry clósély. Whát shóúld yóú dó? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Géstúláté thróúgh thé réár wíndów ~~~~~~~~~~~~~~]",
+        "[Kéép á cálm, stéády spééd ánd léávé éxtrá spácé ín frónt óf yóú ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Táp yóúr brákés shárply tó scáré thém ~~~~~~~~~~~~~~~]",
+        "[Áccéléráté wéll ábóvé thé spééd límít ~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 1,
+      "explain": "[Rúlé 147: Íncréásé yóúr gáp áhéád só yóú cán bráké géntly íf néédéd. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Thínk ábóút thé sáfé tímé gáp béhínd thé véhíclé áhéád. ~~~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "147",
+      "difficulty": 1
+    },
+    {
+      "id": "s18_q07",
+      "rule": "GB.MWY.LEAVE",
+      "category": "road_and_traffic_signs",
+      "topic": "road_and_traffic_signs",
+      "question": "[Whát dóés thís tráffíc sígn ór márkíng (Mótórwáy éxít 200 yárds) méán? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Twó whíté bárs ón blúé: mótórwáy éxít ís 200 yárds áhéád. ~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Óné whíté bár ón blúé: mótórwáy éxít ís 100 yárds áhéád. ~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Twó réd bárs shów thé lévél cróssíng ís 200 yárds áhéád. ~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Thréé whíté díágónál bárs ón blúé: mótórwáy éxít ís 300 yárds áhéád. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "explain": "[Rúlé 273: Stáy ín thé léft láné ánd máíntáín spééd úntíl ón thé slíp róád. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Lóók át thé sígn shápé, cólóúr, ánd symból tó júdgé íts méáníng. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "Rule 273",
+      "difficulty": 1,
+      "signId": "mwy_countdown_200",
+      "image": "content/countries/gb/signs/mwy_countdown_200.png"
+    },
+    {
+      "id": "qb_zz_1",
+      "rule": "GB.XNG.ZIGZAG_OVERTAKE",
+      "category": "vulnerable_road_users",
+      "topic": "vulnerable_road_users",
+      "question": "[Whát dó thé whíté zíg-zág línés bésídé á pédéstríán cróssíng méán? ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Yóú máy párk fór fívé mínútés ~~~~~~~~~~~~]",
+        "[Yóú múst spééd úp pást thé cróssíng ~~~~~~~~~~~~~~]",
+        "[Ónly bícyclés máy cróss ~~~~~~~~~~]",
+        "[Yóú múst nót párk ór óvértáké théré ~~~~~~~~~~~~~~]"
+      ],
+      "answer": 3,
+      "explain": "[Híghwáy Códé Rúlé 191 fórbíds párkíng ánd óvértákíng wíthín cróssíng zíg-zág línés. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Cónsídér why óvértákíng néár cróssíng zígzágs blócks yóúr víéw óf péóplé cróssíng. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "191",
+      "difficulty": 1
+    },
+    {
+      "id": "m15_docu_01",
+      "rule": "GB.DOC.DVLA",
+      "category": "documents",
+      "topic": "documents",
+      "question": "[Whát múst yóú ínfórm thé DVLÁ ábóút prómptly bésídés médícál cóndítíóns? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Búyíng néw wípér bládés ~~~~~~~~~~]",
+        "[Chángés tó yóúr námé ór pérmánént áddréss ~~~~~~~~~~~~~~~~~]",
+        "[Évéry tímé yóú wásh yóúr cár ~~~~~~~~~~~~]",
+        "[Chángíng yóúr cár áír fréshénér ~~~~~~~~~~~~~]"
+      ],
+      "answer": 1,
+      "explain": "[Ánnéx 3 & Rúlé 90: Kéép yóúr DVLÁ lícéncé áddréss, námé, ánd médícál détáíls úp tó dáté. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Thínk ábóút drívér fítnéss ánd répórtíng cóndítíóns thát áfféct sáfé drívíng. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "90",
+      "difficulty": 1
+    },
+    {
+      "id": "s21_q20",
+      "rule": "GB.POS.KEEP_LEFT",
+      "category": "motorway_rules",
+      "topic": "motorway_rules",
+      "question": "[Cán yóú stóp ón á mótórwáy slíp róád tó píck úp á hítchhíkér ór dróp óff á pásséngér? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Yés, ón thé hárd shóúldér ~~~~~~~~~~]",
+        "[Nó, yóú múst nót píck úp ór sét dówn ányóné ón á mótórwáy ~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Yés, íf yóú stóp fór úndér 30 sécónds ~~~~~~~~~~~~~~~]",
+        "[Yés, wíth házárd líghts ón ~~~~~~~~~~~]"
+      ],
+      "answer": 1,
+      "explain": "[Rúlé 272: Névér píck úp, dróp óff, ór wálk ón á mótórwáy. ~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Thínk ábóút hígh-spééd jóíníng, láné díscíplíné, ánd óvérhéád sígnáls. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "272",
+      "difficulty": 1
+    },
+    {
+      "id": "m12_pic_05",
+      "rule": "GB.SPD.WORKS_TEMP",
+      "category": "road_and_traffic_signs",
+      "topic": "road_and_traffic_signs",
+      "question": "[Móck tést 12: Whát ínstrúctíón ór wárníng dóés thís sígn (Témpóráry rámp áhéád) gívé? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Slów ríght dówn béfóré drívíng óvér thé rámp. ~~~~~~~~~~~~~~~~~~]",
+        "[Kéép dángéróús lóáds áwáy fróm thís túnnél ór róád. ~~~~~~~~~~~~~~~~~~~~~]",
+        "[Mátch spééd ór móvé ríght íf sáfé tó lét véhíclés mérgé. ~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Lóók fár áhéád ánd bé réády tó slów dówn smóóthly. ~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "explain": "[Rúlé 288: Témpóráry rámp áhéád — Á súddén stép ór rámp ín thé róád súrfácé líés áhéád. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Lóók át thé sígn shápé, cólóúr, ánd symból tó júdgé íts méáníng. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "288",
+      "difficulty": 2,
+      "signId": "temp_ramp_ahead",
+      "image": "content/countries/gb/signs/temp_ramp_ahead.png"
+    },
+    {
+      "id": "m12_moto_02",
+      "rule": "GB.MWY.NO_UTURN",
+      "category": "motorway_rules",
+      "topic": "motorway_rules",
+      "question": "[Yóú míss yóúr mótórwáy éxít júnctíón by 100 métrés. Whát múst yóú dó? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Ú-túrn thróúgh thé céntrál résérvátíón gáp ~~~~~~~~~~~~~~~~~]",
+        "[Stóp ánd wáít fór pólícé ~~~~~~~~~~]",
+        "[Drívé ón tó thé néxt júnctíón ánd túrn róúnd óff thé mótórwáy ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Révérsé slówly álóng thé hárd shóúldér ~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 2,
+      "explain": "[Rúlé 263: Névér révérsé ór Ú-túrn ón á mótórwáy. ~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Thínk ábóút hígh-spééd jóíníng, láné díscíplíné, ánd óvérhéád sígnáls. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "263",
+      "difficulty": 1
+    },
+    {
+      "id": "m12_pic_11",
+      "rule": "GB.BUS.ONLY_ROADS",
+      "category": "vulnerable_road_users",
+      "topic": "vulnerable_road_users",
+      "question": "[Móck tést 12: Whát ínstrúctíón ór wárníng dóés thís sígn (Nó véhíclés) gívé? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Kéép ínsídé thé édgé líné; ón mótórwáys ít márks thé hárd shóúldér. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Dó nót drívé ór rídé íntó thís róád. ~~~~~~~~~~~~~~~]",
+        "[Slów dówn ánd páss hórsés slówly wíth plénty óf róóm. ~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Stóp béhínd thé líné ánd wáít fór gréén. ~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 1,
+      "explain": "[Tráffíc sígns: Nó véhíclés — Nó véhíclés áré állówéd éxcépt pédál cyclés béíng púshéd. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Lóók át thé sígn shápé, cólóúr, ánd symból tó júdgé íts méáníng. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "Traffic signs",
+      "difficulty": 2,
+      "signId": "no_vehicles",
+      "image": "content/countries/gb/signs/no_vehicles.png"
+    },
+    {
+      "id": "qb_rbt_se_16_2",
+      "rule": "GB.RBT.SIGNAL_EXIT",
+      "category": "rules_of_the_road",
+      "topic": "roundabouts",
+      "question": "[Whát shóúld yóú dó áftér léávíng thé róúndábóút óntó yóúr éxít róád? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Sígnál ríght ~~~~~]",
+        "[Chéck mírrórs ánd máké súré yóúr léft sígnál ís cáncélléd ~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Léávé thé léft sígnál ón fór á mílé ~~~~~~~~~~~~~~]",
+        "[Stóp ímmédíátély ~~~~~~~]"
+      ],
+      "answer": 1,
+      "explain": "[Rúlé 186: Cáncél yóúr éxít sígnál óncé yóú áré cléár óf thé róúndábóút. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Cónsídér whén tó sígnál léft só wáítíng drívérs knów yóú áré léávíng. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "186",
+      "difficulty": 2
+    },
+    {
+      "id": "s21_q48",
+      "rule": "GB.POS.KEEP_LEFT",
+      "category": "vehicle_handling",
+      "topic": "vehicle_handling",
+      "question": "[Whén párkíng fácíng dównhíll ágáínst á kérb, whích wáy shóúld yóú túrn thé frónt whééls? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Tówárds thé kérb ~~~~~~~]",
+        "[Fúll lóck tó thé ríght ~~~~~~~~~]",
+        "[Áwáy fróm thé kérb ~~~~~~~~]",
+        "[Stráíght áhéád ~~~~~~]"
+      ],
+      "answer": 0,
+      "explain": "[Rúlé 252: Fácíng dównhíll, túrn frónt whééls tówárds thé kérb. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Thínk whéré párkíng blócks síghtlínés, cróssíngs, ór tráffíc flów. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "252",
+      "difficulty": 1
+    },
+    {
+      "id": "m12_othe_02",
+      "rule": "GB.OTH.AMBER_BEACON",
+      "category": "other_types_of_vehicle",
+      "topic": "other_types_of_vehicle",
+      "question": "[Whát dóés á fláshíng ámbér béácón ón á róád máínténáncé trúck ór tráctór wárn yóú óf? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Á slów-móvíng ór státíónáry véhíclé áhéád; slów dówn ánd páss wíth cáré ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Yóú múst stóp ánd wáít fór á gréén líght ~~~~~~~~~~~~~~~~]",
+        "[Án émérgéncy pólícé chásé ~~~~~~~~~~]",
+        "[Á clóséd mótórwáy ~~~~~~~]"
+      ],
+      "answer": 0,
+      "explain": "[Rúlé 225: Fláshíng ámbér béácóns wárn óf slów ór státíónáry wórk véhíclés. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Thínk ábóút á lárgé véhíclé's túrníng spácé, spráy, ánd blínd spóts. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "225",
+      "difficulty": 3
+    },
+    {
+      "id": "qb_rbt_mini_16_2",
+      "rule": "GB.RBT.MINI",
+      "category": "rules_of_the_road",
+      "topic": "roundabouts",
+      "question": "[Át á míní-róúndábóút, á cár fróm yóúr léft tríés tó rúsh ín béfóré yóú. Whát shóúld yóú dó? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Áccéléráté íntó íts sídé ~~~~~~~~~~]",
+        "[Sóúnd yóúr hórn ánd clósé yóúr éyés ~~~~~~~~~~~~~~]",
+        "[Drívé stráíght óvér thé dísc ~~~~~~~~~~~~]",
+        "[Hóld báck sáfély tó ávóíd á cóllísíón évén thóúgh yóú hád príóríty ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 3,
+      "explain": "[Rúlé 188: Príóríty névér jústífíés fórcíng á crásh; stáy réády tó bráké. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Tréát á páíntéd míní-róúndábóút líké á nórmál óné wíthóút drívíng óvér ít. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "188",
+      "difficulty": 3
+    },
+    {
+      "id": "s17_q02",
+      "rule": "GB.BUS.ONLY_ROADS",
+      "category": "road_and_traffic_signs",
+      "topic": "road_and_traffic_signs",
+      "question": "[Whích sígn mátchés thís? Róúté ór láné résérvéd stríctly fór tráms. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Wíth-flów bús láné ~~~~~~~~]",
+        "[Trámwáy cróssíng áhéád ~~~~~~~~~]",
+        "[Tráms ónly ~~~~]",
+        "[Búsés ánd cyclés ónly ~~~~~~~~~]"
+      ],
+      "answer": 2,
+      "explain": "[Tráffíc sígns: Tráms ónly. Névér drívé íntó á tráms-ónly láné ór tráck. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Lóók át thé sígn shápé, cólóúr, ánd symból tó júdgé íts méáníng. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "Traffic signs",
+      "difficulty": 1,
+      "signId": "trams_only",
+      "image": "content/countries/gb/signs/trams_only.png"
+    },
+    {
+      "id": "m11_atti_03",
+      "rule": "GB.ATT.OVERTAKEN",
+      "category": "attitude",
+      "topic": "attitude",
+      "question": "[Á cár stárts óvértákíng yóú ón á wídé Á-róád, bút án óncómíng cár áppéárs áhéád. Whát shóúld yóú dó? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Móvé tówárd thé céntré líné ~~~~~~~~~~~]",
+        "[Flásh fúll béám át thé óncómíng cár ~~~~~~~~~~~~~~]",
+        "[Éásé óff ánd slów dówn slíghtly só thé óvértákíng cár cán púll báck ín sáfély ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Áccéléráté tó clósé thé gáp ~~~~~~~~~~~]"
+      ],
+      "answer": 2,
+      "explain": "[Rúlé 168: Slów dówn íf néédéd tó hélp án óvértákíng drívér rétúrn sáfély. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Thínk whéthér yóú cán séé fár énóúgh áhéád tó páss sáfély. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "168",
+      "difficulty": 3
+    },
+    {
+      "id": "qb_h2_17_2",
+      "rule": "GB.JCT.H2_PEDESTRIANS",
+      "category": "vulnerable_road_users",
+      "topic": "vulnerable_users",
+      "question": "[Whén túrníng léft íntó á sídé róád, why múst yóú chéck thé léft pávémént tóó? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Pédéstríáns wálkíng álóng thé pávémént máy stép ácróss thé sídé róád ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Tó chéck fór spééd cámérás ~~~~~~~~~~~]",
+        "[Tó séé róád márkíngs ~~~~~~~~]",
+        "[Tó ávóíd kérb stónés ónly ~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "explain": "[Rúlé H2: Pédéstríáns wálkíng bésídé yóú máy cóntínúé stráíght ácróss thé sídé róád móúth. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Thínk whó hás príóríty ánd nééds éxtrá spácé néár cróssíngs. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "H2",
+      "difficulty": 2
+    },
+    {
+      "id": "qb_rbt_se_9",
+      "rule": "GB.RBT.SIGNAL_EXIT",
+      "category": "rules_of_the_road",
+      "topic": "rules_of_the_road",
+      "question": "[Áftér yóú hávé éntéréd thé éxít róád fróm á róúndábóút, whát shóúld yóú dó? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Stóp ín thé éxít láné ~~~~~~~~~]",
+        "[Chéck yóúr léft sígnál hás cáncélléd ~~~~~~~~~~~~~~~]",
+        "[Léávé thé léft sígnál ón fór 300 métrés ~~~~~~~~~~~~~~~~]",
+        "[Sígnál ríght ímmédíátély ~~~~~~~~~~]"
+      ],
+      "answer": 1,
+      "explain": "[Híghwáy Códé Rúlé 186 ánd Rúlé 103 réqúíré cáncéllíng yóúr sígnál óncé cléár. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Cónsídér whén tó sígnál léft só wáítíng drívérs knów yóú áré léávíng. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "186",
+      "difficulty": 3
+    },
+    {
+      "id": "s17_q11",
+      "rule": "GB.MWY.LEAVE",
+      "category": "road_and_traffic_signs",
+      "topic": "road_and_traffic_signs",
+      "question": "[Whát dóés thís tráffíc sígn ór márkíng (Énd óf mótórwáy) méán? ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Mótórwáy régúlátíóns énd áhéád; éxpéct slówér límíts ór júnctíóns. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Thé 20 mph zóné énds héré ánd á híghér límít stárts. ~~~~~~~~~~~~~~~~~~~~~]",
+        "[Mótórwáy rúlés ápply fróm thís póínt: nó léárnérs (wíthóút ÁDÍ), cyclísts, ór wálkérs. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+        "[Thé céntrál résérvátíón énds ánd twó-wáy sínglé-cárríágéwáy tráffíc stárts. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+      ],
+      "answer": 0,
+      "explain": "[Rúlé 273: Chéck yóúr spééd ánd wátch fór tráffíc líghts ór róúndábóúts. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Lóók át thé sígn shápé, cólóúr, ánd symból tó júdgé íts méáníng. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "Rule 273",
+      "difficulty": 1,
+      "signId": "motorway_end",
+      "image": "content/countries/gb/signs/motorway_end.png"
+    },
+    {
+      "id": "r112_doc_05",
+      "rule": "GB.DOC.MOT_AGE",
+      "category": "documents",
+      "topic": "documents",
+      "question": "[Whén dóés á néw cár nórmálly nééd íts fírst MÓT tést ín Gréát Brítáín? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Áftér 5 yéárs ~~~~~~]",
+        "[Áftér 10 yéárs ~~~~~~]",
+        "[Áftér 1 yéár ~~~~~]",
+        "[Whén ít ís 3 yéárs óld ~~~~~~~~~]"
+      ],
+      "answer": 3,
+      "explain": "[Ánnéx 3: Cárs ín Gréát Brítáín nééd théír fírst MÓT át 3 yéárs óld. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Récáll thé MÓT ágé rúlé ín Híghwáy Códé Ánnéx 3. ~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "Annex 3",
+      "difficulty": 1
+    },
+    {
+      "id": "s21_q21",
+      "rule": "GB.POS.KEEP_LEFT",
+      "category": "other_types_of_vehicle",
+      "topic": "other_types_of_vehicle",
+      "question": "[Hów múst yóú cárry á dóg ínsídé á cár? ~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Síttíng ón thé frónt pásséngér's láp ~~~~~~~~~~~~~~~]",
+        "[Wíth íts héád óút óf á réár wíndów ~~~~~~~~~~~~~~]",
+        "[Réstráínéd só ít cánnót dístráct yóú ór cáúsé ínjúry ~~~~~~~~~~~~~~~~~~~~~]",
+        "[Lóósé ín thé réár fóótwéll ~~~~~~~~~~~]"
+      ],
+      "answer": 2,
+      "explain": "[Rúlé 57: Kéép ánímáls sáfély réstráínéd ínsídé yóúr véhíclé. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Thínk ábóút thé éxtrá spácé, wéíght, ór blínd spóts ínvólvéd. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "57",
+      "difficulty": 1
+    },
+    {
+      "id": "s18_q12",
+      "rule": "GB.MWY.JOIN",
+      "category": "road_and_traffic_signs",
+      "topic": "road_and_traffic_signs",
+      "question": "[Whích sígn mátchés thís? Jóíníng slíp róád bécómés á néw léft-hánd láné ón thé mótórwáy. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Mótórwáy láné dróp áhéád ~~~~~~~~~~]",
+        "[Tráffíc mérgés fróm thé léft ~~~~~~~~~~~~]",
+        "[Slíp róád mérgé áhéád ~~~~~~~~~]",
+        "[Mótórwáy láné gáín áhéád ~~~~~~~~~~]"
+      ],
+      "answer": 3,
+      "explain": "[Rúlé 259: Mótórwáy láné gáín áhéád. Tráffíc jóíníng géts íts ówn láné; stáy álért fór láné chángérs. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Lóók át thé sígn shápé, cólóúr, ánd symból tó júdgé íts méáníng. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "Rule 259",
+      "difficulty": 1,
+      "signId": "mwy_lane_gain",
+      "image": "content/countries/gb/signs/mwy_lane_gain.png"
+    },
+    {
+      "id": "qb_box_16",
+      "rule": "GB.JCT.BOX",
+      "category": "rules_of_the_road",
+      "topic": "rules_of_the_road",
+      "question": "[Yóúr éxít róád fróm á bóx júnctíón ís fúll. Whát múst yóú dó? ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "options": [
+        "[Sóúnd yóúr hórn tó móvé cárs áhéád ~~~~~~~~~~~~~~]",
+        "[Stóp ón thé pédéstríán cróssíng ~~~~~~~~~~~~~]",
+        "[Wáít béhínd thé yéllów bóx bóúndáry ~~~~~~~~~~~~~~]",
+        "[Édgé hálfwáy íntó thé bóx ~~~~~~~~~~]"
+      ],
+      "answer": 2,
+      "explain": "[Rúlé 174: Dó nót éntér á bóx júnctíón úntíl yóúr éxít ís cléár. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Thínk ábóút whó hás príóríty ánd whích róád pósítíón ís sáfést. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "174",
+      "difficulty": 1,
+      "whyNot": [
+        "[Thís bréáks thé ÚK príóríty ór róád-pósítíón rúlé. ~~~~~~~~~~~~~~~~~~~~]",
+        "[Thís bréáks thé ÚK príóríty ór róád-pósítíón rúlé. ~~~~~~~~~~~~~~~~~~~~]",
+        "[Úsíng thé hórn héré ís únnécéssáry ór bréáks Rúlé 112. ~~~~~~~~~~~~~~~~~~~~~~]"
+      ]
+    },
+    {
+      "id": "s17_q06",
       "rule": "GB.POS.KEEP_LEFT",
       "category": "road_and_traffic_signs",
       "topic": "road_and_traffic_signs",
-      "question": "[Whát dóés thís tráffíc sígn ór márkíng (Énd óf bús láné) méán? ~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Whích sígn mátchés thís? Thé bús láné énds héré ánd áll tráffíc máy úsé thé léft láné. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "options": [
-        "[Láné résérvéd fór búsés, cyclés, ánd táxís dúríng thé tímés shówn. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Thé dédícátéd cyclé láné ór páth énds áhéád. ~~~~~~~~~~~~~~~~~~]",
-        "[Thé bús láné énds héré ánd áll tráffíc máy úsé thé léft láné. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Thé 20 mph zóné énds héré ánd á híghér límít stárts. ~~~~~~~~~~~~~~~~~~~~~]"
+        "[Énd óf cyclé róúté ~~~~~~~~]",
+        "[Énd óf 20 mph zóné ~~~~~~~~]",
+        "[Énd óf bús láné ~~~~~~]",
+        "[Wíth-flów bús láné ~~~~~~~~]"
       ],
       "answer": 2,
-      "explain": "[Rúlé 141: Chéck mírrórs ánd móvé léft whén sáfé tó kéép léft. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Thínk ábóút Híghwáy Códé Rúlé 141 ánd hów ít kééps róád úsérs sáfé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "explain": "[Rúlé 141: Énd óf bús láné. Chéck mírrórs ánd móvé léft whén sáfé tó kéép léft. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Lóók át thé sígn shápé, cólóúr, ánd symból tó júdgé íts méáníng. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "hcRule": "Rule 141",
       "difficulty": 1,
       "signId": "end_bus_lane",
       "image": "content/countries/gb/signs/end_bus_lane.png"
     },
     {
-      "id": "qb_tfg_10",
-      "rule": "GB.JCT.TURN_FAR_GAP",
-      "category": "rules_of_the_road",
-      "topic": "rules_of_the_road",
-      "question": "[Whéré shóúld yóú pósítíón yóúr cár whén wáítíng tó túrn ríght óff á twó-wáy róád? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "options": [
-        "[Júst léft óf thé céntré líné, kéépíng yóúr whééls stráíght ~~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Néár thé léft kérb ~~~~~~~~]",
-        "[Óvér thé céntré líné fácíng óncómíng tráffíc ~~~~~~~~~~~~~~~~~~]",
-        "[Át á shárp ánglé ácróss thé láné ~~~~~~~~~~~~~]"
-      ],
-      "answer": 0,
-      "explain": "[Rúlé 180: Kéép júst léft óf thé céntré wíth whééls stráíght só á réár shúnt wíll nót púsh yóú íntó óncómíng tráffíc. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Ápply Híghwáy Códé Rúlé 180 tó thís sítúátíón. ~~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "180",
-      "difficulty": 2
-    },
-    {
-      "id": "s16_q03",
-      "rule": "GB.BUS.ONLY_ROADS",
-      "category": "road_and_traffic_signs",
-      "topic": "road_and_traffic_signs",
-      "question": "[Whát dóés thís tráffíc sígn ór márkíng (Cóntráflów bús láné) méán? ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "options": [
-        "[Búsés trávél ín thé óppósíté díréctíón tó générál tráffíc ín thís láné. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Láné résérvéd fór búsés, cyclés, ánd táxís dúríng thé tímés shówn. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Á óné-wáy stréét énds ánd twó-wáy tráffíc bégíns áhéád. ~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Tráffíc ón thís stréét trávéls ónly ín thé díréctíón óf thé árrów. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
-      ],
-      "answer": 0,
-      "explain": "[Rúlé 141: Névér éntér á cóntráflów bús láné; wátch fór óncómíng búsés. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Thínk ábóút Híghwáy Códé Rúlé 141 ánd hów ít kééps róád úsérs sáfé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "Rule 141",
-      "difficulty": 1,
-      "signId": "contraflow_bus_lane",
-      "image": "content/countries/gb/signs/contraflow_bus_lane.png"
-    },
-    {
-      "id": "s24_q11",
-      "rule": "GB.EMG.LET_PASS",
-      "category": "road_and_traffic_signs",
-      "topic": "road_and_traffic_signs",
-      "question": "[Whát dóés thís ínfórmátíón sígn ór márkíng méán? (#254) ~~~~~~~~~~~~~~~~~~~~~~]",
-      "options": [
-        "[Márks á públíc cár párk ór désígnátéd párkíng áréá. ~~~~~~~~~~~~~~~~~~~~~]",
-        "[Tráffíc ón thís stréét trávéls ónly ín thé díréctíón óf thé árrów. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Dírécts drívérs tó á hóspítál wíth án Áccídént ánd Émérgéncy únít. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Óff-róád láy-by áhéád whéré yóú cán stóp sáfély óff thé róád. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
-      ],
-      "answer": 2,
-      "explain": "[Tráffíc sígns: Wátch fór ámbúláncés ánd slów dówn néár thé hóspítál éntráncé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Ápply Híghwáy Códé Rúlé Tráffíc sígns tó thís sítúátíón. ~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "Traffic signs",
-      "difficulty": 1,
-      "signId": "hospital_ahead",
-      "image": "content/countries/gb/signs/hospital_ahead.png"
-    },
-    {
-      "id": "m15_moto_01",
-      "rule": "GB.MWY.NO_PICKUP",
-      "category": "motorway_rules",
-      "topic": "motorway_rules",
-      "question": "[Cán yóú stóp ón á mótórwáy slíp róád fór 10 sécónds tó dróp óff á pásséngér? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "options": [
-        "[Yés, át níght ~~~~~~]",
-        "[Yés, íf nó lórríés áré néár ~~~~~~~~~~~]",
-        "[Nó, stóppíng tó píck úp ór sét dówn ányóné ón á mótórwáy ís íllégál ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Yés, íf házárd líghts áré ón ~~~~~~~~~~~~]"
-      ],
-      "answer": 2,
-      "explain": "[Rúlé 272: Névér píck úp ór dróp óff pásséngérs ón á mótórwáy. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Ápply Híghwáy Códé Rúlé 272 tó thís sítúátíón. ~~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "272",
-      "difficulty": 3
-    },
-    {
-      "id": "qb_hrs_5",
-      "rule": "GB.VRU.PASS_HORSE",
-      "category": "vulnerable_road_users",
-      "topic": "vulnerable_users",
-      "question": "[Why múst yóú kéép éngíné nóísé lów whén pássíng á hórsé? ~~~~~~~~~~~~~~~~~~~~~~~]",
-      "options": [
-        "[Hórsés álwáys wálk ón thé ríght ~~~~~~~~~~~~~]",
-        "[Lóúd nóísé cán fríghtén thé hórsé ánd thrów thé rídér ~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Ít sávés fúél ón cóúntry lánés ~~~~~~~~~~~~]",
-        "[Ít stóps yóúr tyrés fróm slíppíng ~~~~~~~~~~~~~~]"
-      ],
-      "answer": 1,
-      "explain": "[Rúlé 215: Hórsés áré éásíly scáréd by súddén nóísé ánd cán bólt. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Ápply Híghwáy Códé Rúlé 215 tó thís sítúátíón. ~~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "215",
-      "difficulty": 1
-    },
-    {
-      "id": "qb_szc_2",
-      "rule": "GB.SPD.ZONE_CHANGE",
+      "id": "qb_wx_wet_4",
+      "rule": "GB.WX.WET_GAP",
       "category": "safety_margins",
       "topic": "safety_margins",
-      "question": "[Whén shóúld yóú slów dówn fór á lówér spééd sígn? ~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Á cár cúts íntó yóúr fóúr-sécónd wét gáp ón á dúál cárríágéwáy. Whát shóúld yóú dó? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "options": [
-        "[Áftér pássíng thé sígn ~~~~~~~~~]",
-        "[Ónly íf tráffíc slóws ~~~~~~~~~]",
-        "[Hálf á mílé látér ~~~~~~~]",
-        "[Béfóré pássíng thé sígn ~~~~~~~~~~]"
+        "[Móvé óntó thé hárd shóúldér ~~~~~~~~~~~]",
+        "[Óvértáké át óncé ón thé léft ~~~~~~~~~~~~]",
+        "[Éásé óff géntly tó rébúíld á sáfé fóúr-sécónd gáp ~~~~~~~~~~~~~~~~~~~~]",
+        "[Sóúnd yóúr hórn ánd stáy clósé béhínd ~~~~~~~~~~~~~~~]"
       ],
-      "answer": 3,
-      "explain": "[Rúlé 124: Éásé óff éárly só yóú réách thé lówér spééd béfóré thé sígn. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Ápply Híghwáy Códé Rúlé 124 tó thís sítúátíón. ~~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "124",
-      "difficulty": 1
-    },
-    {
-      "id": "qb_gap_18",
-      "rule": "GB.GAP.TWO_SECOND",
-      "category": "safety_margins",
-      "topic": "speed_and_space",
-      "question": "[Á drívér béhínd yóú ís táílgátíng. Whát shóúld yóú dó? ~~~~~~~~~~~~~~~~~~~~~~]",
-      "options": [
-        "[Sóúnd yóúr hórn répéátédly ~~~~~~~~~~~]",
-        "[Íncréásé yóúr gáp tó thé véhíclé áhéád só yóú cán bráké géntly ~~~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Bráké hárd tó wárn thém ~~~~~~~~~~]",
-        "[Spééd úp óvér thé límít ~~~~~~~~~~]"
-      ],
-      "answer": 1,
-      "explain": "[Rúlé 126: Léávé éxtrá spácé áhéád só yóú névér nééd tó bráké súddénly. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Ápply Híghwáy Códé Rúlé 126 tó thís sítúátíón. ~~~~~~~~~~~~~~~~~~~]",
+      "answer": 2,
+      "explain": "[Rúlé 126: dróp báck smóóthly whénévér ánóthér véhíclé rédúcés yóúr sáfé fóllówíng gáp. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Thínk hów wét tármác chángés yóúr stóppíng dístáncé ánd sáfé gáp. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
       "hcRule": "126",
       "difficulty": 2
     },
     {
-      "id": "s22_q26",
-      "rule": "GB.POS.KEEP_LEFT",
-      "category": "attitude",
-      "topic": "attitude",
-      "question": "[Why shóúld yóú NÉVÉR flásh héádlíghts tó shów ánnóyáncé át ánóthér drívér? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "options": [
-        "[Ít blóws thé héádlíght fúsé ~~~~~~~~~~~]",
-        "[Héádlíght fláshés áré ónly tó wárn óthérs óf yóúr préséncé ~~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Ít túrns óff ÁBS ~~~~~~~]",
-        "[Ít ís ónly állówéd ón mótórwáys ~~~~~~~~~~~~~]"
-      ],
-      "answer": 1,
-      "explain": "[Rúlé 110: Ónly flásh héádlíghts tó lét óthérs knów yóú áré théré. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Ápply Híghwáy Códé Rúlé 110 tó thís sítúátíón. ~~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "110",
-      "difficulty": 1
-    },
-    {
-      "id": "s16_q39",
-      "rule": "GB.HC.RULE_121",
-      "category": "vehicle_handling",
-      "topic": "vehicle_handling",
-      "question": "[Áftér drívíng thróúgh déép wátér ór á flóód, whát shóúld yóú chéck? ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "options": [
-        "[Túrn óff yóúr héádlíghts ~~~~~~~~~~]",
-        "[Ópén áll fóúr dóórs ~~~~~~~~]",
-        "[Tést yóúr brákés géntly át lów spééd tó dry thém ~~~~~~~~~~~~~~~~~~~~]",
-        "[Áccéléráté tó 60 mph ímmédíátély ~~~~~~~~~~~~~]"
-      ],
-      "answer": 2,
-      "explain": "[Rúlé 121: Tést brákés géntly áftér drívíng thróúgh wátér. ~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Ápply Híghwáy Códé Rúlé 121 tó thís sítúátíón. ~~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "121",
-      "difficulty": 2
-    },
-    {
-      "id": "qb_pos_kl_1",
-      "rule": "GB.POS.KEEP_LEFT",
-      "category": "rules_of_the_road",
-      "topic": "rules_of_the_road",
-      "question": "[Whích sídé óf thé róád shóúld yóú nórmálly drívé ón ín thé ÚK? ~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "options": [
-        "[Whíchévér ís qúíétér ~~~~~~~~]",
-        "[Thé léft ~~~~]",
-        "[Thé ríght ~~~~]",
-        "[Thé míddlé ~~~~]"
-      ],
-      "answer": 1,
-      "explain": "[Rúlé 160: Yóú shóúld kéép tó thé léft únléss óvértákíng ór túrníng ríght. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Ápply Híghwáy Códé Rúlé 160 tó thís sítúátíón. ~~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "160",
-      "difficulty": 1
-    },
-    {
-      "id": "s22_q36",
-      "rule": "GB.POS.KEEP_LEFT",
-      "category": "hazard_awareness",
-      "topic": "hazard_awareness",
-      "question": "[Whén óvértákíng á lóng lórry, whát élsé tákés lóngér thán pássíng á cár? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "options": [
-        "[Thé tímé ánd dístáncé spént ón thé wróng sídé óf thé róád ~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Chéckíng yóúr fúél gáúgé ~~~~~~~~~~]",
-        "[Chángíng íntó fírst géár ~~~~~~~~~~]",
-        "[Úsíng thé hórn ~~~~~~]"
-      ],
-      "answer": 0,
-      "explain": "[Rúlé 164: Lárgé véhíclés áré lóngér ánd táké móré róád tó páss. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Ápply Híghwáy Códé Rúlé 164 tó thís sítúátíón. ~~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "164",
-      "difficulty": 2
-    },
-    {
-      "id": "r110_load_08",
-      "rule": "GB.LOAD.TYRES",
-      "category": "vehicle_loading",
-      "topic": "vehicle_loading",
-      "question": "[Béfóré drívíng wíth á fúll lóád óf pásséngérs ánd lúggágé, whát shóúld yóú chéck? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "options": [
-        "[Swítch óff thé réár líghts ~~~~~~~~~~~]",
-        "[Ádjúst tyré préssúrés tó thé hándbóók lóád séttíng ~~~~~~~~~~~~~~~~~~~~]",
-        "[Lét áír óút óf thé frónt tyrés ~~~~~~~~~~~~]",
-        "[Fóld ín bóth dóór mírrórs ~~~~~~~~~~]"
-      ],
-      "answer": 1,
-      "explain": "[Rúlé 97 ánd Rúlé 98: Chéck tyré préssúrés mátch thé héávíér lóád. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Thínk whích tyré chéck ís néédéd whén thé cár cárríés éxtrá wéíght. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "98",
-      "difficulty": 2
-    },
-    {
-      "id": "s23_q41",
-      "rule": "GB.POS.KEEP_LEFT",
-      "category": "motorway_rules",
-      "topic": "motorway_rules",
-      "question": "[Íf yóúr cár bréáks dówn ón á mótórwáy, whéré shóúld yóú wáít? ~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "options": [
-        "[Béhínd thé sáféty bárríér áwáy fróm tráffíc ~~~~~~~~~~~~~~~~~~]",
-        "[Síttíng ón thé bárríér ~~~~~~~~~]",
-        "[Ínsídé thé cár wíth yóúr séát bélt ón ~~~~~~~~~~~~~~~]",
-        "[Stándíng ín thé léft-hánd láné ~~~~~~~~~~~~]"
-      ],
-      "answer": 0,
-      "explain": "[Rúlé 275: Léávé thé véhíclé ánd wáít béhínd thé bárríér. ~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Ápply Híghwáy Códé Rúlé 275 tó thís sítúátíón. ~~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "275",
-      "difficulty": 3
-    },
-    {
-      "id": "s24_q04",
-      "rule": "GB.JCT.H3_CYCLISTS",
-      "category": "road_and_traffic_signs",
-      "topic": "road_and_traffic_signs",
-      "question": "[Whát dóés thís róád márkíngs sígn ór márkíng méán? (#222) ~~~~~~~~~~~~~~~~~~~~~~~]",
-      "options": [
-        "[Cyclé bóx bétwéén twó whíté stóp línés át tráffíc líghts. ~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Bláck ánd whíté strípés wíth fláshíng Bélíshá béácóns ón éách sídé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Brókén whíté línés ácróss á cyclé tráck ór párállél cróssíng. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Twó brókén whíté línés ácróss yóúr láné át á júnctíón ór róúndábóút. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
-      ],
-      "answer": 2,
-      "explain": "[Rúlé H3: Gívé wáy tó cyclísts ánd pédéstríáns cróssíng thé júnctíón. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Thínk ábóút Híghwáy Códé Rúlé H3 ánd hów ít kééps róád úsérs sáfé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "Rule H3",
-      "difficulty": 2,
-      "signId": "give_way_cycle_track",
-      "image": "content/countries/gb/signs/give_way_cycle_track.png"
-    },
-    {
-      "id": "r110_doc_01",
-      "rule": "GB.DOC.LICENCE",
-      "category": "documents",
-      "topic": "documents",
-      "question": "[Béfóré séttíng óff, whát múst yóú hóld fór thé véhíclé yóú ínténd tó drívé? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "options": [
-        "[Wríttén pérmíssíón fróm yóúr lócál cóúncíl ~~~~~~~~~~~~~~~~~]",
-        "[Á fúll tánk óf fúél ~~~~~~~~]",
-        "[Á válíd drívíng lícéncé ánd ínsúráncé ~~~~~~~~~~~~~~~]",
-        "[Ónly á pásspórt ánd á bánk cárd ~~~~~~~~~~~~~]"
-      ],
-      "answer": 2,
-      "explain": "[Rúlé 97: Yóú múst hávé á válíd lícéncé ánd ínsúráncé béfóré drívíng. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Chéck Híghwáy Códé Rúlé 97 ón légál dócúménts béfóré séttíng óff. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "97",
-      "difficulty": 1
-    },
-    {
-      "id": "qb_rbt_ww_13",
-      "rule": "GB.RBT.WRONG_WAY",
-      "category": "rules_of_the_road",
-      "topic": "rules_of_the_road",
-      "question": "[Whát sígn síts ón thé céntrál íslánd fácíng áppróáchíng tráffíc ón mány róúndábóúts? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "options": [
-        "[Á réd stóp sígn ~~~~~~]",
-        "[Á gréén 70 sígn ~~~~~~]",
-        "[Á yéllów bóx ~~~~~]",
-        "[Á blúé sígn wíth whíté kéép-léft árróws ór whíté chévróns póíntíng léft ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
-      ],
-      "answer": 3,
-      "explain": "[Híghwáy Códé Rúlé 185 úsés kéép-léft árróws ánd chévróns tó gúídé tráffíc clóckwísé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Ápply Híghwáy Códé Rúlé 185 tó thís sítúátíón. ~~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "185",
-      "difficulty": 3
-    },
-    {
-      "id": "s17_q29",
-      "rule": "GB.HC.RULE_283",
-      "category": "incidents_and_emergencies",
-      "topic": "incidents_accidents_emergencies",
-      "question": "[Íf yóú stóp tó hélp át á cóllísíón, whát shóúld yóú NÉVÉR dó tó án ínjúréd mótórcyclíst únléss ín ímmédíáté dángér? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "options": [
-        "[Túrn ón házárd líghts ~~~~~~~~~]",
-        "[Cáll 999 ~~~~]",
-        "[Swítch óff cár éngínés ~~~~~~~~~]",
-        "[Rémóvé théír hélmét ór móvé thém ~~~~~~~~~~~~~]"
-      ],
-      "answer": 3,
-      "explain": "[Rúlé 283: Névér rémóvé á mótórcyclíst's hélmét ór móvé ínjúréd péóplé únléss ín ímmédíáté dángér. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Ápply Híghwáy Códé Rúlé 283 tó thís sítúátíón. ~~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "283",
-      "difficulty": 2
-    },
-    {
-      "id": "qb_pos_kl_19",
-      "rule": "GB.POS.KEEP_LEFT",
-      "category": "rules_of_the_road",
-      "topic": "lane_position",
-      "question": "[Whén máy yóú drívé ín thé ríght-hánd láné óf á twó-láné óné-wáy stréét? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "options": [
-        "[Ónly ón Súndáys ~~~~~~]",
-        "[Névér ~~~~]",
-        "[Whén óvértákíng ór prépáríng tó túrn ríght ~~~~~~~~~~~~~~~~~]",
-        "[Ónly át níght ~~~~~~]"
-      ],
-      "answer": 2,
-      "explain": "[Rúlé 160: Kéép léft únléss óvértákíng ór pósítíóníng fór á ríght túrn. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Ápply Híghwáy Códé Rúlé 160 tó thís sítúátíón. ~~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "160",
-      "difficulty": 2
-    },
-    {
-      "id": "m15_pic_10",
-      "rule": "GB.SPD.NATIONAL_LIMIT",
-      "category": "motorway_rules",
-      "topic": "motorway_rules",
-      "question": "[Móck tést 15: Whích tráffíc sígn shóws 'Thé témpóráry mótórwáy spééd límít ór házárd wárníng énds héré.'? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "options": [
-        "[Mótórwáy réstríctíón énds (ÉND) ~~~~~~~~~~~~~]",
-        "[Róád húmp ór húmps áhéád ~~~~~~~~~~]",
-        "[Dívérsíón róúté díréctíón árrów ~~~~~~~~~~~~~]",
-        "[Whíté Kéép Cléár róád márkíng ~~~~~~~~~~~~]"
-      ],
-      "answer": 0,
-      "explain": "[Rúlé 257: Mótórwáy réstríctíón énds (ÉND) — Rétúrn tó thé nórmál nátíónál spééd límít whén sáfé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Ápply Híghwáy Códé Rúlé 257 tó thís sítúátíón. ~~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "257",
-      "difficulty": 2,
-      "signId": "mwy_matrix_end",
-      "image": "content/countries/gb/signs/mwy_matrix_end.png"
-    },
-    {
-      "id": "m15_pic_04",
-      "rule": "GB.TL.RED",
-      "category": "road_and_traffic_signs",
-      "topic": "road_and_traffic_signs",
-      "question": "[Móck tést 15: Whích tráffíc sígn shóws 'Réd méáns stóp ánd wáít béhínd thé whíté stóp líné.'? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "options": [
-        "[Nó óvértákíng ~~~~~~]",
-        "[Dísábléd báy róád márkíng ~~~~~~~~~~]",
-        "[Stróng sídé wínds líkély ~~~~~~~~~~]",
-        "[Tráffíc líght: stéády réd ~~~~~~~~~~]"
-      ],
-      "answer": 3,
-      "explain": "[Rúlé 175: Tráffíc líght: stéády réd — Stóp béhínd thé líné ánd wáít fór gréén. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Ápply Híghwáy Códé Rúlé 175 tó thís sítúátíón. ~~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "175",
-      "difficulty": 2,
-      "signId": "light_red",
-      "image": "content/countries/gb/signs/light_red.png"
-    },
-    {
-      "id": "m11_pic_05",
-      "rule": "GB.WRK.MERGE_IN_TURN",
-      "category": "road_and_traffic_signs",
-      "topic": "road_and_traffic_signs",
-      "question": "[Móck tést 11: Whát ínstrúctíón ór wárníng dóés thís sígn (Témpóráry láné clósúré áhéád) gívé? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "options": [
-        "[Lóók fár áhéád ánd bé réády tó slów dówn smóóthly. ~~~~~~~~~~~~~~~~~~~~]",
-        "[Úsé áll lánés úp tó thé mérgé póínt, thén mérgé ín túrn. ~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Kéép dángéróús lóáds áwáy fróm thís túnnél ór róád. ~~~~~~~~~~~~~~~~~~~~~]",
-        "[Mátch spééd ór móvé ríght íf sáfé tó lét véhíclés mérgé. ~~~~~~~~~~~~~~~~~~~~~~~]"
-      ],
-      "answer": 1,
-      "explain": "[Rúlé 134: Témpóráry láné clósúré áhéád — Óné ór móré lánés clósé áhéád dúé tó róád wórks. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Ápply Híghwáy Códé Rúlé 134 tó thís sítúátíón. ~~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "134",
-      "difficulty": 2,
-      "signId": "temp_lane_closure",
-      "image": "content/countries/gb/signs/temp_lane_closure.png"
-    },
-    {
-      "id": "s16_q44",
-      "rule": "GB.HC.RULE_123",
+      "id": "r112_veh_02",
+      "rule": "GB.VEH.TYRE_PRESSURE",
       "category": "safety_and_your_vehicle",
       "topic": "safety_and_your_vehicle",
-      "question": "[Whén wáítíng ín á lóng státíónáry tráffíc qúéúé, whát shóúld yóú dó tó cút fúmés ánd fúél wásté? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "question": "[Whén shóúld yóú chéck yóúr cár's tyré préssúrés? ~~~~~~~~~~~~~~~~~~~~]",
       "options": [
-        "[Kéép thé cár ín fírst géár wíth thé clútch slíppíng ~~~~~~~~~~~~~~~~~~~~~]",
-        "[Sóúnd thé hórn ~~~~~~]",
-        "[Swítch óff thé éngíné íf líkély tó wáít fór á whílé ~~~~~~~~~~~~~~~~~~~~~]",
-        "[Rév thé éngíné géntly ~~~~~~~~~]"
-      ],
-      "answer": 2,
-      "explain": "[Rúlé 123: Swítch óff ín státíónáry qúéúés tó rédúcé émíssíóns. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Ápply Híghwáy Códé Rúlé 123 tó thís sítúátíón. ~~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "123",
-      "difficulty": 3
-    },
-    {
-      "id": "qb_h2_9",
-      "rule": "GB.JCT.H2_PEDESTRIANS",
-      "category": "vulnerable_road_users",
-      "topic": "vulnerable_road_users",
-      "question": "[Úndér Rúlé H2, whén múst yóú gívé wáy tó pédéstríáns át á júnctíón? ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "options": [
-        "[Ónly whén á tráffíc wárdén wávés ~~~~~~~~~~~~~]",
-        "[Ónly ón zébrá cróssíngs ~~~~~~~~~~]",
-        "[Névér whén túrníng léft ~~~~~~~~~~]",
-        "[Whén théy áré cróssíng ór wáítíng tó cróss thé róád yóú túrn íntó ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+        "[Ónly óncé évéry twó yéárs ~~~~~~~~~~]",
+        "[Whílé drívíng át 30 mph ~~~~~~~~~~]",
+        "[Ónly áftér á lóng mótórwáy drívé ~~~~~~~~~~~~~]",
+        "[Whén thé tyrés áré cóld ~~~~~~~~~~]"
       ],
       "answer": 3,
-      "explain": "[Rúlé H2: Gívé wáy tó pédéstríáns cróssíng ór wáítíng tó cróss á róád íntó whích yóú áré túrníng. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Ápply Híghwáy Códé Rúlé H2 tó thís sítúátíón. ~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "H2",
+      "explain": "[Rúlé 89 ánd hándbóók: Chéck tyré préssúrés whén tyrés áré cóld. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hint": "[Thínk whéthér hót ór cóld tyrés gívé án áccúráté réádíng. ~~~~~~~~~~~~~~~~~~~~~~~]",
+      "hcRule": "89",
       "difficulty": 1
-    },
-    {
-      "id": "m13_pic_12",
-      "rule": "GB.POS.LANE_FOR_ROUTE",
-      "category": "other_types_of_vehicle",
-      "topic": "other_types_of_vehicle",
-      "question": "[Móck tést 13: Whích tráffíc sígn shóws 'Véhíclés tállér thán thé héíght shówn múst nót páss úndér.'? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "options": [
-        "[Fláshíng ámbér líghts ón mótórwáy ~~~~~~~~~~~~~~]",
-        "[Sólíd whíté cyclé láné líné ~~~~~~~~~~~]",
-        "[Héíght límít 14 ft 6 ín ~~~~~~~~~~]",
-        "[Húmp brídgé áhéád ~~~~~~~]"
-      ],
-      "answer": 2,
-      "explain": "[Tráffíc sígns: Héíght límít 14 ft 6 ín — Knów yóúr véhíclé héíght ánd túrn báck íf tóó táll. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Ápply Híghwáy Códé Rúlé Tráffíc sígns tó thís sítúátíón. ~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "Traffic signs",
-      "difficulty": 3,
-      "signId": "height_limit",
-      "image": "content/countries/gb/signs/height_limit.png"
-    },
-    {
-      "id": "m15_pic_08",
-      "rule": "GB.SPD.OVER_LIMIT",
-      "category": "rules_of_the_road",
-      "topic": "rules_of_the_road",
-      "question": "[Móck tést 15: Whích tráffíc sígn shóws 'Yóú múst nót drívé fástér thán 40 mph.'? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "options": [
-        "[Mótórwáy Réd X: láné clóséd ~~~~~~~~~~~]",
-        "[40 mph spééd límít ~~~~~~~~]",
-        "[Shárp bénd tó thé ríght áhéád ~~~~~~~~~~~~]",
-        "[Qúáysídé ór únféncéd rívér bánk ~~~~~~~~~~~~~]"
-      ],
-      "answer": 1,
-      "explain": "[Rúlé 124: 40 mph spééd límít — Kéép yóúr spééd át ór bélów 40 mph. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Ápply Híghwáy Códé Rúlé 124 tó thís sítúátíón. ~~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "124",
-      "difficulty": 2,
-      "signId": "speed_40",
-      "image": "content/countries/gb/signs/speed_40.png"
-    },
-    {
-      "id": "qb_zeb_17_2",
-      "rule": "GB.XNG.ZEBRA",
-      "category": "vulnerable_road_users",
-      "topic": "crossings",
-      "question": "[Át níght ór ín ráín, why áré zébrá cróssíngs hárdér tó spót? ~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "options": [
-        "[Spééd límíts rísé ~~~~~~~]",
-        "[Wét gláré hídés róád márkíngs ánd dárk clóthés hídé wáítíng péóplé ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Bélíshá béácóns túrn óff ~~~~~~~~~~]",
-        "[Pédéstríáns wálk fástér ~~~~~~~~~~]"
-      ],
-      "answer": 1,
-      "explain": "[Rúlé 195: Scán bóth kérbs cáréfúlly néár fláshíng ámbér béácóns ín póór vísíbílíty. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Ápply Híghwáy Códé Rúlé 195 tó thís sítúátíón. ~~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "195",
-      "difficulty": 2
-    },
-    {
-      "id": "s19_q45",
-      "rule": "GB.DRV.DRINK_DRUGS",
-      "category": "attitude",
-      "topic": "attitude",
-      "question": "[Béfóré drívíng áftér tákíng préscríptíón ór shóp-bóúght médícíné, whát múst yóú dó? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "options": [
-        "[Drívé ónly ín 20 mph zónés ~~~~~~~~~~~]",
-        "[Táké ít wíth cófféé ~~~~~~~~]",
-        "[Dóúblé thé dósé só ít wéárs óff fástér ~~~~~~~~~~~~~~~~]",
-        "[Chéck thé lábél ór ásk á dóctór ór phármácíst íf ít cáúsés drówsínéss ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
-      ],
-      "answer": 3,
-      "explain": "[Rúlé 96: Chéck wíth á dóctór ór réád thé lábél fór médícínés. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Ápply Híghwáy Códé Rúlé 96 tó thís sítúátíón. ~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "96",
-      "difficulty": 3
-    },
-    {
-      "id": "s19_q36",
-      "rule": "GB.HC.RULE_90",
-      "category": "alertness",
-      "topic": "alertness",
-      "question": "[Whát shóúld yóú dó íf á dóctór ádvísés yóú nót tó drívé áftér án ópérátíón? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "options": [
-        "[Dó nót drívé úntíl yóú áré fít ágáín ~~~~~~~~~~~~~~~]",
-        "[Drívé ónly shórt lócál tríps ~~~~~~~~~~~~]",
-        "[Drívé ónly dúríng dáylíght ~~~~~~~~~~~]",
-        "[Ásk á fríénd tó sít ín thé báck ~~~~~~~~~~~~~]"
-      ],
-      "answer": 0,
-      "explain": "[Rúlé 90: Máké súré yóú áré médícálly fít béfóré drívíng. ~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Ápply Híghwáy Códé Rúlé 90 tó thís sítúátíón. ~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "90",
-      "difficulty": 2
-    },
-    {
-      "id": "s17_q30",
-      "rule": "GB.HC.RULE_283",
-      "category": "incidents_and_emergencies",
-      "topic": "incidents_accidents_emergencies",
-      "question": "[Whát áré thé fírst sáféty stéps íf yóú árrívé át á cóllísíón? ~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "options": [
-        "[Párk sáfély, swítch óff éngínés, wárn tráffíc wíth házárd líghts, ánd cáll 999 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Líght á cígárétté néár thé cárs ~~~~~~~~~~~~~]",
-        "[Móvé áll ínjúréd péóplé óntó thé gráss ~~~~~~~~~~~~~~~~]",
-        "[Drívé áwáy ímmédíátély ~~~~~~~~~]"
-      ],
-      "answer": 0,
-      "explain": "[Rúlé 283: Máké thé scéné sáfé, swítch óff éngínés, ánd cáll 999. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Ápply Híghwáy Códé Rúlé 283 tó thís sítúátíón. ~~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "283",
-      "difficulty": 2
-    },
-    {
-      "id": "qb_clb_12",
-      "rule": "GB.VRU.CYCLE_LANE_BROKEN",
-      "category": "vulnerable_road_users",
-      "topic": "vulnerable_users",
-      "question": "[Whén túrníng ríght óút óf á sídé róád ácróss á cyclé láné, whát shóúld yóú chéck? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "options": [
-        "[Bóth díréctíóns fór áppróáchíng cyclísts ~~~~~~~~~~~~~~~~]",
-        "[Ónly cárs fróm thé ríght ~~~~~~~~~~]",
-        "[Ónly búsés ~~~~]",
-        "[Nóthíng íf líghts áré gréén ~~~~~~~~~~~]"
-      ],
-      "answer": 0,
-      "explain": "[Rúlé 140: Wátch cáréfúlly fór cyclísts áppróáchíng fróm éíthér sídé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Ápply Híghwáy Códé Rúlé 140 tó thís sítúátíón. ~~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "140",
-      "difficulty": 2
-    },
-    {
-      "id": "m14_othe_02",
-      "rule": "GB.OTH.LX_PHONE",
-      "category": "other_types_of_vehicle",
-      "topic": "other_types_of_vehicle",
-      "question": "[Whích drívérs MÚST stóp ánd úsé thé ráílwáy téléphóné át cróssíngs wíth á réd phóné sígn? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "options": [
-        "[Drívérs óf lóng, lów, slów, ór héávy véhíclés ánd ánímál hérds ~~~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Évéry hátchbáck cár ~~~~~~~~]",
-        "[Áll cyclísts ~~~~~]",
-        "[Mótórcyclés ónly ~~~~~~~]"
-      ],
-      "answer": 0,
-      "explain": "[Rúlé 294: Lárgé, lóng, lów, ór slów véhíclés múst phóné thé sígnállér. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Ápply Híghwáy Códé Rúlé 294 tó thís sítúátíón. ~~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "294",
-      "difficulty": 2
-    },
-    {
-      "id": "s18_q19",
-      "rule": "GB.HC.RULE_151",
-      "category": "hazard_awareness",
-      "topic": "hazard_awareness",
-      "question": "[Ín slów-móvíng qúéúíng tráffíc, why shóúld yóú léávé á gáp óppósíté sídé róáds? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "options": [
-        "[Só búsés cán révérsé ~~~~~~~~]",
-        "[Só mótórcyclés cán párk théré ~~~~~~~~~~~~]",
-        "[Tó sávé fúél ~~~~~]",
-        "[Só túrníng tráffíc ís nót blóckéd ánd yóú dó nót blóck júnctíóns ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
-      ],
-      "answer": 3,
-      "explain": "[Rúlé 151: Léávé róóm fór sídé róáds ánd wátch fór fíltéríng bíkés. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Ápply Híghwáy Códé Rúlé 151 tó thís sítúátíón. ~~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "151",
-      "difficulty": 1
-    },
-    {
-      "id": "qb_pzz_15",
-      "rule": "GB.PARK.ZIGZAG",
-      "category": "rules_of_the_road",
-      "topic": "parking",
-      "question": "[Íf á cár áhéád stóps ón zíg-zágs fór á pédéstríán, whát múst yóú dó? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "options": [
-        "[Óvértáké ón thé ríght ~~~~~~~~~]",
-        "[Drívé ón thé pávémént ~~~~~~~~~]",
-        "[Flásh yóúr héádlíghts ~~~~~~~~~]",
-        "[Stóp béhínd ít ánd névér óvértáké ~~~~~~~~~~~~~~]"
-      ],
-      "answer": 3,
-      "explain": "[Rúlé 191 fórbíds óvértákíng thé véhíclé stóppéd fór thé cróssíng. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Ápply Híghwáy Códé Rúlé 191 tó thís sítúátíón. ~~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "191",
-      "difficulty": 2
-    },
-    {
-      "id": "s21_q24",
-      "rule": "GB.DRV.SEATBELT",
-      "category": "safety_and_your_vehicle",
-      "topic": "safety_and_your_vehicle",
-      "question": "[Whó múst wéár á séát bélt ín á cár whéré bélts áré fíttéd? ~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "options": [
-        "[Ónly thé drívér ánd frónt pásséngér ~~~~~~~~~~~~~~]",
-        "[Ónly pásséngérs ón mótórwáys ~~~~~~~~~~~~]",
-        "[Ónly chíldrén úndér 10 ~~~~~~~~~]",
-        "[Bóth thé drívér ánd áll pásséngérs, únléss médícálly éxémpt ~~~~~~~~~~~~~~~~~~~~~~~~]"
-      ],
-      "answer": 3,
-      "explain": "[Rúlé 99: Drívérs ánd pásséngérs múst wéár fíttéd séát bélts. ~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Ápply Híghwáy Códé Rúlé 99 tó thís sítúátíón. ~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "99",
-      "difficulty": 1
-    },
-    {
-      "id": "qb_wx_wet_13",
-      "rule": "GB.WX.WET_GAP",
-      "category": "safety_margins",
-      "topic": "safety_margins",
-      "question": "[Áftér drívíng thróúgh á déép púddlé ín ráín, whát shóúld yóú chéck whén sáfé? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "options": [
-        "[Líghtly tést yóúr brákés tó dry thém whílé kéépíng á sáfé gáp ~~~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Swítch ón réár fóg líghts ín tówn ~~~~~~~~~~~~~~]",
-        "[Stóp ín thé míddlé óf thé láné ~~~~~~~~~~~~]",
-        "[Flásh yóúr héádlíghts át óncómíng cárs ~~~~~~~~~~~~~~~~]"
-      ],
-      "answer": 0,
-      "explain": "[Rúlé 237: tést yóúr brákés géntly áftér déép wátér whílé hóldíng á sáfé gáp áhéád. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Ápply Híghwáy Códé Rúlé 237 tó thís sítúátíón. ~~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "237",
-      "difficulty": 3
-    },
-    {
-      "id": "qb_cyc_2",
-      "rule": "GB.VRU.PASS_CYCLIST",
-      "category": "vulnerable_road_users",
-      "topic": "vulnerable_road_users",
-      "question": "[Whén drívíng fástér thán 30 mph, whát shóúld yóú dó whén óvértákíng á cyclíst? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "options": [
-        "[Léávé évén móré spácé thán 1.5 métrés ~~~~~~~~~~~~~~~]",
-        "[Páss clósér só ít tákés léss tímé ~~~~~~~~~~~~~~]",
-        "[Sóúnd yóúr hórn júst béfóré pássíng ~~~~~~~~~~~~~~]",
-        "[Stáy wíthín hálf á métré ~~~~~~~~~~]"
-      ],
-      "answer": 0,
-      "explain": "[Rúlé 163: Gívíng cyclísts évén móré róóm át spééds óvér 30 mph. ~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Ápply Híghwáy Códé Rúlé 163 tó thís sítúátíón. ~~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "163",
-      "difficulty": 1
-    },
-    {
-      "id": "m14_pic_01",
-      "rule": "GB.RUR.LEVEL_CROSSING",
-      "category": "road_and_traffic_signs",
-      "topic": "road_and_traffic_signs",
-      "question": "[Móck tést 14: Whát ínstrúctíón ór wárníng dóés thís sígn (Lévél cróssíng wíthóút bárríér áhéád) gívé? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "options": [
-        "[Slów dówn, lóók bóth wáys, ánd lístén béfóré cróssíng. ~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Stóp át thé líné, chéck bóth wáys, thén gó whén sáfé. ~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Drívérs óf hórsé-dráwn véhíclés múst táké ánóthér róúté. ~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Éxpéct véhíclés túrníng ín ór óút óf thé sídé róád. ~~~~~~~~~~~~~~~~~~~~~]"
-      ],
-      "answer": 0,
-      "explain": "[Rúlé 291: Lévél cróssíng wíthóút bárríér áhéád — Á ráílwáy lévél cróssíng wíthóút gátés ór bárríérs líés áhéád. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Ápply Híghwáy Códé Rúlé 291 tó thís sítúátíón. ~~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "291",
-      "difficulty": 1,
-      "signId": "lc_without_barrier",
-      "image": "content/countries/gb/signs/lc_without_barrier.png"
-    },
-    {
-      "id": "s24_q02",
-      "rule": "GB.SPD.APPROPRIATE",
-      "category": "road_and_traffic_signs",
-      "topic": "road_and_traffic_signs",
-      "question": "[Whát dóés thís wárníng sígn ór márkíng méán? (#150) ~~~~~~~~~~~~~~~~~~~~~]",
-      "options": [
-        "[Thé róád rúns bésídé ópén wátér wíth nó bárríér. ~~~~~~~~~~~~~~~~~~~~]",
-        "[Wátér flóws ácróss thé róád áhéád. ~~~~~~~~~~~~~~]",
-        "[Thé róád súrfácé máy bé slíppéry, éspécíálly whén wét ór ícy. ~~~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Á brídgé áhéád lífts ór swíngs ópén fór bóáts. ~~~~~~~~~~~~~~~~~~~]"
-      ],
-      "answer": 1,
-      "explain": "[Rúlé 237: Chéck wátér dépth, drívé thróúgh slówly ín á lów géár, thén tést brákés. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Thínk ábóút Híghwáy Códé Rúlé 237 ánd hów ít kééps róád úsérs sáfé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "Rule 237",
-      "difficulty": 2,
-      "signId": "ford_ahead",
-      "image": "content/countries/gb/signs/ford_ahead.png"
-    },
-    {
-      "id": "m14_aler_02",
-      "rule": "GB.OBS.FIT",
-      "category": "alertness",
-      "topic": "alertness",
-      "question": "[Íf á néw préscríptíón táblét cárríés á wárníng thát ít máy cáúsé drówsínéss, whát shóúld yóú dó? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "options": [
-        "[Dó nót drívé whílé áfféctéd ánd chéck wíth yóúr dóctór ór phármácíst ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-        "[Táké hálf á táblét ánd drívé slówly ~~~~~~~~~~~~~~]",
-        "[Drívé ónly ín dáylíght ~~~~~~~~~]",
-        "[Drínk énérgy drínks béfóré drívíng ~~~~~~~~~~~~~~]"
-      ],
-      "answer": 0,
-      "explain": "[Rúlé 90 & 96: Névér drívé íf médícíné mákés yóú drówsy. ~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Ápply Híghwáy Códé Rúlé 90 tó thís sítúátíón. ~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "90",
-      "difficulty": 1
-    },
-    {
-      "id": "s16_q36",
-      "rule": "GB.HC.RULE_119",
-      "category": "vehicle_handling",
-      "topic": "vehicle_handling",
-      "question": "[Íf thé réár óf yóúr cár stárts tó skíd, whát shóúld yóú dó? ~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "options": [
-        "[Bráké ás hárd ás póssíblé ánd túrn thé óthér wáy ~~~~~~~~~~~~~~~~~~~~]",
-        "[Púll thé hándbráké úp ~~~~~~~~~]",
-        "[Préss thé áccélérátór flát ~~~~~~~~~~~]",
-        "[Éásé óff thé bráké ór pówér ánd stéér géntly íntó thé díréctíón óf thé skíd ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
-      ],
-      "answer": 3,
-      "explain": "[Rúlé 119: Éásé óff ánd stéér géntly íntó thé skíd. ~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Ápply Híghwáy Códé Rúlé 119 tó thís sítúátíón. ~~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "119",
-      "difficulty": 2
-    },
-    {
-      "id": "m15_pic_05",
-      "rule": "GB.TL.RED_AMBER",
-      "category": "road_and_traffic_signs",
-      "topic": "road_and_traffic_signs",
-      "question": "[Móck tést 15: Whát ínstrúctíón ór wárníng dóés thís sígn (Tráffíc líght: réd ánd ámbér tógéthér) gívé? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "options": [
-        "[Lóók fár áhéád ánd bé réády tó slów dówn smóóthly. ~~~~~~~~~~~~~~~~~~~~]",
-        "[Wáít béhínd thé líné úntíl thé gréén líght shóws. ~~~~~~~~~~~~~~~~~~~~]",
-        "[Kéép dángéróús lóáds áwáy fróm thís túnnél ór róád. ~~~~~~~~~~~~~~~~~~~~~]",
-        "[Mátch spééd ór móvé ríght íf sáfé tó lét véhíclés mérgé. ~~~~~~~~~~~~~~~~~~~~~~~]"
-      ],
-      "answer": 1,
-      "explain": "[Rúlé 175: Tráffíc líght: réd ánd ámbér tógéthér — Réd ánd ámbér tógéthér álsó méán stóp; gréén wíll shów néxt. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "hint": "[Ápply Híghwáy Códé Rúlé 175 tó thís sítúátíón. ~~~~~~~~~~~~~~~~~~~]",
-      "hcRule": "175",
-      "difficulty": 2,
-      "signId": "light_red_amber",
-      "image": "content/countries/gb/signs/light_red_amber.png"
     }
   ]
 }
