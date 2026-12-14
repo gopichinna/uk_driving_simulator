@@ -69,6 +69,29 @@
         "maxMinor": 1,
         "maxSerious": 0
       }
+    },
+    {
+      "id": "s2_10_box_dusk_busy",
+      "course": "town",
+      "anchor": "box_junction",
+      "goal": "Hold behind the dusk box junction until your exit clears.",
+      "rulesJudged": [
+        "GB.JCT.BOX",
+        "GB.TL.CLEAR_JUNCTION"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.65,
+          0.8
+        ],
+        "cyclistShare": 0.15,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "dusk"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
     }
   ],
   "recap": [

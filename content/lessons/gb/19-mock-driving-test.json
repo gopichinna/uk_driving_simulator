@@ -81,6 +81,29 @@
         "maxMinor": 15,
         "maxSerious": 0
       }
+    },
+    {
+      "id": "s8_19_emergency_stop_dusk",
+      "course": "wolverhampton",
+      "anchor": "start",
+      "goal": "Respond promptly to an emergency stop signal at dusk.",
+      "rulesJudged": [
+        "GB.TEST.EMERGENCY_STOP",
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.35,
+          0.5
+        ],
+        "cyclistShare": 0.15,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "dusk"
+      },
+      "passCriteria": {
+        "maxMinor": 15,
+        "maxSerious": 0
+      }
     }
   ],
   "recap": [

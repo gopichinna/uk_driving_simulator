@@ -1,0 +1,25 @@
+{
+  "scenarioFormatVersion": "0.1",
+  "scenarioId": "s2_10_box_dusk_busy",
+  "course": "town",
+  "anchor": "box_junction",
+  "durationS": 120,
+  "events": [
+    {
+      "type": "traffic_density",
+      "value": 0.65
+    },
+    {
+      "type": "conditions",
+      "timeOfDay": "dusk",
+      "weather": "clear",
+      "visibilityM": 400
+    },
+    {
+      "type": "finish_at",
+      "anchor": "box_junction",
+      "offsetM": 90
+    }
+  ],
+  "difficulty": 2
+}
