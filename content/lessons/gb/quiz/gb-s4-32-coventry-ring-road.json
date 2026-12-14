@@ -3,42 +3,51 @@
   "lessonId": "gb-s4-32-coventry-ring-road",
   "questions": [
     {
-      "id": "q_32_ring_lanes",
-      "question": "What should you check before changing lanes on a busy ring road?",
+      "id": "qb_pos_kl_1",
+      "question": "Which side of the road should you normally drive on in the UK?",
       "options": [
-        "Check mirrors and blind spots, then signal in good time",
-        "Sound your horn and move straight across",
-        "Change lanes without signalling if traffic is slow"
+        "The left",
+        "The right",
+        "The middle",
+        "Whichever is quieter"
       ],
       "answerIndex": 0,
-      "explanation": "Rule 133 says check mirrors and blind spots and signal clearly first.",
-      "ruleId": "GB.OBS.LANE_CHANGE",
-      "topic": "alertness"
-    },
-    {
-      "id": "q_32_box_junction",
-      "question": "When may you enter a yellow box junction while going straight ahead?",
-      "options": [
-        "Only when your exit road is clear",
-        "Whenever the traffic light ahead turns green",
-        "Only if you plan to stop for five seconds"
-      ],
-      "answerIndex": 0,
-      "explanation": "Rule 174 says do not enter a box junction unless your exit is clear.",
-      "ruleId": "GB.JCT.BOX",
+      "explanation": "Rule 160: You should keep to the left unless overtaking or turning right.",
+      "hint": "Think about who has priority and which road position is safest.",
+      "ruleId": "GB.POS.KEEP_LEFT",
+      "hcRule": "160",
       "topic": "rules_of_the_road"
     },
     {
-      "id": "q_32_pedestrian_turn",
-      "question": "A pedestrian is waiting to cross the side road you are turning into. What do you do?",
+      "id": "qb_pos_kl_10",
+      "question": "Why should you return to the left lane promptly after overtaking on a dual carriageway?",
       "options": [
-        "Give way and let the pedestrian cross first",
-        "Turn quickly before they step off the kerb",
-        "Flash your headlights to warn them to wait"
+        "To avoid speed cameras",
+        "To save fuel only",
+        "So faster traffic behind can pass safely on the right",
+        "Because left lanes have no speed limit"
       ],
-      "answerIndex": 0,
-      "explanation": "Rule H2 says you should give way to pedestrians waiting to cross.",
-      "ruleId": "GB.JCT.H2_PEDESTRIANS",
+      "answerIndex": 2,
+      "explanation": "Rule 137: Keep left unless overtaking or turning right.",
+      "hint": "Consider lane discipline and crossing gaps on fast two-way roads.",
+      "ruleId": "GB.POS.KEEP_LEFT",
+      "hcRule": "137",
+      "topic": "rules_of_the_road"
+    },
+    {
+      "id": "qb_pos_kl_10_2",
+      "question": "Why should you return to the left lane promptly after overtaking on a dual carriageway?",
+      "options": [
+        "To save fuel only",
+        "So faster traffic behind can pass safely on the right",
+        "Because left lanes have no speed limit",
+        "To avoid speed cameras"
+      ],
+      "answerIndex": 1,
+      "explanation": "Rule 137: Keep left unless overtaking or turning right.",
+      "hint": "Consider lane discipline and crossing gaps on fast two-way roads.",
+      "ruleId": "GB.POS.KEEP_LEFT",
+      "hcRule": "137",
       "topic": "rules_of_the_road"
     }
   ]

@@ -640,6 +640,128 @@ CLIP_SPECS: list[dict[str, Any]] = [
             }
         ],
     },
+    {
+        "id": "hz_33_suburb_parked_pedestrian",
+        "title": "Pedestrian steps between parked cars",
+        "course": "suburb_practice",
+        "introText": "Suburban street lined with parked cars. Tap when you see a hazard start to develop.",
+        "durationS": 44,
+        "speedMps": 9.0,
+        "conditions": {"timeOfDay": "day", "weather": "dry"},
+        "actorKind": "pedestrian",
+        "actorType": "cross_from_left",
+        "parkedKind": "car",
+        "hazards": [
+            {
+                "id": "h_suburb_parked_ped",
+                "windowStartS": 21.0,
+                "windowEndS": 28.0,
+                "hint": "Watch the gap between parked cars on your left.",
+                "explanation": "Rule 206: a pedestrian steps out from between parked cars; slow early and prepare to stop.",
+            }
+        ],
+    },
+    {
+        "id": "hz_34_wolverhampton_cyclist_bus",
+        "title": "Cyclist overtakes a stopped bus ahead",
+        "course": "wolverhampton",
+        "introText": "Busy town road with a bus ahead. Tap when you see a hazard start to develop.",
+        "durationS": 46,
+        "speedMps": 9.5,
+        "conditions": {"timeOfDay": "day", "weather": "dry"},
+        "actorKind": "cyclist",
+        "actorType": "cyclist_swerve",
+        "parkedKind": "bus",
+        "hazards": [
+            {
+                "id": "h_wolv_cyc_bus",
+                "windowStartS": 22.0,
+                "windowEndS": 29.0,
+                "hint": "Watch behind the stopped bus on the left.",
+                "explanation": "Rule 163 and 211: a cyclist pulls out to overtake the bus; hold back and leave room.",
+            }
+        ],
+    },
+    {
+        "id": "hz_35_coventry_side_road_car",
+        "title": "Car emerges from a side road ahead",
+        "course": "coventry",
+        "introText": "City approach with side junctions. Tap when you see a developing hazard.",
+        "durationS": 48,
+        "speedMps": 10.0,
+        "conditions": {"timeOfDay": "day", "weather": "dry"},
+        "actorKind": "car",
+        "actorType": "side_pullout",
+        "hazards": [
+            {
+                "id": "h_cov_side_car",
+                "windowStartS": 23.0,
+                "windowEndS": 30.0,
+                "hint": "Watch the side road mouth on your left.",
+                "explanation": "Rule 172: the side-road car noses out past give way; ease off early.",
+            }
+        ],
+    },
+    {
+        "id": "hz_36_suburb_door_opening",
+        "title": "Driver door opens on parked car",
+        "course": "suburb_practice",
+        "introText": "Narrow street with parked cars. Tap when you see a hazard start to develop.",
+        "durationS": 45,
+        "speedMps": 9.0,
+        "conditions": {"timeOfDay": "day", "weather": "dry"},
+        "actorKind": "car",
+        "actorType": "door_open",
+        "hazards": [
+            {
+                "id": "h_suburb_door_open",
+                "windowStartS": 22.0,
+                "windowEndS": 29.0,
+                "hint": "Watch the driver side of parked cars ahead.",
+                "explanation": "Rule 239: a parked car door swings open into your lane; slow and give door-width clearance.",
+            }
+        ],
+    },
+    {
+        "id": "hz_37_rural_horse_rider",
+        "title": "Horse rider ahead on rural bend",
+        "course": "rural_practice",
+        "introText": "Country lane with hedgerows. Tap when you see a hazard start to develop.",
+        "durationS": 50,
+        "speedMps": 10.5,
+        "conditions": {"timeOfDay": "day", "weather": "dry"},
+        "actorKind": "cyclist",
+        "actorType": "cyclist_swerve",
+        "hazards": [
+            {
+                "id": "h_rural_horse_rider",
+                "windowStartS": 24.0,
+                "windowEndS": 31.0,
+                "hint": "Watch the left verge round the country lane.",
+                "explanation": "Rule 215: slow down to under 10 mph and pass the horse rider at least 2 metres wide.",
+            }
+        ],
+    },
+    {
+        "id": "hz_38_ring_lorry_left_turn",
+        "title": "Long lorry swings out to turn left",
+        "course": "ring_road_practice",
+        "introText": "Multi-lane ring road. Tap when you see a developing hazard.",
+        "durationS": 48,
+        "speedMps": 11.5,
+        "conditions": {"timeOfDay": "day", "weather": "dry"},
+        "actorKind": "lorry",
+        "actorType": "lane_cut",
+        "hazards": [
+            {
+                "id": "h_ring_lorry_turn",
+                "windowStartS": 23.0,
+                "windowEndS": 30.0,
+                "hint": "Watch the long lorry in the lane beside you.",
+                "explanation": "Rule 221: a long lorry needs extra room to turn left; hold back and do not undertake.",
+            }
+        ],
+    },
 ]
 
 

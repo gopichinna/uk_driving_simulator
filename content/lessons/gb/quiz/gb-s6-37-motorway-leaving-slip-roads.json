@@ -3,43 +3,52 @@
   "lessonId": "gb-s6-37-motorway-leaving-slip-roads",
   "questions": [
     {
-      "id": "q_37_mwy_countdown",
-      "question": "How far before a motorway exit do the three countdown markers start?",
+      "id": "qb_obs_lc_1",
+      "question": "What must you check before changing lanes?",
       "options": [
-        "300 yards, then 200 and 100 yards",
-        "50 yards, then 30 and 10 yards",
-        "One mile, then half a mile"
+        "Your mirrors and blind spot",
+        "Only your rear-view mirror",
+        "Only the speed limit sign",
+        "Your horn and hazard lights"
       ],
       "answerIndex": 0,
-      "explanation": "Rule 259 notes countdown markers at 300, 200, and 100 yards.",
-      "ruleId": "GB.SIG.TIMELY",
+      "explanation": "Rule 133: You must check mirrors and blind spots before changing lanes.",
+      "hint": "Think what checks you need before moving into another lane.",
+      "ruleId": "GB.OBS.LANE_CHANGE",
+      "hcRule": "133",
+      "topic": "alertness"
+    },
+    {
+      "id": "qb_obs_lc_10",
+      "question": "On a three-lane road, why should you avoid changing two lanes in one sweep?",
+      "options": [
+        "It wastes fuel",
+        "You cannot check all blind spots and traffic at once",
+        "It is only allowed for lorries",
+        "Road paint becomes slippery"
+      ],
+      "answerIndex": 1,
+      "explanation": "Rule 133: To make each lane change carefully with fresh checks.",
+      "hint": "Think what checks you need before moving into another lane.",
+      "ruleId": "GB.OBS.LANE_CHANGE",
+      "hcRule": "133",
+      "topic": "alertness"
+    },
+    {
+      "id": "qb_obs_lc_10_2",
+      "question": "On a three-lane road, why should you avoid changing two lanes in one sweep?",
+      "options": [
+        "It is only allowed for lorries",
+        "Road paint becomes slippery",
+        "It wastes fuel",
+        "You cannot check all blind spots and traffic at once"
+      ],
+      "answerIndex": 3,
+      "explanation": "Rule 133: To make each lane change carefully with fresh checks.",
+      "hint": "Think what checks you need before moving into another lane.",
+      "ruleId": "GB.OBS.LANE_CHANGE",
+      "hcRule": "133",
       "topic": "rules_of_the_road"
-    },
-    {
-      "id": "q_37_mwy_slowdown",
-      "question": "Where should you reduce your speed when leaving a motorway?",
-      "options": [
-        "On the exit slip road after leaving the main motorway",
-        "In the right-hand lane before moving left",
-        "Sudden braking on the main motorway lane"
-      ],
-      "answerIndex": 0,
-      "explanation": "Rule 259 says signal early and slow down on the slip road.",
-      "ruleId": "GB.OBS.LANE_CHANGE",
-      "topic": "alertness"
-    },
-    {
-      "id": "q_37_mwy_missed_exit",
-      "question": "What should you do if you miss your motorway exit?",
-      "options": [
-        "Carry on to the next exit",
-        "Reverse along the hard shoulder",
-        "Turn around across the central reservation"
-      ],
-      "answerIndex": 0,
-      "explanation": "Rule 273 says never reverse; continue to the next exit.",
-      "ruleId": "GB.OBS.LANE_CHANGE",
-      "topic": "alertness"
     }
   ]
 }

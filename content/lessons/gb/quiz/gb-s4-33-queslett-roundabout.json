@@ -3,42 +3,51 @@
   "lessonId": "gb-s4-33-queslett-roundabout",
   "questions": [
     {
-      "id": "q_33_queslett_give_way",
-      "question": "Before joining a four-exit roundabout like Queslett, who has priority?",
+      "id": "qb_rbt_al_15",
+      "question": "On a two-lane approach with no arrows, which lane do you pick to turn left?",
       "options": [
-        "Traffic already on the roundabout from your right",
-        "Traffic entering from the left arm",
-        "Whichever car arrives fastest"
+        "The right-hand lane",
+        "Either lane",
+        "Straddle both lanes",
+        "The left-hand lane"
       ],
-      "answerIndex": 0,
-      "explanation": "Rule 185 says give way to traffic approaching from your right.",
-      "ruleId": "GB.RBT.GIVE_WAY_RIGHT",
+      "answerIndex": 3,
+      "explanation": "Rule 186: Use the left lane when taking the first exit to the left.",
+      "hint": "Check the road arrows and signs to pick your lane before the roundabout.",
+      "ruleId": "GB.RBT.APPROACH_LANE",
+      "hcRule": "186",
       "topic": "rules_of_the_road"
     },
     {
-      "id": "q_33_queslett_exit_signal",
-      "question": "When should you signal left to leave Queslett onto Aldridge Road?",
+      "id": "qb_rbt_al_15_2",
+      "question": "On a two-lane approach with no arrows, which lane do you pick to turn left?",
       "options": [
-        "Just after passing the exit before Aldridge Road",
-        "Before entering the roundabout",
-        "Only after you have fully left the roundabout"
+        "The left-hand lane",
+        "The right-hand lane",
+        "Either lane",
+        "Straddle both lanes"
       ],
       "answerIndex": 0,
-      "explanation": "Rule 186 says signal left after passing the exit before yours.",
-      "ruleId": "GB.RBT.SIGNAL_EXIT",
+      "explanation": "Rule 186: Use the left lane when taking the first exit to the left.",
+      "hint": "Check the road arrows and signs to pick your lane before the roundabout.",
+      "ruleId": "GB.RBT.APPROACH_LANE",
+      "hcRule": "186",
       "topic": "rules_of_the_road"
     },
     {
-      "id": "q_33_queslett_lane_discipline",
-      "question": "How should you handle two-lane circulatory markings on a large roundabout?",
+      "id": "qb_rbt_al_17",
+      "question": "You want the third exit at 3 o'clock on a standard four-exit roundabout. Which lane should you pick?",
       "options": [
-        "Stay in your lane and follow the road markings",
-        "Cut across both lanes to shorten the curve",
-        "Stop on the roundabout to check signs"
+        "The right-hand lane",
+        "The left-hand lane",
+        "The bus lane",
+        "The hard shoulder"
       ],
       "answerIndex": 0,
-      "explanation": "Rule 186 says keep in your lane and follow the markings.",
-      "ruleId": "GB.RBT.STAY_IN_LANE",
+      "explanation": "Rule 186: Use the right lane when turning right past 12 o'clock.",
+      "hint": "Check the road arrows and signs to pick your lane before the roundabout.",
+      "ruleId": "GB.RBT.APPROACH_LANE",
+      "hcRule": "186",
       "topic": "rules_of_the_road"
     }
   ]

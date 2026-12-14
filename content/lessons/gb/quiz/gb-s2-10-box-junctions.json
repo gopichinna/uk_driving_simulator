@@ -3,43 +3,51 @@
   "lessonId": "gb-s2-10-box-junctions",
   "questions": [
     {
-      "id": "q_10_box",
-      "question": "When may you enter a yellow box junction to go straight ahead?",
+      "id": "qb_box_1",
+      "question": "When may you enter a yellow criss-cross box junction to go straight ahead?",
       "options": [
+        "At any time if you signal",
+        "Whenever the traffic lights are green",
         "Only when your exit road is clear",
-        "Whenever the light is green",
-        "Whenever traffic moves slowly"
+        "When the car ahead is still moving slowly"
       ],
-      "answerIndex": 0,
-      "explanation": "You must not enter a box junction unless your exit is clear.",
+      "answerIndex": 2,
+      "explanation": "Rule 174: You must not enter a box junction unless your exit is clear.",
+      "hint": "Think about what the yellow box markings are there to keep clear.",
       "ruleId": "GB.JCT.BOX",
+      "hcRule": "174",
       "topic": "rules_of_the_road"
     },
     {
-      "id": "q_10_box_right",
-      "question": "When may you wait inside a yellow box junction?",
+      "id": "qb_box_10",
+      "question": "You are turning right at a box junction. And the road you want to turn into is jammed full. May you enter the box?",
       "options": [
-        "Turning right and blocked by oncoming traffic",
-        "Going straight in a slow queue",
-        "Turning left behind a bus"
-      ],
-      "answerIndex": 0,
-      "explanation": "You may wait inside only when turning right and blocked by oncoming traffic.",
-      "ruleId": "GB.JCT.BOX",
-      "topic": "rules_of_the_road"
-    },
-    {
-      "id": "q_10_r109_3",
-      "question": "When may you wait inside a yellow box junction?",
-      "options": [
-        "Whenever you are turning left",
-        "Only when your exit is blocked going straight",
-        "Never under any rule",
-        "Only when turning right and blocked by oncoming traffic"
+        "Yes, always when turning right",
+        "Yes, for 10 seconds",
+        "Yes, if you signal right",
+        "No, because your exit road is blocked"
       ],
       "answerIndex": 3,
-      "explanation": "Only wait inside a yellow box when turning right and blocked by oncoming cars.",
+      "explanation": "Rule 174: only allows waiting in the box if your exit road itself is clear.",
+      "hint": "Think about what the yellow box markings are there to keep clear.",
       "ruleId": "GB.JCT.BOX",
+      "hcRule": "174",
+      "topic": "rules_of_the_road"
+    },
+    {
+      "id": "qb_box_10_2",
+      "question": "You are turning right at a box junction. And the road you want to turn into is jammed full. May you enter the box?",
+      "options": [
+        "No, because your exit road is blocked",
+        "Yes, always when turning right",
+        "Yes, for 10 seconds",
+        "Yes, if you signal right"
+      ],
+      "answerIndex": 0,
+      "explanation": "Rule 174: only allows waiting in the box if your exit road itself is clear.",
+      "hint": "Think about what the yellow box markings are there to keep clear.",
+      "ruleId": "GB.JCT.BOX",
+      "hcRule": "174",
       "topic": "rules_of_the_road"
     }
   ]

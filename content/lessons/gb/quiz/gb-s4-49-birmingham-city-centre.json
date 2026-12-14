@@ -3,43 +3,52 @@
   "lessonId": "gb-s4-49-birmingham-city-centre",
   "questions": [
     {
-      "id": "q_49_bus_lane",
-      "question": "When may you drive inside a marked bus lane?",
+      "id": "qb_blh_1",
+      "question": "When must you keep out of a bus lane?",
       "options": [
-        "Only outside the times shown on the blue sign",
-        "Whenever the main lane has slow traffic",
-        "At any time if no bus is behind you"
+        "Never in a small car",
+        "During the hours shown on the blue sign",
+        "Only on Mondays",
+        "Only at night"
       ],
-      "answerIndex": 0,
-      "explanation": "Rule 141: Follow the hours on the bus lane sign.",
+      "answerIndex": 1,
+      "explanation": "Rule 141 says obey the times shown on the bus lane sign.",
+      "hint": "Consider who may use bus lanes and what a stopped bus can hide.",
       "ruleId": "GB.BUS.LANE_HOURS",
-      "topic": "other_types_of_vehicle"
+      "hcRule": "141",
+      "topic": "rules_of_the_road"
     },
     {
-      "id": "q_49_solid_cycle",
-      "question": "What does a solid white line beside a cycle lane mean?",
+      "id": "qb_blh_11",
+      "question": "Are motorcycles allowed in all bus lanes?",
       "options": [
-        "You must not drive or park inside it during its hours",
-        "You may straddle it to pass parked cars",
-        "Only buses must keep out of it"
+        "Never in the UK",
+        "Only on motorways",
+        "Only when the motorcycle symbol appears on the sign",
+        "Yes, in every UK street"
       ],
-      "answerIndex": 0,
-      "explanation": "Rule 140: Keep out of cycle lanes marked with a solid white line.",
-      "ruleId": "GB.VRU.CYCLE_LANE_SOLID",
-      "topic": "vulnerable_road_users"
+      "answerIndex": 2,
+      "explanation": "Rule 141: Check the local blue sign before riding in a bus lane.",
+      "hint": "Check the times on the blue sign to see when the lane applies.",
+      "ruleId": "GB.BUS.LANE_HOURS",
+      "hcRule": "141",
+      "topic": "rules_of_the_road"
     },
     {
-      "id": "q_49_puffin_light",
-      "question": "What must you do when a signalled crossing light turns red?",
+      "id": "qb_blh_11_2",
+      "question": "Are motorcycles allowed in all bus lanes?",
       "options": [
-        "Stop behind the white stop line and wait for green",
-        "Drive on if no pedestrian is on the crossing",
-        "Stop only if the crossing beeps"
+        "Only when the motorcycle symbol appears on the sign",
+        "Yes, in every UK street",
+        "Never in the UK",
+        "Only on motorways"
       ],
       "answerIndex": 0,
-      "explanation": "Rule 196: Wait behind the stop line until the green light shows.",
-      "ruleId": "GB.XNG.LIGHT_CROSSINGS",
-      "topic": "vulnerable_road_users"
+      "explanation": "Rule 141: Check the local blue sign before riding in a bus lane.",
+      "hint": "Check the times on the blue sign to see when the lane applies.",
+      "ruleId": "GB.BUS.LANE_HOURS",
+      "hcRule": "141",
+      "topic": "rules_of_the_road"
     }
   ]
 }

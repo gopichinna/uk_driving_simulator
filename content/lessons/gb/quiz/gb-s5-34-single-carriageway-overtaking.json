@@ -3,43 +3,52 @@
   "lessonId": "gb-s5-34-single-carriageway-overtaking",
   "questions": [
     {
-      "id": "q_34_overtake_check",
-      "question": "Before overtaking on a two-way road, what must you be sure of?",
+      "id": "qb_gap_1",
+      "question": "What minimum gap should you leave behind the car in front on a dry road?",
       "options": [
-        "The road ahead is clear and you can finish safely",
-        "The car behind you is flashing its lights",
-        "You are already driving above the speed limit"
+        "Half a second",
+        "One second",
+        "Two seconds",
+        "Five seconds"
       ],
-      "answerIndex": 0,
-      "explanation": "Rule 162 says only overtake when safe and clear ahead.",
-      "ruleId": "GB.OBS.LANE_CHANGE",
-      "topic": "alertness"
-    },
-    {
-      "id": "q_34_overtake_gap",
-      "question": "What gap should you keep while waiting behind a slower vehicle to overtake?",
-      "options": [
-        "At least a 2-second gap so you can see ahead",
-        "Less than half a car length",
-        "Drive on the opposite lane to look"
-      ],
-      "answerIndex": 0,
-      "explanation": "Rule 126 and Rule 162 advise keeping a safe 2-second gap.",
+      "answerIndex": 2,
+      "explanation": "Highway Code Rule 126 sets at least a two-second gap in dry conditions.",
+      "hint": "Think about the safe time gap in dry weather at normal speed.",
       "ruleId": "GB.GAP.TWO_SECOND",
+      "hcRule": "126",
       "topic": "safety_margins"
     },
     {
-      "id": "q_34_overtake_signal",
-      "question": "After moving back to the left lane, what should you do with your indicator?",
+      "id": "qb_gap_10",
+      "question": "When you stop in a queue behind another car, how much space should you leave?",
       "options": [
-        "Cancel it promptly so other drivers are not misled",
-        "Leave it flashing for the next mile",
-        "Switch on your hazard lights"
+        "Enough to see their rear tyres on the road",
+        "Touch their bumper gently",
+        "Leave 50 metres",
+        "Block the junction behind"
       ],
       "answerIndex": 0,
-      "explanation": "Rule 103 says cancel signals promptly after a manoeuvre.",
-      "ruleId": "GB.SIG.TIMELY",
-      "topic": "rules_of_the_road"
+      "explanation": "Highway Code Rule 126 and queueing advice keep space to steer around if needed.",
+      "hint": "Think about the safe time gap in dry weather at normal speed.",
+      "ruleId": "GB.GAP.TWO_SECOND",
+      "hcRule": "126",
+      "topic": "safety_margins"
+    },
+    {
+      "id": "qb_gap_11",
+      "question": "What phrase helps drivers count two seconds cleanly?",
+      "options": [
+        "Say 'Only a fool breaks the two-second rule'",
+        "Count to ten fast",
+        "Blink twice",
+        "Hold your breath"
+      ],
+      "answerIndex": 0,
+      "explanation": "Highway Code Rule 126 suggests a steady two-second count past a fixed landmark.",
+      "hint": "Think about the safe time gap in dry weather at normal speed.",
+      "ruleId": "GB.GAP.TWO_SECOND",
+      "hcRule": "126",
+      "topic": "safety_margins"
     }
   ]
 }

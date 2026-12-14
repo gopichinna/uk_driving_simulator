@@ -3,43 +3,52 @@
   "lessonId": "gb-s5-36-rural-roads-conditions",
   "questions": [
     {
-      "id": "q_36_rural_bends",
-      "question": "A country road has a 60 mph limit and sharp bends. What should you do?",
+      "id": "qb_cyc_1",
+      "question": "At speeds up to 30 mph. How much side space should you leave when overtaking a cyclist?",
       "options": [
-        "Slow down so you can stop in the distance you can see",
-        "Keep at 60 mph around every bend",
-        "Move into the middle of the road"
+        "At least 0.5 metres",
+        "At least 1.5 metres",
+        "At least 0.2 metres",
+        "Just enough not to touch"
       ],
-      "answerIndex": 0,
-      "explanation": "Rule 125 and Rule 154 say match speed to the road ahead.",
-      "ruleId": "GB.SPD.OVER_LIMIT",
-      "topic": "rules_of_the_road"
-    },
-    {
-      "id": "q_36_rural_cyclist",
-      "question": "When passing a cyclist above 30 mph, how much room do you need?",
-      "options": [
-        "At least 1.5 metres, and even more space at higher speeds",
-        "Half a metre is enough",
-        "Sound your horn and pass closely"
-      ],
-      "answerIndex": 0,
-      "explanation": "Rule 163 says leave at least 1.5 m, and more over 30 mph.",
+      "answerIndex": 1,
+      "explanation": "Rule 163: To leave at least 1.5 metres when overtaking cyclists up to 30 mph.",
+      "hint": "Think how much side room keeps a cyclist safe from wobble or wind.",
       "ruleId": "GB.VRU.PASS_CYCLIST",
+      "hcRule": "163",
       "topic": "vulnerable_road_users"
     },
     {
-      "id": "q_36_rural_position",
-      "question": "Where should you position your car on a clear two-way rural road?",
+      "id": "qb_cyc_10",
+      "question": "Before turning left soon after passing a cyclist, what must you check?",
       "options": [
-        "On the left side of the road",
-        "Straddling the centre line",
-        "Close to the right kerb"
+        "Sound your horn",
+        "Assume they will brake",
+        "Do not overtake and immediately cut across the cyclist's path",
+        "Always turn sharply in front of them"
+      ],
+      "answerIndex": 2,
+      "explanation": "Highway Code Rule 163 and Rule 182 warn against 'left hooks' across cyclists.",
+      "hint": "Think how much side room keeps a cyclist safe from wobble or wind.",
+      "ruleId": "GB.VRU.PASS_CYCLIST",
+      "hcRule": "163",
+      "topic": "vulnerable_road_users"
+    },
+    {
+      "id": "qb_cyc_10_2",
+      "question": "Before turning left soon after passing a cyclist, what must you check?",
+      "options": [
+        "Do not overtake and immediately cut across the cyclist's path",
+        "Always turn sharply in front of them",
+        "Sound your horn",
+        "Assume they will brake"
       ],
       "answerIndex": 0,
-      "explanation": "Rule 160 says keep to the left unless overtaking or turning.",
-      "ruleId": "GB.POS.KEEP_LEFT",
-      "topic": "rules_of_the_road"
+      "explanation": "Highway Code Rule 163 and Rule 182 warn against 'left hooks' across cyclists.",
+      "hint": "Think how much side room keeps a cyclist safe from wobble or wind.",
+      "ruleId": "GB.VRU.PASS_CYCLIST",
+      "hcRule": "163",
+      "topic": "vulnerable_road_users"
     }
   ]
 }

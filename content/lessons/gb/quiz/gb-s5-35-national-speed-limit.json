@@ -3,43 +3,52 @@
   "lessonId": "gb-s5-35-national-speed-limit",
   "questions": [
     {
-      "id": "q_35_nsl_single_limit",
-      "question": "What is the national speed limit for a car on a two-way road?",
+      "id": "qb_gap_1",
+      "question": "What minimum gap should you leave behind the car in front on a dry road?",
       "options": [
-        "60 mph",
-        "70 mph",
-        "50 mph"
+        "Half a second",
+        "One second",
+        "Two seconds",
+        "Five seconds"
       ],
-      "answerIndex": 0,
-      "explanation": "Rule 124 sets 60 mph for cars on two-way roads.",
-      "ruleId": "GB.SPD.OVER_LIMIT",
-      "topic": "rules_of_the_road"
+      "answerIndex": 2,
+      "explanation": "Highway Code Rule 126 sets at least a two-second gap in dry conditions.",
+      "hint": "Think about the safe time gap in dry weather at normal speed.",
+      "ruleId": "GB.GAP.TWO_SECOND",
+      "hcRule": "126",
+      "topic": "safety_margins"
     },
     {
-      "id": "q_35_nsl_dual_limit",
-      "question": "What is the national speed limit for a car on a divided road?",
+      "id": "qb_gap_10",
+      "question": "When you stop in a queue behind another car, how much space should you leave?",
       "options": [
-        "70 mph",
-        "60 mph",
-        "80 mph"
+        "Enough to see their rear tyres on the road",
+        "Touch their bumper gently",
+        "Leave 50 metres",
+        "Block the junction behind"
       ],
       "answerIndex": 0,
-      "explanation": "Rule 124 sets 70 mph for cars on divided roads.",
-      "ruleId": "GB.SPD.OVER_LIMIT",
-      "topic": "rules_of_the_road"
+      "explanation": "Highway Code Rule 126 and queueing advice keep space to steer around if needed.",
+      "hint": "Think about the safe time gap in dry weather at normal speed.",
+      "ruleId": "GB.GAP.TWO_SECOND",
+      "hcRule": "126",
+      "topic": "safety_margins"
     },
     {
-      "id": "q_35_nsl_sign",
-      "question": "What does a white circular sign with one black diagonal stripe mean?",
+      "id": "qb_gap_11",
+      "question": "What phrase helps drivers count two seconds cleanly?",
       "options": [
-        "The national speed limit applies",
-        "No overtaking is allowed",
-        "A 30 mph zone begins"
+        "Say 'Only a fool breaks the two-second rule'",
+        "Count to ten fast",
+        "Blink twice",
+        "Hold your breath"
       ],
       "answerIndex": 0,
-      "explanation": "That sign marks the start of the national speed limit.",
-      "ruleId": "GB.SPD.OVER_LIMIT",
-      "topic": "rules_of_the_road"
+      "explanation": "Highway Code Rule 126 suggests a steady two-second count past a fixed landmark.",
+      "hint": "Think about the safe time gap in dry weather at normal speed.",
+      "ruleId": "GB.GAP.TWO_SECOND",
+      "hcRule": "126",
+      "topic": "safety_margins"
     }
   ]
 }

@@ -3,43 +3,52 @@
   "lessonId": "gb-s8-19-mock-driving-test",
   "questions": [
     {
-      "id": "q_19_test_parts",
-      "question": "How long is the driving part of the practical car test?",
+      "id": "qb_gap_1",
+      "question": "What minimum gap should you leave behind the car in front on a dry road?",
       "options": [
-        "About 35 minutes",
-        "About 10 minutes",
-        "About 90 minutes"
+        "Half a second",
+        "One second",
+        "Two seconds",
+        "Five seconds"
       ],
-      "answerIndex": 0,
-      "explanation": "The practical drive lasts around 35 minutes, including independent driving.",
-      "ruleId": "GB.POS.KEEP_LEFT",
-      "topic": "rules_of_the_road"
+      "answerIndex": 2,
+      "explanation": "Highway Code Rule 126 sets at least a two-second gap in dry conditions.",
+      "hint": "Think about the safe time gap in dry weather at normal speed.",
+      "ruleId": "GB.GAP.TWO_SECOND",
+      "hcRule": "126",
+      "topic": "safety_margins"
     },
     {
-      "id": "q_19_serious_fault",
-      "question": "What happens if you make one serious or dangerous fault on the test?",
+      "id": "qb_gap_10",
+      "question": "When you stop in a queue behind another car, how much space should you leave?",
       "options": [
-        "You fail the driving test",
-        "You get a warning and continue",
-        "It counts as two driving faults"
+        "Enough to see their rear tyres on the road",
+        "Touch their bumper gently",
+        "Leave 50 metres",
+        "Block the junction behind"
       ],
       "answerIndex": 0,
-      "explanation": "Even one serious or dangerous fault means you do not pass the test.",
-      "ruleId": "GB.SPD.OVER_LIMIT",
-      "topic": "rules_of_the_road"
+      "explanation": "Highway Code Rule 126 and queueing advice keep space to steer around if needed.",
+      "hint": "Think about the safe time gap in dry weather at normal speed.",
+      "ruleId": "GB.GAP.TWO_SECOND",
+      "hcRule": "126",
+      "topic": "safety_margins"
     },
     {
-      "id": "q_19_independent",
-      "question": "What should you do if you miss a turn during independent driving?",
+      "id": "qb_gap_11",
+      "question": "What phrase helps drivers count two seconds cleanly?",
       "options": [
-        "Carry on safely and follow the new route",
-        "Stop in the road and reverse back",
-        "Turn sharply across lanes at the last moment"
+        "Say 'Only a fool breaks the two-second rule'",
+        "Count to ten fast",
+        "Blink twice",
+        "Hold your breath"
       ],
       "answerIndex": 0,
-      "explanation": "Taking a wrong turn safely is not a fault; unsafe corrections are.",
-      "ruleId": "GB.POS.LANE_FOR_ROUTE",
-      "topic": "rules_of_the_road"
+      "explanation": "Highway Code Rule 126 suggests a steady two-second count past a fixed landmark.",
+      "hint": "Think about the safe time gap in dry weather at normal speed.",
+      "ruleId": "GB.GAP.TWO_SECOND",
+      "hcRule": "126",
+      "topic": "safety_margins"
     }
   ]
 }

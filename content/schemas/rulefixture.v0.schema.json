@@ -73,6 +73,7 @@
             "junctionKind": { "type": "string", "minLength": 1 },
             "speedLimitMph": { "type": "integer", "minimum": 10, "maximum": 70 },
             "roadHeadingDeg": { "type": "number", "minimum": 0, "maximum": 360 },
+            "roadHalfWidthM": { "type": "number", "minimum": 1 },
             "timeOfDay": { "enum": ["day", "dusk", "night"] },
             "weather": { "enum": ["dry", "rain", "fog"] },
             "headlights": { "enum": ["off", "dipped", "main"] },
