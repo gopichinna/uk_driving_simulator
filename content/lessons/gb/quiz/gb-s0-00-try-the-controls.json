@@ -3,46 +3,52 @@
   "lessonId": "gb-s0-00-try-the-controls",
   "questions": [
     {
-      "id": "q_00_steer",
-      "question": "How do you steer the car in this app?",
+      "id": "qb_spd_1",
+      "question": "What is the national speed limit for a car. In a built-up area with street lights, unless signed otherwise?",
       "options": [
-        "Hold the left or right steer button",
-        "Tilt your phone sideways",
-        "Tap the roof of the car",
-        "Press the horn button"
+        "40 mph",
+        "50 mph",
+        "20 mph",
+        "30 mph"
       ],
-      "answerIndex": 0,
-      "explanation": "Hold < or > on the left side of the screen to steer.",
+      "answerIndex": 3,
+      "explanation": "Highway Code Rule 124 sets 30 mph as the standard built-up area limit for cars.",
+      "hint": "Remember that speed limits are upper limits, not targets to reach.",
       "ruleId": "GB.SPD.OVER_LIMIT",
-      "topic": "rules_of_the_road"
+      "hcRule": "124",
+      "topic": "safety_margins"
     },
     {
-      "id": "q_00_stop",
-      "question": "Which pedal slows and stops the car?",
+      "id": "qb_spd_10",
+      "question": "Why should you often drive slower than the speed limit?",
       "options": [
-        "The left brake pedal",
-        "The right gas pedal",
-        "The left indicator",
-        "The settings button"
+        "Roadworks, rain, bends, or parked cars can make the limit unsafe",
+        "To save brake pads only",
+        "Because speed limits are just suggestions",
+        "To annoy cars behind"
       ],
       "answerIndex": 0,
-      "explanation": "Use the left pedal to brake smoothly and the right pedal to go.",
+      "explanation": "Highway Code Rule 124 and 125 state the limit is a maximum, not a target.",
+      "hint": "Remember that speed limits are upper limits, not targets to reach.",
       "ruleId": "GB.SPD.OVER_LIMIT",
-      "topic": "rules_of_the_road"
+      "hcRule": "124",
+      "topic": "safety_margins"
     },
     {
-      "id": "q_00_r109_3",
-      "question": "Which indicator button turns on your left signal?",
+      "id": "qb_spd_11",
+      "question": "What tells you a 20 mph zone has ended?",
       "options": [
-        "The left indicator button above the gas pedal",
-        "The brake pedal",
-        "The horn icon",
-        "The map button"
+        "A sign showing the new limit, such as 30",
+        "A zebra crossing",
+        "A bus stop",
+        "A yellow box"
       ],
       "answerIndex": 0,
-      "explanation": "Use the indicator buttons above the gas pedal to signal before turning.",
-      "ruleId": "GB.SIG.TIMELY",
-      "topic": "rules_of_the_road"
+      "explanation": "Rule 124: Following the signed limit until a new limit sign appears.",
+      "hint": "Remember that speed limits are upper limits, not targets to reach.",
+      "ruleId": "GB.SPD.OVER_LIMIT",
+      "hcRule": "124",
+      "topic": "safety_margins"
     }
   ]
 }

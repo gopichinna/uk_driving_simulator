@@ -3,43 +3,51 @@
   "lessonId": "gb-s1-06-position-after-turning",
   "questions": [
     {
-      "id": "q_06_turn_end",
-      "question": "Which half of the new road should you enter after turning?",
+      "id": "qb_jct_tn_1",
+      "question": "Where should you position your car before turning left into a side road?",
       "options": [
-        "The left side",
-        "The right side",
-        "Either side if clear"
+        "Near the centre line",
+        "In the right-hand lane",
+        "Straddling two lanes",
+        "Well over to the left kerb"
       ],
-      "answerIndex": 0,
-      "explanation": "Always finish your turn on the left side of the new road.",
-      "ruleId": "GB.POS.AFTER_TURN",
+      "answerIndex": 3,
+      "explanation": "Rule 182: To keep well to the left before turning left.",
+      "hint": "Think about your road position and signals before turning left.",
+      "ruleId": "GB.JCT.TURN_NEAR",
+      "hcRule": "182",
       "topic": "rules_of_the_road"
     },
     {
-      "id": "q_06_right_pos",
-      "question": "Where should you position your car before turning right from a main road?",
+      "id": "qb_jct_tn_1_2",
+      "question": "Where should you position your car before turning left into a side road?",
       "options": [
-        "Just left of the centre line",
-        "Close to the left kerb",
-        "Over the centre line"
+        "Well over to the left kerb",
+        "Near the centre line",
+        "In the right-hand lane",
+        "Straddling two lanes"
       ],
       "answerIndex": 0,
-      "explanation": "Keep just left of the centre line so traffic can pass on your left.",
-      "ruleId": "GB.JCT.TURN_FAR_POSITION",
+      "explanation": "Rule 182: To keep well to the left before turning left.",
+      "hint": "Think about your road position and signals before turning left.",
+      "ruleId": "GB.JCT.TURN_NEAR",
+      "hcRule": "182",
       "topic": "rules_of_the_road"
     },
     {
-      "id": "q_06_r109_3",
-      "question": "How should you steer when turning right into a side road?",
+      "id": "qb_jct_tn_2",
+      "question": "When should you switch on your left indicator before turning left?",
       "options": [
-        "Cut diagonally across the corner",
-        "Hug the left kerb all the way",
-        "Go past the centre before steering right into the left lane",
-        "Finish in the oncoming lane"
+        "Only if a car is behind",
+        "Only after you start steering",
+        "In good time before slowing and turning",
+        "Never in town"
       ],
       "answerIndex": 2,
-      "explanation": "Pass the centre point before turning so you finish in the left lane.",
-      "ruleId": "GB.JCT.TURN_FAR_POSITION",
+      "explanation": "Rule 182 and Rule 103 say to give a clear left signal in good time.",
+      "hint": "Think about your road position and signals before turning left.",
+      "ruleId": "GB.JCT.TURN_NEAR",
+      "hcRule": "182",
       "topic": "rules_of_the_road"
     }
   ]

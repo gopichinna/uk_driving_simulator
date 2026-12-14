@@ -3,43 +3,51 @@
   "lessonId": "gb-s7-22-rain-stopping-distances",
   "questions": [
     {
-      "id": "q_22_wet_gap",
-      "question": "How much longer is your stopping distance on a wet road?",
+      "id": "qb_spd_1",
+      "question": "What is the national speed limit for a car. In a built-up area with street lights, unless signed otherwise?",
       "options": [
-        "At least double",
-        "About the same",
-        "Half as long"
+        "40 mph",
+        "50 mph",
+        "20 mph",
+        "30 mph"
       ],
-      "answerIndex": 0,
-      "explanation": "Tyres have less grip on wet roads, so stopping distances at least double.",
-      "ruleId": "GB.GAP.WET_ICY",
+      "answerIndex": 3,
+      "explanation": "Highway Code Rule 124 sets 30 mph as the standard built-up area limit for cars.",
+      "hint": "Remember that speed limits are upper limits, not targets to reach.",
+      "ruleId": "GB.SPD.OVER_LIMIT",
+      "hcRule": "124",
       "topic": "safety_margins"
     },
     {
-      "id": "q_22_aquaplaning",
-      "question": "What should you do if your steering feels light in standing water?",
+      "id": "qb_spd_10",
+      "question": "Why should you often drive slower than the speed limit?",
       "options": [
-        "Ease off the accelerator and slow down gradually",
-        "Brake hard and turn sharply",
-        "Speed up to clear the puddle"
+        "Roadworks, rain, bends, or parked cars can make the limit unsafe",
+        "To save brake pads only",
+        "Because speed limits are just suggestions",
+        "To annoy cars behind"
       ],
       "answerIndex": 0,
-      "explanation": "Light steering means aquaplaning; ease off the gas gently until tyres grip again.",
-      "ruleId": "GB.GAP.WET_ICY",
+      "explanation": "Highway Code Rule 124 and 125 state the limit is a maximum, not a target.",
+      "hint": "Remember that speed limits are upper limits, not targets to reach.",
+      "ruleId": "GB.SPD.OVER_LIMIT",
+      "hcRule": "124",
       "topic": "safety_margins"
     },
     {
-      "id": "q_22_r109_3",
-      "question": "Why must you double your following gap in rain?",
+      "id": "qb_spd_11",
+      "question": "What tells you a 20 mph zone has ended?",
       "options": [
-        "Rain makes your mirrors cleaner",
-        "Wet roads double your stopping distance",
-        "Cars drive faster in rain",
-        "Hazard lights stay on"
+        "A sign showing the new limit, such as 30",
+        "A zebra crossing",
+        "A bus stop",
+        "A yellow box"
       ],
-      "answerIndex": 1,
-      "explanation": "Rule 227: Stopping distances are at least doubled in wet weather.",
-      "ruleId": "GB.WX.WET_GAP",
+      "answerIndex": 0,
+      "explanation": "Rule 124: Following the signed limit until a new limit sign appears.",
+      "hint": "Remember that speed limits are upper limits, not targets to reach.",
+      "ruleId": "GB.SPD.OVER_LIMIT",
+      "hcRule": "124",
       "topic": "safety_margins"
     }
   ]

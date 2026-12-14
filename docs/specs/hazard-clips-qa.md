@@ -63,3 +63,11 @@
 | `hz_30_suburb_ball_and_child.json` | `suburb_practice` | 40 s | 25.0s | `pedestrian` | 9.48 m | PASS |
 | `hz_31_m54_dusk_merge.json` | `m54-j2` | 40 s | 25.0s | `car` | 6.50 m | PASS |
 | `hz_32_queslett_rain_cyclist.json` | `queslett_roundabout` | 40 s | 25.0s | `cyclist` | 12.06 m | PASS |
+| `hz_33_suburb_parked_pedestrian.json` | `suburb_practice` | 40 s | 25.0s | `pedestrian` | 20.66 m | PASS |
+| `hz_34_wolverhampton_cyclist_bus.json` | `wolverhampton` | 40 s | 25.0s | `cyclist` | 12.08 m | PASS |
+| `hz_35_coventry_side_road_car.json` | `coventry` | 40 s | 25.0s | `car` | 6.49 m | PASS |
+| `hz_36_suburb_door_opening.json` | `suburb_practice` | 40 s | 25.0s | `car` | 21.73 m | PASS |
+| `hz_37_rural_horse_rider.json` | `rural_practice` | 40 s | 25.0s | `cyclist` | 12.10 m | PASS |
+| `hz_38_ring_lorry_left_turn.json` | `ring_road_practice` | 40 s | 25.0s | `lorry` | 6.49 m | PASS |
+
+- **R113.3 update (2026-12-14):** Added `hz_33`–`hz_38` (48 clips total; `hazard_check.py`: 48 passed, 0 failed; all closest approaches `>= 6.49 m > 2.0 m`).

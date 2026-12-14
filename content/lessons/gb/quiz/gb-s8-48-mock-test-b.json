@@ -3,43 +3,52 @@
   "lessonId": "gb-s8-48-mock-test-b",
   "questions": [
     {
-      "id": "q_48_marking",
-      "question": "How many driving faults are allowed for a practice pass on a mock test?",
+      "id": "qb_gap_1",
+      "question": "What minimum gap should you leave behind the car in front on a dry road?",
       "options": [
-        "15 or fewer, with zero serious or dangerous faults",
-        "Up to 20 driving faults",
-        "15 faults including one serious fault"
+        "Half a second",
+        "One second",
+        "Two seconds",
+        "Five seconds"
       ],
-      "answerIndex": 0,
-      "explanation": "UK test marking allows at most 15 driving faults and zero serious faults.",
-      "ruleId": "GB.POS.KEEP_LEFT",
-      "topic": "rules_of_the_road"
+      "answerIndex": 2,
+      "explanation": "Highway Code Rule 126 sets at least a two-second gap in dry conditions.",
+      "hint": "Think about the safe time gap in dry weather at normal speed.",
+      "ruleId": "GB.GAP.TWO_SECOND",
+      "hcRule": "126",
+      "topic": "safety_margins"
     },
     {
-      "id": "q_48_dual_lane",
-      "question": "After overtaking on a ring-road dual carriageway, what should you do?",
+      "id": "qb_gap_10",
+      "question": "When you stop in a queue behind another car, how much space should you leave?",
       "options": [
-        "Return to the left lane once safe",
-        "Stay in the right lane for the rest of the lap",
-        "Signal right before moving left"
+        "Enough to see their rear tyres on the road",
+        "Touch their bumper gently",
+        "Leave 50 metres",
+        "Block the junction behind"
       ],
       "answerIndex": 0,
-      "explanation": "Rule 137 requires returning to the left lane after overtaking.",
-      "ruleId": "GB.POS.DUAL_KEEP_LEFT",
-      "topic": "rules_of_the_road"
+      "explanation": "Highway Code Rule 126 and queueing advice keep space to steer around if needed.",
+      "hint": "Think about the safe time gap in dry weather at normal speed.",
+      "ruleId": "GB.GAP.TWO_SECOND",
+      "hcRule": "126",
+      "topic": "safety_margins"
     },
     {
-      "id": "q_48_wrong_turn",
-      "question": "If you miss a direction during independent driving, what should you do?",
+      "id": "qb_gap_11",
+      "question": "What phrase helps drivers count two seconds cleanly?",
       "options": [
-        "Follow your lane safely until the route updates",
-        "Cut across lanes at the last moment",
-        "Stop in the junction to reverse"
+        "Say 'Only a fool breaks the two-second rule'",
+        "Count to ten fast",
+        "Blink twice",
+        "Hold your breath"
       ],
       "answerIndex": 0,
-      "explanation": "Rule 186 and safe driving mean taking the safe lane rather than cutting across.",
-      "ruleId": "GB.RBT.STAY_IN_LANE",
-      "topic": "rules_of_the_road"
+      "explanation": "Highway Code Rule 126 suggests a steady two-second count past a fixed landmark.",
+      "hint": "Think about the safe time gap in dry weather at normal speed.",
+      "ruleId": "GB.GAP.TWO_SECOND",
+      "hcRule": "126",
+      "topic": "safety_margins"
     }
   ]
 }

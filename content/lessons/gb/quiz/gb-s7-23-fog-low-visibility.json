@@ -3,43 +3,51 @@
   "lessonId": "gb-s7-23-fog-low-visibility",
   "questions": [
     {
-      "id": "q_23_vis_100m",
-      "question": "Below what visibility distance must you switch on your headlights?",
+      "id": "r113_wx_04",
+      "question": "When are you allowed to use front or rear fog lights?",
       "options": [
-        "100 metres",
-        "500 metres",
-        "1,000 metres"
+        "In light drizzle at 40 mph",
+        "Only when visibility drops below 100 metres",
+        "Every winter evening",
+        "Whenever parked on a street"
       ],
-      "answerIndex": 0,
-      "explanation": "You must use headlights when you cannot see more than 100 metres ahead.",
-      "ruleId": "GB.WX.LOW_VISIBILITY",
-      "topic": "safety_margins"
-    },
-    {
-      "id": "q_23_fog_off",
-      "question": "What must you do with front or rear fog lights when visibility improves?",
-      "options": [
-        "Switch them off straight away",
-        "Leave rear fog lights on in town",
-        "Flash them at oncoming cars"
-      ],
-      "answerIndex": 0,
-      "explanation": "Fog lights dazzle other drivers and hide brake lights once fog clears.",
+      "answerIndex": 1,
+      "explanation": "Rule 226 and 236: Only use fog lights when visibility is under 100 metres.",
+      "hint": "Think about the visibility limit for switching on fog lights.",
       "ruleId": "GB.WX.FOG_LIGHTS",
+      "hcRule": "226",
       "topic": "safety_margins"
     },
     {
-      "id": "q_23_r109_3",
-      "question": "When must you switch rear fog lights back off?",
+      "id": "s24_q28",
+      "question": "What should your speed allow you to do in thick fog?",
       "options": [
-        "Only at the end of your journey",
-        "Whenever you overtake",
-        "As soon as visibility improves past 100 metres",
-        "Never during winter"
+        "Follow close to the tail lights ahead",
+        "Match the speed of the car behind",
+        "Keep at the posted speed limit",
+        "Stop well within the distance you can see clearly"
       ],
-      "answerIndex": 2,
-      "explanation": "Rule 236: Switch fog lights off once visibility improves so you do not dazzle.",
-      "ruleId": "GB.WX.FOG_LIGHTS_MISUSE",
+      "answerIndex": 3,
+      "explanation": "Rule 235: Always drive so you can stop within your sight distance.",
+      "hint": "Think how fog affects your view and when fog lights are legal.",
+      "ruleId": "GB.WX.FOG_STOPPING",
+      "hcRule": "235",
+      "topic": "safety_margins"
+    },
+    {
+      "id": "s24_q44",
+      "question": "Why should you not chase the tail lights of the car ahead in fog?",
+      "options": [
+        "Tail lights are only used on motorways",
+        "It uses more fuel",
+        "It dims your headlights",
+        "They give a false sense of speed and distance"
+      ],
+      "answerIndex": 3,
+      "explanation": "Rule 235: Do not hang onto tail lights in fog; keep a safe gap.",
+      "hint": "Think how fog affects your view and when fog lights are legal.",
+      "ruleId": "GB.WX.FOG_STOPPING",
+      "hcRule": "235",
       "topic": "safety_margins"
     }
   ]

@@ -3,43 +3,51 @@
   "lessonId": "gb-s2-07-traffic-lights-amber",
   "questions": [
     {
-      "id": "q_07_amber",
-      "question": "What does a steady amber traffic light mean?",
+      "id": "qb_tl_amber_1",
+      "question": "What does a single steady amber light mean?",
       "options": [
-        "Stop unless too close to stop safely",
-        "Speed up to clear the junction",
-        "Turn left if the road is clear"
+        "Speed up to beat the red",
+        "Stop behind the stop line unless unsafe to do so",
+        "Go if turning left",
+        "Wait for red"
       ],
-      "answerIndex": 0,
-      "explanation": "You must stop on amber unless stopping safely is no longer possible.",
+      "answerIndex": 1,
+      "explanation": "Rule 175: Amber means stop at the stop line. You are so close that stopping might cause a collision.",
+      "hint": "Consider if you can stop safely before the white line on amber.",
       "ruleId": "GB.TL.AMBER",
+      "hcRule": "175",
       "topic": "road_and_traffic_signs"
     },
     {
-      "id": "q_07_red_turn",
-      "question": "Can you turn left on a red traffic light in the UK?",
+      "id": "qb_tl_amber_2",
+      "question": "When may you pass a steady amber traffic light?",
       "options": [
-        "No, you must wait for green",
-        "Yes, after stopping first",
-        "Yes, if no pedestrians are waiting"
+        "Whenever you are in a hurry",
+        "Only if you have crossed the line or cannot stop safely",
+        "Whenever no camera is fitted",
+        "At night only"
       ],
-      "answerIndex": 0,
-      "explanation": "There is no turning on red in the UK.",
-      "ruleId": "GB.TL.NO_TURN_ON_RED",
+      "answerIndex": 1,
+      "explanation": "Rule 175: You may only go on amber if stopping suddenly could cause a crash.",
+      "hint": "Consider if you can stop safely before the white line on amber.",
+      "ruleId": "GB.TL.AMBER",
+      "hcRule": "175",
       "topic": "road_and_traffic_signs"
     },
     {
-      "id": "q_07_r109_3",
-      "question": "When may you turn left while the traffic light is red?",
+      "id": "qb_tl_amber_3",
+      "question": "As you approach a green light that has been green for a long time. What should you expect?",
       "options": [
-        "Never, you must wait for green",
-        "Whenever the pavement is empty",
-        "After pausing for 2 seconds",
-        "Only if you signal early"
+        "It will turn off",
+        "It will stay green forever",
+        "It may change to amber soon, so be ready to brake",
+        "It will turn blue"
       ],
-      "answerIndex": 0,
-      "explanation": "Wait for green on red and amber; UK law never allows turning on red.",
-      "ruleId": "GB.TL.NO_TURN_ON_RED",
+      "answerIndex": 2,
+      "explanation": "Rule 175: Expect stale green lights to change so you can stop smoothly on amber.",
+      "hint": "Consider if you can stop safely before the white line on amber.",
+      "ruleId": "GB.TL.AMBER",
+      "hcRule": "175",
       "topic": "road_and_traffic_signs"
     }
   ]

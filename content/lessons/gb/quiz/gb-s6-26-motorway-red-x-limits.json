@@ -3,44 +3,52 @@
   "lessonId": "gb-s6-26-motorway-red-x-limits",
   "questions": [
     {
-      "id": "q_26_red_x",
-      "question": "What does a red X above a motorway lane mean?",
+      "id": "qb_spd_1",
+      "question": "What is the national speed limit for a car. In a built-up area with street lights, unless signed otherwise?",
       "options": [
-        "The lane is closed and you must not drive in it",
-        "Speed up to clear the lane",
-        "Only buses may use the lane"
+        "40 mph",
+        "50 mph",
+        "20 mph",
+        "30 mph"
       ],
-      "answerIndex": 0,
-      "explanation": "A red X closes the lane by law. Move into an open lane early.",
-      "ruleId": "GB.MWY.RED_X",
-      "topic": "motorway_rules"
+      "answerIndex": 3,
+      "explanation": "Highway Code Rule 124 sets 30 mph as the standard built-up area limit for cars.",
+      "hint": "Remember that speed limits are upper limits, not targets to reach.",
+      "ruleId": "GB.SPD.OVER_LIMIT",
+      "hcRule": "124",
+      "topic": "safety_margins"
     },
     {
-      "id": "q_26_amber",
-      "question": "What should you do when amber lights flash on a motorway signal?",
+      "id": "qb_spd_10",
+      "question": "Why should you often drive slower than the speed limit?",
       "options": [
-        "Slow down and watch for a hazard ahead",
-        "Maintain 70 mph until you see a red light",
-        "Pull onto the hard shoulder immediately"
+        "Roadworks, rain, bends, or parked cars can make the limit unsafe",
+        "To save brake pads only",
+        "Because speed limits are just suggestions",
+        "To annoy cars behind"
       ],
       "answerIndex": 0,
-      "explanation": "Flashing amber signals warn of a hazard ahead, so reduce your speed.",
-      "ruleId": "GB.MWY.AMBER_FLASH",
-      "topic": "motorway_rules"
+      "explanation": "Highway Code Rule 124 and 125 state the limit is a maximum, not a target.",
+      "hint": "Remember that speed limits are upper limits, not targets to reach.",
+      "ruleId": "GB.SPD.OVER_LIMIT",
+      "hcRule": "124",
+      "topic": "safety_margins"
     },
     {
-      "id": "q_26_r109_3",
-      "question": "What must you do when a gantry displays a red X above your lane?",
+      "id": "qb_spd_11",
+      "question": "What tells you a 20 mph zone has ended?",
       "options": [
-        "Slow to 40 mph and stay in lane",
-        "Leave that lane safely and never enter it",
-        "Switch on hazard lights and continue",
-        "Use the hard shoulder"
+        "A sign showing the new limit, such as 30",
+        "A zebra crossing",
+        "A bus stop",
+        "A yellow box"
       ],
-      "answerIndex": 1,
-      "explanation": "Rule 258: A red X means the lane is closed. Do not drive in it.",
-      "ruleId": "GB.MWY.RED_X",
-      "topic": "motorway_rules"
+      "answerIndex": 0,
+      "explanation": "Rule 124: Following the signed limit until a new limit sign appears.",
+      "hint": "Remember that speed limits are upper limits, not targets to reach.",
+      "ruleId": "GB.SPD.OVER_LIMIT",
+      "hcRule": "124",
+      "topic": "safety_margins"
     }
   ]
 }

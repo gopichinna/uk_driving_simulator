@@ -3,43 +3,51 @@
   "lessonId": "gb-s5-17-dual-carriageway-lanes",
   "questions": [
     {
-      "id": "q_17_left",
-      "question": "Which lane should you normally use on a two-lane dual carriageway?",
+      "id": "qb_obs_lc_1",
+      "question": "What must you check before changing lanes?",
       "options": [
-        "The left lane",
-        "The right lane",
-        "Either lane"
+        "Your mirrors and blind spot",
+        "Only your rear-view mirror",
+        "Only the speed limit sign",
+        "Your horn and hazard lights"
       ],
       "answerIndex": 0,
-      "explanation": "Keep in the left lane unless overtaking or turning right.",
-      "ruleId": "GB.POS.DUAL_KEEP_LEFT",
-      "topic": "rules_of_the_road"
-    },
-    {
-      "id": "q_17_return",
-      "question": "What should you check before moving back left after overtaking?",
-      "options": [
-        "Mirrors and blind spot",
-        "Only the road ahead",
-        "Only your indicator"
-      ],
-      "answerIndex": 0,
-      "explanation": "Make sure you are well clear of the overtaken vehicle first.",
+      "explanation": "Rule 133: You must check mirrors and blind spots before changing lanes.",
+      "hint": "Think what checks you need before moving into another lane.",
       "ruleId": "GB.OBS.LANE_CHANGE",
+      "hcRule": "133",
       "topic": "alertness"
     },
     {
-      "id": "q_17_r109_3",
-      "question": "When driving on a dual carriageway that is clear ahead, which lane should you use?",
+      "id": "qb_obs_lc_10",
+      "question": "On a three-lane road, why should you avoid changing two lanes in one sweep?",
       "options": [
-        "The right-hand lane",
-        "Either lane",
-        "The left-hand lane",
-        "The middle of both lanes"
+        "It wastes fuel",
+        "You cannot check all blind spots and traffic at once",
+        "It is only allowed for lorries",
+        "Road paint becomes slippery"
       ],
-      "answerIndex": 2,
-      "explanation": "Keep to the left-hand lane unless overtaking or turning right.",
-      "ruleId": "GB.POS.DUAL_KEEP_LEFT",
+      "answerIndex": 1,
+      "explanation": "Rule 133: To make each lane change carefully with fresh checks.",
+      "hint": "Think what checks you need before moving into another lane.",
+      "ruleId": "GB.OBS.LANE_CHANGE",
+      "hcRule": "133",
+      "topic": "alertness"
+    },
+    {
+      "id": "qb_obs_lc_10_2",
+      "question": "On a three-lane road, why should you avoid changing two lanes in one sweep?",
+      "options": [
+        "It is only allowed for lorries",
+        "Road paint becomes slippery",
+        "It wastes fuel",
+        "You cannot check all blind spots and traffic at once"
+      ],
+      "answerIndex": 3,
+      "explanation": "Rule 133: To make each lane change carefully with fresh checks.",
+      "hint": "Think what checks you need before moving into another lane.",
+      "ruleId": "GB.OBS.LANE_CHANGE",
+      "hcRule": "133",
       "topic": "rules_of_the_road"
     }
   ]
