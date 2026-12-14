@@ -1044,6 +1044,17 @@ Owner feedback: "Practice test 1" and the mock test are the same. Read `docs/spe
 - [x] R110.6 **Wording.** Add UI strings: practice, mock test, category screen, filters (all, smart, previously wrong, not yet seen, flagged), hint, flag, the two first-time pop-ups (category selection, revision questions with "I understand" and "Don't show again"), the end-of-practice summary, and the mock pass/fail messages. `en` and `en-XA`, B1 English, with the "our questions are not DVSA live test questions" wording.
 - [x] R110.7 **Wrap-up.** `ruff`, `pytest`, `dotnet test core/LToLocal.Core.slnx` green; PR titled `Hydrogen R110:`; merge it yourself.
 
+
+### Round R111 - results and celebration wording, hazard hub, Highway Code hub (Claude, 2026-12-14; start after R110)
+
+Owner screenshots of a reference app are summarised in `docs/specs/theory-practice-and-mock.md` ("Reference notes, batch 2"). Claude builds the screens; you write the words and data. All text B1 English, `en` and `en-XA`, no invented rules.
+
+- [ ] R111.1 **Result wording.** UI strings: `result.headline.top` (100 percent), `.good` (80 to 99), `.ok` (50 to 79), `.low` (under 50) with a warm, honest line each; `result.score` ("Your score"), `result.share_title`, `result.share_text` ("I scored {a}/{b} in L to Local", no names, no email), tabs `result.review` and `result.get_help`, and for each finish type (lesson, practice, mock test, hazard clip, hazard test) one "what to do next" sentence for the pass case and one for the not-yet case, plus the button labels ("Review answers", "Try again", "Back to clip library", "Next lesson").
+- [ ] R111.2 **Hazard hub text.** A "Hazard perception" hub with rows Help videos, Practise clips, Mock hazard test, Progress monitor, Advice and information: titles and one-line subtitles. The first-time pop-up for the clips: 4 bullet points that are TRUE for our clips (our own computer-made clips for practice; the real DVSA test uses its own clips that are only shown at test centres; how the 0 to 5 scoring and the 44 of 75 pass mark work; tap when you see a hazard start to develop). Verify the scoring facts on GOV.UK and record the URL and date.
+- [ ] R111.3 **Hazard help and advice pages.** Write the "Help videos" list (title + 2-line description of what each would show; no videos yet) and the "Advice and information" text pages: what counts as a developing hazard, how scoring works, common mistakes (tapping too early, tapping too often), how to prepare. Each page under 120 words, checked on GOV.UK.
+- [ ] R111.4 **Highway Code hub data.** (a) A "Get started" page for the Highway Code section (what the Highway Code is, MUST and SHOULD wording, where the rules apply); (b) for the A to Z Index, list sub-entries for the main topics (for example Animals: Horses, Level crossings, Motorways) in `content/` as data the game can read, and the filter groups for the Index (for example pedestrians, cyclists, motorway, vehicles, signs); (c) the Learn category order and a short name for each category so the Learn list can show a read/unread dot per category.
+- [ ] R111.5 **Wrap-up.** `ruff`, `pytest`, `dotnet test core/LToLocal.Core.slnx` green; PR titled `Hydrogen R111:`; merge it yourself. Tell Claude the file paths and key names under "Requests from Hydrogen (to Claude)".
+
 ---
 
 ## Requests from Claude

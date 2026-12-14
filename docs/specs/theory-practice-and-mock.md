@@ -33,3 +33,20 @@ The owner compared our theory section with an existing UK theory app and found t
 
 - **Claude:** engine rules (`core/Rules.Core/TheoryPractice*.cs`: category progress, filters, smart mode, flags), the Unity screens (category picker, practice question screen, mock list 1 to 20).
 - **Hydrogen (round R110):** tag every question with one of the categories, write a hint for each question, write the blueprint, build the 20 mock tests from the pool, `en-XA` copies, tests.
+
+## Reference notes, batch 2 (owner screenshots: results, hazard hub, Highway Code hub)
+
+**Results / celebration (reference: "Practise results")**
+- Headline that depends on the score ("Top score, well done"), a card with "Your score 5/5", five stars, and a big donut showing the percentage.
+- A "Share your success" strip with Rate and Share buttons.
+- "What to do next" with two tabs: **Review** (explains why, button "Review clip", button "Back to clip library") and **Get help**.
+- We use this on every finish: lesson done, practice summary, mock test result, hazard clip and hazard test result. Same layout, our colours and car/teal theme, a short celebration (stars pop in, donut fills) with sound if sound is on.
+
+**Hazard hub (reference: "Hazard Perception")**
+- Rows: Help videos, Practise video clips, Mock test, Progress monitor, Advice and information.
+- A pop-up the first time you open the clips ("Hazard Perception clips": facts about the clips) with Continue and "Don't show again". Ours must say what is true for OUR clips (we make our own clips; they are not DVSA clips and the real test clips are not available outside test centres).
+
+**Highway Code hub (reference)**
+- Hub rows: Get started, Learn, Index, Bookmarks, Quiz, Progress monitor. We already have Learn, Index, Bookmarks, Quiz and Progress monitor.
+- Learn list: a search box on top, then categories with a coloured dot (read or not) and a chevron. Index: A to Z with sub-entries and a Filter button.
+- To add: a "Get started" row, the read/unread dot on each Learn row, sub-entries in the Index, and a Filter in the Index.
