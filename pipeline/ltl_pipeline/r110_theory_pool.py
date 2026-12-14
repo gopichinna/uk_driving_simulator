@@ -10,6 +10,11 @@ from pathlib import Path
 from typing import Any
 
 from ltl_pipeline.pseudolocale import pseudolocalise as pseudo_transform
+from ltl_pipeline.r112_pool_depth import (
+    EXTRA_R112_QUESTIONS,
+    apply_whynot_top_200,
+    write_mock_tests_qa_report,
+)
 from ltl_pipeline.schema import REPO_ROOT
 
 QUIZZES_DIR = REPO_ROOT / "content" / "quizzes" / "gb"
@@ -656,7 +661,7 @@ def build_practice_pool() -> tuple[list[dict[str, Any]], Counter[str], int]:
 
     base_counts: Counter[str] = Counter(v[1]["category"] for v in dedup.values())
 
-    for q in EXTRA_POOL_QUESTIONS:
+    for q in EXTRA_POOL_QUESTIONS + EXTRA_R112_QUESTIONS:
         consider("extra", q, q["category"])
 
     # Ensure globally unique IDs across the merged pool
@@ -674,6 +679,8 @@ def build_practice_pool() -> tuple[list[dict[str, Any]], Counter[str], int]:
             entry["id"] = qid
         used_ids.add(qid)
         pool_questions.append(entry)
+
+    apply_whynot_top_200(pool_questions)
 
     pool_doc = {
         "poolVersion": "0.1",
@@ -694,6 +701,8 @@ def build_practice_pool() -> tuple[list[dict[str, Any]], Counter[str], int]:
         xa_entry["options"] = [pseudo_transform(o) for o in entry["options"]]
         xa_entry["explain"] = pseudo_transform(entry["explain"])
         xa_entry["hint"] = pseudo_transform(entry["hint"])
+        if "whyNot" in entry:
+            xa_entry["whyNot"] = [pseudo_transform(w) for w in entry["whyNot"]]
         xa_questions.append(xa_entry)
 
     pool_xa_doc = {
@@ -853,6 +862,8 @@ def generate_mock_tests(pool_questions: list[dict[str, Any]]) -> list[dict[str, 
             xq["options"] = [pseudo_transform(o) for o in q["options"]]
             xq["explain"] = pseudo_transform(q["explain"])
             xq["hint"] = pseudo_transform(q["hint"])
+            if "whyNot" in q:
+                xq["whyNot"] = [pseudo_transform(w) for w in q["whyNot"]]
             xa_qs.append(xq)
         xa_doc = dict(doc, questions=xa_qs)
         (MOCK_XA_DIR / f"mock-{test_num:02d}.json").write_text(
@@ -911,9 +922,10 @@ def write_report(
 def main() -> None:
     set_n, bank_n = tag_sets_and_bank()
     pool_questions, base_counts, duplicates = build_practice_pool()
-    write_blueprint()
+    bp = write_blueprint()
     mock_docs = generate_mock_tests(pool_questions)
     write_report(base_counts, pool_questions, duplicates, mock_docs)
+    write_mock_tests_qa_report(mock_docs, bp)
     print(
         f"Tagged {set_n} set questions and {bank_n} bank questions; "
         f"built pool ({len(pool_questions)} questions) and {len(mock_docs)} mock tests."
