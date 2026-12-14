@@ -1020,6 +1020,17 @@ Source: `docs/specs/launch-readiness.md` (Hydrogen R103.5) lists what is still m
 - [ ] R108.6 **Content freeze check.** Update `docs/store/content-freeze.md` and `docs/specs/launch-readiness.md` with what is now done; list every remaining "owner to confirm" item in `docs/specs/needs-owner.md` with one line on what the owner must do.
 - [ ] R108.7 **Wrap-up.** `ruff`, `pytest`, `dotnet test core/LToLocal.Core.slnx` green; PR titled `Hydrogen R108:`; merge it yourself.
 
+
+### Round R109 - lesson stars, lesson 0 and in-app Highway Code (Claude, 2026-12-14; start right after R108, or first if the owner says so)
+
+Owner test of lesson 0 ("Try the controls"): a passed drive showed "Well driven" but the lesson stayed at 1 star; nobody can tell how to get 3 stars; a failed lesson offered "Next". Claude is fixing the game side (`docs/specs/lesson-stars.md` will describe the rules). You do the content side.
+
+- [ ] R109.1 **Star rules on the learn card.** Once `docs/specs/lesson-stars.md` is on `main` (Claude), add one plain sentence per star level to every lesson learn card or to one shared UI string (`lessons.stars_explain`, `en` and `en-XA`): 1 star = finish every drive, 2 stars = pass every drive, 3 stars = no faults and every quiz answer right. Lesson 0 gets its own wording that says exactly what to do.
+- [ ] R109.2 **Can every lesson reach 3 stars?** For all lessons check: every scenario can end (finish point or time), `passCriteria` allow a clean run, the quiz has at least 3 questions all answerable from the learn card, and nothing in the lesson can only be failed. List lessons where 3 stars is impossible or unclear in `docs/specs/lesson-stars-audit.md` and fix the content ones.
+- [ ] R109.3 **In-app Highway Code text.** The lesson "Highway Code" button will open our own Highway Code screen for the lesson's `ruleIds`. For every `learnCard.ruleIds` entry in all lessons, make sure the in-app rule text exists (`rules.json` strings and `hc_rules.json`) with the full rule wording summarised in B1 English and the GOV.UK rule number. Verify on GOV.UK. List ids with no text.
+- [ ] R109.4 **Failed-drive wording.** Add UI strings for a failed drive: "Not quite yet", a one-line reason ("You had 2 faults; this drive allows 1") and the "Try again" button label, so the debrief never reads "Well driven" for a failed drive. `en` and `en-XA`. Tell Claude the keys under "Requests from Hydrogen (to Claude)".
+- [ ] R109.5 **Wrap-up.** `ruff`, `pytest`, `dotnet test core/LToLocal.Core.slnx` green; PR titled `Hydrogen R109:`; merge it yourself.
+
 ---
 
 ## Requests from Claude
