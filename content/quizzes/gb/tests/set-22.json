@@ -1,0 +1,825 @@
+{
+  "theoryTestFormatVersion": "0.1",
+  "id": "gb-theory-set-22",
+  "setNumber": 22,
+  "passMark": 43,
+  "questionCount": 50,
+  "timeLimitMinutes": 57,
+  "questions": [
+    {
+      "id": "s22_q01",
+      "rule": "GB.POS.KEEP_LEFT",
+      "topic": "road_and_traffic_signs",
+      "question": "What should you do when you see this road markings sign? (#239)",
+      "options": [
+        "Keep to the left; cross only when overtaking or turning safely.",
+        "Do not cross or overtake unless you can see well ahead.",
+        "Stay within your lane; check mirrors and signal before changing.",
+        "You may cross to overtake only if the road ahead is clear."
+      ],
+      "answer": 0,
+      "explain": "Rule 127: Keep to the left; cross only when overtaking or turning safely.",
+      "hc_rule": "Rule 127",
+      "difficulty": 1,
+      "image": "content/countries/gb/signs/centre_line_broken.png"
+    },
+    {
+      "id": "s22_q02",
+      "rule": "GB.MWY.JOIN",
+      "topic": "road_and_traffic_signs",
+      "question": "What does this road markings sign or marking mean? (#236)",
+      "options": [
+        "White diagonal stripes inside a solid white border.",
+        "V-shaped white chevrons separating lanes going in the same direction.",
+        "White diagonal stripes inside a broken white border.",
+        "Continuous white line marking the left or right edge of the road."
+      ],
+      "answer": 1,
+      "explain": "Rule 130: Do not enter if bordered by a solid line, except in an emergency.",
+      "hc_rule": "Rule 130",
+      "difficulty": 2,
+      "image": "content/countries/gb/signs/chevron_markings.png"
+    },
+    {
+      "id": "s22_q03",
+      "rule": "GB.POS.LANE_FOR_ROUTE",
+      "topic": "road_and_traffic_signs",
+      "question": "What does this direction and motorway sign or marking mean? (#285)",
+      "options": [
+        "Directs traffic onto a town or city ring road.",
+        "Car park outside the town centre with bus or tram links.",
+        "Points towards the main town or city centre.",
+        "You are entering a Clean Air, ULEZ, or Congestion Charge zone."
+      ],
+      "answer": 2,
+      "explain": "Traffic signs: Expect lower speed limits, bus lanes, and crossings ahead.",
+      "hc_rule": "Traffic signs",
+      "difficulty": 1,
+      "image": "content/countries/gb/signs/city_centre_sign.png"
+    },
+    {
+      "id": "s22_q04",
+      "rule": "GB.POS.KEEP_LEFT",
+      "topic": "road_and_traffic_signs",
+      "question": "What does this information sign or marking mean? (#262)",
+      "options": [
+        "Points towards the main town or city centre.",
+        "You are entering a 20 mph speed limit zone with traffic calming.",
+        "You are entering an area where all kerbside waiting is controlled.",
+        "You are entering a Clean Air, ULEZ, or Congestion Charge zone."
+      ],
+      "answer": 3,
+      "explain": "Traffic signs: Check if your vehicle must pay a charge before entering.",
+      "hc_rule": "Traffic signs",
+      "difficulty": 2,
+      "image": "content/countries/gb/signs/clean_air_zone.png"
+    },
+    {
+      "id": "s22_q05",
+      "rule": "GB.POS.KEEP_LEFT",
+      "topic": "road_and_traffic_signs",
+      "question": "What does this regulatory sign or marking mean? (#77)",
+      "options": [
+        "The controlled parking zone rules end at this sign.",
+        "The 20 mph zone ends here and a higher limit starts.",
+        "You are entering an area where all kerbside waiting is controlled.",
+        "The pedestrian zone restrictions end here."
+      ],
+      "answer": 0,
+      "explain": "Traffic signs: Standard local kerbside markings apply beyond this point.",
+      "hc_rule": "Traffic signs",
+      "difficulty": 2,
+      "image": "content/countries/gb/signs/cpz_end.png"
+    },
+    {
+      "id": "s22_q06",
+      "rule": "GB.PRK.YELLOW_LINES",
+      "topic": "road_and_traffic_signs",
+      "question": "What does this regulatory sign or marking mean? (#76)",
+      "options": [
+        "The controlled parking zone rules end at this sign.",
+        "You are entering an area where all kerbside waiting is controlled.",
+        "Waiting and loading are banned throughout this zone without yellow lines.",
+        "Waiting or parking is banned at the times shown on the plate."
+      ],
+      "answer": 1,
+      "explain": "Rule 238: Check bay signs before parking; single yellow lines follow zone times.",
+      "hc_rule": "Rule 238",
+      "difficulty": 2,
+      "image": "content/countries/gb/signs/cpz_entry.png"
+    },
+    {
+      "id": "s22_q07",
+      "rule": "GB.VRU.CYCLE_LANE_SOLID",
+      "topic": "road_and_traffic_signs",
+      "question": "What does this regulatory sign or marking mean? (#346)",
+      "options": [
+        "Traffic on this street travels only in the direction of the arrow.",
+        "Buses travel in the opposite direction to general traffic in this lane.",
+        "Cyclists ride towards you in a dedicated lane on a one-way street.",
+        "Lane reserved for pedal cyclists; a solid white line marks the edge."
+      ],
+      "answer": 2,
+      "explain": "Rule 140: Watch for oncoming cyclists and keep out of their lane.",
+      "hc_rule": "Rule 140",
+      "difficulty": 2,
+      "image": "content/countries/gb/signs/cycle_contraflow.png"
+    },
+    {
+      "id": "s22_q08",
+      "rule": "GB.VRU.CYCLE_LANE_BROKEN",
+      "topic": "road_and_traffic_signs",
+      "question": "What does this road markings sign or marking mean? (#246)",
+      "options": [
+        "Solid white line marking a mandatory cycle lane.",
+        "Short white dashes with long gaps separating opposite lanes.",
+        "Lane reserved for pedal cyclists; a solid white line marks the edge.",
+        "Broken white line marking an advisory cycle lane."
+      ],
+      "answer": 3,
+      "explain": "Rule 140: Keep out of the cycle lane unless it is unavoidable and safe.",
+      "hc_rule": "Rule 140",
+      "difficulty": 1,
+      "image": "content/countries/gb/signs/cycle_lane_broken_line.png"
+    },
+    {
+      "id": "s22_q09",
+      "rule": "GB.VRU.CYCLE_LANE_SOLID",
+      "topic": "road_and_traffic_signs",
+      "question": "What does this road markings sign or marking mean? (#245)",
+      "options": [
+        "Solid white line marking a mandatory cycle lane.",
+        "Broken white line marking an advisory cycle lane.",
+        "Lane reserved for pedal cyclists; a solid white line marks the edge.",
+        "Thick solid white line separating a bus lane from normal traffic."
+      ],
+      "answer": 0,
+      "explain": "Rule 140: Do not drive or park inside a solid-line cycle lane.",
+      "hc_rule": "Rule 140",
+      "difficulty": 1,
+      "image": "content/countries/gb/signs/cycle_lane_solid_line.png"
+    },
+    {
+      "id": "s22_q10",
+      "rule": "GB.VRU.PASS_CYCLIST",
+      "topic": "road_and_traffic_signs",
+      "question": "What does this warning sign or marking mean? (#132)",
+      "options": [
+        "Route reserved strictly for pedal cyclists.",
+        "Pedal cyclists may cross or join the road ahead.",
+        "Lane reserved for pedal cyclists; a solid white line marks the edge.",
+        "Pedal cyclists must not ride past this sign."
+      ],
+      "answer": 1,
+      "explain": "Rule 212: Look out for cyclists and give at least 1.5 metres when passing.",
+      "hc_rule": "Rule 212",
+      "difficulty": 1,
+      "image": "content/countries/gb/signs/cycle_route_ahead.png"
+    },
+    {
+      "id": "s22_q11",
+      "rule": "GB.VRU.PASS_CYCLIST",
+      "topic": "road_and_traffic_signs",
+      "question": "What does this information sign or marking mean? (#271)",
+      "options": [
+        "Red route badge shows a National Cycle Network route.",
+        "Indicates a recommended route for cyclists, shared with other traffic.",
+        "Shows direction and route number for pedal cyclists.",
+        "Pedal cyclists may cross or join the road ahead."
+      ],
+      "answer": 2,
+      "explain": "Traffic signs: Drivers should watch for cyclists following signed cycle routes.",
+      "hc_rule": "Traffic signs",
+      "difficulty": 2,
+      "image": "content/countries/gb/signs/cycle_route_number.png"
+    },
+    {
+      "id": "s22_q12",
+      "rule": "GB.TL.ASL",
+      "topic": "road_and_traffic_signs",
+      "question": "What does this traffic light signals sign or marking mean? (#190)",
+      "options": [
+        "White vertical bar lets buses go; horizontal bar means buses must stop.",
+        "You may go in the direction of the green arrow even if red shows.",
+        "Route reserved strictly for pedal cyclists.",
+        "Dedicated red, amber, and green cycle-shaped lights for cyclists."
+      ],
+      "answer": 3,
+      "explain": "Rule 175: Cyclists obey the cycle lights; motor drivers obey main lights.",
+      "hc_rule": "Rule 175",
+      "difficulty": 2,
+      "image": "content/countries/gb/signs/cycle_traffic_light.png"
+    },
+    {
+      "id": "s22_q13",
+      "rule": "GB.SPD.APPROPRIATE",
+      "topic": "road_and_traffic_signs",
+      "question": "What does this vehicle markings sign or marking mean? (#316)",
+      "options": [
+        "Red D (Dysgwr) is used in Wales for learner drivers instead of L.",
+        "Red L on white square shows the driver is a learner under supervision.",
+        "Green P shows a newly qualified driver building road experience.",
+        "Yellow sign showing a bus carrying school children."
+      ],
+      "answer": 0,
+      "explain": "Vehicle markings: Treat a D-plate vehicle with the same patience as an L-plate.",
+      "hc_rule": "Vehicle markings",
+      "difficulty": 2,
+      "image": "content/countries/gb/signs/d_plate.png"
+    },
+    {
+      "id": "s22_q14",
+      "rule": "GB.POS.KEEP_LEFT",
+      "topic": "road_and_traffic_signs",
+      "question": "What does this road markings sign or marking mean? (#91)",
+      "options": [
+        "Parking bay reserved for vehicles displaying a valid Blue Badge.",
+        "Bay marked 'DISABLED' for Blue Badge holders only.",
+        "Marked bay where parking is allowed under local rules.",
+        "Bay reserved for electric vehicles while charging."
+      ],
+      "answer": 1,
+      "explain": "Rule 239: Leave this bay free for Blue Badge holders.",
+      "hc_rule": "Rule 239",
+      "difficulty": 1,
+      "image": "content/countries/gb/signs/disabled_bay_marking.png"
+    },
+    {
+      "id": "s22_q15",
+      "rule": "GB.POS.KEEP_LEFT",
+      "topic": "road_and_traffic_signs",
+      "question": "What does this regulatory sign or marking mean? (#79)",
+      "options": [
+        "Bay marked 'DISABLED' for Blue Badge holders only.",
+        "Parking bay reserved for residents or valid permit holders.",
+        "Parking bay reserved for vehicles displaying a valid Blue Badge.",
+        "Marks a public car park or designated parking area."
+      ],
+      "answer": 2,
+      "explain": "Rule 239: Do not park here unless you hold and display a Blue Badge.",
+      "hc_rule": "Rule 239",
+      "difficulty": 1,
+      "image": "content/countries/gb/signs/disabled_bay_sign.png"
+    },
+    {
+      "id": "s22_q16",
+      "rule": "GB.POS.KEEP_LEFT",
+      "topic": "attitude",
+      "question": "Why is holding up a long queue of traffic risky?",
+      "options": [
+        "It cools down your tyres",
+        "It turns off traffic lights",
+        "It is only a problem on motorways",
+        "Frustrated drivers may attempt unsafe overtakes"
+      ],
+      "answer": 3,
+      "explain": "Rule 169: Letting queues pass reduces risky overtaking.",
+      "hc_rule": "169",
+      "difficulty": 2
+    },
+    {
+      "id": "s22_q17",
+      "rule": "GB.OVT.PARKED_GIVE_WAY",
+      "topic": "hazard_awareness",
+      "question": "If a driver behind has already started overtaking you, what must you do?",
+      "options": [
+        "Hold back and let them pass instead of pulling out",
+        "Pull out quickly to block them",
+        "Speed up to race them",
+        "Flash your hazard lights"
+      ],
+      "answer": 0,
+      "explain": "Rule 162: Check no one behind is starting to overtake you.",
+      "hc_rule": "162",
+      "difficulty": 2
+    },
+    {
+      "id": "s22_q18",
+      "rule": "GB.POS.KEEP_LEFT",
+      "topic": "motorway_rules",
+      "question": "What must you do if your car breaks down on a motorway and you exit?",
+      "options": [
+        "Walk along the left lane to the next junction",
+        "Wait safely behind the barrier off the carriageway",
+        "Stand in front of your vehicle",
+        "Cross the carriageway to wait on the central reservation"
+      ],
+      "answer": 1,
+      "explain": "Rule 6: Stay off the motorway carriageway except in an emergency.",
+      "hc_rule": "6",
+      "difficulty": 2
+    },
+    {
+      "id": "s22_q19",
+      "rule": "GB.POS.KEEP_LEFT",
+      "topic": "road_and_traffic_signs",
+      "question": "What does a red circle with a solid white horizontal bar across it mean?",
+      "options": [
+        "Waiting is allowed for 10 minutes",
+        "Give way to traffic on the right",
+        "No entry for vehicles",
+        "National speed limit applies"
+      ],
+      "answer": 2,
+      "explain": "Rule 103: A red circle with a white bar means no entry.",
+      "hc_rule": "103",
+      "difficulty": 2
+    },
+    {
+      "id": "s22_q20",
+      "rule": "GB.POS.KEEP_LEFT",
+      "topic": "rules_of_the_road",
+      "question": "When may you stop in the central reservation of a dual carriageway while turning right?",
+      "options": [
+        "Only on 30 mph roads",
+        "Always, even if your car sticks out",
+        "Only at night",
+        "Only when the central reservation is wide enough to hold your whole vehicle safely"
+      ],
+      "answer": 3,
+      "explain": "Rule 173: Only pause in the central gap if your whole vehicle fits safely.",
+      "hc_rule": "173",
+      "difficulty": 2
+    },
+    {
+      "id": "s22_q21",
+      "rule": "GB.DRV.SEATBELT",
+      "topic": "safety_and_your_vehicle",
+      "question": "Until what age must a child normally use a suitable child car seat or booster?",
+      "options": [
+        "Until 12 years old or 135 cm tall, whichever comes first",
+        "Until 5 years old",
+        "Until 16 years old",
+        "Until they can open the door"
+      ],
+      "answer": 0,
+      "explain": "Rule 100: Children under 12 or 135 cm need an approved child restraint.",
+      "hc_rule": "100",
+      "difficulty": 2
+    },
+    {
+      "id": "s22_q22",
+      "rule": "GB.GAP.TWO_SECOND",
+      "topic": "safety_margins",
+      "question": "What is the overall stopping distance at 50 mph on a dry road?",
+      "options": [
+        "36 metres",
+        "53 metres",
+        "96 metres",
+        "73 metres"
+      ],
+      "answer": 1,
+      "explain": "Rule 126: At 50 mph, 15 m thinking plus 38 m braking equals 53 metres.",
+      "hc_rule": "126",
+      "difficulty": 2
+    },
+    {
+      "id": "s22_q23",
+      "rule": "GB.POS.KEEP_LEFT",
+      "topic": "vehicle_handling",
+      "question": "When parking facing uphill against a kerb, which way should you turn the front wheels?",
+      "options": [
+        "Towards the kerb",
+        "Always to the left",
+        "Away from the kerb",
+        "Straight ahead without handbrake"
+      ],
+      "answer": 2,
+      "explain": "Rule 252: Facing uphill, turn front wheels away from the kerb.",
+      "hc_rule": "252",
+      "difficulty": 2
+    },
+    {
+      "id": "s22_q24",
+      "rule": "GB.POS.KEEP_LEFT",
+      "topic": "vulnerable_road_users",
+      "question": "What is the maximum speed of a Class 3 mobility scooter when driven on the road?",
+      "options": [
+        "4 mph",
+        "20 mph",
+        "15 mph",
+        "8 mph"
+      ],
+      "answer": 3,
+      "explain": "Rule 41: Class 3 mobility scooters are restricted to 8 mph (12 km/h) on the road.",
+      "hc_rule": "41",
+      "difficulty": 1
+    },
+    {
+      "id": "s22_q25",
+      "rule": "GB.POS.KEEP_LEFT",
+      "topic": "alertness",
+      "question": "If another driver signals to turn, what should you do before pulling out?",
+      "options": [
+        "Wait until you see them actually slowing or turning",
+        "Flash your headlights to hurry them",
+        "Pull out right away because their indicator is on",
+        "Sound your horn continuously"
+      ],
+      "answer": 0,
+      "explain": "Rule 104: Watch others' signals, but move only when safe.",
+      "hc_rule": "104",
+      "difficulty": 1
+    },
+    {
+      "id": "s22_q26",
+      "rule": "GB.POS.KEEP_LEFT",
+      "topic": "attitude",
+      "question": "Why should you NEVER flash headlights to show annoyance at another driver?",
+      "options": [
+        "It blows the headlight fuse",
+        "Headlight flashes are only to warn others of your presence",
+        "It turns off ABS",
+        "It is only allowed on motorways"
+      ],
+      "answer": 1,
+      "explain": "Rule 110: Only flash headlights to let others know you are there.",
+      "hc_rule": "110",
+      "difficulty": 1
+    },
+    {
+      "id": "s22_q27",
+      "rule": "GB.POS.KEEP_LEFT",
+      "topic": "hazard_awareness",
+      "question": "Why should you drop back before overtaking a large lorry?",
+      "options": [
+        "To slipstream closer to the lorry",
+        "To hide in the lorry's blind spot",
+        "To see further ahead past the lorry before committing",
+        "To make the lorry speed up"
+      ],
+      "answer": 2,
+      "explain": "Rule 164: Drop back behind large vehicles to improve your view.",
+      "hc_rule": "164",
+      "difficulty": 1
+    },
+    {
+      "id": "s22_q28",
+      "rule": "GB.POS.KEEP_LEFT",
+      "topic": "motorway_rules",
+      "question": "Can a Class 3 mobility scooter be driven on a motorway?",
+      "options": [
+        "Yes, if traffic is moving slowly",
+        "Yes, if using an amber beacon",
+        "Yes, on the hard shoulder only",
+        "No, mobility scooters are banned from motorways"
+      ],
+      "answer": 3,
+      "explain": "Rule 46: Mobility scooters must not be used on motorways.",
+      "hc_rule": "46",
+      "difficulty": 1
+    },
+    {
+      "id": "s22_q29",
+      "rule": "GB.JCT.GIVE_WAY",
+      "topic": "road_and_traffic_signs",
+      "question": "What does an upside-down white triangle with a red border mean?",
+      "options": [
+        "Give way to traffic on the main road",
+        "Priority over oncoming vehicles",
+        "Roundabout ahead",
+        "Stop completely even if the road is clear"
+      ],
+      "answer": 0,
+      "explain": "Rule 172: An inverted triangle means you must give way.",
+      "hc_rule": "172",
+      "difficulty": 1
+    },
+    {
+      "id": "s22_q30",
+      "rule": "GB.POS.KEEP_LEFT",
+      "topic": "rules_of_the_road",
+      "question": "Where a single carriageway has four or more lanes, which lanes should you use?",
+      "options": [
+        "Any lane you prefer at any speed",
+        "Only the lanes indicated by signs or road markings",
+        "Always the rightmost lane",
+        "The hard shoulder"
+      ],
+      "answer": 1,
+      "explain": "Rule 136: On single carriageways with four or more lanes, use only the lanes signs or markings indicate.",
+      "hc_rule": "136",
+      "difficulty": 1
+    },
+    {
+      "id": "s22_q31",
+      "rule": "GB.POS.KEEP_LEFT",
+      "topic": "safety_and_your_vehicle",
+      "question": "Where must you NEVER fit a rear-facing baby seat?",
+      "options": [
+        "In the middle rear seat with a 3-point belt",
+        "Behind the front passenger seat",
+        "In a seat protected by an active front airbag",
+        "In a car with ABS brakes"
+      ],
+      "answer": 2,
+      "explain": "Rule 101: Never put a rear-facing baby seat with an active front airbag.",
+      "hc_rule": "101",
+      "difficulty": 1
+    },
+    {
+      "id": "s22_q32",
+      "rule": "GB.GAP.TWO_SECOND",
+      "topic": "safety_margins",
+      "question": "At 60 mph in dry conditions, how many car lengths is the overall stopping distance?",
+      "options": [
+        "24 car lengths (96 metres)",
+        "9 car lengths (36 metres)",
+        "13 car lengths (53 metres)",
+        "18 car lengths (73 metres)"
+      ],
+      "answer": 3,
+      "explain": "Rule 126: At 60 mph, overall stopping distance is 73 metres (18 car lengths).",
+      "hc_rule": "126",
+      "difficulty": 2
+    },
+    {
+      "id": "s22_q33",
+      "rule": "GB.POS.KEEP_LEFT",
+      "topic": "vulnerable_road_users",
+      "question": "Are cyclists legally required to use every marked cycle lane?",
+      "options": [
+        "No, cycle lanes are optional unless signs say otherwise",
+        "Yes, they must always use cycle lanes",
+        "Only during rush hour",
+        "Only on dual carriageways"
+      ],
+      "answer": 0,
+      "explain": "Rule 61: Cycle lanes are not compulsory to use.",
+      "hc_rule": "61",
+      "difficulty": 1
+    },
+    {
+      "id": "s22_q34",
+      "rule": "GB.POS.KEEP_LEFT",
+      "topic": "alertness",
+      "question": "Why should you never rely only on another car's indicator?",
+      "options": [
+        "Indicators only work above 30 mph",
+        "The driver may have forgotten to cancel it from an earlier turn",
+        "Indicators turn off automatically in rain",
+        "Indicators show braking, not turning"
+      ],
+      "answer": 1,
+      "explain": "Rule 104: Proceed only when you are sure it is safe.",
+      "hc_rule": "104",
+      "difficulty": 2
+    },
+    {
+      "id": "s22_q35",
+      "rule": "GB.POS.KEEP_LEFT",
+      "topic": "attitude",
+      "question": "When are you allowed to sound your horn?",
+      "options": [
+        "When parked outside a friend's house",
+        "To greet someone you know",
+        "Only while moving to warn others of your presence in danger",
+        "To hurry a slow learner driver"
+      ],
+      "answer": 2,
+      "explain": "Rule 112: Use the horn only while moving to warn of danger.",
+      "hc_rule": "112",
+      "difficulty": 1
+    },
+    {
+      "id": "s22_q36",
+      "rule": "GB.POS.KEEP_LEFT",
+      "topic": "hazard_awareness",
+      "question": "When overtaking a long lorry, what else takes longer than passing a car?",
+      "options": [
+        "Checking your fuel gauge",
+        "Changing into first gear",
+        "Using the horn",
+        "The time and distance spent on the wrong side of the road"
+      ],
+      "answer": 3,
+      "explain": "Rule 164: Large vehicles are longer and take more road to pass.",
+      "hc_rule": "164",
+      "difficulty": 2
+    },
+    {
+      "id": "s22_q37",
+      "rule": "GB.POS.KEEP_LEFT",
+      "topic": "motorway_rules",
+      "question": "Which vehicles are prohibited from using motorways under Rule 46?",
+      "options": [
+        "Powered wheelchairs and mobility scooters",
+        "Electric cars under 1,500 kg",
+        "Cars towing small trailers",
+        "Motorcycles over 125 cc"
+      ],
+      "answer": 0,
+      "explain": "Rule 46: Powered wheelchairs and mobility scooters must not use motorways.",
+      "hc_rule": "46",
+      "difficulty": 2
+    },
+    {
+      "id": "s22_q38",
+      "rule": "GB.SPD.OVER_LIMIT",
+      "topic": "road_and_traffic_signs",
+      "question": "What does a white circle with a single black diagonal stripe mean?",
+      "options": [
+        "No overtaking",
+        "National speed limit applies",
+        "No entry ahead",
+        "20 mph zone ends"
+      ],
+      "answer": 1,
+      "explain": "Rule 124: This sign means the national speed limit applies for your road type.",
+      "hc_rule": "124",
+      "difficulty": 2
+    },
+    {
+      "id": "s22_q39",
+      "rule": "GB.POS.KEEP_LEFT",
+      "topic": "rules_of_the_road",
+      "question": "What separates the two carriageways on a dual carriageway?",
+      "options": [
+        "A single broken white line",
+        "A cycle lane",
+        "A central reservation",
+        "Yellow kerb blips"
+      ],
+      "answer": 2,
+      "explain": "Rule 136: A dual carriageway is a road with a central reservation separating the carriageways.",
+      "hc_rule": "136",
+      "difficulty": 1
+    },
+    {
+      "id": "s22_q40",
+      "rule": "GB.POS.KEEP_LEFT",
+      "topic": "safety_and_your_vehicle",
+      "question": "Why is an active front airbag dangerous for a rear-facing baby seat?",
+      "options": [
+        "It drains the car battery",
+        "It blocks the wing mirror",
+        "It prevents the doors locking",
+        "An inflating airbag strikes the back of the baby seat with severe force"
+      ],
+      "answer": 3,
+      "explain": "Rule 101: Active front airbags can seriously injure a baby in a rear-facing seat.",
+      "hc_rule": "101",
+      "difficulty": 2
+    },
+    {
+      "id": "s22_q41",
+      "rule": "GB.GAP.TWO_SECOND",
+      "topic": "safety_margins",
+      "question": "What is the typical overall stopping distance at 70 mph on a dry motorway?",
+      "options": [
+        "96 metres (24 car lengths)",
+        "53 metres",
+        "73 metres",
+        "36 metres"
+      ],
+      "answer": 0,
+      "explain": "Rule 126: At 70 mph, 21 m thinking plus 75 m braking gives 96 metres.",
+      "hc_rule": "126",
+      "difficulty": 1
+    },
+    {
+      "id": "s22_q42",
+      "rule": "GB.POS.KEEP_LEFT",
+      "topic": "vulnerable_road_users",
+      "question": "What should a driver expect when passing a broken white cycle lane line?",
+      "options": [
+        "Cyclists are banned from leaving the lane",
+        "Cyclists may ride outside the lane to avoid hazards",
+        "Cars may park in it at any time",
+        "Buses have priority inside it"
+      ],
+      "answer": 1,
+      "explain": "Rule 61: Cyclists do not have to stay inside a cycle lane.",
+      "hc_rule": "61",
+      "difficulty": 2
+    },
+    {
+      "id": "s22_q43",
+      "rule": "GB.POS.KEEP_LEFT",
+      "topic": "alertness",
+      "question": "An oncoming driver flashes their headlights as you wait to turn right. What should you do?",
+      "options": [
+        "Turn immediately without checking",
+        "Flash back and accelerate hard",
+        "Make your own safety check and do not assume they are inviting you",
+        "Close your eyes briefly"
+      ],
+      "answer": 2,
+      "explain": "Rule 111: Never treat flashed headlights as an invitation to go.",
+      "hc_rule": "111",
+      "difficulty": 1
+    },
+    {
+      "id": "s22_q44",
+      "rule": "GB.POS.KEEP_LEFT",
+      "topic": "attitude",
+      "question": "Between what hours must you NOT sound your horn in a built-up area unless another vehicle poses danger?",
+      "options": [
+        "Midnight and 5.00 am",
+        "6.00 pm and 6.00 am",
+        "9.00 pm and 8.00 am",
+        "11.30 pm and 7.00 am"
+      ],
+      "answer": 3,
+      "explain": "Rule 112: No horn between 11.30 pm and 7.00 am in built-up areas.",
+      "hc_rule": "112",
+      "difficulty": 2
+    },
+    {
+      "id": "s22_q45",
+      "rule": "GB.MWY.KEEP_LEFT",
+      "topic": "motorway_rules",
+      "question": "Which lane should you normally use on a three-lane motorway?",
+      "options": [
+        "The left-hand lane",
+        "The middle lane",
+        "The right-hand lane",
+        "The hard shoulder"
+      ],
+      "answer": 0,
+      "explain": "Rule 264: Keep to the left lane unless overtaking.",
+      "hc_rule": "264",
+      "difficulty": 1
+    },
+    {
+      "id": "s22_q46",
+      "rule": "GB.POS.KEEP_LEFT",
+      "topic": "road_and_traffic_signs",
+      "question": "What does a blue circular sign with a white arrow pointing down-left mean?",
+      "options": [
+        "Bus lane starts here",
+        "Keep left past this sign",
+        "Turn left at the next side road",
+        "One-way street ahead"
+      ],
+      "answer": 1,
+      "explain": "Rule 103: Blue circles give positive instructions such as keep left.",
+      "hc_rule": "103",
+      "difficulty": 3
+    },
+    {
+      "id": "s22_q47",
+      "rule": "GB.POS.KEEP_LEFT",
+      "topic": "rules_of_the_road",
+      "question": "Which officers, besides police, have legal power to stop vehicles on any road for checks?",
+      "options": [
+        "Bus drivers",
+        "Parking attendants only",
+        "DVSA (Driver and Vehicle Standards Agency) examiners",
+        "Delivery van drivers"
+      ],
+      "answer": 2,
+      "explain": "Rule 107: You must stop when signalled by a DVSA officer.",
+      "hc_rule": "107",
+      "difficulty": 1
+    },
+    {
+      "id": "s22_q48",
+      "rule": "GB.POS.KEEP_LEFT",
+      "topic": "safety_and_your_vehicle",
+      "question": "Why should you use child safety locks on rear doors when carrying young children?",
+      "options": [
+        "To disable the rear seat belts",
+        "To lock the boot automatically",
+        "To keep the windows tinted",
+        "To stop children opening the doors from inside while moving"
+      ],
+      "answer": 3,
+      "explain": "Rule 102: Use child locks when carrying children in the back.",
+      "hc_rule": "102",
+      "difficulty": 1
+    },
+    {
+      "id": "s22_q49",
+      "rule": "GB.WX.WET_GAP",
+      "topic": "safety_margins",
+      "question": "How does wet weather affect your overall stopping distance?",
+      "options": [
+        "It at least doubles the dry distance",
+        "It adds two metres only",
+        "It makes no difference",
+        "It halves the braking distance"
+      ],
+      "answer": 0,
+      "explain": "Rule 126 & 227: Stopping distances are at least double in wet conditions.",
+      "hc_rule": "126",
+      "difficulty": 1
+    },
+    {
+      "id": "s22_q50",
+      "rule": "GB.POS.KEEP_LEFT",
+      "topic": "vulnerable_road_users",
+      "question": "Where must cyclists NOT normally ride?",
+      "options": [
+        "On a quiet country lane",
+        "On the pavement",
+        "In a bus lane when permitted",
+        "On a roundabout"
+      ],
+      "answer": 1,
+      "explain": "Rule 64: Cyclists must not ride on a pavement.",
+      "hc_rule": "64",
+      "difficulty": 1
+    }
+  ]
+}
