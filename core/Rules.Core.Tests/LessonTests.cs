@@ -128,6 +128,18 @@ namespace LToLocal.Rules.Tests
             Assert.That(d.Finished && d.Completed);
         }
 
+        [Test]
+        public void FinishAtWithZeroOffsetDoesNotEndTheDriveStraightAway()
+        {
+            var s = ScenarioDef.FromJson("{\"scenarioId\":\"a\",\"durationS\":300,\"events\":[{\"type\":\"finish_at\",\"anchor\":\"zebra\",\"offsetM\":0}]}");
+            var d = new ScenarioDirector(s);
+            var car = new CarState { X = 0, Z = 0 };
+            var w = new FakeWorld();
+            d.Start(w, car);
+            for (int i = 0; i < 10 * 50; i++) d.Step(0.02, w, car);   // 10 s standing still
+            Assert.That(d.Finished, Is.False);
+        }
+
         private sealed class FakeWorld : IScenarioWorld
         {
             public readonly List<string> Calls = new List<string>();

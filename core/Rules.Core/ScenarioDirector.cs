@@ -160,7 +160,10 @@ namespace LToLocal.Rules
                         if (world.TryLocate(e.Str("anchor"), out var a, out _) && _elapsed > 5)
                         {
                             double need = Math.Abs(e.Num("offsetM", 50));
-                            if ((p - a).Length >= need && _travelled >= need * 0.6) Finish(true, "");
+                            double away = (p - a).Length;
+                            // A real offset means "finish once this far from the anchor". A zero or tiny offset used to finish at once
+                            // (any distance is >= 0), ending lesson 8 about 5 seconds in; read it as "arrive at the anchor" after a proper drive.
+                            if (need < 20 ? (away <= 20 && _travelled >= 40) : (away >= need && _travelled >= need * 0.6)) Finish(true, "");
                         }
                         break;
                     case "finish_after_s":
