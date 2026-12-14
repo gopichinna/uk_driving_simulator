@@ -76,18 +76,19 @@ def _point_to_seg_dist_and_dir(
     return math.hypot(px - cx, pz - cz), dx / seg_len, dz / seg_len
 
 
-def _load_main_segments(course: str) -> list[tuple[float, float, float, float]]:
+def _load_main_segments(course: str) -> list[tuple[float, float, float, float, float]]:
     rp_path = CITIES_DIR / course / "roadpack.json"
     if not rp_path.is_file():
         return []
     rp = json.loads(rp_path.read_text(encoding="utf-8"))
-    segs: list[tuple[float, float, float, float]] = []
+    segs: list[tuple[float, float, float, float, float]] = []
     for lk in rp.get("links", []):
         if lk.get("inMainNetwork") is False:
             continue
+        limit_mps = float(lk.get("speedLimitMph", 30)) * 0.44704
         geom = lk.get("geometry", [])
         for a, b in zip(geom, geom[1:]):
-            segs.append((float(a[0]), float(a[1]), float(b[0]), float(b[1])))
+            segs.append((float(a[0]), float(a[1]), float(b[0]), float(b[1]), limit_mps))
     return segs
 
 
@@ -148,7 +149,7 @@ def check_clip(
             hx, hz = math.sin(hr), math.cos(hr)
             best_d = 1e9
             aligned_within_road = False
-            for ax, az, bx, bz in segs:
+            for ax, az, bx, bz, _lim in segs:
                 d, ux, uz = _point_to_seg_dist_and_dir(px, pz, ax, az, bx, bz)
                 if d < best_d:
                     best_d = d
@@ -288,6 +289,54 @@ def check_clip(
             errors.append(f"hazard '{hid}' missing hint")
         elif len(hint.split()) > 20:
             errors.append(f"hazard '{hid}' hint > 20 words")
+
+    # 6. R104.6 real-world speeds, bus acceleration, and no teleports
+    max_road_lim = max((s[4] for s in segs), default=31.3)
+    for k in player:
+        if float(k["speedMps"]) > max_road_lim + 0.5:
+            errors.append(
+                f"player speed {k['speedMps']} m/s exceeds max road limit {max_road_lim:.1f} m/s"
+            )
+            break
+
+    is_child_clip = any(w in clip_path.stem.lower() for w in ("child", "ball"))
+    for a in actors:
+        kfs = a.get("keyframes", [])
+        kind = a.get("kind", "")
+        for k0, k1 in zip(kfs, kfs[1:]):
+            dt = max(1e-6, float(k1["t"]) - float(k0["t"]))
+            dist = math.hypot(float(k1["x"]) - float(k0["x"]), float(k1["z"]) - float(k0["z"]))
+            if dt <= 0.25 and dist > 3.0:
+                errors.append(f"actor '{a['id']}' teleports {dist:.1f}m in {dt:.2f}s")
+                break
+            seg_v = dist / dt
+            kf_v = max(float(k0["speedMps"]), float(k1["speedMps"]))
+            v = max(seg_v, kf_v)
+            if kind == "pedestrian":
+                lim = 3.5 if is_child_clip else 2.0
+                if v > lim:
+                    errors.append(
+                        f"pedestrian '{a['id']}' speed {v:.2f} m/s > {lim:.1f} m/s"
+                    )
+                    break
+            elif kind == "cyclist":
+                if v > 7.0:
+                    errors.append(f"cyclist '{a['id']}' speed {v:.2f} m/s > 7.0 m/s")
+                    break
+            elif kind in ("car", "van", "bus", "lorry"):
+                if v > max_road_lim * 1.20:
+                    lim_120 = max_road_lim * 1.2
+                    errors.append(
+                        f"vehicle '{a['id']}' speed {v:.2f} m/s > 120% limit ({lim_120:.1f})"
+                    )
+                    break
+                if kind == "bus" and float(k0["speedMps"]) < 0.5:
+                    accel = (float(k1["speedMps"]) - float(k0["speedMps"])) / dt
+                    if accel > 1.55:
+                        errors.append(
+                            f"bus '{a['id']}' accelerates {accel:.2f} m/s^2 > 1.5 m/s^2"
+                        )
+                        break
 
     return errors
 
