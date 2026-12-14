@@ -146,7 +146,7 @@ namespace LToLocal.Game
             }
             else if (_progressTab == 2)
             {
-                for (int n = 1; n <= 20; n++) { int best = TheoryBest(n); rowsList.Add(($"Practice test {n}", best < 0 ? "Not tried" : best >= 43 ? $"Best {best} / 50  ·  Passed" : $"Best {best} / 50", best >= 43)); }
+                for (int n = 1; n <= 20; n++) { int best = TheoryBest(n); rowsList.Add(($"Mock test {n}", best < 0 ? "Not tried" : best >= 43 ? $"Best {best} / 50  ·  Passed" : $"Best {best} / 50", best >= 43)); }
             }
             else if (_progressTab == 3)
             {

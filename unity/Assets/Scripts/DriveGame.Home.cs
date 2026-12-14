@@ -137,7 +137,6 @@ namespace LToLocal.Game
                 case "theory":
                     Add("Practice", "Revise by topic, answers straight away", () => OpenPractice(() => OpenCategory("theory")));
                     Add("Mock tests", "20 tests of 50 questions, answers at the end", OpenTheoryMenu);
-                    Add("Mock test", "A full timed test with 50 questions", () => { int n = NextMockTheorySet(); if (Ent.CanTakeTheorySet(n)) StartTheory(n); else OpenPaywall(); });
                     Add("Quick 10", "Ten questions, answers straight away", StartQuick);
                     int dueQ = ReviewDueCount();
                     Add("Questions to review", dueQ > 0 ? $"{dueQ} due now" : "None due", () => { if (ReviewDueCount() > 0) StartReviewDue(); });

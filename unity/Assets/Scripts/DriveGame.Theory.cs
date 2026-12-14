@@ -74,6 +74,8 @@ namespace LToLocal.Game
                     if (a != null) foreach (var q in TheorySetDef.FromJson(a.text).Questions) _questionPool[q.Id] = q;
                 }
                 foreach (var set in TopicSets) foreach (var q in set.Questions) _questionPool[q.Id] = q;
+                var poolFile = PoolFileQuestions();   // the practice pool and mock tests (Practice.cs), so review can find their questions
+                if (poolFile != null) foreach (var q in poolFile) _questionPool[q.Id] = q;
                 return _questionPool;
             }
         }

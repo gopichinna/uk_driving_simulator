@@ -18,7 +18,28 @@ namespace LToLocal.Game
 
         /// <summary>Question pool for practice and mocks: every question in the numbered sets and the topic sets, once each.</summary>
         private List<TheorySetDef.Question> _rvPool;
-        private List<TheorySetDef.Question> PracticePool => _rvPool ??= new List<TheorySetDef.Question>(QuestionPool.Values);
+        private List<TheorySetDef.Question> PracticePool => _rvPool ??= (PoolFileQuestions() is List<TheorySetDef.Question> pf && pf.Count > 0 ? pf : new List<TheorySetDef.Question>(QuestionPool.Values));
+
+        private List<TheorySetDef.Question> _rvPoolFile;
+        private bool _rvPoolFileTried;
+
+        /// <summary>The questions in Resources/Content/theory_pool.json (content/quizzes/gb/pool.json), or null if the file is missing or unreadable.</summary>
+        private List<TheorySetDef.Question> PoolFileQuestions()
+        {
+            if (_rvPoolFileTried) return _rvPoolFile;
+            _rvPoolFileTried = true;
+            var asset = Resources.Load<TextAsset>("Content/theory_pool");
+            if (asset == null) return null;
+            try
+            {
+                var set = TheorySetDef.FromJson(asset.text);   // the pool has "questions" plus extra top-level keys, which FromJson ignores
+                var l = new List<TheorySetDef.Question>();
+                foreach (var q in set.Questions) if (q.Id.Length > 0 && q.Options.Count > 1) l.Add(q);
+                _rvPoolFile = l;
+            }
+            catch (System.Exception e) { Debug.LogWarning($"[LToLocal] Question pool: {e.Message}"); _rvPoolFile = null; }
+            return _rvPoolFile;
+        }
 
         /// <summary>20 deterministic mock tests (lists of question ids) built from the pool by the category blueprint.</summary>
         private List<List<string>> MockSeries
@@ -184,13 +205,13 @@ namespace LToLocal.Game
         private bool PracticeCatRow(Rect r, string name, CategorySummary s, bool on, float H)
         {
             KitCard(r, H, on);
-            float pad = r.height * 0.15f, box = r.height * 0.5f;
+            float pad = r.height * 0.12f, box = r.height * 0.46f;
             var tick = new Rect(r.xMax - pad - box, r.y + (r.height - box) / 2f, box, box);
             PracticeTickBox(tick, on);
             float tx = r.x + pad * 1.5f, tw = tick.x - tx - pad;
-            GUI.Label(new Rect(tx, r.y + r.height * 0.04f, tw, r.height * 0.42f), name, KitText(H, 0.026f, Color.white, true));
-            GUI.Label(new Rect(tx, r.y + r.height * 0.45f, tw, r.height * 0.3f), $"{Ui.Get("theory.practice.answered", "Answered")} {s.Answered}  /  {Ui.Get("theory.practice.correct", "Correct")} {s.Correct}  /  {Ui.Get("theory.practice.total", "Total")} {s.Total}", KitText(H, 0.02f, new Color(1f, 1f, 1f, 0.75f)));
-            float by = r.yMax - r.height * 0.17f, frac = s.Total > 0 ? Mathf.Clamp01((float)s.Answered / s.Total) : 0f;
+            GUI.Label(new Rect(tx, r.y + r.height * 0.03f, tw, r.height * 0.43f), name, KitText(H, 0.025f, Color.white, true));
+            GUI.Label(new Rect(tx, r.y + r.height * 0.45f, tw, r.height * 0.34f), $"{Ui.Get("theory.practice.answered", "Answered")} {s.Answered}  /  {Ui.Get("theory.practice.correct", "Correct")} {s.Correct}  /  {Ui.Get("theory.practice.total", "Total")} {s.Total}", KitText(H, 0.02f, new Color(1f, 1f, 1f, 0.75f)));
+            float by = r.yMax - r.height * 0.13f, frac = s.Total > 0 ? Mathf.Clamp01((float)s.Answered / s.Total) : 0f;
             Fill(new Rect(tx, by, tw, 4f), new Color(1f, 1f, 1f, 0.14f));
             Fill(new Rect(tx, by, tw * frac, 4f), Teal);
             return GUI.Button(r, GUIContent.none, GUIStyle.none);
@@ -204,20 +225,20 @@ namespace LToLocal.Game
             GUI.enabled = _rvPopup == 0;
             if (KitTopBar(W, H, Ui.Get("theory.practice.title", "Practice"), "book", out _)) (_rvLeave ?? OpenTheoryMenu)();
             float x = W * 0.05f, w = W * 0.9f;
-            GUI.Label(new Rect(x, H * 0.128f, w, H * 0.05f), Ui.Get("theory.practice.select", "Select one or more categories, then tap Continue."), KitText(H, 0.026f, new Color(1f, 1f, 1f, 0.8f)));
+            GUI.Label(new Rect(x, H * 0.124f, w, H * 0.04f), Ui.Get("theory.practice.select", "Select one or more categories, then tap Continue."), KitText(H, 0.024f, new Color(1f, 1f, 1f, 0.8f)));
             if (_rvSums == null) RefreshPracticeSummary();
             int n = PracticeCategories.All.Length;
 
             // "All categories" on top.
             bool allOn = true;
             for (int i = 0; i < n; i++) if (!_rvSel[i]) { allOn = false; break; }
-            float rowH = H * 0.072f, gap = H * 0.01f;
-            if (PracticeCatRow(new Rect(x, H * 0.185f, w, H * 0.07f), Ui.Get("theory.category.all", "All categories"), _rvAllSum, allOn, H))
+            float rowH = H * 0.082f, gap = H * 0.008f;
+            if (PracticeCatRow(new Rect(x, H * 0.168f, w, rowH), Ui.Get("theory.category.all", "All categories"), _rvAllSum, allOn, H))
                 for (int i = 0; i < n; i++) _rvSel[i] = !allOn;
 
             // The 14 categories, two columns (7 and 7).
             int perCol = (n + 1) / 2;
-            float colW = (w - W * 0.014f) / 2f, top = H * 0.265f;
+            float colW = (w - W * 0.014f) / 2f, top = H * 0.258f;
             for (int i = 0; i < n; i++)
             {
                 var r = new Rect(x + (i / perCol) * (colW + W * 0.014f), top + (i % perCol) * (rowH + gap), colW, rowH);

@@ -252,6 +252,11 @@ namespace LToLocal.EditorTools
             CopyDir("../content/scenarios/gb", $"{dest}/scenarios", "*.json", _ => true);
             CopyDir("../content/lessons/gb/quiz", $"{dest}/quiz", "*.json", _ => true);
             CopyDir("../content/quizzes/gb/tests", $"{dest}/theory", "set-*.json", _ => true); // mock theory test sets
+            // The question pool (practice, hints, categories) and the 20 hand-built mock tests with their blueprint.
+            if (File.Exists("../content/quizzes/gb/pool.json")) File.Copy("../content/quizzes/gb/pool.json", $"{dest}/theory_pool.json", true);
+            else Debug.LogWarning("[LToLocal] content/quizzes/gb/pool.json is missing; practice falls back to the numbered sets.");
+            CopyDir("../content/quizzes/gb/mock", $"{dest}/mock", "mock-*.json", _ => true);   // Resources/Content/mock/mock-01.json ...
+            if (File.Exists("../content/quizzes/gb/mock_blueprint.json")) File.Copy("../content/quizzes/gb/mock_blueprint.json", $"{dest}/mock/mock_blueprint.json", true);   // after CopyDir, which empties the folder
             CopyDir("../content/theory", $"{dest}/theory_topics", "*.json", _ => true);        // short tests by topic
             CopyDir("../content/hazard", $"{dest}/hazard", "*.json", _ => true);
             CopyDir("../content/hazard/guide", $"{dest}/hazard_tut", "tut_*.json", _ => true);                 // the guide's short example clips
