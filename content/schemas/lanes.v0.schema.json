@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ltolocal.app/schemas/lanes.v0.schema.json",
+  "title": "Junction Approach Lane-Use Pack v0",
+  "type": "object",
+  "required": [
+    "lanesFormatVersion",
+    "cityId",
+    "source",
+    "approaches",
+    "approachesWithoutTurnLanes"
+  ],
+  "properties": {
+    "lanesFormatVersion": { "type": "string", "const": "0.1" },
+    "cityId": { "type": "string", "minLength": 1 },
+    "source": {
+      "type": "object",
+      "required": ["attribution", "odblLicence"],
+      "properties": {
+        "attribution": { "type": "string", "const": "© OpenStreetMap contributors" },
+        "odblLicence": { "type": "string", "minLength": 1 }
+      }
+    },
+    "approaches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["linkId", "wayId", "direction", "turnLanesRaw", "lanes", "source"],
+        "properties": {
+          "linkId": { "type": "string" },
+          "wayId": { "type": "integer" },
+          "direction": { "type": "string", "enum": ["forward", "backward"] },
+          "turnLanesRaw": { "type": "string", "minLength": 1 },
+          "lanes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["laneIndex", "allowedTurns"],
+              "properties": {
+                "laneIndex": { "type": "integer", "minimum": 0 },
+                "allowedTurns": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": { "type": "string" }
+                }
+              }
+            }
+          },
+          "source": { "type": "string", "const": "osm" }
+        }
+      }
+    },
+    "approachesWithoutTurnLanes": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}
