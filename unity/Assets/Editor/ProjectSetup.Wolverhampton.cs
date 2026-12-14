@@ -1113,7 +1113,11 @@ namespace LToLocal.EditorTools
                 {
                     var c = g.Segments[nx];
                     if (c.Kind != SegmentKind.Connector) continue;
-                    if (c.Turn == TurnKind.Ahead) ahead = true; else if (c.Turn == TurnKind.Near) near = true; else far = true;
+                    // The turn is judged by how far the path really turns: a bend of up to about 55 degrees through a junction is still "ahead" (a gentle curve is not a turn),
+                    // and a U-turn gets no arrow.
+                    double turned = System.Math.Abs(LaneGraph.Angle(c.Path.Sample(c.Length).heading - c.Path.Sample(0).heading));
+                    if (turned > 2.6) continue;
+                    if (turned < 0.96 || c.Turn == TurnKind.Ahead) ahead = true; else if (c.Turn == TurnKind.Near) near = true; else far = true;
                 }
                 if (!ahead && !near && !far) continue;
                 foreach (double back in new[] { 9.0, 22.0 })
@@ -1143,7 +1147,8 @@ namespace LToLocal.EditorTools
                 var poly = c.Polygon;
                 Vec2 a0 = poly[0], a1 = poly[1], a3 = poly[3]; // corners: along the road a0→a3, across a0→a1
                 Vec2 across = a1 - a0, along = a3 - a0;
-                { double k = (along.X * across.X + along.Z * across.Z) / (across.X * across.X + across.Z * across.Z); along = along - across * k; }   // stripes square to the crossing even if its corners are skewed
+                if (across.Length > 1e-6) { double k = (along.X * across.X + along.Z * across.Z) / (across.X * across.X + across.Z * across.Z); along = along - across * k; }   // stripes square to the crossing even if its corners are skewed
+                if (across.Length < 1e-6) continue;
                 int n = Mathf.Max(3, (int)(across.Length / 0.5));
                 for (int i = 0; i < n; i += 2)
                 {

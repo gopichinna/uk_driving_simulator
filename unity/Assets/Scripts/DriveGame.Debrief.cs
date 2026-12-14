@@ -118,6 +118,7 @@ namespace LToLocal.Game
         {
             foreach (var h in _mirrorHousings) h.SetActive(true);
             if (_interior != null) _interior.SetActive(false);
+            SetBodyHidden(false);   // seen from above: the car must show even if the drive was in the seat view
             chaseCamera.nearClipPlane = 0.3f;
             chaseCamera.fieldOfView = 55f;
             Vector3 fwd = car.forward;

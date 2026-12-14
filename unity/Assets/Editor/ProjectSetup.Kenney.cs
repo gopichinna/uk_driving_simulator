@@ -29,17 +29,19 @@ namespace LToLocal.EditorTools
             {
                 var tex = new Texture2D(2, 2, TextureFormat.RGBA32, false);
                 tex.LoadImage(File.ReadAllBytes($"{KenneyDir}/colormap.png"));
-                int H = tex.height;
+                int H = tex.height, cell = tex.width / 8;   // the palette is an 8 x 8 grid of cells
+                if (tex.width != tex.height || cell < 8) throw new System.InvalidOperationException($"Kenney colormap.png is {tex.width}x{tex.height}; expected a square 8 x 8 palette");
                 var px = tex.GetPixels32();
                 foreach (int cx in new[] { 3, 4, 6, 7 })
-                    for (int y = 128; y < 256; y++)
-                        for (int x = cx * 64; x < cx * 64 + 64; x++)
+                    for (int y = cell * 2; y < cell * 4; y++)
+                        for (int x = cx * cell; x < cx * cell + cell; x++)
                         {
-                            float t = (y - 128) / 128f;                       // 0 at the top of the block
-                            float k = x < cx * 64 + 32 ? 1f : 1f - 0.22f * t;   // left half flat, right half a soft gradient, as in the original
+                            float t = (y - cell * 2) / (float)(cell * 2);                  // 0 at the top of the block
+                            float k = x < cx * cell + cell / 2 ? 1f : 1f - 0.22f * t;   // left half flat, right half a soft gradient, as in the original
                             px[(H - 1 - y) * tex.width + x] = (Color32)new Color(c.r * k, c.g * k, c.b * k, 1f);
                         }
                 tex.SetPixels32(px); tex.Apply();
+                Object.DestroyImmediate(tex);
                 File.WriteAllBytes(texPath, tex.EncodeToPNG());
                 AssetDatabase.ImportAsset(texPath);
                 var imp = (TextureImporter)AssetImporter.GetAtPath(texPath);

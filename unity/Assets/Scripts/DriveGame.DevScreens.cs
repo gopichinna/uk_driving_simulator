@@ -64,7 +64,7 @@ namespace LToLocal.Game
                 case "hazardguide": OpenHazardGuide(); break;
                 case "hazardtype": OpenHazardGuide(); _guideInIntro = false; if (Guide.Types.Count > 0) _guideType = Guide.Types[0]; break;
                 case "hazardtypes": OpenHazardGuide(); _guideInIntro = false; break;
-                case "hazardplay": if (HazardClips.Count > 0) StartHazardClip(HazardClips[0]); break;
+                case "hazardplay": _hazChaseView = DevExtra("view") != "cockpit"; if (HazardClips.Count > 0) StartHazardClip(HazardClips[0]); break;
                 case "hazardres":
                     if (HazardClips.Count > 0)
                     {

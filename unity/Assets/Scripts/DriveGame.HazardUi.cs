@@ -113,7 +113,7 @@ namespace LToLocal.Game
             if (HzGlassButton(HazardExitRect, _hazShowing != null ? "Results" : "Exit", "back", H)) { if (_hazShowing != null) { _hazShowing = null; SetMode(Mode.HazardResult); } else { HazardSession.EndTest(); if (_hazClip.IsTutorial) OpenHazardGuide(); else OpenHazardMenu(); } return; }
             if (_hazShowing == null)
             {
-                if (HzGlassButton(HazardViewRect, _hazChaseView ? "Chase view" : "Seat view", "video", H)) { _hazChaseView = !_hazChaseView; _chasePos = Vector3.zero; }
+                if (HzGlassButton(HazardViewRect, _hazChaseView ? "Seat view" : "Chase view", "video", H)) { _hazChaseView = !_hazChaseView; _chasePos = Vector3.zero; }   // names the view it switches to, like the driving screen's button
                 if (_hazTime >= _hazStart && !HazardSession.TestActive && !_hazClip.IsTutorial && HzGlassButton(HazardHintRect, "Hint", "star", H)) ShowHazardHint();
             }
             DrawHazardHelp(W, H);

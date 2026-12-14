@@ -325,7 +325,7 @@ namespace LToLocal.Game
             if (_director != null && LessonSession.CurrentRef != null)
             {
                 var r = LessonSession.CurrentRef;
-                int secs = (int)_director.TimeLeft;
+                int secs = Mathf.Max(0, (int)_director.TimeLeft);
                 if (_director.IsIndependentDriving)
                 {
                     head = "Independent driving"; status = $"{secs / 60}:{secs % 60:00} left";
@@ -354,14 +354,32 @@ namespace LToLocal.Game
             HudStyles(H);
             // A glass card at the top between the middle and right mirrors (the same place as the sign-drive card).
             float rearW = W * HudLayout.RearW, left0 = (W + rearW) / 2f + W * 0.01f, right = W * (1f - HudLayout.SideMargin - HudLayout.SideW) - W * 0.01f;
-            var rect = new Rect(left0, H * HudLayout.MirrorTop, right - left0, H * 0.165f);
+            float cardW = right - left0;
+            float pad = H * 0.165f * 0.08f;
+            float inner = cardW - pad * 3f;
+            var headStyle = new GUIStyle(_hudPill) { fontSize = Mathf.RoundToInt(H * 0.024f), clipping = TextClipping.Clip, normal = { textColor = TqGold } };
+            var statusStyle = new GUIStyle(_hudPill) { fontSize = Mathf.RoundToInt(H * 0.024f), alignment = TextAnchor.MiddleRight, clipping = TextClipping.Clip, normal = { textColor = new Color(1f, 1f, 1f, 0.85f) } };
+            var bodyStyle = new GUIStyle(_hudPill) { fontSize = Mathf.RoundToInt(H * 0.027f), fontStyle = FontStyle.Normal, wordWrap = true, alignment = TextAnchor.UpperLeft, normal = { textColor = Color.white } };
+            // The title and the timer share the top line when both fit; when they do not (a narrow card), the timer goes on its own line under the title.
+            float headW = headStyle.CalcSize(new GUIContent(head)).x, statusW = status.Length > 0 ? statusStyle.CalcSize(new GUIContent(status)).x + pad : 0f;
+            bool oneLine = headW + statusW + pad <= inner;
+            float topH = oneLine ? H * 0.045f : H * 0.08f;
+            float bodyH = bodyStyle.CalcHeight(new GUIContent(body), inner);
+            float cardH = Mathf.Clamp(topH + bodyH + pad * 1.5f, H * 0.165f, H * 0.34f);
+            var rect = new Rect(left0, H * HudLayout.MirrorTop, cardW, cardH);
             HudGlassPic(rect, 0.12f);
-            float pad = rect.height * 0.08f;
-            // The title and the timer share the top line: the timer keeps its own space on the right so a long title can never cover it.
-            float inner = rect.width - pad * 3f, timerW = status.Length > 0 ? Mathf.Min(inner * 0.5f, H * 0.2f) : 0f;
-            GUI.Label(new Rect(rect.x + pad * 1.5f, rect.y + pad * 0.6f, inner - timerW, rect.height * 0.22f), head, new GUIStyle(_hudPill) { fontSize = Mathf.RoundToInt(H * 0.024f), clipping = TextClipping.Clip, normal = { textColor = TqGold } });
-            GUI.Label(new Rect(rect.xMax - pad * 1.5f - timerW, rect.y + pad * 0.6f, timerW, rect.height * 0.22f), status, new GUIStyle(_hudPill) { fontSize = Mathf.RoundToInt(H * 0.024f), alignment = TextAnchor.MiddleRight, clipping = TextClipping.Clip, normal = { textColor = new Color(1f, 1f, 1f, 0.85f) } });
-            GUI.Label(new Rect(rect.x + pad * 1.5f, rect.y + rect.height * 0.24f, rect.width - pad * 3f, rect.height * 0.72f), body, new GUIStyle(_hudPill) { fontSize = Mathf.RoundToInt(H * 0.027f), fontStyle = FontStyle.Normal, wordWrap = true, alignment = TextAnchor.UpperLeft, normal = { textColor = Color.white } });
+            if (oneLine)
+            {
+                GUI.Label(new Rect(rect.x + pad * 1.5f, rect.y + pad * 0.6f, inner - statusW, H * 0.04f), head, headStyle);
+                GUI.Label(new Rect(rect.xMax - pad * 1.5f - statusW, rect.y + pad * 0.6f, statusW, H * 0.04f), status, statusStyle);
+            }
+            else
+            {
+                GUI.Label(new Rect(rect.x + pad * 1.5f, rect.y + pad * 0.6f, inner, H * 0.04f), head, headStyle);
+                statusStyle.alignment = TextAnchor.MiddleLeft;
+                GUI.Label(new Rect(rect.x + pad * 1.5f, rect.y + pad * 0.6f + H * 0.036f, inner, H * 0.04f), status, statusStyle);
+            }
+            GUI.Label(new Rect(rect.x + pad * 1.5f, rect.y + topH, inner, cardH - topH), body, bodyStyle);
             TouchControls.HudRects.Add(rect);
         }
 

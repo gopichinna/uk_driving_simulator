@@ -33,7 +33,7 @@ namespace LToLocal.Game
         private float _hazFlash;
         private List<HazardResult> _hazResults = new List<HazardResult>();
         private Vector2 _hazScroll;
-        private bool _hazChaseView = true;                 // watch from behind the car (the default) or from the driver's seat
+        private static bool _hazChaseView = true;          // watch from behind the car (the default) or from the driver's seat; static so it survives the scene load a clip on another map needs
         private double _hazStart;                          // where the clip starts: 5 s before the first hazard begins to develop
         private double _hazEnd;                            // when the clip stops: shortly after the last hazard has played out
         private bool _hazHintUsed;
@@ -183,24 +183,28 @@ namespace LToLocal.Game
 
         private void HazardCamera()
         {
+            // Same set-up as the two driving views (LateUpdate), minus free look: LateUpdate returns before its own
+            // body hiding in this mode, so the body has to be shown or hidden here too.
             if (!_hazChaseView)
             {
                 foreach (var h in _mirrorHousings) h.SetActive(false);
                 if (_interior != null && !_interior.activeSelf) _interior.SetActive(true);
+                SetBodyHidden(true);   // the Kenney body's bonnet and pillars would otherwise fill the windscreen
                 chaseCamera.nearClipPlane = 0.05f;
-                chaseCamera.fieldOfView = cockpitFov;
+                chaseCamera.fieldOfView = Mathf.Min(cockpitFov, 40f);
                 chaseCamera.transform.SetPositionAndRotation(car.TransformPoint(cockpitOffset), car.rotation * Quaternion.Euler(cockpitPitch, 0f, 0f));
                 return;
             }
-            // Chase view: behind and above the car, so you can see the car, the road beside it and everyone near it.
+            // Chase view: behind and above the car, as when driving.
             foreach (var h in _mirrorHousings) h.SetActive(true);
             if (_interior != null && _interior.activeSelf) _interior.SetActive(false);
-            chaseCamera.nearClipPlane = 0.3f;
-            chaseCamera.fieldOfView = 62f;
+            SetBodyHidden(false);   // the drive before may have been in the seat view, which hid it
+            chaseCamera.nearClipPlane = 0.5f;
+            chaseCamera.fieldOfView = 60f;
             Vector3 fwd = car.forward;
-            Vector3 target = car.position - fwd * (camDistance + 1.5f) + Vector3.up * (camHeight + 1.2f);
-            _chasePos = _chasePos == Vector3.zero ? target : Vector3.Lerp(_chasePos, target, 1f - Mathf.Exp(-10f * Time.deltaTime));
-            chaseCamera.transform.SetPositionAndRotation(_chasePos, Quaternion.LookRotation(car.position + fwd * (camLookAhead + 6f) + Vector3.up * 1.0f - _chasePos));
+            Vector3 target = car.position - fwd * camDistance + Vector3.up * camHeight;
+            _chasePos = _chasePos == Vector3.zero ? target : Vector3.Lerp(_chasePos, target, 1f - Mathf.Exp(-8f * Time.deltaTime));
+            chaseCamera.transform.SetPositionAndRotation(_chasePos, Quaternion.LookRotation(car.position + fwd * camLookAhead + Vector3.up * 1.0f - _chasePos));
         }
 
         // ---------------- drawing ----------------

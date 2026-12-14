@@ -221,6 +221,25 @@ namespace LToLocal.Sim.Tests
         }
 
         [Test]
+        public void JunctionSurfaceCountsAsRoadEvenFarFromEveryLaneCentreline()
+        {
+            var g = new TownGeometry().Graph;
+            int found = 0;
+            for (double x = -80; x <= 80; x += 0.5)
+                for (double z = -80; z <= 80; z += 0.5)
+                {
+                    var p = new Vec2(x, z);
+                    g.Nearest(p, out _, out double d);
+                    if (d > 2.8 && g.OnRoadSurface(p))
+                    {
+                        found++;
+                        Assert.That(g.ClampToRoad(p, 2.8, out _), Is.False, $"({x}, {z}) is on the junction surface");
+                    }
+                }
+            Assert.That(found, Is.GreaterThan(0), "the Town junctions have surface between the lane centrelines");
+        }
+
+        [Test]
         public void RemoveNearClearsOnlyTheVehiclesInsideTheRadius()
         {
             var town = new TownGeometry();

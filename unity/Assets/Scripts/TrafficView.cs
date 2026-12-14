@@ -99,7 +99,7 @@ namespace LToLocal.Game
                 float rate = Mathf.DeltaAngle(sy, ny) / Mathf.Max(Time.deltaTime, 0.001f);   // degrees per second
                 _yaw[v.Id] = ny;
                 _roll.TryGetValue(v.Id, out float sr);
-                float roll = Mathf.Lerp(sr, v.IsCyclist || v.IsHorse ? 0f : Mathf.Clamp(rate * 0.04f, -3.5f, 3.5f), 1f - Mathf.Exp(-Time.deltaTime * 6f));
+                float roll = Mathf.Lerp(sr, v.IsCyclist || v.IsHorse ? 0f : Mathf.Clamp(-rate * 0.04f, -3.5f, 3.5f), 1f - Mathf.Exp(-Time.deltaTime * 6f));
                 _roll[v.Id] = roll;
                 t.SetPositionAndRotation(new Vector3(x, 0f, z), Quaternion.Euler(0f, ny, roll));
                 t.localScale = v.Kind == 3 ? new Vector3(1.05f, 1.3f, 1.25f) : v.Kind == 4 ? new Vector3(1.3f, 1.9f, 2.7f) : v.Kind == 5 ? new Vector3(1.3f, 2.0f, 3.2f) : Vector3.one;   // a van, bus or lorry is a taller, longer car

@@ -250,7 +250,22 @@ namespace LToLocal.Game
         // ---------------- cameras ----------------
 
         /// <summary>The inside of the car (dashboard, pillars, wheel) in the driver's-seat view, drawn over the road and under the buttons.</summary>
-        public bool ShowCockpit => _mode == Mode.Driving && s_view == View.Cockpit && Mathf.Abs(_lookBlend) < 0.05f;
+        public bool ShowCockpit => (_mode == Mode.Driving && s_view == View.Cockpit && Mathf.Abs(_lookBlend) < 0.05f)
+            || (_mode == Mode.HazardPlay && !_hazChaseView);   // a hazard clip's seat view looks the same as driving from the seat
+
+        /// <summary>
+        /// Shows or hides the car's body (everything under the car except the interior). Every camera mode calls this,
+        /// not only normal driving: the hazard clip and replay cameras return early from LateUpdate, and without it they
+        /// kept whatever the last driving view left (the body showing in the seat view, or hidden in the chase view).
+        /// </summary>
+        private void SetBodyHidden(bool hide)
+        {
+            if (hide == _bodyHidden) return;
+            _carRenderers ??= car.GetComponentsInChildren<Renderer>(true);
+            foreach (var rend in _carRenderers)
+                if (rend != null && (_interior == null || !rend.transform.IsChildOf(_interior.transform))) rend.enabled = !hide;
+            _bodyHidden = hide;
+        }
 
         private void LateUpdate()
         {
@@ -262,14 +277,7 @@ namespace LToLocal.Game
             foreach (var h in _mirrorHousings) if (h.activeSelf == (s_view == View.Cockpit)) h.SetActive(s_view != View.Cockpit);
             if (_interior != null && _interior.activeSelf != inside) _interior.SetActive(inside);
             // From the driver's seat you cannot see your own bonnet poking through the dashboard: hide the car's body (the interior stays).
-            bool hideBody = s_view == View.Cockpit;
-            if (hideBody != _bodyHidden)
-            {
-                _carRenderers ??= car.GetComponentsInChildren<Renderer>(true);
-                foreach (var rend in _carRenderers)
-                    if (rend != null && (_interior == null || !rend.transform.IsChildOf(_interior.transform))) rend.enabled = !hideBody;
-                _bodyHidden = hideBody;
-            }
+            SetBodyHidden(s_view == View.Cockpit);
 
             Vector3 pos;
             Quaternion rot;

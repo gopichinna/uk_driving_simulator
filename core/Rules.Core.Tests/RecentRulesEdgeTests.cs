@@ -314,6 +314,30 @@ namespace LToLocal.Rules.Tests
 
         [Test] public void Minor_WideButTooFast() => Assert.That(Pass(25, 3.2).Single().Severity, Is.EqualTo(Severity.Driving));
 
+        [Test]
+        public void TheSpeedFaultUsesTheHighwayCodeWordsNotTheGamesOwnThreshold()
+        {
+            // Rule 163 says "at a low speed"; the 20 mph SlowMph is the game's own proxy and must not be quoted as the Code's figure.
+            string msg = Pass(25, 3.2).Single().Message;
+            Assert.That(msg, Does.Contain("low speed"));
+            Assert.That(msg, Does.Not.Contain("20 mph"));
+        }
+
+        [Test]
+        public void AMiniRoundaboutSpeedFaultDoesNotQuoteAnInventedFigure()
+        {
+            // Rule 188 gives no speed; ApproachMph (20) is the game's own proxy for a slow approach.
+            var rule = new MiniRoundaboutRule(new[] { (new Vec2(0, 30), 3.0) });
+            var events = new List<RuleEvent>();
+            var s = new CarState { X = 2.6, Z = 0, Heading = 0, SpeedMps = 28 / 2.236936 };
+            var users = new List<RoadUser> { new RoadUser(1, new Vec2(-10, 30), Math.PI / 2, 0, false) };
+            for (double t = 0; s.Z < 60; t += Drive.Dt) { rule.OnFrame(new DriverFrame(t, s, 0), users, events); s.Z += s.SpeedMps * Drive.Dt; }
+            var v = Drive.Violations(events).Single();
+            Assert.That(v.Severity, Is.EqualTo(Severity.Driving));
+            Assert.That(v.Message, Does.Contain("approach slowly"));
+            Assert.That(v.Message, Does.Not.Contain("20 mph"));
+        }
+
         [Test] public void Serious_SlowButOnlyAMetreAndAHalf() => Assert.That(Pass(15, 2.4).Single().Severity, Is.EqualTo(Severity.Serious));
 
         [Test] public void Dangerous_ThirtyFiveMphPastThem() => Assert.That(Pass(35, 3.5).Single().Severity, Is.EqualTo(Severity.Dangerous));

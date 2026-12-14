@@ -11,7 +11,8 @@ namespace LToLocal.Rules
     ///   minor:   your car's body touched the painted disc (nearer than disc radius + half the car's width), or you arrived faster than
     ///            <see cref="ApproachMph"/> with other traffic within <see cref="TrafficM"/> of the mini-roundabout.
     /// Giving way to the right is judged by the give-way rule at the entry lines; signalling is not judged on mini-roundabouts yet.
-    /// Thresholds are PROPOSED values pending ADI review.
+    /// Thresholds are PROPOSED values pending ADI review. Rule 188 gives no speed: <see cref="ApproachMph"/> is the game's own proxy for a
+    /// slow approach (docs/02-rules-catalogue.md, Game thresholds) and is never shown to players as a Highway Code figure.
     /// </summary>
     public sealed class MiniRoundaboutRule
     {
@@ -76,7 +77,7 @@ namespace LToLocal.Rules
             if (v.Traffic && v.EntryMph > ApproachMph)
             {
                 output.Add(new RuleEvent(RuleId, RuleOutcome.Violation, Severity.Driving, time,
-                    $"You came into the mini-roundabout at {Math.Round(v.EntryMph):0} mph with other traffic about. There is little room, so slow down to 20 mph or less.", Source));
+                    $"You came into the mini-roundabout at {Math.Round(v.EntryMph):0} mph with other traffic about. There is little room, so approach slowly.", Source));
                 return;
             }
             output.Add(new RuleEvent(RuleId, RuleOutcome.GoodPractice, Severity.None, time,

@@ -7,7 +7,9 @@ namespace LToLocal.Rules
     /// <summary>
     /// GB.GAP.TWO_SECOND: leave at least a two-second gap to the vehicle in front (Highway Code rule 126;
     /// double it in the wet). Many instructors teach three seconds, so the message suggests that.
-    /// Judged only at speed (default 20 mph and above): in slow queues the gap is about stopping distance, not time.
+    /// Judged only at speed (default 20 mph and above, 15 mph in the wet): in slow queues the gap is about stopping distance, not time.
+    /// Rule 126 asks for two seconds "on high-speed roads"; the 20 mph floor is the game's own threshold (docs/02-rules-catalogue.md,
+    /// Game thresholds) and is never shown to players.
     /// One event per "too close" episode; it can escalate from minor to serious.
     /// </summary>
     public sealed class FollowingDistanceRule

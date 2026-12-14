@@ -123,7 +123,8 @@ namespace LToLocal.Rules
             if (Finished) return;
             _elapsed += dt;
             var p = new Vec2(player.X, player.Z);
-            _travelled += (p - _lastPos).Length;
+            double step = (p - _lastPos).Length;
+            if (step < 3.0) _travelled += step;   // a bigger jump in one step is the car being put at its start (a teleport), not driving
             _lastPos = p;
 
             for (int i = 0; i < _def.Events.Count; i++)
@@ -184,7 +185,12 @@ namespace LToLocal.Rules
                 Finish(true, "You reached the destination by following the signs.");
             if (Finished) return;
             double limit = IsIndependentDriving ? IndependentMinutes * 60 : _def.DurationS;   // the safety net; "finish after N seconds" ends the drive earlier (and waits out a breakdown)
-            if (_elapsed >= limit) Finish(true, IsIndependentDriving ? "" : "Time is up for this drive.");
+            if (_elapsed >= limit)
+            {
+                // A drive where the car never really moved has nothing to judge: do not call it done (and "well driven") because the clock ran out.
+                bool drove = IsIndependentDriving || _travelled >= 20;
+                Finish(drove, IsIndependentDriving ? "" : drove ? "Time is up for this drive." : "The car hardly moved, so there was nothing to judge. Try again and drive along the road.");
+            }
         }
 
         /// <summary>Breakdown scenarios don't end on the clock while the car is still rolling to a stop.</summary>

@@ -72,8 +72,10 @@ namespace LToLocal.Game
         {
             if (!VoiceOn || _nav == null) return;
             string key = SatNav.VoiceKey(what, distanceM);
-            if (_nav.Replans != _lastNavReplans) { _lastNavReplans = _nav.Replans; key = "satnav.replanning"; }
-            if (key == null || key == _lastNavKey || _voice.isPlaying) return;   // wait for the coach to finish, then say it
+            bool replanned = _nav.Replans != _lastNavReplans;
+            if (replanned) key = "satnav.replanning";
+            if (key == null || (key == _lastNavKey && !replanned) || _voice.isPlaying) return;   // wait for the coach to finish, then say it (a replan is only marked as said once it is)
+            if (replanned) _lastNavReplans = _nav.Replans;
             if (!_voiceClips.TryGetValue(key, out var clip)) { clip = Resources.Load<AudioClip>($"Content/audio/voice/{key}"); _voiceClips[key] = clip; }
             _lastNavKey = key;
             if (clip == null) return;

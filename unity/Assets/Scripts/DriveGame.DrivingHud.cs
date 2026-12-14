@@ -309,7 +309,7 @@ namespace LToLocal.Game
                     // Someone running into the back of you while you are stopped is not your fault (and not "you hit" a vehicle).
                     var toThem = u.Position - me;
                     bool behind = toThem.X * System.Math.Sin(_curr.Heading) + toThem.Z * System.Math.Cos(_curr.Heading) < 0;
-                    if (behind && _curr.SpeedMps < 1.0) continue;
+                    if (behind && _curr.SpeedMps < 1.0 && !_reverse) continue;   // (but reversing into someone is your fault)
                     what = u.IsCyclist ? "cyclist" : "vehicle"; return true;
                 }
             }
