@@ -15,6 +15,7 @@ from ltl_pipeline.r112_pool_depth import (
     apply_whynot_top_200,
     write_mock_tests_qa_report,
 )
+from ltl_pipeline.r112_real_hints import FORBIDDEN_HINT_PHRASES, generate_real_hint
 from ltl_pipeline.schema import REPO_ROOT
 
 QUIZZES_DIR = REPO_ROOT / "content" / "quizzes" / "gb"
@@ -556,26 +557,29 @@ def _extract_sign_id(q: dict[str, Any]) -> str | None:
     return None
 
 
+def _is_filler_hint(hint: str) -> bool:
+    low = hint.lower()
+    if any(p in low for p in FORBIDDEN_HINT_PHRASES):
+        return True
+    if re.search(r"\bhighway code rule\b|\brule\s+\d+", low):
+        return True
+    return False
+
+
 def _build_hint(q: dict[str, Any], cat: str) -> str:
-    if q.get("hint"):
-        return str(q["hint"])
-    hc = str(q.get("hc_rule") or q.get("hcRule") or "").strip()
-    if hc and hc.lower() not in {"vehicle markings", "unknown", ""}:
-        if hc.lower().startswith("rule"):
-            candidate = f"Think about Highway Code {hc} and how it keeps road users safe."
-        elif hc.lower().startswith("annex"):
-            candidate = f"Recall Highway Code {hc} guidance for this driving situation."
-        else:
-            candidate = f"Apply Highway Code Rule {hc} to this situation."
-        if len(candidate.split()) <= 15:
-            return candidate
-    return CATEGORY_HINTS[cat]
+    existing = str(q.get("hint") or "").strip()
+    if existing and not _is_filler_hint(existing):
+        return existing
+    q_with_cat = dict(q, category=cat)
+    return generate_real_hint(q_with_cat)
 
 
 def tag_sets_and_bank() -> tuple[int, int]:
-    """Add `category` to every question in tests/set-*.json (+ en-XA) and bank/*.json."""
+    """Add `category` and real `hint` to every question in tests/set-*.json (+ en-XA) & bank."""
     set_count = 0
+    en_set_hints: dict[tuple[str, str], str] = {}
     for directory in (TESTS_DIR, TESTS_XA_DIR):
+        is_xa = directory == TESTS_XA_DIR
         for path in sorted(directory.glob("set-*.json")):
             doc = json.loads(path.read_text(encoding="utf-8"))
             changed = False
@@ -583,6 +587,15 @@ def tag_sets_and_bank() -> tuple[int, int]:
                 cat = _category_from_set_question(q)
                 if q.get("category") != cat:
                     q["category"] = cat
+                    changed = True
+                if is_xa:
+                    en_hint = en_set_hints.get((path.name, q["id"])) or _build_hint(q, cat)
+                    hint = pseudo_transform(en_hint)
+                else:
+                    hint = generate_real_hint(dict(q, category=cat))
+                    en_set_hints[(path.name, q["id"])] = hint
+                if q.get("hint") != hint:
+                    q["hint"] = hint
                     changed = True
                 set_count += 1
             if changed:
@@ -599,6 +612,10 @@ def tag_sets_and_bank() -> tuple[int, int]:
             cat = _category_from_bank_question(rule_id, q)
             if q.get("category") != cat:
                 q["category"] = cat
+                changed = True
+            hint = generate_real_hint(dict(q, category=cat))
+            if q.get("hint") != hint:
+                q["hint"] = hint
                 changed = True
             bank_count += 1
         if changed:

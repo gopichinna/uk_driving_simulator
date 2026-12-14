@@ -31,7 +31,7 @@ def validate_bank_question(item: dict[str, Any], banned: list[str]) -> list[str]
         "hc_rule",
         "difficulty",
     }
-    if set(item.keys()) - {"category"} != required:
+    if set(item.keys()) - {"category", "hint"} != required:
         errs.append(f"{item.get('id')}: keys {set(item.keys())} != {required}")
         return errs
     if not isinstance(item["topic"], str) or not item["topic"]:
