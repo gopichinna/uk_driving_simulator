@@ -7,9 +7,9 @@
   "freeTier": true,
   "learnCard": {
     "blocks": [
-      "In the UK, drive on the left side of the road.",
+      "Stage 0 drives check only your speed; practise smooth steering on the road.",
       "Steer smoothly and hold a steady line away from the kerb.",
-      "Move back to the left lane after overtaking on dual carriageways."
+      "Stay well within the speed limit on town and dual roads."
     ],
     "ruleIds": [
       "GB.POS.KEEP_LEFT",
@@ -28,7 +28,7 @@
       "id": "s0_01_town_keep_left",
       "course": "town",
       "anchor": "start",
-      "goal": "Drive along the town street while keeping safely on the left.",
+      "goal": "Drive steadily along the town street within the speed limit.",
       "rulesJudged": [
         "GB.POS.KEEP_LEFT",
         "GB.SPD.OVER_LIMIT"
@@ -51,7 +51,7 @@
       "id": "s0_01_dual_keep_left",
       "course": "dual_carriageway",
       "anchor": "start",
-      "goal": "Return to the left lane smoothly after passing slower traffic.",
+      "goal": "Drive steadily along the dual road within the speed limit.",
       "rulesJudged": [
         "GB.POS.KEEP_LEFT",
         "GB.POS.DUAL_KEEP_LEFT"

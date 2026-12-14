@@ -345,3 +345,5 @@ The 3D driving simulator judges live road-craft (speed, lane choice, signals, fo
 | 305 | theory_only | other_types_of_vehicle | — | — | — | — | — | 0 -> 2 |
 | 306 | theory_only | hazard_awareness | — | — | — | — | — | 0 -> 2 |
 | 307 | theory_only | other_types_of_vehicle | — | — | — | — | — | 0 -> 2 |
+
+- **R114.1 keyword index:** `content/countries/gb/hc_hub.json` (+ `en-XA`) `indexSubEntries` covers **42** A–Z topics.
