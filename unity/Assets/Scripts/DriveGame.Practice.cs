@@ -436,7 +436,7 @@ namespace LToLocal.Game
             if (s == null) { OpenPracticeFilters(); return; }
             KitBackground(W, H);
             if (KitTopBar(W, H, Ui.Get("theory.practice.summary", "Practice summary"), "trophy", out _)) OpenPracticeFilters();
-            float x = W * 0.05f, w = W * 0.9f, y = H * 0.15f, ph = H * 0.6f;
+            float x = W * 0.05f, w = W * 0.9f, y = H * 0.15f, ph = H * 0.66f;
             var left = new Rect(x, y, w * 0.4f, ph);
             float frac = s.Total > 0 ? (float)s.Score / s.Total : 0f;
             int pctP = Mathf.RoundToInt(frac * 100f);
@@ -444,22 +444,26 @@ namespace LToLocal.Game
             if (s.Answered < s.Total)
                 GUI.Label(new Rect(left.x, left.yMax + H * 0.004f, left.width, H * 0.05f), $"{s.Answered} {Ui.Get("theory.practice.of", "of")} {s.Total} {Ui.Get("theory.practice.answered_lower", "answered")}", KitText(H, 0.024f, new Color(1f, 1f, 1f, 0.8f), false, TextAnchor.MiddleCenter));
 
-            var right = new Rect(left.xMax + W * 0.016f, y, w - left.width - W * 0.016f, ph);
+            var right = new Rect(left.xMax + W * 0.016f, y, w - left.width - W * 0.016f, H * 0.34f);   // the wrong answers; "what to do next" sits under it
             KitCard(right, H);
-            GUI.Label(new Rect(right.x + 28, right.y + 12, right.width - 56, H * 0.07f), Ui.Get("theory.practice.wrong_title", "Questions to look at again"), KitText(H, 0.04f, Color.white, true));
-            float ty = right.y + H * 0.1f;
+            GUI.Label(new Rect(right.x + 28, right.y + 8, right.width - 56, H * 0.065f), Ui.Get("theory.practice.wrong_title", "Questions to look at again"), KitText(H, 0.04f, Color.white, true));
+            float ty = right.y + H * 0.085f;
             int shown = 0;
             foreach (var id in s.WrongIds)
             {
-                if (shown >= 5) break;
+                if (shown >= 3) break;
                 string text = QuestionPool.TryGetValue(id, out var wq) ? wq.Text : id;
                 if (text.Length > 90) text = text.Substring(0, 88).TrimEnd() + "…";
-                Fill(new Rect(right.x + 28, ty + 6f, 5f, H * 0.05f), TqBad);
-                GUI.Label(new Rect(right.x + 46, ty, right.width - 74, H * 0.075f), text, KitText(H, 0.024f, Color.white, false, TextAnchor.MiddleLeft, true));
-                ty += H * 0.085f; shown++;
+                Fill(new Rect(right.x + 28, ty + 6f, 5f, H * 0.045f), TqBad);
+                GUI.Label(new Rect(right.x + 46, ty, right.width - 74, H * 0.065f), text, KitText(H, 0.022f, Color.white, false, TextAnchor.MiddleLeft, true));
+                ty += H * 0.07f; shown++;
             }
             if (s.WrongIds.Count > shown) GUI.Label(new Rect(right.x + 28, ty, right.width - 56, H * 0.05f), $"+ {s.WrongIds.Count - shown} {Ui.Get("theory.practice.more", "more")}", KitText(H, 0.026f, TqGold, true));
             if (s.WrongIds.Count == 0) GUI.Label(new Rect(right.x + 28, ty, right.width - 56, H * 0.1f), Ui.Get("theory.nothing_every_answer_was_right", "Nothing. Every answer was right."), KitText(H, 0.03f, TqOk, true, TextAnchor.UpperLeft, true));
+
+            bool practicePass = frac >= 0.8f;
+            DrawResultNext(new Rect(right.x, right.yMax + H * 0.012f, right.width, ph - right.height - H * 0.012f), H, ResultNextText("practice", practicePass), ResultHelpText(),
+                new (string label, System.Action action)[] { (Ui.Get("result.btn.try_again", "Try again"), () => { if (!StartPracticeSession(_rvFilter)) OpenPracticeFilters(); }) }, ResultHelpButtons());
 
             float bw = W * 0.28f, bh = H * 0.095f, by = H - bh - H * 0.025f;
             if (KitButton(new Rect(x, by, bw, bh), Ui.Get("theory.practice.back", "Back"), H, false, "back")) OpenPracticeFilters();

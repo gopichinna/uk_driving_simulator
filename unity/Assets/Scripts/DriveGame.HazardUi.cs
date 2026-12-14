@@ -38,6 +38,7 @@ namespace LToLocal.Game
         private void DrawHazardMenu(float W, float H)
         {
             KitBackground(W, H);
+            GUI.enabled = !_hzPopup;   // the first-time pop-up sits on top
             if (KitTopBar(W, H, "Hazard clips", "video", out _)) OpenCategory("hazard");
             float x = W * 0.05f, w = W * 0.9f;
             GUI.Label(new Rect(x, H * 0.135f, w, H * 0.09f), "Watch a short drive. Tap anywhere as soon as you see something start to develop that could make you slow down, stop or change direction. Tap early for more points. Tapping all the time scores nothing.", KitText(H, 0.026f, new Color(1f, 1f, 1f, 0.8f), false, TextAnchor.UpperLeft, true));
@@ -61,6 +62,9 @@ namespace LToLocal.Game
             float bh = H * 0.095f, by = H - bh - H * 0.025f;
             if (Guide.Types.Count > 0 && KitButton(new Rect(x, by, w * 0.3f, bh), "Hazard guide", H, false, "book")) OpenHazardGuide();
             if (clips.Count >= 3 && KitButton(new Rect(x + w - w * 0.4f, by, w * 0.4f, bh), $"Hazard test ({System.Math.Min(14, clips.Count)} clips)", H, true, "play")) { if (Ent.CanTakeHazardTest) StartHazardTest(); else OpenPaywall(); }
+            GUI.enabled = true;
+            if (_hzPopup) _touchScrollRect = Rect.zero;
+            DrawHazardPopup(W, H);
         }
 
         // ---------------- while a clip plays ----------------
@@ -161,9 +165,10 @@ namespace LToLocal.Game
             float x = W * 0.05f, w = W * 0.9f, y = H * 0.14f;
             int hpct = possible > 0 ? Mathf.RoundToInt(100f * points / possible) : 0;
             y = DrawResultCard(new Rect(x, y, w, H * 0.2f), H, points, possible, Mathf.RoundToInt(5f * points / Mathf.Max(1, possible)), ResultHeadline(hpct), Time.unscaledTime - _resultOpenedAt) + H * 0.012f;
-            var view = new Rect(x, y, w, H * 0.84f - y);
-            _touchScrollRect = view;
             float blockH = H * 0.24f, gap = H * 0.014f;
+            bool nextRoom = _hazResults.Count == 1;   // one hazard: there is room under it for "What to do next"; with more, the list needs the space
+            var view = new Rect(x, y, w, nextRoom ? blockH + gap + 4f : H * 0.84f - y);
+            _touchScrollRect = view;
             _hazScroll = GUI.BeginScrollView(view, _hazScroll, new Rect(0, 0, w - 24, _hazResults.Count * (blockH + gap)));
             for (int i = 0; i < _hazResults.Count; i++)
             {
@@ -182,6 +187,14 @@ namespace LToLocal.Game
                 if (h != null && KitButton(new Rect(card.xMax - btnW - blockH * 0.12f, card.y + blockH * 0.3f, btnW, H * 0.09f), r.Points == 0 ? "Show me" : "Show again", H, r.Points == 0, "video") && !_scrollBlock) StartHazardShow(h);
             }
             GUI.EndScrollView();
+            if (nextRoom)
+            {
+                var toClips = (Ui.Get("result.btn.back_to_clips", "Back to clip library"), (System.Action)OpenHazardMenu);
+                var again = (Ui.Get("result.btn.try_again", "Try again"), (System.Action)(() => BeginHazardClip(_hazClip)));
+                var review = (Ui.Get("result.btn.review_clip", "Review clip"), (System.Action)(() => BeginHazardClip(_hazClip)));
+                DrawResultNext(new Rect(x, view.yMax + H * 0.01f, w, H * 0.865f - view.yMax - H * 0.01f), H, ResultNextText("hazard_clip", pass), ResultHelpText(),
+                    pass ? new (string label, System.Action action)[] { toClips, review } : new (string label, System.Action action)[] { again, toClips }, ResultHelpButtons());
+            }
             float bh = H * 0.095f, by = H - bh - H * 0.025f, bw = W * 0.26f;
             if (KitButton(new Rect(W * 0.5f - bw - W * 0.01f, by, bw, bh), "Watch again", H, false, "play")) BeginHazardClip(_hazClip);
             if (KitButton(new Rect(W * 0.5f + W * 0.01f, by, bw, bh), "All clips", H, true, "video")) OpenHazardMenu();

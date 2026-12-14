@@ -267,7 +267,7 @@ namespace LToLocal.EditorTools
             CopyDir("../content/diagrams/rules", $"{dest}/diagrams", "*.png", _ => true);               // rule pictures for the Highway Code screens
             CopyDir("../content/virtual_test/diagrams", $"{dest}/smtm", "*.png", _ => true);         // pictures for the show me, tell me answers                // hazard awareness clips
             Directory.CreateDirectory(dest);
-            foreach (var (src, name) in new[] { ("../content/virtual_test/show_me_tell_me.json", "show_me_tell_me.json"), ("../content/virtual_test/examiner.json", "examiner.json"), ("../content/coach/prompts.json", "coach_prompts.json") })
+            foreach (var (src, name) in new[] { ("../content/virtual_test/show_me_tell_me.json", "show_me_tell_me.json"), ("../content/virtual_test/examiner.json", "examiner.json"), ("../content/coach/prompts.json", "coach_prompts.json"), ("../content/hazard/guide/hub_pages.json", "hazard_hub_pages.json"), ("../content/countries/gb/hc_hub.json", "hc_hub.json") })
                 if (File.Exists(src)) File.Copy(src, $"{dest}/{name}", true);
             CopySigns($"{dest}/signs");                                                         // sign pictures for the signs screens and picture questions
             CopyDir("../content/lessons/gb/diagrams", $"{dest}/diagrams", "*.png", f => !Path.GetFileName(f).StartsWith("_"));

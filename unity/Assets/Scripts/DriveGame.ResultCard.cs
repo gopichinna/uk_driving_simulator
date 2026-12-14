@@ -51,7 +51,7 @@ namespace LToLocal.Game
             // The ring fills over about 1 s, in 20 steps so only a few textures are made.
             float q = Mathf.Round(ResultEaseOut(animT) * 20f) / 20f;
             float ringFrac = q >= 1f ? frac : frac * q;
-            string scoreText = $"{Ui.Get("result.your_score", "Your score")} {score}/{total}";
+            string scoreText = $"{Ui.Get("result.score", "Your score")} {score}/{total}";
             string shareLabel = Ui.Get("result.share_title", "Share your success");
             bool wide = area.width > area.height * 2f;
             float h = area.height;
@@ -68,7 +68,7 @@ namespace LToLocal.Game
                 GUI.Label(new Rect(mx, area.y + h * 0.7f, mw, h * 0.24f), scoreText, KitText(H, 0.028f, soft, false, TextAnchor.MiddleLeft));
                 float sx = area.xMax - pad - shareW;
                 GUI.Label(new Rect(sx, area.y + h * 0.1f, shareW, h * 0.36f), shareLabel, KitText(H, 0.024f, soft, true, TextAnchor.MiddleCenter, true));
-                if (KitButton(new Rect(sx, area.y + h * 0.5f, shareW, h * 0.34f), Ui.Get("result.share", "Share"), H, false, "")) ShareResult(score, total);
+                if (KitButton(new Rect(sx, area.y + h * 0.5f, shareW, h * 0.34f), Ui.Get("result.btn.share", "Share"), H, false, "")) ShareResult(score, total);
             }
             else
             {
@@ -111,7 +111,7 @@ namespace LToLocal.Game
         /// <summary>Opens the phone's share sheet with a short text. No name, email or other personal data. Does nothing outside Android.</summary>
         private void ShareResult(int score, int total)
         {
-            string text = $"I scored {score}/{total} in L to Local";
+            string text = Ui.Get("result.share_text", "I scored {a}/{b} in L to Local", ("a", score), ("b", total));
 #if UNITY_ANDROID && !UNITY_EDITOR
             try
             {
@@ -144,8 +144,8 @@ namespace LToLocal.Game
             GUI.Label(new Rect(area.x + pad, cy, area.width - 2f * pad, H * 0.05f), Ui.Get("result.next_title", "What to do next"), KitText(H, 0.03f, Teal, true));
             cy += H * 0.055f;
             float tabH = Mathf.Min(area.height * 0.2f, H * 0.065f), tabW = area.width * 0.22f;
-            if (KitChip(new Rect(area.x + pad, cy, tabW, tabH), Ui.Get("result.tab_review", "Review"), _resultTab == 0, H)) _resultTab = 0;
-            if (KitChip(new Rect(area.x + pad + tabW + pad * 0.5f, cy, tabW, tabH), Ui.Get("result.tab_help", "Get help"), _resultTab == 1, H)) _resultTab = 1;
+            if (KitChip(new Rect(area.x + pad, cy, tabW, tabH), Ui.Get("result.review", "Review"), _resultTab == 0, H)) _resultTab = 0;
+            if (KitChip(new Rect(area.x + pad + tabW + pad * 0.5f, cy, tabW, tabH), Ui.Get("result.get_help", "Get help"), _resultTab == 1, H)) _resultTab = 1;
             cy += tabH + pad * 0.5f;
             string body = _resultTab == 0 ? reviewText : helpText;
             var buttons = _resultTab == 0 ? reviewButtons : helpButtons;
@@ -159,5 +159,13 @@ namespace LToLocal.Game
             }
             return area.yMax;
         }
+
+        /// <summary>The "what to do next" sentence for a finish type ("lesson", "practice", "mock", "hazard_clip", "hazard_test").</summary>
+        private static string ResultNextText(string kind, bool pass) => Ui.Get($"result.next.{kind}.{(pass ? "pass" : "not_yet")}", pass ? "Well done. Review your answers to sharpen up." : "Review what you missed, then try again.");
+
+        private static string ResultHelpText() => Ui.Get("result.get_help_text", "Read the Highway Code rules for the topics you missed.");
+
+        /// <summary>The Help tab's one button: opens the in-app Highway Code.</summary>
+        private (string label, System.Action action)[] ResultHelpButtons() => new (string label, System.Action action)[] { (Ui.Get("result.btn.highway_code", "Highway Code"), OpenHighwayCode) };
     }
 }

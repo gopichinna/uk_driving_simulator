@@ -127,10 +127,12 @@ namespace LToLocal.Game
             if (cat.Rules.Count == 0) { GUI.Label(new Rect(x, H * 0.3f, w, H * 0.2f), "The Highway Code is not loaded yet.", KitText(H, 0.036f, Color.white, false, TextAnchor.MiddleCenter)); return; }
             if (DrawSectionStrip(new Rect(x, H * 0.195f, w, H * 0.135f), "code", H)) OpenMyProgress();
             int saved = HcBookmarkSet().Count;
-            var tiles = new (string icon, Color col, string title, string sub, System.Action act)[]
+            var tileList = new List<(string icon, Color col, string title, string sub, System.Action act)>();
+            if (HcGetStartedText().Length > 0) tileList.Add(("book", new Color(0.2f, 0.7f, 0.45f), Ui.Get("hc.hub.get_started", "Get started"), "What the Highway Code is and how to read it", OpenHcGetStarted));
+            tileList.AddRange(new (string icon, Color col, string title, string sub, System.Action act)[]
             {
                 ("book", new Color(0.0f, 0.62f, 0.66f), "Learn", $"{cat.Rules.Count} rules by topic", () => { _hcScroll = Vector2.zero; SetMode(Mode.HcLearn); }),
-                ("bars", new Color(0.25f, 0.5f, 0.95f), "Index", "Every rule, A to Z", () => OpenHcList("Index", cat.Rules.OrderBy(r => r.Title).ToList(), Mode.HcHome, true)),
+                ("bars", new Color(0.25f, 0.5f, 0.95f), "Index", "Every rule, A to Z", OpenHcIndex),
                 ("star", new Color(0.9f, 0.6f, 0.15f), "Bookmarks", saved > 0 ? $"{saved} saved" : "Rules you save", () => { var set = HcBookmarkSet(); OpenHcList("Bookmarks", cat.Rules.Where(r => set.Contains(r.Number)).OrderBy(r => r.Number).ToList(), Mode.HcHome); }),
                 ("check", new Color(0.15f, 0.65f, 0.4f), "Quiz", "Quick questions to test yourself", StartFlashCards),
                 ("trophy", new Color(0.55f, 0.45f, 0.95f), "Progress Monitor", "How you are doing", OpenMyProgress),
@@ -138,7 +140,8 @@ namespace LToLocal.Game
                 ("clipboard", new Color(0.2f, 0.7f, 0.75f), "Glossary", "Driving words explained", OpenGlossary),
                 ("clock", new Color(0.93f, 0.4f, 0.1f), "Stopping distances", "See how far you need to stop", OpenStopping),
                 ("triangle", new Color(0.4f, 0.55f, 0.85f), "Who goes first?", $"{WgfAll.Count} junction puzzles", OpenWgf),
-            };
+            });
+            var tiles = tileList.ToArray();
             // The search bar and the nine tiles (each the size of Home's) scroll together.
             var home = HomeTileArea(sideW, W, H);
             var view = new Rect(sideW + 2f, home.y, W - sideW - 2f, home.height);
@@ -167,29 +170,45 @@ namespace LToLocal.Game
             float x = W * 0.05f, w = W * 0.9f;
             HcSearchBox(new Rect(x, H * 0.14f, w, H * 0.085f), H);
             GUI.Label(new Rect(x, H * 0.235f, w, H * 0.06f), "All categories", KitText(H, 0.036f, Color.white, true));
-            var sections = cat.Sections.ToList();
+            // The rows: the 14 categories from hc_hub.json (in its order, short names, a read dot each), or the rule sections as before if that file is missing.
+            var done = HcDoneSet();
+            var rows = new List<(string title, string sub, Color dot, System.Action open)>();
+            foreach (var hc in HcHub.Cats)
+            {
+                var inRange = cat.Rules.Where(z => z.Number >= hc.Lo && z.Number <= hc.Hi).OrderBy(z => z.Number).ToList();
+                if (inRange.Count == 0) continue;
+                int read = inRange.Count(z => done.Contains(z.Number));
+                Color dotColour = read == 0 ? new Color(0.55f, 0.6f, 0.7f) : read >= inRange.Count ? TqOk : new Color(1f, 0.72f, 0.25f);
+                string name = hc.ShortName; var list = inRange;
+                rows.Add((name, $"{read} of {inRange.Count} done", dotColour, () => OpenHcList(name, list, Mode.HcLearn)));
+            }
+            if (rows.Count == 0)
+            {
+                var sections = cat.Sections.ToList();
+                for (int i = 0; i < sections.Count; i++)
+                {
+                    string section = sections[i]; var inSection = cat.InSection(section);
+                    rows.Add((ShortSection(section), $"{inSection.Count(z => done.Contains(z.Number))} of {inSection.Count} done", HcDots[i % HcDots.Length], () => OpenHcList(ShortSection(section), inSection, Mode.HcLearn)));
+                }
+            }
+            if (KnowledgeCards.Count > 0) rows.Add(("Knowledge cards", $"{KnowledgeCards.Count} short cards", HcDots[rows.Count % HcDots.Length], () => { _kcScroll = Vector2.zero; SetMode(Mode.KnowledgeList); }));
             var view = new Rect(x, H * 0.3f, w, H * 0.68f);
             _touchScrollRect = view;
             float rowH = H * 0.1f, gap = H * 0.012f, colW = (w - 24 - W * 0.014f) / 2f;
-            int extra = KnowledgeCards.Count > 0 ? 1 : 0, total = sections.Count + extra;
+            int total = rows.Count;
             _hcScroll = GUI.BeginScrollView(view, _hcScroll, new Rect(0, 0, w - 24, ((total + 1) / 2) * (rowH + gap) + 6));
             for (int i = 0; i < total; i++)
             {
                 var r = new Rect((i % 2) * (colW + W * 0.014f), (i / 2) * (rowH + gap), colW, rowH);
                 KitCard(r, H);
-                string title = i < sections.Count ? ShortSection(sections[i]) : "Knowledge cards";
+                string title = rows[i].title;
                 if (title.Length > 40) title = title.Substring(0, 38).TrimEnd() + "…";
-                string sub = i < sections.Count ? $"{cat.InSection(sections[i]).Count(z => HcDoneSet().Contains(z.Number))} of {cat.InSection(sections[i]).Count} done" : $"{KnowledgeCards.Count} short cards";
-                Pic(new Rect(r.x + rowH * 0.22f, r.y + rowH * 0.38f, rowH * 0.24f, rowH * 0.24f), UiArt.Disc((int)(rowH * 0.24f), HcDots[i % HcDots.Length]));
+                Pic(new Rect(r.x + rowH * 0.22f, r.y + rowH * 0.38f, rowH * 0.24f, rowH * 0.24f), UiArt.Disc((int)(rowH * 0.24f), rows[i].dot));
                 float tx = r.x + rowH * 0.7f;
                 GUI.Label(new Rect(tx, r.y + rowH * 0.06f, r.width - tx + r.x - rowH * 0.8f, rowH * 0.58f), title, KitText(H, 0.028f, Color.white, true, TextAnchor.MiddleLeft));
-                GUI.Label(new Rect(tx, r.y + rowH * 0.58f, r.width - tx + r.x - rowH * 0.8f, rowH * 0.36f), sub, KitText(H, 0.022f, new Color(1f, 1f, 1f, 0.65f), false, TextAnchor.UpperLeft));
+                GUI.Label(new Rect(tx, r.y + rowH * 0.58f, r.width - tx + r.x - rowH * 0.8f, rowH * 0.36f), rows[i].sub, KitText(H, 0.022f, new Color(1f, 1f, 1f, 0.65f), false, TextAnchor.UpperLeft));
                 KitIcon(new Rect(r.xMax - rowH * 0.7f, r.y + rowH * 0.25f, rowH * 0.5f, rowH * 0.5f), "chevron", new Color(1f, 1f, 1f, 0.7f));
-                if (GUI.Button(r, GUIContent.none, GUIStyle.none) && !_scrollBlock)
-                {
-                    if (i < sections.Count) OpenHcList(ShortSection(sections[i]), cat.InSection(sections[i]), Mode.HcLearn);
-                    else { _kcScroll = Vector2.zero; SetMode(Mode.KnowledgeList); }
-                }
+                if (GUI.Button(r, GUIContent.none, GUIStyle.none) && !_scrollBlock) rows[i].open();
             }
             GUI.EndScrollView();
         }
@@ -212,13 +231,14 @@ namespace LToLocal.Game
             }
             // Lay the rows out first (letters as headers in the index), then draw the ones that are on screen.
             var items = new List<(Rect r, HcRule rule, string head)>();
+            var letterY = new List<(char c, float y)>();
             float y = 0; int col = 0; char last = '\0';
             foreach (var rule in _hcList)
             {
                 if (_hcListAlpha)
                 {
                     char c = char.ToUpperInvariant(rule.Title.Length > 0 ? rule.Title[0] : '#');
-                    if (c != last) { if (col == 1) { y += rowH + gap; col = 0; } last = c; items.Add((new Rect(0, y, w - 24, headH), null, c.ToString())); y += headH; }
+                    if (c != last) { if (col == 1) { y += rowH + gap; col = 0; } last = c; items.Add((new Rect(0, y, w - 24, headH), null, c.ToString())); letterY.Add((c, y)); y += headH; }
                 }
                 items.Add((new Rect(col * (colW + W * 0.014f), y, colW, rowH), rule, null));
                 if (++col == 2) { col = 0; y += rowH + gap; }
@@ -243,6 +263,18 @@ namespace LToLocal.Game
                 if (GUI.Button(r, GUIContent.none, GUIStyle.none) && !_scrollBlock) OpenHcRule(rule, Mode.HcList);
             }
             GUI.EndScrollView();
+            // A to Z strip: tap a letter to jump to it.
+            if (_hcListAlpha && letterY.Count > 1)
+            {
+                float sx = W * 0.958f, sw = W * 0.036f, sh = view.height / Mathf.Max(letterY.Count, 14);
+                var ls = KitText(H, 0.02f, TqGold, true, TextAnchor.MiddleCenter);
+                for (int i = 0; i < letterY.Count; i++)
+                {
+                    var lr = new Rect(sx, view.y + i * sh, sw, sh);
+                    GUI.Label(lr, letterY[i].c.ToString(), ls);
+                    if (GUI.Button(lr, GUIContent.none, GUIStyle.none)) _hcListScroll = new Vector2(0, Mathf.Min(letterY[i].y, Mathf.Max(0, y + 6 - view.height)));
+                }
+            }
         }
 
         // ---------------- one rule ----------------

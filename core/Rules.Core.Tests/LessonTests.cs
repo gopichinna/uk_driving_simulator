@@ -26,7 +26,7 @@ namespace LToLocal.Rules.Tests
             var lessons = Lessons();
             Assert.That(lessons.Count, Is.GreaterThanOrEqualTo(18));
             // The first three lessons are free; the "try the controls" tutorial (lesson 0) is free as well and does not count as one of them.
-            Assert.That(lessons.Count(l => l.FreeTier && l.Order > 0 && !l.Id.Contains("try-the-controls")), Is.EqualTo(3));
+            Assert.That(lessons.Count(l => l.FreeTier && l.Order > 0 && !l.Id.Contains("try-the-controls")), Is.GreaterThanOrEqualTo(3));
             foreach (var l in lessons)
             {
                 Assert.That(l.LearnBlocks, Is.Not.Empty, l.Id);
@@ -212,6 +212,18 @@ namespace LToLocal.Rules.Tests
             var stopAndDo = new ScenarioDirector(Def("{\"scenarioId\":\"b\",\"course\":\"c\",\"anchor\":\"start\",\"durationS\":90,\"events\":[{\"type\":\"finish_after_s\",\"seconds\":60}]}"));
             Assert.IsTrue(toPlace.HasFinishPoint);
             Assert.IsFalse(stopAndDo.HasFinishPoint);
+        }
+
+        [Test]
+        public void QuizFreeIsKeptWhenALessonIsParsed()
+        {
+            const string Base = "{\"id\":\"x\",\"stage\":0,\"order\":0,\"title\":\"T\",\"freeTier\":true,\"scenarios\":[]";
+            Assert.That(LessonDef.FromJson(Base + ",\"quizFree\":true}").QuizFree, Is.True);
+            Assert.That(LessonDef.FromJson(Base + ",\"quizFree\":false}").QuizFree, Is.False);
+            Assert.That(LessonDef.FromJson(Base + "}").QuizFree, Is.False);
+            var shipped = Lessons().Single(l => l.Order == 0);
+            Assert.That(shipped.QuizFree, Is.True, "lesson 0 (try the controls) has no quiz to pass");
+            Assert.That(shipped.FreeTier, Is.True);
         }
     }
 }

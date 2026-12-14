@@ -33,9 +33,20 @@ namespace LToLocal.Rules
     public static class HazardScoring
     {
         public const int MaxPoints = 5;
-        public static int MaxTapsBase = 3, MaxTapsPerHazard = 3;   // more taps than 3 + 3 per hazard in a clip is treated as tapping at random (6 for one hazard, 9 for two)
+        public static int MaxTapsBase = 8, MaxTapsPerHazard = 2;   // more taps than 8 + 2 per hazard in a clip is treated as tapping at random (10 for one hazard, 12 for two); R81.5 raised this from 6 / 9
         public static double PatternWithinS = 1.0;      // three taps inside this many seconds is a pattern, not a response (a double tap and a correction is not)
+        public static int RhythmMinTaps = 5;            // this many taps or more at near-constant spacing is a metronome, not a response (R81.5)
+        public static double RhythmMaxSpreadS = 0.35;   // "near-constant": the standard deviation of the gaps between taps is below this
         public static int MaxTapsFor(int hazardCount) => MaxTapsBase + MaxTapsPerHazard * Math.Max(1, hazardCount);
+        /// <summary>True when there are <see cref="RhythmMinTaps"/> or more taps (sorted) whose gaps hardly vary: steady, regular tapping.</summary>
+        public static bool IsRhythmic(IReadOnlyList<double> sorted)
+        {
+            if (sorted.Count < RhythmMinTaps) return false;
+            var gaps = new List<double>();
+            for (int i = 1; i < sorted.Count; i++) gaps.Add(sorted[i] - sorted[i - 1]);
+            double mean = gaps.Average(), variance = gaps.Sum(g => (g - mean) * (g - mean)) / gaps.Count;
+            return Math.Sqrt(variance) < RhythmMaxSpreadS;
+        }
         public static double PassFraction = 44.0 / 75.0;
 
         /// <summary>Scores one clip: the taps (times in seconds from the start of the clip) against its hazards.</summary>
@@ -43,7 +54,7 @@ namespace LToLocal.Rules
         {
             var results = hazards.Select(h => new HazardResult { HazardId = h.Id }).ToList();
             var sorted = taps.OrderBy(t => t).ToList();
-            bool spam = sorted.Count > MaxTapsFor(hazards.Count);
+            bool spam = sorted.Count > MaxTapsFor(hazards.Count) || IsRhythmic(sorted);
             for (int i = 0; i + 2 < sorted.Count && !spam; i++) if (sorted[i + 2] - sorted[i] <= PatternWithinS + 1e-9) spam = true;
             if (spam)
             {

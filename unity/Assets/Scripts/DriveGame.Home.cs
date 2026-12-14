@@ -104,7 +104,7 @@ namespace LToLocal.Game
         private static string TileArt(string category, string label)
         {
             string l = label.ToLowerInvariant();
-            if (category == "hazard") return l.Contains("guide") || l.Contains("progress") || l.Contains("history") ? "book" : "video";
+            if (category == "hazard") return l.Contains("guide") || l.Contains("progress") || l.Contains("history") || l.Contains("advice") ? "book" : "video";
             if (category == "signs") return "signs";
             if (category == "theory") return l.Contains("progress") || l.Contains("history") ? "book" : "clipboard";
             if (category == "code") return l.Contains("quiz") || l.Contains("progress") || l.Contains("index") ? "clipboard" : l.Contains("rules in") || l.Contains("stopping") ? "car" : l.Contains("who goes") ? "signs" : "book";
@@ -144,10 +144,11 @@ namespace LToLocal.Game
                     Add("History", "Your tests in the last 30 days", OpenHistory);
                     break;
                 case "hazard":
-                    Add("How it works", "Learn the 12 kinds of hazard", OpenHazardGuide);
-                    Add("Practise clips", $"{HazardClips.Count} clips, with a hint if you need one", OpenHazardMenu);
-                    Add("Hazard test", "14 clips like the real test, scored out of 75", () => { if (Ent.CanTakeHazardTest) StartHazardTest(); else OpenPaywall(); }, !Ent.CanTakeHazardTest);
-                    Add("Progress monitor", "How you are doing", OpenMyProgress);
+                    Add(Ui.Get("hazard.hub.help_videos.title", "Help videos"), Ui.Get("hazard.hub.help_videos.subtitle", "See what a developing hazard looks like and how scoring works."), OpenHazardHelpVideos);
+                    Add(Ui.Get("hazard.hub.practise_clips.title", "Practise clips"), Ui.Get("hazard.hub.practise_clips.subtitle", $"{HazardClips.Count} practice clips, with a hint if you need one"), OpenHazardClips);
+                    Add(Ui.Get("hazard.hub.mock_test.title", "Mock hazard test"), Ui.Get("hazard.hub.mock_test.subtitle", "14 clips, 15 hazards, pass mark 44 out of 75."), () => { if (Ent.CanTakeHazardTest) StartHazardTest(); else OpenPaywall(); }, !Ent.CanTakeHazardTest);
+                    Add(Ui.Get("hazard.hub.progress.title", "Progress monitor"), Ui.Get("hazard.hub.progress.subtitle", "Track your average score and clips you have mastered."), OpenMyProgress);
+                    Add(Ui.Get("hazard.hub.advice.title", "Advice and information"), Ui.Get("hazard.hub.advice.subtitle", "Read official scoring rules and common mistakes to avoid."), OpenHazardAdvice);
                     Add("History", "Your tests in the last 30 days", OpenHistory);
                     break;
                 case "code":
@@ -176,7 +177,7 @@ namespace LToLocal.Game
             return 1;
         }
 
-        private static string CategoryTitle(string id) => id switch { "drive" => "Learn to Drive", "theory" => "Theory Test", "hazard" => "Hazard Perception", "code" => "Highway Code", _ => "Road Signs" };
+        private static string CategoryTitle(string id) => id switch { "drive" => "Learn to Drive", "theory" => "Theory Test", "hazard" => Ui.Get("hazard.hub.title", "Hazard Perception"), "code" => "Highway Code", _ => "Road Signs" };
 
         private (string icon, Color col) ItemArt(string cat, string label)
         {

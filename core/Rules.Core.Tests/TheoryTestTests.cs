@@ -25,7 +25,7 @@ namespace LToLocal.Rules.Tests
         public void EveryShippedSetLoadsWithTheOfficialFormat()
         {
             var files = Directory.GetFiles(Tests(), "set-*.json");
-            Assert.That(files.Length, Is.GreaterThanOrEqualTo(10));   // sets 1-10 and the later mock tests (11-15)
+            Assert.That(files.Length, Is.GreaterThanOrEqualTo(24));   // sets 1-24 (R103.2); more mock tests may follow
             foreach (var f in files)
             {
                 var set = TheorySetDef.FromJson(File.ReadAllText(f));

@@ -72,6 +72,7 @@ namespace LToLocal.Game
         {
             ApplyConditions("day", "dry", 1000);   // back to normal light after a night or fog clip
             _hazScroll = Vector2.zero;
+            _hzPopup = false;   // OpenHazardClips turns the first-time pop-up on after this
             SetMode(Mode.HazardMenu);
         }
 

@@ -191,7 +191,7 @@ namespace LToLocal.Game
             y += testRows * (rowH + gap);
             if (HazardClips.Count > 0)
             {
-                if (TqMenuRow(new Rect(0, y, w - 24, rowH), "▶", new Color(0.85f, 0.25f, 0.3f), "Hazard awareness practice", $"{HazardClips.Count} clips", "", false, H)) OpenHazardMenu();
+                if (TqMenuRow(new Rect(0, y, w - 24, rowH), "▶", new Color(0.85f, 0.25f, 0.3f), "Hazard awareness practice", $"{HazardClips.Count} clips", "", false, H)) OpenHazardClips();
                 y += rowH + gap;
             }
             if (TopicSets.Count > 0)
@@ -296,7 +296,7 @@ namespace LToLocal.Game
             var t = _theory;
             KitBackground(W, H);
             if (KitTopBar(W, H, "Your result", "trophy", out _)) (_theoryLeave ?? OpenTheoryMenu)();
-            float x = W * 0.05f, w = W * 0.9f, y = H * 0.15f, ph = H * 0.6f;
+            float x = W * 0.05f, w = W * 0.9f, y = H * 0.15f, ph = H * 0.66f;
             var left = new Rect(x, y, w * 0.4f, ph);
             float tfrac = (float)t.Score / Mathf.Max(1, t.Count);
             string thead = (t.Passed ? "Passed. " : "Not passed. ") + ResultHeadline(Mathf.RoundToInt(tfrac * 100f));
@@ -304,25 +304,27 @@ namespace LToLocal.Game
             string why = (t.TimedOut ? "Time ran out. " : "") + $"You needed {t.Set.PassMark}." + (_theoryIsCustom ? "" : $" Best on this test: {TheoryBest(_theorySetNumber)}/{t.Count}.");
             GUI.Label(new Rect(left.x, left.yMax + H * 0.004f, left.width, H * 0.06f), why, KitText(H, 0.022f, new Color(1f, 1f, 1f, 0.8f), false, TextAnchor.UpperCenter, true));
 
-            var right = new Rect(left.xMax + W * 0.016f, y, w - left.width - W * 0.016f, ph);
+            var right = new Rect(left.xMax + W * 0.016f, y, w - left.width - W * 0.016f, H * 0.34f);   // the topics to work on; "what to do next" sits under it
             KitCard(right, H);
-            GUI.Label(new Rect(right.x + 28, right.y + 12, right.width - 56, H * 0.07f), Ui.Get("theory.topics_to_work_on", "Topics to work on"), KitText(H, 0.04f, Color.white, true));
-            float ty = right.y + H * 0.1f; int shown = 0;
+            GUI.Label(new Rect(right.x + 28, right.y + 8, right.width - 56, H * 0.065f), Ui.Get("theory.topics_to_work_on", "Topics to work on"), KitText(H, 0.04f, Color.white, true));
+            float ty = right.y + H * 0.085f; int shown = 0;
             foreach (var tr in t.Topics())
             {
-                if (tr.Wrong == 0 || shown >= 5) break;
+                if (tr.Wrong == 0 || shown >= 3) break;
                 string title = Rules.For(tr.RuleId)?.Title;
                 float frac = tr.Total == 0 ? 0f : (float)tr.Correct / tr.Total;
                 GUI.Label(new Rect(right.x + 28, ty, right.width * 0.62f, H * 0.055f), string.IsNullOrEmpty(title) ? tr.RuleId : title, KitText(H, 0.027f, Color.white, false, TextAnchor.MiddleLeft));
                 GUI.Label(new Rect(right.xMax - 28 - right.width * 0.15f, ty, right.width * 0.15f, H * 0.055f), $"{tr.Correct}/{tr.Total}", KitText(H, 0.027f, TqBad, true, TextAnchor.MiddleRight));
                 Fill(new Rect(right.x + 28, ty + H * 0.052f, right.width - 56, 5f), new Color(1f, 1f, 1f, 0.12f));
                 Fill(new Rect(right.x + 28, ty + H * 0.052f, (right.width - 56) * frac, 5f), frac >= 0.7f ? TqOk : TqGold);
-                ty += H * 0.085f; shown++;
+                ty += H * 0.08f; shown++;
             }
             if (shown == 0) GUI.Label(new Rect(right.x + 28, ty, right.width - 56, H * 0.1f), Ui.Get("theory.nothing_every_answer_was_right", "Nothing. Every answer was right."), KitText(H, 0.03f, TqOk, true, TextAnchor.UpperLeft, true));
 
             float bw = W * 0.28f, bh = H * 0.095f, by = H - bh - H * 0.025f, gap = W * 0.014f;
             bool anyWrong = t.WrongQuestions().Count > 0;
+            DrawResultNext(new Rect(right.x, right.yMax + H * 0.012f, right.width, ph - right.height - H * 0.012f), H, ResultNextText("mock", t.Passed), ResultHelpText(),
+                new (string label, System.Action action)[] { (Ui.Get("result.btn.review_answers", "Review answers"), () => { _theoryWrongIndex = 0; _theoryReviewAll = !anyWrong; SetMode(Mode.TheoryWrong); }) }, ResultHelpButtons());
             if (KitButton(new Rect(x, by, bw, bh), anyWrong ? Ui.Get("theory.see_wrong_answers", "See wrong answers") : "Review all questions", H, false, "search")) { _theoryWrongIndex = 0; _theoryReviewAll = !anyWrong; SetMode(Mode.TheoryWrong); }
             if (KitButton(new Rect(x + bw + gap, by, bw, bh), anyWrong ? Ui.Get("theory.practise_wrong", "Practise wrong ones") : (_theoryIsCustom ? "Another 10" : "Try again"), H, true, "play"))
             {

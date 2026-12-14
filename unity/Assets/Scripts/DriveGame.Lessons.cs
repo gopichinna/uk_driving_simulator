@@ -735,7 +735,7 @@ namespace LToLocal.Game
             KitBackground(W, H);
             if (KitTopBar(W, H, l != null ? l.Title : Ui.Get("lesson.complete", "Lesson complete"), "check", out _)) { LessonSession.End(); OpenLessonMenu(); }
             float x = W * 0.04f, w = W * 0.92f, y = H * 0.16f;
-            var sc = new Rect(x, y, w, H * 0.24f);
+            var sc = new Rect(x, y, w * 0.58f, H * 0.24f);   // "What to do next" takes the right-hand side
             int lpct = _lessonStars >= 3 ? 100 : _lessonStars == 2 ? 80 : _lessonStars == 1 ? 50 : 0;
             DrawResultCard(sc, H, _lessonStars, 3, _lessonStars, ResultHeadline(lpct), Time.unscaledTime - _resultOpenedAt, 3);
             string msg = _lessonStars switch
@@ -745,7 +745,12 @@ namespace LToLocal.Game
                 1 => Ui.Get("lessons.finished_pass_each_drive_within_", "Finished. Pass each drive within its fault limits for 2 stars."),
                 _ => Ui.Get("lessons.not_finished_yet", "Not finished yet."),
             };
-            GUI.Label(new Rect(x, sc.yMax + H * 0.004f, w, H * 0.075f), msg, KitText(H, 0.028f, Color.white, false, TextAnchor.UpperLeft, true));
+            GUI.Label(new Rect(x, sc.yMax + H * 0.004f, sc.width, H * 0.075f), msg, KitText(H, 0.028f, Color.white, false, TextAnchor.UpperLeft, true));
+            bool lessonPass = _lessonStars > 0;
+            var lessonAgain = (Ui.Get("result.btn.try_again", "Try again"), (System.Action)(() => { if (l != null) { LessonSession.Begin(l); SetMode(Mode.LearnCard); } }));
+            var lessonNext = (Ui.Get("result.btn.next_lesson", "Next lesson"), (System.Action)(() => { LessonSession.End(); OpenLessonMenu(); }));
+            DrawResultNext(new Rect(sc.xMax + w * 0.02f, y, w - sc.width - w * 0.02f, sc.height + H * 0.075f), H, ResultNextText("lesson", lessonPass), ResultHelpText(),
+                lessonPass ? new (string label, System.Action action)[] { lessonNext, lessonAgain } : new (string label, System.Action action)[] { lessonAgain }, ResultHelpButtons());
             y += sc.height + H * 0.085f;
             if (l != null && l.Recap.Count > 0)
             {
