@@ -98,6 +98,29 @@
         "maxMinor": 2,
         "maxSerious": 0
       }
+    },
+    {
+      "id": "s4_41_horse_pass_dusk",
+      "course": "town",
+      "anchor": "zebra",
+      "goal": "Pass horses at under 10 mph leaving two metres at dusk.",
+      "rulesJudged": [
+        "GB.VRU.PASS_HORSE",
+        "GB.SPD.OVER_LIMIT"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.35,
+          0.5
+        ],
+        "cyclistShare": 0.15,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "dusk"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
     }
   ],
   "variants": [

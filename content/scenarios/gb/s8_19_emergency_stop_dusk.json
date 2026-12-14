@@ -1,0 +1,25 @@
+{
+  "scenarioFormatVersion": "0.1",
+  "scenarioId": "s8_19_emergency_stop_dusk",
+  "course": "wolverhampton",
+  "anchor": "start",
+  "durationS": 120,
+  "events": [
+    {
+      "type": "traffic_density",
+      "value": 0.35
+    },
+    {
+      "type": "conditions",
+      "timeOfDay": "dusk",
+      "weather": "clear",
+      "visibilityM": 400
+    },
+    {
+      "type": "finish_at",
+      "anchor": "start",
+      "offsetM": 90
+    }
+  ],
+  "difficulty": 2
+}

@@ -70,6 +70,29 @@
         "maxMinor": 2,
         "maxSerious": 0
       }
+    },
+    {
+      "id": "s1_04_stop_sign_dusk",
+      "course": "town",
+      "anchor": "tjunction_north",
+      "goal": "Come to a full stop at the dusk Stop sign line.",
+      "rulesJudged": [
+        "GB.JCT.STOP_SIGN",
+        "GB.JCT.EMERGE_LOOK"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.45,
+          0.6
+        ],
+        "cyclistShare": 0.15,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "dusk"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
     }
   ],
   "recap": [

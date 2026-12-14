@@ -1,0 +1,25 @@
+{
+  "scenarioFormatVersion": "0.1",
+  "scenarioId": "s7_22_wet_gap_dusk",
+  "course": "town",
+  "anchor": "crossroads_signals",
+  "durationS": 120,
+  "events": [
+    {
+      "type": "traffic_density",
+      "value": 0.55
+    },
+    {
+      "type": "conditions",
+      "timeOfDay": "dusk",
+      "weather": "clear",
+      "visibilityM": 400
+    },
+    {
+      "type": "finish_at",
+      "anchor": "crossroads_signals",
+      "offsetM": 90
+    }
+  ],
+  "difficulty": 2
+}

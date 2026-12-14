@@ -71,6 +71,29 @@
         "maxMinor": 2,
         "maxSerious": 0
       }
+    },
+    {
+      "id": "s7_22_wet_gap_dusk",
+      "course": "town",
+      "anchor": "crossroads_signals",
+      "goal": "Keep a four-second wet gap behind dusk town traffic.",
+      "rulesJudged": [
+        "GB.WX.WET_GAP",
+        "GB.GAP.TWO_SECOND"
+      ],
+      "variations": {
+        "trafficDensity": [
+          0.55,
+          0.7
+        ],
+        "cyclistShare": 0.15,
+        "pedestrianIntent": "wait",
+        "timeOfDay": "dusk"
+      },
+      "passCriteria": {
+        "maxMinor": 2,
+        "maxSerious": 0
+      }
     }
   ],
   "recap": [
