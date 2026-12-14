@@ -210,7 +210,7 @@ namespace LToLocal.Game
             float x = W * 0.05f, w = W * 0.9f, y = H * 0.14f;
             var sum = new Rect(x, y, w, H * 0.19f);
             int tpct = possible > 0 ? Mathf.RoundToInt(100f * points / possible) : 0;
-            string thead = (pass ? "Pass: " : "Not yet: ") + ResultHeadline(tpct);
+            string thead = (pass ? Ui.Get("a11y.cue.pass", "Pass") + ": " : Ui.Get("a11y.cue.not_yet", "Not yet") + ": ") + ResultHeadline(tpct);
             y = DrawResultCard(sum, H, points, possible, Mathf.RoundToInt(5f * points / Mathf.Max(1, possible)), thead, Time.unscaledTime - _resultOpenedAt);
             GUI.Label(new Rect(x, y + H * 0.004f, w, H * 0.06f), "Like the real test, you were not told how you did until the end. Tap a clip to practise it with help.", KitText(H, 0.022f, new Color(1f, 1f, 1f, 0.8f), false, TextAnchor.UpperLeft, true));
             y += H * 0.066f;

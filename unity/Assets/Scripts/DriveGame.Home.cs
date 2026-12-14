@@ -148,7 +148,7 @@ namespace LToLocal.Game
                     Add(Ui.Get("hazard.hub.practise_clips.title", "Practise clips"), Ui.Get("hazard.hub.practise_clips.subtitle", $"{HazardClips.Count} practice clips, with a hint if you need one"), OpenHazardClips);
                     Add(Ui.Get("hazard.hub.mock_test.title", "Mock hazard test"), Ui.Get("hazard.hub.mock_test.subtitle", "14 clips, 15 hazards, pass mark 44 out of 75."), () => { if (Ent.CanTakeHazardTest) StartHazardTest(); else OpenPaywall(); }, !Ent.CanTakeHazardTest);
                     Add(Ui.Get("hazard.hub.progress.title", "Progress monitor"), Ui.Get("hazard.hub.progress.subtitle", "Track your average score and clips you have mastered."), OpenMyProgress);
-                    Add(Ui.Get("hazard.hub.advice.title", "Advice and information"), Ui.Get("hazard.hub.advice.subtitle", "Read official scoring rules and common mistakes to avoid."), OpenHazardAdvice);
+                    Add(Ui.Get("hazard.hub.advice_short", "Advice and info"), Ui.Get("hazard.hub.advice.subtitle", "Read official scoring rules and common mistakes to avoid."), OpenHazardAdvice);
                     Add("History", "Your tests in the last 30 days", OpenHistory);
                     break;
                 case "code":

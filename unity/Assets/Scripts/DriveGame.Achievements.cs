@@ -83,7 +83,7 @@ namespace LToLocal.Game
                 _achShowing = _achToasts.Dequeue(); _achUntil = Time.time + 5f;
             }
             Styles(H);
-            var r = new Rect(W * 0.3f, H * 0.015f, W * 0.4f, H * 0.12f);
+            var r = new Rect(W * 0.3f, H * 0.13f, W * 0.4f, H * 0.12f);   // below the top bar
             Fill(r, new Color(0.1f, 0.25f, 0.12f, 0.92f));
             var icon = AchIcon(_achShowing);
             if (icon != null) GUI.DrawTexture(new Rect(r.x + 6, r.y + 6, r.height - 12, r.height - 12), icon, ScaleMode.ScaleToFit);

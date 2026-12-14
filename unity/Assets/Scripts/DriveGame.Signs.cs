@@ -49,12 +49,14 @@ namespace LToLocal.Game
         private void OpenSigns()
         {
             _signsScroll = Vector2.zero;
+            _signStudyView = false;
             SetMode(Mode.SignsHome);
         }
 
         private void OpenSignList(string title, List<SignInfo> list)
         {
             _signGroupTitle = title;
+            _studyGroup = null;
             _signList = list;
             _signListScroll = Vector2.zero;
             SetMode(Mode.SignList);

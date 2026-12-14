@@ -395,6 +395,7 @@ namespace LToLocal.Game
                     Pic(badge, UiArt.Disc((int)d, st == 0 ? new Color(1f, 1f, 1f, 0.2f) : TqColour(st)));
                     GUI.Label(badge, ((char)('A' + i)).ToString(), KitText(H, 0.032f, st == 0 ? Color.white : Navy, true, TextAnchor.MiddleCenter));
                     if (st == 2) KitIcon(new Rect(cell.xMax - H * 0.07f, cell.y + H * 0.012f, H * 0.055f, H * 0.055f), "check", TqOk);
+                    else if (st == 3) GUI.Label(new Rect(cell.xMax - cw * 0.4f - H * 0.015f, cell.y + H * 0.012f, cw * 0.4f, H * 0.05f), QuizCue(3), KitText(H, 0.022f, TqColour(st), true, TextAnchor.MiddleRight));
                     if (!answered && GUI.Button(cell, GUIContent.none, GUIStyle.none)) { p.Answer(i); SavePractice(); }
                 }
                 y += ((count + 1) / 2) * (cellH + gap * 0.6f);
@@ -406,7 +407,7 @@ namespace LToLocal.Game
                 {
                     var row = new Rect(x, y, w, rowH);
                     int st = StateOf(i);
-                    string tag = st == 2 ? " " : st == 3 ? Ui.Get("theory.practice.your_answer", "Your answer") : "";   // a blank tag keeps room for the tick
+                    string tag = st == 2 ? " " : st == 3 ? QuizCue(3) : "";   // a blank tag keeps room for the tick
                     if (TqOptionRow(row, i, q.Options[i], st, tag, H) && !answered) { p.Answer(i); SavePractice(); }
                     if (st == 2) KitIcon(new Rect(row.xMax - rowH * 0.85f, row.y + rowH * 0.2f, rowH * 0.6f, rowH * 0.6f), "check", TqOk);
                     y += rowH + gap;

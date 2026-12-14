@@ -37,6 +37,7 @@ namespace LToLocal.Game
         private void DrawSignsHome(float W, float H)
         {
             KitBackground(W, H);
+            if (_signStudyView) { DrawStudyPath(W, H); return; }
             if (KitTopBar(W, H, "Signs and markings", "triangle", out _)) OpenCategory("signs");
             float x = W * 0.05f, w = W * 0.9f;
             var cat = Signs;
@@ -44,6 +45,7 @@ namespace LToLocal.Game
             SearchBox(new Rect(x, H * 0.14f, w, H * 0.085f), H, ref _signSearch, $"Search {cat.Signs.Count} signs by name", () => { if (_signSearch.Trim().Length > 0) OpenSignList($"Search: {_signSearch.Trim()}", SearchableSigns(cat, _signSearch), -1); });
 
             var rows = new List<(string title, string sub, string lead, Color col, System.Func<List<SignInfo>> list, bool locked, int index, System.Action custom)>();
+            if (StudyPath.Count > 0) rows.Add(("Study path", $"{StudyPath.Count} groups, in order", "▶", new Color(0.85f, 0.6f, 0.15f), null, false, -1, () => { _signStudyView = true; _signsScroll = Vector2.zero; }));
             if (SignDrives.Count > 0) rows.Add(("Sign drives", $"{SignDrives.Count} short drives on real roads", "▶", new Color(0.15f, 0.65f, 0.4f), null, false, -1, () => OpenSignDrives(() => SetMode(Mode.SignsHome))));
             var lookalikes = cat.Signs.Where(sg => sg.ConfusedWith.Count > 0).ToList();
             if (lookalikes.Count >= 4) rows.Add(("Look-alike signs", $"{lookalikes.Count} signs easy to mix up", "≈", new Color(0.85f, 0.3f, 0.35f), () => lookalikes, !Ent.Everything, -1, null));
@@ -102,7 +104,8 @@ namespace LToLocal.Game
             GUI.EndScrollView();
             float bh = H * 0.095f, by = H - bh - H * 0.025f, bw = W * 0.26f;
             if (KitButton(new Rect(x, by, bw, bh), Ui.Get("nav.back", "Back"), H, false, "back")) SetMode(Mode.SignsHome);
-            if (_signList.Count >= 4 && KitButton(new Rect(x + w - bw * 1.2f, by, bw * 1.2f, bh), "Quiz these signs", H, true, "play")) StartSignQuiz(_signList);
+            if (_studyGroup != null && _studyGroup.Quiz.Count > 0) { if (KitButton(new Rect(x + w - bw * 1.2f, by, bw * 1.2f, bh), "Quiz this group", H, true, "play")) StartStudyQuiz(_studyGroup); }
+            else if (_signList.Count >= 4 && KitButton(new Rect(x + w - bw * 1.2f, by, bw * 1.2f, bh), "Quiz these signs", H, true, "play")) StartSignQuiz(_signList);
         }
 
         // ---------------- one sign ----------------

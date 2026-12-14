@@ -124,6 +124,7 @@ namespace LToLocal.EditorTools
                 ("../content/countries/gb/stopping_distances.json", "stopping_distances.json"),
                 ("../content/puzzles/who_goes_first.json", "who_goes_first.json"),
                 ("../content/countries/gb/sign_order.json", "sign_order.json"),
+                ("../content/countries/gb/sign_study_path.json", "sign_study_path.json"),
                 ("../content/countries/gb/glossary.json", "glossary.json"),   // optional until the content exists
                 ("../content/audio/voice/en/manifest.json", "voice_manifest.json"),   // the words of every voice line, for subtitles
                 ("../content/virtual_test/test_centre_starts.json", "test_centre_starts.json"),

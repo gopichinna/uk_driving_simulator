@@ -24,8 +24,12 @@ namespace LToLocal.Game
         private Color TqColour(int state) => state == 2 ? TqOk : state == 3 ? TqBad : state == 1 ? TqPick : new Color(1f, 1f, 1f, 0.85f);
 
         /// <summary>One answer as a row: a lettered badge, the words, and (after a learning quiz) "Right answer" or "Your answer". Returns true when tapped.</summary>
+        /// <summary>A word that says "right" or "wrong" so an answer never depends on green and red alone (empty for an unmarked answer).</summary>
+        private static string QuizCue(int state) => state == 2 ? Ui.Get("a11y.cue.quiz_correct", "[Correct]") : state == 3 ? Ui.Get("a11y.cue.quiz_wrong", "[Wrong]") : "";
+
         private bool TqOptionRow(Rect r, int i, string text, int state, string tag, float H)
         {
+            if (tag.Length == 0) tag = QuizCue(state);   // a blank tag (one space) is kept blank: the practice screen draws a tick there
             TqCard(r, state, H);
             float d = r.height * 0.58f;
             var badge = new Rect(r.x + r.height * 0.2f, r.y + (r.height - d) / 2f, d, d);
@@ -104,6 +108,7 @@ namespace LToLocal.Game
                     Pic(badge, UiArt.Disc((int)d, st == 0 ? new Color(1f, 1f, 1f, 0.2f) : TqColour(st)));
                     GUI.Label(badge, ((char)('A' + i)).ToString(), KitText(H, 0.032f, st == 0 ? Color.white : Navy, true, TextAnchor.MiddleCenter));
                     string tag = TagOf(i);
+                    if (tag.Length == 0) tag = QuizCue(st);
                     if (tag.Length > 0) GUI.Label(new Rect(cell.xMax - cw * 0.4f - H * 0.015f, cell.y + H * 0.012f, cw * 0.4f, H * 0.05f), tag, KitText(H, 0.022f, TqColour(st), true, TextAnchor.MiddleRight));
                     if (clickable && GUI.Button(cell, GUIContent.none, GUIStyle.none)) t.Choose(i);
                 }
@@ -299,7 +304,7 @@ namespace LToLocal.Game
             float x = W * 0.05f, w = W * 0.9f, y = H * 0.15f, ph = H * 0.66f;
             var left = new Rect(x, y, w * 0.4f, ph);
             float tfrac = (float)t.Score / Mathf.Max(1, t.Count);
-            string thead = (t.Passed ? "Passed. " : "Not passed. ") + ResultHeadline(Mathf.RoundToInt(tfrac * 100f));
+            string thead = (t.Passed ? Ui.Get("a11y.cue.pass", "Pass") + ". " : Ui.Get("a11y.cue.not_yet", "Not yet") + ". ") + ResultHeadline(Mathf.RoundToInt(tfrac * 100f));
             DrawResultCard(left, H, t.Score, t.Count, Mathf.RoundToInt(tfrac * 5f), thead, Time.unscaledTime - _resultOpenedAt);
             string why = (t.TimedOut ? "Time ran out. " : "") + $"You needed {t.Set.PassMark}." + (_theoryIsCustom ? "" : $" Best on this test: {TheoryBest(_theorySetNumber)}/{t.Count}.");
             GUI.Label(new Rect(left.x, left.yMax + H * 0.004f, left.width, H * 0.06f), why, KitText(H, 0.022f, new Color(1f, 1f, 1f, 0.8f), false, TextAnchor.UpperCenter, true));

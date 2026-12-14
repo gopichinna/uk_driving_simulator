@@ -473,7 +473,7 @@ namespace LToLocal.Game
                 var pr = new Rect(r.xMax - rowH * 0.85f, r.y + rowH * 0.15f, rowH * 0.7f, rowH * 0.7f);
                 if (paid) { var fl = new Rect(r.xMax - cw * 0.13f, r.y + rowH * 0.2f, cw * 0.115f, rowH * 0.6f); Pic(fl, UiArt.Tile((int)fl.width, (int)fl.height, new Color(0.5f, 0.42f, 0.9f), new Color(0.38f, 0.32f, 0.75f), fl.height * 0.45f)); GUI.Label(fl, "Full Licence", KitText(H, 0.022f, Color.white, true, TextAnchor.MiddleCenter)); }
                 else if (open) KitPlay(pr, new Color(0.1f, 0.78f, 0.7f));
-                else KitIcon(new Rect(pr.x + pr.width * 0.15f, pr.y + pr.height * 0.15f, pr.width * 0.7f, pr.height * 0.7f), "lock", new Color(1f, 1f, 1f, 0.45f));
+                else KitIcon(new Rect(pr.x + pr.width * 0.15f, pr.y + pr.height * 0.15f, pr.width * 0.7f, pr.height * 0.7f), "lock", new Color(1f, 1f, 1f, 0.72f));
                 if ((open || paid) && GUI.Button(r, GUIContent.none, GUIStyle.none) && !_scrollBlock)
                 {
                     if (paid) OpenPaywall();
@@ -707,7 +707,7 @@ namespace LToLocal.Game
                 Pic(br, UiArt.Disc((int)badge, new Color(1f, 1f, 1f, 0.16f)));
                 GUI.Label(br, ((char)('A' + i)).ToString(), KitText(H, 0.032f, Color.white, true, TextAnchor.MiddleCenter));
                 GUI.Label(new Rect(br.xMax + 20, r.y, r.width - badge - 140, r.height), q.Options[i], KitText(H, 0.032f, Color.white, false, TextAnchor.MiddleLeft, true));
-                if (answered && (isRight || isPick)) GUI.Label(new Rect(r.xMax - 180, r.y, 160, r.height), isRight ? "Right answer" : "Your answer", KitText(H, 0.026f, isRight ? new Color(0.6f, 1f, 0.7f) : new Color(1f, 0.7f, 0.65f), true, TextAnchor.MiddleRight));
+                if (answered && (isRight || isPick)) GUI.Label(new Rect(r.xMax - 180, r.y, 160, r.height), isRight ? Ui.Get("a11y.cue.quiz_correct", "[Correct]") : Ui.Get("a11y.cue.quiz_wrong", "[Wrong]"), KitText(H, 0.026f, isRight ? new Color(0.6f, 1f, 0.7f) : new Color(1f, 0.7f, 0.65f), true, TextAnchor.MiddleRight));
                 if (!answered && GUI.Button(r, GUIContent.none, GUIStyle.none)) { _quizChoice = i; if (isRight) _quizCorrect++; }
                 y += H * 0.105f;
             }
@@ -768,7 +768,6 @@ namespace LToLocal.Game
                 }
             }
             float bh = H * 0.095f, by = H - bh - H * 0.025f;
-            if (KitButton(new Rect(x, by, W * 0.24f, bh), Ui.Get("lesson.retry", "Try again"), H, false, "play") && l != null) { LessonSession.Begin(l); SetMode(Mode.LearnCard); }
             if (KitButton(new Rect(W - x - W * 0.32f, by, W * 0.32f, bh), Ui.Get("nav.back_to_lessons", "Back to lessons"), H, true, "back")) { LessonSession.End(); OpenLessonMenu(); }
         }
     }
