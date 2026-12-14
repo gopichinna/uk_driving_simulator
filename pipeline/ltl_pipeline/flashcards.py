@@ -198,6 +198,16 @@ CARDS_BY_RULE: dict[str, list[tuple[str, str, str]]] = {
         ("What do flashing amber lights under a school sign mean?", "Children are crossing or a patrol is operating; slow down. (Rule 208)", "208"),
         ("Must you stop for a school crossing patrol holding a Stop sign?", "Yes, you must stop until everyone is off the road. (Rule 210)", "210"),
     ],
+    "GB.VRU.PASS_HORSE": [
+        ("How fast should you pass a horse?", "At 10 mph or less. (Rule 215)", "215"),
+        ("How much room should you leave when passing a horse?", "At least 2 metres. (Rule 215)", "215"),
+        ("May you sound your horn or rev your engine near a horse?", "No. It can frighten the horse. (Rule 215)", "215"),
+    ],
+    "GB.CALM.SPEED_HUMPS": [
+        ("What should you do as you approach a speed hump?", "Slow down before it. (Rule 153)", "153"),
+        ("Why are speed humps built in a street?", "To slow traffic near homes and schools. (Rule 153)", "153"),
+        ("May you speed up between speed humps?", "No. Keep your speed down along the whole street. (Rule 153)", "153"),
+    ],
     "GB.TEST.EMERGENCY_STOP": [
         ("What is your first goal when asked to do an emergency stop?", "Brake firmly right away and keep straight in your lane. (Rule 126)", "126"),
         ("What is the Highway Code dry stopping distance at 30 mph?", "23 metres: 9 m thinking plus 14 m braking. (Rule 126)", "126"),

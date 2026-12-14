@@ -12,15 +12,15 @@ Maps all 307 numbered Highway Code rules (`content/countries/gb/hc_rules.json`) 
 | Rules for cyclists (59 to 82) | 24 | 0 | 0 | 12 | 12 | 0 | 0 | 5 -> 19 | low |
 | Rules for motorcyclists (83 to 88) | 6 | 0 | 1 | 0 | 5 | 1 | 0 | 1 -> 1 | low |
 | Rules for drivers and motorcyclists (89 to 102) | 14 | 0 | 10 | 4 | 0 | 7 | 1 | 2 -> 36 | high |
-| General rules, techniques and advice for all drivers and riders (103 to 158) | 56 | 7 | 23 | 26 | 0 | 12 | 15 | 563 -> 639 | high |
+| General rules, techniques and advice for all drivers and riders (103 to 158) | 56 | 8 | 23 | 25 | 0 | 12 | 15 | 563 -> 639 | high |
 | Using the road (159 to 203) | 45 | 18 | 19 | 8 | 0 | 19 | 18 | 469 -> 509 | high |
-| Road users requiring extra care (204 to 225) | 22 | 1 | 14 | 7 | 0 | 5 | 11 | 106 -> 122 | high |
+| Road users requiring extra care (204 to 225) | 22 | 2 | 13 | 7 | 0 | 5 | 11 | 106 -> 122 | high |
 | Driving in adverse weather conditions (226 to 237) | 12 | 0 | 11 | 1 | 0 | 5 | 5 | 45 -> 51 | high |
 | Waiting and parking (238 to 252) | 15 | 1 | 6 | 8 | 0 | 6 | 3 | 58 -> 90 | low |
 | Motorways (253 to 274) | 22 | 0 | 15 | 7 | 0 | 0 | 7 | 107 -> 129 | high |
 | Breakdowns and incidents (275 to 287) | 13 | 0 | 8 | 5 | 0 | 5 | 1 | 10 -> 34 | high |
 | Road works, level crossings and tramways (288 to 307) | 20 | 0 | 10 | 10 | 0 | 5 | 6 | 85 -> 109 | high |
-| **Total** | **307** | **27** | **133** | **97** | **50** | **75** | **70** | **1533 -> 1839** | — |
+| **Total** | **307** | **29** | **132** | **96** | **50** | **75** | **70** | **1533 -> 1839** | — |
 
 ## Rules that cannot be taught by driving in this game
 
@@ -190,7 +190,7 @@ The 3D driving simulator judges live road-craft (speed, lane choice, signals, fo
 | 150 | taught | safety_and_your_vehicle | GB.DRV.ASSIST_SYSTEMS | — | — | — | — | 0 -> 2 |
 | 151 | theory_only | hazard_awareness | — | — | — | — | — | 0 -> 2 |
 | 152 | theory_only | hazard_awareness | — | — | — | — | — | 0 -> 2 |
-| 153 | theory_only | hazard_awareness | — | — | — | — | — | 0 -> 2 |
+| 153 | driven | hazard_awareness | GB.CALM.SPEED_HUMPS | — | — | — | — | 0 -> 2 |
 | 154 | taught | hazard_awareness | GB.RUR.COUNTRY_BENDS | — | — | — | — | 18 -> 18 |
 | 155 | taught | rules_of_the_road | GB.RUR.SINGLE_TRACK | — | — | — | GB.SIGN.STEEP_HILL_DOWN, GB.SIGN.STEEP_HILL_UP | 21 -> 21 |
 | 156 | taught | rules_of_the_road | GB.RUR.SINGLE_TRACK | — | — | — | GB.SIGN.PASSING_PLACE_AHEAD, GB.SIGN.PASSING_PLACE_WHITE, GB.SIGN.SINGLE_TRACK_ROAD | 17 -> 17 |
@@ -222,7 +222,7 @@ The 3D driving simulator judges live road-craft (speed, lane choice, signals, fo
 | 182 | driven | rules_of_the_road | GB.JCT.TURN_NEAR | — | — | GB.JCT.TURN_NEAR | — | 10 -> 10 |
 | 183 | driven | rules_of_the_road | GB.JCT.TURN_NEAR | — | — | GB.JCT.TURN_NEAR | — | 9 -> 9 |
 | 184 | taught | rules_of_the_road | — | — | — | — | GB.SIGN.ROUNDABOUT_AHEAD | 4 -> 4 |
-| 185 | driven | rules_of_the_road | GB.RBT.GIVE_WAY_RIGHT, GB.RBT.WRONG_WAY | — | — | GB.RBT.GIVE_WAY_RIGHT, GB.RBT.WRONG_WAY | — | 22 -> 22 |
+| 185 | driven | rules_of_the_road | GB.RBT.GIVE_WAY, GB.RBT.GIVE_WAY_RIGHT, GB.RBT.WRONG_WAY | — | — | GB.RBT.GIVE_WAY_RIGHT, GB.RBT.WRONG_WAY | — | 22 -> 22 |
 | 186 | driven | rules_of_the_road | GB.RBT.APPROACH_LANE, GB.RBT.CYCLISTS, GB.RBT.SIGNAL_APPROACH, GB.RBT.SIGNAL_EXIT, GB.RBT.STAY_IN_LANE, GB.RBT.WRONG_WAY | — | — | GB.RBT.APPROACH_LANE, GB.RBT.STAY_IN_LANE, GB.RBT.SIGNAL_APPROACH... | GB.SIGN.ROUNDABOUT_MAP_GREEN, GB.SIGN.ROUNDABOUT_MAP_WHITE | 25 -> 25 |
 | 187 | taught | vulnerable_road_users | GB.RBT.CYCLISTS, GB.RBT.LONG_VEHICLES | — | — | — | — | 4 -> 4 |
 | 188 | driven | rules_of_the_road | GB.RBT.MINI | — | — | GB.RBT.MINI | GB.SIGN.MINI_ROUNDABOUT_MARKING, GB.SIGN.MINI_ROUNDABOUT_ORDER, GB.SIGN.MINI_ROUNDABOUT_WARNING | 17 -> 17 |
@@ -252,7 +252,7 @@ The 3D driving simulator judges live road-craft (speed, lane choice, signals, fo
 | 212 | taught | vulnerable_road_users | — | — | — | — | GB.SIGN.CYCLE_ROUTE_AHEAD | 2 -> 2 |
 | 213 | taught | vulnerable_road_users | GB.HAZ.CYCLIST_PASS_PARKED | — | — | GB.HAZ.CYCLIST_PASS_PARKED | — | 0 -> 2 |
 | 214 | taught | vulnerable_road_users | — | — | — | — | GB.SIGN.CATTLE_CROSSING, GB.SIGN.HORSES_PONIES, GB.SIGN.SHEEP_CROSSING... | 9 -> 9 |
-| 215 | taught | vulnerable_road_users | GB.VRU.PASS_HORSE | — | — | kc_ani_passing_horses | GB.SIGN.ACCOMPANIED_HORSES | 12 -> 12 |
+| 215 | driven | vulnerable_road_users | GB.VRU.PASS_HORSE | — | — | kc_ani_passing_horses | GB.SIGN.ACCOMPANIED_HORSES | 12 -> 12 |
 | 216 | theory_only | attitude | — | — | — | — | — | 0 -> 2 |
 | 217 | theory_only | attitude | — | — | — | — | — | 0 -> 2 |
 | 218 | theory_only | vulnerable_road_users | — | — | — | — | — | 0 -> 2 |

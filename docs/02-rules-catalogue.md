@@ -61,10 +61,10 @@ Where the Highway Code gives words rather than a number ("low speed", "drive ver
 
 | Rule | Code wording | Game threshold (where set) | Why |
 |---|---|---|---|
-| GB.VRU.PASS_PEDESTRIAN | Rule 163: pass "at a low speed", at least 2 m away | Over 20 mph past someone in the road → D; over 30 mph → dangerous (`PedestrianPassingRule.SlowMph` / `DangerousMph`). The 2 m gap is the Code's own figure | 20 mph is a measurable stand-in for a low speed in a 30 mph street |
-| GB.SCH.SLOW | Rule 208: "drive very slowly" when the amber lights flash | Over 20 mph for 1.5 s in the school zone → D; S with people within 15 m (`SchoolSlowRule.LimitMph`) | Matches the common 20 mph school-street limit, so it is reachable and fair |
-| GB.RBT.MINI | Rule 188: approach as a normal roundabout; little room | Arriving over 20 mph with traffic within 25 m → D (`MiniRoundaboutRule.ApproachMph`) | Stand-in for a slow approach where there is little room |
-| GB.GAP.TWO_SECOND | Rule 126: two seconds "on high-speed roads" | Gap judged only at 20 mph and above (15 mph and 4 s for GB.WX.WET_GAP) (`FollowingDistanceRule.MinSpeedMph`) | Below this, queues are about stopping distance, not time; the earlier 40 mph cut-off missed most town driving |
+| `GB.VRU.PASS_PEDESTRIAN` | Rule 163: pass "at a low speed", at least 2 m away | Over 20 mph past someone in the road → D; over 30 mph → dangerous (`PedestrianPassingRule.SlowMph` / `DangerousMph`). The 2 m gap is the Code's own figure | 20 mph is a measurable stand-in for a low speed in a 30 mph street |
+| `GB.SCH.SLOW` | Rule 208: "drive very slowly" when the amber lights flash | Over 20 mph for 1.5 s in the school zone → D; S with people within 15 m (`SchoolSlowRule.LimitMph`) | Matches the common 20 mph school-street limit, so it is reachable and fair |
+| `GB.RBT.MINI` | Rule 188: approach as a normal roundabout; little room | Arriving over 20 mph with traffic within 25 m → D (`MiniRoundaboutRule.ApproachMph`) | Stand-in for a slow approach where there is little room |
+| `GB.GAP.TWO_SECOND` | Rule 126: two seconds "on high-speed roads" | Gap judged only at 20 mph and above (15 mph and 4 s for GB.WX.WET_GAP) (`FollowingDistanceRule.MinSpeedMph`) | Below this, queues are about stopping distance, not time; the earlier 40 mph cut-off missed most town driving |
 
 ## 2. Catalogue
 
