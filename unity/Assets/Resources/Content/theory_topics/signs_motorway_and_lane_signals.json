@@ -6,7 +6,7 @@
     {
       "id": "sign_mwy_red_x_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Motorway Red X: lane closed) mean?",
+      "question": "What does this traffic light signals sign or marking mean? (#194)",
       "image": "content/countries/gb/signs/mwy_red_x.png",
       "options": [
         "This lane is closing ahead; move across in the arrow direction.",
@@ -52,7 +52,7 @@
     {
       "id": "sign_mwy_amber_flash_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Flashing amber lights on motorway) mean?",
+      "question": "What does this traffic light signals sign or marking mean? (#195)",
       "image": "content/countries/gb/signs/mwy_amber_flash.png",
       "options": [
         "A red cross above a lane means the lane is closed.",
@@ -98,7 +98,7 @@
     {
       "id": "sign_mwy_matrix_speed_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Matrix advisory speed limit) mean?",
+      "question": "What does this traffic light signals sign or marking mean? (#196)",
       "image": "content/countries/gb/signs/mwy_matrix_speed.png",
       "options": [
         "Number inside a red ring is a legally enforced motorway speed limit.",
@@ -146,7 +146,7 @@
     {
       "id": "sign_mwy_matrix_change_lane_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Matrix lane-change arrow) mean?",
+      "question": "What does this traffic light signals sign or marking mean? (#197)",
       "image": "content/countries/gb/signs/mwy_matrix_change_lane.png",
       "options": [
         "This lane is closing ahead; move across in the arrow direction.",
@@ -194,7 +194,7 @@
     {
       "id": "sign_mwy_matrix_end_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Motorway restriction ends (END)) mean?",
+      "question": "What does this traffic light signals sign or marking mean? (#198)",
       "image": "content/countries/gb/signs/mwy_matrix_end.png",
       "options": [
         "National speed limit applies: 60 mph single carriageway, 70 mph dual carriageway.",
@@ -242,7 +242,7 @@
     {
       "id": "sign_wig_wag_red_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Wig-wag flashing red lights) mean?",
+      "question": "What does this traffic light signals sign or marking mean? (#199)",
       "image": "content/countries/gb/signs/wig_wag_red.png",
       "options": [
         "Twin red lights flash after a steady amber light at a crossing.",
@@ -288,7 +288,7 @@
     {
       "id": "sign_lane_open_green_arrow_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Green downward arrow: lane open) mean?",
+      "question": "What does this traffic light signals sign or marking mean? (#200)",
       "image": "content/countries/gb/signs/lane_open_green_arrow.png",
       "options": [
         "The lane beneath this green arrow is open to traffic.",
@@ -334,7 +334,7 @@
     {
       "id": "sign_lane_move_white_diagonal_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (White diagonal arrow: move lane) mean?",
+      "question": "What does this traffic light signals sign or marking mean? (#201)",
       "image": "content/countries/gb/signs/lane_move_white_diagonal.png",
       "options": [
         "A red cross above a lane means the lane is closed.",
@@ -382,7 +382,7 @@
     {
       "id": "sign_smart_mwy_variable_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Mandatory variable speed limit) mean?",
+      "question": "What does this traffic light signals sign or marking mean? (#202)",
       "image": "content/countries/gb/signs/smart_mwy_variable.png",
       "options": [
         "Advises the maximum safe speed (without a red ring) due to a hazard.",
@@ -430,7 +430,7 @@
     {
       "id": "sign_mwy_fog_ice_matrix_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Motorway fog or ice matrix warning) mean?",
+      "question": "What does this traffic light signals sign or marking mean? (#203)",
       "image": "content/countries/gb/signs/mwy_fog_ice_matrix.png",
       "options": [
         "Warns of a hazard or slow traffic ahead on the motorway.",
@@ -473,6 +473,46 @@
       ],
       "hcRule": "Rule 234",
       "difficulty": 2,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_mwy_red_x_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this traffic light signals sign? (#204)",
+      "image": "content/countries/gb/signs/mwy_red_x.png",
+      "options": [
+        "Leave that lane safely. Never pass under Red X.",
+        "Check mirrors and move into the adjacent lane early.",
+        "You may drive in this lane at the normal or displayed limit.",
+        "Slow down and watch for queues, debris, or closed lanes."
+      ],
+      "answer": 0,
+      "reason": "Rule 258: Leave that lane safely. Never pass under Red X.",
+      "ruleIds": [
+        "GB.MWY.RED_X"
+      ],
+      "hcRule": "Rule 258",
+      "difficulty": 1,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_mwy_amber_flash_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this traffic light signals sign? (#205)",
+      "image": "content/countries/gb/signs/mwy_amber_flash.png",
+      "options": [
+        "Leave that lane safely. Never pass under Red X.",
+        "Slow down to the speed shown and look out for queues.",
+        "Slow down and watch for queues, debris, or closed lanes.",
+        "Stop smoothly unless stopping would cause a crash."
+      ],
+      "answer": 2,
+      "reason": "Rule 257: Slow down and watch for queues, debris, or closed lanes.",
+      "ruleIds": [
+        "GB.MWY.AMBER_FLASH"
+      ],
+      "hcRule": "Rule 257",
+      "difficulty": 1,
       "topic": "road_and_traffic_signs"
     }
   ]

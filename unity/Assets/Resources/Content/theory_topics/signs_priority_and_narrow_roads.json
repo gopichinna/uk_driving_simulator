@@ -6,7 +6,7 @@
     {
       "id": "sign_weak_bridge_weight_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Weak bridge weight limit) mean?",
+      "question": "What does this regulatory sign or marking mean? (#326)",
       "image": "content/countries/gb/signs/weak_bridge_weight.png",
       "options": [
         "Vehicles heavier than the limit shown must not cross this weak bridge.",
@@ -52,7 +52,7 @@
     {
       "id": "sign_axle_weight_limit_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Axle weight limit) mean?",
+      "question": "What does this regulatory sign or marking mean? (#327)",
       "image": "content/countries/gb/signs/axle_weight_limit.png",
       "options": [
         "Vehicles over 7.5 tonnes maximum gross weight are banned.",
@@ -98,7 +98,7 @@
     {
       "id": "sign_length_limit_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Vehicle length limit) mean?",
+      "question": "What does this regulatory sign or marking mean? (#328)",
       "image": "content/countries/gb/signs/length_limit.png",
       "options": [
         "Vehicles wider than 6 feet 6 inches (including mirrors) must not enter.",
@@ -144,7 +144,7 @@
     {
       "id": "sign_no_trailers_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (No towed trailers) mean?",
+      "question": "What does this regulatory sign or marking mean? (#329)",
       "image": "content/countries/gb/signs/no_trailers.png",
       "options": [
         "Vehicles towing a caravan are not allowed past this sign.",
@@ -190,7 +190,7 @@
     {
       "id": "sign_speed_10_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (10 mph speed limit) mean?",
+      "question": "What does this regulatory sign or marking mean? (#330)",
       "image": "content/countries/gb/signs/speed_10.png",
       "options": [
         "You must not drive faster than 10 mph.",
@@ -236,7 +236,7 @@
     {
       "id": "sign_single_track_road_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Single-track road ahead) mean?",
+      "question": "What does this warning sign or marking mean? (#331)",
       "image": "content/countries/gb/signs/single_track_road.png",
       "options": [
         "Shows a passing place where you can pull in or wait for oncoming traffic.",
@@ -282,7 +282,7 @@
     {
       "id": "sign_passing_place_ahead_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Passing place sign ahead) mean?",
+      "question": "What does this information sign or marking mean? (#332)",
       "image": "content/countries/gb/signs/passing_place_ahead.png",
       "options": [
         "Widened bay on a narrow single-track road for vehicles to pass.",
@@ -328,7 +328,7 @@
     {
       "id": "sign_unsuitable_for_hgv_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Unsuitable for heavy goods vehicles) mean?",
+      "question": "What does this information sign or marking mean? (#333)",
       "image": "content/countries/gb/signs/unsuitable_for_hgv.png",
       "options": [
         "Advisory sign warning that the road is too narrow or weak for HGVs.",
@@ -374,7 +374,7 @@
     {
       "id": "sign_no_through_for_hgv_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (No through route for goods vehicles) mean?",
+      "question": "What does this information sign or marking mean? (#334)",
       "image": "content/countries/gb/signs/no_through_for_hgv.png",
       "options": [
         "Advisory sign warning that the road is too narrow or weak for HGVs.",
@@ -420,7 +420,7 @@
     {
       "id": "sign_end_dual_road_order_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (End of divided highway (single ahead)) mean?",
+      "question": "What does this warning sign or marking mean? (#335)",
       "image": "content/countries/gb/signs/end_dual_road_order.png",
       "options": [
         "The central reservation ends and two-way single-carriageway traffic starts.",
@@ -462,6 +462,46 @@
         "GB.SPD.NATIONAL_LIMIT"
       ],
       "hcRule": "Rule 137",
+      "difficulty": 2,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_weak_bridge_weight_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this regulatory sign? (#336)",
+      "image": "content/countries/gb/signs/weak_bridge_weight.png",
+      "options": [
+        "Check your vehicle weight before crossing the bridge.",
+        "Check your vehicle weight before entering.",
+        "Heavy vehicles must use another route.",
+        "Heavy goods drivers must check axle weights before entering."
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: Check your vehicle weight before crossing the bridge.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs",
+      "difficulty": 2,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_no_trailers_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this regulatory sign? (#337)",
+      "image": "content/countries/gb/signs/no_trailers.png",
+      "options": [
+        "Take an alternative route if towing a caravan.",
+        "Long vans, lorries, or towed trailers must take another route.",
+        "Uncouple or take an alternative route if towing a trailer.",
+        "Check your vehicle weight before entering."
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: Uncouple or take an alternative route if towing a trailer.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs",
       "difficulty": 2,
       "topic": "road_and_traffic_signs"
     }

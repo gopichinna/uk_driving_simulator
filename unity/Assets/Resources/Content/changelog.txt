@@ -2,6 +2,12 @@
 
 Plain-English summary of what changed in each build, newest first.
 
+## 2026-12-08
+- Replaced all 307 road sign pictures with official DfT and vector-drawn PNGs, placed 240 distinct signs across all 8 maps (including M54 J2), and added Look-alike sign practice.
+- Updated the driving screen to one Menu button plus Controls, equal gas/brake pedals with indicators above gas, live roadside sign cards, and the green Done button in stop lessons.
+- Added 150-term Glossary, 42 hazard clips with tap-anywhere buzz and 14-clip Hazard tests, 14-day Today plan, subtitles, vibration, text size, and left-handed controls.
+- **What to try:** Open **Rules -> Glossary**, drive past a sign or stop lesson, or try a **14-clip Hazard test**.
+
 ## 2026-12-06
 - Added all 307 UK road signs in 30 themed groups with 614 picture/meaning quiz questions and 13 sign drives.
 - Added the complete Highway Code browser (307 rules and 8 annexes), 32 knowledge cards, and 111 flash-cards.

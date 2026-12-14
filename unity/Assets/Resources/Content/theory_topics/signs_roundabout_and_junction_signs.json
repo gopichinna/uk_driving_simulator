@@ -6,7 +6,7 @@
     {
       "id": "sign_roundabout_map_green_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Roundabout map sign (primary route)) mean?",
+      "question": "What does this direction and motorway sign or marking mean? (#350)",
       "image": "content/countries/gb/signs/roundabout_map_green.png",
       "options": [
         "White advance sign showing exits around a local roundabout.",
@@ -54,7 +54,7 @@
     {
       "id": "sign_roundabout_map_white_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Roundabout map sign (local route)) mean?",
+      "question": "What does this direction and motorway sign or marking mean? (#351)",
       "image": "content/countries/gb/signs/roundabout_map_white.png",
       "options": [
         "Green advance sign showing all exits around a primary-route roundabout.",
@@ -102,7 +102,7 @@
     {
       "id": "sign_mini_roundabout_warning_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Mini-roundabout ahead (warning)) mean?",
+      "question": "What does this warning sign or marking mean? (#352)",
       "image": "content/countries/gb/signs/mini_roundabout_warning.png",
       "options": [
         "You must pass clockwise around the central marking and give way right.",
@@ -150,7 +150,7 @@
     {
       "id": "sign_sharp_deviation_chevron_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Sharp deviation of route chevron) mean?",
+      "question": "What does this warning sign or marking mean? (#353)",
       "image": "content/countries/gb/signs/sharp_deviation_chevron.png",
       "options": [
         "Reflective red-and-white chevron barrier guiding traffic around works.",
@@ -198,7 +198,7 @@
     {
       "id": "sign_staggered_left_right_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Staggered junction (left then right)) mean?",
+      "question": "What does this warning sign or marking mean? (#354)",
       "image": "content/countries/gb/signs/staggered_left_right.png",
       "options": [
         "Two offset side roads join from opposite sides ahead.",
@@ -246,7 +246,7 @@
     {
       "id": "sign_junction_on_bend_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Side road on a bend ahead) mean?",
+      "question": "What does this warning sign or marking mean? (#355)",
       "image": "content/countries/gb/signs/junction_on_bend.png",
       "options": [
         "The road bends sharply to the right ahead.",
@@ -294,7 +294,7 @@
     {
       "id": "sign_mwy_queues_matrix_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Motorway matrix: Queues Ahead) mean?",
+      "question": "What does this traffic light signals sign or marking mean? (#356)",
       "image": "content/countries/gb/signs/mwy_queues_matrix.png",
       "options": [
         "Overhead matrix warning of stationary queues ahead on the motorway.",
@@ -342,7 +342,7 @@
     {
       "id": "sign_slip_road_merge_sign_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Slip road merge ahead) mean?",
+      "question": "What does this direction and motorway sign or marking mean? (#357)",
       "image": "content/countries/gb/signs/slip_road_merge_sign.png",
       "options": [
         "Traffic from a slip road joins your carriageway from the left.",
@@ -388,7 +388,7 @@
     {
       "id": "sign_lane_closed_t_bar_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Lane closed ahead (red T-bar)) mean?",
+      "question": "What does this road works sign or marking mean? (#358)",
       "image": "content/countries/gb/signs/lane_closed_t_bar.png",
       "options": [
         "One or more lanes close ahead due to road works.",
@@ -434,7 +434,7 @@
     {
       "id": "sign_no_vehicles_except_access_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (No vehicles except for access) mean?",
+      "question": "What does this regulatory sign or marking mean? (#359)",
       "image": "content/countries/gb/signs/no_vehicles_except_access.png",
       "options": [
         "Vehicles are banned except when visiting properties on that street.",
@@ -475,6 +475,48 @@
       ],
       "hcRule": "Traffic signs",
       "difficulty": 2,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_roundabout_map_green_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this direction and motorway sign? (#360)",
+      "image": "content/countries/gb/signs/roundabout_map_green.png",
+      "options": [
+        "Check the diagram early and signal appropriately for your exit.",
+        "Pick your lane on approach based on your exit position.",
+        "Read your destination early and pick the right approach lane.",
+        "Slow down, choose your lane early, and give way right."
+      ],
+      "answer": 1,
+      "reason": "Rule 186: Pick your lane on approach based on your exit position.",
+      "ruleIds": [
+        "GB.RBT.APPROACH_LANE",
+        "GB.RBT.SIGNAL_APPROACH"
+      ],
+      "hcRule": "Rule 186",
+      "difficulty": 1,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_roundabout_map_white_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this direction and motorway sign? (#361)",
+      "image": "content/countries/gb/signs/roundabout_map_white.png",
+      "options": [
+        "Pick your lane on approach based on your exit position.",
+        "Follow white signs for local towns and B-roads.",
+        "Slow down, choose your lane early, and give way right.",
+        "Check the diagram early and signal appropriately for your exit."
+      ],
+      "answer": 3,
+      "reason": "Rule 186: Check the diagram early and signal appropriately for your exit.",
+      "ruleIds": [
+        "GB.RBT.APPROACH_LANE",
+        "GB.RBT.SIGNAL_APPROACH"
+      ],
+      "hcRule": "Rule 186",
+      "difficulty": 1,
       "topic": "road_and_traffic_signs"
     }
   ]

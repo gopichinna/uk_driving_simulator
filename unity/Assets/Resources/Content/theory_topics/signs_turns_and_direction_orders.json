@@ -6,7 +6,7 @@
     {
       "id": "sign_ahead_only_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Ahead only) mean?",
+      "question": "What does this regulatory sign or marking mean? (#23)",
       "image": "content/countries/gb/signs/ahead_only.png",
       "options": [
         "Traffic on this street travels only in the direction of the arrow.",
@@ -52,7 +52,7 @@
     {
       "id": "sign_turn_left_only_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Turn left only) mean?",
+      "question": "What does this regulatory sign or marking mean? (#24)",
       "image": "content/countries/gb/signs/turn_left_only.png",
       "options": [
         "You must turn left at the junction just ahead.",
@@ -100,7 +100,7 @@
     {
       "id": "sign_turn_right_only_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Turn right only) mean?",
+      "question": "What does this regulatory sign or marking mean? (#25)",
       "image": "content/countries/gb/signs/turn_right_only.png",
       "options": [
         "You must turn right at the junction just ahead.",
@@ -148,7 +148,7 @@
     {
       "id": "sign_turn_left_ahead_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Turn left ahead) mean?",
+      "question": "What does this regulatory sign or marking mean? (#26)",
       "image": "content/countries/gb/signs/turn_left_ahead.png",
       "options": [
         "You must turn left in the direction of the arrow.",
@@ -196,7 +196,7 @@
     {
       "id": "sign_turn_right_ahead_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Turn right ahead) mean?",
+      "question": "What does this regulatory sign or marking mean? (#27)",
       "image": "content/countries/gb/signs/turn_right_ahead.png",
       "options": [
         "You must turn right in the direction of the arrow.",
@@ -244,7 +244,7 @@
     {
       "id": "sign_keep_left_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Keep left) mean?",
+      "question": "What does this regulatory sign or marking mean? (#28)",
       "image": "content/countries/gb/signs/keep_left.png",
       "options": [
         "You must pass to the right of this bollard or roadworks.",
@@ -290,7 +290,7 @@
     {
       "id": "sign_keep_right_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Keep right) mean?",
+      "question": "What does this regulatory sign or marking mean? (#29)",
       "image": "content/countries/gb/signs/keep_right.png",
       "options": [
         "You must pass to the left of this bollard or traffic island.",
@@ -336,7 +336,7 @@
     {
       "id": "sign_pass_either_side_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Pass either side) mean?",
+      "question": "What does this regulatory sign or marking mean? (#30)",
       "image": "content/countries/gb/signs/pass_either_side.png",
       "options": [
         "You must pass to the left of this bollard or traffic island.",
@@ -382,7 +382,7 @@
     {
       "id": "sign_mini_roundabout_order_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Mini-roundabout) mean?",
+      "question": "What does this regulatory sign or marking mean? (#31)",
       "image": "content/countries/gb/signs/mini_roundabout_order.png",
       "options": [
         "You are approaching a roundabout.",
@@ -430,7 +430,7 @@
     {
       "id": "sign_one_way_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (One-way traffic) mean?",
+      "question": "What does this information sign or marking mean? (#32)",
       "image": "content/countries/gb/signs/one_way.png",
       "options": [
         "You must drive straight ahead only.",
@@ -470,6 +470,47 @@
         "GB.POS.KEEP_LEFT"
       ],
       "hcRule": "Rule 143",
+      "difficulty": 1,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_ahead_only_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this regulatory sign? (#33)",
+      "image": "content/countries/gb/signs/ahead_only.png",
+      "options": [
+        "Continue straight ahead; do not turn left or right.",
+        "Do not turn round or drive against the arrow.",
+        "Signal left and turn left at this junction.",
+        "Signal right and turn right at this junction."
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: Continue straight ahead; do not turn left or right.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE"
+      ],
+      "hcRule": "Traffic signs",
+      "difficulty": 1,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_turn_left_only_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this regulatory sign? (#34)",
+      "image": "content/countries/gb/signs/turn_left_only.png",
+      "options": [
+        "Move into the left lane and prepare to turn left.",
+        "Signal right and turn right at this junction.",
+        "Signal left and turn left at this junction.",
+        "Keep left of the island or obstruction ahead."
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: Signal left and turn left at this junction.",
+      "ruleIds": [
+        "GB.POS.LANE_FOR_ROUTE",
+        "GB.JCT.TURN_NEAR"
+      ],
+      "hcRule": "Traffic signs",
       "difficulty": 1,
       "topic": "road_and_traffic_signs"
     }

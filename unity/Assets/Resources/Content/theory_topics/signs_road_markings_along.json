@@ -6,7 +6,7 @@
     {
       "id": "sign_centre_line_broken_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Broken white centre line) mean?",
+      "question": "What does this road markings sign or marking mean? (#227)",
       "image": "content/countries/gb/signs/centre_line_broken.png",
       "options": [
         "Short white dashes with long gaps separating opposite lanes.",
@@ -52,7 +52,7 @@
     {
       "id": "sign_hazard_warning_line_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Hazard warning centre line) mean?",
+      "question": "What does this road markings sign or marking mean? (#228)",
       "image": "content/countries/gb/signs/hazard_warning_line.png",
       "options": [
         "Short white dashes with long gaps separating opposite lanes.",
@@ -98,7 +98,7 @@
     {
       "id": "sign_double_white_both_solid_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Double solid white lines) mean?",
+      "question": "What does this road markings sign or marking mean? (#229)",
       "image": "content/countries/gb/signs/double_white_both_solid.png",
       "options": [
         "Solid white line on your side, broken line on the other side.",
@@ -144,7 +144,7 @@
     {
       "id": "sign_double_white_solid_near_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Double white lines: solid nearest you) mean?",
+      "question": "What does this road markings sign or marking mean? (#230)",
       "image": "content/countries/gb/signs/double_white_solid_near.png",
       "options": [
         "Solid white line on your side, broken line on the other side.",
@@ -190,7 +190,7 @@
     {
       "id": "sign_double_white_broken_near_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Double white lines: broken nearest you) mean?",
+      "question": "What does this road markings sign or marking mean? (#231)",
       "image": "content/countries/gb/signs/double_white_broken_near.png",
       "options": [
         "Solid white line on your side, broken line on the other side.",
@@ -236,7 +236,7 @@
     {
       "id": "sign_lane_line_broken_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Broken white lane line) mean?",
+      "question": "What does this road markings sign or marking mean? (#232)",
       "image": "content/countries/gb/signs/lane_line_broken.png",
       "options": [
         "Short white dashes with long gaps separating opposite lanes.",
@@ -284,7 +284,7 @@
     {
       "id": "sign_edge_line_solid_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Solid white edge line) mean?",
+      "question": "What does this road markings sign or marking mean? (#233)",
       "image": "content/countries/gb/signs/edge_line_solid.png",
       "options": [
         "Raised white ribs on motorway edges that vibrate if you drift onto them.",
@@ -330,7 +330,7 @@
     {
       "id": "sign_hatched_broken_border_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Diagonal hatched area (broken border)) mean?",
+      "question": "What does this road markings sign or marking mean? (#234)",
       "image": "content/countries/gb/signs/hatched_broken_border.png",
       "options": [
         "White diagonal stripes inside a broken white border.",
@@ -376,7 +376,7 @@
     {
       "id": "sign_hatched_solid_border_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Diagonal hatched area (solid border)) mean?",
+      "question": "What does this road markings sign or marking mean? (#235)",
       "image": "content/countries/gb/signs/hatched_solid_border.png",
       "options": [
         "White diagonal stripes inside a broken white border.",
@@ -422,7 +422,7 @@
     {
       "id": "sign_chevron_markings_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Chevron markings between traffic streams) mean?",
+      "question": "What does this road markings sign or marking mean? (#236)",
       "image": "content/countries/gb/signs/chevron_markings.png",
       "options": [
         "V-shaped white chevrons separating lanes going in the same direction.",
@@ -470,7 +470,7 @@
     {
       "id": "sign_raised_rib_edge_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Raised rib edge line (rumble strip)) mean?",
+      "question": "What does this road markings sign or marking mean? (#237)",
       "image": "content/countries/gb/signs/raised_rib_edge.png",
       "options": [
         "Continuous white line marking the left or right edge of the road.",
@@ -516,7 +516,7 @@
     {
       "id": "sign_rumble_strips_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Yellow or white rumble strips) mean?",
+      "question": "What does this road markings sign or marking mean? (#238)",
       "image": "content/countries/gb/signs/rumble_strips.png",
       "options": [
         "Raised white ribs on motorway edges that vibrate if you drift onto them.",
@@ -557,6 +557,26 @@
       ],
       "hcRule": "Traffic signs",
       "difficulty": 2,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_centre_line_broken_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this road markings sign? (#239)",
+      "image": "content/countries/gb/signs/centre_line_broken.png",
+      "options": [
+        "Keep to the left; cross only when overtaking or turning safely.",
+        "Do not cross or overtake unless you can see well ahead.",
+        "Stay within your lane; check mirrors and signal before changing.",
+        "You may cross to overtake only if the road ahead is clear."
+      ],
+      "answer": 0,
+      "reason": "Rule 127: Keep to the left; cross only when overtaking or turning safely.",
+      "ruleIds": [
+        "GB.POS.KEEP_LEFT"
+      ],
+      "hcRule": "Rule 127",
+      "difficulty": 1,
       "topic": "road_and_traffic_signs"
     }
   ]

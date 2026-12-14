@@ -38,6 +38,8 @@ namespace LToLocal.EditorTools
         {
             public readonly List<Vector3> V = new List<Vector3>();
             public readonly List<int> T = new List<int>();
+            /// <summary>When set, vertices carry their own UVs (the leaf clumps pick a green by where they sit in the picture).</summary>
+            public List<Vector2>? UV;
 
             public void Strip(IReadOnlyList<Vec2> pts, float width, float y)
             {
@@ -82,7 +84,7 @@ namespace LToLocal.EditorTools
             }
 
             /// <summary>A building: walls plus a flat roof (ear-clipped).</summary>
-            public void Prism(List<Vec2> footprint, float height)
+            public void Prism(List<Vec2> footprint, float height, MeshBuilder? shop = null)
             {
                 var poly = new List<Vec2>(footprint);
                 if (poly.Count > 3 && (poly[0] - poly[poly.Count - 1]).Length < 0.01) poly.RemoveAt(poly.Count - 1);
@@ -91,13 +93,21 @@ namespace LToLocal.EditorTools
                 for (int i = 0; i < poly.Count; i++)
                 {
                     Vec2 a = poly[i], b = poly[(i + 1) % poly.Count];
-                    int s = V.Count;
-                    V.Add(P(a, 0)); V.Add(P(b, 0)); V.Add(P(b, height)); V.Add(P(a, height));
-                    T.AddRange(new[] { s, s + 2, s + 1, s, s + 3, s + 2 });
+                    float split = shop != null && height >= 6f ? 3.3f : 0f;   // a shopfront on the ground floor of the taller buildings
+                    if (split > 0f) shop!.Wall(a, b, 0f, split);
+                    Wall(a, b, split, height);
                 }
                 int roof = V.Count;
                 foreach (var p in poly) V.Add(P(p, height));
                 foreach (var tri in EarClip(poly)) T.AddRange(new[] { roof + tri.a, roof + tri.c, roof + tri.b });
+            }
+
+            /// <summary>One flat wall between two heights, facing outward for a footprint wound anticlockwise.</summary>
+            public void Wall(Vec2 a, Vec2 b, float y0, float y1)
+            {
+                int s = V.Count;
+                V.Add(P(a, y0)); V.Add(P(b, y0)); V.Add(P(b, y1)); V.Add(P(a, y1));
+                T.AddRange(new[] { s, s + 2, s + 1, s, s + 3, s + 2 });
             }
 
             /// <summary>A rectangular block (pole, arm, trunk) between two heights, turned to a heading.</summary>
@@ -110,6 +120,45 @@ namespace LToLocal.EditorTools
                     centre - f * halfLength - l * halfWidth, centre + f * halfLength - l * halfWidth,
                 };
                 Column(poly, y0, y1, null);
+            }
+
+            /// <summary>A lumpy ball (a clump of leaves): a low-poly ellipsoid with the points nudged in and out so no two look alike.</summary>
+            public void Blob(Vec2 centre, float cy, float rx, float ry, float rz, int seed, int tone = 1, int rings = 4, int segs = 7)
+            {
+                var rnd = new System.Random(seed);
+                int s0 = V.Count; Vector3 c = new Vector3((float)centre.X, cy, (float)centre.Z);
+                V.Add(c + new Vector3(0, ry * (0.95f + (float)rnd.NextDouble() * 0.15f), 0));
+                for (int r = 1; r < rings; r++)
+                {
+                    float phi = Mathf.PI * r / rings;
+                    for (int g = 0; g < segs; g++)
+                    {
+                        float th = 2 * Mathf.PI * (g + 0.5f * (r % 2)) / segs, j = 0.82f + (float)rnd.NextDouble() * 0.32f;
+                        V.Add(c + new Vector3(rx * Mathf.Sin(phi) * Mathf.Sin(th) * j, ry * Mathf.Cos(phi) * (0.9f + (float)rnd.NextDouble() * 0.2f), rz * Mathf.Sin(phi) * Mathf.Cos(th) * j));
+                    }
+                }
+                int bottom = V.Count; V.Add(c + new Vector3(0, -ry * 0.9f, 0));
+                var tris = new List<int>();
+                for (int g = 0; g < segs; g++) tris.AddRange(new[] { s0, s0 + 1 + g, s0 + 1 + (g + 1) % segs });
+                for (int r = 0; r < rings - 2; r++)
+                    for (int g = 0; g < segs; g++)
+                    {
+                        int a = s0 + 1 + r * segs + g, b = s0 + 1 + r * segs + (g + 1) % segs, d = a + segs, e = b + segs;
+                        tris.AddRange(new[] { a, d, b, b, d, e });
+                    }
+                int last = s0 + 1 + (rings - 2) * segs;
+                for (int g = 0; g < segs; g++) tris.AddRange(new[] { bottom, last + (g + 1) % segs, last + g });
+                // wind every triangle so it faces outward
+                for (int i = 0; i < tris.Count; i += 3)
+                {
+                    Vector3 p0 = V[tris[i]], p1 = V[tris[i + 1]], p2 = V[tris[i + 2]];
+                    Vector3 nrm = Vector3.Cross(p1 - p0, p2 - p0), mid = (p0 + p1 + p2) / 3f - c;
+                    if (Vector3.Dot(nrm, mid) > 0) { int tmp = tris[i + 1]; tris[i + 1] = tris[i + 2]; tris[i + 2] = tmp; }   // Unity draws clockwise faces
+                    T.Add(tris[i]); T.Add(tris[i + 1]); T.Add(tris[i + 2]);
+                }
+                if (UV != null)
+                    for (int i = s0; i < V.Count; i++)   // the leaf picture has three greens side by side: dark, mid, light
+                        UV.Add(new Vector2(tone / 3f + 0.03f + Mathf.Repeat((V[i].x + V[i].z * 0.7f) * 0.35f, 1f) * 0.27f, Mathf.Repeat(V[i].y * 0.35f, 1f)));
             }
 
             /// <summary>A round column that narrows (a tree's canopy): radius r0 at y0 to r1 at y1, with a flat top.</summary>
@@ -152,6 +201,7 @@ namespace LToLocal.EditorTools
                 var mesh = new Mesh { name = name, indexFormat = IndexFormat.UInt32 };
                 mesh.SetVertices(V);
                 mesh.SetTriangles(T, 0);
+                if (UV != null && UV.Count == V.Count) mesh.SetUVs(0, UV);
                 mesh.RecalculateNormals();
                 mesh.RecalculateBounds();
                 Directory.CreateDirectory(GeneratedDir);
@@ -164,7 +214,8 @@ namespace LToLocal.EditorTools
                 go.AddComponent<MeshRenderer>().sharedMaterial = mat;
             }
 
-            private static Vector3 P(Vec2 p, float y) => new Vector3((float)p.X, y, (float)p.Z);
+            /// <summary>Flat road layers (heights under 10 cm) are lifted three times higher, so footway, road and paint sit 1-4 cm apart. At 1 mm apart they fought for the same depth in the distance and flickered.</summary>
+            private static Vector3 P(Vec2 p, float y) => new Vector3((float)p.X, y < 0.1f ? y * 3f : y, (float)p.Z);
 
             private static double SignedArea(List<Vec2> p)
             {
@@ -453,13 +504,98 @@ namespace LToLocal.EditorTools
             Debug.Log($"[LToLocal] {s_city}: {drawn} lane tapers drawn.");
         }
 
+        /// <summary>A solid line along a lane's edge (offset left of the lane centre by <paramref name="offset"/>; negative = right), without the last and first 12 m where side roads join.</summary>
+        private static void EdgeLine(MeshBuilder into, PathPolyline lane, float offset, float width)
+        {
+            if (lane.Length < 40) return;
+            var pts = new List<Vec2>();
+            for (double d = 12; d <= lane.Length - 12; d += 2.5)
+            {
+                var (p, h) = lane.Sample(d);
+                pts.Add(p + Vec2.FromHeading(h).LeftNormal * offset);
+            }
+            if (pts.Count >= 2) into.Strip(pts, width, 0.024f);
+        }
+
+        private static void PaintTriangle(MeshBuilder into, Vec2 a, Vec2 b, Vec2 c)
+        {
+            double cross = (b.X - a.X) * (c.Z - a.Z) - (b.Z - a.Z) * (c.X - a.X);
+            into.Polygon(cross > 0 ? new List<Vec2> { a, b, c } : new List<Vec2> { a, c, b }, 0.026f);
+        }
+
+        /// <summary>One road arrow at <paramref name="p"/> pointing along <paramref name="f"/>: a shaft with a head ahead, and/or a branch bending left (near) or right (far).</summary>
+        private static void LaneArrowMarking(MeshBuilder into, Vec2 p, Vec2 f, bool ahead, bool near, bool far)
+        {
+            Vec2 l = f.LeftNormal;
+            into.Quad(p - f * 1.6, p + f * 0.35, 0.16f, 0.026f);                                  // the shaft
+            if (ahead) PaintTriangle(into, p + f * 1.35, p + f * 0.35 + l * 0.32, p + f * 0.35 - l * 0.32);
+            foreach (var (on, side) in new[] { (near, 1.0), (far, -1.0) })
+            {
+                if (!on) continue;
+                Vec2 from = p + f * 0.2, to = p + f * 0.85 + l * (side * 0.65);
+                into.Quad(from, to, 0.16f, 0.026f);
+                Vec2 dir = (to - from) * (1.0 / (to - from).Length), side2 = new Vec2(-dir.Z, dir.X);
+                PaintTriangle(into, to + dir * 0.55, to + side2 * 0.3 - dir * 0.05, to - side2 * 0.3 - dir * 0.05);
+            }
+        }
+
+        /// <summary>A yellow box: the outline of the junction (pulled in a little) and diagonal lines across it. Returns false if the junction is too small or too large to be a box.</summary>
+        private static bool YellowBox(MeshBuilder into, List<Vec2> hull)
+        {
+            if (hull.Count < 3) return false;
+            double area = 0; Vec2 c = new Vec2(0, 0);
+            for (int i = 0; i < hull.Count; i++) { var a = hull[i]; var b = hull[(i + 1) % hull.Count]; area += a.X * b.Z - b.X * a.Z; c = c + a; }
+            area = System.Math.Abs(area) / 2; c = c * (1.0 / hull.Count);
+            if (area < 60 || area > 500) return false;
+            var poly = new List<Vec2>();
+            foreach (var v in hull) poly.Add(c + (v - c) * 0.82);
+            var outline = new List<Vec2>(poly) { poly[0] };
+            into.Strip(outline, 0.14f, 0.025f);
+            Vec2 dir = new Vec2(0.7071, 0.7071), nrm = new Vec2(-0.7071, 0.7071);
+            double lo = double.MaxValue, hi = double.MinValue;
+            foreach (var v in poly) { double t = v.X * nrm.X + v.Z * nrm.Z; lo = System.Math.Min(lo, t); hi = System.Math.Max(hi, t); }
+            for (double t = lo + 1.0; t < hi - 0.5; t += 1.3)
+            {
+                double tmin = double.MaxValue, tmax = double.MinValue;
+                for (int i = 0; i < poly.Count; i++)
+                {
+                    Vec2 a = poly[i], b = poly[(i + 1) % poly.Count];
+                    double da = a.X * nrm.X + a.Z * nrm.Z - t, db = b.X * nrm.X + b.Z * nrm.Z - t;
+                    if (da * db > 0 || da == db) continue;
+                    var q = a + (b - a) * (da / (da - db));
+                    double u = q.X * dir.X + q.Z * dir.Z;
+                    tmin = System.Math.Min(tmin, u); tmax = System.Math.Max(tmax, u);
+                }
+                if (tmax - tmin < 0.8) continue;
+                into.Quad(dir * tmin + nrm * t, dir * tmax + nrm * t, 0.12f, 0.025f);
+            }
+            return true;
+        }
+
+        private static readonly Dictionary<MeshBuilder, Dictionary<(int, int), List<(Vec2 p, double h)>>> s_dashes = new Dictionary<MeshBuilder, Dictionary<(int, int), List<(Vec2 p, double h)>>>();
+
         private static void Dashes(MeshBuilder into, List<Vec2> line, double half, double every)
         {
             if (line.Count < 2) return;
             var path = new PathPolyline(line);
+            if (!s_dashes.TryGetValue(into, out var grid)) s_dashes[into] = grid = new Dictionary<(int, int), List<(Vec2 p, double h)>>();
             for (double s = half + 1; s < path.Length - half - 1; s += every)
             {
                 var (p, h) = path.Sample(s);
+                // Two lines that cross (a dash laid over another at a different angle) is the criss-cross seen at junctions and joins between streets: keep the first.
+                bool crosses = false;
+                int cx = (int)System.Math.Floor(p.X / 6), cz = (int)System.Math.Floor(p.Z / 6);
+                for (int dx = -1; dx <= 1 && !crosses; dx++)
+                    for (int dz = -1; dz <= 1 && !crosses; dz++)
+                        if (grid.TryGetValue((cx + dx, cz + dz), out var cell))
+                            foreach (var (q, qh) in cell)
+                            {
+                                if ((q - p).Length > half * 2) continue;
+                                if (System.Math.Abs(System.Math.IEEERemainder(h - qh, System.Math.PI)) > 0.26) { crosses = true; break; }
+                            }
+                if (crosses) continue;
+                if (!grid.TryGetValue((cx, cz), out var mine)) grid[(cx, cz)] = mine = new List<(Vec2 p, double h)>();
+                mine.Add((p, h));
                 into.Quad(p - Vec2.FromHeading(h) * half, p + Vec2.FromHeading(h) * half, 0.12f, 0.025f);
             }
         }
@@ -611,6 +747,27 @@ namespace LToLocal.EditorTools
         /// drawn with the real sign pictures from the catalogue: a pole and a picture quad facing the oncoming driver, merged into one mesh per kind. Bend signs are left out
         /// until the data says which way the bend goes; one-way signs are thinned to one every 70 m.
         /// </summary>
+        /// <summary>True when a driver travelling the proper way along some lane, within 60 m, would see the face of a sign: the sign points roughly at them and is ahead of them.
+        /// A no-entry sign standing at the end of a one-way street faces wrong-way drivers; on a square or a pair of parallel one-way streets it can also face drivers who are going the right way.</summary>
+        private static bool VisibleToLegalDriver(LaneGraph g, Vec2 sign, double signHeading)
+        {
+            foreach (var seg in g.Segments)
+            {
+                if (seg.Kind == SegmentKind.Connector) continue;
+                var pts = seg.Path.Points;
+                for (int i = 0; i + 1 < pts.Count; i++)
+                {
+                    var q = pts[i]; double d = (sign - q).Length;
+                    if (d < 3 || d > 60) continue;
+                    double travel = (pts[i + 1] - q).Heading;                     // which way this driver is going
+                    if (System.Math.Abs(System.Math.IEEERemainder(travel - signHeading, 2 * System.Math.PI)) > 0.6) continue;   // the sign faces within 35 degrees of their direction
+                    if (System.Math.Abs(System.Math.IEEERemainder((sign - q).Heading - travel, 2 * System.Math.PI)) > 0.45) continue;   // and is ahead of them, within 25 degrees
+                    return true;
+                }
+            }
+            return false;
+        }
+
         private static void DrawWarningSignPictures(Transform root, string cityDir, LaneGraph g, double laneWidth, Palette m, ref int skipped)
         {
             string file = cityDir + "warning_signs.json";
@@ -637,6 +794,7 @@ namespace LToLocal.EditorTools
                 if (signId.Length == 0 || !imageOf.ContainsKey(signId)) continue;
                 var at = new Vec2(MiniJson.Num(wo["x"]), MiniJson.Num(wo["z"]));
                 if (!PushOffRoad(g, laneWidth, 1.3, ref at)) { skipped++; continue; }
+                if (kind == "no_entry" && VisibleToLegalDriver(g, at, MiniJson.Num(wo["heading"]) * System.Math.PI / 180)) { skipped++; continue; }   // a no-entry sign that a driver on the right road can see face-on would tell them they are wrong
                 if (!kept.TryGetValue(signId, out var keptList)) kept[signId] = keptList = new List<Vec2>();
                 bool near = false;
                 foreach (var k in keptList) if ((k - at).Length < Spacing(kind)) { near = true; break; }
@@ -680,6 +838,7 @@ namespace LToLocal.EditorTools
                 // Cut out the transparent corners so the sign is the shape of the sign, not a square.
                 mat.SetFloat("_AlphaClip", 1f); mat.SetFloat("_Cutoff", 0.5f);
                 mat.EnableKeyword("_ALPHATEST_ON"); mat.renderQueue = 2450;
+                if (mat.HasProperty("_AlphaToMask")) mat.SetFloat("_AlphaToMask", 1f);   // smooth sign edges with multisampling
                 EditorUtility.SetDirty(mat);
                 var go = new GameObject(mesh.name);
                 go.transform.SetParent(root, false);
@@ -873,6 +1032,15 @@ namespace LToLocal.EditorTools
                 for (int k = 0; k + 1 < back.Count; k++) Dashes(lines, Mid(g.Segments[back[k]].Path.Points, g.Segments[back[k + 1]].Path.Points), 1.5, 9);
                 if (back.Count > 0)
                     Dashes(lines, Mid(g.Segments[fwd[fwd.Count - 1]].Path.Points, Geo2.Reverse(g.Segments[back[back.Count - 1]].Path.Points)), 1.0, 6);
+
+                // Solid white edge lines along the faster roads (dual carriageways, A roads), stopping 12 m short of each junction.
+                if (!link.Roundabout && (link.RoadClass == "trunk" || link.RoadClass == "primary" || link.RoadClass == "motorway" || link.RoadClass == "secondary"))
+                {
+                    float inset = w / 2 - 0.25f;
+                    EdgeLine(lines, g.Segments[fwd[0]].Path, inset, 0.12f);                                   // nearside edge, going each way
+                    if (back.Count > 0) EdgeLine(lines, g.Segments[back[0]].Path, inset, 0.12f);
+                    if (link.OneWay && fwd.Count > 0) EdgeLine(lines, g.Segments[fwd[fwd.Count - 1]].Path, -inset, 0.12f);   // the offside edge of a one-way road or carriageway
+                }
             }
 
             DrawLaneTapers(lines, pack, built, w);
@@ -898,12 +1066,24 @@ namespace LToLocal.EditorTools
                     pts.Add(p - left);
                 }
             }
+            // Junctions with traffic lights and an approach of two or more lanes get a yellow box (criss-cross lines): do not enter it unless your exit is clear (Highway Code rule 174).
+            // The maps carry no data about where boxes are painted, so this is our assumption for busy signalled junctions.
+            var boxNodes = new HashSet<int>();
+            var lanesInGroup = new Dictionary<int, int>();
+            foreach (var sg in g.Segments) if (sg.Kind == SegmentKind.Lane && sg.Group >= 0) lanesInGroup[sg.Group] = lanesInGroup.TryGetValue(sg.Group, out var lg) ? lg + 1 : 1;
+            foreach (var sg in g.Segments)
+                if (sg.Kind == SegmentKind.Lane && sg.EndControl == LineControl.Signals && sg.Group >= 0 && lanesInGroup.TryGetValue(sg.Group, out int ln) && ln >= 2)
+                    foreach (int nx in sg.Next) if (g.Segments[nx].Kind == SegmentKind.Connector) boxNodes.Add(g.Segments[nx].Node);
+            var boxYellow = new MeshBuilder();
+            int boxes = 0;
             foreach (var kv in atNode)
             {
                 int connectors = 0;
                 foreach (var s in g.Segments) if (s.Kind == SegmentKind.Connector && s.Node == kv.Key) connectors++;
                 if (connectors > 2) roads.Polygon(ConvexHull(kv.Value), 0.0115f);
+                if (connectors > 2 && boxNodes.Contains(kv.Key) && YellowBox(boxYellow, ConvexHull(kv.Value))) boxes++;
             }
+            Debug.Log($"[LToLocal] {s_city}: {boxes} yellow box junctions drawn.");
 
             foreach (var s in g.Segments)
             {
@@ -912,14 +1092,54 @@ namespace LToLocal.EditorTools
                 Vec2 f = Vec2.FromHeading(h), left = f.LeftNormal;
                 if (s.EndControl == LineControl.Signals)
                     lines.Quad(end + left * 1.6, end - left * 1.6, 0.3f, 0.026f);
+                else if (s.EndControl == LineControl.Stop)
+                    lines.Quad(end + left * (w / 2 - 0.05), end - left * (w / 2 - 0.05), 0.45f, 0.026f);   // a stop line: one solid line across the lane
                 else if (s.EndControl == LineControl.GiveWay)
-                    foreach (double back in new[] { 0.1, 0.65 })
-                        for (double x = -1.3; x <= 1.31; x += 0.65)
-                        {
-                            Vec2 c = end - f * back + left * x;
-                            lines.Quad(c - left * 0.22, c + left * 0.22, 0.2f, 0.026f);
-                        }
+                    for (double x = -(w / 2 - 0.05); x < w / 2 - 0.5; x += 0.9)   // the give-way line: a broken line across the lane, 0.6 m dashes and 0.3 m gaps
+                    {
+                        Vec2 c0 = end + left * x, c1 = end + left * (x + 0.6);
+                        lines.Quad(c0, c1, 0.2f, 0.026f);
+                    }
             }
+            // Lane arrows before a junction, where the lanes side by side lead to different places: ahead, left or right (or a mix), as painted on UK roads.
+            int arrowsDrawn = 0;
+            var laneCount = new Dictionary<int, int>();
+            foreach (var sg in g.Segments) if (sg.Kind == SegmentKind.Lane && sg.Group >= 0) laneCount[sg.Group] = laneCount.TryGetValue(sg.Group, out var gc) ? gc + 1 : 1;
+            foreach (var sg in g.Segments)
+            {
+                if (sg.Kind != SegmentKind.Lane || sg.Group < 0 || !laneCount.TryGetValue(sg.Group, out int lanesSide) || lanesSide < 2 || sg.Length < 28) continue;
+                bool ahead = false, near = false, far = false;
+                foreach (int nx in sg.Next)
+                {
+                    var c = g.Segments[nx];
+                    if (c.Kind != SegmentKind.Connector) continue;
+                    // The turn is judged by how far the path really turns: a bend of up to about 55 degrees through a junction is still "ahead" (a gentle curve is not a turn),
+                    // and a U-turn gets no arrow.
+                    double turned = System.Math.Abs(LaneGraph.Angle(c.Path.Sample(c.Length).heading - c.Path.Sample(0).heading));
+                    if (turned > 2.6) continue;
+                    if (turned < 0.96 || c.Turn == TurnKind.Ahead) ahead = true; else if (c.Turn == TurnKind.Near) near = true; else far = true;
+                }
+                if (!ahead && !near && !far) continue;
+                foreach (double back in new[] { 9.0, 22.0 })
+                {
+                    if (sg.Length < back + 6) continue;
+                    var (ap, ah) = sg.Path.Sample(sg.Length - back);
+                    LaneArrowMarking(lines, ap, Vec2.FromHeading(ah), ahead, near, far);
+                    arrowsDrawn++;
+                }
+            }
+            Debug.Log($"[LToLocal] {s_city}: {arrowsDrawn} lane arrows drawn.");
+            // Mini-roundabouts: the painted white circle in the middle of the junction (the pack gives its centre and size).
+            int minis = 0;
+            if (File.Exists(minisFile))
+                foreach (var mo in MiniJson.Arr(MiniJson.Obj(MiniJson.Parse(File.ReadAllText(minisFile)))["miniRoundabouts"]))
+                {
+                    var md = MiniJson.Obj(mo);
+                    float r = md.ContainsKey("diameterM") ? (float)MiniJson.Num(md["diameterM"]) / 2f : 1.5f;
+                    lines.Disc(new Vec2(MiniJson.Num(md["x"]), MiniJson.Num(md["z"])), Mathf.Max(0.9f, r), 0.027f, 28);
+                    minis++;
+                }
+            Debug.Log($"[LToLocal] {s_city}: {minis} mini-roundabout circles drawn.");
             // Zebra crossings: stripes across the road.
             var zebraWhite = new MeshBuilder();
             foreach (var c in g.CrossingAreas)
@@ -927,6 +1147,8 @@ namespace LToLocal.EditorTools
                 var poly = c.Polygon;
                 Vec2 a0 = poly[0], a1 = poly[1], a3 = poly[3]; // corners: along the road a0→a3, across a0→a1
                 Vec2 across = a1 - a0, along = a3 - a0;
+                if (across.Length > 1e-6) { double k = (along.X * across.X + along.Z * across.Z) / (across.X * across.X + across.Z * across.Z); along = along - across * k; }   // stripes square to the crossing even if its corners are skewed
+                if (across.Length < 1e-6) continue;
                 int n = Mathf.Max(3, (int)(across.Length / 0.5));
                 for (int i = 0; i < n; i += 2)
                 {
@@ -939,6 +1161,7 @@ namespace LToLocal.EditorTools
             lines.Save($"{MeshPrefix}_Lines", world, m.White);
             zebraWhite.Save($"{MeshPrefix}_Zebras", world, m.White);
             busPaint.Save($"{MeshPrefix}_BusLanes", world, Mat("BusLane", new Color(0.72f, 0.25f, 0.25f)));
+            boxYellow.Save($"{MeshPrefix}_YellowBoxes", world, Mat("BoxYellow", new Color(0.95f, 0.78f, 0.1f)));
             cyclePaint.Save($"{MeshPrefix}_CycleLanes", world, Mat("CycleLane", new Color(0.18f, 0.72f, 0.54f)));
 
             // Buildings (merged per colour).
@@ -948,7 +1171,8 @@ namespace LToLocal.EditorTools
             {
                 var root = MiniJson.Obj(MiniJson.Parse(File.ReadAllText(BuildingsPath)));
                 var byColour = new MeshBuilder[m.Buildings.Length];
-                for (int i = 0; i < byColour.Length; i++) byColour[i] = new MeshBuilder();
+                var shopsByColour = new MeshBuilder[m.Buildings.Length];
+                for (int i = 0; i < byColour.Length; i++) { byColour[i] = new MeshBuilder(); shopsByColour[i] = new MeshBuilder(); }
                 int k = 0;
                 foreach (var b in MiniJson.Arr(root["buildings"]))
                 {
@@ -957,9 +1181,14 @@ namespace LToLocal.EditorTools
                     foreach (var p in MiniJson.Arr(o["footprint"])) { var xz = MiniJson.Arr(p); fp.Add(new Vec2(MiniJson.Num(xz[0]), MiniJson.Num(xz[1]))); }
                     float h = o.TryGetValue("heightM", out var hv) && hv is double hd ? (float)hd : 9f;
                     s_footprints.Add(fp);
-                    byColour[k++ % byColour.Length].Prism(fp, Mathf.Clamp(h, 3f, 60f));
+                    int ci = k++ % byColour.Length;
+                    byColour[ci].Prism(fp, Mathf.Clamp(h, 3f, 60f), k % 5 < 3 ? shopsByColour[ci] : null);   // about three in five get a shopfront
                 }
-                for (int i = 0; i < byColour.Length; i++) byColour[i].Save($"{MeshPrefix}_Buildings{i}", world, m.Buildings[i]);
+                for (int i = 0; i < byColour.Length; i++)
+                {
+                    byColour[i].Save($"{MeshPrefix}_Buildings{i}", world, m.Buildings[i]);
+                    shopsByColour[i].Save($"{MeshPrefix}_Shopfronts{i}", world, Mat($"Shop{i}", new Color(0.6f, 0.6f, 0.6f)));
+                }
             }
 
             // Direction signs and street-name plates placed by the content pipeline (real destinations from OSM).

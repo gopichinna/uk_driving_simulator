@@ -58,10 +58,29 @@ namespace LToLocal.EditorTools
             Debug.Log("[LToLocal] Setup complete.");
         }
 
+        /// <summary>Rebuilds only the Town scene (faster than <see cref="SetupAll"/> when only that map changed).</summary>
+        public static void SetupTownOnly()
+        {
+            CopyContent();
+            BuildTownScene();
+            AssetDatabase.SaveAssets();
+            Debug.Log("[LToLocal] Town scene rebuilt.");
+        }
+
+        /// <summary>Rebuilds only the country-roads scene.</summary>
+        public static void SetupRuralOnly()
+        {
+            CopyContent();
+            BuildRuralScene();
+            AssetDatabase.SaveAssets();
+            Debug.Log("[LToLocal] Rural scene rebuilt.");
+        }
+
         [MenuItem("L to Local/Build Android APK")]
         public static void BuildAndroid()
         {
             CopyContent();
+            ConfigureAppIcon();
             PlayerSettings.Android.optimizedFramePacing = true;   // even frame pacing on 90 and 120 Hz phones (uneven pacing shows as stutter on moving cars)
             EditorUserBuildSettings.buildAppBundle = false;
             Directory.CreateDirectory(Path.GetDirectoryName(ApkPath)!);
@@ -105,6 +124,8 @@ namespace LToLocal.EditorTools
                 ("../content/countries/gb/stopping_distances.json", "stopping_distances.json"),
                 ("../content/puzzles/who_goes_first.json", "who_goes_first.json"),
                 ("../content/countries/gb/sign_order.json", "sign_order.json"),
+                ("../content/countries/gb/glossary.json", "glossary.json"),   // optional until the content exists
+                ("../content/audio/voice/en/manifest.json", "voice_manifest.json"),   // the words of every voice line, for subtitles
                 ("../content/virtual_test/test_centre_starts.json", "test_centre_starts.json"),
                 ("../content/progress/daily_plan_days.json", "daily_plan_days.json"),
                 ("../content/virtual_test/feedback_templates.json", "feedback_templates.json"),
@@ -287,11 +308,17 @@ namespace LToLocal.EditorTools
             if (!Directory.Exists(from)) return;
             if (Directory.Exists(to)) foreach (var old in Directory.GetFiles(to)) File.Delete(old);
             Directory.CreateDirectory(to);
-            foreach (var f in Directory.GetFiles(from))
-            {
-                string ext = Path.GetExtension(f).ToLowerInvariant();
-                if (ext == ".png" || ext == ".jpg" || ext == ".jpeg") File.Copy(f, Path.Combine(to, Path.GetFileName(f)), true);
-            }
+            var keys = new System.Text.StringBuilder("{");
+            using (var md5 = System.Security.Cryptography.MD5.Create())
+                foreach (var f in Directory.GetFiles(from))
+                {
+                    string ext = Path.GetExtension(f).ToLowerInvariant();
+                    if (ext != ".png" && ext != ".jpg" && ext != ".jpeg") continue;
+                    File.Copy(f, Path.Combine(to, Path.GetFileName(f)), true);
+                    // A fingerprint of each picture: signs that share one picture are never offered together in a quiz question.
+                    keys.Append(keys.Length > 1 ? "," : "").Append('"').Append(Path.GetFileName(f)).Append("\":\"").Append(System.BitConverter.ToString(md5.ComputeHash(File.ReadAllBytes(f))).Replace("-", "")).Append('"');
+                }
+            File.WriteAllText("Assets/Resources/Content/sign_image_keys.json", keys.Append('}').ToString());
             foreach (var name in new[] { "signs.json", "sign_groups.json" })
             {
                 string src = Path.Combine("../content/countries/gb", name);
@@ -374,6 +401,21 @@ namespace LToLocal.EditorTools
             return mat;
         }
 
+        /// <summary>The "roundabout ahead" warning sign (the red triangle with three arrows) on a pole's top, facing drivers who travel toward local -Z. It was a blank blue disc.</summary>
+        private static void RoundaboutAheadSign(Transform arm, Vector3 at)
+        {
+            var tex = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/Content/signs/roundabout_ahead.png");
+            if (tex == null) return;
+            var mat = Mat("SignRoundaboutAhead", Color.white);
+            mat.mainTexture = tex;
+            mat.SetFloat("_AlphaClip", 1f); mat.SetFloat("_Cutoff", 0.5f);
+            mat.EnableKeyword("_ALPHATEST_ON"); mat.renderQueue = 2450;
+            if (mat.HasProperty("_AlphaToMask")) mat.SetFloat("_AlphaToMask", 1f);
+            EditorUtility.SetDirty(mat);
+            float h = 1.1f, w = h * tex.width / Mathf.Max(1f, tex.height);
+            Prim(PrimitiveType.Quad, "RoundaboutSign", arm, at, new Vector3(w, h, 1f), mat, new Vector3(0, 180, 0));   // a Quad shows its picture toward -Z; the driver is at +Z
+        }
+
         private static GameObject Prim(PrimitiveType type, string name, Transform parent, Vector3 pos, Vector3 scale, Material mat, Vector3? euler = null)
         {
             var go = GameObject.CreatePrimitive(type);
@@ -395,6 +437,15 @@ namespace LToLocal.EditorTools
             public CarParts Parts = null!;
             public Material[] CarColours = null!;
             public Material PlayerBlue = null!;
+
+            /// <summary>Glossy paint and glass: a higher smoothness than the flat world materials.</summary>
+            public Palette WithShine()
+            {
+                foreach (var c in CarColours) c.SetFloat("_Smoothness", 0.6f);
+                PlayerBlue.SetFloat("_Smoothness", 0.6f);
+                Parts.Glass.SetFloat("_Smoothness", 0.85f);
+                return this;
+            }
 
             public static Palette Create() => new Palette
             {
@@ -418,7 +469,7 @@ namespace LToLocal.EditorTools
                 },
                 Parts = new CarParts
                 {
-                    Glass = Mat("Glass", new Color(0.16f, 0.18f, 0.23f)),
+                    Glass = Mat("Glass", new Color(0.10f, 0.12f, 0.17f)),
                     Tyre = Mat("Tyre", new Color(0.08f, 0.08f, 0.08f)),
                     PlateYellow = Mat("PlateYellow", new Color(0.97f, 0.83f, 0.09f)),
                     PlateWhite = Mat("PlateWhite", new Color(0.96f, 0.96f, 0.96f)),
@@ -437,7 +488,7 @@ namespace LToLocal.EditorTools
                     Mat("CarYellow", new Color(0.93f, 0.75f, 0.20f)),
                 },
                 PlayerBlue = Mat("CarBlue", new Color(0.18f, 0.44f, 0.87f)),
-            };
+            }.WithShine();
         }
 
         private sealed class CarParts
@@ -454,6 +505,7 @@ namespace LToLocal.EditorTools
         {
             var light = GameObject.Find("Directional Light");
             light.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
+            AddSkyDome();
             RenderSettings.fog = true;
             RenderSettings.fogMode = FogMode.Linear;
             RenderSettings.fogStartDistance = 150f;
@@ -474,10 +526,15 @@ namespace LToLocal.EditorTools
             var traffic = new GameObject("Traffic");
             for (int colour = 0; colour < m.CarColours.Length; colour++)
                 for (int i = 0; i < 4; i++)
+                {
+                    s_carStyle = new[] { "hatchback", "saloon", "estate", "suv", "suvluxury" }[(i + colour) % 5];   // traffic uses the other four shapes
                     BuildCar($"TrafficCar{i}_c{colour}", traffic.transform, m.CarColours[colour], m.Parts, withMirrors: true);
+                }
+            s_carStyle = "crossover";
             var jerseys = new[] { Mat("JerseyOrange", new Color(1f, 0.5f, 0.1f)), Mat("JerseyYellow", new Color(0.95f, 0.9f, 0.2f)), Mat("JerseyPink", new Color(0.9f, 0.3f, 0.6f)) };
             for (int i = 0; i < 6; i++)
                 BuildCyclist($"Cyclist{i}", traffic.transform, jerseys[i % jerseys.Length], m);
+            for (int i = 0; i < 4; i++) BuildHorse($"Horse{i}", traffic.transform, jerseys[i % jerseys.Length], m);
             var trafficView = traffic.AddComponent<TrafficView>();
 
             var game = new GameObject("Game");
@@ -496,30 +553,28 @@ namespace LToLocal.EditorTools
         }
 
         /// <summary>Low-poly placeholder car, forward = +Z. UK plates: white front, yellow rear.</summary>
-        private static GameObject BuildCar(string name, Transform? parent, Material paint, CarParts m, bool withMirrors)
+        private static GameObject BuildCar(string name, Transform? parent, Material paint, CarParts m, bool withMirrors) => BuildCarModel(name, parent, paint, m, withMirrors);
+
+        /// <summary>Low-poly horse and rider (rider in a hi-vis tabard), forward = +Z, about 2.6 m long.</summary>
+        private static void BuildHorse(string name, Transform parent, Material coat, Palette m)
         {
-            var root = new GameObject(name);
-            if (parent != null) root.transform.SetParent(parent, false);
-            var t = root.transform;
-            Prim(PrimitiveType.Cube, "Body", t, new Vector3(0, 0.6f, 0), new Vector3(1.8f, 0.6f, 4.2f), paint);
-            Prim(PrimitiveType.Cube, "Cabin", t, new Vector3(0, 1.12f, -0.25f), new Vector3(1.55f, 0.48f, 2.2f), m.Glass);
-            Prim(PrimitiveType.Cube, "RearPlate", t, new Vector3(0, 0.55f, -2.11f), new Vector3(0.55f, 0.13f, 0.02f), m.PlateYellow);
-            Prim(PrimitiveType.Cube, "FrontPlate", t, new Vector3(0, 0.5f, 2.11f), new Vector3(0.55f, 0.13f, 0.02f), m.PlateWhite);
-            Prim(PrimitiveType.Cube, "TailLightL", t, new Vector3(-0.6f, 0.72f, -2.11f), new Vector3(0.3f, 0.14f, 0.02f), m.TailLight);
-            Prim(PrimitiveType.Cube, "TailLightR", t, new Vector3(0.6f, 0.72f, -2.11f), new Vector3(0.3f, 0.14f, 0.02f), m.TailLight);
-            Prim(PrimitiveType.Cube, "HeadLightL", t, new Vector3(-0.6f, 0.68f, 2.11f), new Vector3(0.32f, 0.12f, 0.02f), m.HeadLight);
-            Prim(PrimitiveType.Cube, "HeadLightR", t, new Vector3(0.6f, 0.68f, 2.11f), new Vector3(0.32f, 0.12f, 0.02f), m.HeadLight);
-            foreach (var (side, x) in new[] { ("L", -1f), ("R", 1f) })
-            {
-                Prim(PrimitiveType.Cube, $"Ind{side}Rear", t, new Vector3(x * 0.84f, 0.72f, -2.12f), new Vector3(0.14f, 0.14f, 0.03f), m.Indicator).SetActive(false);
-                Prim(PrimitiveType.Cube, $"Ind{side}Front", t, new Vector3(x * 0.84f, 0.68f, 2.12f), new Vector3(0.14f, 0.12f, 0.03f), m.Indicator).SetActive(false);
-                Prim(PrimitiveType.Cube, $"Ind{side}Side", t, new Vector3(x * 0.91f, 0.75f, 1.5f), new Vector3(0.03f, 0.08f, 0.2f), m.Indicator).SetActive(false);
-                if (withMirrors)
-                    Prim(PrimitiveType.Cube, $"Mirror{side}", t, new Vector3(x * 1.0f, 0.98f, 0.92f), new Vector3(0.18f, 0.14f, 0.1f), m.MirrorHousing);
-            }
-            foreach (var (x, z) in new[] { (-0.88f, 1.35f), (0.88f, 1.35f), (-0.88f, -1.35f), (0.88f, -1.35f) })
-                Prim(PrimitiveType.Cylinder, "Wheel", t, new Vector3(x, 0.34f, z), new Vector3(0.66f, 0.12f, 0.66f), m.Tyre, new Vector3(0, 0, 90));
-            return root;
+            var root = new GameObject(name).transform;
+            root.SetParent(parent, false);
+            var brown = Mat("HorseBrown", new Color(0.40f, 0.25f, 0.14f));
+            var dark = Mat("HorseDark", new Color(0.12f, 0.09f, 0.07f));
+            var hivis = Mat("HiVis", new Color(0.95f, 0.85f, 0.10f));
+            Prim(PrimitiveType.Cube, "Body", root, new Vector3(0, 1.15f, 0), new Vector3(0.55f, 0.65f, 1.5f), brown);
+            Prim(PrimitiveType.Cube, "Neck", root, new Vector3(0, 1.55f, 0.85f), new Vector3(0.28f, 0.75f, 0.35f), brown, new Vector3(-30, 0, 0));
+            Prim(PrimitiveType.Cube, "Head", root, new Vector3(0, 1.8f, 1.25f), new Vector3(0.22f, 0.3f, 0.6f), brown, new Vector3(35, 0, 0));
+            Prim(PrimitiveType.Cube, "Mane", root, new Vector3(0, 1.75f, 0.68f), new Vector3(0.08f, 0.6f, 0.2f), dark, new Vector3(-30, 0, 0));
+            Prim(PrimitiveType.Cube, "Tail", root, new Vector3(0, 1.0f, -0.88f), new Vector3(0.1f, 0.7f, 0.14f), dark, new Vector3(10, 0, 0));
+            foreach (var (x, z) in new[] { (-0.18f, 0.6f), (0.18f, 0.6f), (-0.18f, -0.6f), (0.18f, -0.6f) })
+                Prim(PrimitiveType.Cube, "Leg", root, new Vector3(x, 0.45f, z), new Vector3(0.12f, 0.9f, 0.12f), brown);
+            Prim(PrimitiveType.Cube, "Saddle", root, new Vector3(0, 1.5f, -0.05f), new Vector3(0.5f, 0.08f, 0.5f), dark);
+            Prim(PrimitiveType.Cube, "Rider", root, new Vector3(0, 2.0f, -0.08f), new Vector3(0.4f, 0.65f, 0.28f), hivis);
+            Prim(PrimitiveType.Cube, "Legs", root, new Vector3(0, 1.58f, -0.05f), new Vector3(0.52f, 0.3f, 0.3f), m.Parts.Glass);
+            Prim(PrimitiveType.Sphere, "Head2", root, new Vector3(0, 2.5f, -0.05f), new Vector3(0.24f, 0.26f, 0.26f), Mat("Skin", new Color(0.85f, 0.65f, 0.55f)));
+            Prim(PrimitiveType.Sphere, "Hat", root, new Vector3(0, 2.62f, -0.05f), new Vector3(0.3f, 0.18f, 0.3f), coat);
         }
 
         /// <summary>Low-poly bicycle and rider, forward = +Z, about 1.8 m long.</summary>
@@ -556,13 +611,71 @@ namespace LToLocal.EditorTools
 
         private static void Tree(Transform parent, Vector3 at, Palette m)
         {
-            Prim(PrimitiveType.Cylinder, "TreeTrunk", parent, at + new Vector3(0, 1.2f, 0), new Vector3(0.35f, 1.2f, 0.35f), m.Trunk);
-            Prim(PrimitiveType.Sphere, "TreeTop", parent, at + new Vector3(0, 3.4f, 0), new Vector3(3f, 3.2f, 3f), m.Leaves);
+            var rnd = new System.Random((int)(at.x * 31f + at.z * 17f) + 5);
+            float s = 0.85f + (float)rnd.NextDouble() * 0.4f;
+            var dark = Mat("LeavesDark", new Color(0.18f, 0.40f, 0.18f));
+            var light = Mat("LeavesLight", new Color(0.30f, 0.62f, 0.28f));
+            Prim(PrimitiveType.Cylinder, "TreeTrunk", parent, at + new Vector3(0, 1.4f * s, 0), new Vector3(0.32f * s, 1.4f * s, 0.32f * s), m.Trunk);
+            float a = (float)rnd.NextDouble() * 6.28f;
+            Prim(PrimitiveType.Sphere, "TreeTop", parent, at + new Vector3(0, 3.7f * s, 0), new Vector3(3.2f, 2.7f, 3.2f) * s, m.Leaves);
+            Prim(PrimitiveType.Sphere, "TreeSide", parent, at + new Vector3(Mathf.Sin(a) * 1.0f * s, 3.1f * s, Mathf.Cos(a) * 1.0f * s), new Vector3(2.5f, 2.2f, 2.5f) * s, dark);
+            Prim(PrimitiveType.Sphere, "TreeSide", parent, at + new Vector3(Mathf.Sin(a + 2.5f) * 0.9f * s, 3.4f * s, Mathf.Cos(a + 2.5f) * 0.9f * s), new Vector3(2.2f, 2.0f, 2.2f) * s, dark);
+            Prim(PrimitiveType.Sphere, "TreeCrown", parent, at + new Vector3(0.2f * s, 4.7f * s, -0.1f * s), new Vector3(2.2f, 1.8f, 2.2f) * s, light);
+        }
+
+        /// <summary>A cloudy sky painted on an upside-down ball around the camera (see <see cref="LToLocal.Game.SkyDome"/>).</summary>
+        private static void AddSkyDome()
+        {
+            var tex = LoadWorldTexture("sky");
+            var shader = Shader.Find("Universal Render Pipeline/Unlit");
+            if (tex == null || shader == null) return;
+            Directory.CreateDirectory(MaterialsDir);
+            string matPath = $"{MaterialsDir}/Sky.mat";
+            var mat = AssetDatabase.LoadAssetAtPath<Material>(matPath);
+            if (mat == null) { mat = new Material(shader); AssetDatabase.CreateAsset(mat, matPath); }
+            mat.shader = shader;
+            mat.SetTexture("_BaseMap", tex); mat.SetColor("_BaseColor", Color.white);
+            mat.SetFloat("_Cull", (float)UnityEngine.Rendering.CullMode.Off);   // both sides: we look at the inside of the ball
+            mat.SetFloat("_ZWrite", 0f);
+            mat.renderQueue = 1000;
+            EditorUtility.SetDirty(mat);
+            const int rings = 24, segs = 48;
+            var v = new List<Vector3>(); var uv = new List<Vector2>(); var tris = new List<int>();
+            for (int r = 0; r <= rings; r++)
+            {
+                float phi = Mathf.PI * r / rings;
+                for (int s = 0; s <= segs; s++)
+                {
+                    float th = 2 * Mathf.PI * s / segs;
+                    v.Add(new Vector3(Mathf.Sin(phi) * Mathf.Sin(th), Mathf.Cos(phi), Mathf.Sin(phi) * Mathf.Cos(th)));
+                    uv.Add(new Vector2((float)s / segs, 1f - (float)r / rings));
+                }
+            }
+            for (int r = 0; r < rings; r++)
+                for (int s = 0; s < segs; s++)
+                {
+                    int a = r * (segs + 1) + s, b = a + segs + 1;
+                    tris.AddRange(new[] { a, a + 1, b, a + 1, b + 1, b });
+                }
+            var mesh = new Mesh { name = "SkyDome" };
+            mesh.SetVertices(v); mesh.SetUVs(0, uv); mesh.SetTriangles(tris, 0); mesh.RecalculateBounds();
+            Directory.CreateDirectory(GeneratedDir);
+            string meshPath = $"{GeneratedDir}/SkyDome.asset";
+            AssetDatabase.DeleteAsset(meshPath);
+            AssetDatabase.CreateAsset(mesh, meshPath);
+            var go = new GameObject("SkyDome");
+            go.transform.localScale = Vector3.one * 300f;
+            go.AddComponent<MeshFilter>().sharedMesh = mesh;
+            var mr = go.AddComponent<MeshRenderer>();
+            mr.sharedMaterial = mat;
+            mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; mr.receiveShadows = false;
+            go.AddComponent<LToLocal.Game.SkyDome>();
         }
 
         private static void SaveScene(UnityEngine.SceneManagement.Scene scene, string path)
         {
             Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+            ApplyWorldTextures(scene);
             EditorSceneManager.SaveScene(scene, path);
         }
 
@@ -668,7 +781,7 @@ namespace LToLocal.EditorTools
                 // Blue "roundabout" sign on the approach's left verge. Inbound traffic drives toward the centre
                 // (local -Z), so its left-hand side is local +X.
                 Prim(PrimitiveType.Cylinder, "SignPole", arm, new Vector3(5.0f, 1.1f, R + 45f), new Vector3(0.1f, 1.1f, 0.1f), m.Pole);
-                Prim(PrimitiveType.Cylinder, "RoundaboutSign", arm, new Vector3(5.0f, 2.5f, R + 44.95f), new Vector3(1.1f, 0.03f, 1.1f), m.SignBlue, new Vector3(90, 0, 0));
+                RoundaboutAheadSign(arm, new Vector3(5.0f, 2.5f, R + 44.95f));
             }
 
             // Give-way markings: double broken white lines across each entry lane
@@ -802,7 +915,7 @@ namespace LToLocal.EditorTools
 
                 // Blue roundabout sign on the approach's left verge
                 Prim(PrimitiveType.Cylinder, "SignPole", arm, new Vector3(8.6f, 1.1f, GW + 50f), new Vector3(0.1f, 1.1f, 0.1f), m.Pole);
-                Prim(PrimitiveType.Cylinder, "RoundaboutSign", arm, new Vector3(8.6f, 2.5f, GW + 49.95f), new Vector3(1.1f, 0.03f, 1.1f), m.SignBlue, new Vector3(90, 0, 0));
+                RoundaboutAheadSign(arm, new Vector3(8.6f, 2.5f, GW + 49.95f));
             }
 
             // Scenery in the quadrants

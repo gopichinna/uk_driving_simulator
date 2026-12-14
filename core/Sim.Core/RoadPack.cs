@@ -238,6 +238,10 @@ namespace LToLocal.Sim
             LaneWidthM = laneWidthM;
             Graph = new LaneGraph(pack.LeftHandTraffic);
             if (miniRoundabouts != null) Graph.MiniDiscs.AddRange(miniRoundabouts);
+            if (mainNetworkOnly)
+                foreach (var l in pack.Links)
+                    if (!l.InMainNetwork && l.Geometry.Count >= 2 && l.RoadClass != "service")
+                        Graph.ExtraRoads.Add((new PathPolyline(l.Geometry), Math.Max(l.WidthM, (l.LanesForward + l.LanesBackward) * 3.0) / 2));   // drawn as road, not driven by traffic
             var links = new List<RoadPack.Link>();
             foreach (var l in pack.Links)
                 if ((!mainNetworkOnly || l.InMainNetwork) && l.Geometry.Count >= 2 && pack.Nodes.ContainsKey(l.From) && pack.Nodes.ContainsKey(l.To))

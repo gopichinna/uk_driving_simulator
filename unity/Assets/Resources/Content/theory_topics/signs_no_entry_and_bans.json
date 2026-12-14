@@ -6,7 +6,7 @@
     {
       "id": "sign_no_entry_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (No entry) mean?",
+      "question": "What does this regulatory sign or marking mean? (#35)",
       "image": "content/countries/gb/signs/no_entry.png",
       "options": [
         "You must not enter this road or lane.",
@@ -54,7 +54,7 @@
     {
       "id": "sign_no_vehicles_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (No vehicles) mean?",
+      "question": "What does this regulatory sign or marking mean? (#36)",
       "image": "content/countries/gb/signs/no_vehicles.png",
       "options": [
         "No vehicles are allowed except pedal cycles being pushed.",
@@ -100,7 +100,7 @@
     {
       "id": "sign_no_motor_vehicles_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (No motor vehicles) mean?",
+      "question": "What does this regulatory sign or marking mean? (#37)",
       "image": "content/countries/gb/signs/no_motor_vehicles.png",
       "options": [
         "No vehicles are allowed except pedal cycles being pushed.",
@@ -146,7 +146,7 @@
     {
       "id": "sign_no_cars_motorcycles_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (No cars or motorcycles) mean?",
+      "question": "What does this regulatory sign or marking mean? (#38)",
       "image": "content/countries/gb/signs/no_cars_motorcycles.png",
       "options": [
         "Cars, vans, lorries, and motorcycles must not enter.",
@@ -192,7 +192,7 @@
     {
       "id": "sign_no_motorcycles_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (No motorcycles) mean?",
+      "question": "What does this regulatory sign or marking mean? (#39)",
       "image": "content/countries/gb/signs/no_motorcycles.png",
       "options": [
         "Cars, vans, lorries, and motorcycles must not enter.",
@@ -238,7 +238,7 @@
     {
       "id": "sign_no_overtaking_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (No overtaking) mean?",
+      "question": "What does this regulatory sign or marking mean? (#40)",
       "image": "content/countries/gb/signs/no_overtaking.png",
       "options": [
         "You must not overtake moving motor vehicles past this sign.",
@@ -284,7 +284,7 @@
     {
       "id": "sign_no_right_turn_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (No right turn) mean?",
+      "question": "What does this regulatory sign or marking mean? (#41)",
       "image": "content/countries/gb/signs/no_right_turn.png",
       "options": [
         "You must not turn left at the junction ahead.",
@@ -332,7 +332,7 @@
     {
       "id": "sign_no_left_turn_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (No left turn) mean?",
+      "question": "What does this regulatory sign or marking mean? (#42)",
       "image": "content/countries/gb/signs/no_left_turn.png",
       "options": [
         "You must not turn right at the junction ahead.",
@@ -380,7 +380,7 @@
     {
       "id": "sign_no_u_turns_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (No U-turns) mean?",
+      "question": "What does this regulatory sign or marking mean? (#43)",
       "image": "content/countries/gb/signs/no_u_turns.png",
       "options": [
         "You must not turn right at the junction ahead.",
@@ -426,7 +426,7 @@
     {
       "id": "sign_end_no_overtaking_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (End of no overtaking zone) mean?",
+      "question": "What does this regulatory sign or marking mean? (#44)",
       "image": "content/countries/gb/signs/end_no_overtaking.png",
       "options": [
         "You must not overtake moving motor vehicles past this sign.",
@@ -467,6 +467,47 @@
       ],
       "hcRule": "Traffic signs",
       "difficulty": 2,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_no_entry_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this regulatory sign? (#45)",
+      "image": "content/countries/gb/signs/no_entry.png",
+      "options": [
+        "Do not drive past this sign; take another route.",
+        "Do not drive or ride into this road.",
+        "Stop at the line, check both ways, then go when safe.",
+        "Do not turn round or drive against the arrow."
+      ],
+      "answer": 0,
+      "reason": "Rule 103: Do not drive past this sign; take another route.",
+      "ruleIds": [
+        "GB.POS.KEEP_LEFT",
+        "GB.RBT.WRONG_WAY"
+      ],
+      "hcRule": "Rule 103",
+      "difficulty": 1,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_no_vehicles_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this regulatory sign? (#46)",
+      "image": "content/countries/gb/signs/no_vehicles.png",
+      "options": [
+        "Do not drive past this sign; take another route.",
+        "Do not drive or ride into this road.",
+        "Do not drive any motor vehicle past this sign.",
+        "Do not enter unless loading is allowed at the times shown."
+      ],
+      "answer": 1,
+      "reason": "Traffic signs: Do not drive or ride into this road.",
+      "ruleIds": [
+        "GB.BUS.ONLY_ROADS"
+      ],
+      "hcRule": "Traffic signs",
+      "difficulty": 1,
       "topic": "road_and_traffic_signs"
     }
   ]

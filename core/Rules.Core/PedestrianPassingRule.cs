@@ -11,7 +11,9 @@ namespace LToLocal.Rules
     ///   serious:   less than <see cref="MinGapM"/> clearance;
     ///   minor:     clearance fine but faster than <see cref="SlowMph"/>.
     /// Only people walking along the carriageway count; people crossing it (even at a side road) are left to the crossing rules, and people on the pavement are not judged (<see cref="RoadHeadingAt"/> says who is in the road and which way it runs). Thresholds are PROPOSED values
-    /// pending ADI review.
+    /// pending ADI review. Rule 163 says only "at a low speed" and "at least 2 metres": <see cref="SlowMph"/> and <see cref="DangerousMph"/>
+    /// are the game's own measurable proxy for "low speed" (docs/02-rules-catalogue.md, Game thresholds) and are never shown to players
+    /// as a Highway Code figure. The 2 m gap is the Code's own figure.
     /// </summary>
     public sealed class PedestrianPassingRule
     {
@@ -88,7 +90,7 @@ namespace LToLocal.Rules
             }
             string msg = ps.MinClear < MinGapM
                 ? $"You passed someone in the road with only about {ps.MinClear:0.0} m of room. Leave at least 2 metres and slow down."
-                : $"You passed someone in the road at {Math.Round(ps.MaxMph):0} mph. Slow down to 20 mph or less.";
+                : $"You passed someone in the road at {Math.Round(ps.MaxMph):0} mph. Pass them at a low speed and give them plenty of room.";
             output.Add(new RuleEvent(RuleId, RuleOutcome.Violation, sev, f.Time, msg, Source));
         }
     }

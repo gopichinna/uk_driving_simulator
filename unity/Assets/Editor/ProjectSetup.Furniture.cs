@@ -20,9 +20,7 @@ namespace LToLocal.EditorTools
         {
             var poles = new MeshBuilder();
             var heads = new MeshBuilder();
-            var trunks = new MeshBuilder();
-            var leaves = new MeshBuilder();
-            var leavesHigh = new MeshBuilder();
+            var treeCells = new Dictionary<(int, int), TreeSet>();
             int lamps = 0, trees = 0;
             string source = "inferred";
             var realLamps = new List<Vec2>();
@@ -76,7 +74,7 @@ namespace LToLocal.EditorTools
                     var at = new Vec2(MiniJson.Num(d["x"]), MiniJson.Num(d["z"]));
                     string size = d.TryGetValue("size", out var sv) ? sv as string ?? "medium" : "medium";
                     if (InBuilding(at) || TooCloseToOtherRoad(built.Graph, at, 3.0)) continue;
-                    Tree(trunks, leaves, leavesHigh, at, size == "small" ? 0.75f : size == "large" ? 1.3f : 1f, trees);
+                    Tree(TreeCell(treeCells, at), at, size == "small" ? 0.75f : size == "large" ? 1.3f : 1f, trees);
                     trees++;
                     realTrees.Add(at);
                 }
@@ -100,7 +98,7 @@ namespace LToLocal.EditorTools
                         double off = rw / 2 + 3.2 + (hash >> 12 & 7) * 0.35;
                         var at = p + Vec2.FromHeading(h).LeftNormal * (side * off);
                         if (InBuilding(at) || TooCloseToOtherRoad(built.Graph, at, 3.0) || NearAny(realTrees, at, 7)) continue;
-                        Tree(trunks, leaves, leavesHigh, at, 0.8f + (hash >> 16 & 7) * 0.08f, i);
+                        Tree(TreeCell(treeCells, at), at, 0.8f + (hash >> 16 & 7) * 0.08f, i);
                         if (++trees >= MaxTrees) break;
                     }
                 }
@@ -110,9 +108,15 @@ namespace LToLocal.EditorTools
             furniture.SetParent(world, false);
             poles.Save($"{MeshPrefix}_LampPoles", furniture, m.Pole);
             heads.Save($"{MeshPrefix}_LampHeads", furniture, Mat("LampHead", new Color(0.92f, 0.88f, 0.62f)));
-            trunks.Save($"{MeshPrefix}_TreeTrunks", furniture, m.Trunk);
-            leaves.Save($"{MeshPrefix}_TreeLeaves", furniture, m.Leaves);
-            leavesHigh.Save($"{MeshPrefix}_TreeTops", furniture, Mat("LeavesLight", new Color(0.30f, 0.62f, 0.28f)));
+            // Trees are grouped into 300 m squares so the phone only draws the ones in view: two meshes per square (trunks, leaves).
+            var matAtlas = Mat("LeavesAtlas", new Color(0.30f, 0.55f, 0.22f));
+            foreach (var kv in treeCells)
+            {
+                string cell = $"{kv.Key.Item1}_{kv.Key.Item2}".Replace("-", "m");
+                kv.Value.Trunks.Save($"{MeshPrefix}_TreeTrunks_{cell}", furniture, m.Trunk);
+                kv.Value.Leaves.Save($"{MeshPrefix}_TreeLeaves_{cell}", furniture, matAtlas);
+            }
+            HedgesAndRoadDetails(furniture, pack, built);
             Debug.Log($"[LToLocal] {s_city}: {lamps} street lamps ({source}) and {trees} trees drawn.");
             CrossingAndSmallFurniture(furniture, m, built);
         }
@@ -210,11 +214,92 @@ namespace LToLocal.EditorTools
             heads.Box(at + dir * 1.05, towards, 0.16, 0.28, 4.95f, 5.1f);
         }
 
-        private static void Tree(MeshBuilder trunks, MeshBuilder leaves, MeshBuilder leavesHigh, Vec2 at, float scale, int variant)
+        /// <summary>Garden hedges behind the pavements, and wear on the road: repair patches and manhole covers. Both are merged into a few meshes per 300 m square.</summary>
+        private static void HedgesAndRoadDetails(Transform furniture, RoadPack pack, RoadPackGraph built)
         {
-            trunks.Box(at, 0, 0.14 * scale, 0.14 * scale, 0f, 2.4f * scale);
-            leaves.Frustum(at, 1.9f * scale, 1.3f * scale, 2.0f * scale, 4.4f * scale, 7);
-            leavesHigh.Frustum(at, 1.2f * scale, 0.1f * scale, 4.4f * scale, 6.0f * scale, 7);
+            var hedgeCells = new Dictionary<(int, int), MeshBuilder>();
+            var patchCells = new Dictionary<(int, int), MeshBuilder>();
+            var holeCells = new Dictionary<(int, int), MeshBuilder>();
+            MeshBuilder Cell(Dictionary<(int, int), MeshBuilder> d, Vec2 at)
+            {
+                var key = ((int)System.Math.Floor(at.X / 300.0), (int)System.Math.Floor(at.Z / 300.0));
+                if (!d.TryGetValue(key, out var mb)) d[key] = mb = new MeshBuilder();
+                return mb;
+            }
+            int hedges = 0, patches = 0, holes = 0;
+            foreach (var l in pack.Links)
+            {
+                if (l.Geometry.Count < 2 || l.RoadClass == "motorway" || l.RoadClass == "trunk") continue;
+                var path = new PathPolyline(l.Geometry);
+                double rw = System.Math.Max(l.WidthM, (l.LanesForward + l.LanesBackward) * 3.0);
+                bool residential = l.RoadClass == "residential" || l.RoadClass == "unclassified" || l.RoadClass == "tertiary";
+                int i = 0;
+                // Hedges: short runs with gaps (driveways), both sides, residential streets only.
+                if (residential && l.RoadClass != "service")
+                    for (double s = 14; s < path.Length - 14; s += 7.5, i++)
+                    {
+                        uint hash = Hash(l.Id + 91, i);
+                        if (hash % 100 >= 55) continue;
+                        var (p, h) = path.Sample(s);
+                        int side = (hash >> 8 & 1) == 0 ? 1 : -1;
+                        var at = p + Vec2.FromHeading(h).LeftNormal * (side * (rw / 2 + 3.7));
+                        if (InBuilding(at) || TooCloseToOtherRoad(built.Graph, at, 3.4)) continue;
+                        float len = 2.4f + (hash >> 12 & 3) * 0.5f, ht = 0.9f + (hash >> 16 & 3) * 0.2f;
+                        Cell(hedgeCells, at).Box(at, h, 0.32, len, 0f, ht);
+                        hedges++;
+                    }
+                // Road wear: a repair patch or a manhole cover now and then.
+                if (l.RoadClass == "service") continue;
+                int j = 0;
+                for (double s = 20; s < path.Length - 20; s += 38, j++)
+                {
+                    uint hash = Hash(l.Id + 7, j);
+                    if (hash % 100 >= 45) continue;
+                    var (p, h) = path.Sample(s);
+                    double lateral = ((hash >> 8 & 15) / 15.0 - 0.5) * (rw * 0.55);
+                    var at = p + Vec2.FromHeading(h).LeftNormal * lateral;
+                    if (TooCloseToOtherRoad(built.Graph, at, 0.0) && false) continue;
+                    if ((hash >> 4 & 3) == 0) { Cell(holeCells, at).Disc(at, 0.36f, 0.0128f, 10); holes++; }
+                    else { Cell(patchCells, at).Box(at, h, 0.8 + (hash >> 12 & 3) * 0.12, 1.1 + (hash >> 14 & 3) * 0.3, 0.0120f, 0.0124f); patches++; }
+                }
+            }
+            var hedgeMat = Mat("Hedge", new Color(0.20f, 0.42f, 0.16f));
+            var patchMat = Mat("RoadPatch", new Color(0.22f, 0.22f, 0.24f));
+            var holeMat = Mat("Manhole", new Color(0.19f, 0.19f, 0.21f));
+            foreach (var kv in hedgeCells) kv.Value.Save($"{MeshPrefix}_Hedges_{kv.Key.Item1}_{kv.Key.Item2}".Replace("-", "m"), furniture, hedgeMat);
+            foreach (var kv in patchCells) kv.Value.Save($"{MeshPrefix}_Patches_{kv.Key.Item1}_{kv.Key.Item2}".Replace("-", "m"), furniture, patchMat);
+            foreach (var kv in holeCells) kv.Value.Save($"{MeshPrefix}_Manholes_{kv.Key.Item1}_{kv.Key.Item2}".Replace("-", "m"), furniture, holeMat);
+            Debug.Log($"[LToLocal] {s_city}: {hedges} hedge runs, {patches} road patches, {holes} manholes.");
+        }
+
+        private sealed class TreeSet { public readonly MeshBuilder Trunks = new MeshBuilder(), Leaves = new MeshBuilder { UV = new List<Vector2>() }; }
+
+        private static TreeSet TreeCell(Dictionary<(int, int), TreeSet> cells, Vec2 at)
+        {
+            var key = ((int)System.Math.Floor(at.X / 300.0), (int)System.Math.Floor(at.Z / 300.0));
+            if (!cells.TryGetValue(key, out var set)) cells[key] = set = new TreeSet();
+            return set;
+        }
+
+        /// <summary>A tree made of a tapering trunk and a canopy of three overlapping leaf clumps in different greens (dark low down, light on top), each tree a little different.</summary>
+        private static void Tree(TreeSet set, Vec2 at, float scale, int variant)
+        {
+            var rnd = new System.Random(variant * 7919 + (int)(at.X * 13 + at.Z * 31));
+            float s = scale * (0.9f + (float)rnd.NextDouble() * 0.25f);
+            set.Trunks.Frustum(at, 0.20f * s, 0.10f * s, 0f, 2.8f * s, 6);
+            float spread = 0.9f * s;
+            double a0 = rnd.NextDouble() * System.Math.PI * 2;
+            // two lower clumps either side, one on top
+            for (int k = 0; k < 2; k++)
+            {
+                double a = a0 + k * 2.4 + rnd.NextDouble() * 0.5;
+                var c = at + new Vec2(System.Math.Sin(a), System.Math.Cos(a)) * spread * (0.7 + rnd.NextDouble() * 0.5);
+                float cy = (3.3f + (float)rnd.NextDouble() * 0.5f) * s, r = (1.35f + (float)rnd.NextDouble() * 0.3f) * s;
+                set.Leaves.Blob(c, cy, r, r * 0.85f, r, variant * 31 + k, k == 0 ? 0 : 1);
+            }
+            float topR = (1.45f + (float)rnd.NextDouble() * 0.3f) * s;
+            set.Leaves.Blob(at + new Vec2((rnd.NextDouble() - 0.5) * 0.4, (rnd.NextDouble() - 0.5) * 0.4) * s, 4.4f * s, topR, topR * 0.8f, topR, variant * 31 + 7, 2);
+            set.Leaves.Blob(at, 3.7f * s, 1.5f * s, 1.1f * s, 1.5f * s, variant * 31 + 11, 1);
         }
 
         private static bool InBuilding(Vec2 p)

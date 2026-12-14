@@ -13,7 +13,7 @@ namespace LToLocal.Game
         private void OpenTextPage(string title, string markdown, Mode back)
         {
             _pageTitle = title;
-            _pageBody = PlainFromMarkdown(markdown);
+            _pageBody = System.Text.RegularExpressions.Regex.Replace(PlainFromMarkdown(markdown), @"GB\.[A-Z0-9]+\.[A-Z0-9_]+", m => { var t = Rules.For(m.Value)?.Title; return string.IsNullOrEmpty(t) ? ReadableRuleId(m.Value) : t; });   // rule codes become plain names
             _pageReturn = back;
             _pageScroll = Vector2.zero;
             SetMode(Mode.TextPage);
@@ -34,21 +34,6 @@ namespace LToLocal.Game
                 sb.Append(line).Append('\n');
             }
             return sb.ToString().Trim();
-        }
-
-        private void DrawTextPage(float W, float H)
-        {
-            Fill(new Rect(0, 0, W, H), new Color(0.05f, 0.06f, 0.08f, 0.96f));
-            float x = W * 0.08f, w = W * 0.84f, y = H * 0.04f;
-            GUI.Label(new Rect(x, y, w, H * 0.09f), _pageTitle, _bigStyle);
-            y += H * 0.11f;
-            var view = new Rect(x, y, w, H * 0.82f - y);
-            float bh = _textStyle.CalcHeight(new GUIContent(_pageBody), w - 30) + 10;
-            _pageScroll = GUI.BeginScrollView(view, _pageScroll, new Rect(0, 0, w - 30, bh));
-            GUI.Label(new Rect(0, 0, w - 30, bh), _pageBody, _textStyle);
-            GUI.EndScrollView();
-            float bw = W * 0.22f, bth = H * 0.09f;
-            if (GUI.Button(new Rect(W * 0.5f - bw / 2, H - bth - H * 0.03f, bw, bth), Ui.Get("nav.back", "Back"), _buttonStyle)) SetMode(_pageReturn);
         }
 
         private static string ResourceText(string path)

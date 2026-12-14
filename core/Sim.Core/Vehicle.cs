@@ -5,8 +5,9 @@ namespace LToLocal.Sim
     /// <summary>Driver inputs for one tick. Steer: -1 full left … +1 full right. Throttle/brake: 0…1.</summary>
     public readonly struct CarControls
     {
-        public CarControls(double steer, double throttle, double brake)
+        public CarControls(double steer, double throttle, double brake, bool reverse = false)
         {
+            Reverse = reverse;
             Steer = Clamp(steer, -1, 1);
             Throttle = Clamp(throttle, 0, 1);
             Brake = Clamp(brake, 0, 1);
@@ -15,6 +16,8 @@ namespace LToLocal.Sim
         public double Steer { get; }
         public double Throttle { get; }
         public double Brake { get; }
+        /// <summary>Reverse gear: the throttle drives the car backwards (slowly).</summary>
+        public bool Reverse { get; }
 
         private static double Clamp(double v, double min, double max) =>
             double.IsNaN(v) ? 0 : Math.Max(min, Math.Min(max, v));
@@ -33,6 +36,8 @@ namespace LToLocal.Sim
         public double CoastDecelMps2 { get; set; } = 0.4;
         /// <summary>About 75 mph.</summary>
         public double TopSpeedMps { get; set; } = 33.5;
+        /// <summary>Reverse is slow: about 9 mph.</summary>
+        public double ReverseTopSpeedMps { get; set; } = 4.0;
     }
 
     /// <summary>Car position and motion. X = east, Z = north (metres). Heading in radians, 0 = north, positive = clockwise (turning right).</summary>
@@ -43,24 +48,28 @@ namespace LToLocal.Sim
         public double Heading;
         public double SpeedMps;
         public double SteerAngleRad;
+        /// <summary>In reverse gear. SpeedMps stays the size of the speed (never negative); this says which way the car moves.</summary>
+        public bool Reversing;
 
         public double SpeedMph => SpeedMps * 2.236936;
     }
 
     /// <summary>
     /// Arcade-realistic car: kinematic bicycle model with simple longitudinal dynamics.
-    /// Forward only for now (no reverse gear yet). See docs/04-architecture.md, section 5.
+    /// Forward, plus a slow reverse gear. See docs/04-architecture.md, section 5.
     /// </summary>
     public static class CarModel
     {
         public static CarState Step(CarState s, in CarControls c, CarParams p, double dt)
         {
             // Longitudinal
-            double speedRatio = s.SpeedMps / p.TopSpeedMps;
-            double accel = c.Throttle * p.MaxAccelMps2 * (1 - speedRatio * speedRatio);
+            if (c.Reverse != s.Reversing && s.SpeedMps < 0.5) { s.Reversing = c.Reverse; s.SpeedMps = 0; }   // the gear only changes when (nearly) stopped
+            double top = s.Reversing ? p.ReverseTopSpeedMps : p.TopSpeedMps;
+            double speedRatio = s.SpeedMps / top;
+            double accel = c.Throttle * (s.Reversing ? p.MaxAccelMps2 * 0.5 : p.MaxAccelMps2) * (1 - speedRatio * speedRatio);
             double decel = c.Brake * p.MaxBrakeMps2 + p.CoastDecelMps2;
             double speed = s.SpeedMps + (accel - decel) * dt;
-            s.SpeedMps = Math.Max(0, Math.Min(p.TopSpeedMps, speed));
+            s.SpeedMps = Math.Max(0, Math.Min(top, speed));
 
             // Steering (speed-sensitive lock)
             double speedFraction = s.SpeedMps / p.TopSpeedMps;
@@ -68,10 +77,11 @@ namespace LToLocal.Sim
             s.SteerAngleRad = c.Steer * p.MaxSteerDeg * Math.PI / 180 * lockScale;
 
             // Kinematic bicycle
-            double yawRate = s.SpeedMps / p.WheelbaseM * Math.Tan(s.SteerAngleRad);
+            double dir = s.Reversing ? -1 : 1;
+            double yawRate = dir * s.SpeedMps / p.WheelbaseM * Math.Tan(s.SteerAngleRad);
             s.Heading = NormaliseAngle(s.Heading + yawRate * dt);
-            s.X += s.SpeedMps * Math.Sin(s.Heading) * dt;
-            s.Z += s.SpeedMps * Math.Cos(s.Heading) * dt;
+            s.X += dir * s.SpeedMps * Math.Sin(s.Heading) * dt;
+            s.Z += dir * s.SpeedMps * Math.Cos(s.Heading) * dt;
             return s;
         }
 

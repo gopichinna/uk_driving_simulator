@@ -145,3 +145,105 @@ Tick as you go and send me screenshots of anything that looks wrong. The older i
 - [ ] **Roundabout hint:** amber strip "Roundabout: go clockwise, signal left to leave" while on a roundabout.
 - [ ] **Theory:** Quick 10, and "Practise wrong ones" after a result; answers in a different order each time.
 - [ ] **Copy bug report** puts a report on the clipboard.
+
+## B6. Saving progress (new)
+- [ ] Do some lessons, press Home to leave the app, swipe it away from recent apps, reopen: stars, streak and sign progress are all still there.
+- [ ] Reopen after a phone restart: same.
+
+## B7. Small gaps closed (new)
+- [ ] Car, open Controls, press Front demist: a pale mist on the windscreen clears from the top in about 4 seconds.
+- [ ] With Dipped, Main beam, Front/Rear demist, Rear fog or Hazards on, small coloured lamps show under the Controls button (hazards lamp flashes). Close the panel to see them.
+- [ ] "Who goes first?": each car has its name under it (e.g. "Blue car") and matches the answer options.
+- [ ] Sign quizzes: answering sign questions right (where the sign has look-alikes) counts towards the "Sharp Eyes" achievement (20 signs).
+
+## B8. Hazard test timing and tap feel (new)
+- [ ] Each hazard clip now starts about 5 seconds before the hazard begins to develop and ends about 3 seconds after: no long wait.
+- [ ] Tap anywhere on the screen (you do not have to hit the cyclist); a short buzz tells you the tap registered.
+
+## B9. Tidier driving screen (new)
+- [ ] The row of seven buttons is now just "Menu" and "Controls". Menu opens: Seat/Chase, Reset, Course, Lessons, Finish, Settings. Each works, and the menu closes after a pick.
+- [ ] Opening Controls closes Menu (and the other way round). You can still steer and use the pedals while a panel is open.
+- [ ] Mirrors are 20% smaller. The fault tally is a small box under the left mirror. The speed limit sign sits next to your mph. The map name appears higher and goes after about 2 seconds.
+
+## B10. Fixes from the second test (new)
+- [ ] Controls panel opens and shows all nine controls with the Menu button still visible (it was empty after the tidy).
+- [ ] No "junction ahead" voice (the text hint can still show). The red error box over the wheel is gone.
+- [ ] Gas and brake are the same size (20% smaller). Both signal buttons sit on top of the gas pedal.
+- [ ] Sign card ("You are passing a sign") is in the left column under the fault box, not over the wheel. The lesson goal line is just under Menu.
+- [ ] In a stop-style lesson (pull up safely): after stopping 3 seconds a green "Done: see my result" button appears; tap it for the result. It does not appear in "drive to the finish point" lessons.
+
+## B11. More small features (new)
+- [ ] Settings has a "Vibration: on/off" button (tap it and feel a buzz); hazard taps buzz only when it is on.
+- [ ] Signs home: first row "Look-alike signs"; open it, tap "Quiz these signs".
+- [ ] "Show me, tell me" achievement counts the pre-drive question ("I knew it") and a Controls check passed in a mock test.
+- [ ] Settings > Copy bug report now includes "Saved from earlier runs" (errors kept on the phone).
+- [ ] Rules screen: rules without a title now show readable text, not codes (until Hydrogen adds the real titles).
+- [ ] Hazard test: "Clip 3 of 14" shows at the top while a clip plays.
+- [ ] Settings > Reset progress: lessons, stars and signs start again, but the Full Licence (if bought) and your settings (text size, left-handed, vibration) stay.
+
+## B12. Subtitles (new)
+- [ ] While the coach or examiner speaks (a coach hint, the mock test examiner, the sat-nav), the words show in a box in the middle of the screen for as long as the voice plays.
+- [ ] Settings > "Subtitles: on/off" turns them off and on. "Copy bug report" now shows its status message on its own button.
+
+## B13. First-launch question (new)
+- [ ] After "Age check" a new screen asks "How much driving have you done?" with three buttons (new / a few lessons / driven before). Picking one moves on to the four "how to drive" cards.
+- [ ] If you pick "driven before", Today (15 minutes) shows a hazard clip and a 10-question mini mock test as well as your next lesson. The other two answers keep the flash-cards.
+- [ ] To see the question again: Settings > Reset progress (it restarts the first-launch screens).
+
+## B14. Glossary (new; appears only once Hydrogen's R102 content is in)
+- [ ] Rules screen has a "Glossary" button (four buttons along the bottom now: Back, Highway Code, Glossary, Flash-cards). It opens an A to Z list; typing in the box narrows it; each word shows its meaning and an example.
+
+## B15. Signs in the world (Hydrogen R101)
+- [ ] Drive Wolverhampton, Coventry, the ring road, suburb, rural and Queslett: many more different signs stand beside the road now (240 kinds on the maps, up from 28). The "You are passing a sign" card shows for them.
+- [ ] M54 motorway: speed limit and warning signs now stand beside the carriageway and on the slip roads, as well as the blue junction signs.
+- [ ] Hazard test: 42 clips to draw from now (16 at dusk, night, rain or fog). Nothing should feel too long, and the hazard should be close enough to see.
+
+## B16. Fixes from the third test
+- [ ] Glossary: tap a word to open it (it turns light blue and shows its Highway Code rules and small sign pictures); tap a sign picture to see the sign card and Back returns to the glossary; tap the word again to close it.
+- [ ] Rules > Revise: the lists show plain names ("Pull away safely") instead of codes like GB.HAZ.BUS_PULL_OUT.
+- [ ] Flash-cards: "Card 1 of 10" no longer sits under the Exit button.
+- [ ] Settings > Reset progress (tap twice to confirm): goes straight to the welcome screens, the age check, "How much driving have you done?" and the how-to-drive cards, like a fresh install. Your purchase and settings stay.
+- [ ] Sign quizzes: no two identical pictures as answers; A B C D badges fully visible; after the quiz, "See wrong answers" shows the pictures, and "All questions" steps through every question.
+
+## B17. Free and paid (decided 2026-12-08)
+Turn off Settings > "Unlock all lessons" first, otherwise nothing is locked while testing.
+- [ ] Free: first 3 theory tests (and first 3 short topic tests), first 3 sign groups and 3 sign drives, first 3 rule topics, first 3 hazard clips, first 3 lessons, flash-cards, puzzles, glossary.
+- [ ] Everything beyond that shows "Full Licence" and opens the paywall when tapped. The Look-alike signs row and the mock driving test and the hazard test are Full Licence only. Sign search only finds signs in the free groups.
+- [ ] Free drive: while driving with no lesson, a clock "Free drive 3:00" counts down beside Controls. At 0:00 a screen offers Lessons or the Full Licence. Next day it starts again at 3:00. Reset progress does not give the minutes back.
+- [ ] The paywall text lists what is free and what is paid.
+
+## B18. New home, categories, history, quiz feedback (new)
+- [ ] The app now opens on a landscape Home: five coloured tiles (Learn to Drive, Theory Test, Hazard Perception, Highway Code, Road Signs) with your progress on each, and a left column with Today's plan, History, My progress, Achievements and Settings.
+- [ ] Each tile opens a coloured menu with big outlined buttons for what you can do there (like the 4-in-1 app). Check every button opens the right screen. Back (the arrow, or Back on the screen) returns Home.
+- [ ] Driving screen: the Menu button's first item is now "Home". The lesson list has Home and Free drive at the bottom.
+- [ ] History (Home > History, also under Theory Test and Hazard Perception): what you finished in the last 30 days, newest first, grouped by day: theory tests, quizzes, hazard clips and tests, lessons (stars), mock driving tests, with the score and Passed / Not passed. Finish a test, close the app, open History two days later: it is still there. Entries older than 30 days disappear.
+- [ ] Quizzes (topic tests, sign quizzes, Quick 10, review): after you pick an answer it shows Correct / Incorrect at once, the right answer in green, a wrong pick in red, and the explanation. The numbered practice tests and mock test still keep the answers until the end.
+- [ ] Picture answers: the one you tap is lit blue (and green/red after a quiz answer). The A B C D badges are fully visible.
+- [ ] Settings: one button "Test as: everything open / free player / paid player" replaces "Unlock all lessons". Pick "free player" to see the Full Licence locks on theory tests, signs, rules, mock driving test and hazard test. (A test purchase from the paywall makes you a "paid player" and keeps everything open: that is why only the lessons looked locked before.)
+
+## B19. Learn to Drive screens redesigned (new)
+- [ ] Learn to Drive menu: dark theme, road picture in the header, big cards with coloured icons (Lessons, Free drive, Mock driving test, Sign drives, Today's plan) and arrows. The other four category menus use the same style in their colour.
+- [ ] Lessons: stage bars, each lesson a card with stars, Easy/Medium/Hard, minutes and a green play button (a lock for locked stages, "Full Licence" if paid). Home and Free drive buttons along the bottom.
+- [ ] Today's Plan: Smart plan / 14-day plan switch, 5 / 15 / 30 minute chips, task cards with icons, minutes and a tick box; 14-day plan shows "Day 1 of 14" and Next day.
+- [ ] Sign drives: each drive shows its first sign, number of signs, time and a play button.
+- [ ] Mock driving test intro: the briefing, an L plate and car, four fact chips and a big "Start mock test" button; the back arrow returns to Learn to Drive.
+
+## B20. Lesson screens redesigned (new)
+- [ ] Lesson intro: slim top bar with back arrow, wheel icon, "Lesson 0. Try the controls", a Free badge, minutes and your stars; left, the lesson picture and a facts strip (difficulty, duration, format); right, "About this lesson" with the summary and the key points as cards; Back, Highway Code and a big green "Start lesson" at the bottom.
+- [ ] Drive result: "Well driven" or "Not quite yet", four number tiles (Minor, Serious, Dangerous, Good points), the pass rule, then See faults / Try again / Next.
+- [ ] Quick quiz: question card, lettered answer cards, green and red after you answer with an explanation, Next.
+- [ ] Lesson complete: three stars, what they mean, "What to remember" cards, Try again and Back to lessons.
+
+## B21. Home, Progress, History and Achievements redesigned (new)
+- [ ] Home: a "Your Progress" strip (percentage ring, lessons, theory and hazard counts; tap it for the Progress page) above six compact tiles. The left navigation reads Home, Today's Plan, Progress, History, Achievements, Settings.
+- [ ] Progress (was "How I am doing"): tabs Overview, Driving Lessons, Theory Test, Hazard, Road Signs. Overview has the ring and four counts, a Learning Summary (stage reached, coach hints, rules to work on, questions for review) and an Activity box (streak, activities in 30 days). "Copy as text" still works.
+- [ ] History: filter chips (All activity, Lessons, Theory tests, Hazard clips, Quizzes), a Last 7/14/30 days button (tap to change), four count tiles, then "No history yet" with a Start learning button or your list by day.
+- [ ] Achievements: your progress card with trophy, count, bar and percent; each achievement shows its picture, description, "have / need" and a bar; unlocked ones are green.
+- [ ] The left navigation stays on these four screens and highlights where you are.
+- [ ] Progress > Overview > Activity: the right-hand box now shows "total learning time (last 7 days)", counted while you use the app (it pauses after a minute with no touch, and is kept when you reset progress). Use the app for a few minutes, then check it goes up.
+
+## B22. Today's Plan, History tabs and Settings (new)
+- [ ] Today's Plan now has the left navigation like History and Achievements. In the 14-day plan, "Previous day", "Day 3 of 14" and "Next day" let you move forwards and back.
+- [ ] History: the filter chips are sized to their words (nothing cut off).
+- [ ] Settings in panels: Driving (steering sensitivity slider you drag, steering help, coach hints, mirrors), Audio & Feedback (sounds, coach voice, subtitles, vibration as on/off switches), Controls (buttons or wheel; right or left handed), Display (text size), Tester tools (Test as open/free/paid, Reset progress), and four link cards (How to Play, What's New, Credits, Copy bug report). Scroll down for the lower ones.
+- [ ] Settings opened from the driving screen's Menu goes back to driving; from Home it goes back to Home.

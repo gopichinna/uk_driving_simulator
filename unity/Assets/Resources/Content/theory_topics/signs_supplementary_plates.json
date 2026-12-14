@@ -6,7 +6,7 @@
     {
       "id": "sign_plate_distance_200yds_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Distance to hazard: 200 yds) mean?",
+      "question": "What does this warning sign or marking mean? (#302)",
       "image": "content/countries/gb/signs/plate_distance_200yds.png",
       "options": [
         "Arrows show the hazard continues for the distance written.",
@@ -52,7 +52,7 @@
     {
       "id": "sign_plate_for_2_miles_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Distance hazard extends: For 2 miles) mean?",
+      "question": "What does this warning sign or marking mean? (#303)",
       "image": "content/countries/gb/signs/plate_for_2_miles.png",
       "options": [
         "Shows how far ahead the hazard on the sign above begins.",
@@ -98,7 +98,7 @@
     {
       "id": "sign_plate_ice_snowflake_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Supplementary plate: Ice) mean?",
+      "question": "What does this warning sign or marking mean? (#304)",
       "image": "content/countries/gb/signs/plate_ice_snowflake.png",
       "options": [
         "Icy patches or snowdrifts are likely on the road ahead.",
@@ -146,7 +146,7 @@
     {
       "id": "sign_plate_humps_1_mile_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Humps for 1 mile plate) mean?",
+      "question": "What does this warning sign or marking mean? (#305)",
       "image": "content/countries/gb/signs/plate_humps_1_mile.png",
       "options": [
         "Speed humps or raised tables lie across the road ahead.",
@@ -192,7 +192,7 @@
     {
       "id": "sign_plate_give_way_100yds_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Give way 100 yds plate) mean?",
+      "question": "What does this warning sign or marking mean? (#306)",
       "image": "content/countries/gb/signs/plate_give_way_100yds.png",
       "options": [
         "Placed under a warning triangle to warn of a Stop sign 100 yards ahead.",
@@ -238,7 +238,7 @@
     {
       "id": "sign_plate_stop_100yds_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Stop 100 yds plate) mean?",
+      "question": "What does this warning sign or marking mean? (#307)",
       "image": "content/countries/gb/signs/plate_stop_100yds.png",
       "options": [
         "Placed under a Give Way triangle to warn of the line 100 yards ahead.",
@@ -284,7 +284,7 @@
     {
       "id": "sign_plate_except_buses_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Exemption plate: Except buses) mean?",
+      "question": "What does this regulatory sign or marking mean? (#308)",
       "image": "content/countries/gb/signs/plate_except_buses.png",
       "options": [
         "Pedal cycles are exempt from the restriction above.",
@@ -330,7 +330,7 @@
     {
       "id": "sign_plate_except_cycles_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Exemption plate: Except cycles) mean?",
+      "question": "What does this regulatory sign or marking mean? (#309)",
       "image": "content/countries/gb/signs/plate_except_cycles.png",
       "options": [
         "The restriction above does not apply to buses.",
@@ -376,7 +376,7 @@
     {
       "id": "sign_plate_at_any_time_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Plate: At any time) mean?",
+      "question": "What does this regulatory sign or marking mean? (#310)",
       "image": "content/countries/gb/signs/plate_at_any_time.png",
       "options": [
         "Shows the exact days and hours when waiting or loading is banned.",
@@ -422,7 +422,7 @@
     {
       "id": "sign_plate_time_window_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Time-restricted parking plate) mean?",
+      "question": "What does this regulatory sign or marking mean? (#311)",
       "image": "content/countries/gb/signs/plate_time_window.png",
       "options": [
         "The waiting or loading ban applies 24 hours a day, every day.",
@@ -464,6 +464,46 @@
         "GB.BUS.LANE_HOURS"
       ],
       "hcRule": "Rule 238",
+      "difficulty": 2,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_plate_distance_200yds_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this warning sign? (#312)",
+      "image": "content/countries/gb/signs/plate_distance_200yds.png",
+      "options": [
+        "Prepare early as the hazard is 200 yards ahead.",
+        "Stay alert for the whole length shown on the plate.",
+        "Start slowing down early before reaching the junction.",
+        "Slow down early so you can stop cleanly at the Stop line."
+      ],
+      "answer": 0,
+      "reason": "Traffic signs: Prepare early as the hazard is 200 yards ahead.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Traffic signs",
+      "difficulty": 2,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_plate_for_2_miles_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this warning sign? (#313)",
+      "image": "content/countries/gb/signs/plate_for_2_miles.png",
+      "options": [
+        "Prepare early as the hazard is 200 yards ahead.",
+        "Keep your speed low throughout the traffic-calmed stretch.",
+        "Stay alert for the whole length shown on the plate.",
+        "Slow down gently and avoid sudden steering or braking."
+      ],
+      "answer": 2,
+      "reason": "Traffic signs: Stay alert for the whole length shown on the plate.",
+      "ruleIds": [
+        "GB.SPD.APPROPRIATE"
+      ],
+      "hcRule": "Traffic signs",
       "difficulty": 2,
       "topic": "road_and_traffic_signs"
     }

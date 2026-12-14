@@ -341,6 +341,100 @@ namespace LToLocal.Sim
 
         private readonly List<Segment> _nearest = new List<Segment>();
 
+        /// <summary>
+        /// Keeps a point on the road: when it is further than <paramref name="maxDistance"/> from every lane and junction path (the grass or open ground beside the road),
+        /// <paramref name="clamped"/> is the nearest point that is allowed (on the line from the road to the point, at the limit) and true is returned.
+        /// The limit is measured from lane centrelines, so about 2.8 m keeps the car on the carriageway (lane edge plus a little), not on the pavement or grass.
+        /// </summary>
+        /// <summary>Where to put a car that has strayed off the road: the nearest point on a lane, facing the way traffic goes there.</summary>
+        public bool RecoverToRoad(Vec2 p, out Vec2 position, out double heading)
+        {
+            position = p; heading = 0;
+            var seg = Nearest(p, out double s, out _, lanesOnly: true);
+            if (seg == null) return false;
+            (position, heading) = seg.Path.Sample(s);
+            return true;
+        }
+
+        /// <summary>Streets drawn as road but not driven by traffic (side streets outside the main network): centreline and half width. Standing on one is on the road.</summary>
+        public readonly List<(PathPolyline path, double halfWidth)> ExtraRoads = new List<(PathPolyline, double)>();
+
+        private List<List<Vec2>>? _hulls;
+
+        /// <summary>The junction surfaces: the convex hull of the turning paths at each junction with more than two of them, as the road is drawn.</summary>
+        private List<List<Vec2>> JunctionHulls()
+        {
+            if (_hulls != null) return _hulls;
+            _hulls = new List<List<Vec2>>();
+            var byNode = new Dictionary<int, List<Vec2>>();
+            var count = new Dictionary<int, int>();
+            foreach (var s in Segments)
+            {
+                if (s.Kind != SegmentKind.Connector) continue;
+                count[s.Node] = count.TryGetValue(s.Node, out int c) ? c + 1 : 1;
+                if (!byNode.TryGetValue(s.Node, out var pts)) byNode[s.Node] = pts = new List<Vec2>();
+                var path = s.Path;
+                for (double d = 0; d <= path.Length + 0.01; d += Math.Max(0.5, path.Length / 6))
+                {
+                    var (q, h) = path.Sample(d);
+                    var left = Vec2.FromHeading(h).LeftNormal * 1.625;
+                    pts.Add(q + left); pts.Add(q - left);
+                }
+            }
+            foreach (var kv in byNode)
+                if (count[kv.Key] > 2) { var hull = Hull(kv.Value); if (hull.Count >= 3) _hulls.Add(hull); }
+            return _hulls;
+        }
+
+        private static List<Vec2> Hull(List<Vec2> pts)
+        {
+            var p = new List<Vec2>(pts);
+            p.Sort((a, b) => a.X != b.X ? a.X.CompareTo(b.X) : a.Z.CompareTo(b.Z));
+            if (p.Count < 3) return p;
+            double Cross(Vec2 o, Vec2 a, Vec2 b) => (a.X - o.X) * (b.Z - o.Z) - (a.Z - o.Z) * (b.X - o.X);
+            var hull = new List<Vec2>();
+            foreach (var v in p) { while (hull.Count >= 2 && Cross(hull[hull.Count - 2], hull[hull.Count - 1], v) <= 0) hull.RemoveAt(hull.Count - 1); hull.Add(v); }
+            int lower = hull.Count + 1;
+            for (int i = p.Count - 2; i >= 0; i--) { var v = p[i]; while (hull.Count >= lower && Cross(hull[hull.Count - 2], hull[hull.Count - 1], v) <= 0) hull.RemoveAt(hull.Count - 1); hull.Add(v); }
+            hull.RemoveAt(hull.Count - 1);
+            return hull;
+        }
+
+        /// <summary>Is the point on drawn road that has no lane under it: inside a junction surface, or on a street outside the main network?</summary>
+        public bool OnRoadSurface(Vec2 p)
+        {
+            foreach (var hull in JunctionHulls())
+            {
+                bool inside = true;
+                for (int i = 0; i < hull.Count && inside; i++)
+                {
+                    var a = hull[i]; var b = hull[(i + 1) % hull.Count];
+                    if ((b.X - a.X) * (p.Z - a.Z) - (b.Z - a.Z) * (p.X - a.X) < -0.2) inside = false;   // anticlockwise hull: inside is on the left of every edge
+                }
+                if (inside) return true;
+            }
+            foreach (var (path, half) in ExtraRoads)
+            {
+                var (_, _, d) = path.Project(p);
+                if (d <= half + 0.3) return true;
+            }
+            return false;
+        }
+
+        public bool ClampToRoad(Vec2 p, double maxDistance, out Vec2 clamped)
+        {
+            clamped = p;
+            var seg = Nearest(p, out double s, out double d);
+            if (seg == null || d <= maxDistance) return false;
+            if (OnRoadSurface(p)) return false;   // a junction or a side street: still road, even though no lane runs under the car
+            var (q, _) = seg.Path.Sample(s);
+            Vec2 away = p - q;
+            double len = away.Length;
+            if (len < 1e-9) return false;
+            clamped = q + away * (maxDistance / len);
+            return true;
+        }
+
         public static double Angle(double a)
         {
             const double twoPi = 2 * Math.PI;

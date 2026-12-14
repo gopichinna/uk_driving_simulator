@@ -8,8 +8,9 @@ namespace LToLocal.Rules
     public readonly struct RoadUser
     {
         public RoadUser(int id, Vec2 position, double heading, double speedMps, bool isCyclist, double lengthM = 0,
-            double lastAccelMps2 = 0, bool brakingForPlayer = false)
+            double lastAccelMps2 = 0, bool brakingForPlayer = false, bool isHorse = false)
         {
+            IsHorse = isHorse;
             LengthM = lengthM > 0 ? lengthM : (isCyclist ? 1.8 : 4.3);
             LastAccelMps2 = lastAccelMps2;
             BrakingForPlayer = brakingForPlayer;
@@ -25,6 +26,8 @@ namespace LToLocal.Rules
         public double Heading { get; }
         public double SpeedMps { get; }
         public bool IsCyclist { get; }
+        /// <summary>A horse and rider (also counted as <see cref="IsCyclist"/> for how it moves, but judged by <see cref="HorsePassingRule"/>).</summary>
+        public bool IsHorse { get; }
         public double LengthM { get; }
         /// <summary>Last acceleration (negative = braking), m/s².</summary>
         public double LastAccelMps2 { get; }
@@ -68,7 +71,7 @@ namespace LToLocal.Rules
 
             foreach (var u in users)
             {
-                if (!u.IsCyclist) continue;
+                if (!u.IsCyclist || u.IsHorse) continue;
                 if (Math.Cos(f.Ego.Heading - u.Heading) < 0.5) continue; // not travelling the same way
 
                 Vec2 fwd = Vec2.FromHeading(u.Heading);

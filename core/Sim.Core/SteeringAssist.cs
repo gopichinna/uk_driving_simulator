@@ -83,14 +83,14 @@ namespace LToLocal.Sim
         public CarControls Apply(in CarState car, in CarControls player, ISteeringGuide? guide, CarParams p, AssistLevel level, double dt)
         {
             double target = 0;
-            if (guide != null && level != AssistLevel.Off && car.SpeedMps >= 0.5)
+            if (guide != null && level != AssistLevel.Off && car.SpeedMps >= 0.5 && !car.Reversing && !player.Reverse)
                 target = TargetCorrection(car, player.Steer, guide, p, Band(level), dt);
             else _hasCmd = false;
 
             double step = MaxCorrectionRatePerS * dt;
             _corr += Math.Max(-step, Math.Min(step, target - _corr));
             double steer = Math.Max(-1, Math.Min(1, player.Steer + _corr));
-            return new CarControls(steer, player.Throttle, player.Brake);
+            return new CarControls(steer, player.Throttle, player.Brake, player.Reverse);
         }
 
         private double TargetCorrection(in CarState car, double player, ISteeringGuide guide, CarParams p, double band, double dt)

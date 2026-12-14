@@ -6,7 +6,7 @@
     {
       "id": "sign_double_yellow_lines_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Double yellow lines) mean?",
+      "question": "What does this road markings sign or marking mean? (#83)",
       "image": "content/countries/gb/signs/double_yellow_lines.png",
       "options": [
         "No waiting or parking at any time, day or night.",
@@ -54,7 +54,7 @@
     {
       "id": "sign_single_yellow_line_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Single yellow line) mean?",
+      "question": "What does this road markings sign or marking mean? (#84)",
       "image": "content/countries/gb/signs/single_yellow_line.png",
       "options": [
         "No waiting or parking at any time, day or night.",
@@ -100,7 +100,7 @@
     {
       "id": "sign_double_red_lines_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Double red lines) mean?",
+      "question": "What does this road markings sign or marking mean? (#85)",
       "image": "content/countries/gb/signs/double_red_lines.png",
       "options": [
         "Red route: no stopping during the hours shown on nearby signs.",
@@ -146,7 +146,7 @@
     {
       "id": "sign_single_red_line_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Single red line) mean?",
+      "question": "What does this road markings sign or marking mean? (#86)",
       "image": "content/countries/gb/signs/single_red_line.png",
       "options": [
         "Red route: no stopping, waiting, or loading at any time.",
@@ -192,7 +192,7 @@
     {
       "id": "sign_double_kerb_blips_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Double yellow kerb blips) mean?",
+      "question": "What does this road markings sign or marking mean? (#87)",
       "image": "content/countries/gb/signs/double_kerb_blips.png",
       "options": [
         "No loading or unloading during the times shown on the plate.",
@@ -238,7 +238,7 @@
     {
       "id": "sign_single_kerb_blip_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Single yellow kerb blip) mean?",
+      "question": "What does this road markings sign or marking mean? (#88)",
       "image": "content/countries/gb/signs/single_kerb_blip.png",
       "options": [
         "No loading or unloading during the times shown on the plate.",
@@ -284,7 +284,7 @@
     {
       "id": "sign_white_parking_bay_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (White parking bay marking) mean?",
+      "question": "What does this road markings sign or marking mean? (#89)",
       "image": "content/countries/gb/signs/white_parking_bay.png",
       "options": [
         "Bay marked 'LOADING ONLY' for loading and unloading goods.",
@@ -330,7 +330,7 @@
     {
       "id": "sign_loading_bay_marking_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Loading bay road marking) mean?",
+      "question": "What does this road markings sign or marking mean? (#90)",
       "image": "content/countries/gb/signs/loading_bay_marking.png",
       "options": [
         "Bay marked 'LOADING ONLY' for loading and unloading goods.",
@@ -376,7 +376,7 @@
     {
       "id": "sign_disabled_bay_marking_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Disabled bay road marking) mean?",
+      "question": "What does this road markings sign or marking mean? (#91)",
       "image": "content/countries/gb/signs/disabled_bay_marking.png",
       "options": [
         "Bay marked 'DISABLED' for Blue Badge holders only.",
@@ -422,7 +422,7 @@
     {
       "id": "sign_ev_charging_bay_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Electric vehicle charging bay) mean?",
+      "question": "What does this road markings sign or marking mean? (#92)",
       "image": "content/countries/gb/signs/ev_charging_bay.png",
       "options": [
         "Parking area with electric vehicle charging bays ahead.",
@@ -463,6 +463,47 @@
       ],
       "hcRule": "Rule 239",
       "difficulty": 2,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_double_yellow_lines_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this road markings sign? (#93)",
+      "image": "content/countries/gb/signs/double_yellow_lines.png",
+      "options": [
+        "Check the upright plate before stopping or parking here.",
+        "Never park on double yellow lines.",
+        "Keep moving; never stop on double red lines.",
+        "Do not stop even briefly to load or unload goods."
+      ],
+      "answer": 1,
+      "reason": "Rule 238: Never park on double yellow lines.",
+      "ruleIds": [
+        "GB.PRK.YELLOW_LINES",
+        "GB.PARK.DOUBLE_YELLOW"
+      ],
+      "hcRule": "Rule 238",
+      "difficulty": 1,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_single_yellow_line_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this road markings sign? (#94)",
+      "image": "content/countries/gb/signs/single_yellow_line.png",
+      "options": [
+        "Never park on double yellow lines.",
+        "Check the red route sign; do not stop during active hours.",
+        "Check bay signs before parking; single yellow lines follow zone times.",
+        "Check the upright plate before stopping or parking here."
+      ],
+      "answer": 3,
+      "reason": "Rule 238: Check the upright plate before stopping or parking here.",
+      "ruleIds": [
+        "GB.PRK.YELLOW_LINES"
+      ],
+      "hcRule": "Rule 238",
+      "difficulty": 1,
       "topic": "road_and_traffic_signs"
     }
   ]

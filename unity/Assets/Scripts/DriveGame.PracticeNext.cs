@@ -27,7 +27,7 @@ namespace LToLocal.Game
 
         private void DrawPracticeNext(float W, float H)
         {
-            Fill(new Rect(0, 0, W, H), new Color(0.05f, 0.06f, 0.08f, 0.97f));
+            KitBackground(W, H);
             float x = W * 0.08f, w = W * 0.84f, y = H * 0.03f;
             GUI.Label(new Rect(x, y, w, H * 0.08f), "Practise this next", _bigStyle);
             y += H * 0.09f;
@@ -44,28 +44,28 @@ namespace LToLocal.Game
                 var e = Study.For(id);
                 float by = i * (blockH + 10);
                 var text = Rules.For(id);
-                GUI.Label(new Rect(0, by, w - 30, H * 0.06f), text != null && text.Title.Length > 0 ? text.Title : id, _textStyle);
+                GUI.Label(new Rect(0, by, w - 30, H * 0.06f), text != null && text.Title.Length > 0 ? text.Title : ReadableRuleId(id), _textStyle);
                 float bw = (w - 30 - W * 0.03f) / 4f, bh = H * 0.1f, bx = 0, byy = by + H * 0.08f;
-                if (Explainers.For(id) != null && GUI.Button(new Rect(bx, byy, bw, bh), "Rule card", _buttonStyle) && !_scrollBlock) { _openRuleId = id; _ruleCardReturn = Mode.PracticeNext; SetMode(Mode.RuleCard); }
+                if (Explainers.For(id) != null && KitButton(new Rect(bx, byy, bw, bh), "Rule card", H, true) && !_scrollBlock) { _openRuleId = id; _ruleCardReturn = Mode.PracticeNext; SetMode(Mode.RuleCard); }
                 bx += bw + W * 0.01f;
                 var cards = Deck.Cards.Where(c => e.FlashcardIds.Contains(c.Id)).ToList();
                 GUI.enabled = cards.Count > 0;
-                if (GUI.Button(new Rect(bx, byy, bw, bh), $"Flash-cards ({cards.Count})", _buttonStyle) && !_scrollBlock) StartFlashCardsFrom(cards);
+                if (KitButton(new Rect(bx, byy, bw, bh), $"Flash-cards ({cards.Count})", H, true) && !_scrollBlock) StartFlashCardsFrom(cards);
                 GUI.enabled = true;
                 bx += bw + W * 0.01f;
                 var set = TopicSetFor(e);
                 GUI.enabled = set != null;
-                if (GUI.Button(new Rect(bx, byy, bw, bh), "Questions", _buttonStyle) && !_scrollBlock) StartTopic(set);
+                if (KitButton(new Rect(bx, byy, bw, bh), "Questions", H, true) && !_scrollBlock) StartTopic(set);
                 GUI.enabled = true;
                 bx += bw + W * 0.01f;
                 string sheet = e.RevisionName.Length > 0 ? ResourceText("Content/revision/" + e.RevisionName) : "";
                 GUI.enabled = sheet.Length > 0;
-                if (GUI.Button(new Rect(bx, byy, bw, bh), "Revision", _buttonStyle) && !_scrollBlock) OpenTextPage("Revision", sheet, Mode.PracticeNext);
+                if (KitButton(new Rect(bx, byy, bw, bh), "Revision", H, true) && !_scrollBlock) OpenTextPage("Revision", sheet, Mode.PracticeNext);
                 GUI.enabled = true;
             }
             GUI.EndScrollView();
             float bw2 = W * 0.22f, bh2 = H * 0.09f;
-            if (GUI.Button(new Rect(W * 0.5f - bw2 / 2, H - bh2 - H * 0.03f, bw2, bh2), Ui.Get("nav.back", "Back"), _buttonStyle)) SetMode(_practiceReturn);
+            if (KitButton(new Rect(W * 0.5f - bw2 / 2, H - bh2 - H * 0.03f, bw2, bh2), Ui.Get("nav.back", "Back"), H, false)) SetMode(_practiceReturn);
         }
 
         /// <summary>The theory topic test named in a study entry (the first one that exists in the app).</summary>

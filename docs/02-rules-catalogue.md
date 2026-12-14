@@ -56,6 +56,16 @@ Each tick, the rules engine receives a `DriverFrame` (doc 04, section 6). These 
 | `env` | Time of day, visibility in metres, road surface (dry, wet, icy), region (ENG/SCT/WLS) |
 | `script_events` | Scenario director cues (e.g. `child_step_out`, `ambulance_approach`, `breakdown_start`) |
 
+### 1.4 Game thresholds
+Where the Highway Code gives words rather than a number ("low speed", "drive very slowly", "high-speed roads"), a detector needs a number to measure. These are the game's own proxies, not Highway Code figures. They stay inside the rules code; player messages use the Code's wording and never quote them. All are PROPOSED values pending ADI review.
+
+| Rule | Code wording | Game threshold (where set) | Why |
+|---|---|---|---|
+| `GB.VRU.PASS_PEDESTRIAN` | Rule 163: pass "at a low speed", at least 2 m away | Over 20 mph past someone in the road → D; over 30 mph → dangerous (`PedestrianPassingRule.SlowMph` / `DangerousMph`). The 2 m gap is the Code's own figure | 20 mph is a measurable stand-in for a low speed in a 30 mph street |
+| `GB.SCH.SLOW` | Rule 208: "drive very slowly" when the amber lights flash | Over 20 mph for 1.5 s in the school zone → D; S with people within 15 m (`SchoolSlowRule.LimitMph`) | Matches the common 20 mph school-street limit, so it is reachable and fair |
+| `GB.RBT.MINI` | Rule 188: approach as a normal roundabout; little room | Arriving over 20 mph with traffic within 25 m → D (`MiniRoundaboutRule.ApproachMph`) | Stand-in for a slow approach where there is little room |
+| `GB.GAP.TWO_SECOND` | Rule 126: two seconds "on high-speed roads" | Gap judged only at 20 mph and above (15 mph and 4 s for GB.WX.WET_GAP) (`FollowingDistanceRule.MinSpeedMph`) | Below this, queues are about stopping distance, not time; the earlier 40 mph cut-off missed most town driving |
+
 ## 2. Catalogue
 
 ### A. Observation, signalling, road position (OBS / SIG / POS)
@@ -90,7 +100,7 @@ Each tick, the rules engine receives a `DriverFrame` (doc 04, section 6). These 
 ### C. Following distance and stopping (GAP)
 | rule_id | Rule | Source · Force · V | Detection | Severity | Teaching moment | Ph |
 |---|---|---|---|---|---|---|
-| GB.GAP.TWO_SECOND | Never closer than your stopping distance; at least 2 s on high-speed roads and in tunnels | GEN 126 · should · ✅ | Speed ≥ 40 mph and `headway_s` < 2.0 for > 3 s; in town, `headway_s` < 1.0 for > 3 s | D → S (< 1 s at ≥ 50 mph) | Live "2-second" timer overlay at the lead car's marker point | P |
+| GB.GAP.TWO_SECOND | Never closer than your stopping distance; at least 2 s on high-speed roads and in tunnels | GEN 126 · should · ✅ | Speed ≥ 20 mph (game threshold, see 1.4) and `headway_s` < 2.0 for > 3 s → D; < 1.0 s for > 2 s → S. Wet roads: GB.WX.WET_GAP (≥ 15 mph, 4 s) | D → S | Live "2-second" timer overlay at the lead car's marker point | P |
 | GB.GAP.WET_ICY | Double the gap in the wet; up to 10× on ice | GEN 126, WX 227/230 · should · ✅ | Threshold × 2 when `surface = wet`, × 5 (`ASSUMPTION`) when icy | D → S | | V1 |
 | GB.GAP.STOPPING_TABLE | Typical stopping distances | GEN 126 + SD-PDF · i · ✅ | Learn card and a braking challenge. Verified values (m): 12 / 23 / 36 / 53 / 73 / 96 at 20–70 mph | i | | M |
 | GB.GAP.CUT_IN | If someone cuts in ahead, drop back to a 2-second gap | ROAD 168 · should · ✅ | Scripted `car_cut_in`: headway not restored to ≥ 2 s within 6 s, or the player accelerates | D | | M |
@@ -126,6 +136,7 @@ Each tick, the rules engine receives a `DriverFrame` (doc 04, section 6). These 
 | rule_id | Rule | Source · Force · V | Detection | Severity | Teaching moment | Ph |
 |---|---|---|---|---|---|---|
 | GB.RBT.GIVE_WAY_RIGHT | Give priority to traffic coming from your right (offside), unless signs, markings or lights say otherwise | ROAD 185 (+172 lines) · MUST at give-way lines · ✅ | Entry while a circulating agent from the offside has TTC < 3 s to the entry conflict | S → X if `other_decel_req` > 6 m/s² | Clockwise flow animation for persona P2 | P |
+| GB.RBT.GIVE_WAY | Alias used by lesson 11 and the roundabout theory topic for GB.RBT.GIVE_WAY_RIGHT (same rule: give way to traffic from your right) | ROAD 185 · MUST at give-way lines · ⚠️ alias; not a separate rule | Same detector as GB.RBT.GIVE_WAY_RIGHT | S → X | | P |
 | GB.RBT.APPROACH_LANE | Left exit: left lane. Right or full circle: right lane. Middle exits: the lane that fits; follow lane markings | ROAD 186 · should · ✅ | Approach lane at the give-way line vs exit index, with lane arrows overriding | D → S if a late lane change conflicts | "Clock face" overlay: exits mapped to 12 / 3 / 6 / 9 | P |
 | GB.RBT.SIGNAL_APPROACH | Signal left for a left exit, right for exits past 12 o'clock or full circle; usually no signal for straight ahead | ROAD 186 · should · ✅ | Indicator state in the last 50 m before the give-way line | D | | P |
 | GB.RBT.SIGNAL_EXIT | Signal left after passing the exit before yours | ROAD 186 · should · ✅ | Left indicator from passing the previous exit until taking yours | D | | P |
@@ -260,6 +271,7 @@ Each tick, the rules engine receives a `DriverFrame` (doc 04, section 6). These 
 | GB.RUR.COUNTRY_BENDS | Slow down for bends, junctions and village entries on country roads | GEN 154 · should · ✅ | APPROPRIATE speed detector in a rural context | D | | V1 |
 | GB.RUR.LEVEL_CROSSING | Never go onto a level crossing until the far side is clear; stop at the white line when red lights flash; never zig-zag round half barriers | WORKS 291, 293 · MUST · ✅ | Passing the stop line during the flashing phase; stopping on the crossing | X | | V1 |
 | GB.RUR.LC_BREAKDOWN | Breakdown on a level crossing: get everyone out, then use the railway phone | WORKS 299 · should · ✅ | Choice UI | i | | L |
+| GB.CALM.SPEED_HUMPS | Reduce speed for speed humps and other traffic-calming features | ROAD 153 (reduce speed only; no speed figure) · ❌ `UNVERIFIED` | Speed at the hump versus an appropriate low speed | D | | V1 |
 
 ### S. Driver conduct (DRV), mostly information
 | rule_id | Rule | Source · Force · V | Detection | Severity | Teaching moment | Ph |
@@ -291,6 +303,7 @@ Each tick, the rules engine receives a `DriverFrame` (doc 04, section 6). These 
 | rule_id | Rule | Source · Force · V | Detection | Severity | Teaching moment | Ph |
 |---|---|---|---|---|---|---|
 | GB.TEST.EMERGENCY_STOP | Stop as quickly and safely as you can in your lane when asked | GEN 126 · should · ✅ | Reaction time, stopping distance, and lane control after examiner stop signal | D → S | `docs/specs/virtual-driving-test.md` | V1 |
+| GB.TEST.SHOW_ME_TELL_ME | Answer the two vehicle safety (show me, tell me) questions at the start of the test | GOV.UK driving test page, not the Highway Code · ❌ `UNVERIFIED` | Choice UI | i | `content/virtual_test/show_me_tell_me.json` | V1 |
 
 **Totals:** 130 entries. 113 are detected in the simulation; 17 are information only (`i` severity plus the 4 rows in table T). Prototype: 22 entries. MVP (prototype + M): 91 entries, of which 85 are detected in the simulation.
 

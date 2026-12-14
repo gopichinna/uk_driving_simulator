@@ -1,3 +1,4 @@
+using UnityEditor;
 #nullable enable
 using System.Collections.Generic;
 using LToLocal.Game;
@@ -61,6 +62,7 @@ namespace LToLocal.EditorTools
             Belishas(signals, m, black, beaconOff, lampAmber);
             foreach (var (pos, heading, mph) in g.SpeedSigns) SpeedSign(world, pos, heading, mph, m);
 
+            SpeedHumps(g, world, m);
             Buildings(g, world, m);
             TownSigns(world, m, yellow, black);
 
@@ -245,6 +247,65 @@ namespace LToLocal.EditorTools
                 Line(marks, new Vec2(a, a - c), new Vec2(b, b - c), 0.14f, 0.027f, yellow, "BoxHatch");   // x - z = c
                 Line(marks, new Vec2(a, c - a), new Vec2(b, c - b), 0.14f, 0.027f, yellow, "BoxHatch");   // x + z = c
             }
+        }
+
+        /// <summary>The road humps on Church Street (their height follows <see cref="Hump.HeightAt(Vec2)"/>, which the car also uses), white edge lines, and the "road humps" warning sign for each direction.</summary>
+        private static void SpeedHumps(TownGeometry g, Transform parent, Palette m)
+        {
+            var root = new GameObject("SpeedHumps").transform;
+            root.SetParent(parent, false);
+            const int slices = 14;
+            foreach (var h in g.Humps)
+            {
+                var verts = new List<Vector3>(); var tris = new List<int>();
+                Vec2 f = Vec2.FromHeading(h.Heading), l = f.LeftNormal;
+                for (int i = 0; i <= slices; i++)
+                {
+                    double along = -h.LengthM / 2 + h.LengthM * i / slices;
+                    for (int side = 0; side < 2; side++)
+                    {
+                        Vec2 p = h.Centre + f * along + l * ((side == 0 ? 1 : -1) * h.WidthM / 2);
+                        verts.Add(V(p, 0.0125f + (float)h.HeightAt(h.Centre + f * along)));
+                    }
+                }
+                for (int i = 0; i < slices; i++)
+                {
+                    int a = i * 2, b = a + 2;
+                    tris.AddRange(new[] { a, b, a + 1, a + 1, b, b + 1 });
+                }
+                var mesh = new Mesh { name = "SpeedHump" };
+                mesh.SetVertices(verts); mesh.SetTriangles(tris, 0); mesh.RecalculateNormals();
+                if (mesh.normals[0].y < 0) { for (int i = 0; i < tris.Count; i += 3) { int tmp = tris[i + 1]; tris[i + 1] = tris[i + 2]; tris[i + 2] = tmp; } mesh.SetTriangles(tris, 0); mesh.RecalculateNormals(); }
+                var go = new GameObject("SpeedHump");
+                go.transform.SetParent(root, false);
+                go.AddComponent<MeshFilter>().sharedMesh = mesh;
+                go.AddComponent<MeshRenderer>().sharedMaterial = m.Road;
+                // White edge lines on the slopes, as on a real hump.
+                foreach (double s in new[] { -h.LengthM * 0.5 + 0.35, h.LengthM * 0.5 - 0.35 })
+                {
+                    Vec2 c = h.Centre + f * s;
+                    Line(root, c + l * (h.WidthM / 2 - 0.1), c - l * (h.WidthM / 2 - 0.1), 0.28f, 0.0125f + (float)h.HeightAt(c) + 0.004f, m.White, "HumpEdge");
+                }
+            }
+            if (g.Humps.Count > 0)
+            {
+                var first = g.Humps[0]; var last = g.Humps[g.Humps.Count - 1];
+                HumpWarningSign(root, new Vec2(first.Centre.X - 14, first.Centre.Z + 5.2), Mathf.PI / 2, m);   // eastbound, on the left
+                HumpWarningSign(root, new Vec2(last.Centre.X + 14, last.Centre.Z - 5.2), -Mathf.PI / 2, m);   // westbound, on the left
+            }
+        }
+
+        private static void HumpWarningSign(Transform parent, Vec2 at, double trafficHeading, Palette m)
+        {
+            var root = new GameObject("HumpSign").transform;
+            root.SetParent(parent, false);
+            root.SetPositionAndRotation(V(at, 0), Quaternion.Euler(0, (float)(trafficHeading * Mathf.Rad2Deg), 0));
+            Prim(PrimitiveType.Cylinder, "Pole", root, new Vector3(0, 1.1f, 0.05f), new Vector3(0.08f, 1.1f, 0.08f), m.Pole);
+            var tex = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/Content/signs/road_hump.png");
+            var mat = Mat("Sign_road_hump", Color.white);
+            if (tex != null) { mat.SetTexture("_BaseMap", tex); mat.SetFloat("_Smoothness", 0f); EditorUtility.SetDirty(mat); }
+            var face = Prim(PrimitiveType.Quad, "Face", root, new Vector3(0, 2.3f, -0.03f), new Vector3(0.9f, 0.9f, 1f), mat);
+            face.transform.localRotation = Quaternion.identity;
         }
 
         private static void SpeedSign(Transform parent, Vec2 at, double trafficHeading, int mph, Palette m)

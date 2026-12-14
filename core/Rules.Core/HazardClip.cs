@@ -38,7 +38,7 @@ namespace LToLocal.Rules
         public List<Actor> Actors = new List<Actor>();
         public List<HazardWindow> Hazards = new List<HazardWindow>();
 
-        public static HazardClip FromJson(string json, bool carefulDriver = true)
+        public static HazardClip FromJson(string json, bool carefulDriver = true, bool? realWorldSpeeds = null)
         {
             var o = MiniJson.Obj(MiniJson.Parse(json));
             var c = new HazardClip { Id = S(o, "id"), Title = S(o, "title"), Course = S(o, "course"), IntroText = S(o, "introText"), DurationS = N(o, "durationS"), Kind = S(o, "kind") };
@@ -56,6 +56,7 @@ namespace LToLocal.Rules
                     if (h is Dictionary<string, object?> hd) c.Hazards.Add(new HazardWindow { Id = S(hd, "id"), WindowStartS = N(hd, "windowStartS"), WindowEndS = N(hd, "windowEndS"), Explanation = S(hd, "explanation"), Hint = S(hd, "hint"), ActorId = S(hd, "actorId") });
             if (c.DurationS <= 0 && c.Player.Count > 0) c.DurationS = c.Player[c.Player.Count - 1].T;
             c.PathIsUsable = HazardSafeDriver.PathIsUsable(c.Player);
+            if (realWorldSpeeds ?? carefulDriver) c.ApplyRealWorldSpeeds();   // nobody sprints at 12 mph: see below
             if (carefulDriver) c.Player = HazardSafeDriver.Careful(c);   // the filmed driver is careful: see HazardSafeDriver
             return c;
         }
@@ -94,6 +95,43 @@ namespace LToLocal.Rules
             };
         }
 
+        /// <summary>The fastest speed (m/s) any road user in a clip may move at: a person walks at about 1.4 and hurries at 2, a cyclist rides at up to 7, a vehicle at up to 15 (33 mph) in these street scenes.</summary>
+        public static double MaxSpeedFor(ActorKind kind) => kind == ActorKind.Pedestrian ? 2.0 : kind == ActorKind.Cyclist ? 7.0 : 15.0;
+
+        /// <summary>
+        /// Some clips squeeze a whole crossing into a couple of seconds, so a pedestrian moves at 5 m/s (a sprint). This slows such road users to a real speed by stretching their movement
+        /// in time around the moment they come closest to the car, so they still meet it at the same moment but start earlier (and the hazard's scoring window moves with them).
+        /// </summary>
+        public void ApplyRealWorldSpeeds()
+        {
+            foreach (var a in Actors)
+            {
+                if (a.Keys.Count < 2) continue;
+                double vmax = 0;
+                for (int i = 1; i < a.Keys.Count; i++)
+                {
+                    double dt = a.Keys[i].T - a.Keys[i - 1].T;
+                    if (dt <= 1e-6) continue;
+                    vmax = Math.Max(vmax, Math.Sqrt((a.Keys[i].X - a.Keys[i - 1].X) * (a.Keys[i].X - a.Keys[i - 1].X) + (a.Keys[i].Z - a.Keys[i - 1].Z) * (a.Keys[i].Z - a.Keys[i - 1].Z)) / dt);
+                }
+                double cap = MaxSpeedFor(a.PoseKind);
+                if (vmax <= cap + 1e-6) continue;
+                double k = vmax / cap;
+                // The moment the road user is closest to the car: that moment stays where it is.
+                double tc = a.Keys[0].T, best = double.MaxValue;
+                for (double t = a.Keys[0].T; t <= a.Keys[a.Keys.Count - 1].T + 1e-9; t += 0.1)
+                {
+                    var p = At(Player, t); var q = At(a.Keys, t);
+                    double d = (p.X - q.X) * (p.X - q.X) + (p.Z - q.Z) * (p.Z - q.Z);
+                    if (d < best) { best = d; tc = t; }
+                }
+                double Map(double t) => tc + (t - tc) * k;
+                for (int i = 0; i < a.Keys.Count; i++) { var key = a.Keys[i]; key.T = Map(key.T); key.SpeedMps /= k; a.Keys[i] = key; }
+                foreach (var h in Hazards)
+                    if (h.ActorId == a.Id) { h.WindowStartS = Math.Max(0, Map(h.WindowStartS)); h.WindowEndS = Math.Min(DurationS > 0 ? DurationS : double.MaxValue, Map(h.WindowEndS)); }
+            }
+        }
+
         public CarState PlayerAt(double t)
         {
             var k = At(Player, t);
@@ -112,6 +150,9 @@ namespace LToLocal.Rules
             }
             return list;
         }
+
+        /// <summary>Where the clip starts playing: five seconds before the first hazard begins to develop (or the very start), so nobody waits through a long drive first.</summary>
+        public double PlayFromS(double beforeS = 5.0) => Hazards.Count == 0 ? 0 : Math.Max(0, Hazards.Min(h => h.WindowStartS) - beforeS);
 
         /// <summary>
         /// When the clip should stop: <paramref name="afterS"/> seconds after the last hazard is over. A hazard is over when its window ends or when you have driven past the road user

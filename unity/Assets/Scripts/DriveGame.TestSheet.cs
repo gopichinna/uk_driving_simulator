@@ -19,7 +19,7 @@ namespace LToLocal.Game
 
         private void DrawTestSheet(float W, float H)
         {
-            Fill(new Rect(0, 0, W, H), new Color(0.05f, 0.06f, 0.08f, 0.97f));
+            KitBackground(W, H);
             var sheet = ResultSheet.From(_summary, Marking);
             float x = W * 0.08f, w = W * 0.84f, y = H * 0.03f;
             GUI.Label(new Rect(x, y, w * 0.6f, H * 0.08f), "Test result sheet", _bigStyle);
@@ -78,8 +78,8 @@ namespace LToLocal.Game
 
             GUI.Label(new Rect(x, H * 0.81f, w, H * 0.06f), $"Total: {sheet.Driving} driving, {sheet.Serious} serious, {sheet.Dangerous} dangerous   ·   tap a row to learn the rule", _smallStyle);
             float bw = W * 0.22f, bh = H * 0.09f;
-            if (GUI.Button(new Rect(W * 0.5f - bw * 1.6f, H - bh - H * 0.03f, bw, bh), Ui.Get("nav.back", "Back"), _buttonStyle)) SetMode(Mode.Debrief);
-            if (GUI.Button(new Rect(W * 0.5f - bw * 0.4f, H - bh - H * 0.03f, bw * 1.8f, bh), "Practise this next", _buttonStyle)) OpenPracticeNext(Mode.TestSheet);
+            if (KitButton(new Rect(W * 0.5f - bw * 1.6f, H - bh - H * 0.03f, bw, bh), Ui.Get("nav.back", "Back"), H, false)) SetMode(Mode.Debrief);
+            if (KitButton(new Rect(W * 0.5f - bw * 0.4f, H - bh - H * 0.03f, bw * 1.8f, bh), "Practise this next", H, true)) OpenPracticeNext(Mode.TestSheet);
         }
     }
 }

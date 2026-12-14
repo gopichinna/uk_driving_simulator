@@ -6,7 +6,7 @@
     {
       "id": "sign_speed_20_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (20 mph speed limit) mean?",
+      "question": "What does this regulatory sign or marking mean? (#11)",
       "image": "content/countries/gb/signs/speed_20.png",
       "options": [
         "You are entering a 20 mph speed limit zone with traffic calming.",
@@ -54,7 +54,7 @@
     {
       "id": "sign_speed_30_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (30 mph speed limit) mean?",
+      "question": "What does this regulatory sign or marking mean? (#12)",
       "image": "content/countries/gb/signs/speed_30.png",
       "options": [
         "You must not drive faster than 20 mph.",
@@ -102,7 +102,7 @@
     {
       "id": "sign_speed_40_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (40 mph speed limit) mean?",
+      "question": "What does this regulatory sign or marking mean? (#13)",
       "image": "content/countries/gb/signs/speed_40.png",
       "options": [
         "You must not drive faster than 40 mph.",
@@ -150,7 +150,7 @@
     {
       "id": "sign_speed_50_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (50 mph speed limit) mean?",
+      "question": "What does this regulatory sign or marking mean? (#14)",
       "image": "content/countries/gb/signs/speed_50.png",
       "options": [
         "You must not drive faster than 50 mph.",
@@ -198,7 +198,7 @@
     {
       "id": "sign_speed_60_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (60 mph speed limit) mean?",
+      "question": "What does this regulatory sign or marking mean? (#15)",
       "image": "content/countries/gb/signs/speed_60.png",
       "options": [
         "You must not drive faster than 50 mph.",
@@ -246,7 +246,7 @@
     {
       "id": "sign_speed_70_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (70 mph speed limit) mean?",
+      "question": "What does this regulatory sign or marking mean? (#16)",
       "image": "content/countries/gb/signs/speed_70.png",
       "options": [
         "You must not drive faster than 60 mph.",
@@ -294,7 +294,7 @@
     {
       "id": "sign_national_speed_limit_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (National speed limit) mean?",
+      "question": "What does this regulatory sign or marking mean? (#17)",
       "image": "content/countries/gb/signs/national_speed_limit.png",
       "options": [
         "The no-overtaking restriction ends here.",
@@ -342,7 +342,7 @@
     {
       "id": "sign_zone_20_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (20 mph zone entry) mean?",
+      "question": "What does this regulatory sign or marking mean? (#18)",
       "image": "content/countries/gb/signs/zone_20.png",
       "options": [
         "You must not drive faster than 20 mph.",
@@ -390,7 +390,7 @@
     {
       "id": "sign_zone_20_end_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (End of 20 mph zone) mean?",
+      "question": "What does this regulatory sign or marking mean? (#19)",
       "image": "content/countries/gb/signs/zone_20_end.png",
       "options": [
         "You are entering a 20 mph speed limit zone with traffic calming.",
@@ -436,7 +436,7 @@
     {
       "id": "sign_min_speed_30_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Minimum speed 30 mph) mean?",
+      "question": "What does this regulatory sign or marking mean? (#20)",
       "image": "content/countries/gb/signs/min_speed_30.png",
       "options": [
         "You must not drive faster than 30 mph.",
@@ -479,6 +479,48 @@
       ],
       "hcRule": "Traffic signs",
       "difficulty": 2,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_speed_20_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this regulatory sign? (#21)",
+      "image": "content/countries/gb/signs/speed_20.png",
+      "options": [
+        "Keep your speed at or below 20 mph.",
+        "Drive at 20 mph or less and watch for humps and people.",
+        "Keep your speed at or below 30 mph.",
+        "Maintain at least 30 mph when it is safe to do so."
+      ],
+      "answer": 0,
+      "reason": "Rule 124: Keep your speed at or below 20 mph.",
+      "ruleIds": [
+        "GB.SPD.OVER_LIMIT",
+        "GB.SPD.BUILT_UP"
+      ],
+      "hcRule": "Rule 124",
+      "difficulty": 1,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_speed_30_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this regulatory sign? (#22)",
+      "image": "content/countries/gb/signs/speed_30.png",
+      "options": [
+        "Maintain at least 30 mph when it is safe to do so.",
+        "Keep your speed at or below 30 mph.",
+        "Keep your speed at or below 20 mph.",
+        "Keep your speed at or below 40 mph."
+      ],
+      "answer": 1,
+      "reason": "Rule 124: Keep your speed at or below 30 mph.",
+      "ruleIds": [
+        "GB.SPD.OVER_LIMIT",
+        "GB.SPD.BUILT_UP"
+      ],
+      "hcRule": "Rule 124",
+      "difficulty": 1,
       "topic": "road_and_traffic_signs"
     }
   ]

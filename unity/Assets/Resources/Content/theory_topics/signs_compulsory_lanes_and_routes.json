@@ -6,7 +6,7 @@
     {
       "id": "sign_bus_lane_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (With-flow bus lane) mean?",
+      "question": "What does this regulatory sign or marking mean? (#59)",
       "image": "content/countries/gb/signs/bus_lane.png",
       "options": [
         "Buses travel in the opposite direction to general traffic in this lane.",
@@ -54,7 +54,7 @@
     {
       "id": "sign_contraflow_bus_lane_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Contraflow bus lane) mean?",
+      "question": "What does this regulatory sign or marking mean? (#60)",
       "image": "content/countries/gb/signs/contraflow_bus_lane.png",
       "options": [
         "Buses travel in the opposite direction to general traffic in this lane.",
@@ -102,7 +102,7 @@
     {
       "id": "sign_cycle_lane_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Mandatory cycle lane) mean?",
+      "question": "What does this regulatory sign or marking mean? (#61)",
       "image": "content/countries/gb/signs/cycle_lane.png",
       "options": [
         "Route reserved strictly for pedal cyclists.",
@@ -150,7 +150,7 @@
     {
       "id": "sign_cycles_only_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Route for pedal cycles only) mean?",
+      "question": "What does this regulatory sign or marking mean? (#62)",
       "image": "content/countries/gb/signs/cycles_only.png",
       "options": [
         "Pedal cyclists must not ride past this sign.",
@@ -196,7 +196,7 @@
     {
       "id": "sign_segregated_cycle_ped_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Segregated cycle and pedestrian route) mean?",
+      "question": "What does this regulatory sign or marking mean? (#63)",
       "image": "content/countries/gb/signs/segregated_cycle_ped.png",
       "options": [
         "Shared path used by both pedal cyclists and pedestrians.",
@@ -244,7 +244,7 @@
     {
       "id": "sign_shared_cycle_ped_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Shared cycle and pedestrian route) mean?",
+      "question": "What does this regulatory sign or marking mean? (#64)",
       "image": "content/countries/gb/signs/shared_cycle_ped.png",
       "options": [
         "Route split into separate sides for pedal cyclists and pedestrians.",
@@ -292,7 +292,7 @@
     {
       "id": "sign_trams_only_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Trams only) mean?",
+      "question": "What does this regulatory sign or marking mean? (#65)",
       "image": "content/countries/gb/signs/trams_only.png",
       "options": [
         "Trams cross or share the road ahead.",
@@ -338,7 +338,7 @@
     {
       "id": "sign_buses_cycles_only_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Buses and cycles only) mean?",
+      "question": "What does this regulatory sign or marking mean? (#66)",
       "image": "content/countries/gb/signs/buses_cycles_only.png",
       "options": [
         "Only buses and pedal cycles may enter this street or gate.",
@@ -384,7 +384,7 @@
     {
       "id": "sign_end_bus_lane_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (End of bus lane) mean?",
+      "question": "What does this information sign or marking mean? (#67)",
       "image": "content/countries/gb/signs/end_bus_lane.png",
       "options": [
         "Lane reserved for buses, cycles, and taxis during the times shown.",
@@ -432,7 +432,7 @@
     {
       "id": "sign_end_cycle_route_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (End of cycle route) mean?",
+      "question": "What does this information sign or marking mean? (#68)",
       "image": "content/countries/gb/signs/end_cycle_route.png",
       "options": [
         "Lane reserved for pedal cyclists; a solid white line marks the edge.",
@@ -472,6 +472,48 @@
         "GB.VRU.PASS_CYCLIST"
       ],
       "hcRule": "Traffic signs",
+      "difficulty": 2,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_bus_lane_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this regulatory sign? (#69)",
+      "image": "content/countries/gb/signs/bus_lane.png",
+      "options": [
+        "Check the times on the sign and keep out when active.",
+        "Other traffic may enter if no other restriction applies.",
+        "Never enter a contraflow bus lane; watch for oncoming buses.",
+        "Check mirrors and move left when safe to keep left."
+      ],
+      "answer": 0,
+      "reason": "Rule 141: Check the times on the sign and keep out when active.",
+      "ruleIds": [
+        "GB.BUS.LANE_HOURS",
+        "GB.BUS.ONLY_ROADS"
+      ],
+      "hcRule": "Rule 141",
+      "difficulty": 1,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_contraflow_bus_lane_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this regulatory sign? (#70)",
+      "image": "content/countries/gb/signs/contraflow_bus_lane.png",
+      "options": [
+        "Check the times on the sign and keep out when active.",
+        "Never enter a contraflow bus lane; watch for oncoming buses.",
+        "Check mirrors and move left when safe to keep left.",
+        "Keep left and expect oncoming vehicles in the opposite lane."
+      ],
+      "answer": 1,
+      "reason": "Rule 141: Never enter a contraflow bus lane; watch for oncoming buses.",
+      "ruleIds": [
+        "GB.BUS.ONLY_ROADS",
+        "GB.POS.KEEP_LEFT"
+      ],
+      "hcRule": "Rule 141",
       "difficulty": 2,
       "topic": "road_and_traffic_signs"
     }

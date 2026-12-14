@@ -6,7 +6,7 @@
     {
       "id": "sign_pedestrian_crossing_ahead_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Zebra crossing ahead) mean?",
+      "question": "What does this warning sign or marking mean? (#120)",
       "image": "content/countries/gb/signs/pedestrian_crossing_ahead.png",
       "options": [
         "A zebra crossing lies ahead.",
@@ -54,7 +54,7 @@
     {
       "id": "sign_school_children_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Children going to or from school) mean?",
+      "question": "What does this warning sign or marking mean? (#121)",
       "image": "content/countries/gb/signs/school_children.png",
       "options": [
         "School children may be crossing or walking near the road ahead.",
@@ -102,7 +102,7 @@
     {
       "id": "sign_pedestrians_in_road_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Pedestrians in road ahead) mean?",
+      "question": "What does this warning sign or marking mean? (#122)",
       "image": "content/countries/gb/signs/pedestrians_in_road.png",
       "options": [
         "People may be walking in the road because there is no pavement.",
@@ -150,7 +150,7 @@
     {
       "id": "sign_elderly_pedestrians_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Frail or elderly pedestrians likely) mean?",
+      "question": "What does this warning sign or marking mean? (#123)",
       "image": "content/countries/gb/signs/elderly_pedestrians.png",
       "options": [
         "Blind or disabled people may be crossing the road ahead.",
@@ -198,7 +198,7 @@
     {
       "id": "sign_disabled_pedestrians_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Disabled people likely to cross) mean?",
+      "question": "What does this warning sign or marking mean? (#124)",
       "image": "content/countries/gb/signs/disabled_pedestrians.png",
       "options": [
         "Older or frail people may cross slowly near a care home or centre.",
@@ -246,7 +246,7 @@
     {
       "id": "sign_playground_ahead_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Playground ahead) mean?",
+      "question": "What does this warning sign or marking mean? (#125)",
       "image": "content/countries/gb/signs/playground_ahead.png",
       "options": [
         "School children may be crossing or walking near the road ahead.",
@@ -294,7 +294,7 @@
     {
       "id": "sign_traffic_signals_ahead_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Traffic signals ahead) mean?",
+      "question": "What does this warning sign or marking mean? (#126)",
       "image": "content/countries/gb/signs/traffic_signals_ahead.png",
       "options": [
         "Traffic lights are ahead, often around a bend or over a crest.",
@@ -342,7 +342,7 @@
     {
       "id": "sign_signals_not_in_use_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Traffic signals not in use) mean?",
+      "question": "What does this warning sign or marking mean? (#127)",
       "image": "content/countries/gb/signs/signals_not_in_use.png",
       "options": [
         "Traffic lights are ahead, often around a bend or over a crest.",
@@ -388,7 +388,7 @@
     {
       "id": "sign_worded_slow_ahead_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (Worded warning: SLOW) mean?",
+      "question": "What does this warning sign or marking mean? (#128)",
       "image": "content/countries/gb/signs/worded_slow_ahead.png",
       "options": [
         "Used with a hazard triangle to warn drivers to reduce speed.",
@@ -434,7 +434,7 @@
     {
       "id": "sign_school_patrol_ahead_p2m",
       "kind": "picture_to_meaning",
-      "question": "What does this traffic sign or marking (School crossing patrol ahead) mean?",
+      "question": "What does this warning sign or marking mean? (#129)",
       "image": "content/countries/gb/signs/school_patrol_ahead.png",
       "options": [
         "School children may be crossing or walking near the road ahead.",
@@ -477,6 +477,48 @@
       ],
       "hcRule": "Rule 210",
       "difficulty": 2,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_pedestrians_in_road_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this warning sign? (#130)",
+      "image": "content/countries/gb/signs/pedestrians_in_road.png",
+      "options": [
+        "Do not walk along this road; use a footway or other route.",
+        "Slow down and leave plenty of room when passing.",
+        "Dismount and push your bicycle if you continue on foot.",
+        "Slow down and be ready to stop for anyone waiting."
+      ],
+      "answer": 1,
+      "reason": "Rule 206: Slow down and leave plenty of room when passing.",
+      "ruleIds": [
+        "GB.VRU.PASS_PEDESTRIAN",
+        "GB.VRU.HIERARCHY"
+      ],
+      "hcRule": "Rule 206",
+      "difficulty": 1,
+      "topic": "road_and_traffic_signs"
+    },
+    {
+      "id": "sign_pedestrian_crossing_ahead_wtd",
+      "kind": "what_to_do",
+      "question": "What should you do when you see this warning sign? (#131)",
+      "image": "content/countries/gb/signs/pedestrian_crossing_ahead.png",
+      "options": [
+        "Slow down and leave plenty of room when passing.",
+        "Slow down and watch the kerb for children.",
+        "Give way to anyone waiting to cross or already on the stripes.",
+        "Slow down and be ready to stop for anyone waiting."
+      ],
+      "answer": 3,
+      "reason": "Rule 195: Slow down and be ready to stop for anyone waiting.",
+      "ruleIds": [
+        "GB.XNG.ZEBRA",
+        "GB.VRU.HIERARCHY"
+      ],
+      "hcRule": "Rule 195",
+      "difficulty": 1,
       "topic": "road_and_traffic_signs"
     }
   ]

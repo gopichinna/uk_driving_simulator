@@ -322,7 +322,8 @@ namespace LToLocal.Rules
     /// <summary>
     /// GB.SCH.SLOW (rule 208): slow down near schools. The school zone starts <see cref="ApproachM"/> before a school warning sign and
     /// ends <see cref="PastM"/> after it, on the road the sign is on, for traffic going the way the sign faces. Inside it, doing more than
-    /// <see cref="LimitMph"/> (ASSUMPTION pending ADI review) for <see cref="SustainS"/> seconds is a driving fault, or serious if anyone
+    /// <see cref="LimitMph"/> (ASSUMPTION pending ADI review: rule 208 says only "drive very slowly", so this is the game's own
+    /// proxy, listed under Game thresholds in docs/02-rules-catalogue.md; messages never quote it as a Highway Code figure) for <see cref="SustainS"/> seconds is a driving fault, or serious if anyone
     /// on foot is within <see cref="PeopleM"/> of the car. Passing through at or below the limit earns good-practice feedback once per zone.
     /// Without sign headings (older tests and maps) a zone is a circle of <see cref="RadiusM"/> around the sign instead.
     /// </summary>

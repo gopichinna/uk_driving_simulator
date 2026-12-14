@@ -156,5 +156,17 @@ namespace LToLocal.Rules.Tests
             Assert.That(HazardScoring.ScoreClip(new[] { a, b }, taps).Sum(r => r.Points), Is.GreaterThan(0), "fine for two hazards");
             Assert.That(HazardScoring.ScoreClip(new[] { a }, new[] { 10.4, 10.9, 12.0 })[0].Points, Is.GreaterThan(0), "a double tap and a correction is not spam");
         }
+
+        [Test]
+        public void PlaysFromFiveSecondsBeforeTheFirstHazard()
+        {
+            var c = new HazardClip { DurationS = 60 };
+            Assert.AreEqual(0, c.PlayFromS());   // no hazards: from the start
+            c.Hazards.Add(new HazardWindow { Id = "a", WindowStartS = 30, WindowEndS = 34 });
+            c.Hazards.Add(new HazardWindow { Id = "b", WindowStartS = 45, WindowEndS = 48 });
+            Assert.AreEqual(25, c.PlayFromS(), 1e-9);
+            c.Hazards[0].WindowStartS = 2;
+            Assert.AreEqual(0, c.PlayFromS(), 1e-9);   // never before the start
+        }
     }
 }

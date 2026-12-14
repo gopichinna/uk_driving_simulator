@@ -30,3 +30,10 @@ No new maps. No new rule families. No new languages. Everything goes into making
 - Test with the list at the top of `docs/OWNER_TEST_LIST.md` and send screenshots of anything that looks wrong.
 - Tell me which screens are hardest to use on your phone.
 - Decide when we are ready to invite beta testers (the invitation text is ready).
+
+## Update 2026-12-08
+- **Signs:** all 307 now have real pictures (204 official DfT images under the Open Government Licence, 103 drawn from Highway Code / TSRGD descriptions: Hydrogen R98 and R99). A "Look-alike signs" practice row is on the signs home.
+- **Hazard test:** each clip plays from 5 s before the first hazard starts to develop until 3 s after it is over (about 15 s on average across 40 clips); tap anywhere, a short buzz confirms the tap (can be turned off in Settings).
+- **Driving screen tidied:** one Menu button plus Controls, 20% smaller mirrors, gas and brake the same size with both signals on top of gas, fault tally and sign card moved off the steering wheel, a green "Done: see my result" button after you stop in a stop-style lesson.
+- **Safer saving:** progress saves when you leave the app; loaders survive damaged data; "Reset progress" keeps the purchase and your settings; errors are kept on the phone for bug reports.
+- **Next:** Hydrogen R100 (rule titles, the 20 uncovered rules, sign quiz depth, placed-signs audit, hazard test blueprint); then the owner test pass, beta, and the design polish (animations, home screen) after the core is tested.

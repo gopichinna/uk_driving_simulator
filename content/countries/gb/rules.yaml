@@ -364,10 +364,11 @@ rules:
     url: https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158
   force: should
   verified: verified
-  severity: D → S (< 1 s at ≥ 50 mph)
+  severity: D → S
   phase: P
   verifiedOn: '2026-11-25'
-  detection: Speed ≥ 40 mph and `headway_s` < 2.0 for > 3 s; in town, `headway_s` < 1.0 for > 3 s
+  detection: 'Speed ≥ 20 mph (game threshold, see 1.4) and `headway_s` < 2.0 for > 3 s → D; < 1.0 s for > 2 s → S. Wet roads:
+    GB.WX.WET_GAP (≥ 15 mph, 4 s)'
   teachingMoment: Live "2-second" timer overlay at the lead car's marker point
   implementation:
     status: implemented
@@ -758,6 +759,21 @@ rules:
     status: implemented
     class: LToLocal.Rules.RoundaboutRule
     file: core/Rules.Core/RoundaboutRule.cs
+- id: GB.RBT.GIVE_WAY
+  group: F. Roundabouts (RBT)
+  plainEnglish: 'Alias used by lesson 11 and the roundabout theory topic for GB.RBT.GIVE_WAY_RIGHT (same rule: give way to
+    traffic from your right)'
+  source:
+    text: ROAD 185
+    rules:
+    - '185'
+    url: https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203
+  force: MUST
+  verified: partial
+  severity: S → X
+  phase: P
+  verifiedOn: '2026-11-25'
+  detection: Same detector as GB.RBT.GIVE_WAY_RIGHT
 - id: GB.RBT.APPROACH_LANE
   group: F. Roundabouts (RBT)
   plainEnglish: 'Left exit: left lane. Right or full circle: right lane. Middle exits: the lane that fits; follow lane markings'
@@ -1092,6 +1108,10 @@ rules:
   phase: V1
   verifiedOn: '2026-11-25'
   detection: Speed > 10 mph or clearance < 2 m while passing
+  implementation:
+    status: implemented
+    class: LToLocal.Rules.HorsePassingRule
+    file: core/Rules.Core/HorsePassingRule.cs
 - id: GB.VRU.PASS_PEDESTRIAN
   group: H. Cyclists, horses, pedestrians in the road (VRU)
   plainEnglish: Leave 2 m when passing pedestrians walking in the road
@@ -2103,6 +2123,23 @@ rules:
   phase: L
   verifiedOn: '2026-11-25'
   detection: Choice UI
+- id: GB.CALM.SPEED_HUMPS
+  group: R. Rural and rare (RUR)
+  plainEnglish: Reduce speed for speed humps and other traffic-calming features
+  source:
+    text: ROAD 153 (reduce speed only; no speed figure)
+    rules:
+    - '153'
+    url: https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203
+  force: should
+  verified: unverified
+  severity: D
+  phase: V1
+  detection: Speed at the hump versus an appropriate low speed
+  implementation:
+    status: implemented
+    class: LToLocal.Rules.SpeedHumpRule
+    file: core/Rules.Core/SpeedHumpRule.cs
 - id: GB.DRV.PHONE
   group: S. Driver conduct (DRV), mostly information
   plainEnglish: 'Never use a hand-held phone while driving, including when stopped in traffic (exceptions: 999 calls when
@@ -2314,3 +2351,15 @@ rules:
     status: implemented
     class: LToLocal.Rules.EmergencyStopRule
     file: core/Rules.Core/EmergencyStopRule.cs
+- id: GB.TEST.SHOW_ME_TELL_ME
+  group: V. Practical test (TEST)
+  plainEnglish: Answer the two vehicle safety (show me, tell me) questions at the start of the test
+  source:
+    text: GOV.UK driving test page, not the Highway Code
+    url: https://www.gov.uk/
+  force: info
+  verified: unverified
+  severity: i
+  phase: V1
+  detection: Choice UI
+  teachingMoment: '`content/virtual_test/show_me_tell_me.json`'

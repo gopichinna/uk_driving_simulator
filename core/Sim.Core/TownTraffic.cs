@@ -13,6 +13,8 @@ namespace LToLocal.Sim
         public double S;
         public double SpeedMps, LastAccelMps2;
         public bool IsCyclist;
+        /// <summary>A horse and rider (they move like a slow cyclist). Only where <see cref="TownTrafficParams.HorseChance"/> is above zero.</summary>
+        public bool IsHorse;
         public double LengthM = 4.3;
         public int ColourIndex;
         /// <summary>-1 left, 0 off, +1 right (world directions).</summary>
@@ -33,6 +35,8 @@ namespace LToLocal.Sim
         public double CyclistLengthM = 1.8;
         public double CyclistSpeedMps = 5.5;
         public double CyclistChance = 0.10;
+        /// <summary>Country roads: the chance a new slow road user is a horse and rider, and how fast and long one is (a walking horse).</summary>
+        public double HorseChance = 0, HorseSpeedMps = 2.2, HorseLengthM = 2.6;
         public double PlayerLengthM = 4.3;
         /// <summary>AI keeps a 3-second gap (the Highway Code minimum is 2 s, rule 126).</summary>
         public double TimeHeadwayS = 3.0;
@@ -84,6 +88,9 @@ namespace LToLocal.Sim
         public TownPedestrians? Pedestrians { get; set; }
 
         public void Reset() => _cars.Clear();
+
+        /// <summary>Takes away every vehicle within <paramref name="radiusM"/> of a point (used at the start of a drive so no car is still arriving at the player).</summary>
+        public void RemoveNear(Vec2 centre, double radiusM) => _cars.RemoveAll(c => (c.Position - centre).Length < radiusM);
 
         public LightState Light(int group) => _signals?.State(group, _time) ?? LightState.Green;
 
@@ -376,7 +383,7 @@ namespace LToLocal.Sim
         private double DesiredSpeed(TownCar c)
         {
             var seg = _g.Segments[c.Segment];
-            double limit = (c.IsCyclist ? _p.CyclistSpeedMps : seg.SpeedLimitMph / 2.236936 * 0.95);
+            double limit = (c.IsHorse ? _p.HorseSpeedMps : c.IsCyclist ? _p.CyclistSpeedMps : seg.SpeedLimitMph / 2.236936 * 0.95);
             double v = Math.Min(limit, CurveSpeed(seg));
             // Slow down in time for the next tight segment.
             double offset = seg.Length - c.S;
@@ -385,7 +392,7 @@ namespace LToLocal.Sim
                 int sid = SegmentAhead(c, k);
                 if (sid < 0) break;
                 var next = _g.Segments[sid];
-                double vNext = Math.Min(c.IsCyclist ? _p.CyclistSpeedMps : next.SpeedLimitMph / 2.236936 * 0.95, CurveSpeed(next));
+                double vNext = Math.Min(c.IsHorse ? _p.HorseSpeedMps : c.IsCyclist ? _p.CyclistSpeedMps : next.SpeedLimitMph / 2.236936 * 0.95, CurveSpeed(next));
                 v = Math.Min(v, Math.Sqrt(vNext * vNext + 2 * 1.5 * Math.Max(0, offset)));
                 offset += next.Length;
             }
@@ -532,13 +539,15 @@ namespace LToLocal.Sim
                 double d = (pos - pp).Length;
                 if (d < _p.SpawnMinM || d > _p.SpawnMaxM) continue;
                 // Cyclists aren't allowed on motorways (Highway Code rule 253); keep them off 50 mph+ roads.
-                bool cyclist = lane.SpeedLimitMph < 50 && _rng.NextDouble() < _p.CyclistChance;
-                double speed = cyclist ? _p.CyclistSpeedMps : lane.SpeedLimitMph / 2.236936 * 0.8;
+                bool horse = _p.HorseChance > 0 && lane.SpeedLimitMph < 50 && _rng.NextDouble() < _p.HorseChance;
+                bool cyclist = horse || (lane.SpeedLimitMph < 50 && _rng.NextDouble() < _p.CyclistChance);
+                double speed = horse ? _p.HorseSpeedMps : cyclist ? _p.CyclistSpeedMps : lane.SpeedLimitMph / 2.236936 * 0.8;
                 // Room to settle in: nobody within a 3-second gap (+20 m) of where it appears.
                 bool free = true;
                 foreach (var o in _cars) if ((o.Position - pos).Length < speed * _p.TimeHeadwayS + 20) free = false;
                 if (!free) continue;
-                Add(lane.Id, s, speed, cyclist);
+                var added = Add(lane.Id, s, speed, cyclist);
+                if (horse) { added.IsHorse = true; added.LengthM = _p.HorseLengthM; }
                 return;
             }
         }

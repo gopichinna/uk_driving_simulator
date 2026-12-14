@@ -55,10 +55,14 @@ namespace LToLocal.Rules
 
         public ScenarioDef Definition => _def;
         public bool Finished { get; private set; }
+        /// <summary>True if the drive ends by itself at a marked finish point (so the learner must drive there; no early "Done").</summary>
+        public bool HasFinishPoint => _def.Events.Exists(e => e.Type == "finish_at");
         public bool Completed { get; private set; }
         public string Note { get; private set; } = "";
         public double Elapsed => _elapsed;
-        public double TimeLeft => Math.Max(0, (IsIndependentDriving ? IndependentMinutes * 60 : _def.DurationS) - _elapsed);
+        public double TimeLeft => Math.Max(0, (IsIndependentDriving ? IndependentMinutes * 60 : _def.LimitSeconds) - _elapsed);
+        /// <summary>The drive ends at a place (finish point or exit), not when the clock runs out, so the clock is only a safety net.</summary>
+        public bool EndsAtPlace => !IsIndependentDriving && _def.EndsAtPlace;
         /// <summary>The exit the player is asked to take (0 if none).</summary>
         public int RequiredExit { get; private set; }
         /// <summary>Independent driving (the mock test): minutes to drive, "satnav" | "signs" | "mixed", and the instruction shown.</summary>
@@ -119,7 +123,8 @@ namespace LToLocal.Rules
             if (Finished) return;
             _elapsed += dt;
             var p = new Vec2(player.X, player.Z);
-            _travelled += (p - _lastPos).Length;
+            double step = (p - _lastPos).Length;
+            if (step < 3.0) _travelled += step;   // a bigger jump in one step is the car being put at its start (a teleport), not driving
             _lastPos = p;
 
             for (int i = 0; i < _def.Events.Count; i++)
@@ -155,7 +160,10 @@ namespace LToLocal.Rules
                         if (world.TryLocate(e.Str("anchor"), out var a, out _) && _elapsed > 5)
                         {
                             double need = Math.Abs(e.Num("offsetM", 50));
-                            if ((p - a).Length >= need && _travelled >= need * 0.6) Finish(true, "");
+                            double away = (p - a).Length;
+                            // A real offset means "finish once this far from the anchor". A zero or tiny offset used to finish at once
+                            // (any distance is >= 0), ending lesson 8 about 5 seconds in; read it as "arrive at the anchor" after a proper drive.
+                            if (need < 20 ? (away <= 20 && _travelled >= 40) : (away >= need && _travelled >= need * 0.6)) Finish(true, "");
                         }
                         break;
                     case "finish_after_s":
@@ -179,8 +187,13 @@ namespace LToLocal.Rules
             if (IndependentDestination.Length > 0 && world.TryLocate(IndependentDestination, out var dest, out _) && (dest - p).Length < 35)
                 Finish(true, "You reached the destination by following the signs.");
             if (Finished) return;
-            double limit = IsIndependentDriving ? IndependentMinutes * 60 : _def.DurationS;
-            if (_elapsed >= limit) Finish(true, IsIndependentDriving ? "" : "Time is up for this drive.");
+            double limit = IsIndependentDriving ? IndependentMinutes * 60 : _def.DurationS;   // the safety net; "finish after N seconds" ends the drive earlier (and waits out a breakdown)
+            if (_elapsed >= limit)
+            {
+                // A drive where the car never really moved has nothing to judge: do not call it done (and "well driven") because the clock ran out.
+                bool drove = IsIndependentDriving || _travelled >= 20;
+                Finish(drove, IsIndependentDriving ? "" : drove ? "Time is up for this drive." : "The car hardly moved, so there was nothing to judge. Try again and drive along the road.");
+            }
         }
 
         /// <summary>Breakdown scenarios don't end on the clock while the car is still rolling to a stop.</summary>

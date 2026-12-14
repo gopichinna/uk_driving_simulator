@@ -995,6 +995,20 @@ Why: the game now draws lane arrows, edge lines, stop and give-way lines, mini-r
 - [ ] R106.6 **People and cyclists asset brief.** Write `docs/specs/people-cyclists-assets.md`: the poses and animations the game needs (walk, stand at kerb, wait to cross, cyclist ride, child with ball, person with pushchair, school crossing patrol, worker in hi-vis), polygon budget (under 3,000 triangles each for mid-range phones), licence rules (CC0 or CC BY with a credit line we can show), and a shortlist of 5 candidate packs with licence links checked on the pack's own page.
 - [ ] R106.7 **Wrap-up.** `ruff`, `pytest`, `dotnet test core/LToLocal.Core.slnx` green; PR titled `Hydrogen R106:`.
 
+
+### Round R107 - launch content gaps (Claude, 2026-12-14; start after R106)
+
+Source: `docs/specs/launch-readiness.md` (Hydrogen R103.5) lists what is still missing before a store release. Close the content side of those gaps.
+
+- [ ] R107.1 **Store listing pack.** Write `docs/store/listing-en-GB.md`: app name, 30-character short title, 80-character short description, full description (under 4,000 characters, no claims we cannot back up, no "official DVSA"), 8 screenshot captions (sign quiz, lesson card, hazard clip, mock test, debrief, car colour, mirrors, theory), keywords, and a "what's new" note. Mark every claim with the file or test that proves it.
+- [ ] R107.2 **Privacy policy and Data Safety answers.** Check `docs/store/` for the privacy policy; make it match what the app really does (local save, ads or no ads per the free tier, purchases, crash reporting if any). Write the Play Console Data Safety answers as a table. List anything you cannot confirm from the code as "owner to confirm".
+- [ ] R107.3 **Voice coverage.** List every lesson card, hint and rule message that has no coach voice line, by lesson. Generate the missing lines for lessons 1 to 20 first, keeping the audio and `manifest.json` text identical. Do not touch lines R105.1 already regenerated.
+- [ ] R107.4 **Hazard scoring review items.** Apply what `docs/specs/hazard-scoring-review.md` recommends only where it is content (thresholds in `content/`); list the ones that need Claude in `core/` under "Requests from Hydrogen (to Claude)".
+- [ ] R107.5 **Pending rule fixtures.** Move the fixtures in `content/fixtures/rules/pending/` that Claude has since wired (check `core/Rules.Core` for each rule id) into the main fixtures and list the ones still waiting on code.
+- [ ] R107.6 **Look-alike sign pairs in quizzes.** For every pair of signs that look alike (end of limit vs limit, no entry vs no vehicles, etc.), make sure no quiz question offers both as answers unless the question is about the difference. Add a test in the pipeline that fails if one does.
+- [ ] R107.7 **Beta tester guide.** Write `docs/store/beta-guide.md` (one page, B1 English): how to install, what to try in 10 minutes, how to report a problem (screenshot plus the version on the settings screen), and the known gaps.
+- [ ] R107.8 **Wrap-up.** `ruff`, `pytest`, `dotnet test core/LToLocal.Core.slnx` green; PR titled `Hydrogen R107:`.
+
 ---
 
 ## Requests from Claude
