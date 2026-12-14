@@ -1,9 +1,16 @@
-# Sign Image QA Report (R99.2)
+# Sign Image QA Report (R104.3 & R104.4)
 
-- **Contact sheets generated:** 30 sheets (12–16 signs max per sheet) in `docs/reports/sign-contact-sheets/`.
-- **Signs checked:** 307 PNGs (all valid PNG headers, >= 100 px, < 8 MB total).
-- **Look-alike pairs checked:** 40 groups in `sign_lookalikes.json`.
+- **Signs checked:** `307` PNGs (`5.85 MB` total, `0` duplicate PNG hashes verified by `tests/test_sign_unique_images_r104.py`).
+- **Contact sheets generated & visually inspected (`tools/sign-contact-sheet.swift`):**
+  - `docs/reports/sign-contact-sheets/r104_fixed_1.png` (20 signs)
+  - `docs/reports/sign-contact-sheets/r104_fixed_2.png` (20 signs)
+  - `docs/reports/sign-contact-sheets/r104_fixed_3.png` (20 signs)
+  - `docs/reports/sign-contact-sheets/r104_fixed_4.png` (19 signs)
 
-## Issues Found
+## Visual Inspection Findings
 
-- None: 0 blank/corrupt images and 0 identical look-alike or mirror pairs.
+- **Fixed & Verified (79 signs across `r104_fixed_1.png`..`r104_fixed_4.png`):**
+  - All Section B wrong-sign / plate-only pictures (`QUEUES_LIKELY`, `TRAFFIC_SIGNALS_AHEAD`, `LOW_BRIDGE_ARCH`, `OPENING_BRIDGE`, `TRAMWAY_CROSSING`, `FORD_AHEAD`, `WILD_ANIMALS`, `WILD_FOWL`, `HORSES_PONIES`, `CATTLE_CROSSING`, `CYCLE_ROUTE_AHEAD`, `ROAD_WORKS_AHEAD`, `ROAD_CLOSED_AHEAD`, `TEMP_UNEVEN_SURFACE`, `WORKS_TRAFFIC_EXIT`, `TEMP_RAMP_AHEAD`, `LC_COUNTDOWN_300/200/100`, `PLAYGROUND_AHEAD`, `SCHOOL_PATROL_AHEAD`, `AHEAD_ONLY`, `END_NO_OVERTAKING`, `NO_BUSES`, `NO_CARAVANS`, `NO_HORSE_DRAWN`, `BUS_LANE`, `CONTRAFLOW_BUS_LANE`, `NO_MOTORCYCLES_BUS_LANE`, `WIDTH_LIMIT`, `HOSPITAL_AHEAD`, `NO_THROUGH_SIDE`, `NO_THROUGH_FOR_HGV`, `TAXI_RANK_SIGN`, `BUS_STOP_FLAG`, `EV_CHARGING_SIGN`, `PUBLIC_FOOTPATH`, `SPEED_10`, `MWY_COUNTDOWN_300/200/100`, `MWY_LANE_GAIN`, `MWY_LANE_DROP`, `PED_RED_MAN`, `PED_GREEN_MAN`, `PLATE_DISTANCE_200YDS`, `PLATE_HUMPS_1_MILE`, `PLATE_STOP_100YDS`, `PLAY_STREET_SIGN`, `NO_VEHICLES_EXCEPT_ACCESS`, `HARD_SHOULDER_NO_STOP`, `CYCLE_ROUTE_NUMBER`, `HOME_ZONE_END`) now render their exact sign / plate artwork and match their labels.
+  - All 34 Section A duplicate-PNG groups were disambiguated (`0` byte-identical PNGs remain across all 307 signs).
+- **Remaining 228 signs (`needsOwnerReview`):**
+  - Status: `needsOwnerReview` — DfT pack signs and earlier R99 vector signs not included in `r104_fixed_1..4.png` should still be spot-checked by the owner on a full-set PNG contact-sheet pass.

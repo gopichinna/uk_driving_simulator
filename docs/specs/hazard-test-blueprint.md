@@ -44,3 +44,16 @@ A DVSA-style 14-clip Hazard Perception test (13 single-hazard + 1 double-hazard 
 ## 4. Are 42 Clips Enough?
 
 - **For 3 non-overlapping 14-clip mock tests:** **Yes.** `42` clips (`26` day/dry + `16` dusk/night/rain/fog) support three full 14-clip tests (`3 x 14 = 42`) with zero clip repeats and at least 5 adverse-light/weather clips in every test.
+
+## 5. Real-World Speed & Acceleration Audit (R104.6)
+
+`hazard_check.py` enforces real-world actor kinematics across all 42 clips (pedestrian `<= 2.0 m/s` or `<= 3.5 m/s` for child/ball clips, cyclist `<= 7.0 m/s`, motor vehicles `<= 120%` of road speed limit, bus pull-out acceleration `<= 1.5 m/s^2`, player `<=` road speed limit, and no teleport `> 3.0 m` in `<= 0.25 s`).
+
+| Actor Type | Clips Affected | Before (max observed) | After (max allowed / actual) |
+|---|---|---|---|
+| Pedestrian (`cross_from_left`, `door_open`) | 9 single-hazard clips (`hz_01`, `hz_05`, `hz_06`, `hz_07`, `hz_15*`, `hz_21`, `hz_30`) | `5.36 m/s` (`14.5 m` crossing in `2.8 s`) | `1.95 m/s` adult / `2.60 m/s` child (`<= 2.0` / `<= 3.5 m/s`) |
+| Pedestrian (`double_hazard` 2nd actor) | 4 double-hazard clips (`hz_14`, `hz_23_*`, `hz_24_*`) | `4.83 m/s` (`14.5 m` crossing in `3.0 s`) | `1.95 m/s` |
+| Cyclist (`cyclist_swerve`) | 6 clips (`hz_04`, `hz_08`, `hz_17`, `hz_19`, `hz_22`, `hz_26`, `hz_32` — 6 failed at `8.00 m/s`) | `8.00 m/s` (`18 m` / `43 m` jumps in `side_pullout` template) | `4.5 -> 6.0 -> 6.2 m/s` |
+| Bus (`bus_pullout`) | All bus pull-out clips | Initial `4.5 -> 8.0 m/s` | `0.0 -> 4.0 -> 7.5 -> 9.0 m/s` (`<= 1.35 m/s^2` accel) |
+
+- **Result:** `python -m ltl_pipeline.hazard_check` -> **42 passed, 0 failed**.
