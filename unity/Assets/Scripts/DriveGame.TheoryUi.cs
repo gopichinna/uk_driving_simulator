@@ -25,6 +25,13 @@ namespace LToLocal.Game
 
         /// <summary>One answer as a row: a lettered badge, the words, and (after a learning quiz) "Right answer" or "Your answer". Returns true when tapped.</summary>
         /// <summary>A word that says "right" or "wrong" so an answer never depends on green and red alone (empty for an unmarked answer).</summary>
+        private static List<string> MockWrongRuleIds(TheoryTestSession t)
+        {
+            var rules = new List<string>();
+            foreach (int i in t.WrongQuestions()) { var rid = t.Set.Questions[i].RuleId; if (!string.IsNullOrEmpty(rid) && !rules.Contains(rid)) rules.Add(rid); }
+            return rules;
+        }
+
         private static string QuizCue(int state) => state == 2 ? Ui.Get("a11y.cue.quiz_correct", "[Correct]") : state == 3 ? Ui.Get("a11y.cue.quiz_wrong", "[Wrong]") : "";
 
         private bool TqOptionRow(Rect r, int i, string text, int state, string tag, float H)
@@ -35,9 +42,11 @@ namespace LToLocal.Game
             var badge = new Rect(r.x + r.height * 0.2f, r.y + (r.height - d) / 2f, d, d);
             Pic(badge, UiArt.Disc((int)d, state == 0 ? new Color(1f, 1f, 1f, 0.16f) : TqColour(state)));
             GUI.Label(badge, ((char)('A' + i)).ToString(), KitText(H, 0.032f, state == 0 ? Color.white : Navy, true, TextAnchor.MiddleCenter));
-            float tx = badge.xMax + r.height * 0.22f, tagW = tag.Length > 0 ? r.width * 0.2f : 0f;
+            float tx = badge.xMax + r.height * 0.22f, tagW = 0f;
+            var tagStyle = KitText(H, 0.024f, TqColour(state), true, TextAnchor.MiddleRight);
+            if (tag.Length > 0) tagW = Mathf.Max(r.width * 0.2f, tagStyle.CalcSize(new GUIContent(tag)).x + r.height * 0.3f);   // wide enough for the words on any screen
             GUI.Label(new Rect(tx, r.y, r.xMax - tx - tagW - r.height * 0.2f, r.height), text, KitText(H, 0.029f, Color.white, false, TextAnchor.MiddleLeft, true));
-            if (tag.Length > 0) GUI.Label(new Rect(r.xMax - tagW - r.height * 0.2f, r.y, tagW, r.height), tag, KitText(H, 0.024f, TqColour(state), true, TextAnchor.MiddleRight));
+            if (tag.Length > 0) GUI.Label(new Rect(r.xMax - tagW - r.height * 0.1f, r.y, tagW, r.height), tag, tagStyle);
             return GUI.Button(r, GUIContent.none, GUIStyle.none);
         }
 
@@ -329,7 +338,7 @@ namespace LToLocal.Game
             float bw = W * 0.28f, bh = H * 0.095f, by = H - bh - H * 0.025f, gap = W * 0.014f;
             bool anyWrong = t.WrongQuestions().Count > 0;
             DrawResultNext(new Rect(right.x, right.yMax + H * 0.012f, right.width, ph - right.height - H * 0.012f), H, ResultNextText("mock", t.Passed), ResultHelpText(),
-                new (string label, System.Action action)[] { (Ui.Get("result.btn.review_answers", "Review answers"), () => { _theoryWrongIndex = 0; _theoryReviewAll = !anyWrong; SetMode(Mode.TheoryWrong); }) }, ResultHelpButtons());
+                new (string label, System.Action action)[] { (Ui.Get("result.btn.review_answers", "Review answers"), () => { _theoryWrongIndex = 0; _theoryReviewAll = !anyWrong; SetMode(Mode.TheoryWrong); }) }, ResultHelpButtons(MockWrongRuleIds(t), Mode.TheoryResult));
             if (KitButton(new Rect(x, by, bw, bh), anyWrong ? Ui.Get("theory.see_wrong_answers", "See wrong answers") : "Review all questions", H, false, "search")) { _theoryWrongIndex = 0; _theoryReviewAll = !anyWrong; SetMode(Mode.TheoryWrong); }
             if (KitButton(new Rect(x + bw + gap, by, bw, bh), anyWrong ? Ui.Get("theory.practise_wrong", "Practise wrong ones") : (_theoryIsCustom ? "Another 10" : "Try again"), H, true, "play"))
             {

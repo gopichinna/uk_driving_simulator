@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace LToLocal.Game
@@ -150,7 +151,15 @@ namespace LToLocal.Game
             string body = _resultTab == 0 ? reviewText : helpText;
             var buttons = _resultTab == 0 ? reviewButtons : helpButtons;
             float btnH = Mathf.Min(area.height * 0.26f, H * 0.085f), btnY = area.yMax - pad - btnH;
-            GUI.Label(new Rect(area.x + pad, cy, area.width - 2f * pad, Mathf.Max(0f, btnY - cy - pad * 0.3f)), body ?? "", KitText(H, 0.026f, new Color(1f, 1f, 1f, 0.85f), false, TextAnchor.UpperLeft, true));
+            float room = Mathf.Max(0f, btnY - cy - pad * 0.3f), bodyW = area.width - 2f * pad;
+            // Fit the sentence in the room above the buttons on any screen: shrink the text a step at a time instead of cutting it off.
+            GUIStyle bodyStyle = null;
+            foreach (float size in new[] { 0.026f, 0.024f, 0.022f, 0.02f, 0.018f })
+            {
+                bodyStyle = KitText(H, size, new Color(1f, 1f, 1f, 0.85f), false, TextAnchor.UpperLeft, true);
+                if (bodyStyle.CalcHeight(new GUIContent(body ?? ""), bodyW) <= room) break;
+            }
+            GUI.Label(new Rect(area.x + pad, cy, bodyW, room), body ?? "", bodyStyle);
             if (buttons != null && buttons.Length > 0)
             {
                 float bw = (area.width - pad * (buttons.Length + 1)) / buttons.Length;
@@ -167,5 +176,12 @@ namespace LToLocal.Game
 
         /// <summary>The Help tab's one button: opens the in-app Highway Code.</summary>
         private (string label, System.Action action)[] ResultHelpButtons() => new (string label, System.Action action)[] { (Ui.Get("result.btn.highway_code", "Highway Code"), OpenHighwayCode) };
+
+        /// <summary>The Help tab's button for a result that knows which rules the player needs: opens those rules in the in-app Highway Code (Back returns to the result).</summary>
+        private (string label, System.Action action)[] ResultHelpButtons(IReadOnlyList<string> ruleIds, Mode back)
+        {
+            if (ruleIds == null || ruleIds.Count == 0) return ResultHelpButtons();
+            return new (string label, System.Action action)[] { (Ui.Get("result.btn.highway_code", "Highway Code"), () => OpenHighwayCodeFor(ruleIds, "", back)) };
+        }
     }
 }

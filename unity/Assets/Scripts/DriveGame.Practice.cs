@@ -18,6 +18,14 @@ namespace LToLocal.Game
 
         /// <summary>Question pool for practice and mocks: every question in the numbered sets and the topic sets, once each.</summary>
         private List<TheorySetDef.Question> _rvPool;
+        /// <summary>The rules behind the questions you missed (no duplicates), for the Get help button.</summary>
+        private List<string> WrongRuleIds(IEnumerable<string> ids)
+        {
+            var rules = new List<string>();
+            foreach (var id in ids) if (QuestionPool.TryGetValue(id, out var wq) && wq.RuleId.Length > 0 && !rules.Contains(wq.RuleId)) rules.Add(wq.RuleId);
+            return rules;
+        }
+
         private List<TheorySetDef.Question> PracticePool => _rvPool ??= (PoolFileQuestions() is List<TheorySetDef.Question> pf && pf.Count > 0 ? pf : new List<TheorySetDef.Question>(QuestionPool.Values));
 
         private List<TheorySetDef.Question> _rvPoolFile;
@@ -464,7 +472,7 @@ namespace LToLocal.Game
 
             bool practicePass = frac >= 0.8f;
             DrawResultNext(new Rect(right.x, right.yMax + H * 0.012f, right.width, ph - right.height - H * 0.012f), H, ResultNextText("practice", practicePass), ResultHelpText(),
-                new (string label, System.Action action)[] { (Ui.Get("result.btn.try_again", "Try again"), () => { if (!StartPracticeSession(_rvFilter)) OpenPracticeFilters(); }) }, ResultHelpButtons());
+                new (string label, System.Action action)[] { (Ui.Get("result.btn.try_again", "Try again"), () => { if (!StartPracticeSession(_rvFilter)) OpenPracticeFilters(); }) }, ResultHelpButtons(WrongRuleIds(s.WrongIds), Mode.PracticeEnd));
 
             float bw = W * 0.28f, bh = H * 0.095f, by = H - bh - H * 0.025f;
             if (KitButton(new Rect(x, by, bw, bh), Ui.Get("theory.practice.back", "Back"), H, false, "back")) OpenPracticeFilters();

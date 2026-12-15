@@ -81,9 +81,10 @@ namespace LToLocal.Game
             if (m == Mode.PracticeEnd || m == Mode.TheoryResult || m == Mode.HazardResult || m == Mode.HazardTestResult || m == Mode.LessonDone) { _resultOpenedAt = Time.unscaledTime; _resultChimed = false; _resultTab = 0; }
         }
 
-        private void OpenDebrief()
+        private void OpenDebrief(bool lessonJudged = false)
         {
-            _summary = DriveSummary.From(_driveEvents, Marking);
+            // From a lesson result the list shows the same faults the result counted (stage 0 only judges the rules it lists).
+            _summary = DriveSummary.From(lessonJudged ? LessonRules.JudgedEvents(_driveEvents, LessonSession.Lesson, LessonSession.CurrentRef) : _driveEvents, Marking);
             _scroll = Vector2.zero;
             _debriefReturn = Mode.Driving;
             SetMode(Mode.Debrief);

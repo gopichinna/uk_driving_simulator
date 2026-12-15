@@ -17,6 +17,7 @@ namespace LToLocal.Game
         private ScenarioResult _lastResult;
         private QuizDef _quiz;
         private int _quizIndex, _quizCorrect, _quizChoice = -1, _lessonStars;
+        private readonly List<string> _quizWrongRules = new List<string>();   // the rules behind the quiz questions you missed, so Get help opens the right rule
         private Mode _debriefReturn = Mode.Driving;
         private Vector2 _menuScroll;
 
@@ -651,7 +652,7 @@ namespace LToLocal.Game
             float bh = H * 0.095f, by = H - bh - H * 0.025f, bw = W * 0.22f;
             if (s.Groups.Count > 0 && KitButton(new Rect(x, by, bw, bh), Ui.Get("lessons.see_faults", "See faults"), H, false, "clipboard"))
             {
-                OpenDebrief();
+                OpenDebrief(true);
                 _debriefReturn = Mode.ScenarioDone;
             }
             if (KitButton(new Rect(W * 0.5f - bw / 2f, by, bw, bh), Ui.Get("lesson.retry", "Try again"), H, false))
@@ -680,6 +681,7 @@ namespace LToLocal.Game
             _quizIndex = 0;
             _quizCorrect = 0;
             _quizChoice = -1;
+            _quizWrongRules.Clear();
             if (_quiz == null || _quiz.Questions.Count == 0) { FinishLesson(true); return; }
             SetMode(Mode.Quiz);
         }
@@ -706,9 +708,12 @@ namespace LToLocal.Game
                 float badge = r.height * 0.6f; var br = new Rect(r.x + 16, r.y + (r.height - badge) / 2f, badge, badge);
                 Pic(br, UiArt.Disc((int)badge, new Color(1f, 1f, 1f, 0.16f)));
                 GUI.Label(br, ((char)('A' + i)).ToString(), KitText(H, 0.032f, Color.white, true, TextAnchor.MiddleCenter));
-                GUI.Label(new Rect(br.xMax + 20, r.y, r.width - badge - 140, r.height), q.Options[i], KitText(H, 0.032f, Color.white, false, TextAnchor.MiddleLeft, true));
-                if (answered && (isRight || isPick)) GUI.Label(new Rect(r.xMax - 180, r.y, 160, r.height), isRight ? Ui.Get("a11y.cue.quiz_correct", "[Correct]") : Ui.Get("a11y.cue.quiz_wrong", "[Wrong]"), KitText(H, 0.026f, isRight ? new Color(0.6f, 1f, 0.7f) : new Color(1f, 0.7f, 0.65f), true, TextAnchor.MiddleRight));
-                if (!answered && GUI.Button(r, GUIContent.none, GUIStyle.none)) { _quizChoice = i; if (isRight) _quizCorrect++; }
+                string cueWord = answered && (isRight || isPick) ? (isRight ? Ui.Get("a11y.cue.quiz_correct", "[Correct]") : Ui.Get("a11y.cue.quiz_wrong", "[Wrong]")) : "";
+                var cueStyle = KitText(H, 0.026f, isRight ? new Color(0.6f, 1f, 0.7f) : new Color(1f, 0.7f, 0.65f), true, TextAnchor.MiddleRight);
+                float cueW = cueWord.Length > 0 ? Mathf.Max(160f, cueStyle.CalcSize(new GUIContent(cueWord)).x + 24f) : 0f;   // wide enough for the words on any screen
+                GUI.Label(new Rect(br.xMax + 20, r.y, r.width - badge - 60 - cueW, r.height), q.Options[i], KitText(H, 0.032f, Color.white, false, TextAnchor.MiddleLeft, true));
+                if (cueWord.Length > 0) GUI.Label(new Rect(r.xMax - cueW - 12f, r.y, cueW, r.height), cueWord, cueStyle);
+                if (!answered && GUI.Button(r, GUIContent.none, GUIStyle.none)) { _quizChoice = i; if (isRight) _quizCorrect++; else if (q.RuleId.Length > 0 && !_quizWrongRules.Contains(q.RuleId)) _quizWrongRules.Add(q.RuleId); }
                 y += H * 0.105f;
             }
             if (!answered) return;
@@ -750,7 +755,7 @@ namespace LToLocal.Game
             var lessonAgain = (Ui.Get("result.btn.try_again", "Try again"), (System.Action)(() => { if (l != null) { LessonSession.Begin(l); SetMode(Mode.LearnCard); } }));
             var lessonNext = (Ui.Get("result.btn.next_lesson", "Next lesson"), (System.Action)(() => { LessonSession.End(); OpenLessonMenu(); }));
             DrawResultNext(new Rect(sc.xMax + w * 0.02f, y, w - sc.width - w * 0.02f, sc.height + H * 0.075f), H, ResultNextText("lesson", lessonPass), ResultHelpText(),
-                lessonPass ? new (string label, System.Action action)[] { lessonNext, lessonAgain } : new (string label, System.Action action)[] { lessonAgain }, ResultHelpButtons());
+                lessonPass ? new (string label, System.Action action)[] { lessonNext, lessonAgain } : new (string label, System.Action action)[] { lessonAgain }, ResultHelpButtons(_quizWrongRules.Count > 0 ? _quizWrongRules : (IReadOnlyList<string>)(l != null ? l.RuleIds : null), Mode.LessonDone));
             y += sc.height + H * 0.085f;
             if (l != null && l.Recap.Count > 0)
             {
