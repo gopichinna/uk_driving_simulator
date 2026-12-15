@@ -1,6 +1,6 @@
 # Hazard Clip Check Report (R93.1)
 
-Checked 48 clips: **48 passed**, **0 failed**.
+Checked 60 clips: **60 passed**, **0 failed**.
 
 | Clip | Status | Issues |
 |---|---|---|
@@ -52,3 +52,15 @@ Checked 48 clips: **48 passed**, **0 failed**.
 | `hz_36_suburb_door_opening.json` | PASS | none |
 | `hz_37_rural_horse_rider.json` | PASS | none |
 | `hz_38_ring_lorry_left_turn.json` | PASS | none |
+| `hz_39_wolverhampton_night_ped_cross.json` | PASS | none |
+| `hz_40_coventry_rain_side_van.json` | PASS | none |
+| `hz_41_wolverhampton_dusk_bus_pullout.json` | PASS | none |
+| `hz_42_suburb_rain_door_open.json` | PASS | none |
+| `hz_43_rural_fog_oncoming_van.json` | PASS | none |
+| `hz_44_ring_rain_queue_brake.json` | PASS | none |
+| `hz_45_m54_night_slow_lorry.json` | PASS | none |
+| `hz_46_queslett_dusk_entry_merge.json` | PASS | none |
+| `hz_47_rural_dusk_blind_cyclist.json` | PASS | none |
+| `hz_48_coventry_night_ped_step.json` | PASS | none |
+| `hz_49_m54_rain_slip_merge.json` | PASS | none |
+| `hz_50_suburb_fog_ball_child.json` | PASS | none |
