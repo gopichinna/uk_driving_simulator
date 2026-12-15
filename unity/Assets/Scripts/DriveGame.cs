@@ -94,6 +94,7 @@ namespace LToLocal.Game
 
         private void Start()
         {
+            LessonSession.MarkSceneStarted();
             if (chaseCamera != null) GraphicsBoost.Setup(chaseCamera);
             gameObject.AddComponent<CockpitOverlay>().Game = this;
             CarPaint.Apply(car);
@@ -200,6 +201,7 @@ namespace LToLocal.Game
                 if (feedback != null) foreach (var e in _events) feedback.Push(e);
                 foreach (var e in _events) { RuleAudio(e); ShowFaultSubtitle(e); }
                 _driveEvents.AddRange(_events);
+                if (CheckLessonFailNow(_events)) break;   // a crash or a serious or dangerous fault ends a lesson drive at once
                 foreach (var e in _events) if (e.RuleId == EmergencyStopRule.RuleId && e.Outcome == RuleOutcome.GoodPractice) { Counters.Bump("emergency_stops_clean"); CheckAchievements(); }
                 RecordStep();
                 LessonStep(_clock.StepSeconds);
@@ -339,6 +341,15 @@ namespace LToLocal.Game
             _signStyle.fontSize = UiScale.Font(H, 0.05f);
             _buttonStyle.fontSize = UiScale.Font(H, 0.03f);
             _titleStyle.fontSize = UiScale.Font(H, 0.045f);
+            if (LessonSession.ShowLoadCover)
+            {
+                // A lesson drive is loading its own map: show nothing of the map we are leaving (it flashed up for a second before).
+                Fill(new Rect(0, 0, W, H), new Color(0.05f, 0.07f, 0.1f, 1f));
+                var loadStyle = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold, fontSize = UiScale.Font(H, 0.045f) };
+                loadStyle.normal.textColor = Color.white;
+                GUI.Label(new Rect(0, 0, W, H), "Loading your drive...", loadStyle);
+                return;
+            }
             if (_mode != Mode.Driving) { DrawOverlay(W, H); DrawAchievementToast(W, H); return; }
             Styles(H);   // the shared text styles are otherwise made only by the menu screens: the Controls panel needs them while driving
 

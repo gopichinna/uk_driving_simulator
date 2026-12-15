@@ -31,6 +31,20 @@ namespace LToLocal.Game
 
         private GUIStyle _toastHead, _toastTitle, _toastLine;
 
+        /// <summary>The height a wrapped text needs at this width. If it would be taller than maxH the font shrinks a step at a time (down to 70 per cent) until it fits, so no line is cut off. The style's fontSize is left at the size used.</summary>
+        private static float FitText(GUIStyle style, string text, float width, float maxH)
+        {
+            var content = new GUIContent(text);
+            int baseSize = style.fontSize;
+            float h = Mathf.Ceil(style.CalcHeight(content, width)) + 2f;
+            for (int step = 1; step <= 4 && h > maxH; step++)
+            {
+                style.fontSize = Mathf.Max(8, Mathf.RoundToInt(baseSize * (1f - 0.075f * step)));
+                h = Mathf.Ceil(style.CalcHeight(content, width)) + 2f;
+            }
+            return Mathf.Max(h, 0f);
+        }
+
         /// <summary>"You are passing a sign": a compact glass card on the left with the sign picture, its name and what to do.</summary>
         private void DrawSignToast(float W, float H)
         {
@@ -46,8 +60,8 @@ namespace LToLocal.Game
             float x = W * 0.015f, y = chipsBottom + H * 0.012f, w = W * 0.27f, pad = H * 0.014f, img = H * 0.12f;
             float tx = x + img + pad * 2.4f, tw = w - img - pad * 3.6f;
             string line = _toastSign.WhatToDo.Length > 0 ? _toastSign.WhatToDo : _toastSign.Meaning;
-            float titleH = Mathf.Min(_toastTitle.CalcHeight(new GUIContent(_toastSign.Title), tw), H * 0.07f);
-            float lineH = Mathf.Min(_toastLine.CalcHeight(new GUIContent(line), tw), H * 0.1f);
+            float titleH = FitText(_toastTitle, _toastSign.Title, tw, H * 0.12f);
+            float lineH = FitText(_toastLine, line, tw, H * 0.3f);
             float h = Mathf.Max(img + pad * 2, pad * 2 + H * 0.03f + titleH + lineH);
             float fade = Mathf.Clamp01((_toastUntil - Time.time) / 0.4f);
             var r = new Rect(x, y, w, h);

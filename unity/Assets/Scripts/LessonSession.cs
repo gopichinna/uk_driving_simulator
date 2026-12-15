@@ -24,6 +24,11 @@ namespace LToLocal.Game
         public static bool MockTest { get; private set; }
         /// <summary>Set when a scenario scene should start its scenario; cleared once it has.</summary>
         public static bool ScenarioPending { get; set; }
+        private static float s_loadStarted = -100f;
+        /// <summary>True from the moment a lesson scene load is requested until the new scene has started: the old scene (whatever map the menu was on) must not be drawn in that gap, so the game covers the screen instead.</summary>
+        public static bool LoadingScene { get; private set; }
+        public static bool ShowLoadCover => LoadingScene && Time.realtimeSinceStartup - s_loadStarted < 20f;   // the time limit stops a failed load covering the screen forever
+        public static void MarkSceneStarted() { LoadingScene = false; }
         /// <summary>Show the lesson menu when the next scene starts.</summary>
         public static bool OpenMenuOnLoad { get; set; }
 
@@ -145,6 +150,7 @@ namespace LToLocal.Game
             MockTest = true;
             Results.Clear();
             ScenarioPending = true;
+            LoadingScene = true; s_loadStarted = Time.realtimeSinceStartup;
             SceneManager.LoadScene("Wolverhampton");
         }
 
@@ -154,6 +160,7 @@ namespace LToLocal.Game
             var r = CurrentRef;
             if (r == null) return;
             ScenarioPending = true;
+            LoadingScene = true; s_loadStarted = Time.realtimeSinceStartup;
             SceneManager.LoadScene(SceneFor(r.Course));
         }
 

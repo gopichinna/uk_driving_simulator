@@ -212,6 +212,20 @@ namespace LToLocal.Rules
             Note = note;
         }
 
+        /// <summary>Roughly how far the player still has to go to the finish point, in metres, or null if this drive has no finish point or the world cannot place it. Mirrors the rule in <see cref="Step"/>.</summary>
+        public double? DistanceToFinishM(IScenarioWorld world, in CarState player)
+        {
+            foreach (var e in _def.Events)
+            {
+                if (e.Type != "finish_at") continue;
+                if (!world.TryLocate(e.Str("anchor"), out var a, out _)) return null;
+                double need = Math.Abs(e.Num("offsetM", 50));
+                double away = (new Vec2(player.X, player.Z) - a).Length;
+                return need < 20 ? Math.Max(0, away - 20) : Math.Max(0, need - away);
+            }
+            return null;
+        }
+
         private static bool Within(IScenarioWorld world, string name, Vec2 p, double m) =>
             world.TryLocate(name, out var pos, out _) && (pos - p).Length <= m;
     }

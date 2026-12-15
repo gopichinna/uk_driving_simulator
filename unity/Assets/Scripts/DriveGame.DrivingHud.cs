@@ -191,28 +191,33 @@ namespace LToLocal.Game
             var active = feedback.Active;
             float left = W * HudLayout.SideMargin + W * HudLayout.SideW + W * 0.012f;                       // right edge of the left mirror
             float right = (W - W * HudLayout.RearW) / 2f - W * 0.012f;                          // left edge of the middle mirror
-            float w = right - left, h = H * 0.08f, gap = H * 0.008f, x = left, y = H * HudLayout.MirrorTop + H * 0.005f, pad = H * 0.014f;
+            float w = right - left, h0 = H * 0.08f, gap = H * 0.008f, x = left, y = H * HudLayout.MirrorTop + H * 0.005f, pad = H * 0.014f;
             Rect union = default; RuleEvent dismiss = null; int shown = 0;
             for (int i = active.Count - 1; i >= 0 && shown < 2; i--, shown++)   // newest first, at most two
             {
                 var (e, shownAt) = active[i];
                 float fade = Mathf.Clamp01((feedback.showSeconds - (Time.time - shownAt)) / 0.4f);
                 var accent = FaultColour(e); bool good = e.Outcome == RuleOutcome.GoodPractice;
+                string title = Rules.For(e.RuleId)?.Title; if (string.IsNullOrEmpty(title)) title = ReadableRuleId(e.RuleId);
+                string sev = good ? "Good" : SeverityWord(e.Severity);
+                float ic = h0 * 0.4f;
+                float tx = x + pad * 1.6f + ic, tw = x + w - tx - h0 * 0.4f;
+                // The card is as tall as its text needs (the rule name can wrap onto two or three lines in a narrow card), never less than the base height.
+                _cardTitle.fontSize = Mathf.RoundToInt(H * 0.026f);
+                float titleH = FitText(_cardTitle, title, tw, H * 0.14f), sevH = Mathf.Ceil(_cardPill.CalcHeight(new GUIContent(sev), tw));
+                float h = Mathf.Max(h0, titleH + sevH + pad * 1.2f);
                 var r = new Rect(x, y, w, h);
                 GUI.color = new Color(1f, 1f, 1f, fade);
                 GUI.DrawTexture(r, UiArt.Glass((int)(w / 2), (int)(h / 2), h * 0.2f, new Color(accent.r * 0.2f + 0.04f, accent.g * 0.15f + 0.05f, accent.b * 0.1f + 0.07f, 0.92f), new Color(accent.r * 0.12f + 0.03f, accent.g * 0.09f + 0.04f, accent.b * 0.06f + 0.06f, 0.92f), accent, 2.5f));
-                float ic = h * 0.4f;
                 KitIcon(new Rect(r.x + pad, r.y + (h - ic) / 2f, ic, ic), good ? "check" : "triangle", accent);
-                string title = Rules.For(e.RuleId)?.Title; if (string.IsNullOrEmpty(title)) title = ReadableRuleId(e.RuleId);
-                string sev = good ? "Good" : SeverityWord(e.Severity);
-                float tx = r.x + pad * 1.6f + ic, tw = r.xMax - tx - h * 0.4f;
-                GUI.Label(new Rect(tx, r.y + h * 0.06f, tw, h * 0.6f), title, _cardTitle);
+                float ty = r.y + (h - titleH - sevH) / 2f;
+                GUI.Label(new Rect(tx, ty, tw, titleH), title, _cardTitle);
                 _cardPill.normal.textColor = accent;
-                GUI.Label(new Rect(tx, r.y + h * 0.64f, tw, h * 0.3f), sev, _cardPill);
-                var xr = new Rect(r.xMax - h * 0.36f, r.y + h * 0.04f, h * 0.32f, h * 0.32f);
+                GUI.Label(new Rect(tx, ty + titleH, tw, sevH), sev, _cardPill);
+                var xr = new Rect(r.xMax - h0 * 0.36f, r.y + h0 * 0.04f, h0 * 0.32f, h0 * 0.32f);
                 GUI.Label(xr, "×", new GUIStyle(_cardPill) { alignment = TextAnchor.MiddleCenter, fontSize = Mathf.RoundToInt(H * 0.04f), normal = { textColor = new Color(1f, 1f, 1f, 0.9f * fade) } });
                 if (GUI.Button(new Rect(xr.x - pad, xr.y - pad * 0.5f, xr.width + pad * 1.5f, xr.height + pad), GUIContent.none, GUIStyle.none)) dismiss = e;
-                if (Explainers.For(e.RuleId) != null && GUI.Button(new Rect(r.x, r.y, r.width - h * 0.45f, r.height), GUIContent.none, GUIStyle.none))
+                if (Explainers.For(e.RuleId) != null && GUI.Button(new Rect(r.x, r.y, r.width - h0 * 0.45f, r.height), GUIContent.none, GUIStyle.none))
                 { feedback.Dismiss(e); _openRuleId = e.RuleId; _ruleCardReturn = Mode.Driving; SetMode(Mode.RuleCard); }
                 GUI.color = Color.white;
                 TouchControls.HudRects.Add(r);
@@ -226,7 +231,7 @@ namespace LToLocal.Game
         private void ShowFaultSubtitle(RuleEvent e)
         {
             if (string.IsNullOrEmpty(e.Message)) return;
-            _subText = e.Message.Length > 150 ? e.Message.Substring(0, 147) + "…" : e.Message;
+            _subText = e.Message.Length > 240 ? e.Message.Substring(0, 237) + "…" : e.Message;
             _subUntil = Time.time + 5f;
         }
 

@@ -167,6 +167,22 @@ namespace LToLocal.Game
             }
         }
 
+        /// <summary>
+        /// In a lesson drive, hitting something or making a serious or dangerous fault (one the lesson judges) ends the drive straight away:
+        /// the result says "Not quite yet" with See faults and Try again. Minor faults keep going. Free drive, mock tests and hazard clips are unchanged.
+        /// </summary>
+        private bool CheckLessonFailNow(List<RuleEvent> events)
+        {
+            if (_director == null || _director.Finished || LessonSession.Lesson == null || events.Count == 0) return false;
+            foreach (var e in LessonRules.JudgedEvents(events, LessonSession.Lesson, LessonSession.CurrentRef))
+                if (e.Outcome == RuleOutcome.Violation && (e.Severity == Severity.Serious || e.Severity == Severity.Dangerous))
+                {
+                    EndScenario(false, Ui.Get("lessons.drive_stopped_fault", "The drive stopped because of a serious fault: ") + e.Message);
+                    return true;
+                }
+            return false;
+        }
+
         private void EndScenario(bool completed, string note)
         {
             bool independent = _director != null && _director.IsIndependentDriving;
@@ -175,7 +191,7 @@ namespace LToLocal.Game
             {
                 ScenarioId = LessonSession.CurrentRef?.Id ?? "",
                 Completed = completed,
-                Note = completed ? note : Ui.Get("lessons.you_ended_this_drive_early", "You ended this drive early."),
+                Note = completed || note.Length > 0 ? note : Ui.Get("lessons.you_ended_this_drive_early", "You ended this drive early."),
                 Summary = DriveSummary.From(LessonRules.JudgedEvents(_driveEvents, LessonSession.Lesson, LessonSession.CurrentRef), Marking),
             };
             _director = null;
@@ -320,6 +336,17 @@ namespace LToLocal.Game
 
         // ---------------- HUD during lessons ----------------
 
+        /// <summary>The drive-box timer: time left for a drive that ends by the clock; time driven (and the distance to the finish, when known) for one that ends at a place.</summary>
+        private string DriveTimerText(int secsLeft)
+        {
+            if (!_director.EndsAtPlace && !_director.HasFinishPoint) return $"{secsLeft / 60}:{secsLeft % 60:00} left";
+            int el = Mathf.Max(0, (int)_director.Elapsed);
+            string t = $"{el / 60}:{el % 60:00}";
+            double? d = World != null ? _director.DistanceToFinishM(World, _curr) : null;
+            if (d.HasValue) t += $"   Finish: {Mathf.RoundToInt((float)d.Value / 10f) * 10} m";
+            return t;
+        }
+
         private void DrawLessonHud(float W, float H)
         {
             string head = null, body = "", status = "";
@@ -336,7 +363,7 @@ namespace LToLocal.Game
                 else
                 {
                     head = $"Drive {LessonSession.ScenarioIndex + 1} of {LessonSession.Lesson.Scenarios.Count}";
-                    status = _director.EndsAtPlace ? (secs < 30 ? $"{secs}s left" : "Reach the finish") : $"{secs / 60}:{secs % 60:00} left";
+                    status = DriveTimerText(secs);
                     body = r.Goal;
                     if (_director.RequiredExit > 0) body += $" Take exit {_director.RequiredExit}.";
                     if (_director.BrokenDown) body = "Your car has lost power. Signal left, steer onto the hard shoulder or into an emergency area, and stop.";
@@ -365,7 +392,7 @@ namespace LToLocal.Game
             float headW = headStyle.CalcSize(new GUIContent(head)).x, statusW = status.Length > 0 ? statusStyle.CalcSize(new GUIContent(status)).x + pad : 0f;
             bool oneLine = headW + statusW + pad <= inner;
             float topH = oneLine ? H * 0.045f : H * 0.08f;
-            float bodyH = bodyStyle.CalcHeight(new GUIContent(body), inner);
+            float bodyH = FitText(bodyStyle, body, inner, H * 0.34f - topH - pad * 1.5f);
             float cardH = Mathf.Clamp(topH + bodyH + pad * 1.5f, H * 0.165f, H * 0.34f);
             var rect = new Rect(left0, H * HudLayout.MirrorTop, cardW, cardH);
             HudGlassPic(rect, 0.12f);
