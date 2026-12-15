@@ -1087,6 +1087,14 @@ The game now practises from `content/quizzes/gb/pool.json` by category. The old 
 - [x] R114.5 **Lesson 0 and stage 0 wording.** Stage 0 lessons now count only speed. Check every stage 0 lesson card, goal and result text says so in one plain sentence (lesson 0 has it), and that no stage 0 goal mentions a rule the drive no longer judges (keeping left, signalling). Fix wording for `en` and `en-XA`.
 - [x] R114.6 **Wrap-up.** `ruff`, `pytest`, `dotnet test core/LToLocal.Core.slnx` green; PR titled `Hydrogen R114:`; merge it yourself.
 
+
+### Round R115 - turn skipped rule tests into real tests, more clips, daily plan (Claude, 2026-12-14; start after R114)
+
+- [ ] R115.1 **The 145 skipped rule fixtures.** `dotnet test core/Rules.Core.Tests` reports 145 skipped tests. Find why each is skipped (`KnownMismatches` in `RuleFixtureTests.cs`, rules not implemented yet, pending fixtures). Write `docs/specs/skipped-fixtures.md`: one row per skipped case with the reason and one of: fixture wrong (fix it), rule not implemented (list for Claude with the rule id), expected behaviour disagrees with the rule code (state both). Fix every fixture-side problem yourself and un-skip those. Put the rest under "Requests from Hydrogen (to Claude)".
+- [ ] R115.2 **More hazard clips.** Bring playable hazard clips on maps in the app to 60 in total (42 plus the 6 from R113 plus 12 more), covering the 14 hazard types in `content/hazard/guide`; each 40 to 60 s with the hazard starting 20 to 30 s in; closest-approach check over 2 m; weather/time variety; update `docs/specs/hazard-clips-qa.md`.
+- [ ] R115.3 **Daily plan content.** The "Today" screen suggests the next lesson, a quiz and a hazard clip. Write 30 short "daily plan" cards (title, one line, which game section it opens) so a returning player sees a different plan each day, keyed by the player's weakest category or rule; list the keys under "Requests from Hydrogen (to Claude)".
+- [ ] R115.4 **Wrap-up.** `ruff`, `pytest`, `dotnet test core/LToLocal.Core.slnx` green; PR titled `Hydrogen R115:`; merge it yourself.
+
 ---
 
 ## Requests from Claude
