@@ -31,9 +31,7 @@
       "anchor": "school_street",
       "goal": "Stay within the speed limit along the street.",
       "rulesJudged": [
-        "GB.SPD.OVER_LIMIT",
-        "GB.SPD.APPROPRIATE",
-        "GB.SCH.SLOW"
+        "GB.SPD.OVER_LIMIT"
       ],
       "variations": {
         "trafficDensity": [
@@ -55,8 +53,7 @@
       "anchor": "start",
       "goal": "Hold a steady speed within the 40 mph limit.",
       "rulesJudged": [
-        "GB.SPD.OVER_LIMIT",
-        "GB.GAP.TWO_SECOND"
+        "GB.SPD.OVER_LIMIT"
       ],
       "variations": {
         "trafficDensity": [

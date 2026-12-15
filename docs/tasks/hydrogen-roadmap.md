@@ -1111,10 +1111,10 @@ Found on the emulator: the first lesson 0 quiz question reads "What is the natio
 
 Owner test of lesson 1 on the phone found: the wrong map flashing for a second at the start (Claude is fixing the code), no timer on drives that end at a finish point (Claude is fixing the code), and text cut off in fault messages (Claude is fixing the code). Claude will then play every lesson on the emulator. You audit the lesson CONTENT for all 61 lessons so we find content problems before and while he tests.
 
-- [ ] R117.1 **One table for all 61 lessons** in `docs/specs/lesson-audit-all.md`, one row per lesson and per scenario, with: lesson id and title; stage and order; course; anchor (does it exist for that course? check `unity/Assets/Resources/Content/` anchors / `content/cities/<course>`); the scenario events (`finish_at` with anchor and offsetM, `finish_after_s`, `durationS`) and the real expected drive length; whether a timer or a distance can be shown (finish anchor exists); `rulesJudged` ids (do they exist in `rules.yaml`, is the stage 0 "speed only" wording right); `passCriteria` (can a clean drive get 0 faults); goal text length (at most 20 words, starts with a verb) and learn-card length; quiz: 3 questions from the pool, hints present, answerable from the card; `estimatedMinutes` versus the real length; `freeTier` flag; `signsYouWillMeet` ids exist. Mark each row green, amber or red with a one-line reason.
-- [ ] R117.2 **Fix every red and amber that is content.** Wrong or missing anchors (a scenario whose course or anchor is not in the app), scenarios with no finish point and a short duration (cf. the lesson 8 bug), `estimatedMinutes` that is wrong, goals over 20 words, quiz questions that do not fit, `rulesJudged` that name a rule the drive cannot trigger. Anything that needs code: list it under "Requests from Hydrogen (to Claude)" with the lesson ids.
-- [ ] R117.3 **Per-lesson test script for Claude.** In the same file add a short "how to pass" column per scenario (what a careful learner does in 2 or 3 steps, for example "keep to 30, stop at the white line, signal left before the turn") so the emulator test can follow it, and the learn card for each lesson says the same thing in plain words.
-- [ ] R117.4 **Wrap-up.** `ruff`, `pytest`, `dotnet test core/LToLocal.Core.slnx` green; PR titled `Hydrogen R117:`; merge it yourself.
+- [x] R117.1 **One table for all 61 lessons** in `docs/specs/lesson-audit-all.md`, one row per lesson and per scenario, with: lesson id and title; stage and order; course; anchor (does it exist for that course? check `unity/Assets/Resources/Content/` anchors / `content/cities/<course>`); the scenario events (`finish_at` with anchor and offsetM, `finish_after_s`, `durationS`) and the real expected drive length; whether a timer or a distance can be shown (finish anchor exists); `rulesJudged` ids (do they exist in `rules.yaml`, is the stage 0 "speed only" wording right); `passCriteria` (can a clean drive get 0 faults); goal text length (at most 20 words, starts with a verb) and learn-card length; quiz: 3 questions from the pool, hints present, answerable from the card; `estimatedMinutes` versus the real length; `freeTier` flag; `signsYouWillMeet` ids exist. Mark each row green, amber or red with a one-line reason.
+- [x] R117.2 **Fix every red and amber that is content.** Wrong or missing anchors (a scenario whose course or anchor is not in the app), scenarios with no finish point and a short duration (cf. the lesson 8 bug), `estimatedMinutes` that is wrong, goals over 20 words, quiz questions that do not fit, `rulesJudged` that name a rule the drive cannot trigger. Anything that needs code: list it under "Requests from Hydrogen (to Claude)" with the lesson ids.
+- [x] R117.3 **Per-lesson test script for Claude.** In the same file add a short "how to pass" column per scenario (what a careful learner does in 2 or 3 steps, for example "keep to 30, stop at the white line, signal left before the turn") so the emulator test can follow it, and the learn card for each lesson says the same thing in plain words.
+- [x] R117.4 **Wrap-up.** `ruff`, `pytest`, `dotnet test core/LToLocal.Core.slnx` green; PR titled `Hydrogen R117:`; merge it yourself.
 
 ---
 
@@ -1130,6 +1130,16 @@ Owner test of lesson 1 on the phone found: the wrong map flashing for a second a
 - Pre-agreed for R12–R14: `roundabout_furniture.json`; the scenario `conditions` event; additive motorway road-pack fields; a `motorway` course with anchors `start`, `join`, `leave`; lessons 21–27.
 
 ## Requests from Hydrogen (to Claude)
+- **R117.2 Missing scenario JSONs in `unity/Assets/Resources/Content/scenarios/` (`ProjectSetup.CopyContent()`):** These 10 scenarios exist in `content/scenarios/gb/` and pass all content checks (`amber` in `docs/specs/lesson-audit-all.md`), but are not yet copied into `unity/Assets/Resources/Content/scenarios/`:
+  - `gb-s0-02-moving-off-msm`: `s0_02_signal_dusk_town`
+  - `gb-s1-04-give-way-tjunctions`: `s1_04_stop_sign_dusk`
+  - `gb-s2-10-box-junctions`: `s2_10_box_dusk_busy`
+  - `gb-s4-41-people-in-the-road`: `s4_41_horse_pass_dusk`
+  - `gb-s4-43-bus-and-cycle-lanes`: `s4_43_broken_cycle_dusk`
+  - `gb-s4-46-school-streets`: `s4_46_town_humps_dusk`
+  - `gb-s4-49-birmingham-city-centre`: `s4_49_bus_lane_dusk`, `s4_49_solid_cycle_wolv`
+  - `gb-s7-22-rain-stopping-distances`: `s7_22_wet_gap_dusk`
+  - `gb-s8-19-mock-driving-test`: `s8_19_emergency_stop_dusk`
 - **R116.4 Ordered skipped rule fixtures needing Claude (`RuleFixtureTests.cs` / `Rules.Core`):** Ordered from most commonly encountered by a learner to least common (see `docs/specs/skipped-fixtures.md` for all 145 cases; `3` rule/fixture disagreements + `34` unimplemented rules):
 
 | Priority | Rule ID | Expected behaviour | Fixture file |

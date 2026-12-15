@@ -30,7 +30,6 @@
       "anchor": "start",
       "goal": "Drive steadily along the town street within the speed limit.",
       "rulesJudged": [
-        "GB.POS.KEEP_LEFT",
         "GB.SPD.OVER_LIMIT"
       ],
       "variations": {
@@ -53,8 +52,7 @@
       "anchor": "start",
       "goal": "Drive steadily along the dual road within the speed limit.",
       "rulesJudged": [
-        "GB.POS.KEEP_LEFT",
-        "GB.POS.DUAL_KEEP_LEFT"
+        "GB.SPD.OVER_LIMIT"
       ],
       "variations": {
         "trafficDensity": [
