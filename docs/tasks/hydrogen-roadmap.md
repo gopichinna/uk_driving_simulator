@@ -1090,10 +1090,10 @@ The game now practises from `content/quizzes/gb/pool.json` by category. The old 
 
 ### Round R115 - turn skipped rule tests into real tests, more clips, daily plan (Claude, 2026-12-14; start after R114)
 
-- [ ] R115.1 **The 145 skipped rule fixtures.** `dotnet test core/Rules.Core.Tests` reports 145 skipped tests. Find why each is skipped (`KnownMismatches` in `RuleFixtureTests.cs`, rules not implemented yet, pending fixtures). Write `docs/specs/skipped-fixtures.md`: one row per skipped case with the reason and one of: fixture wrong (fix it), rule not implemented (list for Claude with the rule id), expected behaviour disagrees with the rule code (state both). Fix every fixture-side problem yourself and un-skip those. Put the rest under "Requests from Hydrogen (to Claude)".
-- [ ] R115.2 **More hazard clips.** Bring playable hazard clips on maps in the app to 60 in total (42 plus the 6 from R113 plus 12 more), covering the 14 hazard types in `content/hazard/guide`; each 40 to 60 s with the hazard starting 20 to 30 s in; closest-approach check over 2 m; weather/time variety; update `docs/specs/hazard-clips-qa.md`.
-- [ ] R115.3 **Daily plan content.** The "Today" screen suggests the next lesson, a quiz and a hazard clip. Write 30 short "daily plan" cards (title, one line, which game section it opens) so a returning player sees a different plan each day, keyed by the player's weakest category or rule; list the keys under "Requests from Hydrogen (to Claude)".
-- [ ] R115.4 **Wrap-up.** `ruff`, `pytest`, `dotnet test core/LToLocal.Core.slnx` green; PR titled `Hydrogen R115:`; merge it yourself.
+- [x] R115.1 **The 145 skipped rule fixtures.** `dotnet test core/Rules.Core.Tests` reports 145 skipped tests. Find why each is skipped (`KnownMismatches` in `RuleFixtureTests.cs`, rules not implemented yet, pending fixtures). Write `docs/specs/skipped-fixtures.md`: one row per skipped case with the reason and one of: fixture wrong (fix it), rule not implemented (list for Claude with the rule id), expected behaviour disagrees with the rule code (state both). Fix every fixture-side problem yourself and un-skip those. Put the rest under "Requests from Hydrogen (to Claude)".
+- [x] R115.2 **More hazard clips.** Bring playable hazard clips on maps in the app to 60 in total (42 plus the 6 from R113 plus 12 more), covering the 14 hazard types in `content/hazard/guide`; each 40 to 60 s with the hazard starting 20 to 30 s in; closest-approach check over 2 m; weather/time variety; update `docs/specs/hazard-clips-qa.md`.
+- [x] R115.3 **Daily plan content.** The "Today" screen suggests the next lesson, a quiz and a hazard clip. Write 30 short "daily plan" cards (title, one line, which game section it opens) so a returning player sees a different plan each day, keyed by the player's weakest category or rule; list the keys under "Requests from Hydrogen (to Claude)".
+- [x] R115.4 **Wrap-up.** `ruff`, `pytest`, `dotnet test core/LToLocal.Core.slnx` green; PR titled `Hydrogen R115:`; merge it yourself.
 
 ---
 
@@ -1109,6 +1109,12 @@ The game now practises from `content/quizzes/gb/pool.json` by category. The old 
 - Pre-agreed for R12–R14: `roundabout_furniture.json`; the scenario `conditions` event; additive motorway road-pack fields; a `motorway` course with anchors `start`, `join`, `leave`; lessons 21–27.
 
 ## Requests from Hydrogen (to Claude)
+- **R115.1 & R115.3 skipped rule fixtures (`RuleFixtureTests.cs`) and daily plan cards (`daily_plan_cards.json`):**
+  - Full 145-case audit in `docs/specs/skipped-fixtures.md`:
+    - **6 stale `KnownMismatches` ready to remove in `RuleFixtureTests.cs`:** `GB.XNG.ZEBRA:serious_fail_to_stop_person_on_zebra`, `GB.BUS.LANE_HOURS:minor_drive_bus_lane_5s`, `GB.JCT.TURN_FAR_GAP:minor_tight_gap_38s`, `GB.VRU.PASS_PEDESTRIAN:pass_15mph_22m_wide`, `GB.VRU.PASS_PEDESTRIAN:minor_22mph_21m_wide`, `GB.RBT.MINI:pass_slow_clean_arc`.
+    - **3 rule-code / ADI disagreements:** `GB.XNG.ZIGZAG_OVERTAKE:minor_overtake_moving_car_near_zigzag_entry`, `GB.JCT.STOP_SIGN:minor_slow_roll_04mps`, `GB.SIG.MISLEADING:serious_mislead_waiting_car`.
+    - **135 unimplemented-rule drives** (no runner in `RuleFixtureTests.cs`) + 1 `EveryImplementedRuleHasACardAndATopic`.
+  - Added `content/progress/daily_plan_cards.json` (+ `daily_plan_cards.en-XA.json`) with `cards` (30 items: `id`, `title`, `description`, `targetSection` [`lesson` | `theory` | `hazard` | `signs` | `highway_code`], plus `category` or `ruleId`).
 - **R114.3 & R114.4 `HazardScoring` vectors & `roadHalfWidthM` fixture key:**
   - Updated `spam_too_many_taps_0pts` in `content/hazard/vectors/scoring_vectors.json` to 11 uneven taps (`expectedPoints: 0`) so `HydrogensScoringVectorsAllScoreAsExpected` passes both on `main` and with the 10-tap limit (you can remove any test override). Also added `content/hazard/vectors/rhythm_vectors.json` (`rhythmic_even_taps_0pts` and `uneven_genuine_taps_5pts`) ready to merge into `scoring_vectors.json` once your `HazardScoring.cs` rhythm check lands on `main`.
   - Added `"roadHalfWidthM": 3.5` to `rulefixture.v0.schema.json` (`environment.roadHalfWidthM`) and `pending/GB.VRU.PASS_PEDESTRIAN_MAP.json` (`pass_walking_on_pavement`). Kept `pass_crossing_side_road_ahead` and `pass_standing_at_kerb` in `pending/GB.VRU.PASS_PEDESTRIAN_MAP.json` for now because `RuleFixtureTests.cs` on `main` does not yet wire `roadHeadingDeg` (moving them now breaks `dotnet test` in CI); please move them into `GB.VRU.PASS_PEDESTRIAN.json` when your `RuleFixtureTests.cs` change lands.

@@ -69,5 +69,18 @@
 | `hz_36_suburb_door_opening.json` | `suburb_practice` | 40 s | 25.0s | `car` | 21.73 m | PASS |
 | `hz_37_rural_horse_rider.json` | `rural_practice` | 40 s | 25.0s | `cyclist` | 12.10 m | PASS |
 | `hz_38_ring_lorry_left_turn.json` | `ring_road_practice` | 40 s | 25.0s | `lorry` | 6.49 m | PASS |
+| `hz_39_wolverhampton_night_ped_cross.json` | `wolverhampton` | 40 s | 25.0s | `pedestrian` | 19.44 m | PASS |
+| `hz_40_coventry_rain_side_van.json` | `coventry` | 40 s | 25.0s | `van` | 6.49 m | PASS |
+| `hz_41_wolverhampton_dusk_bus_pullout.json` | `wolverhampton` | 40 s | 25.0s | `bus` | 6.36 m | PASS |
+| `hz_42_suburb_rain_door_open.json` | `suburb_practice` | 40 s | 25.0s | `car` | 21.73 m | PASS |
+| `hz_43_rural_fog_oncoming_van.json` | `rural_practice` | 40 s | 25.0s | `van` | 6.94 m | PASS |
+| `hz_44_ring_rain_queue_brake.json` | `ring_road_practice` | 40 s | 25.0s | `car` | 6.84 m | PASS |
+| `hz_45_m54_night_slow_lorry.json` | `m54-j2` | 40 s | 25.0s | `lorry` | 6.82 m | PASS |
+| `hz_46_queslett_dusk_entry_merge.json` | `queslett_roundabout` | 40 s | 25.0s | `car` | 6.55 m | PASS |
+| `hz_47_rural_dusk_blind_cyclist.json` | `rural_practice` | 40 s | 25.0s | `cyclist` | 12.22 m | PASS |
+| `hz_48_coventry_night_ped_step.json` | `coventry` | 40 s | 25.0s | `pedestrian` | 20.14 m | PASS |
+| `hz_49_m54_rain_slip_merge.json` | `m54-j2` | 40 s | 25.0s | `car` | 6.50 m | PASS |
+| `hz_50_suburb_fog_ball_child.json` | `suburb_practice` | 40 s | 25.0s | `pedestrian` | 20.72 m | PASS |
 
 - **R113.3 update (2026-12-14):** Added `hz_33`–`hz_38` (48 clips total; `hazard_check.py`: 48 passed, 0 failed; all closest approaches `>= 6.49 m > 2.0 m`).
+- **R115.2 update (2026-12-15):** Added `hz_39`–`hz_50` (**60** clips total across day/dusk/night & dry/rain/fog; `hazard_check.py`: **60 passed, 0 failed**; all closest approaches `>= 6.36 m > 2.0 m`).
