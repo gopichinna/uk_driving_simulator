@@ -12,10 +12,18 @@ namespace LToLocal.Rules
         public string Id = "", Type = "car", Arm = "south", Lane = "left", Travel = "ahead", Signal = "none";
     }
 
+    /// <summary>A parked vehicle on a narrow-road puzzle. Side is left or right of the blue car's direction of travel; Along runs from the south (0) to the north (1).</summary>
+    public sealed class WgfParked
+    {
+        public string Side = "left", Kind = "car";
+        public double Along = -1;   // -1 = spread evenly
+    }
+
     public sealed class WgfPuzzle
     {
         public string Id = "", Layout = "", Prompt = "", Question = "", HcRule = "", Reason = "";
         public List<WgfActor> Actors = new List<WgfActor>();
+        public List<WgfParked> Parked = new List<WgfParked>();   // optional; empty means "draw the default two parked cars"
         public List<string> Options = new List<string>();
         public int AnswerIndex;
 
@@ -25,7 +33,7 @@ namespace LToLocal.Rules
             var order = Enumerable.Range(0, Options.Count).OrderBy(_ => rng.Next()).ToList();
             return new WgfPuzzle
             {
-                Id = Id, Layout = Layout, Prompt = Prompt, Question = Question, HcRule = HcRule, Reason = Reason, Actors = Actors,
+                Id = Id, Layout = Layout, Prompt = Prompt, Question = Question, HcRule = HcRule, Reason = Reason, Actors = Actors, Parked = Parked,
                 Options = order.Select(i => Options[i]).ToList(), AnswerIndex = order.IndexOf(AnswerIndex),
             };
         }
@@ -44,6 +52,13 @@ namespace LToLocal.Rules
                         foreach (var x in acts)
                             if (x is Dictionary<string, object?> ad)
                                 p.Actors.Add(new WgfActor { Id = S(ad, "id"), Type = S(ad, "type", "car"), Arm = S(ad, "arm", "south"), Lane = S(ad, "lane", "left"), Travel = S(ad, "travel", "ahead"), Signal = S(ad, "signal", "none") });
+                    if (d.Get("parked") is List<object?> pk)
+                        foreach (var x in pk)
+                            if (x is Dictionary<string, object?> pd)
+                            {
+                                string side = S(pd, "side", "left").ToLowerInvariant(), kind = S(pd, "kind", "car").ToLowerInvariant();
+                                p.Parked.Add(new WgfParked { Side = side == "right" ? "right" : "left", Kind = kind == "van" || kind == "lorry" ? kind : "car", Along = pd.Get("along") is double al ? Math.Max(0, Math.Min(1, al)) : -1 });
+                            }
                     if (p.Id.Length > 0 && p.Options.Count >= 2) list.Add(p);
                 }
             return list;

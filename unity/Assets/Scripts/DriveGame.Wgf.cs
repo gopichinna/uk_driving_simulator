@@ -76,8 +76,27 @@ namespace LToLocal.Game
                 case "mini_roundabout": Fill(new Rect(cx - road * 0.25f, cy - road * 0.25f, road * 0.5f, road * 0.5f), Color.white); break;
                 case "zebra": for (int i = 0; i < 6; i++) Fill(new Rect(cx - road / 2 + i * road / 6f, cy - road * 1.4f, road / 12f, road * 0.5f), Color.white); break;
                 case "narrow_road_parked_cars":
-                    Fill(new Rect(cx - road / 2, cy - road * 0.6f, road * 0.3f, road * 0.9f), new Color(0.6f, 0.45f, 0.35f));
-                    Fill(new Rect(cx + road * 0.2f, cy + road * 0.5f, road * 0.3f, road * 0.9f), new Color(0.6f, 0.45f, 0.35f)); break;
+                {
+                    // Parked vehicles along the kerbs: the puzzle's optional "parked" list, else two parked cars. Side is relative to the blue car's direction of travel.
+                    float pkU = road * 0.38f * 1.5f;
+                    var pkList = p.Parked;
+                    if (pkList == null || pkList.Count == 0) pkList = new List<WgfParked> { new WgfParked { Side = "left", Kind = "car", Along = 0.55 }, new WgfParked { Side = "right", Kind = "car", Along = 0.35 } };
+                    bool pkFlip = false;
+                    foreach (var pkA in p.Actors) if (pkA.Id.StartsWith("blue") && pkA.Arm == "north") pkFlip = true;   // the blue car drives down the screen
+                    for (int pkI = 0; pkI < pkList.Count; pkI++)
+                    {
+                        var pkP = pkList[pkI];
+                        double pkAlong = pkP.Along >= 0 ? pkP.Along : (pkI + 1.0) / (pkList.Count + 1.0);
+                        bool pkLeft = (pkP.Side != "right") != pkFlip;                 // on the left edge of the screen road
+                        float pkFrac = 0.28f + 0.5f * (float)(pkFlip ? 1.0 - pkAlong : pkAlong);   // up from the bottom of the box
+                        Vector2 pkSz = TdSize(pkP.Kind, pkU);
+                        float pkX = pkLeft ? cx - road / 2 + pkSz.x / 2 : cx + road / 2 - pkSz.x / 2;
+                        float pkY = box.yMax - pkFrac * s;
+                        var pkBox = new Rect(pkX - pkU / 2, pkY - pkU / 2, pkU, pkU);
+                        DrawTopDownVehicle(pkBox, pkP.Kind, TdParkedColour(pkI), pkLeft ? new Vector2(0, -1) : new Vector2(0, 1), true, "");
+                    }
+                    break;
+                }
                 case "lights_out_of_order": Fill(new Rect(cx - road * 0.75f, cy - road * 0.75f, road * 0.25f, road * 0.25f), new Color(0.1f, 0.1f, 0.1f)); GUI.Label(new Rect(cx - road * 1.4f, cy - road * 1.2f, road * 2.8f, road * 0.4f), "lights out", _smallStyle); break;
                 default: break;
             }
@@ -90,38 +109,37 @@ namespace LToLocal.Game
             foreach (var a in p.Actors)
             {
                 count.TryGetValue(a.Arm, out int n); count[a.Arm] = n + 1;
-                float back = dist + n * big * 1.3f;                           // a second vehicle on the same arm queues behind
+                float back = dist + n * big * 2.2f;                           // a second vehicle on the same arm queues behind
                 Vector2 ahead = a.Arm == "south" ? new Vector2(0, -1) : a.Arm == "north" ? new Vector2(0, 1) : a.Arm == "east" ? new Vector2(-1, 0) : new Vector2(1, 0);
                 Vector2 outward = -ahead;                                     // from the centre out along the arm
                 Vector2 left = new Vector2(ahead.y, -ahead.x);                // the vehicle's own left, on screen
                 float side = a.Lane == "right" ? -off : a.Lane == "pavement" ? road * 0.7f : off;
                 Vector2 pos = new Vector2(cx, cy) + outward * back + left * side;
-                var r = new Rect(pos.x - big / 2, pos.y - big / 2, big, big);
-                bool ped = a.Type == "pedestrian";
-                var col = ped ? new Color(1f, 0.9f, 0.6f) : WgfColour(a.Id);
-                Fill(r, col);
-                var arrow = WgfHeading(a.Arm, a.Travel);
-                string glyph = a.Travel == "cross" ? "↔" : arrow.y < -0.5f ? "↑" : arrow.y > 0.5f ? "↓" : arrow.x < 0 ? "←" : "→";
-                if (a.Travel == "cross" && (a.Arm == "south" || a.Arm == "north")) glyph = "↔";
-                var st = new GUIStyle(_buttonStyle) { alignment = TextAnchor.MiddleCenter, fontSize = Mathf.RoundToInt(big * 0.7f) };
-                var oldc = GUI.contentColor; GUI.contentColor = Color.black;
-                GUI.Label(r, glyph, st);
-                GUI.contentColor = oldc;
-                string tag = a.Type == "car" ? "" : a.Type.Substring(0, 1).ToUpperInvariant();
+                string kind = a.Type;
+                var col = WgfColour(a.Id);
+                if (col == WgfColour("")) col = TdKindColour(kind);                // no colour in the id (e.g. "bus", "lorry"): a colour that suits the kind
+                Vector2 hd = WgfHeading(a.Arm, a.Travel);
+                if (a.Travel == "left" || a.Travel == "right") hd = (ahead + hd * 0.8f).normalized;   // waiting to turn: nose angled towards the turn, still on its own arm
+                else if (a.Travel == "cross") hd = left;                           // crossing the road
+                float u = big * 1.5f;
+                Vector2 vsz = TdSize(kind, u);
+                var vbox = new Rect(pos.x - u / 2, pos.y - u / 2, u, u);
+                string who = a.Id.Replace('_', ' '); if (who.Length > 0) who = char.ToUpperInvariant(who[0]) + who.Substring(1);   // "blue_car" -> "Blue car", so the answers can be matched to the picture
+                _tdBounds = box;
+                DrawTopDownVehicle(vbox, kind, col, hd, false, who);
+                Vector2 vleft = new Vector2(hd.y, -hd.x);                          // the vehicle's own left, on screen
                 if (a.Signal == "left" || a.Signal == "right")
                 {
-                    var bl = new Rect(a.Signal == "left" ? r.x - 5 : r.xMax - 1, r.y, 6, big);   // an amber blinker on the signalled side (screen side)
-                    Vector2 sd = a.Signal == "left" ? left : -left;
-                    bl = new Rect(pos.x + sd.x * big / 2 - 3 + (sd.x != 0 ? 0 : 0), pos.y + sd.y * big / 2 - 3, sd.x != 0 ? 6 : big, sd.y != 0 ? 6 : big);
-                    Fill(bl, new Color(1f, 0.7f, 0.1f));
+                    Vector2 sd = a.Signal == "left" ? vleft : -vleft;               // an amber blinker at the front corner on the signalled side
+                    Vector2 bp = pos + sd * (vsz.x / 2) + hd * (vsz.y / 2 - u * 0.1f);
+                    Fill(new Rect(bp.x - 4, bp.y - 4, 8, 8), new Color(1f, 0.7f, 0.1f));
                 }
-                if (a.Signal == "blue_lights") Fill(new Rect(r.x, r.y - 6, big, 6), new Color(0.3f, 0.5f, 1f));
-                if (tag.Length > 0) GUI.Label(new Rect(r.x + 2, r.y, big, big * 0.5f), tag, _smallStyle);
-                string who = a.Id.Replace('_', ' '); if (who.Length > 0) who = char.ToUpperInvariant(who[0]) + who.Substring(1);   // "blue_car" -> "Blue car", so the answers can be matched to the picture
-                var nameStyle = new GUIStyle(_smallStyle) { alignment = TextAnchor.UpperCenter, fontSize = Mathf.Max(10, Mathf.RoundToInt(big * 0.32f)), wordWrap = false, fontStyle = FontStyle.Bold };
-                var oc = GUI.contentColor; GUI.contentColor = Color.white;
-                GUI.Label(new Rect(pos.x - big * 1.4f, r.yMax + 1, big * 2.8f, big * 0.5f), who, nameStyle);
-                GUI.contentColor = oc;
+                if (a.Signal == "blue_lights")
+                    foreach (float bs in new[] { -0.3f, 0.3f })
+                    {
+                        Vector2 bq = pos + vleft * (vsz.x * bs) + hd * (vsz.y * 0.2f);
+                        Fill(new Rect(bq.x - 4, bq.y - 4, 8, 8), new Color(0.3f, 0.5f, 1f));
+                    }
             }
         }
     }

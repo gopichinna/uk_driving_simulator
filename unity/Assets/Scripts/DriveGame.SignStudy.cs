@@ -99,7 +99,7 @@ namespace LToLocal.Game
 
         private void DrawStudyPath(float W, float H)
         {
-            if (KitTopBar(W, H, "Study path", "triangle", out _)) { _signStudyView = false; _signsScroll = Vector2.zero; return; }
+            if (KitTopBar(W, H, "Study path", "triangle", out _)) { _signStudyView = false; _signsScroll = Vector2.zero; OpenCategory("signs"); return; }
             float x = W * 0.05f, w = W * 0.9f;
             GUI.Label(new Rect(x, H * 0.135f, w, H * 0.06f), "Work through the signs in order, one group at a time. Nothing is locked.", KitText(H, 0.026f, new Color(1f, 1f, 1f, 0.8f), false, TextAnchor.MiddleLeft, true));
             var path = StudyPath;

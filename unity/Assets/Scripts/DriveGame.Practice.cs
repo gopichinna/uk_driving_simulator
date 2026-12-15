@@ -209,19 +209,44 @@ namespace LToLocal.Game
             return GUI.Button(row, GUIContent.none, GUIStyle.none) ? !value : value;
         }
 
-        /// <summary>One category row: name, progress bar (answered of total), "Answered / Correct / Total" and a tick. Returns true when tapped.</summary>
-        private bool PracticeCatRow(Rect r, string name, CategorySummary s, bool on, float H)
+        /// <summary>The icon for a practice category (an id from PracticeCategories.All, or "all"), from the names UiArt.Icon knows.</summary>
+        private static string PracticeCatIcon(string id)
         {
-            KitCard(r, H, on);
-            float pad = r.height * 0.12f, box = r.height * 0.46f;
-            var tick = new Rect(r.xMax - pad - box, r.y + (r.height - box) / 2f, box, box);
+            switch (id)
+            {
+                case "all": return "layers";
+                case "alertness": return "eye";
+                case "attitude": return "people";
+                case "documents": return "doc";
+                case "hazard_awareness": return "triangle";
+                case "road_and_traffic_signs": return "sign";
+                case "incidents_and_emergencies": return "aid";
+                case "other_types_of_vehicle": return "car";
+                case "vehicle_handling": return "wheel";
+                case "motorway_rules": return "sign";
+                case "rules_of_the_road": return "book";
+                case "safety_margins": return "clock";
+                case "safety_and_your_vehicle": return "gear";
+                case "vulnerable_road_users": return "user";
+                case "vehicle_loading": return "clipboard";
+                default: return "list";
+            }
+        }
+
+        /// <summary>One category row: an icon, the name, "Answered / Correct / Total", and a tick box at the right end. A selected row has a teal outline. Returns true when tapped.</summary>
+        private bool PracticeCatRow(Rect r, string name, CategorySummary s, bool on, float H, string icon)
+        {
+            if (on) KitOutlined(r, Teal, CardTop, CardBottom, H * 0.02f, 2f);
+            else KitCard(r, H);
+            float pad = r.height * 0.14f, box = r.height * 0.42f, ic = r.height * 0.52f;
+            var tick = new Rect(r.xMax - pad * 1.4f - box, r.y + (r.height - box) / 2f, box, box);
             PracticeTickBox(tick, on);
-            float tx = r.x + pad * 1.5f, tw = tick.x - tx - pad;
-            GUI.Label(new Rect(tx, r.y + r.height * 0.03f, tw, r.height * 0.43f), name, KitText(H, 0.025f, Color.white, true));
-            GUI.Label(new Rect(tx, r.y + r.height * 0.45f, tw, r.height * 0.34f), $"{Ui.Get("theory.practice.answered", "Answered")} {s.Answered}  /  {Ui.Get("theory.practice.correct", "Correct")} {s.Correct}  /  {Ui.Get("theory.practice.total", "Total")} {s.Total}", KitText(H, 0.02f, new Color(1f, 1f, 1f, 0.75f)));
-            float by = r.yMax - r.height * 0.13f, frac = s.Total > 0 ? Mathf.Clamp01((float)s.Answered / s.Total) : 0f;
-            Fill(new Rect(tx, by, tw, 4f), new Color(1f, 1f, 1f, 0.14f));
-            Fill(new Rect(tx, by, tw * frac, 4f), Teal);
+            KitIcon(new Rect(r.x + pad * 1.2f, r.y + (r.height - ic) / 2f, ic, ic), icon, new Color(1f, 1f, 1f, 0.9f));
+            float tx = r.x + pad * 1.2f + ic + pad * 1.1f, tw = tick.x - tx - pad;
+            string stats = $"{Ui.Get("theory.practice.answered", "Answered")} {s.Answered} / {Ui.Get("theory.practice.correct", "Correct")} {s.Correct} / {Ui.Get("theory.practice.total", "Total")} {s.Total}";
+            float ns = KitFitSize(H, 0.025f, name, tw, true), ss = KitFitSize(H, 0.02f, stats, tw, false);
+            GUI.Label(new Rect(tx, r.y + r.height * 0.06f, tw, r.height * 0.48f), name, KitText(H, ns, Color.white, true, TextAnchor.LowerLeft));
+            GUI.Label(new Rect(tx, r.y + r.height * 0.54f, tw, r.height * 0.4f), stats, KitText(H, ss, new Color(1f, 1f, 1f, 0.75f), false, TextAnchor.UpperLeft));
             return GUI.Button(r, GUIContent.none, GUIStyle.none);
         }
 
@@ -231,34 +256,50 @@ namespace LToLocal.Game
         {
             KitBackground(W, H);
             GUI.enabled = _rvPopup == 0;
-            if (KitTopBar(W, H, Ui.Get("theory.practice.title", "Practice"), "book", out _)) (_rvLeave ?? OpenTheoryMenu)();
+            if (KitTopBar(W, H, "Practice revision questions", "clipboard", out _)) (_rvLeave ?? OpenTheoryMenu)();
             float x = W * 0.05f, w = W * 0.9f;
-            GUI.Label(new Rect(x, H * 0.124f, w, H * 0.04f), Ui.Get("theory.practice.select", "Select one or more categories, then tap Continue."), KitText(H, 0.024f, new Color(1f, 1f, 1f, 0.8f)));
+            string desc = "Tick the categories you want to practise. Each row shows how many questions you answered, got right, and the total.";
+            var descStyle = KitText(H, 0.022f, new Color(1f, 1f, 1f, 0.85f), false, TextAnchor.UpperLeft, true);
+            float descW = Mathf.Min(w, W * 0.7f), descH = Mathf.Min(Mathf.Ceil(descStyle.CalcHeight(new GUIContent(desc), descW)) + 2f, H * 0.07f);
+            GUI.Label(new Rect(x, H * 0.133f, w, H * 0.05f), Ui.Get("theory.category.help_title", "Category selection"), KitText(H, 0.04f, Color.white, true));
+            GUI.Label(new Rect(x, H * 0.185f, descW, descH), desc, descStyle);
             if (_rvSums == null) RefreshPracticeSummary();
             int n = PracticeCategories.All.Length;
 
-            // "All categories" on top.
+            // "All categories" first, then the 14 categories: two columns, filled row by row.
             bool allOn = true;
             for (int i = 0; i < n; i++) if (!_rvSel[i]) { allOn = false; break; }
-            float rowH = H * 0.082f, gap = H * 0.008f;
-            if (PracticeCatRow(new Rect(x, H * 0.168f, w, rowH), Ui.Get("theory.category.all", "All categories"), _rvAllSum, allOn, H))
-                for (int i = 0; i < n; i++) _rvSel[i] = !allOn;
-
-            // The 14 categories, two columns (7 and 7).
-            int perCol = (n + 1) / 2;
-            float colW = (w - W * 0.014f) / 2f, top = H * 0.258f;
-            for (int i = 0; i < n; i++)
+            float gap = H * 0.008f, colGap = W * 0.014f, colW = (w - colGap) / 2f;
+            float top = H * 0.185f + descH + H * 0.012f, bh = H * 0.1f, by = H - bh - H * 0.02f;
+            int items = n + 1, gridRows = (items + 1) / 2;
+            float rowH = Mathf.Min(H * 0.1f, (by - H * 0.012f - top - gap * (gridRows - 1)) / gridRows);
+            for (int k = 0; k < items; k++)
             {
-                var r = new Rect(x + (i / perCol) * (colW + W * 0.014f), top + (i % perCol) * (rowH + gap), colW, rowH);
-                if (PracticeCatRow(r, PracticeCategoryName(PracticeCategories.All[i]), _rvSums[i], _rvSel[i], H)) _rvSel[i] = !_rvSel[i];
+                var r = new Rect(x + (k % 2) * (colW + colGap), top + (k / 2) * (rowH + gap), colW, rowH);
+                if (k == 0)
+                {
+                    if (PracticeCatRow(r, Ui.Get("theory.category.all", "All categories"), _rvAllSum, allOn, H, PracticeCatIcon("all")))
+                        for (int i = 0; i < n; i++) _rvSel[i] = !allOn;
+                }
+                else
+                {
+                    int ci = k - 1;
+                    if (PracticeCatRow(r, PracticeCategoryName(PracticeCategories.All[ci]), _rvSums[ci], _rvSel[ci], H, PracticeCatIcon(PracticeCategories.All[ci]))) _rvSel[ci] = !_rvSel[ci];
+                }
             }
 
-            float bw = W * 0.28f, bh = H * 0.085f, by = H - bh - H * 0.025f;
-            int chosen = 0;
-            for (int i = 0; i < n; i++) if (_rvSel[i]) chosen += _rvSums[i].Total;
-            GUI.Label(new Rect(x, by, w - bw - W * 0.02f, bh), $"{chosen} {Ui.Get("theory.practice.questions_selected", "questions selected")}", KitText(H, 0.028f, new Color(1f, 1f, 1f, 0.8f)));
+            // The bottom bar: how many are selected, and Continue.
+            int chosen = 0, cats = 0;
+            for (int i = 0; i < n; i++) if (_rvSel[i]) { chosen += _rvSums[i].Total; cats++; }
+            var bar = new Rect(x, by, w, bh);
+            KitCard(bar, H);
+            float bw = w * 0.36f;
+            string line1 = cats == 1 ? "1 category selected" : $"{cats} categories selected", line2 = $"({chosen} questions)";
+            float lw = w - bw - W * 0.04f;
+            GUI.Label(new Rect(x + W * 0.02f, by + bh * 0.08f, lw, bh * 0.45f), line1, KitText(H, KitFitSize(H, 0.026f, line1, lw, true), Color.white, true, TextAnchor.LowerLeft));
+            GUI.Label(new Rect(x + W * 0.02f, by + bh * 0.52f, lw, bh * 0.4f), line2, KitText(H, KitFitSize(H, 0.023f, line2, lw, false), new Color(1f, 1f, 1f, 0.8f), false, TextAnchor.UpperLeft));
             GUI.enabled = _rvPopup == 0 && PracticeAnySelected();
-            if (KitButton(new Rect(x + w - bw, by, bw, bh), Ui.Get("theory.practice.continue", "CONTINUE"), H, true, "play")) OpenPracticeFilters();
+            if (KitButton(new Rect(bar.xMax - bw - bh * 0.08f, by + bh * 0.08f, bw, bh * 0.84f), Ui.Get("theory.practice.continue", "Continue"), H, true, "play")) OpenPracticeFilters();
             GUI.enabled = true;
             DrawPracticePopup(W, H);
         }

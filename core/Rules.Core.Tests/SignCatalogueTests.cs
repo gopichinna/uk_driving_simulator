@@ -146,6 +146,22 @@ namespace LToLocal.Rules.Tests
         }
 
         [Test]
+        public void ParkedVehiclesAreOptionalAndTolerant()
+        {
+            string json = "{\"puzzles\":[{\"id\":\"a\",\"layout\":\"narrow_road_parked_cars\",\"options\":[\"x\",\"y\"],\"parked\":[{\"side\":\"right\",\"kind\":\"van\",\"along\":0.4},{\"kind\":\"boat\",\"along\":9}]},{\"id\":\"b\",\"options\":[\"x\",\"y\"]}]}";
+            var list = WgfPuzzle.ListFromJson(json);
+            Assert.That(list.Count, Is.EqualTo(2));
+            Assert.That(list[0].Parked.Count, Is.EqualTo(2));
+            Assert.That(list[0].Parked[0].Side, Is.EqualTo("right"));
+            Assert.That(list[0].Parked[0].Kind, Is.EqualTo("van"));
+            Assert.That(list[0].Parked[0].Along, Is.EqualTo(0.4).Within(1e-9));
+            Assert.That(list[0].Parked[1].Kind, Is.EqualTo("car"));
+            Assert.That(list[0].Parked[1].Along, Is.EqualTo(1.0));
+            Assert.That(list[1].Parked, Is.Empty);
+            Assert.That(list[0].Shuffled(new System.Random(1)).Parked.Count, Is.EqualTo(2));
+        }
+
+        [Test]
         public void TheRealPuzzlesAreWellFormed()
         {
             var dir = new System.IO.DirectoryInfo(NUnit.Framework.TestContext.CurrentContext.TestDirectory);

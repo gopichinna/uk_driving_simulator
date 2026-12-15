@@ -243,6 +243,57 @@ namespace LToLocal.Game
                 case "pin":   // a map pin: a round head with a hole, and a point
                     c.Fill(Circle(64 * k, 52 * k, 36 * k), col); c.Fill(Tri(34 * k, 74 * k, 94 * k, 74 * k, 64 * k, 118 * k), col); c.Erase(Circle(64 * k, 52 * k, 14 * k));
                     break;
+                case "layers":   // a diamond on top of two chevrons
+                    c.Fill(Tri(64 * k, 18 * k, 14 * k, 39 * k, 114 * k, 39 * k), col); c.Fill(Tri(14 * k, 39 * k, 114 * k, 39 * k, 64 * k, 60 * k), col);
+                    c.Fill(Seg(14 * k, 68 * k, 64 * k, 92 * k, 5 * k), col); c.Fill(Seg(64 * k, 92 * k, 114 * k, 68 * k, 5 * k), col);
+                    c.Fill(Seg(14 * k, 88 * k, 64 * k, 112 * k, 5 * k), col); c.Fill(Seg(64 * k, 112 * k, 114 * k, 88 * k, 5 * k), col);
+                    break;
+                case "eye":
+                    c.Fill(RoundBox(64 * k, 64 * k, 54 * k, 30 * k, 30 * k), col); c.Erase(RoundBox(64 * k, 64 * k, 46 * k, 22 * k, 22 * k));
+                    c.Fill(Circle(64 * k, 64 * k, 18 * k), col); c.Erase(Circle(64 * k, 64 * k, 7 * k));
+                    break;
+                case "people":
+                    c.Fill(Circle(90 * k, 50 * k, 15 * k), col); c.Fill(Circle(90 * k, 122 * k, 30 * k), col);
+                    c.Erase(Circle(46 * k, 46 * k, 24 * k)); c.Erase(Circle(46 * k, 118 * k, 42 * k));
+                    c.Fill(Circle(46 * k, 46 * k, 19 * k), col); c.Fill(Circle(46 * k, 118 * k, 37 * k), col);
+                    break;
+                case "doc":
+                    c.Fill(RoundBox(64 * k, 64 * k, 36 * k, 48 * k, 7 * k), col); c.Erase(RoundBox(64 * k, 64 * k, 29 * k, 41 * k, 3 * k));
+                    for (int i = 0; i < 3; i++) c.Fill(RoundBox(64 * k, (50 + i * 16) * k, 16 * k, 3 * k, 1.5f * k), col);
+                    break;
+                case "sign":   // a sign board on a post
+                    c.Fill(RoundBox(64 * k, 40 * k, 46 * k, 22 * k, 7 * k), col); c.Erase(RoundBox(64 * k, 40 * k, 38 * k, 14 * k, 3 * k));
+                    c.Fill(RoundBox(64 * k, 88 * k, 6 * k, 32 * k, 2 * k), col); c.Fill(RoundBox(64 * k, 118 * k, 24 * k, 6 * k, 3 * k), col);
+                    break;
+                case "aid":   // a first-aid box
+                    c.Fill(RoundBox(64 * k, 72 * k, 52 * k, 40 * k, 9 * k), col); c.Erase(RoundBox(64 * k, 72 * k, 45 * k, 33 * k, 5 * k));
+                    c.Fill(RoundBox(64 * k, 72 * k, 6 * k, 20 * k, 2 * k), col); c.Fill(RoundBox(64 * k, 72 * k, 20 * k, 6 * k, 2 * k), col);
+                    c.Fill(RoundBox(64 * k, 26 * k, 18 * k, 7 * k, 4 * k), col);
+                    break;
+                case "car":
+                    c.Fill(RoundBox(64 * k, 78 * k, 52 * k, 18 * k, 8 * k), col); c.Fill(RoundBox(64 * k, 54 * k, 32 * k, 16 * k, 9 * k), col);
+                    c.Erase(RoundBox(64 * k, 56 * k, 24 * k, 9 * k, 4 * k));
+                    c.Erase(Circle(34 * k, 98 * k, 16 * k)); c.Erase(Circle(94 * k, 98 * k, 16 * k));
+                    c.Fill(Circle(34 * k, 98 * k, 11 * k), col); c.Fill(Circle(94 * k, 98 * k, 11 * k), col);
+                    break;
+                case "list":
+                    for (int i = 0; i < 3; i++) { c.Fill(Circle(24 * k, (36 + i * 28) * k, 7 * k), col); c.Fill(RoundBox(76 * k, (36 + i * 28) * k, 40 * k, 5 * k, 2.5f * k), col); }
+                    break;
+                case "target":
+                    c.Fill(Ring(64 * k, 64 * k, 44 * k, 12 * k), col); c.Fill(Circle(64 * k, 64 * k, 14 * k), col);
+                    break;
+                case "terms":   // a box with the letter A
+                    c.Fill(RoundBox(64 * k, 64 * k, 48 * k, 48 * k, 10 * k), col); c.Erase(RoundBox(64 * k, 64 * k, 40 * k, 40 * k, 5 * k));
+                    c.Fill(Seg(46 * k, 90 * k, 64 * k, 38 * k, 4.5f * k), col); c.Fill(Seg(82 * k, 90 * k, 64 * k, 38 * k, 4.5f * k), col); c.Fill(Seg(53 * k, 74 * k, 75 * k, 74 * k, 4 * k), col);
+                    break;
+                case "refresh":   // a round arrow
+                    c.Fill(Arc(64 * k, 64 * k, 40 * k, 12 * k, -150f, 100f), col);
+                    c.Fill(Tri(36 * k, 102 * k, 62 * k, 84 * k, 62 * k, 120 * k), col);
+                    break;
+                case "scales":
+                    c.Fill(RoundBox(64 * k, 66 * k, 4 * k, 44 * k, 2 * k), col); c.Fill(RoundBox(64 * k, 110 * k, 24 * k, 5 * k, 2.5f * k), col); c.Fill(RoundBox(64 * k, 30 * k, 48 * k, 4 * k, 2 * k), col);
+                    c.Fill(Tri(26 * k, 34 * k, 8 * k, 78 * k, 44 * k, 78 * k), col); c.Fill(Tri(102 * k, 34 * k, 84 * k, 78 * k, 120 * k, 78 * k), col);
+                    break;
                 case "logo":
                     DrawLogo(c, 0f, 0f, k, col);
                     break;

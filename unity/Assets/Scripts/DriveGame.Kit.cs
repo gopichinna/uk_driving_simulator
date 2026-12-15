@@ -72,6 +72,21 @@ namespace LToLocal.Game
             return back;
         }
 
+        /// <summary>The largest text size (a fraction of H, from <paramref name="size"/> down to 0.016) at which the text fits on one line in <paramref name="maxW"/>.</summary>
+        private float KitFitSize(float H, float size, string text, float maxW, bool bold)
+        {
+            while (size > 0.016f && KitText(H, size, Color.white, bold).CalcSize(new GUIContent(text)).x > maxW) size -= 0.002f;
+            return size;
+        }
+
+        /// <summary>A rounded card with a one-colour outline (for a selected row): the outline colour behind, the card colours inset on top.</summary>
+        private void KitOutlined(Rect r, Color outline, Color top, Color bottom, float radius, float thick)
+        {
+            Pic(r, UiArt.Tile((int)r.width, (int)r.height, outline, outline, radius));
+            var inner = new Rect(r.x + thick, r.y + thick, r.width - thick * 2f, r.height - thick * 2f);
+            Pic(inner, UiArt.Tile((int)inner.width, (int)inner.height, top, bottom, Mathf.Max(1f, radius - thick)));
+        }
+
         private void KitTint(Rect r, Color top, Color bottom, float H) => Pic(r, UiArt.Tile((int)r.width, (int)r.height, top, bottom, H * 0.02f));
 
         /// <summary>A big button: filled teal (primary) or an outlined dark one, with an optional icon.</summary>

@@ -104,6 +104,7 @@ namespace LToLocal.Game
         private static string TileArt(string category, string label)
         {
             string l = label.ToLowerInvariant();
+            if (l == "get started") return "book";
             if (category == "hazard") return l.Contains("guide") || l.Contains("progress") || l.Contains("history") || l.Contains("advice") ? "book" : "video";
             if (category == "signs") return "signs";
             if (category == "theory") return l.Contains("progress") || l.Contains("history") ? "book" : "clipboard";
@@ -119,6 +120,7 @@ namespace LToLocal.Game
         {
             var l = new List<Item>();
             void Add(string label, string sub, System.Action act, bool locked = false) => l.Add(new Item { Label = label, Sub = sub, Do = act, Locked = locked });
+            if (id != "code" && HasGetStarted(id)) Add("Get started", "How this section works", () => OpenGetStarted(id));
             switch (id)
             {
                 case "drive":
@@ -161,10 +163,11 @@ namespace LToLocal.Game
                     break;
                 default:
                     Add("Learn by group", "Signs and markings in themed groups", OpenSigns);
+                    if (StudyPath.Count > 0) Add("Study path", $"{StudyPath.Count} groups, in order", OpenSignStudy);
                     Add("Quiz", "Ten signs, answers straight away", () => StartSignQuiz(SearchableSigns(Signs, "")));
-                    Add("Find a sign", "Search by name", OpenSigns);
+                    Add("Find a sign", "Search by name", OpenSignFind);
                     Add("Sign drives", "Meet the signs on real roads", () => OpenSignDrives(() => OpenCategory("signs")));
-                    Add("Look-alike signs", "Tell apart the ones that are easy to mix up", OpenSigns, !Ent.Everything);
+                    Add("Look-alike signs", "Tell apart the ones that are easy to mix up", OpenLookAlikeSigns, !Ent.Everything);
                     break;
             }
             return l;
@@ -196,7 +199,7 @@ namespace LToLocal.Game
                 case "Practise clips": return ("video", accent);
                 case "Who goes first?": return ("plus", accent);
                 case "Find a sign": return ("search", accent);
-                case "Learn by group": case "Look-alike signs": return ("triangle", accent);
+                case "Learn by group": case "Look-alike signs": case "Study path": return ("triangle", accent);
                 case "Stopping distances": return ("wheel", accent);
                 default: return ("book", accent);
             }

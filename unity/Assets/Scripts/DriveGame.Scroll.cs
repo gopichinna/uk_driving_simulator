@@ -36,6 +36,7 @@ namespace LToLocal.Game
             if (m == Mode.SignDriveList || m == Mode.SignDriveResult) return ref _signDriveScroll;
             if (m == Mode.HcList) return ref _hcListScroll;
             if (m == Mode.HcIndex) return ref _hcIdxScroll;
+            if (m == Mode.HcStart || m == Mode.GetStarted) return ref _hcStartScroll;
             if (m == Mode.HcRule) return ref _hcRuleScroll;
             if (m == Mode.KnowledgeList) return ref _kcScroll;
             if (m == Mode.SignList) return ref _signListScroll;
@@ -49,7 +50,7 @@ namespace LToLocal.Game
 
         private void UpdateTouchScroll()
         {
-            if (_mode != Mode.LessonMenu && _mode != Mode.TheoryMenu && _mode != Mode.RulesList && _mode != Mode.TextPage && _mode != Mode.SignsHome && _mode != Mode.SignList && _mode != Mode.TestSheet && _mode != Mode.HazardMenu && _mode != Mode.HazardResult && _mode != Mode.Today && _mode != Mode.MyProgress && _mode != Mode.Achievements && _mode != Mode.HazardGuide && _mode != Mode.HazardTestResult && _mode != Mode.SignDriveList && _mode != Mode.SignDriveResult && _mode != Mode.PracticeNext && _mode != Mode.HcHome && _mode != Mode.HcLearn && _mode != Mode.HcList && _mode != Mode.HcRule && _mode != Mode.KnowledgeList && _mode != Mode.Glossary && _mode != Mode.History && _mode != Mode.LearnCard && _mode != Mode.Settings && _mode != Mode.Category && _mode != Mode.HazardHelpVideos && _mode != Mode.HazardAdvice && _mode != Mode.HcIndex)
+            if (_mode != Mode.LessonMenu && _mode != Mode.TheoryMenu && _mode != Mode.RulesList && _mode != Mode.TextPage && _mode != Mode.SignsHome && _mode != Mode.SignList && _mode != Mode.TestSheet && _mode != Mode.HazardMenu && _mode != Mode.HazardResult && _mode != Mode.Today && _mode != Mode.MyProgress && _mode != Mode.Achievements && _mode != Mode.HazardGuide && _mode != Mode.HazardTestResult && _mode != Mode.SignDriveList && _mode != Mode.SignDriveResult && _mode != Mode.PracticeNext && _mode != Mode.HcHome && _mode != Mode.HcLearn && _mode != Mode.HcList && _mode != Mode.HcRule && _mode != Mode.KnowledgeList && _mode != Mode.Glossary && _mode != Mode.History && _mode != Mode.LearnCard && _mode != Mode.Settings && _mode != Mode.Category && _mode != Mode.HazardHelpVideos && _mode != Mode.HazardAdvice && _mode != Mode.HcIndex && _mode != Mode.HcStart && _mode != Mode.GetStarted)
             {
                 _scrollFinger = -1; _scrollDragging = _scrollBlock = false; _scrollVelocity = 0;
                 _touchScrollRect = Rect.zero;

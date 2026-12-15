@@ -188,16 +188,37 @@ namespace LToLocal.Game
             if (_wgfIndex >= _wgfRound.Count)
             {
                 if (KitTopBar(W, H, "Who goes first?", "triangle", out _)) SetMode(Mode.HcHome);
-                var res = new Rect(W * 0.15f, H * 0.17f, W * 0.7f, H * 0.5f);
-                TqCard(res, _wgfScore * 2 >= _wgfRound.Count ? 2 : 0, H);
-                float rs = res.height * 0.64f; var ring = new Rect(res.x + res.width * 0.08f, res.y + (res.height - rs) / 2f, rs, rs);
-                Pic(ring, UiArt.ProgressRing((int)rs, (float)_wgfScore / _wgfRound.Count, TqOk, new Color(1f, 1f, 1f, 0.12f)));
-                GUI.Label(ring, $"{_wgfScore}/{_wgfRound.Count}", KitText(H, 0.07f, Color.white, true, TextAnchor.MiddleCenter));
-                float tx = ring.xMax + res.width * 0.06f;
-                GUI.Label(new Rect(tx, res.y + res.height * 0.25f, res.xMax - tx - 30, H * 0.1f), "Round complete", KitText(H, 0.055f, Color.white, true));
-                GUI.Label(new Rect(tx, res.y + res.height * 0.25f + H * 0.11f, res.xMax - tx - 30, H * 0.1f), $"You got {_wgfScore} of {_wgfRound.Count} right.", KitText(H, 0.034f, new Color(1f, 1f, 1f, 0.85f)));
-                if (KitButton(new Rect(W * 0.5f - bw - W * 0.01f, H * 0.78f, bw, bh), Ui.Get("nav.back", "Back"), H, false, "back")) SetMode(Mode.HcHome);
-                if (KitButton(new Rect(W * 0.5f + W * 0.01f, H * 0.78f, bw, bh), "Play again", H, true, "play")) OpenWgf();
+                int total = _wgfRound.Count;
+                var res = new Rect(W * 0.1f, H * 0.17f, W * 0.8f, H * 0.52f);
+                KitOutlined(res, Teal, new Color(0.07f, 0.27f, 0.3f), new Color(0.05f, 0.16f, 0.22f), H * 0.04f, 3f);
+                float rs = res.height * 0.7f; var ring = new Rect(res.x + res.width * 0.07f, res.y + (res.height - rs) / 2f, rs, rs);
+                Pic(ring, UiArt.ProgressRing((int)rs, (float)_wgfScore / total, TqOk, new Color(1f, 1f, 1f, 0.12f)));
+                GUI.Label(ring, $"{_wgfScore}/{total}", KitText(H, 0.07f, Color.white, true, TextAnchor.MiddleCenter));
+                for (int ti = 0; ti < 4; ti++)   // little tick marks around the top of the ring
+                {
+                    float ang = ti == 0 ? -58f : ti == 1 ? -36f : ti == 2 ? 36f : 58f, r1 = rs * 0.54f, r2 = rs * 0.62f;
+                    var tick = new Rect(ring.center.x - 2f, ring.center.y - r2, 4f, r2 - r1);
+                    var oldMatrix = GUI.matrix;
+                    GUIUtility.RotateAroundPivot(ang, ring.center);
+                    Fill(tick, ti == 1 || ti == 3 ? Teal : TqGold);
+                    GUI.matrix = oldMatrix;
+                }
+                float divX = ring.xMax + res.width * 0.06f;
+                Fill(new Rect(divX, res.y + res.height * 0.2f, 2f, res.height * 0.6f), new Color(1f, 1f, 1f, 0.25f));
+                float tx = divX + res.width * 0.04f, tw = res.xMax - tx - res.width * 0.04f;
+                GUI.Label(new Rect(tx, res.y + res.height * 0.18f, tw, H * 0.1f), "Round complete!", KitText(H, KitFitSize(H, 0.058f, "Round complete!", tw, true), Color.white, true));
+                string got = $"You got {_wgfScore} of {total} right.";
+                GUI.Label(new Rect(tx, res.y + res.height * 0.18f + H * 0.105f, tw, H * 0.07f), got, KitText(H, KitFitSize(H, 0.036f, got, tw, false), new Color(1f, 1f, 1f, 0.9f)));
+                string praise = _wgfScore >= total ? "Perfect score!" : _wgfScore * 10 >= total * 8 ? "Great round!" : _wgfScore * 2 >= total ? "Good effort!" : "Keep practising!";
+                float ph = H * 0.075f, pic = ph * 0.55f, pTextW = KitText(H, 0.03f, Color.white, true).CalcSize(new GUIContent(praise)).x;
+                float pw = Mathf.Min(tw, pTextW + pic + ph * 0.9f);
+                var pill = new Rect(tx, res.y + res.height * 0.18f + H * 0.2f, pw, ph);
+                KitOutlined(pill, Teal, new Color(0.06f, 0.24f, 0.27f), new Color(0.05f, 0.18f, 0.24f), ph * 0.5f, 2f);
+                KitIcon(new Rect(pill.x + ph * 0.3f, pill.y + (ph - pic) / 2f, pic, pic), "trophy", TqGold);
+                GUI.Label(new Rect(pill.x + ph * 0.3f + pic + ph * 0.2f, pill.y, pw - pic - ph * 0.6f, ph), praise, KitText(H, KitFitSize(H, 0.03f, praise, pw - pic - ph * 0.6f, true), Color.white, true));
+                float rbw = W * 0.25f, rbh = H * 0.1f, rby = res.yMax + H * 0.06f;
+                if (KitButton(new Rect(W * 0.5f - rbw - W * 0.01f, rby, rbw, rbh), Ui.Get("nav.back", "Back"), H, false, "back")) SetMode(Mode.HcHome);
+                if (KitButton(new Rect(W * 0.5f + W * 0.01f, rby, rbw * 1.1f, rbh), "Play again", H, true, "refresh")) OpenWgf();
                 return;
             }
             var p = _wgfRound[_wgfIndex];

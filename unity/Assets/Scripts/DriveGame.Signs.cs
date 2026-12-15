@@ -50,8 +50,40 @@ namespace LToLocal.Game
         {
             _signsScroll = Vector2.zero;
             _signStudyView = false;
+            _signFindView = false;
             SetMode(Mode.SignsHome);
         }
+
+        /// <summary>Road Signs tile "Study path": the 12 ordered groups.</summary>
+        private void OpenSignStudy()
+        {
+            _signsScroll = Vector2.zero;
+            _signStudyView = true;
+            _signFindView = false;
+            SetMode(Mode.SignsHome);
+        }
+
+        /// <summary>Road Signs tile "Find a sign": a search page, not the group list.</summary>
+        private void OpenSignFind()
+        {
+            _signsScroll = Vector2.zero;
+            _signStudyView = false;
+            _signFindView = true;
+            SetMode(Mode.SignsHome);
+        }
+
+        /// <summary>Road Signs tile "Look-alike signs": straight to the signs that are easy to mix up.</summary>
+        private void OpenLookAlikeSigns()
+        {
+            var lookalikes = Signs.Signs.Where(sg => sg.ConfusedWith.Count > 0).ToList();
+            _signStudyView = false;
+            _signFindView = false;
+            OpenSignList("Look-alike signs", lookalikes, -1);
+            _signListBackAction = () => OpenCategory("signs");
+        }
+
+        private System.Action _signListBackAction;   // where Back goes from a sign list opened from a Road Signs tile (null: the group list)
+        private bool _signFindView;   // the Signs home is showing the search page
 
         private void OpenSignList(string title, List<SignInfo> list)
         {

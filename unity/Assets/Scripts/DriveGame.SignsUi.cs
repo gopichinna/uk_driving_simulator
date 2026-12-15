@@ -27,6 +27,7 @@ namespace LToLocal.Game
 
         private void OpenSignList(string title, List<SignInfo> list, int groupIndex)
         {
+            _signListBackAction = null;   // openers that came from a tile set their own way back after this call
             _signGroupIndex = groupIndex;
             OpenSignList(title, list);
             _signGroupIndex = groupIndex;
@@ -34,27 +35,32 @@ namespace LToLocal.Game
 
         // ---------------- the groups ----------------
 
+        /// <summary>"Find a sign": a big search box and a hint; searching opens the matching signs.</summary>
+        private void DrawSignFind(float W, float H)
+        {
+            if (KitTopBar(W, H, "Find a sign", "search", out _)) { _signFindView = false; OpenCategory("signs"); return; }
+            float x = W * 0.05f, w = W * 0.9f;
+            var cat = Signs;
+            SearchBox(new Rect(x, H * 0.2f, w, H * 0.1f), H, ref _signSearch, $"Search {cat.Signs.Count} signs by name", () => { if (_signSearch.Trim().Length > 0) { OpenSignList($"Search: {_signSearch.Trim()}", SearchableSigns(cat, _signSearch), -1); _signListBackAction = OpenSignFind; } });
+            GUI.Label(new Rect(x, H * 0.34f, w, H * 0.2f), "Type part of a sign's name, for example \"give way\", \"school\" or \"no entry\", then tap Search.", KitText(H, 0.03f, new Color(1f, 1f, 1f, 0.8f), false, TextAnchor.UpperLeft, true));
+        }
+
         private void DrawSignsHome(float W, float H)
         {
             KitBackground(W, H);
             if (_signStudyView) { DrawStudyPath(W, H); return; }
+            if (_signFindView) { DrawSignFind(W, H); return; }
             if (KitTopBar(W, H, "Signs and markings", "triangle", out _)) OpenCategory("signs");
             float x = W * 0.05f, w = W * 0.9f;
             var cat = Signs;
             if (cat.Signs.Count == 0) { GUI.Label(new Rect(x, H * 0.3f, w, H * 0.2f), "No signs found yet. They are on their way.", KitText(H, 0.036f, Color.white, false, TextAnchor.MiddleCenter)); return; }
-            SearchBox(new Rect(x, H * 0.14f, w, H * 0.085f), H, ref _signSearch, $"Search {cat.Signs.Count} signs by name", () => { if (_signSearch.Trim().Length > 0) OpenSignList($"Search: {_signSearch.Trim()}", SearchableSigns(cat, _signSearch), -1); });
-
-            var rows = new List<(string title, string sub, string lead, Color col, System.Func<List<SignInfo>> list, bool locked, int index, System.Action custom)>();
-            if (StudyPath.Count > 0) rows.Add(("Study path", $"{StudyPath.Count} groups, in order", "▶", new Color(0.85f, 0.6f, 0.15f), null, false, -1, () => { _signStudyView = true; _signsScroll = Vector2.zero; }));
-            if (SignDrives.Count > 0) rows.Add(("Sign drives", $"{SignDrives.Count} short drives on real roads", "▶", new Color(0.15f, 0.65f, 0.4f), null, false, -1, () => OpenSignDrives(() => SetMode(Mode.SignsHome))));
-            var lookalikes = cat.Signs.Where(sg => sg.ConfusedWith.Count > 0).ToList();
-            if (lookalikes.Count >= 4) rows.Add(("Look-alike signs", $"{lookalikes.Count} signs easy to mix up", "≈", new Color(0.85f, 0.3f, 0.35f), () => lookalikes, !Ent.Everything, -1, null));
+            var rows = new List<(string title, string sub, string lead, Color col, System.Func<List<SignInfo>> list, bool locked, int index, System.Action custom)>();   // the groups only: study path, sign drives and look-alikes have their own tiles
             for (int gi = 0; gi < cat.Groups.Count; gi++)
             {
                 var grp = cat.Groups[gi]; var members = cat.InGroup(grp); int done = SignsDoneIn(members);
                 rows.Add((grp.Title, $"{done} of {members.Count} done", (gi + 1).ToString(), done >= members.Count && members.Count > 0 ? new Color(0.15f, 0.65f, 0.4f) : new Color(0.25f, 0.5f, 0.95f), () => cat.InGroup(grp), !Ent.CanOpenSignGroup(gi), gi, null));
             }
-            var view = new Rect(x, H * 0.24f, w, H * 0.74f);
+            var view = new Rect(x, H * 0.15f, w, H * 0.83f);
             _touchScrollRect = view;
             float rowH = H * 0.1f, gap = H * 0.012f, colW = (w - 24 - W * 0.014f) / 2f;
             _signsScroll = GUI.BeginScrollView(view, _signsScroll, new Rect(0, 0, w - 24, ((rows.Count + 1) / 2) * (rowH + gap) + 6));
@@ -79,7 +85,7 @@ namespace LToLocal.Game
         private void DrawSignList(float W, float H)
         {
             KitBackground(W, H);
-            if (KitTopBar(W, H, _signGroupTitle, "triangle", out _)) SetMode(Mode.SignsHome);
+            if (KitTopBar(W, H, _signGroupTitle, "triangle", out _)) { var back = _signListBackAction; _signListBackAction = null; if (back != null) back(); else SetMode(Mode.SignsHome); }
             int done = SignsDoneIn(_signList);
             GUI.Label(new Rect(W - W * 0.02f - W * 0.3f, H * 0.018f, W * 0.3f, H * 0.082f), $"{done} of {_signList.Count} done", KitText(H, 0.032f, done >= _signList.Count && done > 0 ? TqOk : new Color(1f, 1f, 1f, 0.85f), true, TextAnchor.MiddleRight));
             float x = W * 0.05f, w = W * 0.9f;
@@ -87,6 +93,7 @@ namespace LToLocal.Game
             float gap = W * 0.01f, cw = (w - 24 - gap * (cols - 1)) / cols, ch = cw * 1.12f;
             int rows = (_signList.Count + cols - 1) / cols;
             var view = new Rect(x, H * 0.14f, w, H * 0.72f);
+            if (rows <= 2) ch = Mathf.Min(ch, (view.height - gap * (rows - 1) - 6f) / Mathf.Max(1, rows));   // a short group fits on one screen, as two rows of cards
             _touchScrollRect = view;
             _signListScroll = GUI.BeginScrollView(view, _signListScroll, new Rect(0, 0, w - 24, rows * (ch + gap) + 6));
             for (int i = 0; i < _signList.Count; i++)
@@ -94,18 +101,21 @@ namespace LToLocal.Game
                 var cell = new Rect((i % cols) * (cw + gap), (i / cols) * (ch + gap), cw, ch);
                 if (cell.yMax < _signListScroll.y - 4 || cell.y > _signListScroll.y + view.height + 4) continue;
                 var s = _signList[i]; bool isDone = SignIsDone(s.Id);
-                TqCard(cell, isDone ? 2 : 0, H);
+                if (isDone) KitOutlined(cell, TqOk, CardTop, CardBottom, H * 0.02f, 2f); else KitCard(cell, H);
                 var tex = SignTexture(s.Image);
-                if (tex != null) GUI.DrawTexture(new Rect(cell.x + cw * 0.14f, cell.y + ch * 0.06f, cw * 0.72f, ch * 0.58f), tex, ScaleMode.ScaleToFit);
-                GUI.Label(new Rect(cell.x + 8, cell.y + ch * 0.66f, cw - 16, ch * 0.32f), s.Title, KitText(H, 0.022f, Color.white, true, TextAnchor.UpperCenter, true));
+                float picH = ch * 0.56f, picS = Mathf.Min(cw * 0.78f, picH);
+                if (tex != null) GUI.DrawTexture(new Rect(cell.center.x - picS / 2f, cell.y + ch * 0.07f + (picH - picS) / 2f, picS, picS), tex, ScaleMode.ScaleToFit);
+                var capStyle = KitText(H, 0.022f, Color.white, false, TextAnchor.UpperCenter, true);
+                float capW = cw - 16f, capMax = ch * 0.3f, capH = FitText(capStyle, s.Title, capW, capMax);
+                GUI.Label(new Rect(cell.x + 8, cell.y + ch * 0.66f, capW, Mathf.Min(capH, capMax + 4f)), s.Title, capStyle);
                 if (isDone) { Pic(new Rect(cell.xMax - H * 0.055f, cell.y + H * 0.01f, H * 0.045f, H * 0.045f), UiArt.Disc((int)(H * 0.045f), TqOk)); KitIcon(new Rect(cell.xMax - H * 0.05f, cell.y + H * 0.015f, H * 0.035f, H * 0.035f), "check", Navy); }
                 if (GUI.Button(cell, GUIContent.none, GUIStyle.none) && !_scrollBlock) { _signOpen = s; _signCardReturn = Mode.SignList; SetMode(Mode.SignCard); }
             }
             GUI.EndScrollView();
-            float bh = H * 0.095f, by = H - bh - H * 0.025f, bw = W * 0.26f;
+            float bh = H * 0.095f, by = H - bh - H * 0.025f, bw = W * 0.26f, qw = W * 0.36f;
             if (KitButton(new Rect(x, by, bw, bh), Ui.Get("nav.back", "Back"), H, false, "back")) SetMode(Mode.SignsHome);
-            if (_studyGroup != null && _studyGroup.Quiz.Count > 0) { if (KitButton(new Rect(x + w - bw * 1.2f, by, bw * 1.2f, bh), "Quiz this group", H, true, "play")) StartStudyQuiz(_studyGroup); }
-            else if (_signList.Count >= 4 && KitButton(new Rect(x + w - bw * 1.2f, by, bw * 1.2f, bh), "Quiz these signs", H, true, "play")) StartSignQuiz(_signList);
+            if (_studyGroup != null && _studyGroup.Quiz.Count > 0) { if (KitButton(new Rect(x + w - qw, by, qw, bh), "Quiz this group", H, true, "play")) StartStudyQuiz(_studyGroup); }
+            else if (_signList.Count >= 4 && KitButton(new Rect(x + w - qw, by, qw, bh), "Quiz these signs", H, true, "play")) StartSignQuiz(_signList);
         }
 
         // ---------------- one sign ----------------
