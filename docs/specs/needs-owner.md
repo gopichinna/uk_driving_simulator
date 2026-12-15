@@ -1,14 +1,16 @@
-# Remaining Owner-Only Items Before Launch (R108.6)
+# Sign Pictures Needing Official DfT Assets (R119.3)
 
-Everything below requires an owner account, legal/store setup, or human sign-off and cannot be automated by Hydrogen or Claude:
+These signs could not be replaced from official DfT JPGs because `/tmp/dft_signs/extracted` is not present in the workspace:
 
-| Item | What the Owner Must Do | Where Tracked |
-|---|---|---|
-| **1. Google Play & App Store accounts / IAP product** | Create the Google Play Console & App Store Connect app entries and the `£14.99` one-off Full Licence IAP product ID. | [launch-readiness.md](launch-readiness.md), [RELEASE_BUILD.md](../RELEASE_BUILD.md) |
-| **2. RevenueCat API keys** | Create the RevenueCat project, link Play/App Store IAP products, and supply the live public API keys. | [launch-readiness.md](launch-readiness.md), [privacy.md](../store/privacy.md) |
-| **3. Release signing key** | Generate and safely store the Android upload keystore (and iOS distribution certificate / provisioning profile). | [RELEASE_BUILD.md](../RELEASE_BUILD.md) |
-| **4. Support email & privacy policy URL** | Replace `support@example.com` and publish the privacy policy URL on a live web domain for store forms. | [privacy.md](../store/privacy.md), [support.md](../store/support.md) |
-| **5. Crash reporting decision** | Confirm whether Play Console / App Store OS crash opt-in is enough for v1 or whether Firebase Crashlytics should be added (and update `data-safety.md` if added). | [data-safety.md](../store/data-safety.md) |
-| **6. ADI instructor sign-off** | Review and sign off the `Rules.Core` thresholds (`2.0 s` gap, `1.5 m` cyclist, `10 mph` / `2.0 m` horse, `15/0` marking) with a qualified ADI. | [review-sheet.md](../adi-review/review-sheet.md), [thresholds.md](../adi-review/thresholds.md) |
-| **7. Sign picture spot-check (`needsOwnerReview`)** | Review the remaining `needsOwnerReview` signs (especially `UNEVEN_ROAD`, `PICNIC_AREA`, `NO_CARS_MOTORCYCLES`, `PASSING_PLACE_AHEAD`, `LANE_CLOSED_T_BAR`) against official DfT JPGs. | [sign-image-qa.md](sign-image-qa.md) |
-| **8. Real-device screenshots & mid-range performance check** | Capture the 8 store screenshots on a physical phone and run a live frame-rate check on a mid-range Android device. | [screenshot-steps.md](../store/screenshot-steps.md), [performance-budget.md](performance-budget.md) |
+| Sign ID | Picture file | TSRGD diagram | Issue | Current picture | Needed picture |
+|---|---|---|---|---|---|
+| `GB.SIGN.NO_CARS_MOTORCYCLES` | `no_cars_motorcycles.png` | 619.1 | wrong picture (looks like different sign) | Black motorcycle in red circle (same as No motorcycles) | Car only in red circle (TSRGD 619.1, No motor vehicles except solo motorcycles) |
+| `GB.SIGN.END_NO_OVERTAKING` | `end_no_overtaking.png` | 632.1 | wrong picture | STOP POLICE red ring | No official UK TSRGD sign exists for end of no-overtaking; confirm removal or replacement |
+| `GB.SIGN.TRAMS_ONLY` | `trams_only.png` | 953.1 | wrong picture (extra vehicle) | Tram above bus in blue circle (TSRGD 953.1) | Tram only or Buses and trams only (TSRGD 953.1) |
+| `GB.SIGN.NO_STOPPING_CLEARWAY` | `no_stopping_clearway.png` | 642 | wrong picture | Yellow No stopping except in emergency plate | Red cross on blue circle (TSRGD 642 Clearway) |
+| `GB.SIGN.RESTRICTED_PARKING_ZONE` | `restricted_parking_zone.png` | 663.2 | wrong picture (duplicate) | Voucher parking ZONE sign (same as CPZ_ENTRY) | Restricted parking ZONE sign (TSRGD 663.2) |
+| `GB.SIGN.UNSUITABLE_FOR_HGV` | `unsuitable_for_hgv.png` | 820A | text mismatch in picture | Blue plate reading Unsuitable for motor vehicles | Blue plate reading Unsuitable for heavy goods vehicles (TSRGD 818.4) |
+| `GB.SIGN.NO_THROUGH_FOR_HGV` | `no_through_for_hgv.png` | 817.2 | wrong picture | Blue Escape lane ahead sign | No through route for goods vehicles (TSRGD 816.1 / 818.3) |
+| `GB.SIGN.NO_MOTORCYCLES_BUS_LANE` | `no_motorcycles_bus_lane.png` | 959B | wrong picture | Mandatory cycle lane sign | With-flow bus lane without motorcycle symbol (TSRGD 958) |
+| `GB.SIGN.MOTORWAY_ADVANCE_BLUE` | `motorway_advance_blue.png` | 2904 | low detail (identical to exit) | Blue rectangle J2 M54 (W) Telford without map diagram | Blue motorway advance map-type direction sign (TSRGD 2904) |
+| `GB.SIGN.PRIMARY_ADVANCE_MAP` | `primary_advance_map.png` | 2002 | low detail (identical to direction) | Green rectangle Wolverhampton A449 (M54) without map diagram | Green primary route map-type advance sign (TSRGD 2001) |
