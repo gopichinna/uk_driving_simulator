@@ -8,7 +8,7 @@
   "learnCard": {
     "blocks": [
       "Stage 0 drives check only your speed; practise smooth steering on the road.",
-      "Steer smoothly and hold a steady line away from the kerb.",
+      "In the UK, keep left on normal roads and after overtaking.",
       "Stay well within the speed limit on town and dual roads."
     ],
     "ruleIds": [
@@ -30,7 +30,6 @@
       "anchor": "start",
       "goal": "Drive steadily along the town street within the speed limit.",
       "rulesJudged": [
-        "GB.POS.KEEP_LEFT",
         "GB.SPD.OVER_LIMIT"
       ],
       "variations": {
@@ -53,8 +52,7 @@
       "anchor": "start",
       "goal": "Drive steadily along the dual road within the speed limit.",
       "rulesJudged": [
-        "GB.POS.KEEP_LEFT",
-        "GB.POS.DUAL_KEEP_LEFT"
+        "GB.SPD.OVER_LIMIT"
       ],
       "variations": {
         "trafficDensity": [

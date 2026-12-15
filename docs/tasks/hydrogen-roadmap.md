@@ -1100,11 +1100,33 @@ The game now practises from `content/quizzes/gb/pool.json` by category. The old 
 
 Found on the emulator: the first lesson 0 quiz question reads "What is the national speed limit for a car. In a built-up area with street lights, unless signed otherwise?" (a full stop where a comma belongs). Questions built by joining parts of text may have more of these.
 
-- [ ] R116.1 **Punctuation and grammar sweep.** Read every question stem, option, hint and explanation in `pool.json`, the 61 lesson quizzes, the 20 mock tests and the sign study quizzes. Fix: a full stop in the middle of a question sentence, a question that does not end in a question mark (or is not a clear instruction), doubled words, stray spaces, lower-case starts, option text that starts with a capital where the others do not, and "Yes/No" options on questions that are not yes/no questions. Add a pipeline test that fails on a stem with ". " followed by a capital letter before the final "?". Report counts in `docs/specs/wording-sweep.md`.
-- [ ] R116.2 **Lesson quiz fit.** For lessons 0 to 10 check each of the 3 quiz questions is answerable from THAT lesson's learn card (lesson 0 now teaches speed limits: its quiz has an indicator question and a steering question in other lessons; make sure each lesson's quiz matches its own card). Fix by swapping in better pool questions or editing the card.
-- [ ] R116.3 **Learn-card readability.** Read all 61 learn cards aloud in your head as a new learner: any card over 70 words, any sentence over 15 words, or any term used without being explained (MSM, ASL, box junction, give way). Shorten and add a one-line plain definition where needed (`en` and `en-XA`). List the changes in `docs/specs/lesson-text-audit.md`.
-- [ ] R116.4 **Skipped fixtures that need Claude.** From your R115.1 report, list the rules that are not implemented or disagree with the fixtures in one table in the roadmap "Requests from Hydrogen (to Claude)" with rule id, expected behaviour, and the fixture file, ordered by how often a learner meets the rule (most common first). Claude will implement them in that order.
-- [ ] R116.5 **Wrap-up.** `ruff`, `pytest`, `dotnet test core/LToLocal.Core.slnx` green; PR titled `Hydrogen R116:`; merge it yourself.
+- [x] R116.1 **Punctuation and grammar sweep.** Read every question stem, option, hint and explanation in `pool.json`, the 61 lesson quizzes, the 20 mock tests and the sign study quizzes. Fix: a full stop in the middle of a question sentence, a question that does not end in a question mark (or is not a clear instruction), doubled words, stray spaces, lower-case starts, option text that starts with a capital where the others do not, and "Yes/No" options on questions that are not yes/no questions. Add a pipeline test that fails on a stem with ". " followed by a capital letter before the final "?". Report counts in `docs/specs/wording-sweep.md`.
+- [x] R116.2 **Lesson quiz fit.** For lessons 0 to 10 check each of the 3 quiz questions is answerable from THAT lesson's learn card (lesson 0 now teaches speed limits: its quiz has an indicator question and a steering question in other lessons; make sure each lesson's quiz matches its own card). Fix by swapping in better pool questions or editing the card.
+- [x] R116.3 **Learn-card readability.** Read all 61 learn cards aloud in your head as a new learner: any card over 70 words, any sentence over 15 words, or any term used without being explained (MSM, ASL, box junction, give way). Shorten and add a one-line plain definition where needed (`en` and `en-XA`). List the changes in `docs/specs/lesson-text-audit.md`.
+- [x] R116.4 **Skipped fixtures that need Claude.** From your R115.1 report, list the rules that are not implemented or disagree with the fixtures in one table in the roadmap "Requests from Hydrogen (to Claude)" with rule id, expected behaviour, and the fixture file, ordered by how often a learner meets the rule (most common first). Claude will implement them in that order.
+- [x] R116.5 **Wrap-up.** `ruff`, `pytest`, `dotnet test core/LToLocal.Core.slnx` green; PR titled `Hydrogen R116:`; merge it yourself.
+
+
+### Round R117 - static audit of all 61 lessons (Claude, 2026-12-15; owner asked: "fix the problems for all lessons")
+
+Owner test of lesson 1 on the phone found: the wrong map flashing for a second at the start (Claude is fixing the code), no timer on drives that end at a finish point (Claude is fixing the code), and text cut off in fault messages (Claude is fixing the code). Claude will then play every lesson on the emulator. You audit the lesson CONTENT for all 61 lessons so we find content problems before and while he tests.
+
+- [x] R117.1 **One table for all 61 lessons** in `docs/specs/lesson-audit-all.md`, one row per lesson and per scenario, with: lesson id and title; stage and order; course; anchor (does it exist for that course? check `unity/Assets/Resources/Content/` anchors / `content/cities/<course>`); the scenario events (`finish_at` with anchor and offsetM, `finish_after_s`, `durationS`) and the real expected drive length; whether a timer or a distance can be shown (finish anchor exists); `rulesJudged` ids (do they exist in `rules.yaml`, is the stage 0 "speed only" wording right); `passCriteria` (can a clean drive get 0 faults); goal text length (at most 20 words, starts with a verb) and learn-card length; quiz: 3 questions from the pool, hints present, answerable from the card; `estimatedMinutes` versus the real length; `freeTier` flag; `signsYouWillMeet` ids exist. Mark each row green, amber or red with a one-line reason.
+- [x] R117.2 **Fix every red and amber that is content.** Wrong or missing anchors (a scenario whose course or anchor is not in the app), scenarios with no finish point and a short duration (cf. the lesson 8 bug), `estimatedMinutes` that is wrong, goals over 20 words, quiz questions that do not fit, `rulesJudged` that name a rule the drive cannot trigger. Anything that needs code: list it under "Requests from Hydrogen (to Claude)" with the lesson ids.
+- [x] R117.3 **Per-lesson test script for Claude.** In the same file add a short "how to pass" column per scenario (what a careful learner does in 2 or 3 steps, for example "keep to 30, stop at the white line, signal left before the turn") so the emulator test can follow it, and the learn card for each lesson says the same thing in plain words.
+- [x] R117.4 **Wrap-up.** `ruff`, `pytest`, `dotnet test core/LToLocal.Core.slnx` green; PR titled `Hydrogen R117:`; merge it yourself.
+
+
+### Round R118 - content problems found by playing lessons 0 to 20 (Claude, 2026-12-15)
+
+Claude played lessons 0 to 20 on the emulator: report in `docs/specs/lesson-playtest-00-20.md` (read it first; it is on this branch). Claude is fixing the code problems (spawn collisions, truncated chips, wrong words when a drive ends, time-up passing). These are the CONTENT problems for you. After each fix, say what you changed in the playtest file's bug list.
+
+- [x] R118.1 **Lesson 7 passes on a straight 20 m drive.** The goal says to complete a left and a right turn but the scenario ends after about 20 m of straight driving. Give the scenario a `finish_at` that is only reachable after both turns (use the `town` anchors `tjunction_north` and `tjunction_south`), and say in the goal which turn comes first. Check every lesson whose goal names a turn, a stop, a signal or a junction: the finish point must be placed so that doing the named thing is required.
+- [x] R118.2 **Unrelated faults ending drives.** In drive 1 of lessons 8 and 14 a traffic-light or cyclist-box fault ended the drive although the goal is about something else. Claude's new rule ends a lesson drive on any crash or serious or dangerous fault of a rule the lesson judges (stage 0 only judges its listed rules; later stages judge everything). For each lesson 1 to 60 check `rulesJudged` lists exactly the rules that drive is meant to practise, and decide: should a fault in a rule NOT in `rulesJudged` end the drive? Write your decision per stage in `docs/specs/lesson-fail-rules.md` and tell Claude under "Requests from Hydrogen (to Claude)".
+- [x] R118.3 **Coventry ring road starts.** In lessons 13, 15 and 17 the car starts on a slip road off the carriageway, and lesson 17 shows no mini-roundabout at all. Check the `start` anchors, the course and the scenario anchors for these lessons (`content/cities/ring_road_practice`, `coventry`, `content/scenarios/gb`) and fix them so each lesson starts on the carriageway pointing at what it teaches; if the map has no mini-roundabout, move lesson 17 to a map that has one (`content/cities/*/mini_roundabouts.json`) or rewrite it.
+- [x] R118.4 **Lesson 18.** The player collides with a vehicle at 0:00 (Claude is fixing the spawn code). Read lesson 18's scenarios and check each `parked_car`, `cyclist_ahead`, `slow_vehicle_ahead` and `car_emerges` offset: none may be under 40 m from the start or from the player's lane at the start. Fix the offsets.
+- [x] R118.5 **Goals that cannot be seen.** Check every lesson goal and "how to pass" text can be done by a player in the first 60 seconds without guessing (for example tell the player which road to take and what to look for).
+- [x] R118.6 **Wrap-up.** `ruff`, `pytest`, `dotnet test core/LToLocal.Core.slnx` green; PR titled `Hydrogen R118:`; merge it yourself.
 
 ---
 
@@ -1120,6 +1142,63 @@ Found on the emulator: the first lesson 0 quiz question reads "What is the natio
 - Pre-agreed for R12–R14: `roundabout_furniture.json`; the scenario `conditions` event; additive motorway road-pack fields; a `motorway` course with anchors `start`, `join`, `leave`; lessons 21–27.
 
 ## Requests from Hydrogen (to Claude)
+- **R118.2 Per-stage fail rules (`docs/specs/lesson-fail-rules.md`):**
+  - **Stage 0 (`00`–`03`, `53`):** Only judge `rulesJudged` (`GB.SPD.OVER_LIMIT`); ignore other rules in HUD and do not end the drive on them.
+  - **Stages 1–3 (`04`–`14`, `29`, `39`, `42`, `45`, `54`–`56`):** End the drive on collisions (`crash`) or serious/dangerous faults in `rulesJudged`; record serious/dangerous faults in rules **not** in `rulesJudged` as advisory/minor without ending the drive.
+  - **Stages 4–8 (`15`–`28`, `30`–`38`, `40`–`41`, `43`–`44`, `46`–`52`, `57`–`60`):** Any collision or serious/dangerous fault ends the drive immediately.
+- **R118.3 `anchors.json` wiring (`ProjectSetup.CopyContent()` & `RoadPackGraph.Anchor(name)`):** Added `zebra_city`, `crossings_city`, and `mini_roundabout` on 20/30 mph city-centre links in `content/cities/coventry/anchors.json` and `mini_roundabout` in `content/cities/ring_road_practice/anchors.json`, and updated lessons 13 (`45-zebra-crossings`), 15 (`42-lights-and-crossings`), and 17 (`39-mini-roundabouts`). `RoadPack.cs` `Anchor(name)` currently only handles `"join"` / `"leave"` / `"start"` (falling back to `Spawns[0]`); please copy `<city>_anchors.json` in `ProjectSetup.cs` and resolve `anchors.json` link IDs in `RoadPackGraph.Anchor(name)`.
+- **R117.2 Missing scenario JSONs in `unity/Assets/Resources/Content/scenarios/` (`ProjectSetup.CopyContent()`):** These 10 scenarios exist in `content/scenarios/gb/` and pass all content checks (`amber` in `docs/specs/lesson-audit-all.md`), but are not yet copied into `unity/Assets/Resources/Content/scenarios/`:
+  - `gb-s0-02-moving-off-msm`: `s0_02_signal_dusk_town`
+  - `gb-s1-04-give-way-tjunctions`: `s1_04_stop_sign_dusk`
+  - `gb-s2-10-box-junctions`: `s2_10_box_dusk_busy`
+  - `gb-s4-41-people-in-the-road`: `s4_41_horse_pass_dusk`
+  - `gb-s4-43-bus-and-cycle-lanes`: `s4_43_broken_cycle_dusk`
+  - `gb-s4-46-school-streets`: `s4_46_town_humps_dusk`
+  - `gb-s4-49-birmingham-city-centre`: `s4_49_bus_lane_dusk`, `s4_49_solid_cycle_wolv`
+  - `gb-s7-22-rain-stopping-distances`: `s7_22_wet_gap_dusk`
+  - `gb-s8-19-mock-driving-test`: `s8_19_emergency_stop_dusk`
+- **R116.4 Ordered skipped rule fixtures needing Claude (`RuleFixtureTests.cs` / `Rules.Core`):** Ordered from most commonly encountered by a learner to least common (see `docs/specs/skipped-fixtures.md` for all 145 cases; `3` rule/fixture disagreements + `34` unimplemented rules):
+
+| Priority | Rule ID | Expected behaviour | Fixture file |
+|---:|---|---|---|
+| 1 | `GB.SPD.APPROPRIATE` | Slow for sharp bends and parked cars (`Pass`); brisk/too fast (`Minor`/`Serious`). | `content/fixtures/rules/GB.SPD.APPROPRIATE.json` |
+| 2 | `GB.SPD.PROGRESS` | Keep up with 30 mph/roundabout flow (`Pass`); hesitate 8 s or stall dual queue 20 s (`Minor`/`Serious`). | `content/fixtures/rules/GB.SPD.PROGRESS.json` |
+| 3 | `GB.SPD.STREET_LIGHTING` | Treat street-lit roads as 30 mph unless signed (`Pass` <=29 mph; `Minor`/`Serious` 35/42 mph). | `content/fixtures/rules/GB.SPD.STREET_LIGHTING.json` |
+| 4 | `GB.JCT.TURN_FAR_POSITION` | Position near centre line / turn pocket (`Pass`); hug kerb or nose over centre line (`Minor`/`Serious`). | `content/fixtures/rules/GB.JCT.TURN_FAR_POSITION.json` |
+| 5 | `GB.JCT.STOP_SIGN` | Disagreement: fixture `minor_slow_roll_04mps` expects `Minor`; `StopSignRule` emits `Serious` for `>= 0.2 m/s`. | `content/fixtures/rules/GB.JCT.STOP_SIGN.json` |
+| 6 | `GB.SIG.MISLEADING` | Disagreement: fixture `serious_mislead_waiting_car` expects `Serious` when misleading waiting traffic. | `content/fixtures/rules/GB.SIG.MISLEADING.json` |
+| 7 | `GB.POS.LANE_FOR_ROUTE` | Choose correct route lane early (`Pass`); wrong lane past arrows or late swerve (`Minor`/`Serious`). | `content/fixtures/rules/GB.POS.LANE_FOR_ROUTE.json` |
+| 8 | `GB.TL.CLEAR_JUNCTION` | Wait when exit is blocked (`Pass`); pause inside junction or block cross traffic (`Minor`/`Serious`). | `content/fixtures/rules/GB.TL.CLEAR_JUNCTION.json` |
+| 9 | `GB.TL.FILTER_ARROW` | Proceed only on matching filter arrow (`Pass`); creep or go straight on left filter (`Minor`/`Serious`). | `content/fixtures/rules/GB.TL.FILTER_ARROW.json` |
+| 10 | `GB.RBT.STAY_IN_LANE` | Stay in outer/inner roundabout lane (`Pass`); brief drift or cut across traffic (`Minor`/`Serious`). | `content/fixtures/rules/GB.RBT.STAY_IN_LANE.json` |
+| 11 | `GB.RBT.CYCLISTS` | Hold behind or yield to roundabout cyclists (`Pass`); close follow or cut across (`Minor`/`Serious`). | `content/fixtures/rules/GB.RBT.CYCLISTS.json` |
+| 12 | `GB.JCT.H3_CYCLISTS` | Yield to cyclists going straight when turning (`Pass`); tight turn or cut across (`Minor`/`Serious`). | `content/fixtures/rules/GB.JCT.H3_CYCLISTS.json` |
+| 13 | `GB.OVT.PARKED_GIVE_WAY` | Wait for oncoming before passing parked cars (`Pass`); tight 0.8 m or force oncoming brake (`Minor`/`Serious`). | `content/fixtures/rules/GB.OVT.PARKED_GIVE_WAY.json` |
+| 14 | `GB.HAZ.PEDESTRIAN_STEP_OUT` | Slow/stop early for stepping-out pedestrian (`Pass`); late slow or no brake (`Minor`/`Serious`). | `content/fixtures/rules/GB.HAZ.PEDESTRIAN_STEP_OUT.json` |
+| 15 | `GB.HAZ.CAR_DOOR_OPENS` | Leave 2 m door clearance or stop (`Pass`); tight 0.8 m or fast close pass (`Minor`/`Serious`). | `content/fixtures/rules/GB.HAZ.CAR_DOOR_OPENS.json` |
+| 16 | `GB.HAZ.SIDE_ROAD_PULL_OUT` | Brake/stop early for nosing side-road car (`Pass`); late or no brake (`Minor`/`Serious`). | `content/fixtures/rules/GB.HAZ.SIDE_ROAD_PULL_OUT.json` |
+| 17 | `GB.HAZ.CYCLIST_PASS_PARKED` | Hold back or overtake wide (`Pass`); close follow or squeeze past (`Minor`/`Serious`). | `content/fixtures/rules/GB.HAZ.CYCLIST_PASS_PARKED.json` |
+| 18 | `GB.HAZ.BUS_PULL_OUT` | Yield to signalling bus (`Pass`); late brake or accelerate past (`Minor`/`Serious`). | `content/fixtures/rules/GB.HAZ.BUS_PULL_OUT.json` |
+| 19 | `GB.BUS.PULLING_OUT` | Yield/hold behind pulling-out bus (`Pass`); force wait or cut across (`Minor`/`Serious`). | `content/fixtures/rules/GB.BUS.PULLING_OUT.json` |
+| 20 | `GB.GAP.CUT_IN` | Ease off / brake gently after cut-in (`Pass`); fail to drop back or tailgate 0.7 s (`Minor`/`Serious`). | `content/fixtures/rules/GB.GAP.CUT_IN.json` |
+| 21 | `GB.XNG.ZIGZAG_OVERTAKE` | Disagreement: fixture `minor_overtake_moving_car_near_zigzag_entry` expects `Minor`; rule emits `Serious`. | `content/fixtures/rules/GB.XNG.ZIGZAG_OVERTAKE.json` |
+| 22 | `GB.PARK.DOUBLE_YELLOW` | Drive past or wait at red (`Pass`); pause 3 s or park 6 s (`Minor`/`Serious`). | `content/fixtures/rules/GB.PARK.DOUBLE_YELLOW.json` |
+| 23 | `GB.PARK.JUNCTION_10M` | Park >= 15 m from junction (`Pass`); park 9 m or 4 m (`Minor`/`Serious`). | `content/fixtures/rules/GB.PARK.JUNCTION_10M.json` |
+| 24 | `GB.PARK.PAVEMENT` | Park parallel on road (`Pass`); clip kerb 0.2 m or park half on pavement (`Minor`/`Serious`). | `content/fixtures/rules/GB.PARK.PAVEMENT.json` |
+| 25 | `GB.RBT.DOUBLE_MINI` | Yield/clear both mini-roundabouts (`Pass`); tight or cut off second (`Minor`/`Serious`). | `content/fixtures/rules/GB.RBT.DOUBLE_MINI.json` |
+| 26 | `GB.JCT.DUAL_CROSS` | Wait both clear / pause in wide reserve (`Pass`); protrude or edge (`Minor`/`Serious`). | `content/fixtures/rules/GB.JCT.DUAL_CROSS.json` |
+| 27 | `GB.WX.LIGHTS_REDUCED_VIS` | Dipped headlights on at night/rain (`Pass`); off at dusk/rain or night (`Minor`/`Serious`). | `content/fixtures/rules/GB.WX.LIGHTS_REDUCED_VIS.json` |
+| 28 | `GB.WX.FOG_LIGHTS_MISUSE` | Fog lights only in dense fog (`Pass`); on 12 s or 25 s in clear weather (`Minor`/`Serious`). | `content/fixtures/rules/GB.WX.FOG_LIGHTS_MISUSE.json` |
+| 29 | `GB.SPD.VARIABLE` | Follow gantry variable limit (`Pass`); 54 mph brief or 68 mph into queue (`Minor`/`Dangerous`). | `content/fixtures/rules/GB.SPD.VARIABLE.json` |
+| 30 | `GB.SPD.WORKS_TEMP` | Obey temporary roadworks limit (`Pass`); 45 mph or 55 mph in 40 (`Minor`/`Serious`). | `content/fixtures/rules/GB.SPD.WORKS_TEMP.json` |
+| 31 | `GB.OVT.DOUBLE_WHITE` | Hold behind 25 mph tractor / pass 7 mph cyclist safely (`Pass`); clip line or dangerous oncoming (`Minor`/`Dangerous`). | `content/fixtures/rules/GB.OVT.DOUBLE_WHITE.json` |
+| 32 | `GB.OVT.UNSAFE_PLACE` | Wait before blind bend (`Pass`); brief peep near junction or overtake on brow (`Minor`/`Dangerous`). | `content/fixtures/rules/GB.OVT.UNSAFE_PLACE.json` |
+| 33 | `GB.EMG.LET_PASS` | Pull left promptly / wait at red (`Pass`); slow yield 6 s or block 10 s (`Minor`/`Serious`). | `content/fixtures/rules/GB.EMG.LET_PASS.json` |
+| 34 | `GB.XNG.PARALLEL` | Stop/wait for cyclist & pedestrian (`Pass`); creep or close pass (`Minor`/`Dangerous`). | `content/fixtures/rules/GB.XNG.PARALLEL.json` |
+| 35 | `GB.XNG.SCHOOL_PATROL` | Stop 3 m before patrol & wait (`Pass`); edge early or pass raised sign (`Minor`/`Serious`). | `content/fixtures/rules/GB.XNG.SCHOOL_PATROL.json` |
+| 36 | `GB.SIG.HORN` | Brief warning / patient behind cyclist (`Pass`); stationary queue or aggressive pedestrian horn (`Minor`/`Serious`). | `content/fixtures/rules/GB.SIG.HORN.json` |
+| 37 | `GB.VRU.PASS_HORSE` | Pass horse <= 10 mph / >= 2 m (`Pass`); 11 mph wide or 25 mph close (`Minor`/`Dangerous`). | `content/fixtures/rules/GB.VRU.PASS_HORSE.json` |
+
 - **R115.1 & R115.3 skipped rule fixtures (`RuleFixtureTests.cs`) and daily plan cards (`daily_plan_cards.json`):**
   - Full 145-case audit in `docs/specs/skipped-fixtures.md`:
     - **6 stale `KnownMismatches` ready to remove in `RuleFixtureTests.cs`:** `GB.XNG.ZEBRA:serious_fail_to_stop_person_on_zebra`, `GB.BUS.LANE_HOURS:minor_drive_bus_lane_5s`, `GB.JCT.TURN_FAR_GAP:minor_tight_gap_38s`, `GB.VRU.PASS_PEDESTRIAN:pass_15mph_22m_wide`, `GB.VRU.PASS_PEDESTRIAN:minor_22mph_21m_wide`, `GB.RBT.MINI:pass_slow_clean_arc`.

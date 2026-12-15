@@ -135,6 +135,60 @@ EXTRA_R113_QUESTIONS: list[dict[str, Any]] = [
         "hcRule": "235",
         "difficulty": 1,
     },
+    {
+        "id": "r116_l0_01",
+        "rule": "GB.SPD.OVER_LIMIT",
+        "category": "rules_of_the_road",
+        "topic": "rules_of_the_road",
+        "question": "Which pedal should you press gently to slow down and stop smoothly?",
+        "options": [
+            "The right gas pedal",
+            "The left brake pedal",
+            "The horn button",
+            "The hazard switch",
+        ],
+        "answer": 1,
+        "explain": "Press the left brake pedal smoothly to slow down and stop.",
+        "hint": "Think which foot pedal slows the car down.",
+        "hcRule": "124",
+        "difficulty": 1,
+    },
+    {
+        "id": "r116_l0_02",
+        "rule": "GB.SPD.OVER_LIMIT",
+        "category": "rules_of_the_road",
+        "topic": "rules_of_the_road",
+        "question": "What is the top speed you must never exceed on any road?",
+        "options": [
+            "Whatever speed feels comfortable",
+            "The posted speed limit for that road",
+            "Always 70 mph",
+            "The speed of the car behind",
+        ],
+        "answer": 1,
+        "explain": "Rule 124: You must never drive faster than the speed limit for that road.",
+        "hint": "Think what rule sets the legal maximum speed on each road.",
+        "hcRule": "124",
+        "difficulty": 1,
+    },
+    {
+        "id": "r116_l0_03",
+        "rule": "GB.SPD.OVER_LIMIT",
+        "category": "rules_of_the_road",
+        "topic": "rules_of_the_road",
+        "question": "How should you press the right pedal when pulling away on a quiet street?",
+        "options": [
+            "Press it gently for smooth speed control",
+            "Floor it to reach maximum speed fast",
+            "Tap it rapidly on and off",
+            "Hold the brake at the same time",
+        ],
+        "answer": 0,
+        "explain": "Pull away gently with the right pedal and build speed smoothly.",
+        "hint": "Think about smooth control when starting to move.",
+        "hcRule": "124",
+        "difficulty": 1,
+    },
 ]
 
 
@@ -242,16 +296,27 @@ def rebuild_lesson_quizzes_from_pool() -> dict[str, int]:
                     candidates.append(q)
                     seen_qids.add(q["id"])
 
-        # Prefer readability-clean questions first
+        # Prefer readability-clean questions first (and r116_l0_* for Lesson 0)
+        lid = ldoc["id"]
         candidates.sort(
             key=lambda q: (
+                0 if (lid == "gb-s0-00-try-the-controls" and q["id"].startswith("r116_l0_")) else 1,
                 0 if _is_readability_clean(q, allowed_abbrevs, banned, jargon) else 1,
                 0 if q["rule"] in rule_ids else 1,
                 q["id"],
             )
         )
-        chosen = candidates[:3]
-        assert len(chosen) == 3, f"{ldoc['id']} has only {len(chosen)} pool matches"
+        # Deduplicate by normalized stem so a quiz never shows two variants of the same stem
+        chosen: list[dict[str, Any]] = []
+        seen_stems: set[str] = set()
+        for q in candidates:
+            st = " ".join(q["question"].lower().split())
+            if st not in seen_stems:
+                chosen.append(q)
+                seen_stems.add(st)
+                if len(chosen) == 3:
+                    break
+        assert len(chosen) == 3, f"{ldoc['id']} has only {len(chosen)} unique-stem pool matches"
 
         quiz_questions = []
         for idx, q in enumerate(chosen, start=1):

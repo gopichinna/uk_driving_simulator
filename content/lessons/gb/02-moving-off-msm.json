@@ -8,8 +8,8 @@
   "learnCard": {
     "blocks": [
       "Stage 0 drives check only your speed; practise pulling away and stopping smoothly.",
-      "Only pull out when the road behind and beside you is clear.",
-      "Build speed gently and stay under the speed limit at all times."
+      "Check mirrors, signal in good time, and pull out only when clear.",
+      "Cancel your indicator promptly once you are moving in the lane."
     ],
     "ruleIds": [
       "GB.OBS.MOVE_OFF_CHECKS",
@@ -31,8 +31,7 @@
       "anchor": "start",
       "goal": "Pull away smoothly and stay within the speed limit.",
       "rulesJudged": [
-        "GB.OBS.MOVE_OFF_CHECKS",
-        "GB.SIG.TIMELY"
+        "GB.SPD.OVER_LIMIT"
       ],
       "variations": {
         "trafficDensity": [
@@ -54,8 +53,7 @@
       "anchor": "tjunction_south",
       "goal": "Drive smoothly up to the junction within the speed limit.",
       "rulesJudged": [
-        "GB.OBS.MSM",
-        "GB.SIG.TIMELY"
+        "GB.SPD.OVER_LIMIT"
       ],
       "variations": {
         "trafficDensity": [
@@ -77,8 +75,7 @@
       "anchor": "tjunction_south",
       "goal": "Drive smoothly through the dusk turn within the speed limit.",
       "rulesJudged": [
-        "GB.SIG.MISLEADING",
-        "GB.SIG.TIMELY"
+        "GB.SPD.OVER_LIMIT"
       ],
       "variations": {
         "trafficDensity": [
