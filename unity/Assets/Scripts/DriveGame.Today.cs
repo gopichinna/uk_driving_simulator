@@ -61,7 +61,7 @@ namespace LToLocal.Game
         {
             if (PlanIs14Day && Course14.DayCount > 0) return BuildFixedDay();
             var lessons = LessonsByStage();
-            var next = lessons.FirstOrDefault(l => LessonSession.Playable(l) && (LessonSession.UnlockAll || LessonRules.UnlockedInOrder(LessonSession.Progress, l, lessons, LessonSession.Progression, LessonSession.Playable, LessonSession.StagePlayable)) && LessonSession.Progress.StarsFor(l.Id) == 0);
+            var next = lessons.FirstOrDefault(l => LessonSession.Playable(l) && (LessonRules.UnlockedInOrder(LessonSession.Progress, l, lessons, LessonSession.Progression, LessonSession.Playable, LessonSession.StagePlayable)) && LessonSession.Progress.StarsFor(l.Id) == 0);
             var st = new PlanState
             {
                 BudgetMinutes = TodayBudget, Experience = PlayerPrefs.GetInt("experience", 0), DueReviews = ReviewDueCount(), SignOrder = FreeSignOrder(), SignState = id => Mastery.State(id),
@@ -71,7 +71,7 @@ namespace LToLocal.Game
             foreach (var (ruleId, _) in LessonSession.DueReviews())
             {
                 var entry = Study.For(ruleId);
-                var lesson = entry == null ? null : lessons.FirstOrDefault(l => entry.LessonIds.Contains(l.Id) && LessonSession.Playable(l) && (LessonSession.UnlockAll || LessonRules.UnlockedInOrder(LessonSession.Progress, l, lessons, LessonSession.Progression, LessonSession.Playable, LessonSession.StagePlayable)));
+                var lesson = entry == null ? null : lessons.FirstOrDefault(l => entry.LessonIds.Contains(l.Id) && LessonSession.Playable(l) && (LessonRules.UnlockedInOrder(LessonSession.Progress, l, lessons, LessonSession.Progression, LessonSession.Playable, LessonSession.StagePlayable)));
                 if (lesson == null) continue;
                 string rule = Rules.For(ruleId)?.Title;
                 st.FaultLessonId = lesson.Id; st.FaultLessonTitle = lesson.Title;

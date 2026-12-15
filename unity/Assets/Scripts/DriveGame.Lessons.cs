@@ -440,7 +440,7 @@ namespace LToLocal.Game
                     var ps = LessonSession.Progression?.StageOf(l.Stage);
                     string head = l.Stage == 8 ? $"Final test: {ps?.Title ?? "Mock driving test"}" : ps != null ? $"Stage {l.Stage}: {ps.Title}" : StageName(l.Stage);
                     string note = "";
-                    if (!LessonSession.UnlockAll && ps != null && ps.UnlockAfterStage >= 0 && !LessonSession.Progress.Unlocked(l, lessons, LessonSession.Progression, LessonSession.StagePlayable))
+                    if (ps != null && ps.UnlockAfterStage >= 0 && !LessonSession.Progress.Unlocked(l, lessons, LessonSession.Progression, LessonSession.StagePlayable))
                     { stageLocked = true; note = $"Unlocks with {ps.MinStars} stars in Stage {ps.UnlockAfterStage}"; }
                     var hr = new Rect(0, cy, cw, headH);
                     Pic(hr, UiArt.Tile((int)hr.width, (int)hr.height, stageLocked ? new Color(0.16f, 0.21f, 0.36f) : new Color(0.1f, 0.5f, 0.5f), stageLocked ? new Color(0.12f, 0.17f, 0.3f) : new Color(0.07f, 0.4f, 0.42f), H * 0.015f));
@@ -450,8 +450,8 @@ namespace LToLocal.Game
                     cy += headH + 8;
                 }
                 bool playable = LessonSession.Playable(l);
-                // One by one: a lesson opens when its stage is open AND the lesson before it has at least one star.
-                bool open = playable && (LessonSession.UnlockAll || LessonRules.UnlockedInOrder(LessonSession.Progress, l, lessons, LessonSession.Progression, LessonSession.Playable, LessonSession.StagePlayable));
+                // One by one: a lesson opens when its stage is open AND the lesson before it has at least one star. The tester 'Open' switch only skips the paywall, never the stars.
+                bool open = playable && (LessonRules.UnlockedInOrder(LessonSession.Progress, l, lessons, LessonSession.Progression, LessonSession.Playable, LessonSession.StagePlayable));
                 bool waitsForPrevious = playable && !open && !stageLocked && LessonSession.Progress.Unlocked(l, lessons, LessonSession.Progression, LessonSession.StagePlayable);
                 bool paid = playable && !Ent.CanPlayLesson(l.FreeTier);      // needs the Full Licence
                 int stars = LessonSession.Progress.StarsFor(l.Id);
