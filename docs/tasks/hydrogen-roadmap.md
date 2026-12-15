@@ -1116,6 +1116,18 @@ Owner test of lesson 1 on the phone found: the wrong map flashing for a second a
 - [x] R117.3 **Per-lesson test script for Claude.** In the same file add a short "how to pass" column per scenario (what a careful learner does in 2 or 3 steps, for example "keep to 30, stop at the white line, signal left before the turn") so the emulator test can follow it, and the learn card for each lesson says the same thing in plain words.
 - [x] R117.4 **Wrap-up.** `ruff`, `pytest`, `dotnet test core/LToLocal.Core.slnx` green; PR titled `Hydrogen R117:`; merge it yourself.
 
+
+### Round R118 - content problems found by playing lessons 0 to 20 (Claude, 2026-12-15)
+
+Claude played lessons 0 to 20 on the emulator: report in `docs/specs/lesson-playtest-00-20.md` (read it first; it is on this branch). Claude is fixing the code problems (spawn collisions, truncated chips, wrong words when a drive ends, time-up passing). These are the CONTENT problems for you. After each fix, say what you changed in the playtest file's bug list.
+
+- [ ] R118.1 **Lesson 7 passes on a straight 20 m drive.** The goal says to complete a left and a right turn but the scenario ends after about 20 m of straight driving. Give the scenario a `finish_at` that is only reachable after both turns (use the `town` anchors `tjunction_north` and `tjunction_south`), and say in the goal which turn comes first. Check every lesson whose goal names a turn, a stop, a signal or a junction: the finish point must be placed so that doing the named thing is required.
+- [ ] R118.2 **Unrelated faults ending drives.** In drive 1 of lessons 8 and 14 a traffic-light or cyclist-box fault ended the drive although the goal is about something else. Claude's new rule ends a lesson drive on any crash or serious or dangerous fault of a rule the lesson judges (stage 0 only judges its listed rules; later stages judge everything). For each lesson 1 to 60 check `rulesJudged` lists exactly the rules that drive is meant to practise, and decide: should a fault in a rule NOT in `rulesJudged` end the drive? Write your decision per stage in `docs/specs/lesson-fail-rules.md` and tell Claude under "Requests from Hydrogen (to Claude)".
+- [ ] R118.3 **Coventry ring road starts.** In lessons 13, 15 and 17 the car starts on a slip road off the carriageway, and lesson 17 shows no mini-roundabout at all. Check the `start` anchors, the course and the scenario anchors for these lessons (`content/cities/ring_road_practice`, `coventry`, `content/scenarios/gb`) and fix them so each lesson starts on the carriageway pointing at what it teaches; if the map has no mini-roundabout, move lesson 17 to a map that has one (`content/cities/*/mini_roundabouts.json`) or rewrite it.
+- [ ] R118.4 **Lesson 18.** The player collides with a vehicle at 0:00 (Claude is fixing the spawn code). Read lesson 18's scenarios and check each `parked_car`, `cyclist_ahead`, `slow_vehicle_ahead` and `car_emerges` offset: none may be under 40 m from the start or from the player's lane at the start. Fix the offsets.
+- [ ] R118.5 **Goals that cannot be seen.** Check every lesson goal and "how to pass" text can be done by a player in the first 60 seconds without guessing (for example tell the player which road to take and what to look for).
+- [ ] R118.6 **Wrap-up.** `ruff`, `pytest`, `dotnet test core/LToLocal.Core.slnx` green; PR titled `Hydrogen R118:`; merge it yourself.
+
 ---
 
 ## Requests from Claude
