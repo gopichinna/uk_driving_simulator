@@ -762,6 +762,249 @@ CLIP_SPECS: list[dict[str, Any]] = [
             }
         ],
     },
+    {
+        "id": "hz_39_wolverhampton_night_ped_cross",
+        "title": "Pedestrian crosses from between parked vans at night",
+        "course": "wolverhampton",
+        "introText": "Lit town street at night. Tap when you see a hazard start to develop.",
+        "durationS": 44,
+        "speedMps": 9.5,
+        "conditions": {"timeOfDay": "night", "weather": "dry"},
+        "actorKind": "pedestrian",
+        "actorType": "cross_from_left",
+        "parkedKind": "van",
+        "hazards": [
+            {
+                "id": "h_wolv_night_ped",
+                "windowStartS": 22.0,
+                "windowEndS": 29.0,
+                "hint": "Watch the gap between parked vans under the street lights.",
+                "explanation": "Rule 206: a pedestrian steps out at night; slow early and prepare to stop.",
+            }
+        ],
+    },
+    {
+        "id": "hz_40_coventry_rain_side_van",
+        "title": "Delivery van noses out from a wet side road",
+        "course": "coventry",
+        "introText": "City street in rain. Tap when you see a developing hazard.",
+        "durationS": 46,
+        "speedMps": 10.0,
+        "conditions": {"timeOfDay": "day", "weather": "rain"},
+        "actorKind": "van",
+        "actorType": "side_pullout",
+        "hazards": [
+            {
+                "id": "h_cov_rain_van",
+                "windowStartS": 22.0,
+                "windowEndS": 29.0,
+                "hint": "Watch the wet side junction on your left.",
+                "explanation": "Rule 172 and 227: the van edges past give way on wet tarmac; ease off early.",
+            }
+        ],
+    },
+    {
+        "id": "hz_41_wolverhampton_dusk_bus_pullout",
+        "title": "Bus signals right to pull out at dusk",
+        "course": "wolverhampton",
+        "introText": "Dusk town street with bus stops. Tap when you see a developing hazard.",
+        "durationS": 44,
+        "speedMps": 9.5,
+        "conditions": {"timeOfDay": "dusk", "weather": "dry"},
+        "actorKind": "bus",
+        "actorType": "bus_pullout",
+        "hazards": [
+            {
+                "id": "h_wolv_dusk_bus",
+                "windowStartS": 22.0,
+                "windowEndS": 29.0,
+                "hint": "Watch the bus stop ahead on your left.",
+                "explanation": "Rule 223: the bus signals right at dusk; hold back and let it pull out.",
+            }
+        ],
+    },
+    {
+        "id": "hz_42_suburb_rain_door_open",
+        "title": "Car door opens on a wet suburban street",
+        "course": "suburb_practice",
+        "introText": "Wet residential street with parked cars. Tap when you see a developing hazard.",
+        "durationS": 44,
+        "speedMps": 9.0,
+        "conditions": {"timeOfDay": "day", "weather": "rain"},
+        "actorKind": "car",
+        "actorType": "door_open",
+        "hazards": [
+            {
+                "id": "h_suburb_rain_door",
+                "windowStartS": 22.0,
+                "windowEndS": 29.0,
+                "hint": "Watch the offside doors of parked cars in the rain.",
+                "explanation": "Rule 239: leave a full door's width when passing parked cars in rain.",
+            }
+        ],
+    },
+    {
+        "id": "hz_43_rural_fog_oncoming_van",
+        "title": "Oncoming van appears through country lane fog",
+        "course": "rural_practice",
+        "introText": "Misty rural lane. Tap when you see a hazard start to develop.",
+        "durationS": 46,
+        "speedMps": 10.5,
+        "conditions": {"timeOfDay": "day", "weather": "fog"},
+        "actorKind": "van",
+        "actorType": "oncoming_narrow",
+        "hazards": [
+            {
+                "id": "h_rural_fog_van",
+                "windowStartS": 22.0,
+                "windowEndS": 29.0,
+                "hint": "Watch the narrow road ahead in the fog.",
+                "explanation": "Rule 234: reduce speed in fog and give way at narrow pinches.",
+            }
+        ],
+    },
+    {
+        "id": "hz_44_ring_rain_queue_brake",
+        "title": "Traffic ahead brakes sharply on wet ring road",
+        "course": "ring_road_practice",
+        "introText": "Wet multi-lane ring road. Tap when you see a developing hazard.",
+        "durationS": 46,
+        "speedMps": 12.0,
+        "conditions": {"timeOfDay": "day", "weather": "rain"},
+        "actorKind": "car",
+        "actorType": "queue_brake",
+        "hazards": [
+            {
+                "id": "h_ring_rain_queue",
+                "windowStartS": 22.0,
+                "windowEndS": 29.0,
+                "hint": "Watch the brake lights building ahead in the rain.",
+                "explanation": "Rule 126 and 227: leave a four-second gap in rain and brake smoothly early.",
+            }
+        ],
+    },
+    {
+        "id": "hz_45_m54_night_slow_lorry",
+        "title": "Slow lorry climbs M54 gradient at night",
+        "course": "m54-j2",
+        "introText": "Motorway at night. Tap when you see a hazard start to develop.",
+        "durationS": 48,
+        "speedMps": 15.0,
+        "conditions": {"timeOfDay": "night", "weather": "dry"},
+        "actorKind": "lorry",
+        "actorType": "slow_ahead",
+        "hazards": [
+            {
+                "id": "h_m54_night_lorry",
+                "windowStartS": 23.0,
+                "windowEndS": 30.0,
+                "hint": "Watch the rear lights of the heavy lorry ahead.",
+                "explanation": "Rule 264: spot slow lorries early at night and plan a smooth lane change.",
+            }
+        ],
+    },
+    {
+        "id": "hz_46_queslett_dusk_entry_merge",
+        "title": "Car merges late on Queslett approach at dusk",
+        "course": "queslett_roundabout",
+        "introText": "Dusk approach to Queslett roundabout. Tap when you see a developing hazard.",
+        "durationS": 46,
+        "speedMps": 11.0,
+        "conditions": {"timeOfDay": "dusk", "weather": "dry"},
+        "actorKind": "car",
+        "actorType": "lane_cut",
+        "hazards": [
+            {
+                "id": "h_queslett_dusk_merge",
+                "windowStartS": 22.0,
+                "windowEndS": 29.0,
+                "hint": "Watch the lane beside you before the roundabout.",
+                "explanation": "Rule 184: anticipate late lane changes on roundabout approaches.",
+            }
+        ],
+    },
+    {
+        "id": "hz_47_rural_dusk_blind_cyclist",
+        "title": "Cyclist rounds a blind rural bend at dusk",
+        "course": "rural_practice",
+        "introText": "Dusk country lane. Tap when you see a hazard start to develop.",
+        "durationS": 48,
+        "speedMps": 10.5,
+        "conditions": {"timeOfDay": "dusk", "weather": "dry"},
+        "actorKind": "cyclist",
+        "actorType": "blind_bend_cyclist",
+        "hazards": [
+            {
+                "id": "h_rural_dusk_cyc",
+                "windowStartS": 23.0,
+                "windowEndS": 30.0,
+                "hint": "Watch the left verge as you enter the dusk bend.",
+                "explanation": "Rule 154 and 163: keep speed low round blind bends for cyclists ahead.",
+            }
+        ],
+    },
+    {
+        "id": "hz_48_coventry_night_ped_step",
+        "title": "Pedestrian steps off kerb near shops at night",
+        "course": "coventry",
+        "introText": "Busy city street at night. Tap when you see a developing hazard.",
+        "durationS": 46,
+        "speedMps": 9.5,
+        "conditions": {"timeOfDay": "night", "weather": "dry"},
+        "actorKind": "pedestrian",
+        "actorType": "cross_from_left",
+        "parkedKind": "car",
+        "hazards": [
+            {
+                "id": "h_cov_night_ped",
+                "windowStartS": 22.0,
+                "windowEndS": 29.0,
+                "hint": "Watch the pavement edge by parked cars at night.",
+                "explanation": "Rule 206: pedestrians at night may misjudge your speed; slow early.",
+            }
+        ],
+    },
+    {
+        "id": "hz_49_m54_rain_slip_merge",
+        "title": "Car joins from wet M54 slip road",
+        "course": "m54-j2",
+        "introText": "Motorway in rain near junction 2. Tap when you see a developing hazard.",
+        "durationS": 48,
+        "speedMps": 15.0,
+        "conditions": {"timeOfDay": "day", "weather": "rain"},
+        "actorKind": "car",
+        "actorType": "lane_cut",
+        "hazards": [
+            {
+                "id": "h_m54_rain_merge",
+                "windowStartS": 23.0,
+                "windowEndS": 30.0,
+                "hint": "Watch the slip road joining on your left in the rain.",
+                "explanation": "Rule 259: ease off or move right safely when traffic joins from a slip road.",
+            }
+        ],
+    },
+    {
+        "id": "hz_50_suburb_fog_ball_child",
+        "title": "Ball bounces into misty residential street",
+        "course": "suburb_practice",
+        "introText": "Misty residential street. Tap when you see a hazard start to develop.",
+        "durationS": 44,
+        "speedMps": 9.0,
+        "conditions": {"timeOfDay": "day", "weather": "fog"},
+        "actorKind": "pedestrian",
+        "actorType": "cross_from_left",
+        "parkedKind": "car",
+        "hazards": [
+            {
+                "id": "h_suburb_fog_child",
+                "windowStartS": 22.0,
+                "windowEndS": 29.0,
+                "hint": "Watch the parked cars ahead in the mist.",
+                "explanation": "Rule 206 and 234: slow right down in mist where children may step out.",
+            }
+        ],
+    },
 ]
 
 
