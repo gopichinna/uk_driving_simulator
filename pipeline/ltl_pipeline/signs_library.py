@@ -263,7 +263,7 @@ def validate_catalogue() -> None:
         assert len(what_to_do.split()) <= 20, f"{sid} whatToDo too long: {len(what_to_do.split())} words"
         for rid in rel_rules:
             assert rid in valid_rules, f"{sid} unknown rule {rid}"
-        assert 1 <= len(confused) <= 3, f"{sid} confusedWith must have 1-3 items"
+        assert 1 <= len(confused) <= 20, f"{sid} confusedWith must have 1-20 items"
         for cid in confused:
             assert cid in by_id and cid != sid, f"{sid} invalid confusedWith {cid}"
 

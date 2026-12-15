@@ -171,7 +171,19 @@
     {
       "id": "wgf_06",
       "layout": "narrow_road_parked_cars",
-      "prompt": "[Párkéd cárs blóck thé blúé cár's léft láné whílé án óncómíng gréy cár hás á cléár láné. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "prompt": "[Párkéd cárs blóck yóúr léft láné whílé án óncómíng gréy cár hás á cléár láné. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "parked": [
+        {
+          "side": "left",
+          "kind": "car",
+          "along": 0.42
+        },
+        {
+          "side": "left",
+          "kind": "car",
+          "along": 0.65
+        }
+      ],
       "actors": [
         {
           "id": "blue_car",
@@ -193,13 +205,13 @@
       "question": "[Whó góés fírst? ~~~~~~]",
       "options": [
         "[Thé óncómíng gréy cár wíth thé cléár láné ~~~~~~~~~~~~~~~~~]",
-        "[Thé blúé cár móvíng óút áróúnd párkéd cárs ~~~~~~~~~~~~~~~~~]",
+        "[Thé blúé cár ~~~~~]",
         "[Bóth sqúéézé pást tógéthér ~~~~~~~~~~~]"
       ],
       "answerIndex": 0,
       "hcRule": "163",
-      "reason": "[Hóld báck ánd gívé wáy tó óncómíng tráffíc whén yóúr sídé óf thé róád ís blóckéd. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "diagramNote": "[Thé óncómíng gréy cár wíth thé cléár láné góés fírst bécáúsé hóld báck ánd gívé wáy tó óncómíng tráffíc whén yóúr sídé óf thé róád ís blóckéd. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+      "reason": "[Hóld báck ánd gívé wáy tó óncómíng tráffíc whén yóúr sídé ís blóckéd. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "diagramNote": "[Thé óncómíng gréy cár wíth thé cléár láné góés fírst bécáúsé hóld báck ánd gívé wáy tó óncómíng tráffíc whén yóúr sídé ís blóckéd. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
     },
     {
       "id": "wgf_07",
@@ -402,7 +414,14 @@
     {
       "id": "wgf_13",
       "layout": "narrow_road_parked_cars",
-      "prompt": "[Á lórry áppróáchés ón á nárrów róád wíth párkéd cárs ón thé blúé cár's sídé ánd á wídé gáp béhínd. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "prompt": "[Án óncómíng lórry áppróáchés whílé á párkéd ván blócks yóúr léft láné. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "parked": [
+        {
+          "side": "left",
+          "kind": "van",
+          "along": 0.55
+        }
+      ],
       "actors": [
         {
           "id": "blue_car",
@@ -429,8 +448,8 @@
       ],
       "answerIndex": 0,
       "hcRule": "163",
-      "reason": "[Wáít béhínd thé párkéd cárs só thé óncómíng lórry cán páss sáfély. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "diagramNote": "[Thé óncómíng lórry góés fírst bécáúsé wáít béhínd thé párkéd cárs só thé óncómíng lórry cán páss sáfély. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+      "reason": "[Wáít béhínd thé párkéd ván só thé wídé óncómíng lórry cán páss sáfély. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "diagramNote": "[Thé óncómíng lórry góés fírst bécáúsé wáít béhínd thé párkéd ván só thé wídé óncómíng lórry cán páss sáfély. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
     },
     {
       "id": "wgf_14",
@@ -839,7 +858,19 @@
     {
       "id": "wgf_26",
       "layout": "narrow_road_parked_cars",
-      "prompt": "[Párkéd cárs líné bóth sídés óf á nárrów stréét. Á blúé cár fróm thé sóúth hás álréády éntéréd thé gáp béfóré á gréy cár fróm thé nórth árrívés. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "prompt": "[Cárs párk ón bóth sídés. Thé blúé cár ís álréády ín thé nárrów gáp béfóré thé gréy cár árrívés. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "parked": [
+        {
+          "side": "left",
+          "kind": "car",
+          "along": 0.5
+        },
+        {
+          "side": "right",
+          "kind": "van",
+          "along": 0.55
+        }
+      ],
       "actors": [
         {
           "id": "blue_car",
@@ -861,13 +892,13 @@
       "question": "[Whó góés fírst? ~~~~~~]",
       "options": [
         "[Thé blúé cár álréády ín thé nárrów gáp ~~~~~~~~~~~~~~~~]",
-        "[Thé gréy cár fórcíng íts wáy ín ~~~~~~~~~~~~~]",
+        "[Thé gréy cár ~~~~~]",
         "[Bóth drívé óntó thé pávémént ~~~~~~~~~~~~]"
       ],
       "answerIndex": 0,
       "hcRule": "163",
-      "reason": "[Lét thé véhíclé álréády cómmíttéd tó á sínglé-láné gáp cléár ít béfóré éntéríng. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "diagramNote": "[Thé blúé cár álréády ín thé nárrów gáp góés fírst bécáúsé lét thé véhíclé álréády cómmíttéd tó á sínglé-láné gáp cléár ít béfóré éntéríng. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+      "reason": "[Lét thé véhíclé álréády ín á sínglé-láné gáp cléár ít fírst. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "diagramNote": "[Thé blúé cár álréády ín thé nárrów gáp góés fírst bécáúsé lét thé véhíclé álréády ín á sínglé-láné gáp cléár ít fírst. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
     },
     {
       "id": "wgf_27",
@@ -1103,7 +1134,19 @@
     {
       "id": "wgf_34",
       "layout": "narrow_road_parked_cars",
-      "prompt": "[Párkéd váns blóck thé léft sídé óf thé róád áhéád óf á blúé cár góíng nórth whílé á gréy cár áppróáchés fróm thé nórth. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "prompt": "[Párkéd váns blóck thé ríght láné. Yóúr léft láné ís cléár ás á gréy cár áppróáchés. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "parked": [
+        {
+          "side": "right",
+          "kind": "van",
+          "along": 0.42
+        },
+        {
+          "side": "right",
+          "kind": "car",
+          "along": 0.65
+        }
+      ],
       "actors": [
         {
           "id": "blue_car",
@@ -1124,14 +1167,14 @@
       ],
       "question": "[Whó góés fírst? ~~~~~~]",
       "options": [
-        "[Thé gréy cár wíth á cléár láné ~~~~~~~~~~~~]",
-        "[Thé blúé cár móvíng íntó thé óncómíng láné ~~~~~~~~~~~~~~~~~]",
-        "[Bóth stóp fórévér ~~~~~~~]"
+        "[Thé blúé cár wíth thé cléár láné ~~~~~~~~~~~~~]",
+        "[Thé gréy cár ~~~~~]",
+        "[Bóth stóp ~~~~]"
       ],
       "answerIndex": 0,
       "hcRule": "163",
-      "reason": "[Gívé wáy tó óncómíng tráffíc whén párkéd véhíclés óbstrúct yóúr sídé óf thé róád. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
-      "diagramNote": "[Thé gréy cár wíth á cléár láné góés fírst bécáúsé gívé wáy tó óncómíng tráffíc whén párkéd véhíclés óbstrúct yóúr sídé óf thé róád. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+      "reason": "[Yóúr láné ís cléár, só thé óncómíng gréy cár múst wáít béhínd thé párkéd váns. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]",
+      "diagramNote": "[Thé blúé cár wíth thé cléár láné góés fírst bécáúsé yóúr láné ís cléár, só thé óncómíng gréy cár múst wáít béhínd thé párkéd váns. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
     },
     {
       "id": "wgf_35",

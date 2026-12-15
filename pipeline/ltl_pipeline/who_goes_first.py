@@ -97,16 +97,20 @@ PUZZLES: list[dict[str, Any]] = [
     {
         "id": "wgf_06",
         "layout": "narrow_road_parked_cars",
-        "prompt": "Parked cars block the blue car's left lane while an oncoming grey car has a clear lane.",
+        "prompt": "Parked cars block your left lane while an oncoming grey car has a clear lane.",
+        "parked": [
+            {"side": "left", "kind": "car", "along": 0.42},
+            {"side": "left", "kind": "car", "along": 0.65},
+        ],
         "actors": [
             {"id": "blue_car", "type": "car", "arm": "south", "lane": "left", "travel": "ahead", "signal": "none"},
             {"id": "grey_car", "type": "car", "arm": "north", "lane": "left", "travel": "ahead", "signal": "none"},
         ],
         "question": "Who goes first?",
-        "options": ["The oncoming grey car with the clear lane", "The blue car moving out around parked cars", "Both squeeze past together"],
+        "options": ["The oncoming grey car with the clear lane", "The blue car", "Both squeeze past together"],
         "answerIndex": 0,
         "hcRule": "163",
-        "reason": "Hold back and give way to oncoming traffic when your side of the road is blocked.",
+        "reason": "Hold back and give way to oncoming traffic when your side is blocked.",
     },
     {
         "id": "wgf_07",
@@ -195,7 +199,10 @@ PUZZLES: list[dict[str, Any]] = [
     {
         "id": "wgf_13",
         "layout": "narrow_road_parked_cars",
-        "prompt": "A lorry approaches on a narrow road with parked cars on the blue car's side and a wide gap behind.",
+        "prompt": "An oncoming lorry approaches while a parked van blocks your left lane.",
+        "parked": [
+            {"side": "left", "kind": "van", "along": 0.55},
+        ],
         "actors": [
             {"id": "blue_car", "type": "car", "arm": "south", "lane": "left", "travel": "ahead", "signal": "none"},
             {"id": "lorry", "type": "lorry", "arm": "north", "lane": "left", "travel": "ahead", "signal": "none"},
@@ -204,7 +211,7 @@ PUZZLES: list[dict[str, Any]] = [
         "options": ["The oncoming lorry", "The blue car", "Both stop and leave the cars"],
         "answerIndex": 0,
         "hcRule": "163",
-        "reason": "Wait behind the parked cars so the oncoming lorry can pass safely.",
+        "reason": "Wait behind the parked van so the wide oncoming lorry can pass safely.",
     },
     {
         "id": "wgf_14",
@@ -378,16 +385,20 @@ PUZZLES: list[dict[str, Any]] = [
     {
         "id": "wgf_26",
         "layout": "narrow_road_parked_cars",
-        "prompt": "Parked cars line both sides of a narrow street. A blue car from the south has already entered the gap before a grey car from the north arrives.",
+        "prompt": "Cars park on both sides. The blue car is already in the narrow gap before the grey car arrives.",
+        "parked": [
+            {"side": "left", "kind": "car", "along": 0.50},
+            {"side": "right", "kind": "van", "along": 0.55},
+        ],
         "actors": [
             {"id": "blue_car", "type": "car", "arm": "south", "lane": "middle", "travel": "ahead", "signal": "none"},
             {"id": "grey_car", "type": "car", "arm": "north", "lane": "left", "travel": "ahead", "signal": "none"},
         ],
         "question": "Who goes first?",
-        "options": ["The blue car already in the narrow gap", "The grey car forcing its way in", "Both drive onto the pavement"],
+        "options": ["The blue car already in the narrow gap", "The grey car", "Both drive onto the pavement"],
         "answerIndex": 0,
         "hcRule": "163",
-        "reason": "Let the vehicle already committed to a single-lane gap clear it before entering.",
+        "reason": "Let the vehicle already in a single-lane gap clear it first.",
     },
     {
         "id": "wgf_27",
@@ -490,16 +501,20 @@ PUZZLES: list[dict[str, Any]] = [
     {
         "id": "wgf_34",
         "layout": "narrow_road_parked_cars",
-        "prompt": "Parked vans block the left side of the road ahead of a blue car going north while a grey car approaches from the north.",
+        "prompt": "Parked vans block the right lane. Your left lane is clear as a grey car approaches.",
+        "parked": [
+            {"side": "right", "kind": "van", "along": 0.42},
+            {"side": "right", "kind": "car", "along": 0.65},
+        ],
         "actors": [
             {"id": "blue_car", "type": "car", "arm": "south", "lane": "left", "travel": "ahead", "signal": "none"},
             {"id": "grey_car", "type": "car", "arm": "north", "lane": "left", "travel": "ahead", "signal": "none"},
         ],
         "question": "Who goes first?",
-        "options": ["The grey car with a clear lane", "The blue car moving into the oncoming lane", "Both stop forever"],
+        "options": ["The blue car with the clear lane", "The grey car", "Both stop"],
         "answerIndex": 0,
         "hcRule": "163",
-        "reason": "Give way to oncoming traffic when parked vehicles obstruct your side of the road.",
+        "reason": "Your lane is clear, so the oncoming grey car must wait behind the parked vans.",
     },
     {
         "id": "wgf_35",
