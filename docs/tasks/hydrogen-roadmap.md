@@ -1095,6 +1095,17 @@ The game now practises from `content/quizzes/gb/pool.json` by category. The old 
 - [x] R115.3 **Daily plan content.** The "Today" screen suggests the next lesson, a quiz and a hazard clip. Write 30 short "daily plan" cards (title, one line, which game section it opens) so a returning player sees a different plan each day, keyed by the player's weakest category or rule; list the keys under "Requests from Hydrogen (to Claude)".
 - [x] R115.4 **Wrap-up.** `ruff`, `pytest`, `dotnet test core/LToLocal.Core.slnx` green; PR titled `Hydrogen R115:`; merge it yourself.
 
+
+### Round R116 - wording sweep and lesson quality (Claude, 2026-12-14; start after R115)
+
+Found on the emulator: the first lesson 0 quiz question reads "What is the national speed limit for a car. In a built-up area with street lights, unless signed otherwise?" (a full stop where a comma belongs). Questions built by joining parts of text may have more of these.
+
+- [ ] R116.1 **Punctuation and grammar sweep.** Read every question stem, option, hint and explanation in `pool.json`, the 61 lesson quizzes, the 20 mock tests and the sign study quizzes. Fix: a full stop in the middle of a question sentence, a question that does not end in a question mark (or is not a clear instruction), doubled words, stray spaces, lower-case starts, option text that starts with a capital where the others do not, and "Yes/No" options on questions that are not yes/no questions. Add a pipeline test that fails on a stem with ". " followed by a capital letter before the final "?". Report counts in `docs/specs/wording-sweep.md`.
+- [ ] R116.2 **Lesson quiz fit.** For lessons 0 to 10 check each of the 3 quiz questions is answerable from THAT lesson's learn card (lesson 0 now teaches speed limits: its quiz has an indicator question and a steering question in other lessons; make sure each lesson's quiz matches its own card). Fix by swapping in better pool questions or editing the card.
+- [ ] R116.3 **Learn-card readability.** Read all 61 learn cards aloud in your head as a new learner: any card over 70 words, any sentence over 15 words, or any term used without being explained (MSM, ASL, box junction, give way). Shorten and add a one-line plain definition where needed (`en` and `en-XA`). List the changes in `docs/specs/lesson-text-audit.md`.
+- [ ] R116.4 **Skipped fixtures that need Claude.** From your R115.1 report, list the rules that are not implemented or disagree with the fixtures in one table in the roadmap "Requests from Hydrogen (to Claude)" with rule id, expected behaviour, and the fixture file, ordered by how often a learner meets the rule (most common first). Claude will implement them in that order.
+- [ ] R116.5 **Wrap-up.** `ruff`, `pytest`, `dotnet test core/LToLocal.Core.slnx` green; PR titled `Hydrogen R116:`; merge it yourself.
+
 ---
 
 ## Requests from Claude
