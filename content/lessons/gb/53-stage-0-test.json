@@ -11,7 +11,7 @@
   "freeTier": false,
   "learnCard": {
     "blocks": [
-      "Drive a five-minute check covering only Stage 0 rules.",
+      "Drive a five-minute check; Stage 0 drives check only your speed.",
       "Answer ten theory questions from this stage after your drive.",
       "Pass with at most three minor faults and zero serious faults."
     ],
@@ -38,12 +38,7 @@
       "anchor": "start",
       "goal": "Complete the five-minute Stage 0 check drive smoothly.",
       "rulesJudged": [
-        "GB.SPD.OVER_LIMIT",
-        "GB.POS.KEEP_LEFT",
-        "GB.POS.DUAL_KEEP_LEFT",
-        "GB.OBS.MOVE_OFF_CHECKS",
-        "GB.OBS.MSM",
-        "GB.SIG.TIMELY"
+        "GB.SPD.OVER_LIMIT"
       ],
       "variations": {
         "trafficDensity": [
@@ -65,12 +60,7 @@
       "anchor": "start",
       "goal": "Repeat the Stage 0 check drive in busier traffic.",
       "rulesJudged": [
-        "GB.SPD.OVER_LIMIT",
-        "GB.POS.KEEP_LEFT",
-        "GB.POS.DUAL_KEEP_LEFT",
-        "GB.OBS.MOVE_OFF_CHECKS",
-        "GB.OBS.MSM",
-        "GB.SIG.TIMELY"
+        "GB.SPD.OVER_LIMIT"
       ],
       "variations": {
         "trafficDensity": [
