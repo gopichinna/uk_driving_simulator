@@ -132,6 +132,9 @@ namespace LToLocal.Game
                 _peds.Step(0.02, _traffic, away);
                 _traffic.Step(0.02, away, t);
             }
+            var st = StartState;
+            _traffic.RemoveNear(new Vec2(st.X, st.Z), 45);   // nobody driving in on top of the start (it could run into you before you move)
+            _peds.RemoveNear(new Vec2(st.X, st.Z), CrashCheck.StartClearM);
             _time = 45;
             Snapshot();
         }
@@ -295,9 +298,10 @@ namespace LToLocal.Game
             {
                 var lane = g.Graph.Segments[major];
                 double v = lane.SpeedLimitMph / 2.236936 * 0.9;
-                _traffic.Add(major, System.Math.Max(0, lane.Length - v * gapS), v);
+                double at = System.Math.Max(0, lane.Length - v * gapS);
+                if (!NearStart(lane, at)) _traffic.Add(major, at, v);
             }
-            else _traffic.Add(minor, System.Math.Max(0, minorLane.Length - 4), 0);
+            else if (!NearStart(minorLane, System.Math.Max(0, minorLane.Length - 4))) _traffic.Add(minor, System.Math.Max(0, minorLane.Length - 4), 0);   // (never put a car within 25 m of where the player started)
         }
 
         /// <summary>A car parked half on the pavement (so traffic can pass) at an anchor, offset along the lane.</summary>
@@ -305,7 +309,7 @@ namespace LToLocal.Game
         {
             if (!Geometry.Anchors.TryGetValue(anchor, out var a)) return;
             var lane = Geometry.Graph.Segments[a.segment];
-            var (p, h) = lane.Path.Sample(System.Math.Max(2, System.Math.Min(lane.Length - 2, a.s + offsetM)));
+            var (p, h) = lane.Path.Sample(ClearOfStart(lane, System.Math.Max(2, System.Math.Min(lane.Length - 2, a.s + offsetM)), lane.Length - 2));
             _parked.Add((ParkedIdOffset + _parked.Count, p + Vec2.FromHeading(h).LeftNormal * 2.4, h));
         }
 
@@ -313,7 +317,22 @@ namespace LToLocal.Game
         {
             if (!Geometry.Anchors.TryGetValue(anchor, out var a)) return;
             var lane = Geometry.Graph.Segments[a.segment];
-            _traffic.Add(a.segment, System.Math.Max(0, System.Math.Min(lane.Length - 1, a.s + offsetM)), speedMph / 2.236936, cyclist: true);
+            _traffic.Add(a.segment, ClearOfStart(lane, System.Math.Max(0, System.Math.Min(lane.Length - 1, a.s + offsetM)), lane.Length - 1), speedMph / 2.236936, cyclist: true);
+        }
+
+        private bool NearStart(LToLocal.Sim.Segment lane, double s)
+        {
+            var st = StartState;
+            return (lane.Path.Sample(s).pos - new Vec2(st.X, st.Z)).Length < CrashCheck.StartClearM;
+        }
+
+        /// <summary>Moves a place along a lane forward until it is at least 25 m from where the player starts (nothing appears on or beside the player's car).</summary>
+        private double ClearOfStart(LToLocal.Sim.Segment lane, double s, double maxS)
+        {
+            var st = StartState;
+            var start = new Vec2(st.X, st.Z);
+            while (s < maxS && (lane.Path.Sample(s).Item1 - start).Length < CrashCheck.StartClearM) s += 1;
+            return s;
         }
 
         /// <summary>Shifts the signal clock so the lights facing the player have just turned amber.</summary>

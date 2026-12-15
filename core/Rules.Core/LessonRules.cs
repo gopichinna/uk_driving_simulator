@@ -13,6 +13,19 @@ namespace LToLocal.Rules
         public static bool CanContinue(ScenarioResult result, LessonDef.ScenarioRef? scenario) =>
             scenario != null && result.Passed(scenario);
 
+        /// <summary>
+        /// The note shown when a lesson drive is stopped by a fault: "The drive stopped because of a dangerous fault: ..." (or "serious"),
+        /// or "The drive stopped: ..." after a collision. A leading "Serious: " or "Dangerous: " on the message is dropped so the words are not doubled.
+        /// </summary>
+        public static string DriveStoppedNote(RuleEvent e)
+        {
+            string msg = (e.Message ?? "").Trim();
+            foreach (var prefix in new[] { "Serious:", "Dangerous:" })
+                if (msg.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)) { msg = msg.Substring(prefix.Length).TrimStart(); break; }
+            if (e.RuleId.EndsWith("CRASH.COLLISION", StringComparison.Ordinal)) return "The drive stopped: " + msg;
+            return (e.Severity == Severity.Dangerous ? "The drive stopped because of a dangerous fault: " : "The drive stopped because of a serious fault: ") + msg;
+        }
+
         /// <summary>One plain sentence on what the player still needs for the next star (empty at 3 stars).</summary>
         public static string NextStarHint(LessonDef lesson, IReadOnlyList<ScenarioResult> results, bool quizAllCorrect)
         {

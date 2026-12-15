@@ -177,7 +177,7 @@ namespace LToLocal.Game
             foreach (var e in LessonRules.JudgedEvents(events, LessonSession.Lesson, LessonSession.CurrentRef))
                 if (e.Outcome == RuleOutcome.Violation && (e.Severity == Severity.Serious || e.Severity == Severity.Dangerous))
                 {
-                    EndScenario(false, Ui.Get("lessons.drive_stopped_fault", "The drive stopped because of a serious fault: ") + e.Message);
+                    EndScenario(false, LessonRules.DriveStoppedNote(e));
                     return true;
                 }
             return false;

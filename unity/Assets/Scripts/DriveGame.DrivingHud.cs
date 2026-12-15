@@ -77,12 +77,6 @@ namespace LToLocal.Game
             if (HudButton(new Rect(W * 0.015f, y, b * 1.2f, b), "home")) OpenHome();
             GUI.Label(new Rect(W * 0.015f + b * 1.2f + gap * 1.5f, 0, W * 0.2f, bh), "L to Local", _hudTitle);
 
-            string name = DrivingModeName();
-            float pw = Mathf.Min(W * 0.2f, _hudPill.CalcSize(new GUIContent(name)).x + b * 1.6f);
-            var pill = new Rect(W * 0.37f, y, pw, b);
-            HudGlassPic(pill, 0.5f);
-            KitIcon(new Rect(pill.x + b * 0.32f, pill.y + b * 0.22f, b * 0.56f, b * 0.56f), "wheel", Color.white);
-            GUI.Label(new Rect(pill.x + b * 1.0f, pill.y, pill.width - b * 1.1f, pill.height), name, _hudPill);
             float x = W - W * 0.015f - b;
             if (HudButton(new Rect(x, y, b, b), "gear")) OpenSettings();
             x -= b + gap;
@@ -112,6 +106,26 @@ namespace LToLocal.Game
             }
             else _mapPickerOpen = false;
             _pickerAnchor = loc;
+
+            // The lesson or mode chip: sized from the measured title, in the free space between the home button's name and the map chip.
+            // A long title widens the chip, then shrinks the font a step at a time; it is never cut off.
+            string name = DrivingModeName();
+            float freeL = W * 0.015f + b * 1.2f + gap * 1.5f + _hudTitle.CalcSize(new GUIContent("L to Local")).x + gap * 3f, freeR = loc.x - gap * 2f;
+            float avail = Mathf.Max(b * 3f, freeR - freeL);
+            var pillStyle = new GUIStyle(_hudPill);
+            int baseFont = pillStyle.fontSize;
+            float need = pillStyle.CalcSize(new GUIContent(name)).x + b * 1.6f + 2f;
+            for (int step = 1; step <= 4 && need > avail; step++)
+            {
+                pillStyle.fontSize = Mathf.Max(8, Mathf.RoundToInt(baseFont * (1f - 0.075f * step)));
+                need = pillStyle.CalcSize(new GUIContent(name)).x + b * 1.6f + 2f;
+            }
+            float pw = Mathf.Min(need, avail);
+            float px = Mathf.Clamp(W * 0.37f, freeL, Mathf.Max(freeL, freeR - pw));
+            var pill = new Rect(px, y, pw, b);
+            HudGlassPic(pill, 0.5f);
+            KitIcon(new Rect(pill.x + b * 0.32f, pill.y + b * 0.22f, b * 0.56f, b * 0.56f), "wheel", Color.white);
+            GUI.Label(new Rect(pill.x + b * 1.0f, pill.y, pill.width - b * 1.1f, pill.height), name, pillStyle);
             TouchControls.HudBarRect = new Rect(0, 0, W, bh);
 
             if (_menuOpen)
@@ -315,6 +329,7 @@ namespace LToLocal.Game
                     var toThem = u.Position - me;
                     bool behind = toThem.X * System.Math.Sin(_curr.Heading) + toThem.Z * System.Math.Cos(_curr.Heading) < 0;
                     if (behind && _curr.SpeedMps < 1.0 && !_reverse) continue;   // (but reversing into someone is your fault)
+                    if (CrashCheck.IsSeparating(me, _curr.Heading, _reverse ? -_curr.SpeedMps : _curr.SpeedMps, u.Position, u.Heading, u.SpeedMps)) continue;   // they are driving away from you: you were passed or left behind, not hit
                     what = u.IsCyclist ? "cyclist" : "vehicle"; return true;
                 }
             }

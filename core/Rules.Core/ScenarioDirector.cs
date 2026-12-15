@@ -96,11 +96,11 @@ namespace LToLocal.Rules
                 switch (e.Type)
                 {
                     case "traffic_density": world.SetTrafficDensity(e.Num("value", 0.5)); _fired[i] = true; break;
-                    case "parked_car": world.ParkedCar(e.Str("anchor"), e.Num("offsetM")); _fired[i] = true; break;
-                    case "cyclist_ahead": world.CyclistAhead(e.Str("anchor"), e.Num("offsetM", 40), e.Num("speedMph", 12)); _fired[i] = true; break;
+                    case "parked_car": world.ParkedCar(e.Str("anchor"), ClearOfStart(world, e.Str("anchor"), e.Num("offsetM"))); _fired[i] = true; break;
+                    case "cyclist_ahead": world.CyclistAhead(e.Str("anchor"), ClearOfStart(world, e.Str("anchor"), e.Num("offsetM", 40)), e.Num("speedMph", 12)); _fired[i] = true; break;
                     case "take_exit": RequiredExit = (int)e.Num("exitNumber", 1); _fired[i] = true; break;
                     case "breakdown": _breakdownAtM = e.Num("atM", 200); _fired[i] = true; break;
-                    case "slow_vehicle_ahead": world.SlowVehicleAhead((int)e.Num("lane"), e.Num("speedMph", 50), e.Num("offsetM", 120), player); _fired[i] = true; break;
+                    case "slow_vehicle_ahead": world.SlowVehicleAhead((int)e.Num("lane"), e.Num("speedMph", 50), Math.Max(CrashCheckClearM, e.Num("offsetM", 120)), player); _fired[i] = true; break;
                     case "conditions":
                         TimeOfDay = e.Str("timeOfDay") is { Length: > 0 } tod ? tod : "day";
                         Weather = e.Str("weather") is { Length: > 0 } w ? w : "clear";
@@ -198,6 +198,8 @@ namespace LToLocal.Rules
             {
                 // A drive where the car never really moved has nothing to judge: do not call it done (and "well driven") because the clock ran out.
                 bool drove = IsIndependentDriving || _travelled >= 20;
+                // A drive that ends at a marked finish point and ran out of time before reaching it is not passed.
+                if (HasFinishPoint && !IsIndependentDriving) { Finish(false, "You ran out of time before the finish. Try again and keep moving."); return; }
                 Finish(drove, IsIndependentDriving ? "" : drove ? "Time is up for this drive." : "The car hardly moved, so there was nothing to judge. Try again and drive along the road.");
             }
         }
@@ -224,6 +226,21 @@ namespace LToLocal.Rules
                 return need < 20 ? Math.Max(0, away - 20) : Math.Max(0, need - away);
             }
             return null;
+        }
+
+        private const double CrashCheckClearM = CrashCheck.StartClearM;
+
+        /// <summary>
+        /// Moves an offset (metres along the anchor's heading) forward until the actor it places is at least
+        /// <see cref="CrashCheck.StartClearM"/> from where the player starts, so nothing appears on or beside the player's car.
+        /// </summary>
+        public double ClearOfStart(IScenarioWorld world, string anchor, double offsetM)
+        {
+            if (!world.TryLocate(anchor, out var pos, out double heading)) return offsetM;
+            var dir = Vec2.FromHeading(heading);
+            double off = offsetM;
+            for (int i = 0; i < 200 && (pos + dir * off - _startPos).Length < CrashCheckClearM; i++) off += 1;
+            return off;
         }
 
         private static bool Within(IScenarioWorld world, string name, Vec2 p, double m) =>

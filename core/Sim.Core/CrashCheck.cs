@@ -7,6 +7,24 @@ namespace LToLocal.Sim
     {
         public const double CarLengthM = 4.2, CarWidthM = 1.8;
 
+        /// <summary>Nothing may be placed (or left) within this distance of where a drive starts.</summary>
+        public const double StartClearM = 25;
+        /// <summary>The first seconds of a drive: contacts are not counted as crashes (the world is still settling).</summary>
+        public const double StartGraceS = 1.5;
+
+        /// <summary>
+        /// Is the other road user moving away from the player (so a touching box is the player being passed or left behind, not a crash)?
+        /// Speeds are along each heading (the player's is negative when reversing); <paramref name="minRateMps"/> is how fast the gap must be opening.
+        /// </summary>
+        public static bool IsSeparating(Vec2 me, double myHeading, double mySpeedMps, Vec2 them, double theirHeading, double theirSpeedMps, double minRateMps = 0.5)
+        {
+            var d = them - me;
+            double len = d.Length;
+            if (len < 1e-6) return false;
+            var rel = Vec2.FromHeading(theirHeading) * theirSpeedMps - Vec2.FromHeading(myHeading) * mySpeedMps;
+            return rel.Dot(d) / len > minRateMps;
+        }
+
         /// <summary>Do two rectangles (centre, heading as in <see cref="CarState"/>, length along the heading, width across) overlap?</summary>
         public static bool BoxesOverlap(Vec2 ap, double ah, double al, double aw, Vec2 bp, double bh, double bl, double bw)
         {

@@ -199,6 +199,9 @@ namespace LToLocal.Sim
         public IReadOnlyList<TwoLaneCar> Cars => _cars;
         public void Reset() => _cars.Clear();
 
+        /// <summary>Takes away every vehicle within <paramref name="radiusM"/> of a point (the start of a drive).</summary>
+        public void RemoveNear(Vec2 centre, double radiusM) => _cars.RemoveAll(c => (c.Position - centre).Length < radiusM);
+
         public TwoLaneCar AddOnEntry(int arm, int lane, int exitArm, double s, double speed, bool cyclist = false)
         {
             var c = NewCar(arm, lane, exitArm, cyclist);
@@ -568,7 +571,7 @@ namespace LToLocal.Sim
             foreach (var o in _cars)
                 if (o.Segment == TwoLaneSegment.Entry && o.EntryArm == arm && o.EntryLane == lane && o.S < 20) return;
             var (start, _) = _g.Entry[arm, lane].Sample(0);
-            if ((start - pp).Length < 25) return;
+            if ((start - pp).Length < 40) return;
 
             AddOnEntry(arm, lane, (arm + exitNo) % _g.ArmCount, 0, cyclist ? _p.CyclistSpeedMps : _p.ApproachSpeedMps, cyclist);
         }

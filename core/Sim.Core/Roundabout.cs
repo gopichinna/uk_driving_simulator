@@ -172,6 +172,9 @@ namespace LToLocal.Sim
             _cars.Clear();
         }
 
+        /// <summary>Takes away every vehicle within <paramref name="radiusM"/> of a point (the start of a drive, so nothing overlaps or is on top of the player).</summary>
+        public void RemoveNear(Vec2 centre, double radiusM) => _cars.RemoveAll(c => (c.Position - centre).Length < radiusM);
+
         public RoundaboutCar AddCar(int entryArm, int exitArm, RoundaboutSegment segment, double s, double speed, bool isCyclist = false)
         {
             var c = new RoundaboutCar
@@ -478,7 +481,7 @@ namespace LToLocal.Sim
             foreach (var o in _cars)
                 if (o.Segment == RoundaboutSegment.Entry && o.EntryArm == arm && o.S < 20) return;
             var (start, _) = _g.Entry[arm].Sample(0);
-            if ((start - playerPos).Length < 25) return;
+            if ((start - playerPos).Length < 40) return;   // an entry starts 25 m behind the player's start: wait until the player has moved on
 
             double r = _rng.NextDouble();
             int exitNo = r < _p.ExitWeights[0] ? 1 : r < _p.ExitWeights[0] + _p.ExitWeights[1] ? 2 : 3;

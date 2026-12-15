@@ -49,6 +49,8 @@ namespace LToLocal.Game
             _rule.Reset();
             var away = new CarState { X = 1000, Z = 1000 };
             for (int i = 0; i < 50 * 40; i++) _traffic.Step(0.02, away);
+            var st = StartState;
+            _traffic.RemoveNear(new Vec2(st.X, st.Z), 45);   // nobody on or arriving at the player's start (a car there ended drive 1 within seconds)
             Snapshot();
         }
 

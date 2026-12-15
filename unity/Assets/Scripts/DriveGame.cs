@@ -66,6 +66,7 @@ namespace LToLocal.Game
         private GameObject _interior;
         private GUIStyle _hudStyle, _signStyle, _buttonStyle, _titleStyle;
         private float _titleUntil, _nextRoadMessage, _crashUntil, _offRoadTime;
+        private double _driveStartSim;   // sim time when this drive began: contacts in the first 1.5 s are not crashes (CrashCheck.StartGraceS)
         private string _crashWhat = "";
         private bool _reverse, _bodyHidden;
         private float _groundY;
@@ -129,6 +130,7 @@ namespace LToLocal.Game
             _emergencyStopRule.Reset();
             _course.ResetCourse();
             _reverse = false; _crashUntil = 0;
+            _driveStartSim = _clock.SimTime;
             if (feedback != null) feedback.ResetTally();
             _chasePos = Vector3.zero;
             _titleUntil = Time.time + 2.2f;
@@ -182,7 +184,7 @@ namespace LToLocal.Game
                 _zoneChangeRule.OnFrame(frame, _course.SpeedLimitMph(_curr), _events);
                 _signalCancelRule.OnFrame(frame, _events);
                 _course.GetRoadUsers(_roadUsers);
-                if (Time.time >= _crashUntil && HitSomething(out string hit))
+                if (Time.time >= _crashUntil && _clock.SimTime - _driveStartSim >= CrashCheck.StartGraceS && HitSomething(out string hit))
                 {
                     _curr = _prev; _curr.SpeedMps = 0;                  // nothing passes through: the car stops where it was
                     if (!FunMode)
@@ -196,6 +198,13 @@ namespace LToLocal.Game
                 (_raining ? _wetGapRule : _gapRule).OnFrame(frame, _roadUsers, _events);
                 _emergencyStopRule.OnFrame(frame, _events);
                 if (FunMode) _events.Clear();   // fun drive: no rules, no faults
+                if (_director != null && LessonSession.Lesson != null && _events.Count > 0)
+                {
+                    // In a lesson drive only the faults the lesson judges count and are announced (stage 0 judges speed only), so the live tally agrees with the result.
+                    var judged = LessonRules.JudgedEvents(_events, LessonSession.Lesson, LessonSession.CurrentRef);
+                    _events.Clear();
+                    _events.AddRange(judged);
+                }
                 if (_course is WolverhamptonCourse wsc) { var sid = wsc.TakeSpottedSign(); if (sid != null) ShowSignToast(sid); }
                 if (_course is WolverhamptonCourse wc) { var cp = wc.TakeFreshCoachPrompt(); if (cp != null && cp.VoiceKey != "voice.coach.junction" && cp.Id != "coach.junction" && PlayerPrefs.GetInt("coach_level", 2) == 2) PlayVoiceKey(cp.VoiceKey); }   // no voice for "junction ahead": it repeated at every junction
                 if (feedback != null) foreach (var e in _events) feedback.Push(e);
@@ -370,7 +379,12 @@ namespace LToLocal.Game
             {
                 var old = GUI.color;
                 GUI.color = new Color(1f, 0.78f, 0.2f, 0.95f);
-                GUI.Box(new Rect(W * 0.5f - W * 0.22f, H * 0.64f, W * 0.44f, H * 0.06f), hint, _buttonStyle);
+                // Sized from the measured text (the coach's longer lines wrap onto two or three lines): it grows upward from its base and never cuts a line off.
+                var hintStyle = new GUIStyle(_buttonStyle) { wordWrap = true, clipping = TextClipping.Clip };
+                float hintW = W * 0.44f;
+                float hintTextH = FitText(hintStyle, hint, hintW - hintStyle.padding.horizontal - H * 0.02f, H * 0.2f);
+                float hintH = Mathf.Max(H * 0.06f, hintTextH + hintStyle.padding.vertical + H * 0.02f);
+                GUI.Box(new Rect(W * 0.5f - hintW / 2f, H * 0.70f - hintH, hintW, hintH), hint, hintStyle);
                 GUI.color = old;
             }
             if (ShowCockpit) DrawCluster(W, H); else DrawSpeedPanel(W, H);

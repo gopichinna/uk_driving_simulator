@@ -629,6 +629,9 @@ namespace LToLocal.Sim
 
         public void Reset() => _peds.Clear();
 
+        /// <summary>Takes away every person within <paramref name="radiusM"/> of a point (the start of a drive).</summary>
+        public void RemoveNear(Vec2 centre, double radiusM) => _peds.RemoveAll(p => (p.Position - centre).Length < radiusM);
+
         public bool OnCrossing(int crossing)
         {
             foreach (var p in _peds) if (p.State == PedState.Crossing && p.Crossing == crossing) return true;

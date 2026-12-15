@@ -318,6 +318,7 @@ namespace LToLocal.Game
                     if (t.name == "RedX" || t.name == "Limit") t.gameObject.SetActive(false);
             var start = StartState;
             for (int i = 0; i < 50 * 20; i++) { _peds?.Step(0.02, _traffic, start); _traffic.Step(0.02, start, i * 0.02); }
+            _peds?.RemoveNear(new Vec2(start.X, start.Z), CrashCheck.StartClearM);
             _traffic.RemoveNear(new Vec2(start.X, start.Z), 45);   // nobody still driving in on top of the start (it could run into you before you move)
             _time = 20;
             UpdateLights();
