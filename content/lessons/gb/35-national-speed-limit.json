@@ -7,9 +7,9 @@
   "freeTier": false,
   "learnCard": {
     "blocks": [
-      "A white circle with a black diagonal stripe means the national speed limit applies.",
-      "For cars, the national limit is 60 mph on two-way roads.",
-      "On divided roads and motorways, the national limit for cars is 70 mph."
+      "National speed limit means 60 mph on single carriageways and 70 mph on dual roads.",
+      "Always follow lower posted signs. This map uses 50 mph rural and 40 mph dual limits.",
+      "Remember a national limit is a maximum, not a target around bends."
     ],
     "ruleIds": [
       "GB.SPD.OVER_LIMIT",
@@ -29,7 +29,7 @@
       "id": "s5_35_nsl_single",
       "course": "rural_practice",
       "anchor": "start",
-      "goal": "Drive safely within the 60 mph two-way road national limit.",
+      "goal": "Follow the 50 mph rural limit and slow for sharp bends ahead.",
       "rulesJudged": [
         "GB.SPD.OVER_LIMIT",
         "GB.POS.KEEP_LEFT"
@@ -52,7 +52,7 @@
       "id": "s5_35_nsl_dual_car",
       "course": "dual_carriageway",
       "anchor": "start",
-      "goal": "Keep left on the divided road and obey the 70 mph car limit.",
+      "goal": "Drive within the 40 mph dual-road limit and keep left when clear.",
       "rulesJudged": [
         "GB.SPD.OVER_LIMIT",
         "GB.POS.KEEP_LEFT",

@@ -141,7 +141,7 @@
             "additionalProperties": false,
             "properties": {
               "type": { "const": "finish_after_s" },
-              "seconds": { "type": "number", "minimum": 10, "maximum": 180 }
+              "seconds": { "type": "number", "minimum": 10, "maximum": 1200 }
             }
           },
           {
