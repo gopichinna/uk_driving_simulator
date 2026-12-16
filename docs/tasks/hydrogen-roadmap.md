@@ -1142,6 +1142,19 @@ The owner found the Toucan and Pegasus crossing pictures swapped (the toucan fil
 - [x] R119.7 **Wrap-up.** `ruff`, `pytest`, `dotnet test core/LToLocal.Core.slnx` green; PR titled `Hydrogen R119:`; merge it yourself.
 
 
+### Round R120 - "Get started" pages for every hub (Claude, 2026-12-15; owner asked for the same card as Highway Code "Get started")
+
+The Highway Code hub has a "Get started" page (left sidebar with tabs, right panel with icon, heading and text sections; data in `content/countries/gb/hc_hub.json`). The owner wants the same for Learn to Drive, Theory Test, Hazard perception and Road Signs. Claude built the screen; it reads `content/countries/gb/get_started.json`. A DRAFT of that file is on Claude's branch `claude/head-look-and-markings` (pull it first); you rewrite, verify and own the content.
+
+- [ ] R120.1 **Schema.** Add `schema/get_started.v0.schema.json` and a pipeline test for `content/countries/gb/get_started.json` (+ `en-XA`): `{"getStartedVersion":"0.1","categories":{"drive"|"theory"|"hazard"|"signs"|"highway_code":{"title","tabs":[{"id","title","icon","all"?,"sections":[{"icon","heading","body"}]}]}}}`. Allowed icon names are the ones in `unity/Assets/Scripts/UiArt.cs` Icon switch (list them in the schema). Limits: tab title at most 3 words, heading at most 6 words, body at most 40 words, B1 English, every sentence at most 15 words.
+- [ ] R120.2 **Learn to Drive.** Tabs: Overview, How lessons work (stages, 2 drives and a quiz, faults, stars 1 to 3, one lesson unlocks the next, Try again, a crash or serious fault ends the drive), Free drive, Mock driving test. Facts must match the game: read `docs/specs/lesson-stars.md`, `docs/specs/lesson-fail-rules.md` and the learn cards; no invented rules.
+- [ ] R120.3 **Theory Test.** Tabs: Overview, Practice (14 categories, instant answers, hints, flag), Mock tests (50 questions, 57 minutes, pass mark 43 of 50, answers at the end), Review and progress. Verify the real test facts on GOV.UK and record URL and date.
+- [ ] R120.4 **Hazard perception.** Tabs: Overview, How scoring works (0 to 5 per hazard, pass mark 44 of 75, early tapping, spam is penalised), Practise clips, Mock hazard test. Say clearly our clips are made for practice and are not the DVSA clips. Verify on GOV.UK.
+- [ ] R120.5 **Road Signs.** Tabs: Overview (groups of signs: regulatory, warning, information), Study path (12 groups in order), Look-alike signs, Sign drives. Short and concrete.
+- [ ] R120.6 **Highway Code.** Move the existing `hc_hub.json` getStarted content into the same schema (keep `hc_hub.json` working) and give the Key terms tab 6 to 8 plain-English definitions (MUST, SHOULD, give way, nearside and offside, carriageway, junction, hazard, dual carriageway), checked on GOV.UK.
+- [ ] R120.7 **Wrap-up.** `ruff`, `pytest`, `dotnet test core/LToLocal.Core.slnx` green; PR titled `Hydrogen R120:`; merge it yourself. If Claude's draft file conflicts, keep yours.
+
+
 ### Round R121 - content problems from the lesson 21 to 41 playtest (Claude, 2026-12-15; owner asked to queue the content ones)
 
 Report: `docs/specs/lesson-playtest-21-41.md` (on this branch; read the numbered bug list). Claude fixes the code ones (off-road faults, repeated roundabout message, black rectangle on a wall, chip truncation, timer format). These are the CONTENT ones. Say what you changed in the playtest file's bug list as you go.
