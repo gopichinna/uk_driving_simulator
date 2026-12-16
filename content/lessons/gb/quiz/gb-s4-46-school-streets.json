@@ -3,52 +3,52 @@
   "lessonId": "gb-s4-46-school-streets",
   "questions": [
     {
-      "id": "qb_sch_10",
-      "question": "What is a common speed limit in a UK school zone when lights are flashing?",
+      "id": "r112_haz_30",
+      "question": "A school bus stops ahead with hazard lights flashing: what hazard is likely?",
       "options": [
+        "Bus doors opening for passengers",
+        "Children crossing the road around the bus",
+        "Road works",
+        "A sharp bend"
+      ],
+      "answerIndex": 1,
+      "explanation": "Rule 209: Drive slowly and watch for children getting on or off.",
+      "hint": "Think who uses a school bus when it stops.",
+      "ruleId": "GB.SPD.OVER_LIMIT",
+      "hcRule": "209",
+      "topic": "hazard_awareness"
+    },
+    {
+      "id": "qb_pzz_14",
+      "question": "Are yellow zig-zag lines outside schools the same as crossing zig-zags?",
+      "options": [
+        "White zig-zags are at crossings; yellow ones are at schools",
+        "They are identical",
+        "Yellow zig-zags allow parking",
+        "White zig-zags are for buses"
+      ],
+      "answerIndex": 0,
+      "explanation": "Rule 191 covers white crossing zig-zags; Rule 238 covers school keep-clear.",
+      "hint": "Think why crossing zigzags must stay clear of parked or stopped cars.",
+      "ruleId": "GB.SPD.OVER_LIMIT",
+      "hcRule": "191",
+      "topic": "rules_of_the_road"
+    },
+    {
+      "id": "qb_szc_4",
+      "question": "What speed limit applies past flashing school lights?",
+      "options": [
+        "30 mph",
+        "40 mph",
         "50 mph",
-        "60 mph",
-        "70 mph",
         "20 mph"
       ],
       "answerIndex": 3,
-      "explanation": "Rule 208: Many school zones enforce a 20 mph limit to protect children.",
-      "hint": "Think why extra care and lower speed matter outside a school.",
-      "ruleId": "GB.SCH.SLOW",
-      "hcRule": "208",
-      "topic": "vulnerable_road_users"
-    },
-    {
-      "id": "qb_sch_11",
-      "question": "Why are parked cars outside a school especially hazardous?",
-      "options": [
-        "They make the road wider",
-        "They lower tyre pressure",
-        "Children may run out suddenly from between them",
-        "They block street lights"
-      ],
-      "answerIndex": 2,
-      "explanation": "Rule 208: Small children can be hidden behind parked cars near schools.",
-      "hint": "Think why extra care and lower speed matter outside a school.",
-      "ruleId": "GB.SCH.SLOW",
-      "hcRule": "208",
-      "topic": "vulnerable_road_users"
-    },
-    {
-      "id": "qb_sch_14",
-      "question": "You see a triangle warning sign showing two children walking: what does it mean?",
-      "options": [
-        "Cycle race ahead",
-        "School or children ahead; slow down and stay alert",
-        "Children's playground parking only",
-        "No pedestrians allowed"
-      ],
-      "answerIndex": 1,
-      "explanation": "Rule 208: The triangular children sign warns of a school or crossing ahead.",
-      "hint": "Think why extra care and lower speed matter outside a school.",
-      "ruleId": "GB.SCH.SLOW",
-      "hcRule": "208",
-      "topic": "vulnerable_road_users"
+      "explanation": "Rule 124: Rule 208 sets 20 mph when school warning lights flash.",
+      "hint": "Check where a new speed limit begins and adjust smoothly beforehand.",
+      "ruleId": "GB.SPD.OVER_LIMIT",
+      "hcRule": "124",
+      "topic": "safety_margins"
     }
   ]
 }
