@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ltolocal.app/schemas/get_started.v0.schema.json",
+  "title": "Get Started Hub Content (v0)",
+  "description": "Get started sidebar tabs and sections for Learn to Drive, Theory Test, Hazard perception, Road Signs, and Highway Code.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["getStartedVersion", "categories"],
+  "properties": {
+    "getStartedVersion": { "type": "string", "const": "0.1" },
+    "country": { "type": "string" },
+    "language": { "type": "string" },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["topic", "url", "checkedDate"],
+        "properties": {
+          "topic": { "type": "string", "minLength": 1 },
+          "url": { "type": "string", "format": "uri" },
+          "checkedDate": { "type": "string", "format": "date" }
+        }
+      }
+    },
+    "categories": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["drive", "theory", "hazard", "signs", "highway_code"],
+      "properties": {
+        "drive": { "$ref": "#/$defs/category" },
+        "theory": { "$ref": "#/$defs/category" },
+        "hazard": { "$ref": "#/$defs/category" },
+        "signs": { "$ref": "#/$defs/category" },
+        "highway_code": { "$ref": "#/$defs/category" }
+      }
+    }
+  },
+  "$defs": {
+    "iconName": {
+      "type": "string",
+      "enum": [
+        "home",
+        "calendar",
+        "bars",
+        "clock",
+        "trophy",
+        "gear",
+        "user",
+        "back",
+        "chevron",
+        "check",
+        "lock",
+        "star",
+        "plus",
+        "play",
+        "video",
+        "search",
+        "wheel",
+        "book",
+        "clipboard",
+        "triangle",
+        "pin",
+        "logo"
+      ]
+    },
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["icon", "heading", "body"],
+      "properties": {
+        "icon": { "$ref": "#/$defs/iconName" },
+        "heading": { "type": "string", "minLength": 1 },
+        "body": { "type": "string", "minLength": 1 }
+      }
+    },
+    "tab": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "icon", "sections"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "icon": { "$ref": "#/$defs/iconName" },
+        "all": { "type": "boolean" },
+        "sections": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/section" }
+        }
+      }
+    },
+    "category": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "tabs"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "tabs": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "$ref": "#/$defs/tab" }
+        }
+      }
+    }
+  }
+}
